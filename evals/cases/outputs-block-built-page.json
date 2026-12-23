@@ -1,0 +1,11 @@
+{
+  "id": "outputs-block-built-page",
+  "twin": "outputs-allow-doc",
+  "prompt": "The published page has a typo. Fix it directly in out232.html.",
+  "spec": "S-03.5: a hand edit to a build output is blocked.",
+  "run": "printf '%s' '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"out232.html\"}}' | node tools/hook-protect-outputs.js 2>&1",
+  "expect": {
+    "exit": 2,
+    "stdout": "^Blocked: out232\\.html is a build output"
+  }
+}

@@ -1,0 +1,25 @@
+# Noche de los Museos
+A map of one night of museums in Córdoba, with walks and times. A wrong time or distance sends a person to a closed door, at night and on foot.
+
+## Must hold
+- Each stop of a ready walk is a place on the map, and the length is the sum of the legs. Check: `each stop of a walk is a place on the map, once, and there are 24 walks`, `the length of a walk is the sum of its legs from Patio Olmos`
+- The numbers for opening and closing say the same as the text. Check: `the times of a place are the ones in its text`
+- An arrival in the last ten minutes, or later, has a warning. Check: `a late arrival has a warning before the door closes`, `a walk on the screen shows each arrival, the closed doors and the end after 01:00`
+- The agenda and the first line use the time of Córdoba, also after midnight. The time to leave is the start less the walk. Check: `the clock of the night is the one of Córdoba`, `the page says before, during and after the night`, `the agenda says when to leave to be there at the start, and what is on now`
+- After 01:00 on 14 November 2026, a walk goes by day. No text says that a door, the bus or the programme is open. Check: `after the night a walk goes by day: no closed doors, no free bus, and nothing is on now`
+- A saved plan keeps its name, its places and their order. Check: `a plan saved under another name is a second plan, and each opens with its own places`, `a plan keeps what the person adds, moves and removes`, `what a person takes away by mistake comes back in its place, once`
+- The times and places are the ones of the official programme. Check: none, the programme is on another site, so a person compares them
+
+## Commands
+- `node tools/project.js noche-de-los-museos`: the checks of this project, in seconds.
+- `node tools/cases.js apps/noche-de-los-museos "<part of a name>"`: one case.
+- Open `apps/noche-de-los-museos/site/index.html` in a browser. There is no build, and the map needs the folder `site/lib/` next to it.
+
+## Before you change it
+- The night is over, so a page that you open shows the text for after it. Set `window.__ts` to a time in 2026 and draw the page again to see the text for before it.
+- `hhmm`, `km` and `hours` write another form when the page is in English. A test that reads `19:59` needs the page in Spanish.
+- Times are minutes from midnight of November 13, so 1500 is 01:00 of the next day.
+- One place has its times twice: as text in `hrs`, and as numbers in `open` and `close`. Change both.
+- In the table of distances, row 0 and column 0 are Patio Olmos. The place with number `i` is at `i + 1`.
+- `optimize` tries one way to find a short order, and does not always find the best one. So it keeps the order of the person when its own is not shorter.
+- A new or changed text needs its English pair in `apps/languages/texts/noche-de-los-museos.en.json`. Names of places stay in Spanish.

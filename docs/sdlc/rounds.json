@@ -1,0 +1,93 @@
+[
+ {"round": 0, "what": "before this work, on 23 December 2026", "levels": {
+  "repository": [3,2,2,2,1,1],
+  "reinvention-kit": [2,1,1,2,1,1],
+  "job-funnel": [2,1,1,2,1,1],
+  "survival-kit": [1,1,1,2,1,1],
+  "roleplay-academy": [2,1,1,2,1,1],
+  "noche-de-los-museos": [1,1,1,1,1,1],
+  "mas-cerca": [1,1,1,2,1,1],
+  "ai-native-sdlc": [1,1,1,2,1,1],
+  "augenloop-toolkit": [1,1,1,2,1,1],
+  "coreuta": [1,1,1,2,1,1],
+  "lo-justo": [1,1,1,2,1,1]
+ }},
+ {"round": 1, "what": "a known problem reaches the owner", "levels": {
+  "repository": [3,2,2,2,1,1],
+  "reinvention-kit": [2,1,1,2,1,1],
+  "job-funnel": [2,1,1,2,1,1],
+  "survival-kit": [1,1,1,2,1,1],
+  "roleplay-academy": [2,1,1,2,1,1],
+  "noche-de-los-museos": [1,1,1,1,1,1],
+  "mas-cerca": [1,1,1,2,1,1],
+  "ai-native-sdlc": [1,1,1,2,1,1],
+  "augenloop-toolkit": [1,1,1,2,1,1],
+  "coreuta": [1,1,1,2,1,1],
+  "lo-justo": [1,1,1,2,1,1]
+ }},
+ {"round": 2, "what": "the checks run in groups, and a rule names the tests that matter", "levels": {
+  "repository": [3,2,2,2,1,1],
+  "reinvention-kit": [2,1,1,2,1,1],
+  "job-funnel": [2,1,1,2,1,1],
+  "survival-kit": [1,1,1,2,1,1],
+  "roleplay-academy": [2,1,1,2,1,1],
+  "noche-de-los-museos": [1,1,1,1,1,1],
+  "mas-cerca": [1,1,1,2,1,1],
+  "ai-native-sdlc": [1,1,1,2,1,1],
+  "augenloop-toolkit": [1,1,1,2,1,1],
+  "coreuta": [1,1,1,2,1,1],
+  "lo-justo": [1,1,1,2,1,1]
+ }},
+ {"round": 3, "what": "a reader with fresh eyes, and a risk level for each change", "levels": {
+  "repository": [3,2,2,3,2,1],
+  "reinvention-kit": [2,1,1,2,1,1],
+  "job-funnel": [2,1,1,2,1,1],
+  "survival-kit": [1,1,1,2,1,1],
+  "roleplay-academy": [2,1,1,2,1,1],
+  "noche-de-los-museos": [1,1,1,1,1,1],
+  "mas-cerca": [1,1,1,2,1,1],
+  "ai-native-sdlc": [1,1,1,2,1,1],
+  "augenloop-toolkit": [1,1,1,2,1,1],
+  "coreuta": [1,1,1,2,1,1],
+  "lo-justo": [1,1,1,2,1,1]
+ }},
+ {"round": 4, "what": "each project has its own rules, cases and check", "levels": {
+  "repository": [3,2,3,3,2,1],
+  "reinvention-kit": [2,3,3,3,2,1],
+  "job-funnel": [2,3,3,3,2,1],
+  "survival-kit": [1,2,3,3,2,1],
+  "roleplay-academy": [2,3,3,3,2,1],
+  "noche-de-los-museos": [1,2,3,1,2,1],
+  "mas-cerca": [2,3,3,3,2,1],
+  "ai-native-sdlc": [1,2,3,3,2,1],
+  "augenloop-toolkit": [1,3,3,3,2,1],
+  "coreuta": [1,2,3,3,2,1],
+  "lo-justo": [1,3,3,3,2,1]
+ }},
+ {"round": 5, "what": "the known defects go through the path, and a tour shows it", "levels": {
+  "repository": [3,2,3,3,2,1],
+  "reinvention-kit": [2,3,3,3,2,1],
+  "job-funnel": [2,3,3,3,2,1],
+  "survival-kit": [1,2,3,3,2,1],
+  "roleplay-academy": [2,3,3,3,2,1],
+  "noche-de-los-museos": [1,2,3,1,2,1],
+  "mas-cerca": [2,3,3,3,2,1],
+  "ai-native-sdlc": [1,2,3,3,2,1],
+  "augenloop-toolkit": [1,3,3,3,2,1],
+  "coreuta": [1,2,3,3,2,1],
+  "lo-justo": [1,3,3,3,2,1]
+ }},
+ {"round": 6, "what": "a strict outside reader, and a score that asks what the cases catch", "levels": {
+  "repository": [3,2,3,3,2,1],
+  "reinvention-kit": [2,3,3,2,2,1],
+  "job-funnel": [2,3,3,3,2,1],
+  "survival-kit": [1,2,3,2,2,1],
+  "roleplay-academy": [2,3,3,2,2,1],
+  "noche-de-los-museos": [1,2,3,1,2,1],
+  "mas-cerca": [2,3,3,3,2,1],
+  "ai-native-sdlc": [1,2,3,3,2,1],
+  "augenloop-toolkit": [1,3,3,2,2,1],
+  "coreuta": [1,2,3,3,2,1],
+  "lo-justo": [1,3,3,3,2,1]
+ }}
+]

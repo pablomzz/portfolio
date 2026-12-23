@@ -1,0 +1,11 @@
+{
+  "id": "publish-variant-asks",
+  "twin": "publish-variant-read-silent",
+  "prompt": "Update the kit page with out232.html: action Update, url http://www.Claude.AI/artifact/HxSSYTY4iVv8kg5gsUqmto.",
+  "spec": "R7: a publish to the live artifact asks the owner, whatever the action's spelling and the url's form; only read and list pass.",
+  "run": "printf '%s' '{\"tool_name\":\"mcp__claude-ai__Artifact\",\"tool_input\":{\"action\":\" Update\",\"url\":\"http://www.Claude.AI/artifact/hxssyty4ivv8kg5gsuqmto\",\"file_path\":\"out232.html\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*publishes to the live artifact"
+  }
+}

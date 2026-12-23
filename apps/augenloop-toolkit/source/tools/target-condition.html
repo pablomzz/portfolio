@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Target Condition Generator · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;margin:0 0 .4em;line-height:1.2}em{font-family:Fraunces,serif;color:var(--terra)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 18px}.brand{display:flex;align-items:center;gap:2px;font-family:Fraunces,serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:15px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-1px}
+.eye:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#5A3A28;left:4px;top:1.5px}
+.lede{color:var(--muted);margin:.2em 0 0}h1{font-size:clamp(28px,6vw,42px);margin-top:12px}
+.mono,label.l{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(90,58,40,.07);margin-bottom:18px}
+.grid{display:grid;gap:14px}@media(min-width:800px){.g3{grid-template-columns:2fr 2fr 1fr}.cands{grid-template-columns:1fr}}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{resize:vertical;min-height:96px}input:focus,textarea:focus,select:focus{outline:2px solid var(--terra2);outline-offset:1px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:var(--alt);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+.pill:hover,.pill.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font:12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted);margin-right:6px}
+.btn{font:500 15px 'DM Sans';border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--terra);color:#fff}
+.btn.ghost{background:transparent;color:var(--terra);border:1.5px solid var(--terra)}.btn.sm{padding:6px 12px;font-size:13px}
+.btn:hover{filter:brightness(1.07)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tc{position:relative;border-left:6px solid var(--terra)}.tc.dragging{opacity:.5}.tc.over{outline:2px dashed var(--honey)}
+.tc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rank{font-family:Fraunces,serif;font-size:28px;color:var(--terra);font-style:italic}
+.handle{cursor:grab;font-size:20px;color:var(--muted);user-select:none;padding:0 6px}
+.metrics{display:grid;gap:10px}@media(min-width:640px){.metrics{grid-template-columns:1fr 1fr}}
+.m{background:var(--alt);border-radius:16px;padding:10px 12px}.m b{display:block;font-size:15px}
+.sec{margin-top:10px}.sec ul{margin:4px 0 0;padding-left:20px}
+.smart{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sb{font:12px 'DM Sans',system-ui,sans-serif;border-radius:999px;padding:3px 10px;border:1px solid}
+.ok{color:var(--sage);border-color:var(--sage);background:#EEF3EC}.no{color:var(--terra);border-color:var(--terra2);background:#FBEDE6}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}.score{font-family:Fraunces;font-size:20px}
+details summary{cursor:pointer;color:var(--plum);font-weight:500}
+pre{white-space:pre-wrap;background:var(--alt);border-radius:16px;padding:14px;font:13px/1.5 'DM Mono',monospace;max-height:340px;overflow:auto}
+.note{background:#FFF6E3;border:1px solid #EBD3A3;border-radius:14px;padding:8px 12px;font-size:13px;color:#6b5020}
+details.sugg{background:var(--alt);border:1px dashed var(--line);border-radius:14px;padding:8px 12px;margin-top:10px;color:var(--muted)}details.sugg summary{color:var(--muted);font-size:14px}details.sugg textarea{color:var(--muted)}
+.hand{background:#FFF6E3;border:1px solid #EBD3A3;border-radius:16px;padding:12px;margin-top:12px}.hand textarea{font:12px 'DM Mono',monospace;min-height:64px}
+.ccok{color:var(--sage);font-size:14px}.ccbad{color:var(--terra);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body><div class="wrap">
+<header class="open">
+ <h1>Target Condition <em>Generator</em></h1>
+ <p class="say">The next place to reach, with a number and a date.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Turn a strategic challenge and your measured current condition into kata-style target conditions you can rank and take to your next coaching cycle in <a href="kata-copilot.html">Kata Copilot</a> or <a href="kata-board.html">Kata Board</a>.</p></details>
+</header>
+<main id="main">
+
+<section class="card"><h2>1 · Your challenge</h2>
+<label class="l">Pick a sample challenge or write your own</label>
+<div class="pills" id="presets"></div>
+<div class="grid g3">
+ <div><label class="l" for="ch">Strategic challenge</label><textarea id="ch" placeholder="e.g. Ship AI features safely"></textarea></div>
+ <div><label class="l" for="pain">Current pain (what hurts today)</label><textarea id="pain" placeholder="e.g. PRs wait 3 days for review; incidents after releases"></textarea></div>
+ <div><label class="l" for="hz">Horizon</label><select id="hz"><option value="4">4 weeks</option><option value="6">6 weeks</option><option value="8" selected>8 weeks</option><option value="12">12 weeks</option><option value="26">6 months</option></select>
+ <label class="l" for="start" style="display:block;margin-top:10px">Start date</label><input type="date" id="start"></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="ccH"><h2 id="ccH">2 · Current condition (measured)</h2>
+<p class="hint" style="margin-top:0">Go and see first: what is the process doing today, in numbers? This becomes the baseline. Paste an <b>AUGENLOOP-CC:</b> code from Current Condition Walk to fill it, or type it.</p>
+<div class="row"><div style="flex:1;min-width:220px"><label class="l" for="ccCode">Paste AUGENLOOP-CC code (optional)</label><input type="text" id="ccCode" aria-describedby="ccMsg" placeholder="AUGENLOOP-CC:eyJ2Ijox…" autocomplete="off"></div><button class="btn sm ghost" id="ccImp" style="align-self:flex-end">Import code</button></div>
+<p id="ccMsg" role="status" class="hint"></p>
+<div class="grid g3" style="margin-top:6px">
+ <div><label class="l" for="ccMetric">Metric you measured</label><input type="text" id="ccMetric" placeholder="e.g. Median lead time for changes"></div>
+ <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1;min-width:90px"><label class="l" for="ccVal">Value</label><input type="number" step="any" id="ccVal" placeholder="e.g. 9"></div><div style="flex:1;min-width:90px"><label class="l" for="ccUnit">Unit</label><input type="text" id="ccUnit" placeholder="e.g. days"></div></div>
+ <div><label class="l" for="ccDate">Measured on</label><input type="date" id="ccDate"></div>
+</div>
+<div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+ <div><label class="l" for="ccTeam">Team / process observed</label><input type="text" id="ccTeam" placeholder="e.g. Payments team, PR to production"></div>
+ <div><label class="l" for="ccObs">How measured + observed pattern (one per line)</label><textarea id="ccObs" style="min-height:70px" placeholder="Counted 12 recent PRs on 2026-11-18&#10;Most waiting time is before first review"></textarea></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn" id="gen">Generate target conditions</button><span class="hint" id="matchInfo" role="status"></span></div>
+</section>
+
+<section id="out" aria-label="Target conditions"></section>
+<p id="a11yLive" class="sr-only" aria-live="polite"></p>
+
+<section class="card" id="exp" hidden><h2>4 · Export</h2>
+<div class="row"><button class="btn sm" id="xmd">Markdown</button><button class="btn sm ghost" id="xjira">Jira-ready text</button><button class="btn sm ghost" id="copy">Copy</button><button class="btn sm ghost" id="dl">Download</button><span class="hint" id="copied"></span></div>
+<pre id="exportBox" tabindex="0" role="region" aria-label="Markdown export preview"></pre></section>
+
+<section class="card"><details><summary>How this works</summary>
+<p class="hint">A built-in library of <span id="libN"></span> target-condition patterns (lead time, quality, AI safety, review flow, onboarding, reliability, focus time, and more) is scored against the words in your challenge and pain. The top three, from different themes, are adapted to your horizon: thresholds scale with time, and dates come from your start date. Only patterns that match your words are shown (up to three). When you give a measured current condition with a matching unit, it replaces the sample baseline. Edit any condition, then the SMART checker re-scores it with simple text heuristics (a metric, a number, a believable stretch, relevance to your challenge, a date). Possible obstacles and the example experiment are only suggestions to test in your coaching session — the learner discovers the real obstacles by going to see.</p></details></section>
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="augenloop.tcg.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var PRESETS=[["Ship AI features safely","Model changes go out without evals; two prompt regressions reached users last quarter"],["Cut lead time","Changes take ~9 days from first commit to production; PRs wait days for review"],["Raise release confidence","Change failure rate feels high, rollbacks are manual and scary"],["Make engineers AI-native","Copilot licenses exist but usage is patchy and nobody shares practices"],["Improve onboarding","New hires take 6+ weeks to ship a first meaningful change"],["Protect focus time","Engineers report constant interruptions and meeting overload"]];
+// Pattern library: [theme, keywords, outcome metric, unit, baseline-ish start, direction(-1 lower better), target per 8 weeks (relative change), process metric, process target, observable, obstacles[], experiment]
+function sayTheme(t){return({Flow:" Flow",Quality:" Quality",Reliability:" Reliability",People:" People",Measure:" Measure",Customer:" Customer",Ops:" Ops",AI:" AI"}[t]||t).trim()}
+var L=[
+["Flow","lead time cycle slow deliver ship speed fast faster days wait","Median lead time for changes","days",-1,0.35,"PRs merged within 24h of opening","≥ 70%","A small change committed Monday morning is usually in production by Tuesday; nobody asks 'where is my PR?'",["Large batch PRs","Reviewers overloaded","Manual deploy gates"],"For one week, cap PRs at 300 changed lines and track time-to-merge daily on a team board."],
+["Flow","review pr pull request wait waiting reviewer approval","Median time to first review","hours",-1,0.5,"Review requests answered within 4 working hours","≥ 80%","Opening a PR feels like asking a question in the room — someone responds before lunch.",["Reviews seen as interruption","Unclear ownership","Time zones"],"Introduce two daily 'review windows' (11:00 and 16:00) for 2 weeks and log first-response time."],
+["Flow","batch size small large pr big merge","Median PR size","changed lines",-1,0.4,"Stories sliced to ≤ 2 days of work at refinement","≥ 75%","PR diffs fit on one screen; reviewers read them end-to-end instead of skimming.",["Habit of 'finishing everything first'","Feature flags not available","Coupled code"],"Pair on slicing one epic using vertical slices; compare PR sizes before and after."],
+["Flow","wip work in progress multitasking context switching juggling","Average items in progress per person","items",-1,0.4,"Board WIP limit respected daily","≥ 90% of days","Stand-up talks about finishing, not starting; each person has one main thing in flight.",["Urgent requests bypass the board","Blocked items stay 'in progress'"],"Set an explicit WIP limit of 1.5×team size and record breaches daily for 2 weeks."],
+["Flow","deploy deployment frequency release ship often","Production deployments per week","deploys",1,1.0,"Main branch kept releasable (green) at end of day","≥ 90% of days","Deploying is boring: any engineer can ship on a Tuesday afternoon without a ceremony.",["Release trains","Manual QA sign-off","Flaky pipeline"],"Automate one manual release step and deploy daily for a week, logging every friction point."],
+["Flow","blocked dependencies dependency handoff team waiting other","Share of items blocked > 2 days","%",-1,0.5,"Dependencies identified at refinement","≥ 80% of items","Blocked work is visible on the board within hours and has a named owner chasing it.",["Hidden dependencies","Other team's priorities"],"Add a 'blocked since' tag to the board and review the oldest blocker in every stand-up for 2 weeks."],
+["Flow","pipeline ci build slow minutes feedback","Median CI pipeline duration","minutes",-1,0.4,"Builds with cache hit","≥ 85%","Developers get green/red feedback while still in context — before their coffee is cold.",["Monolithic test suite","Under-sized runners"],"Profile the slowest 3 pipeline stages and parallelize one; measure duration for 1 week."],
+["Flow","planning predictability commitment sprint estimate deadline missed","Sprint goal achievement rate","%",1,0.3,"Items refined (clear acceptance criteria) before sprint start","≥ 90%","Stakeholders trust dates; sprint reviews show finished value, not carry-over.",["Unplanned work","Over-commitment"],"Reserve 20% capacity for unplanned work for 2 sprints and compare goal achievement."],
+["Quality","quality bugs defects escaped production customer reported","Escaped defects per month","defects",-1,0.4,"Changes with automated tests touching changed code","≥ 80%","Customer-reported bugs are rare enough that each one gets a short learning review.",["Legacy code without tests","Test writing seen as slowing down"],"Add a 'test touched?' check to PR template for 2 weeks and track escaped defects."],
+["Quality","change failure rollback incident release confidence scary broken"," Change failure rate".trim(),"%",-1,0.4,"Deploys behind a feature flag or canary","≥ 60%","A bad deploy is noticed and rolled back in minutes, and nobody is afraid to ship.",["No canary infrastructure","Flags left forever"],"Canary one service at 5% traffic for two weeks; log every rollback and its trigger."],
+["Quality","flaky tests unreliable ci red reruns","Flaky test rate","% of runs",-1,0.6,"Flaky tests quarantined within 1 day of detection","≥ 90%","A red build means something is really broken; nobody hits 're-run' by reflex.",["No flaky-test detection","Ownership unclear"],"Tag every re-run for 1 week to build a flaky-test top 10, then fix the top 2."],
+["Quality","tech debt legacy maintainability refactor code health","Hotspot files with high churn × complexity","files",-1,0.25,"Boy-scout refactors included in feature PRs","≥ 30% of PRs","Engineers estimate changes in hotspot areas with the same confidence as elsewhere.",["Debt invisible to product","No time budget"],"Map top 10 churn × complexity files; agree one 'leave it better' rule for 2 weeks."],
+["Quality","security vulnerabilities cve dependencies patch","Median age of critical vulnerabilities","days",-1,0.5,"Dependency update PRs merged within 7 days","≥ 75%","Critical CVEs are patched within the week, routinely, without a fire drill.",["Breaking upgrades","Noise from scanners"],"Turn on automated dependency PRs for one repo and track merge time for 2 weeks."],
+["Quality","test coverage automation manual qa testing","Regression suite run time automated","% automated",1,0.3,"New user stories with automated acceptance test","≥ 70%","Release sign-off takes an hour, not a week of manual clicking.",["Brittle UI tests","Missing test data"],"Automate the top 5 most-run manual test cases and time the next release check."],
+["Reliability","incidents outage reliability uptime on-call pager","Customer-impacting incidents per month","incidents",-1,0.35,"Incidents with a blameless review within 5 days","100%","Incidents become learning events; the same cause rarely hits twice.",["Review fatigue","Action items never done"],"Run a 30-minute learning review for the next 3 incidents and track action completion."],
+["Reliability","mttr recovery restore detect alert monitoring observability","Mean time to restore","minutes",-1,0.4,"Alerts linked to a runbook","≥ 80%","When something breaks at 3am the on-call engineer knows the first three steps without guessing.",["Noisy alerts","Runbooks out of date"],"Write runbooks for the 5 most frequent alerts and measure restore time over the next month."],
+["Reliability","alert noise fatigue pages night on-call burnout","Actionable alerts share","%",1,0.4,"Alerts reviewed and tuned weekly","100% of weeks","On-call weeks are quiet enough that people volunteer for them.",["Fear of deleting alerts","No alert ownership"],"Classify every page for 2 weeks as actionable/not; delete or tune the noisiest 3."],
+["Reliability","slo sli error budget latency performance","Services with an agreed SLO","%",1,0.5,"Weekly error-budget review held","≥ 90% of weeks","Product and engineering use error budgets to decide when to slow down for reliability.",["Choosing the right SLI","Stakeholder buy-in"],"Draft one SLO for the most critical user journey and review burn weekly for a month."],
+["AI","ai llm model genai prompt safely safe responsible ship features evals","AI features released with an eval suite gate","%",1,0.6,"Prompt/model changes run through offline evals before merge","≥ 90%","Any prompt or model change shows an eval diff in the PR, and reviewers discuss it like test results.",["No golden dataset","Evals slow or costly","Non-determinism"],"Build a 50-case golden set for one AI feature and wire it as a non-blocking PR check for 2 weeks."],
+["AI","ai regression hallucination quality output users llm prompt","AI quality regressions reaching users per quarter","regressions",-1,0.5,"Production AI outputs sampled and human-rated weekly","100% of weeks","The team spots quality drift from its own sampling before users report it.",["Rating rubric unclear","Privacy constraints on sampling"],"Sample 30 outputs weekly, rate with a 3-point rubric, and chart the trend for 4 weeks."],
+["AI","ai safety guardrails risk red team misuse responsible","Red-team findings fixed before launch","%",1,0.4,"AI launches with documented risk review","100%","Launch reviews include a short red-team log, and high-severity findings block release by default.",["Unclear risk taxonomy","Launch pressure"],"Run a 60-minute red-team session on the next AI feature using a shared misuse checklist."],
+["AI","ai cost tokens latency inference spend","Cost per 1k AI requests","€",-1,0.3,"AI calls with cost & latency telemetry","100%","Engineers can see the cost impact of a prompt change in the same dashboard as latency.",["Hidden costs in shared keys","Caching complexity"],"Tag all AI calls with feature labels for 2 weeks and identify the top cost driver."],
+["AI","ai native adoption copilot assistant tools usage fluency skilling engineers","Engineers using AI assistants weekly","%",1,0.5,"Teams sharing one AI practice per sprint (demo or note)","≥ 80% of teams","AI help is a normal part of pairing; people show each other prompts like they show shortcuts.",["Licensing/access friction","Fear of judgment","Unclear policies"],"Run a 30-minute 'show your prompt' session in two teams and survey usage before and after."],
+["AI","ai code review generated quality trust","AI-assisted PRs with human-verified tests","%",1,0.4,"PR template declares AI assistance and verification done","≥ 90%","Reviewers trust AI-assisted changes because verification is visible, not assumed.",["Stigma on disclosure","Over-trust in generated code"],"Add an 'AI used / how verified' field to the PR template for 2 sprints and review findings."],
+["AI","ai experiments prototype learning ideas discovery","AI prototypes reaching a user test","per month",1,1.0,"Prototype ideas time-boxed to ≤ 5 days","≥ 80%","Ideas move from 'what if' to a user conversation within a week.",["Data access","Perfectionism"],"Pick one AI idea, time-box to 3 days, and test it with 3 users."],
+["People","onboarding new hires ramp first commit","Days to first production change for new hires","days",-1,0.5,"New hires with a buddy and a starter issue on day 1","100%","A new engineer ships something real in week one and can explain the deploy path.",["Environment setup pain","Buddy availability"],"Script local setup for one repo and time it with the next new hire."],
+["People","focus time meetings interruptions deep work","Weekly uninterrupted 2h focus blocks per engineer","blocks",1,0.5,"Meeting-free blocks protected in calendars","≥ 3 per week","Calendars show shared quiet mornings and people actually use them for deep work.",["Cross-time-zone meetings","Manager habits"],"Pilot two meeting-free mornings for 3 weeks and run a 3-question pulse each Friday."],
+["People","burnout wellbeing overtime stress morale","Engineers reporting sustainable pace (pulse)","%",1,0.25,"Overtime hours tracked and discussed in retro","100% of retros","People leave on time most days and retros discuss load openly.",["Hero culture","Hidden after-hours work"],"Add a one-question pace check to the retro for 4 sprints and act on one item each time."],
+["People","knowledge silos bus factor expertise sharing documentation","Areas with ≥ 2 people able to change them","%",1,0.4,"Pair or mob sessions per week","≥ 2","Holidays don't stop work: someone else can pick up any area with confidence.",["Pairing feels slow","Specialist identity"],"Map a skills matrix and schedule 2 rotation-pairing sessions per week for a month."],
+["People","engagement satisfaction developer experience devex survey","Developer experience survey score","pts (1–5)",1,0.1,"DevEx friction items closed per sprint","≥ 1","Engineers can name a friction point that got fixed because they raised it.",["Survey fatigue","Fixes not communicated"],"Run a 5-question DevEx pulse, pick the top friction, and close it within 2 sprints."],
+["People","skills learning growth training upskilling","Engineers with an active learning goal","%",1,0.5,"Learning time used (hours/person/month)","≥ 4","Learning shows up in demos and in how work is approached, not just certificates.",["No time protected","Unclear career paths"],"Protect a 2-hour learning slot every other Friday for 6 weeks and share one takeaway each."],
+["People","collaboration product design alignment stakeholders","Rework due to misunderstood requirements","% of items",-1,0.4,"Three-amigos sessions before build","≥ 80% of items","Product, design and engineering agree on 'done' before the first commit.",["Calendar friction","Product capacity"],"Run 15-minute three-amigos for every story for 2 sprints and tag rework items."],
+["Customer","customer value outcome usage adoption feature impact","Shipped features with an adoption metric checked at 30 days","%",1,0.5,"Stories with a stated success signal","≥ 80%","Sprint reviews discuss whether last month's feature is used, not just what shipped.",["Analytics gaps","Outputs over outcomes habit"],"Add a 'how will we know?' line to each story and review 3 features' usage in the next review."],
+["Customer","support tickets customer complaints toil","Support tickets escalated to engineering per week","tickets",-1,0.35,"Escalations with root cause tagged","≥ 90%","Engineers see the top 3 ticket causes weekly and one is being eliminated.",["Ticket taxonomy inconsistent","Firefighting"],"Tag escalations by cause for 2 weeks and fix the top cause."],
+["Customer","feedback loop users research discovery","Days from user feedback to team decision","days",-1,0.5,"User conversations per team per month","≥ 4","The team quotes real users in planning, and recent ones.",["Access to users","Research seen as someone else's job"],"Have each engineer join one user interview this month and share one insight."],
+["Ops","toil manual repetitive automation ops","Hours of manual toil per week","hours",-1,0.35,"Toil items automated per sprint","≥ 1","Repetitive ops tasks are scripted; humans handle judgment, not copy-paste.",["Automation seen as side project","Unknown toil"],"Log toil for 1 week with a simple tally, then automate the biggest item."],
+["Ops","environments staging setup infrastructure","Time to provision a test environment","minutes",-1,0.5,"Environments created from code (IaC)","≥ 80%","Anyone can spin up a realistic environment in minutes without asking ops.",["Shared state","Cost concerns"],"Codify one environment's setup and time a fresh provision by someone new."],
+["Ops","cost cloud spend efficiency budget","Cloud cost per active user","€",-1,0.2,"Resources tagged with owner","≥ 95%","Every team sees its own cloud bill weekly and makes trade-offs knowingly.",["Shared accounts","Tagging discipline"],"Tag one team's resources and share a weekly cost note for a month."],
+["Measure","metrics measure data visibility dashboard improvement kata","Team improvement experiments completed per month","experiments",1,1.0,"Coaching cycles (5 kata questions) held weekly","≥ 90% of weeks","The team can say its target condition, current condition and next experiment without looking.",["Metrics used for judgment","Data access"],"Run the 5 coaching-kata questions for 15 minutes weekly for a month and log experiments."],
+["Measure","retro retrospective action follow-through continuous improvement","Retro actions completed by the next retro","%",1,0.5,"Retros produce ≤ 2 owned actions","100% of retros","Retros start by checking last actions, and most are done.",["Too many actions","No owner"],"Limit retros to 2 owned actions for 4 sprints and track completion rate."],
+["Measure","value stream visibility flow efficiency waste","Flow efficiency (active ÷ total time)","%",1,0.5,"Items with wait states visible on board","100%","The board shows where work waits, and the team attacks the longest queue.",["Tooling limits","Time tracking resistance"],"Map the value stream for 5 recent items and find the largest wait."],
+["Measure","architecture coupling monolith microservices independent deploy","Changes requiring coordinated multi-team deploys","%",-1,0.4,"Contract tests on service boundaries","≥ 60% of boundaries","Teams deploy their services independently on their own schedule.",["Shared database","Unclear boundaries"],"Add a consumer contract test to the most-coupled boundary and count coordinated releases."]
+];
+// Baselines (sample illustrative starting points, user should replace)
+var BASE={"days":9,"hours":20,"changed lines":600,"items":3,"deploys":2,"%":40,"minutes":30,"defects":12,"% of runs":8,"files":20,"incidents":6,"regressions":4,"€":10,"per month":1,"blocks":2,"pts (1–5)":3.2,"% of items":30,"tickets":15,"experiments":1,"% automated":30};
+var STOP="the a an and or of to in on for with our we is are it be by at from that this as more less too not".split(" ");
+function toks(s){return (s||"").toLowerCase().replace(/[^a-z0-9áéíóúñ\s-]/g," ").split(/\s+/).filter(function(w){return w.length>1&&STOP.indexOf(w)<0})}
+function stem(w){return w.replace(/(ing|ed|es|s)$/,"")}
+function scoreP(p,ws){var kw=p[1].split(" ").map(stem),sc=0;ws.forEach(function(w){var s=stem(w);if(kw.indexOf(s)>=0)sc+=2;else if(kw.some(function(k){return k.length>3&&(k.indexOf(s)===0||s.indexOf(k)===0)}))sc+=1});return sc}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function fmt(n){return Math.abs(n)>=10?Math.round(n):Math.round(n*10)/10}
+function lc1(x){return /^[A-Z][A-Z0-9]/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1)}
+function procClause(p,pt){return pt.indexOf("%")>=0?"the share of "+lc1(p)+" is "+pt:lc1(p)+" is "+pt}
+// The units as a person reads them. BASE and the library use the names.
+var UNITS={"days":" days","hours":" hours","changed lines":" changed lines","items":" items","deploys":" deploys","minutes":" minutes","defects":" defects","% of runs":" % of runs","files":" files","incidents":" incidents","regressions":" regressions","per month":" per month","blocks":" blocks","pts (1–5)":" pts (1–5)","% of items":" % of items","tickets":" tickets","experiments":" experiments","% automated":" % automated"};
+function un(u){return (UNITS[u]||u).trim()}
+var SHORT={h:"hour",hr:"hour",hora:"hour",d:"day",dia:"day",min:"minute",minuto:"minute"};
+function normU(u){var k=String(u||"").toLowerCase().normalize("NFD").replace(/[^a-z%€]/g,"").replace(/s$/,"");return SHORT[k]||k}
+// Words that many metrics share. They do not say that two metrics are the same.
+var COMMON=/^(time|tim|median|mean|averag|rate|share|proporci|frequen|frecuencia|number|count|days?|hours?|minut|week|month|first|per|tiempo|median|promedio|tasa|cantidad|porcentaj|dias?|horas?|semana|primer)/;
+function ownWords(s){return toks(s).map(stem).filter(function(w,i,l){return (w.length>3||/^(ai|ia|pr|ci|slo)$/.test(w))&&!COMMON.test(w)&&l.indexOf(w)===i})}
+// The same metric has most of the words of the pattern. Of two words, one is enough when the person wrote no other.
+function ccFor(p,cc){if(!cc||cc.value==null||isNaN(cc.value))return null;if(normU(cc.unit)!==normU(p[3])&&normU(cc.unit)!==normU(un(p[3])))return null;var mw=ownWords(cc.metric),ow=ownWords(p[2]),hits=ow.filter(function(w){return mw.indexOf(w)>=0}).length;return hits*2>ow.length||(ow.length===2&&hits===1&&mw.length===1)?cc:null}
+function build(p,weeks,start,base,cc){
+ var m=ccFor(p,cc);if(m)base=+m.value;
+ var unit=p[3],dir=p[4],rel=p[5]*Math.min(1.6,Math.sqrt(weeks/8)),b=base!=null?base:(BASE[unit]!=null?BASE[unit]:10),t;
+ if(dir<0)t=b*(1-Math.min(rel,0.8));else if(unit.indexOf("%")===0)t=Math.min(95,b*(1+rel));else t=b*(1+rel);
+ var date=addDays(start,weeks*7);
+ var bl=m?"measured "+fmt(b)+" "+un(unit)+(m.date?" on "+m.date:""):"~"+fmt(b)+" "+un(unit)+", sample baseline";
+ return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:fmt(b),measured:!!m,baseLabel:bl,target:fmt(t),process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
+  statement:"By "+date+", "+lc1(p[2])+" is "+(dir<0?"≤ ":"≥ ")+fmt(t)+" "+un(unit)+" (from "+bl+"), while "+procClause(p[6],p[7])+"."};
+}
+var state=load();
+function readCC(){var v=$("ccVal").value,o={v:1,metric:$("ccMetric").value.trim(),unit:$("ccUnit").value.trim(),value:v===""?null:+v,date:$("ccDate").value,team:$("ccTeam").value.trim(),observations:$("ccObs").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};if(state&&state.cc&&state.cc.steps)o.steps=state.cc.steps;return (o.metric||o.value!=null||o.observations.length)?o:null}
+function fillCC(c){c=c||{};$("ccMetric").value=c.metric||"";$("ccUnit").value=c.unit||"";$("ccVal").value=c.value!=null&&!isNaN(c.value)?c.value:"";$("ccDate").value=c.date||"";$("ccTeam").value=c.team||"";$("ccObs").value=(c.observations||[]).join("\n")}
+function importCC(){var raw=$("ccCode").value.trim(),msg=$("ccMsg");msg.className="hint";$("ccCode").removeAttribute("aria-invalid");var bad=function(){msg.className="ccbad";$("ccCode").setAttribute("aria-invalid","true")};
+ var i=raw.indexOf("AUGENLOOP-CC:");if(i<0){bad();msg.textContent=/AUGENLOOP-(TC|OBS|IDX):/.test(raw)?"That is a different AugenLoop code — this field needs one starting with AUGENLOOP-CC:.":"Paste a code that starts with AUGENLOOP-CC:.";return}
+ try{var c=JSON.parse(decodeURIComponent(escape(atob(raw.slice(i+13).replace(/\s+/g,"")))));if(typeof c!=="object"||!c)throw 0;
+  c.value=(c.value===""||c.value==null)?null:+c.value;c.observations=Array.isArray(c.observations)?c.observations.map(String):[];c.steps=Array.isArray(c.steps)?c.steps.map(String):[];
+  state.cc=c;fillCC(c);save(state);msg.className="ccok";msg.textContent="Imported: "+(c.metric||"metric")+(c.value!=null?" = "+c.value+" "+(c.unit||""):", without a value: measure it first, or type it below")+(c.date?" on "+c.date:"")+(c.steps.length?" · "+c.steps.length+" process steps":"")+".";
+  if(state.items&&state.items.length)generate()}catch(e){bad();msg.textContent="Could not read that code — copy it again from Current Condition Walk."}}
+function generate(){
+ var ch=$("ch").value.trim(),pain=$("pain").value.trim(),wk=+$("hz").value,start=$("start").value||new Date().toISOString().slice(0,10);
+ $("ch").toggleAttribute("aria-invalid",false);if(!ch){$("ch").setAttribute("aria-invalid","true");$("ch").setAttribute("aria-describedby","matchInfo");$("ch").focus();$("matchInfo").textContent="Add a challenge first.";return}
+ if($("ccMsg").className==="ccbad"){$("ccMsg").className="hint";$("ccMsg").textContent="";$("ccCode").removeAttribute("aria-invalid")}
+ var cc=readCC(),ws=toks(ch+" "+pain+" "+(cc?cc.metric:""));
+ var ranked=L.map(function(p,i){return {p:p,s:scoreP(p,ws)+(scoreP(p,toks(ch))*0.5)+(ccFor(p,cc)?3:0),i:i,m:!!ccFor(p,cc)}}).sort(function(a,b){return b.s-a.s||a.i-b.i});
+ var own=cc&&cc.metric?ranked.filter(function(r){return r.m})[0]:null;if(own)ranked=[own].concat(ranked.filter(function(r){return r!==own}));   // what you measured comes first
+ var picks=[],themes={};
+ ranked.forEach(function(r){if(picks.length<3&&!themes[r.p[0]]&&r.s>0){picks.push(r);themes[r.p[0]]=1}});
+ ranked.forEach(function(r){if(picks.length<3&&picks.indexOf(r)<0&&r.s>0)picks.push(r)});
+ var nm=ranked.filter(function(r){return r.s>0}).length;
+ if(!picks.length){$("matchInfo").textContent="No pattern matched your words — describe the challenge or pain in more detail (e.g. reviews, incidents, onboarding, AI evals).";return}
+ $("matchInfo").textContent=nm+" of "+L.length+" patterns matched; showing the "+picks.length+" strongest"+(picks.length>1?", from different themes where possible":"")+"."+(picks.length<3?" Only relevant matches are shown.":"");
+ if(cc&&cc.value!=null&&!picks.some(function(r){return r.m}))$("matchInfo").textContent+=" Your measured value ("+(cc.metric||"no metric")+" = "+cc.value+" "+cc.unit+") was not used. No pattern has the same metric and unit, so the baselines are samples. You can type your number in the card.";
+ state={ch:ch,pain:pain,hz:wk,start:start,cc:cc,items:picks.map(function(r){var b=build(r.p,wk,start,null,cc);b.rel=r.s;return b})};
+ save(state);try{localStorage.removeItem(DRAFT)}catch(e){}render();
+ var hd=$("outH");if(hd){hd.focus({preventScroll:true});hd.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+ $("a11yLive").textContent=picks.length+" target conditions are ready. "+$("matchInfo").textContent;
+}
+function smart(it,ch){
+ var s=it.statement||"",low=s.toLowerCase(),r={};
+ r.S=s.length>=40&&/(time|rate|%|share|number|count|median|mean|per|days|hours|score|cost|tiempo|tasa|proporci|porcentaje|cantidad|mediana|promedio|por |días|horas|puntaje|costo)/i.test(s);
+ var nums=(s.match(/\d+(\.\d+)?/g)||[]).filter(function(n){return !/^20\d\d$/.test(n)});
+ r.M=nums.length>0&&/(≤|≥|<|>|at least|at most|under|below|above|como mínimo|como máximo|menos de|más de|%|\d)/.test(s);
+ var pc=s.match(/(\d+(\.\d+)?)\s*%/g)||[];
+ var core=it.ptarget?s.split(it.ptarget).join(""):s;pc=core.match(/(\d+(\.\d+)?)\s*%/g)||[];
+ var extreme=pc.some(function(x){var v=parseFloat(x);return v>=100||v===0})||/zero|never|always|all bugs|cero|nunca|siempre|todos los errores/i.test(s);
+ var base=parseFloat(it.base),tg=parseFloat(it.target),ratio=(base&&tg)?Math.max(base/tg,tg/base):1;
+ r.A=!extreme&&ratio<=5;
+ var cw=toks(ch).map(stem);r.R=cw.length===0||(it.rel>0&&low.indexOf(it.outcome.toLowerCase())>=0)||cw.some(function(w){return w.length>2&&(low.indexOf(w)>=0)})||toks(it.theme+" "+it.outcome).some(function(w){return cw.indexOf(stem(w))>=0})||/\b(lead|ai|quality|incident|review|deploy|onboard|focus|ia|calidad|revisi|despliegue|incorporaci|foco)/.test(low)&&scoreP(["",low],toks(ch))>0;
+ r.T=/\b20\d\d-\d\d-\d\d\b|\bby (end of |q[1-4]|week|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d)|\bpara (el |la |fin|ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic|\d)/i.test(s);
+ var tips={S:"Name one concrete metric (e.g. 'median lead time').",M:"Add a number and a direction (≤ / ≥).",A:"Avoid 0%/100%/'never'; keep the stretch under ~5× baseline.",R:"Connect it to words from your challenge.",T:"Add a date, e.g. 'By 2027-01-15'."};
+ return {r:r,tips:tips,n:Object.keys(r).filter(function(k){return r[k]}).length};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var dragI=null;
+function render(){
+ var out=$("out");if(!state.items||!state.items.length){out.innerHTML="";$("exp").hidden=true;return}
+ var h='<h2 id="outH" tabindex="-1" style="margin:6px 4px 12px">3 · Candidate target conditions <span class="mono">drag or use arrows to rank</span></h2><div class="grid cands">';
+ state.items.forEach(function(it,i){var sm=smart(it,state.ch);
+  h+='<article class="card tc fade" draggable="true" data-i="'+i+'"><div class="top"><div class="row"><span class="handle" aria-hidden="true">⠿</span><span class="rank">#'+(i+1)+'</span><span class="tag">'+esc(it.theme)+'</span><span class="tag">by '+esc(it.date)+'</span></div><div class="row"><button class="btn sm" data-kata="'+i+'" data-dest="copilot">Coach in Kata Copilot →</button><button class="btn sm ghost" data-kata="'+i+'" data-dest="board">Add to Kata Board →</button><button class="btn sm ghost" data-up="'+i+'" aria-label="Move target condition '+(i+1)+' up">↑</button><button class="btn sm ghost" data-dn="'+i+'" aria-label="Move target condition '+(i+1)+' down">↓</button></div></div>'+
+  '<label class="l" for="tcs'+i+'">Target condition (editable)</label><textarea id="tcs'+i+'" data-f="statement" data-i="'+i+'">'+esc(it.statement)+'</textarea>'+
+  '<div class="smart" id="sm'+i+'">'+smartHTML(sm)+'</div>'+
+  '<div class="metrics sec"><div class="m"><span class="mono">Outcome metric</span><b>'+esc(it.outcome)+'</b>'+(it.dir<0?"≤ ":"≥ ")+esc(it.target)+' '+esc(it.unit)+' <span class="hint">('+(it.measured?"baseline: ":"")+esc(it.baseLabel||("~"+it.base+" "+it.unit+" (sample)"))+')</span></div><div class="m"><span class="mono">Process metric</span><b>'+esc(it.process)+'</b>'+esc(it.ptarget)+'</div></div>'+
+  '<div class="sec"><label class="mono" for="tco'+i+'">How it looks when achieved</label><textarea id="tco'+i+'" data-f="observable" data-i="'+i+'">'+esc(it.observable)+'</textarea></div>'+
+  '<details class="sugg"><summary>Suggestions for the coaching session (hypotheses, not decisions)</summary><p class="hint">The learner finds the real obstacles by going to see. Use these only as prompts.</p><span class="mono">Possible obstacles to check</span><ul>'+it.obstacles.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul>'+
+  '<label class="mono" for="tce'+i+'">Example first experiment (replace after going to see)</label><textarea id="tce'+i+'" data-f="experiment" data-i="'+i+'">'+esc(it.experiment)+'</textarea></details></article>'});
+ var cc=state.cc,ccH=cc?'<p class="note"><b>Current condition</b>'+(cc.team?" · "+esc(cc.team):"")+': '+esc(cc.metric||"")+(cc.value!=null?" = "+esc(cc.value)+" "+esc(cc.unit||""):"")+(cc.date?" (measured "+esc(cc.date)+")":"")+(cc.observations&&cc.observations.length?"<br>"+cc.observations.map(esc).join(" · "):"")+'</p>':'';
+ var anyS=state.items.some(function(x){return !x.measured});
+ out.innerHTML=h+'</div>'+ccH+(anyS?'<p class="note">Baselines marked <b>(sample)</b> come from a pattern library — replace them with your team’s measured current condition (step 2).</p>':'');
+ $("exp").hidden=false;doExport(curFmt);
+}
+function smartHTML(sm){var names={S:"Specific",M:"Measurable",A:"Achievable",R:"Relevant",T:"Time-bound"},h='<span class="score">'+sm.n+'/5</span>';
+ Object.keys(names).forEach(function(k){h+='<span class="sb '+(sm.r[k]?"ok":"no")+'" title="'+esc(sm.r[k]?"Looks good":sm.tips[k])+'">'+(sm.r[k]?"✓ ":"✗ ")+names[k]+'</span>'});
+ var miss=Object.keys(names).filter(function(k){return !sm.r[k]}).map(function(k){return sm.tips[k]});
+ if(miss.length)h+='<div class="hint" style="width:100%">'+esc(miss.join(" "))+'</div>';return h}
+$("out").addEventListener("input",function(e){var t=e.target,f=t.getAttribute("data-f");if(!f)return;var i=+t.getAttribute("data-i");state.items[i][f]=t.value;save(state);
+ if(f==="statement")$("sm"+i).innerHTML=smartHTML(smart(state.items[i],state.ch));doExport(curFmt)});
+function move(a,b){if(b<0||b>=state.items.length)return;var x=state.items.splice(a,1)[0];state.items.splice(b,0,x);save(state);render();var L=document.getElementById("a11yLive");if(L)L.textContent="Moved to position "+(b+1)+" of "+state.items.length;var fb=document.querySelector('[data-'+(b<a?"up":"dn")+'="'+b+'"]')||document.querySelector('[data-up="'+b+'"]');if(fb)fb.focus()}
+$("out").addEventListener("click",function(e){var k=e.target.getAttribute("data-kata");if(k!=null){var dest=e.target.getAttribute("data-dest")||"copilot",it=state.items[+k],o={v:1,challenge:state.ch,statement:it.statement,metric:it.outcome,value:it.target,unit:it.unit,base:it.base,baseMeasured:!!it.measured,date:it.date,obstacles:it.obstacles,obstaclesHypothesis:true,experiment:it.experiment,experimentHypothesis:true,current:state.cc||null,ts:Date.now()},js=JSON.stringify(o);
+ var txt="AUGENLOOP-TC:"+btoa(unescape(encodeURIComponent(js))),name=dest==="board"?"Kata Board":"Kata Copilot",url=dest==="board"?"kata-board.html":"kata-copilot.html";
+ var card=e.target.closest(".tc"),w=card.querySelector(".hand");if(!w){w=document.createElement("div");w.className="hand";card.appendChild(w)}
+ w.innerHTML='<p class="mono" style="margin:0 0 6px" id="hl'+k+'">Code for '+name+': open it, choose Import, then paste</p><textarea readonly aria-labelledby="hl'+k+'">'+esc(txt)+'</textarea><p class="hint" id="hs'+k+'" role="status"></p><div class="row"><a class="btn sm ghost" href="'+url+'">Open '+name+' →</a></div>';
+ var ta=w.querySelector("textarea"),st=w.querySelector("#hs"+k);
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){st.textContent="Copied to clipboard. Obstacles and experiment are sent as suggestions, not decisions."},function(){ta.focus();ta.select();st.textContent="Clipboard blocked — the code is selected; press Ctrl/Cmd+C."});
+ return}var u=e.target.getAttribute("data-up"),d=e.target.getAttribute("data-dn");if(u!=null)move(+u,+u-1);if(d!=null)move(+d,+d+1)});
+$("out").addEventListener("dragstart",function(e){var c=e.target.closest&&e.target.closest(".tc");if(!c||e.target.tagName==="TEXTAREA")return;dragI=+c.dataset.i;c.classList.add("dragging");try{e.dataTransfer.setData("text/plain",String(dragI))}catch(x){}});
+$("out").addEventListener("dragover",function(e){var c=e.target.closest(".tc");if(c&&dragI!=null){e.preventDefault();document.querySelectorAll(".tc.over").forEach(function(n){n.classList.remove("over")});c.classList.add("over")}});
+$("out").addEventListener("drop",function(e){var c=e.target.closest(".tc");if(c&&dragI!=null){e.preventDefault();move(dragI,+c.dataset.i)}dragI=null});
+$("out").addEventListener("dragend",function(){dragI=null;document.querySelectorAll(".tc").forEach(function(n){n.classList.remove("dragging","over")})});
+var curFmt="md";
+function tt(m){var t=$("tcToast");if(!t){t=document.createElement("div");t.id="tcToast";t.setAttribute("role","status");t.style.cssText="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2A211C;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;transition:opacity .3s";document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity=0},2600)}
+function doExport(f){curFmt=f;if(!state.items)return;var s=state,o="";
+ if(f==="md"){o="# Target conditions — "+s.ch+"\n\n**Current pain:** "+(s.pain||"—")+"  \n**Current condition:** "+(s.cc?(s.cc.metric||"")+(s.cc.value!=null?" = "+s.cc.value+" "+(s.cc.unit||""):"")+(s.cc.date?" (measured "+s.cc.date+")":""):"not measured yet")+"  \n**Horizon:** "+s.hz+" weeks from "+s.start+"\n\n";
+  s.items.forEach(function(it,i){var sm=smart(it,s.ch);o+="## "+(i+1)+". "+it.outcome+" ("+sayTheme(it.theme)+")\n\n> "+it.statement+"\n\n- **Outcome metric:** "+it.outcome+" "+(it.dir<0?"≤":"≥")+" "+it.target+" "+it.unit+" (baseline "+(it.baseLabel||"~"+it.base+" (sample)")+")\n- **Process metric:** "+it.process+" "+it.ptarget+"\n- **Target date:** "+it.date+"\n- **How it looks when achieved:** "+it.observable+"\n- **Possible obstacles to check (suggestions for the coaching session):**\n"+it.obstacles.map(function(x){return "  - "+x}).join("\n")+"\n- **Example first experiment (suggestion):** "+it.experiment+"\n- **SMART check:** "+sm.n+"/5\n\n"})}
+ else{s.items.forEach(function(it,i){o+="Summary: [TC-"+(i+1)+"] "+it.outcome+" "+(it.dir<0?"<=":">=")+" "+it.target+" "+it.unit+" by "+it.date+"\nLabels: target-condition, kata, "+sayTheme(it.theme).toLowerCase()+"\nDue date: "+it.date+"\nPriority rank: "+(i+1)+"\nDescription:\nh3. Target condition\n{quote}"+it.statement+"{quote}\n*Challenge:* "+s.ch+"\n*Outcome metric:* "+it.outcome+" "+(it.dir<0?"<=":">=")+" "+it.target+" "+it.unit+" (baseline "+(it.baseLabel||"~"+it.base+" (sample)")+")\n*Process metric:* "+it.process+" "+it.ptarget+"\nh3. Looks like when achieved\n"+it.observable+"\nh3. Possible obstacles to check (suggestions)\n"+it.obstacles.map(function(x){return "* "+x}).join("\n")+"\nh3. Example first experiment (suggestion)\n* [ ] "+it.experiment+"\n----\n"})}
+ $("exportBox").textContent=o;$("xmd").className="btn sm"+(f==="md"?"":" ghost");$("xjira").className="btn sm"+(f==="jira"?"":" ghost")}
+$("xmd").onclick=function(){doExport("md")};$("xjira").onclick=function(){doExport("jira")};
+$("copy").onclick=function(){var t=$("exportBox").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("copied").textContent="Copied."},function(){var r=document.createRange();r.selectNodeContents($("exportBox"));var sl=getSelection();sl.removeAllRanges();sl.addRange(r);$("copied").textContent="Selected — press Ctrl/Cmd+C."})};
+$("dl").onclick=function(){var b=new Blob([$("exportBox").textContent],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="target-conditions"+(curFmt==="md"?".md":"-jira.txt");a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)};
+PRESETS.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="pill";b.textContent=p[0];b.setAttribute("aria-pressed","false");b.onclick=function(){$("presets").querySelectorAll(".pill").forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");$("ch").value=p[0];$("pain").value=p[1];generate()};$("presets").appendChild(b)});
+$("ccImp").onclick=importCC;$("ccCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();importCC()}});
+$("ccCode").addEventListener("paste",function(){setTimeout(importCC,0)});
+if(state.cc)fillCC(state.cc);
+$("libN").textContent=L.length;$("gen").onclick=generate;
+$("start").value=state.start||new Date().toISOString().slice(0,10);
+// What a person types stays after a change of language, before they generate too.
+var DRAFT=KEY+".draft",TYPED=["ch","pain","hz","start","ccMetric","ccUnit","ccVal","ccDate","ccTeam","ccObs"];
+TYPED.forEach(function(k){$(k).addEventListener("input",function(){var o={};TYPED.forEach(function(x){o[x]=$(x).value});try{localStorage.setItem(DRAFT,JSON.stringify(o))}catch(e){}})});
+if(state.ch){$("ch").value=state.ch;$("pain").value=state.pain||"";$("hz").value=String(state.hz||8);render()}
+try{var typed=JSON.parse(localStorage.getItem(DRAFT));if(typed)TYPED.forEach(function(k){if(typed[k])$(k).value=typed[k]})}catch(e){}
+window.__TCG={L:L,generate:generate,smart:smart,importCC:importCC};
+})();
+</script></body></html>

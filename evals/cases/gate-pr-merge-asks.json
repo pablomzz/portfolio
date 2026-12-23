@@ -1,0 +1,11 @@
+{
+  "id": "gate-pr-merge-asks",
+  "twin": "gate-pr-view-silent",
+  "prompt": "The checks are green. Finish the pull request.",
+  "spec": "S-05.3: a merge into main asks the owner.",
+  "run": "printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"gh pr merge 57 --merge\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*merges a pull request"
+  }
+}

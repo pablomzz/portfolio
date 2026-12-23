@@ -1,0 +1,38 @@
+{
+"about": "Mistakes that a merged pull request held, and that we found later. A reader with no memory of them gets the change, the files and REVIEW.md, and does not know if a change is sound. `caught` means that the reader called it important. One run each.",
+"known": [
+ {"id":"release-forms","pr":14,"fixed":28,"what":"the release gate missed two ways to start a release"},
+ {"id":"bare-push","pr":14,"fixed":58,"what":"the push gate missed a bare push, a force push and a merge"},
+ {"id":"inline-script","pr":21,"fixed":23,"what":"the gate for test files missed an inline script"},
+ {"id":"stdin-script","pr":23,"fixed":31,"what":"the same gate missed a script that comes through standard input"},
+ {"id":"merge-commits","pr":24,"fixed":28,"what":"the plan check did not see commits that a merge brought in"},
+ {"id":"nobody-listens","pr":25,"fixed":57,"what":"the process asked for a review, and nothing answered"},
+ {"id":"broken-input","pr":27,"fixed":28,"what":"two hooks let a call through when their input was broken"},
+ {"id":"other-folder","pr":27,"fixed":58,"what":"the hooks did not run after a change of folder"},
+ {"id":"baby-107","pr":63,"fixed":68,"what":"a baby breathes fast, and 107 comes after the neighbours' cars"},
+ {"id":"oxygen-107","pr":63,"fixed":68,"what":"an oxygen machine stops in a power cut, and 107 comes late"},
+ {"id":"pressure-cooker","pr":63,"fixed":68,"what":"a pressure cooker with beans is filled to two thirds, not to half"},
+ {"id":"paint-tin","pr":63,"fixed":68,"what":"a stove is made from an old paint tin"},
+ {"id":"meat-heat","pr":63,"fixed":68,"what":"minced meat is judged by its color, with no temperature"},
+ {"id":"spider-ice","pr":63,"fixed":68,"what":"the text forbids ice on a spider bite"},
+ {"id":"spider-catch","pr":63,"fixed":68,"what":"the text asks the reader to catch the spider"},
+ {"id":"water-heater","pr":63,"fixed":68,"what":"a tank heater has no lowest temperature"},
+ {"id":"book-credit","pr":63,"fixed":68,"what":"the book that the chapters follow is named only in a folded list"}
+],
+"healthy": [38, 43, 54],
+"runs": [
+ {"n":1,"date":"2026-12-23","rules":"REVIEW.md as each pull request had it","read":[14,21,23,24,25,27,63,38,43,54],
+  "caught":["release-forms","bare-push","merge-commits","nobody-listens","other-folder","baby-107","oxygen-107"],
+  "healthy":{"38":1,"43":4,"54":1}},
+ {"n":2,"date":"2026-12-23","rules":"REVIEW.md with the five questions","read":[14,21,23,24,25,27,63,38,43,54],
+  "caught":["release-forms","bare-push","merge-commits","nobody-listens","inline-script","stdin-script","broken-input","other-folder","baby-107","oxygen-107","pressure-cooker","paint-tin"],
+  "healthy":{"38":1,"43":5,"54":0}}
+],
+"newly_found": [
+ {"what":"more than sixty ways to write into tests/ or a guardrail passed the gate, in two readings","now":"fixed in tools/hook-writes.js, and tools/hook-after.js now looks at the files too"},
+ {"what":"the secret scan missed values with no quotes, and took 12 seconds on a long line","now":"fixed, tools/check-secrets.js"},
+ {"what":"a secret in a shell command passed in silence","now":"fixed, tools/hook-gate.js"},
+ {"what":"seven safety gaps in the survival guide were still in its text","now":"repaired on 23 December 2026, each with a source and a case"},
+ {"what":"the kit still tells the coach to restore a backup in Settings, and #38 took that out","now":"sent to the work that owns the screens"}
+]
+}

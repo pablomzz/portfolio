@@ -1,0 +1,175 @@
+{
+ "on": true,
+ "name": "Paula",
+ "week": 12,
+ "part": 1,
+ "fin": 0,
+ "at": "2026-09-23",
+ "since": "2026-07-06",
+ "ws": "2026-09-21",
+ "pause": "",
+ "pzOn": "",
+ "ship": 3,
+ "users": 2,
+ "revs": 2,
+ "stuck": "Choosing the one piece week 12 is judged on: the triage agent or the flow report.",
+ "start": "",
+ "notes": {},
+ "asks": [
+  {
+   "id": "Amubjvpc0",
+   "kind": "review",
+   "text": "Read my week-12 one-pager as a skeptic would",
+   "to": "",
+   "w": "",
+   "at": 1790013600000,
+   "by": "",
+   "done": false
+  },
+  {
+   "id": "Amtssq5c0",
+   "kind": "teach",
+   "text": "Hear me teach back evals in ten minutes",
+   "to": "",
+   "w": "",
+   "at": 1788879600000,
+   "by": "",
+   "done": true
+  }
+ ],
+ "claims": [],
+ "posts": [
+  {
+   "id": "Fmr2577k0par",
+   "t": "reply",
+   "sp": "w0",
+   "ti": "",
+   "tx": "Same here. I sent IT the list on Monday of week 0 and had it by Thursday. Asking early was the whole trick.",
+   "to": "demo-john|Fmqgrqlc0jo",
+   "at": 1782914400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmrc7fc00pa",
+   "t": "thread",
+   "sp": "w1",
+   "ti": "How did you pick your four reviewers?",
+   "tx": "I have two engineers who say yes to everything and two who will be honest. Is it fine to lean on the honest two?",
+   "to": "",
+   "at": 1783522800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmrnmy5c0par",
+   "t": "reply",
+   "sp": "w2",
+   "ti": "",
+   "tx": "I dropped flow efficiency for work item age. Teams understood it at once and it needs no extra data.",
+   "to": "demo-john|Fmr27cdc0jo",
+   "at": 1784214000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmucolr40par",
+   "t": "reply",
+   "sp": "w4",
+   "ti": "",
+   "tx": "The plan says someone who is not you runs it. Post a run ask on the board: someone will take it within a day.",
+   "to": "demo-georgina|Fmubdg800ge",
+   "at": 1790082000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmshn71c0par",
+   "t": "reply",
+   "sp": "w5",
+   "ti": "",
+   "tx": "One job per agent. Mine does one thing: it labels incoming tickets and says why.",
+   "to": "demo-john|Fmrw7l9c0jo",
+   "at": 1786028400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmsq7u5c0pa",
+   "t": "thread",
+   "sp": "w6",
+   "ti": "Turning the agent into a skill a colleague can install",
+   "tx": "The install steps took longer to write than the skill. Any template people liked?",
+   "to": "",
+   "at": 1786546800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmucx6e80par",
+   "t": "reply",
+   "sp": "w8",
+   "ti": "",
+   "tx": "Thursday 15:00 works. I will show the week-12 piece so far.",
+   "to": "demo-ringo|Fmucsw2o0ri",
+   "at": 1790096400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtk831c0par",
+   "t": "reply",
+   "sp": "w9",
+   "ti": "",
+   "tx": "Mine caught a test that always passed. The audit is worth the hour.",
+   "to": "demo-john|Fmt07x400jo",
+   "at": 1788361200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtu86000pa",
+   "t": "thread",
+   "sp": "w10",
+   "ti": "The skeptic's review: the question that stung most",
+   "tx": "'Who used this last week without you asking?' I had no answer yet. What stung for you?",
+   "to": "",
+   "at": 1788966000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmu488yo0par",
+   "t": "reply",
+   "sp": "w11",
+   "ti": "",
+   "tx": "I cut the history. Nobody reading it needed my journey, only what runs now.",
+   "to": "demo-john|Fmtk831c0jo",
+   "at": 1789570800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmubdg800pa",
+   "t": "thread",
+   "sp": "w12",
+   "ti": "Week 12: which piece did you put forward?",
+   "tx": "Torn between the triage agent (used by two teams) and the flow report (used by one team, but every week).",
+   "to": "",
+   "at": 1790002800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmu1hnkw0par",
+   "t": "reply",
+   "sp": "wins",
+   "ti": "",
+   "tx": "That is the proof the plan asks for. Congratulations.",
+   "to": "demo-john|Fmu1dd9c0jo",
+   "at": 1789405200000,
+   "ed": 0,
+   "ans": false
+  }
+ ]
+}

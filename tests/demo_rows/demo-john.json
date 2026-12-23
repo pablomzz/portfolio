@@ -1,0 +1,185 @@
+{
+ "on": true,
+ "name": "John",
+ "week": 13,
+ "part": 1,
+ "fin": 1,
+ "at": "2026-09-23",
+ "since": "2026-06-22",
+ "ws": "2026-09-21",
+ "pause": "",
+ "pzOn": "",
+ "ship": 4,
+ "users": 3,
+ "revs": 2,
+ "stuck": "",
+ "start": "",
+ "notes": {
+  "1": "Week 0 takes longer than you think on a locked-down laptop. Ask IT for the tools in week 0, not week 1, and push one tiny commit before Monday."
+ },
+ "asks": [],
+ "claims": [
+  {
+   "o": "demo-ringo",
+   "a": "Amubflds0",
+   "at": 1790020800000,
+   "d": false
+  }
+ ],
+ "posts": [
+  {
+   "id": "Fmqgrqlc0jo",
+   "t": "thread",
+   "sp": "w0",
+   "ti": "Week 0 on a locked-down work laptop",
+   "tx": "IT blocks installs here. I did Week 0 on a personal machine with public data only and asked IT for the tools in parallel. Did anyone get them approved at work?",
+   "to": "",
+   "at": 1781622000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmrcfzz40jor",
+   "t": "reply",
+   "sp": "w1",
+   "ti": "",
+   "tx": "Lean on the honest ones for the reviews that count. Name the other two for small things so they stay involved.",
+   "to": "demo-paula|Fmrc7fc00pa",
+   "at": 1783537200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmr27cdc0jo",
+   "t": "thread",
+   "sp": "w2",
+   "ti": "First numbers: which four flow metrics did you start with?",
+   "tx": "I went with cycle time, throughput, WIP and flow efficiency. Flow efficiency needs data nobody has. Worth keeping?",
+   "to": "",
+   "at": 1782918000000,
+   "ed": 0,
+   "ans": true
+  },
+  {
+   "id": "Fmt0eclc0jor",
+   "t": "reply",
+   "sp": "w3",
+   "ti": "",
+   "tx": "A secrets manager, and the repo only reads a variable name. My reviewer checked the history for leaks too.",
+   "to": "demo-ringo|Fmt07x400ri",
+   "at": 1787162400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmrw7l9c0jo",
+   "t": "thread",
+   "sp": "w5",
+   "ti": "Agent design: how small is small enough?",
+   "tx": "My first agent wanted to do release notes, triage and on-call summaries. I cut it to triage only. Did you cut yours the same way?",
+   "to": "",
+   "at": 1784732400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmsqijy80jor",
+   "t": "reply",
+   "sp": "w6",
+   "ti": "",
+   "tx": "Three lines: what it does, one command to install, one example prompt. Anything longer, nobody reads.",
+   "to": "demo-paula|Fmsq7u5c0pa",
+   "at": 1786564800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmu4gtls0jor",
+   "t": "reply",
+   "sp": "w7",
+   "ti": "",
+   "tx": "Both, in my case. Give the agent read access to that space only, and test it with a user who is not an admin.",
+   "to": "demo-ringo|Fmu488yo0ri",
+   "at": 1789585200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmt07x400jo",
+   "t": "thread",
+   "sp": "w9",
+   "ti": "Gate it: what did your gate audit catch?",
+   "tx": "Mine found that nothing stopped an agent from merging its own change. One branch rule fixed it.",
+   "to": "",
+   "at": 1787151600000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtuelhc0jor",
+   "t": "reply",
+   "sp": "w10",
+   "ti": "",
+   "tx": "'What would you stop doing if this worked?' I still think about it.",
+   "to": "demo-paula|Fmtu86000pa",
+   "at": 1788976800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtk831c0jo",
+   "t": "thread",
+   "sp": "w11",
+   "ti": "Writing the case on one page",
+   "tx": "Headline, the evidence with links, who used it, what it cost in hours, and the next step. What did you cut?",
+   "to": "",
+   "at": 1788361200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmucqqww0jor",
+   "t": "reply",
+   "sp": "w12",
+   "ti": "",
+   "tx": "The one somebody uses without you. For me that was the snapshot: it kept running when I was away.",
+   "to": "demo-paula|Fmubdg800pa",
+   "at": 1790085600000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtrluxs0jor",
+   "t": "reply",
+   "sp": "general",
+   "ti": "",
+   "tx": "Two fixed blocks on Tuesday and Thursday mornings, in the calendar as meetings with myself. Monday to Friday only.",
+   "to": "demo-georgina|Fmtrdaao0ge",
+   "at": 1788807600000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmshtmio0jor",
+   "t": "reply",
+   "sp": "tools",
+   "ti": "",
+   "tx": "WSL, and the repo lives inside it, not on the Windows drive. Everything got faster.",
+   "to": "demo-ringo|Fmshn71c0ri",
+   "at": 1786039200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmu1dd9c0jo",
+   "t": "thread",
+   "sp": "wins",
+   "ti": "Part 1 done: two teams run the snapshot without me",
+   "tx": "Last week both teams ran it while I was on leave. That was the whole point of the twelve weeks.",
+   "to": "",
+   "at": 1789398000000,
+   "ed": 0,
+   "ans": false
+  }
+ ]
+}

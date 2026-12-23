@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Upskilling Budget Case Builder · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
+--fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.55;font-size:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 8px}
+.logo{display:inline-flex;align-items:baseline;font-family:var(--fd);font-weight:600;letter-spacing:-.02em;font-size:1.3rem;line-height:1;text-decoration:none;color:var(--text)}
+.logo .lp{color:var(--tc);font-style:italic}
+.eye{display:inline-block;width:.74em;height:.56em;margin:0 .02em;position:relative;border:.08em solid var(--text);border-radius:50%;overflow:hidden;background:#fff}
+.pupil{position:absolute;width:.32em;height:.32em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8a5a3c,#3b2418 70%);left:50%;top:50%;transform:translate(-50%,-50%)}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.08;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em,h2 em{color:var(--tc);font-weight:500}
+h2{font-family:var(--fd);font-weight:600;font-size:1.4rem;margin-bottom:10px}
+h3{font-family:var(--fd);font-weight:600;font-size:1.08rem;margin:14px 0 6px}
+.lead{color:var(--muted);max-width:680px}
+.pill{display:inline-block;font-family:var(--fb);font-size:.75rem;padding:4px 10px;border-radius:999px;background:var(--alt);color:var(--muted);border:1px solid var(--line)}
+.pill.sample{background:var(--honey);color:#2A211C;border-color:#885E1D}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin:18px 0}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+@media(min-width:960px){.grid{grid-template-columns:400px 1fr;align-items:start}.sticky{position:sticky;top:12px}}
+.f{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.f .lab{grid-column:1/2;display:flex;align-items:center;gap:4px;flex-wrap:wrap;position:relative}
+.f label{font-size:.9rem}
+.f input,.f select{grid-column:1/2;width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+.f input[aria-invalid=true]{border-color:var(--tc);background:#FDF1EC}
+.f .err{grid-column:1/3;font-size:.8rem;color:var(--tc);font-weight:500}
+.f .err:empty{display:none}
+.f .hint{grid-column:1/3;font-size:.78rem;color:var(--muted)}
+.f.chk{grid-template-columns:auto 1fr}
+.f.chk label{grid-column:2/3}
+.f.chk input{grid-column:1/2;width:auto}
+.tag{grid-column:2/3;grid-row:1/3;font-family:var(--fb);font-size:.75rem;border-radius:999px;padding:6px 10px;border:1px solid;cursor:pointer;background:#fff;min-width:84px;min-height:32px}
+.tag[data-v=measured]{color:var(--sage);border-color:var(--sage);background:#EEF3EE}
+.tag[data-v=assumed]{color:#885E1D;border-color:#885E1D;background:#FBF1DF}
+.tipw{position:relative;display:inline-block}
+.tip{display:inline-grid;place-items:center;width:24px;height:24px;min-height:24px!important;padding:0;border-radius:50%;background:var(--alt);border:1px solid var(--line);font-size:.75rem;font-family:var(--fb);color:var(--muted);cursor:help;vertical-align:middle}
+.tipt{display:none;position:absolute;left:0;top:130%;width:240px;max-width:72vw;background:var(--text);color:#fff;font-family:var(--fb);font-size:.78rem;line-height:1.4;padding:8px 10px;border-radius:10px;z-index:9;text-align:left;text-transform:none;letter-spacing:0;font-weight:400}
+.tipw:hover .tipt,.tip:focus+.tipt,.tip[aria-expanded=true]+.tipt{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{font:inherit;font-size:.88rem;padding:9px 14px;border-radius:999px;border:1px solid var(--tc);background:var(--tc);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--tc)}
+.slide{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:22px}
+@media(max-width:480px){.slide{padding:16px}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--alt);border-radius:18px;padding:12px;min-width:0}
+.kpi b{display:block;font-family:var(--fd);font-size:1.45rem;line-height:1.15;overflow-wrap:anywhere}
+.kpi span+span,.kpi b+span{font-family:var(--fb)!important;font-size:.78rem!important}
+.kpi span{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.two{display:grid;gap:14px}
+.two>*{min-width:0}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+ul.clean{padding-left:18px;font-size:.92rem}
+ul.clean li{margin:4px 0}
+.small{font-size:.82rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;color:var(--muted);font-weight:500}
+.m{font-family:var(--fb);font-size:.75rem;padding:1px 6px;border-radius:99px;margin-left:4px}
+.m.measured{background:#EEF3EE;color:var(--sage)}.m.assumed{background:#FBF1DF;color:#885E1D}
+svg[role=img]{max-width:620px;display:block}
+svg text{font-family:'DM Sans',sans-serif}
+.tsvg{display:block}.tlist{display:none}
+@media(max-width:560px){.tsvg{display:none}.tlist{display:block}}
+.tl-row{margin:10px 0}
+.tl-row .tl-h{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.88rem}
+.tl-bar{position:relative;height:18px;background:var(--alt);border-radius:6px;margin-top:4px}
+.tl-bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+.tl-bar .lo{background:#A84928}.tl-bar .hi{background:#506D55}
+.tl-bar .base{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.tl-n{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.banner{background:#FBF1DF;border:1px solid var(--honey);border-radius:16px;padding:10px 14px;font-size:.88rem;margin-top:12px}
+details.imp{margin-top:12px;font-size:.9rem}
+details.imp summary{cursor:pointer;font-weight:500;padding:6px 0}
+details.imp textarea{width:100%;font:12px var(--fm);padding:8px;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:.9rem}
+.topbar select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+.errsum{background:#FDF1EC;border:1px solid var(--tc);color:#7E2F14;border-radius:14px;padding:8px 12px;font-size:.88rem;margin:10px 0}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}header,.inputs,.btns,footer,.noprint{display:none!important}.grid{display:block}.slide{box-shadow:none;border:none;padding:0}.card{box-shadow:none}.tip,.tipt{display:none!important}.tsvg{display:block!important}.tlist{display:none!important}@page{size:landscape;margin:12mm}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button:not(.tip),select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>AI Upskilling <em>Budget Case</em> Builder</h1>
+ <p class="say">A fair case for the money, with every guess marked.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Turn your AI learning program into a one-slide business case a CFO can say yes to — with honest ranges, a payback month, and every number marked as measured or assumed. This is the detailed cost model behind the CFO boxes in the other AugenLoop tools.</p></details>
+</header>
+<main id="main">
+<div class="first"><div class="banner noprint" id="sampleBanner"><span class="pill sample">sample</span> Loaded with a <b>sample program</b> (fictional numbers). Replace them with yours. <button class="btn ghost" id="resetBtn" type="button" style="padding:4px 12px;margin-left:6px">Reload sample</button></div>
+ <div class="topbar noprint"><label for="cur">Currency</label><select id="cur"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="ARS">ARS $</option><option value="MXN">MXN $</option><option value="COP">COP $</option><option value="BRL">BRL R$</option></select><span class="small">Changes the label only — enter all amounts in this currency. Decimals: "," or "." both work.</span></div></div>
+
+<div class="grid">
+ <div class="card inputs">
+  <h2>Your program</h2>
+  <p class="small">Click a tag to switch a number between <span class="m measured">measured</span> (you have data) and <span class="m assumed">assumed</span> (a best guess to validate).</p>
+  <details class="imp" id="impBox"><summary>Prefill from another AugenLoop tool (paste a code)</summary>
+   <p class="small">Paste an <b>AUGENLOOP-IDX:</b> code from the AI Adoption Index or the AI-Native Skilling Planner. It sets the starting levels (and people, hours and cost, if the code carries them).</p>
+   <label for="impTxt" class="sr-only">Handoff code</label>
+   <textarea id="impTxt" rows="2" placeholder="AUGENLOOP-IDX:…"></textarea>
+   <div class="btns" style="margin-top:6px;align-items:center"><button class="btn" type="button" id="impBtn">Apply code</button><span class="small" id="impMsg" role="status"></span></div>
+  </details>
+  <div id="fields"></div>
+  <h3>Licences</h3>
+  <div id="licopts"></div>
+  <h3>Current AI Adoption Index level</h3>
+  <p class="small">Where the group is today on the 5-step ladder: Curious, Assisted, Fluent, Building, Native. Lower starting levels leave more room to gain.</p>
+  <div id="levels"></div>
+  <h3>Model assumptions</h3>
+  <p class="small">Fixed constants the maths uses. They are printed in every export so Finance can check them.</p>
+  <div id="assump"></div>
+ </div>
+
+ <div class="sticky">
+  <div class="slide" id="slide"></div>
+  <p id="a11yLive" class="sr-only" aria-live="polite"></p>
+  <div class="btns noprint">
+   <button class="prints btn" type="button" onclick="window.print()">Print slide</button>
+   <a class="btn ghost" id="mdLink" download="ai-upskilling-business-case.md" href="#">Export Markdown</a>
+   <a class="btn ghost" id="csvLink" download="ai-upskilling-assumptions.csv" href="#">Export assumptions (CSV)</a>
+  </div>
+ </div>
+</div>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser.</footer>
+</div>
+
+<script>
+(function(){
+var KEY='augenloop.budgetcase.v1';
+var LEVELS=['Curious','Assisted','Fluent','Building','Native'];
+var LAYERS=[['tool','AI tool fluency'],['build','Building with AI'],['mind','Mindset & judgment'],['meas','Measurement readiness']];
+var CURS={USD:'en-US',EUR:'de-DE',ARS:'es-AR',MXN:'es-MX',COP:'es-CO',BRL:'pt-BR'};
+var F=[
+ {k:'name',l:'Program name',t:'text',tip:'What you call the program internally.'},
+ {k:'head',l:'People in the program',u:'people',min:1,int:1,tip:'How many people will take part.'},
+ {k:'hours',l:'Learning hours per person',u:'h',min:0,tip:'Time each person spends in training, workshops and practice. This time has a cost because they are not doing their usual work.'},
+ {k:'facil',l:'Facilitators & coaching (one-off)',u:'cur',min:0,tip:'Trainers, coaches or internal champions — total cost for the program.'},
+ {k:'content',l:'Content & platform (one-off)',u:'cur',min:0,tip:'Courses, labs, learning platform seats — total cost.'},
+ {k:'lic',l:'AI tool licence per person / month',u:'cur',min:0,tip:'Monthly cost of the AI tools (e.g. coding assistant) per licensed person. See the licence options below.'},
+ {k:'rate',l:'Loaded hourly cost per person',u:'cur/h',min:0,hint:'Salary + benefits + overhead ÷ working hours. Finance usually has it.',tip:'Salary plus benefits and overhead, divided by working hours.'},
+ {k:'pLo',l:'Time saved — conservative',u:'%',min:0,max:100,tip:'Share of working time freed up per active user in a cautious scenario. Must not be higher than the expected case.'},
+ {k:'pHi',l:'Time saved — expected',u:'%',min:0,max:100,tip:'Share of working time freed up per active user in the scenario you actually expect.'},
+ {k:'adopt',l:'Adoption rate',u:'%',min:0,max:100,tip:'Share of participants who end up using AI regularly in their work after the program.'},
+ {k:'ramp',l:'Ramp-up months',u:'mo',min:0,max:36,tip:'Months until people reach the full benefit. Benefit grows in a straight line until then.'},
+ {k:'horizon',l:'Horizon',u:'mo',min:1,max:36,int:1,tip:'Period the case covers. 12 months is what most CFOs expect.'}
+];
+var A=[
+ {k:'hrsMonth',l:'Productive hours per person / month',u:'h',min:1,max:250,tip:'Hours a person actually works in a month, after holidays and meetings. 140 is a common planning figure.'},
+ {k:'weeksYear',l:'Working weeks per year',u:'wk',min:1,max:52,tip:'Used to show the saving as hours per week. 44 allows for holidays and leave.'},
+ {k:'real',l:'Realisation factor',u:'%',min:0,max:100,tip:'Share of freed time that turns into useful work. Self-reported savings run high, so 60–80% is a common discount.'},
+ {k:'hrMin',l:'Headroom at "all Native"',u:'×',min:0,max:2,tip:'Benefit multiplier when the group already starts at the top of the ladder.'},
+ {k:'hrMax',l:'Headroom at "all Curious"',u:'×',min:0,max:2,tip:'Benefit multiplier when the group starts at the bottom of the ladder. Must be at least the "all Native" value.'}
+];
+var SAMPLE={name:'Sample: AI-native engineering, wave 1',head:120,hours:24,facil:45000,content:30000,lic:39,rate:85,pLo:3,pHi:7,adopt:65,ramp:4,horizon:12,
+ hrsMonth:140,weeksYear:44,real:80,hrMin:0.6,hrMax:1.0,licScope:'adopters',licPaid:false,cur:'USD',
+ lv:{tool:1,build:0,mind:1,meas:0},
+ tag:{name:'measured',head:'measured',hours:'assumed',facil:'measured',content:'measured',lic:'measured',rate:'measured',pLo:'assumed',pHi:'assumed',adopt:'assumed',ramp:'assumed',horizon:'measured'},sample:true};
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.tag)S=JSON.parse(JSON.stringify(SAMPLE));
+['hrsMonth','weeksYear','real','hrMin','hrMax','licScope','licPaid','cur'].forEach(function(k){if(S[k]===undefined)S[k]=SAMPLE[k]});
+if(!CURS[S.cur])S.cur='USD';
+var ERR={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// The units and the two kinds of number, as a person reads them.
+var READ={people:' people',mo:' months',wk:' weeks',measured:' measured',assumed:' assumed'};
+function read(w){return (READ[w]||w).trim()}
+function unit(u){if(!u)return'';return read(u).replace('cur',S.cur)}
+function tipH(id,label,text){return '<span class="tipw"><button type="button" class="tip" aria-label="About '+esc(label)+'" aria-describedby="'+id+'" aria-expanded="false">?</button><span role="tooltip" id="'+id+'" class="tipt">'+esc(text)+'</span></span>'}
+// 12.345 gets a zero more, so that parseNum does not read it as thousands.
+function numStr(v){return String(v).replace(/(\.\d{3})$/,'$10')}
+function fieldH(f,withTag){
+ var isTxt=f.t==='text';
+ return '<div class="f"><div class="lab"><label for="i_'+f.k+'">'+f.l+(f.u?' <span class="small u" data-u="'+f.u+'">('+esc(unit(f.u))+')</span>':'')+'</label>'+tipH('t_'+f.k,f.l,f.tip)+'</div>'+
+  (withTag?'<button class="tag" type="button" data-k="'+f.k+'" data-v="'+S.tag[f.k]+'" aria-pressed="'+(S.tag[f.k]==='measured')+'" aria-label="'+esc(f.l)+': '+read(S.tag[f.k])+'. Press to mark as '+read(S.tag[f.k]==='measured'?'assumed':'measured')+'">'+S.tag[f.k]+'</button>':'')+
+  '<input id="i_'+f.k+'" data-k="'+f.k+'" type="text"'+(isTxt?'':' inputmode="decimal" autocomplete="off"')+' aria-describedby="e_'+f.k+(f.hint?' h_'+f.k:'')+'" value="'+esc(isTxt?S[f.k]:numStr(S[f.k]))+'">'+
+  (f.hint?'<span class="hint" id="h_'+f.k+'">'+esc(f.hint)+'</span>':'')+
+  '<span class="err" id="e_'+f.k+'" aria-live="polite"></span></div>';
+}
+function renderFields(){
+ $('fields').innerHTML=F.map(function(f){return fieldH(f,true)}).join('');
+ $('assump').innerHTML=A.map(function(f){return fieldH(f,false)}).join('');
+ $('licopts').innerHTML='<div class="f"><div class="lab"><label for="licScope">Who needs a licence</label>'+tipH('t_licScope','licence scope','Licences for everyone in the program, or only for the people expected to adopt (adoption rate × people).')+'</div>'+
+  '<select id="licScope"><option value="adopters"'+(S.licScope==='adopters'?' selected':'')+'>Only expected adopters</option><option value="all"'+(S.licScope==='all'?' selected':'')+'>Everyone in the program</option></select></div>'+
+  '<div class="f chk"><input type="checkbox" id="licPaid"'+(S.licPaid?' checked':'')+'><label for="licPaid">Licences are already paid (existing budget) — leave them out of this case</label></div>';
+ var lh='';
+ LAYERS.forEach(function(L){
+  lh+='<div class="f"><label for="lv_'+L[0]+'">'+L[1]+'</label><select id="lv_'+L[0]+'" data-l="'+L[0]+'">'+
+   LEVELS.map(function(n,i){return '<option value="'+i+'"'+(S.lv[L[0]]==i?' selected':'')+'>'+(i+1)+' · '+n+'</option>'}).join('')+'</select></div>';
+ });
+ $('levels').innerHTML=lh;
+ $('cur').value=S.cur;
+ validateAll();
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'');if(s==='')return NaN;
+ // accept 1.234,5 / 1,234.5 / 12,5 / 12.5. One mark before three digits means thousands: 45.000 and 45,000 are the same.
+ if(s.indexOf(',')>-1&&s.indexOf('.')>-1){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}
+ else if(s.indexOf(',')>-1){var p=s.split(',');s=(p.length===2&&p[1].length!==3)?p[0]+'.'+p[1]:(p.length===2&&p[0]==='0')?p[0]+'.'+p[1]:p.join('')}
+ else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ if(!/^-?\d*\.?\d+$/.test(s))return NaN;return parseFloat(s)}
+function defOf(k){return F.concat(A).filter(function(f){return f.k===k})[0]}
+function check(f,v){
+ if(isNaN(v))return 'Enter a number, such as 12.5 or 45,000. A point or a comma before three digits means thousands.';
+ if(f.min!==undefined&&v<f.min)return f.min===1?'Must be at least 1.':'Cannot be negative.';
+ if(f.max!==undefined&&v>f.max)return 'Must be '+f.max+' or less.';
+ if(f.int&&Math.round(v)!==v)return 'Use a whole number.';
+ return '';
+}
+function cross(){
+ var e={};
+ if(S.pLo>S.pHi)e.pLo='Conservative must not be higher than expected ('+S.pHi+'%).';
+ if(S.hrMin>S.hrMax)e.hrMin='Must not be higher than the "all Curious" value ('+S.hrMax+').';
+ return e;
+}
+function showErr(){
+ var cr=cross();
+ F.concat(A).forEach(function(f){if(f.t==='text')return;var m=ERR[f.k]||cr[f.k]||'',el=$('e_'+f.k),inp=$('i_'+f.k);if(!el)return;el.textContent=m;inp.setAttribute('aria-invalid',m?'true':'false')});
+ return Object.keys(ERR).filter(function(k){return ERR[k]}).length+Object.keys(cr).length;
+}
+function validateAll(){F.concat(A).forEach(function(f){if(f.t==='text')return;var inp=$('i_'+f.k);if(!inp)return;var v=parseNum(inp.value);ERR[f.k]=check(f,v)});return showErr()}
+document.addEventListener('input',function(e){
+ var k=e.target.dataset.k,l=e.target.dataset.l,id=e.target.id;
+ if(k){var f=defOf(k);
+  if(f.t==='text'){S[k]=e.target.value}
+  else{var v=parseNum(e.target.value),m=check(f,v);ERR[k]=m;if(!m)S[k]=v}
+  S.sample=false;showErr();
+ }
+ else if(l){S.lv[l]=+e.target.value;S.sample=false}
+ else if(id==='licScope'){S.licScope=e.target.value;S.sample=false}
+ else if(id==='licPaid'){S.licPaid=e.target.checked;S.sample=false}
+ else if(id==='cur'){S.cur=e.target.value;document.querySelectorAll('.u').forEach(function(u){u.textContent='('+unit(u.dataset.u)+')'})}
+ else return;
+ save();calc();
+});
+document.addEventListener('change',function(e){if(e.target.id==='licPaid'){S.licPaid=e.target.checked;S.sample=false;save();calc()}});
+document.addEventListener('click',function(e){
+ var tp=e.target.closest('.tip');
+ if(tp){var x=tp.getAttribute('aria-expanded')==='true';document.querySelectorAll('.tip[aria-expanded=true]').forEach(function(b){b.setAttribute('aria-expanded','false')});tp.setAttribute('aria-expanded',x?'false':'true');return}
+ var t=e.target.closest('.tag');if(!t)return;
+ var f=defOf(t.dataset.k);
+ var v=S.tag[t.dataset.k]==='measured'?'assumed':'measured';S.tag[t.dataset.k]=v;t.dataset.v=v;t.textContent=v;t.setAttribute('aria-pressed',v==='measured');
+ t.setAttribute('aria-label',f.l+': '+read(v)+'. Press to mark as '+read(v==='measured'?'assumed':'measured'));save();calc();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tip[aria-expanded=true]').forEach(function(b){b.setAttribute('aria-expanded','false')})});
+$('resetBtn').onclick=function(){var c=S.cur;S=JSON.parse(JSON.stringify(SAMPLE));S.cur=c;ERR={};save();renderFields();calc()};
+
+/* ---------- handoff import ---------- */
+function dec(b){return decodeURIComponent(escape(atob(b)))}
+$('impBtn').onclick=function(){
+ var t=$('impTxt').value.trim(),m=t.match(/AUGENLOOP-IDX:([A-Za-z0-9+/=]+)/);
+ try{if(!m)throw 0;var d=JSON.parse(dec(m[1]));if(!d||!d.lv)throw 0;var got=[];
+  ['tool','build','mind','meas'].forEach(function(k){var v=+d.lv[k];if(d.lv[k]!=null&&v>=0&&v<=4){S.lv[k]=Math.round(v);got.push(k)}});
+  if(+d.head>=1){S.head=Math.round(+d.head);got.push('people')}
+  if(+d.hours>=0&&d.hours!=null){S.hours=+d.hours;got.push('learning hours')}
+  if(+d.rate>0){S.rate=+d.rate;got.push('hourly cost')}
+  if(d.cur&&CURS[d.cur]){S.cur=d.cur;got.push('currency')}
+  if(+d.adopt>=0&&+d.adopt<=100&&d.adopt!=null){S.adopt=+d.adopt;got.push('adoption')}
+  if(+d.real>=0&&+d.real<=100&&d.real!=null){S.real=+d.real;got.push('realisation')}
+  S.sample=false;ERR={};save();renderFields();calc();
+  $('impMsg').textContent='Applied: '+got.join(', ')+(d.sample?' (from SAMPLE data)':'')+'. Check every number before you present it.';$('impTxt').value='';
+ }catch(e){$('impMsg').textContent='That doesn\'t look like a valid code. It should start with AUGENLOOP-IDX:'}
+};
+
+/* ---------- model ---------- */
+function headroom(p){var a=0;LAYERS.forEach(function(L){a+=p.lv[L[0]]});a/=LAYERS.length;return p.hrMin+(p.hrMax-p.hrMin)*(4-a)/4}
+function licensed(p){return p.licPaid?0:(p.licScope==='all'?p.head:p.head*p.adopt/100)}
+function model(p,pct){
+ var H=Math.max(1,Math.round(p.horizon)),n=p.head;
+ var upfront=n*p.hours*p.rate+p.facil+p.content;
+ var licM=licensed(p)*p.lic;
+ var full=n*(p.adopt/100)*(pct/100)*p.hrsMonth*p.rate*headroom(p)*(p.real/100);
+ var cumC=upfront,cumV=0,pay=null,series=[];
+ for(var m=1;m<=H;m++){
+  var r=p.ramp>0?Math.min(1,m/p.ramp):1;
+  cumC+=licM;cumV+=full*r;
+  if(pay===null&&cumV>=cumC)pay=m;
+  series.push({m:m,c:cumC,v:cumV});
+ }
+ return{invest:cumC,upfront:upfront,lic:licM*H,value:cumV,net:cumV-cumC,roi:cumC?cumV/cumC:0,pay:pay,series:series,timeCost:n*p.hours*p.rate,runRate:full*12-licM*12};
+}
+function money(x){
+ var loc=CURS[S.cur]||'en-US';
+ try{return new Intl.NumberFormat(loc,{style:'currency',currency:S.cur,notation:Math.abs(x)>=1e4?'compact':'standard',maximumFractionDigits:Math.abs(x)>=1e4?(Math.abs(x)>=1e6?2:0):0}).format(x)}
+ catch(e){return S.cur+' '+Math.round(x)}
+}
+function tg(k){return '<span class="m '+S.tag[k]+'">'+S.tag[k]+'</span>'}
+
+var DRIVERS=[['pHi','Time saved per active user',['pLo','pHi']],['adopt','Adoption rate'],['real','Realisation factor'],['ramp','Ramp-up months'],['rate','Loaded hourly cost'],['lic','AI licence cost'],['hours','Learning hours'],['head','People in program']];
+function tagOf(d){if(d[2])return d[2].map(function(k){return read(S.tag[k])}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / ');return S.tag[d[0]]?read(S.tag[d[0]]):'assumption'}
+function tornado(){
+ var base=model(S,S.pHi).net,res=[];
+ DRIVERS.forEach(function(d){
+  var lo=JSON.parse(JSON.stringify(S)),hi=JSON.parse(JSON.stringify(S));
+  lo[d[0]]=S[d[0]]*0.7;hi[d[0]]=S[d[0]]*1.3;
+  if(d[0]==='adopt'||d[0]==='real'){hi[d[0]]=Math.min(100,hi[d[0]])}
+  var a=model(lo,lo.pHi).net,b=model(hi,hi.pHi).net;
+  res.push({k:d[0],n:d[1],t:tagOf(d),lo:Math.min(a,b),hi:Math.max(a,b),sw:Math.abs(b-a)});
+ });
+ res=res.filter(function(r){return r.sw>0});
+ res.sort(function(x,y){return y.sw-x.sw});
+ return{base:base,top:res.slice(0,3)};
+}
+function range(t){var mn=t.base,mx=t.base;t.top.forEach(function(r){mn=Math.min(mn,r.lo);mx=Math.max(mx,r.hi)});var pad=(mx-mn)*0.08||1;return[mn-pad,mx+pad]}
+function tornadoSVG(t){
+ var W=460,rowH=50,top=26,lab=140,H=top+rowH*Math.max(1,t.top.length)+28;
+ var rg=range(t),mn=rg[0],mx=rg[1];
+ var x=function(v){return lab+(v-mn)/(mx-mn)*(W-lab-16)};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Sensitivity chart: '+esc(t.top.map(function(r){return r.n+' '+money(r.lo)+' to '+money(r.hi)}).join('; '))+'">';
+ s+='<text x="'+Math.min(W-90,Math.max(90,x(t.base)))+'" y="14" text-anchor="middle" font-size="11" fill="#6E5F55">Expected net value '+money(t.base)+'</text>';
+ t.top.forEach(function(r,i){
+  var y=top+i*rowH+8;
+  s+='<text x="0" y="'+(y+15)+'" font-size="12" fill="#2A211C">'+esc(r.n.replace(' per active user',''))+'</text>';
+  s+='<text x="0" y="'+(y+29)+'" font-size="10" fill="#6E5F55">±30% · '+esc(r.t)+'</text>';
+  s+='<rect x="'+x(r.lo)+'" y="'+y+'" width="'+Math.max(1,x(t.base)-x(r.lo))+'" height="24" rx="6" fill="#A84928"/>';
+  s+='<rect x="'+x(t.base)+'" y="'+y+'" width="'+Math.max(1,x(r.hi)-x(t.base))+'" height="24" rx="6" fill="#506D55"/>';
+  s+='<text x="'+(x(r.lo)-4)+'" y="'+(y+16)+'" font-size="10.5" text-anchor="end" fill="#2A211C">'+(x(r.lo)<lab+50?'':money(r.lo))+'</text>';
+  if(x(r.lo)<lab+50)s+='<text x="'+(x(r.lo)+4)+'" y="'+(y+16)+'" font-size="10.5" fill="#fff">'+money(r.lo)+'</text>';
+  s+='<text x="'+(x(r.hi)+4)+'" y="'+(y+16)+'" font-size="10.5" fill="#2A211C">'+(x(r.hi)>W-60?'':money(r.hi))+'</text>';
+  if(x(r.hi)>W-60)s+='<text x="'+(x(r.hi)-4)+'" y="'+(y+16)+'" font-size="10.5" text-anchor="end" fill="#fff">'+money(r.hi)+'</text>';
+ });
+ s+='<line x1="'+x(t.base)+'" x2="'+x(t.base)+'" y1="20" y2="'+(H-22)+'" stroke="#2A211C" stroke-dasharray="3 3"/>';
+ if(mn<0&&mx>0)s+='<line x1="'+x(0)+'" x2="'+x(0)+'" y1="20" y2="'+(H-22)+'" stroke="#885E1D"/><text x="'+x(0)+'" y="'+(H-8)+'" font-size="10" text-anchor="middle" fill="#885E1D">break-even</text>';
+ s+='<rect x="'+lab+'" y="'+(H-14)+'" width="10" height="10" rx="2" fill="#A84928"/><text x="'+(lab+14)+'" y="'+(H-5)+'" font-size="10" fill="#6E5F55">worse case</text>';
+ s+='<rect x="'+(lab+90)+'" y="'+(H-14)+'" width="10" height="10" rx="2" fill="#506D55"/><text x="'+(lab+104)+'" y="'+(H-5)+'" font-size="10" fill="#6E5F55">better case</text>';
+ return s+'</svg>';
+}
+function tornadoList(t){
+ var rg=range(t),mn=rg[0],mx=rg[1],pc=function(v){return ((v-mn)/(mx-mn)*100).toFixed(2)};
+ return '<ul class="clean" style="list-style:none;padding:0">'+t.top.map(function(r){
+  return '<li class="tl-row"><div class="tl-h"><b>'+esc(r.n)+'</b><span class="small">±30% · '+esc(r.t)+'</span></div>'+
+   '<div class="tl-bar" aria-hidden="true"><i class="lo" style="left:'+pc(r.lo)+'%;width:'+(pc(t.base)-pc(r.lo)).toFixed(2)+'%"></i><i class="hi" style="left:'+pc(t.base)+'%;width:'+(pc(r.hi)-pc(t.base)).toFixed(2)+'%"></i><span class="base" style="left:'+pc(t.base)+'%"></span></div>'+
+   '<div class="tl-n"><span>worse: '+money(r.lo)+'</span><span>better: '+money(r.hi)+'</span></div></li>'}).join('')+'</ul>';
+}
+
+function risks(c,e,t){
+ var r=[];
+ var assumed=F.filter(function(f){return S.tag[f.k]==='assumed'&&f.k!=='name'}).map(function(f){return f.l.replace(/^[A-ZÁ-Ú](?![A-ZÁ-Ú])/,function(c){return c.toLowerCase()})});
+ r.push(['People learn but don\'t change how they work','Pair training with real team tasks; champions in each team; check usage at 90 days.']);
+ if(S.adopt>=70||S.tag.adopt==='assumed')r.push(['Fewer people adopt than planned ('+S.adopt+'%)','Track weekly active use from tool data; extra coaching for teams below 50%.']);
+ r.push(['Time saved does not turn into business value','Agree up front where freed time goes (backlog, quality, fewer contractors) and report it.']);
+ if(c.pay===null)r.push(['Conservative case does not pay back within '+S.horizon+' months','Start with a smaller first wave; expand only if 90-day signals are met.']);
+ if(S.lv.meas<=1)r.push(['Team can\'t measure impact yet (low measurement readiness)','Set a baseline before training starts — even 3 simple metrics.']);
+ r.push(['Quality or security issues from AI-written work','Keep human review; include safe-use guidance in the curriculum.']);
+ return{list:r.slice(0,5),assumed:assumed};
+}
+
+function assumpRows(){
+ return [['Currency',S.cur],['Productive hours / person / month',S.hrsMonth+' h'],['Working weeks / year',S.weeksYear],['Realisation factor',S.real+'%'],['Headroom range (Native → Curious)',S.hrMin+'× → '+S.hrMax+'×'],['Headroom applied',headroom(S).toFixed(2)+'×'],
+  ['Licences for',S.licPaid?'already paid — excluded':(S.licScope==='all'?'everyone ('+S.head+')':'expected adopters ('+Math.round(licensed(S))+')')],['Benefit ramp','linear over '+S.ramp+' months'],['Sensitivity swing','±30% per input']];
+}
+var last='';
+function calc(){
+ var nErr=showErr();
+ var es=$('errSum');
+ var c=model(S,S.pLo),e=model(S,S.pHi),t=tornado(),rk=risks(c,e,t);
+ var nAss=rk.assumed.length,nTot=F.length-1;
+ var lvTxt=LAYERS.map(function(L){return L[1]+': '+LEVELS[S.lv[L[0]]]}).join(' · ');
+ var payTxt=function(p){return p===null?'not within '+S.horizon+' mo':'month '+p};
+ var hWk=function(p){return (p/100*S.hrsMonth*12/S.weeksYear).toFixed(1)};
+ var lic=S.licPaid?'already paid — not counted':(S.licScope==='all'?S.head:Math.round(licensed(S)))+' licences × '+money(S.lic)+' × '+S.horizon+' mo';
+ var h=(nErr?'<div class="errsum" role="alert" id="errSum">'+nErr+' input'+(nErr>1?'s need':' needs')+' fixing — the slide uses the last valid values until then.</div>':'')+
+  '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">'+
+  '<span class="pill">Business case · '+S.horizon+'-month view</span>'+(S.sample?'<span class="pill sample">sample — not real results</span>':'')+'</div>'+
+  '<h2 style="margin-top:10px">'+esc(S.name||'AI upskilling program')+'</h2>'+
+  '<p class="small">'+S.head+' people · starting point — '+lvTxt+'</p>'+
+  '<div class="kpis">'+
+   '<div class="kpi"><span>Total investment</span><b>'+money(e.invest)+'</b><span style="text-transform:none">incl. '+money(e.timeCost)+' of people\'s time</span></div>'+
+   '<div class="kpi"><span>Value · conservative</span><b>'+money(c.value)+'</b><span style="text-transform:none">net '+money(c.net)+'</span></div>'+
+   '<div class="kpi"><span>Value · expected</span><b style="color:var(--sage)">'+money(e.value)+'</b><span style="text-transform:none">net '+money(e.net)+'</span></div>'+
+   '<div class="kpi"><span>Pays back</span><b>'+payTxt(e.pay)+'</b><span style="text-transform:none">conservative: '+payTxt(c.pay)+'. First month where value so far exceeds spend so far.</span></div>'+
+  '</div>'+
+  '<p style="font-size:.95rem"><b>The ask in one line:</b> invest '+money(e.invest)+' over '+S.horizon+' months to free up '+S.pLo+'–'+S.pHi+'% of working time (about '+hWk(S.pLo)+'–'+hWk(S.pHi)+' h/week) for the '+Math.round(S.head*S.adopt/100)+' people we expect to adopt — worth '+money(c.value)+' to '+money(e.value)+' in time back, after a '+S.real+'% realisation factor.</p>'+
+  '<p class="small" style="margin-top:4px">'+nAss+' of '+nTot+' inputs are <b>assumptions</b> — this is a plan to test, not a promise. Value = time freed × loaded cost × realisation; it is capacity, not cash, unless redeployed. Year-2 run-rate (expected, no new training): '+money(e.runRate)+' net / year.</p>'+
+  '<h3>What moves the answer most</h3><div class="tsvg">'+tornadoSVG(t)+'</div><div class="tlist">'+tornadoList(t)+'</div>'+
+   '<p class="small">Each bar shows expected net value if that one input is 30% lower or higher.</p>'+
+  '<div class="two" style="margin-top:12px"><div><h3>Where the money goes</h3><table><tr><th>Item</th><th>Amount</th></tr>'+
+   '<tr><td>People\'s learning time ('+S.hours+' h × '+S.head+' × '+money(S.rate)+'/h)'+tg('hours')+'</td><td>'+money(e.timeCost)+'</td></tr>'+
+   '<tr><td>Facilitators & coaching'+tg('facil')+'</td><td>'+money(S.facil)+'</td></tr>'+
+   '<tr><td>Content & platform'+tg('content')+'</td><td>'+money(S.content)+'</td></tr>'+
+   '<tr><td>AI licences ('+lic+')'+tg('lic')+'</td><td>'+money(e.lic)+'</td></tr></table>'+
+   '</div><div><h3>Key assumptions</h3><table>'+
+   '<tr><td>Time saved per active user'+tg('pLo')+(S.tag.pLo!==S.tag.pHi?tg('pHi'):'')+'</td><td>'+S.pLo+'% / '+S.pHi+'%</td></tr>'+
+   '<tr><td>Adoption'+tg('adopt')+'</td><td>'+S.adopt+'%</td></tr>'+
+   '<tr><td>Ramp-up'+tg('ramp')+'</td><td>'+S.ramp+' months</td></tr>'+
+   assumpRows().map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div></div>'+
+  '<div class="two" style="margin-top:8px"><div><h3>Risks & how we handle them</h3><ul class="clean">'+
+   rk.list.map(function(r){return '<li><b>'+esc(r[0])+'.</b> '+esc(r[1])+'</li>'}).join('')+'</ul></div>'+
+  '<div><h3>How we will know it\'s working</h3><table><tr><th>When</th><th>We measure</th><th>Success if</th></tr>'+
+   '<tr><td>Day 90</td><td>Completion; weekly active AI use; adoption level re-check</td><td>≥80% complete; ≥'+Math.round(S.adopt*0.7)+'% weekly active; +1 level on tool fluency</td></tr>'+
+   '<tr><td>Day 180</td><td>Self-reported + system time saved; cycle time; quality (defects/rework)</td><td>≥'+S.pLo+'% time saved; ≥'+S.adopt+'% adoption; quality flat or better</td></tr>'+
+   '<tr><td>Decision</td><td>Measured vs. assumed numbers swapped in</td><td>Conservative case still pays back → fund wave 2</td></tr></table></div></div>';
+ $('slide').innerHTML=h;clearTimeout(window.__a11yT);window.__a11yT=setTimeout(function(){var k=$('slide').querySelector('h2');$('a11yLive').textContent='Business case updated'+(k?': '+k.textContent:'')},900);
+ $('sampleBanner').style.display=S.sample?'':'none';
+ var AR=assumpRows();
+ var md='# '+(S.name||'AI upskilling program')+' — Business case'+(S.sample?' (SAMPLE — fictional numbers)':'')+'\n\n'+
+  '*'+S.horizon+'-month view · '+S.head+' people · Currency: '+S.cur+' · Starting point: '+lvTxt+'*\n\n'+
+  '| | Conservative | Expected |\n|---|---|---|\n'+
+  '| Total investment | '+money(c.invest)+' | '+money(e.invest)+' |\n| Value (time freed) | '+money(c.value)+' | '+money(e.value)+' |\n| Net value | '+money(c.net)+' | '+money(e.net)+' |\n| Payback | '+payTxt(c.pay)+' | '+payTxt(e.pay)+' |\n| Year-2 net run-rate | '+money(c.runRate)+' | '+money(e.runRate)+' |\n\n'+
+  '## Inputs\n\n| Input | Value | Source |\n|---|---|---|\n'+
+  F.filter(function(f){return f.k!=='name'}).map(function(f){return '| '+f.l+' | '+S[f.k]+(f.u?' '+unit(f.u):'')+' | '+read(S.tag[f.k])+' |'}).join('\n')+'\n\n'+
+  '## Model assumptions\n\n| Assumption | Value |\n|---|---|\n'+AR.map(function(r){return '| '+r[0]+' | '+r[1]+' |'}).join('\n')+'\n\n'+
+  'Formula: value / month = people × adoption × time saved % × productive hours/month × loaded cost × headroom × realisation × ramp(month).\n\n'+
+  '## Sensitivity (expected net value, ±30%)\n\n'+t.top.map(function(r){return '- **'+r.n+'** ('+r.t+'): '+money(r.lo)+' to '+money(r.hi)}).join('\n')+'\n\n'+
+  '## Risks & mitigations\n\n'+rk.list.map(function(r){return '- **'+r[0]+'.** '+r[1]}).join('\n')+'\n\n'+
+  '## Success criteria\n\n- **Day 90:** ≥80% completion; ≥'+Math.round(S.adopt*0.7)+'% weekly active AI use; +1 adoption level on tool fluency\n- **Day 180:** ≥'+S.pLo+'% time saved; ≥'+S.adopt+'% adoption; quality flat or better\n- **Decision:** replace assumed numbers with measured ones; fund wave 2 if conservative case still pays back\n\n'+
+  '> '+nAss+' of '+nTot+' inputs are assumptions. Value is freed capacity, not cash, unless redeployed.\n\n_Built with AugenLoop Budget Case Builder (prototype)._\n';
+ $('mdLink').href='data:text/markdown;charset=utf-8,'+encodeURIComponent(md);
+ var q=function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ var csv='section,item,value,source\n'+F.filter(function(f){return f.k!=='name'}).map(function(f){return [' Input'.trim(),f.l+(f.u?' ('+unit(f.u)+')':''),S[f.k],read(S.tag[f.k])].map(q).join(',')}).join('\n')+'\n'+
+  AR.map(function(r){return ['Assumption',r[0],r[1],'model constant'].map(q).join(',')}).join('\n')+'\n';
+ $('csvLink').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+ last=md;
+}
+renderFields();calc();
+window.__bc={model:model,S:function(){return S},md:function(){return last}};
+})();
+</script>
+</body>
+</html>

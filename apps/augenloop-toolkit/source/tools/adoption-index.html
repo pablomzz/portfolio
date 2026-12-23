@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Adoption Index · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
+--fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.55;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 8px}
+.logo{display:inline-flex;align-items:baseline;font-family:var(--fd);font-weight:600;letter-spacing:-.02em;font-size:1.3rem;line-height:1;text-decoration:none;color:var(--text)}
+.logo .lp{color:var(--tc);font-style:italic}
+.eye{display:inline-block;width:.74em;height:.56em;margin:0 .02em;position:relative;border:.08em solid var(--text);border-radius:50%;overflow:hidden;background:#fff}
+.pupil{position:absolute;width:.32em;height:.32em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8a5a3c,#3b2418 70%);left:50%;top:50%;transform:translate(-50%,-50%)}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em,h2 em{color:var(--tc);font-weight:500}
+h2{font-family:var(--fd);font-weight:600;font-size:1.5rem;margin-bottom:10px}
+h3{font-family:var(--fd);font-weight:600;font-size:1.12rem;margin-bottom:6px}
+.lead{color:var(--muted);max-width:640px}
+.pill{display:inline-block;font-family:var(--fb);font-size:.75rem;padding:4px 10px;border-radius:999px;background:var(--alt);color:var(--muted);border:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:22px;margin:18px 0}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ladder span{font-family:var(--fb);font-size:.75rem;padding:5px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.ladder span.on{background:var(--tc);color:#fff;border-color:var(--tc)}
+.progress{height:8px;background:var(--alt);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--tc),var(--honey));width:0;transition:width .3s}
+.sec{margin-top:26px}
+.sec .pill{margin-bottom:6px}
+.q{border-top:1px dashed var(--line);padding:16px 0}
+.q p{font-weight:500;margin-bottom:10px}
+.opts{display:grid;gap:6px}
+@media(min-width:720px){.opts{grid-template-columns:repeat(5,1fr)}}
+.opts label{cursor:pointer;display:block;font-size:.86rem;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);transition:background .2s,border-color .2s}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked+label{background:#FBE4D8;border-color:var(--tc);color:var(--text);font-weight:600}
+.opts input:focus-visible+label{outline:2px solid var(--tc);outline-offset:2px}
+.opts label b{font-family:var(--fb);font-weight:500;color:var(--tc);margin-right:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:600 .95rem var(--fb);border:1.5px solid var(--tc);cursor:pointer;background:var(--tc);color:#fff;transition:transform .2s}
+.btn.ghost{background:transparent;color:var(--tc)}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.small{font-size:.84rem;color:var(--muted)}
+.grid2{display:grid;gap:18px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.radar svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.lv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lv:last-child{border:0}
+.bar{flex:1;height:8px;background:var(--alt);border-radius:9px;overflow:hidden;max-width:140px}
+.bar i{display:block;height:100%}
+.tag{font-family:var(--fb);font-size:.75rem;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.big{font-family:var(--fd);font-size:2.6rem;font-weight:600;line-height:1}
+.moves{display:grid;gap:12px;margin-top:10px}
+@media(min-width:820px){.moves{grid-template-columns:repeat(3,1fr)}}
+.move{border-radius:18px;padding:16px;background:var(--bg);border:1px solid var(--line)}
+.move .pill{margin-bottom:8px}
+.move.l1{border-top:4px solid var(--tc)}.move.l2{border-top:4px solid var(--honey)}.move.l3{border-top:4px solid var(--sage)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fb);font-weight:500;font-size:.75rem;text-transform:uppercase;color:var(--muted)}
+.tbl{overflow-x:auto}
+@media(max-width:600px){th:nth-child(4),td:nth-child(4){display:none}}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.86rem;text-align:center}
+.hidden{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:99px;font-size:.88rem;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.toast{bottom:calc(16px + env(safe-area-inset-bottom,0px));top:auto;z-index:30;max-width:calc(100vw - 32px);text-align:center;border-radius:16px}
+.err{color:#A84928;font-size:.78rem;display:block;min-height:1em}
+.copied{color:#506D55;font-weight:600;font-size:.86rem}
+.lv>span:first-child{flex:0 0 46%}
+abbr.j{text-decoration:underline dotted var(--tc);text-underline-offset:3px;cursor:help}
+.samplebar{background:#F6EAD2;color:#7E5714;border:1px solid #E9D3A8;border-radius:14px;padding:10px 14px;font-size:.9rem;margin-top:12px}
+.cfo{position:fixed;inset:0;background:rgba(42,33,28,.45);z-index:20;overflow:auto;padding:18px}
+.cfo .card{max-width:760px;margin:10px auto;position:relative}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{font-family:var(--fd);font-size:1.6rem;display:block}
+.cfo label{font-size:.82rem;color:var(--muted);display:block}
+.cfo input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+@media print{body>*:not(.cfo){display:none!important}.cfo{position:static;background:none;padding:0}.noprint{display:none!important}.card{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>AI Adoption <em>Index</em></h1>
+ <p class="say">Where you and your team are with AI, in 18 questions.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">An 18-question self-assessment of how AI-native you (or your team) really are — across tool fluency, building, judgment and the ability to measure it — with next moves you can start this week.</p></details>
+</header>
+<main id="main">
+<div class="first"><div class="ladder" id="ladderTop"></div></div>
+
+<section id="quiz" aria-labelledby="quizH">
+  <h2 id="quizH" class="sr-only">Self-assessment questions</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="pill">Self-assessment · 18 questions · ~4 min</span>
+      <span class="small" id="pct">0 / 18 answered</span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <p class="small">Scale: 0 = not at all · 4 = consistently, and I could teach it. Answer for how you work today, not how you'd like to.</p>
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="btn" id="go" aria-describedby="goWhy" disabled>See my index</button>
+      <button class="btn ghost" id="sample">Fill with sample answers</button>
+      <button class="btn ghost" id="reset">Reset</button>
+    </div>
+    <p class="why-off" id="goWhy"></p>
+  </div>
+</section>
+
+<p class="sr-only" id="said" role="status"></p>
+<section id="result" class="hidden">
+  <div class="card">
+    <span class="pill" id="resTag">Your result</span>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <p class="small">Overall AI Adoption Index</p>
+        <div><span class="big" id="score">0</span><span class="small"> / 100</span></div>
+        <h2 id="lvlH" tabindex="-1" style="margin-top:8px">You're at <em id="lvlName">—</em></h2>
+        <p class="small" id="lvlDesc"></p>
+        <div id="sampleNote"></div><div class="ladder" id="ladderRes"></div>
+        <div style="margin-top:16px" id="levels"></div>
+      </div>
+      <div class="radar" id="radar" aria-label="Radar chart of layer scores"></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="edit">Edit answers</button>
+      <button class="btn ghost" id="cfoBtn">CFO summary (1 page)</button>
+      <button class="btn ghost" id="toPlanner">Build a skilling plan from this →</button>
+    </div>
+    <div id="idxBox" class="hidden" style="margin-top:12px"><label class="small" for="idxCode">Copy this code and paste it into the Skilling Planner's "Import from AI Adoption Index" box:</label><textarea id="idxCode" readonly rows="3" style="width:100%;margin-top:6px;font:12px var(--fm);padding:8px;border:1px solid var(--line);border-radius:12px"></textarea><p class="copied" id="idxStatus" role="status"></p><p><a class="btn" href="skilling-planner.html">Open the Skilling Planner →</a></p></div>
+      <p class="small" style="margin-top:8px">Your answers stay in this browser. Nothing is sent to a server.</p>
+  </div>
+
+  <div class="card">
+    <span class="pill">Next moves · L-L-L model</span>
+    <h2 style="margin-top:8px">Focus: <em id="weakName">—</em></h2>
+    <p class="small" id="weakWhy"></p>
+    <div class="moves" id="moves"></div>
+  </div>
+
+  <div class="card">
+    <span class="pill">What to track</span>
+    <h2 style="margin-top:8px">Adoption is not <em>impact</em></h2>
+    <p class="small">Pair a usage signal with an outcome signal so you don't optimise for activity. Concepts draw generically on delivery-performance (DORA-style), multi-dimensional productivity (SPACE-style), balanced core-four style dimensions (DX Core 4) and AI measurement frameworks (utilisation → impact → cost).</p>
+    <div class="tbl"><table id="metrics"></table></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p>An AugenLoop Lab prototype · by Pablín</p>
+  <p>Prototype — sample data, no data leaves your browser.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="cfo hidden" id="cfo" role="dialog" aria-modal="true" aria-labelledby="cfoH"><div class="card">
+ <div class="actions noprint" style="justify-content:flex-end;margin:0 0 6px"><button class="prints btn ghost" id="cfoPrint">Print / save PDF</button><button class="btn" id="cfoClose">Close</button></div>
+ <span class="pill" id="cfoTag">CFO summary</span>
+ <h2 id="cfoH" style="margin-top:8px">AI adoption: <em>where we are, what it costs, what we expect</em></h2>
+ <div id="cfoBody"></div>
+ <h3 style="margin-top:14px">Assumptions (edit to match your numbers)</h3>
+ <div class="kpis noprint">
+  <div><label for="cHead">Engineers in scope</label><input id="cHead" type="number" min="1" value="200"></div>
+  <div><label for="cLic">AI licence € / user / month</label><input id="cLic" type="number" min="0" value="30"></div>
+  <div><label for="cHrs">Training hours / person / week</label><input id="cHrs" type="number" min="0" step="0.5" value="3"></div>
+  <div><label for="cWk">Programme weeks</label><input id="cWk" type="number" min="1" value="10"></div>
+  <div><label for="cRate">Loaded cost € / hour</label><input id="cRate" type="number" min="0" value="55"></div>
+  <div><label for="cSave">Hours saved / person / week after (assumed)</label><input id="cSave" type="number" min="0" step="0.5" value="2"></div>
+  <div><label for="cReal">Realisation in year 1 (ramp-up), %</label><input id="cReal" type="number" min="0" max="100" value="50"></div>
+ </div>
+ <p class="err" id="cErr" role="alert"></p>
+ <p class="small">Year-1 value counts only the working weeks <b>after</b> training ends (44 working weeks/yr; no savings during training), scaled by the realisation % to reflect ramp-up — and only if saved hours are redeployed to valuable work. Licences are billed for 12 months. All value figures are <b>assumptions to validate</b>, not measured results. Replace "hours saved" with your own baseline-vs-after data once you track it.</p>
+</div></div>
+
+<script>
+(function(){
+var LEVELS=[
+ {n:"Curious",c:"#6E5F55",d:"You're exploring. AI is something you've tried, not something you rely on."},
+ {n:"Assisted",c:"#885E1D",d:"AI helps with isolated tasks — autocomplete, quick answers — but your workflow hasn't changed."},
+ {n:"Fluent",c:"#B4532F",d:"AI is part of your daily flow, and you know when and how to use it well."},
+ {n:"Building",c:"#8E3A1E",d:"You're shipping AI into products and workflows, with evaluation in the loop."},
+ {n:"Native",c:"#506D55",d:"AI shapes how you design, decide and measure. You raise the bar for others."}];
+var LAYERS=[
+ {id:"tool",n:"AI tool fluency",col:"#A84928",q:[
+  "I use an AI coding assistant for most of my daily coding tasks.",
+  "I use chat/agent tools to explore unfamiliar code, docs or designs before diving in.",
+  "I adapt prompts with context (files, constraints, examples) rather than one-line asks.",
+  "I delegate multi-step tasks to agentic tools (e.g. refactor + tests) and review the result.",
+  "I've customised my tooling (rules files, reusable prompts, integrations) for my team's context."]},
+ {id:"build",n:"Building AI-native products",col:"#C98B2B",q:[
+  "I've shipped (or prototyped) a feature that calls an LLM or ML model.",
+  "I design for model failure: fallbacks, guardrails, human-in-the-loop.",
+  "I write evals (golden sets, rubric checks) before and after changing prompts or models.",
+  "I consider cost, latency and data privacy trade-offs when choosing models."]},
+ {id:"mind",n:"Mindset & judgment",col:"#7A4E6B",q:[
+  "I verify AI output (tests, sources, reasoning) before trusting it.",
+  "I can tell when AI is the wrong tool and choose not to use it.",
+  "I break work into chunks an agent can do reliably, and keep the critical thinking.",
+  "I share what works (and fails) with AI openly with my team.",
+  "I treat AI as a teammate to experiment with, not a threat or a magic box."]},
+ {id:"meas",n:"Measurement readiness",col:"#506D55",q:[
+  "We have a baseline of delivery metrics (lead time, deploy frequency, change failure) from before AI.",
+  "We track AI usage (who, how often, which tools) — not just licences.",
+  "We connect AI usage to outcomes (cycle time, quality, developer experience).",
+  "We run regular developer-experience surveys that include AI questions."]}];
+var GL={"DORA-style":"Four industry-standard delivery measures: how often you release, how fast changes reach users, how often releases break, how fast you recover.",
+"SPACE-style":"A research framework saying productivity has 5 sides: satisfaction, performance, activity, communication, efficiency. Don't judge on activity alone.",
+"Core 4":"A simplified scorecard combining speed, effectiveness, quality and business impact.",
+"Change failure rate":"Share of releases that cause a problem needing a fix. Lower is better.",
+"lead time":"How long a code change takes from first written to live.",
+"PRs":"Pull requests: proposed code changes that get reviewed before going live.",
+"Agentic":"AI that carries out multi-step tasks on its own (not just suggestions) while a person reviews.",
+"evals":"Repeatable tests that check whether AI output is good enough, like an exam for the AI feature.",
+"golden-set":"A fixed list of example questions with known good answers used to grade AI output.",
+"LLM":"Large language model: the AI engine behind tools like ChatGPT or Claude.",
+"Utilisation":"Are people actually using the tool, not just holding a licence?",
+"Toyota Kata":"A habit of setting a target, checking actual vs target, and taking small experiments to close the gap."};
+// The same words in Spanish, for the page in that language.
+var SAME={"estilo DORA":"DORA-style","estilo SPACE":"SPACE-style","asa de fallos de cambios":"Change failure rate","con agentes":"Agentic","Uso real":"Utilisation"};
+Object.keys(SAME).forEach(function(k){GL[k]=GL[SAME[k]]});
+// "Mindset" in the middle of a sentence is "mindset", and "AI" stays.
+function low(s){return s.replace(/^[A-ZÁ-Ú](?![A-ZÁ-Ú])/,function(c){return c.toLowerCase()})}
+function J(t){var done={};Object.keys(GL).forEach(function(k){var i=t.indexOf(k);if(i>=0&&!done[k]&&t.slice(0,i).lastIndexOf('<abbr')<=t.slice(0,i).lastIndexOf('</abbr>')){done[k]=1;t=t.slice(0,i)+'<abbr class="j" tabindex="0" title="'+GL[k]+'">'+k+'</abbr>'+t.slice(i+k.length)}});return t}
+var OPT=["Not yet","Tried it","Sometimes","Usually","Consistently"];
+var MOVES={
+ tool:[["Learning Paths & Certifications","Complete a hands-on AI pair-programming path for your main IDE assistant; aim for 'context engineering' basics (files, rules, examples)."],
+       ["Labs & Experiments","Run a 2-week 'agent-first' experiment: hand one routine task per day to an agent, log time saved and rework needed."],
+       ["Learning Communities & Knowledge Sharing","Start a team prompt/rules library and a 15-min weekly 'show your workflow' demo."]],
+ build:[["Learning Paths & Certifications","Take a course on building with LLM APIs: structured outputs, tool use, retrieval and evals."],
+        ["Labs & Experiments","Build a small internal tool with an LLM call plus a 20-case golden-set eval; ship it behind a flag."],
+        ["Learning Communities & Knowledge Sharing","Hold an 'AI feature review' guild where teams present failure modes, guardrails and cost trade-offs."]],
+ mind:[["Learning Paths & Certifications","Study a responsible-AI / critical-evaluation module: hallucinations, bias, verification habits."],
+       ["Labs & Experiments","Do 'red-team Fridays': deliberately try to break AI answers on your codebase and document the patterns."],
+       ["Learning Communities & Knowledge Sharing","Run blameless 'AI fail' retros — share where AI misled you and what check caught it."]],
+ meas:[["Learning Paths & Certifications","Learn the core delivery and developer-experience frameworks and how AI-impact measurement layers on top."],
+       ["Labs & Experiments","Pilot an A/B or before/after comparison on one team: AI usage vs. cycle time and change failure rate."],
+       ["Learning Communities & Knowledge Sharing","Publish a monthly AI adoption + impact snapshot and discuss it in a team retro (Toyota Kata style: target vs. actual)."]]};
+var METRICS=[
+ ["Adoption","Weekly active AI users / eligible devs","Utilisation (AI measurement)","Is the tool actually in use?"],
+ ["Adoption","% of PRs with AI-assisted changes","Utilisation","Depth of use, not just licences"],
+ ["Adoption","Agentic tasks delegated per dev / week","Utilisation","Movement from assisted to agentic"],
+ ["Impact","PR cycle / lead time for changes","Delivery (DORA-style), Speed (Core 4)","Does work flow faster?"],
+ ["Impact","Change failure rate & rework","Delivery stability, Quality","Is speed costing quality?"],
+ ["Impact","Perceived productivity & satisfaction","SPACE-style satisfaction, Effectiveness (Core 4)","Do developers feel it helps?"],
+ ["Impact","Time saved per dev / week (self-reported)","Impact (AI measurement)","Directional value signal"],
+ ["Impact","Spend per active user vs. time saved","Cost (AI measurement), Business impact","Is it worth it?"]];
+
+var N=0;LAYERS.forEach(function(l){N+=l.q.length});
+var ans=new Array(N).fill(-1),isSample=false;
+var $=function(id){return document.getElementById(id)};
+function ladder(el,idx){el.innerHTML=LEVELS.map(function(l,i){return '<span class="'+(i===idx?'on':'')+'">'+(i+1)+' · '+l.n+'</span>'}).join('')}
+ladder($('ladderTop'),-1);
+
+// Build questions
+var html='',k=0;
+LAYERS.forEach(function(l,li){
+ html+='<div class="sec"><span class="pill" style="color:'+(l.col=='#C98B2B'?'#885E1D':l.col)+'">Layer '+(li+1)+'</span><h3>'+l.n+'</h3>';
+ l.q.forEach(function(t){
+  html+='<div class="q" role="radiogroup" aria-label="'+t.replace(/"/g,'')+'"><p>'+(k+1)+'. '+t+'</p><div class="opts">';
+  OPT.forEach(function(o,v){var id='q'+k+'_'+v;html+='<div><input type="radio" name="q'+k+'" id="'+id+'" value="'+v+'"><label for="'+id+'"><b>'+v+'</b>'+o+'</label></div>'});
+  html+='</div></div>';k++;});
+ html+='</div>';});
+$('questions').innerHTML=html;
+
+function save(){try{localStorage.setItem('augen_aai',JSON.stringify(ans));localStorage.setItem('augen_aai_sample',isSample?'1':'0')}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem('augen_aai'));if(Array.isArray(s)&&s.length===N)ans=s;isSample=localStorage.getItem('augen_aai_sample')==='1'}catch(e){}}
+function sync(){for(var i=0;i<N;i++){var r=document.querySelectorAll('input[name=q'+i+']');for(var j=0;j<r.length;j++)r[j].checked=(ans[i]===j)}progress()}
+function progress(){var d=ans.filter(function(a){return a>=0}).length;$('pct').textContent=d+' / '+N+' answered';$('bar').style.width=(d/N*100)+'%';$('go').disabled=d<N;var open=[];ans.forEach(function(a,i){if(!(a>=0))open.push(i+1)});$('goWhy').textContent=d<N?'Still to answer: '+(open.length>6?open.slice(0,6).join(', ')+' and '+(open.length-6)+' more':open.join(', '))+'.':''}
+$('questions').addEventListener('change',function(e){var m=e.target.name.match(/q(\d+)/);if(m){ans[+m[1]]=+e.target.value;isSample=false;save();progress()}});
+
+function lvlOf(s){return Math.min(4,Math.floor(s/20))}
+function scores(){var out=[],k=0;LAYERS.forEach(function(l){var t=0;l.q.forEach(function(){t+=ans[k++]});out.push(Math.round(t/(l.q.length*4)*100))});return out}
+
+function radar(sc){
+ var W=360,c=W/2,R=120,n=sc.length,k=Math.min(1.7,Math.max(1,(W+160)/Math.min(innerWidth-80,420))),s='<svg viewBox="-80 -10 '+(W+160)+' '+(W+20)+'" role="img" aria-label="Radar chart">';
+ function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [c+r*Math.cos(a),c+r*Math.sin(a)]}
+ for(var g=1;g<=5;g++){var p=[];for(var i=0;i<n;i++)p.push(pt(i,R*g/5).join(','));s+='<polygon points="'+p.join(' ')+'" fill="'+(g%2?'#F4EADB':'#FFFDF9')+'" stroke="#E6D8C3"/>'}
+ for(i=0;i<n;i++){var e=pt(i,R);s+='<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#E6D8C3"/>'}
+ var poly=sc.map(function(v,i){return pt(i,R*Math.max(v,3)/100).join(',')}).join(' ');
+ s+='<polygon points="'+poly+'" fill="rgba(196,85,47,.22)" stroke="#A84928" stroke-width="2.5" stroke-linejoin="round"/>';
+ sc.forEach(function(v,i){var p=pt(i,R*Math.max(v,3)/100);s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+LAYERS[i].col+'" stroke="#fff" stroke-width="2"/>';
+  var L=pt(i,R+30),anc=Math.abs(L[0]-c)<5?'middle':(L[0]>c?'start':'end');var w=LAYERS[i].n.split(' ');var half=Math.ceil(w.length/2);
+  var dy=i===0?-14*k:(i===2?6:-6);
+  s+='<text x="'+L[0]+'" y="'+(L[1]+dy)+'" text-anchor="'+anc+'" font-family="DM Sans" font-size="'+12*k+'" fill="#2A211C"><tspan x="'+L[0]+'">'+w.slice(0,half).join(' ')+'</tspan><tspan x="'+L[0]+'" dy="'+14*k+'">'+w.slice(half).join(' ')+'</tspan><tspan x="'+L[0]+'" dy="'+15*k+'" font-family="DM Sans" font-weight="700" fill="'+LAYERS[i].col+'">'+v+'</tspan></text>'});
+ return s+'</svg>'}
+
+var lastSc=[0,0,0,0],lastAvg=0;
+function render(){
+ var sc=scores(),avg=Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length),L=lvlOf(avg);
+ $('score').textContent=avg;$('lvlName').textContent=LEVELS[L].n;$('lvlDesc').textContent=LEVELS[L].d;
+ $('resTag').textContent=(isSample?'Sample result · ':'')+'Your result';$('resTag').style.cssText=isSample?'background:#F6EAD2;color:#7E5714':'';
+ $('sampleNote').innerHTML=isSample?'<div class="samplebar"><b>Sample data.</b> These are made-up demo answers, not a real person or team. Do not quote them as results.</div>':'';
+ ladder($('ladderRes'),L);$('radar').innerHTML=radar(sc);
+ $('levels').innerHTML=sc.map(function(v,i){var l=LEVELS[lvlOf(v)];return '<div class="lv"><span>'+LAYERS[i].n+'</span><div class="bar"><i style="width:'+v+'%;background:'+LAYERS[i].col+'"></i></div><span class="tag" style="background:'+l.c+'">'+l.n+'</span></div>'}).join('');
+ var w=0;sc.forEach(function(v,i){if(v<sc[w])w=i});
+ $('weakName').textContent=LAYERS[w].n+' ('+sc[w]+')';
+ $('weakWhy').textContent='Your lowest layer is where small moves compound most. One move per L — learn it, try it, share it.';
+ $('moves').innerHTML=MOVES[LAYERS[w].id].map(function(m,i){return '<div class="move l'+(i+1)+'"><span class="pill">'+m[0]+'</span><p>'+J(m[1])+'</p></div>'}).join('');
+ var focusMeas=LAYERS[w].id==='meas';
+ $('metrics').innerHTML='<tr><th>Type</th><th>Metric</th><th>Framework concept</th><th>Question it answers</th></tr>'+METRICS.map(function(m){return '<tr><td><span class="tag" style="background:'+(m[0]==='Adoption'?'#885E1D':'#506D55')+'">'+m[0]+'</span></td><td>'+J(m[1])+'</td><td class="small">'+J(m[2])+'</td><td class="small">'+m[3]+'</td></tr>'}).join('')+
+  (focusMeas?'<tr><td colspan="4" class="small"><b>Start small:</b> measurement is your weakest layer — pick just one adoption and one impact metric and baseline them this month.</td></tr>':'');
+ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+ lastSc=sc;lastAvg=avg;
+ var hd=$('lvlH');hd.focus({preventScroll:true});$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('said').textContent='Your index is '+$('score').textContent+' of 100. You are at '+$('lvlName').textContent+'.';
+}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
+
+$('go').onclick=function(){render()};
+$('edit').onclick=function(){$('result').classList.add('hidden');$('quiz').classList.remove('hidden');$('q0_'+Math.max(0,ans[0])).focus()};
+$('reset').onclick=function(){if(ans.some(function(a){return a>=0})&&!confirm('Clear your answers?'))return;ans=new Array(N).fill(-1);save();sync()};
+$('sample').onclick=function(){ans=[3,3,2,1,1, 2,1,0,1, 3,2,2,2,3, 1,1,0,1];isSample=true;sync();save();toast('Sample answers loaded — labelled "sample"')};
+
+// CFO summary
+function eur(v){return '€'+Math.round(v).toLocaleString('en')}
+function cfo(){var g=function(i){return Math.max(0,+$(i).value||0)};var H=g('cHead'),lic=g('cLic'),hr=g('cHrs'),wk=g('cWk'),rate=g('cRate'),sv=g('cSave'),re=Math.min(100,g('cReal'))/100;
+ var errs=[];if(H<1)errs.push('Engineers in scope must be at least 1.');if(wk<1)errs.push('Programme weeks must be at least 1.');if(wk>44)errs.push('Programme longer than 44 working weeks leaves no year-1 value.');
+ $('cErr').textContent=errs.join(' ');['cHead','cWk'].forEach(function(i){$(i).setAttribute('aria-invalid',(i==='cHead'?H<1:wk<1)?'true':'false')});
+ if(H<1||wk<1){$('cfoBody').innerHTML='<p class="small">Fix the highlighted assumptions below to see the summary.</p>';return}
+ var vw=Math.max(0,44-wk),train=H*hr*wk*rate,licY=H*lic*12,cost=train+licY,steady=H*sv*44*rate,val=H*sv*vw*rate*re,net=val-cost,be=(H*vw*rate*re)>0?cost/(H*vw*rate*re):null,pay=steady>0?(train+licY)/(steady/12):0;
+ var w=0;lastSc.forEach(function(v,i){if(v<lastSc[w])w=i});var L=LEVELS[lvlOf(lastAvg)];
+ $('cfoTag').textContent=isSample?'CFO summary · SAMPLE DATA':'CFO summary';$('cfoTag').style.cssText=isSample?'background:#F6EAD2;color:#7E5714':'';
+ $('cfoBody').innerHTML=(isSample?'<div class="samplebar"><b>Sample data</b>: illustrative only, not a real assessment.</div>':'')+
+ '<p><b>Where we are:</b> AI Adoption Index <b>'+lastAvg+'/100</b> ("'+L.n+'": '+L.d+')</p>'+
+ '<p><b>Biggest gap:</b> '+LAYERS[w].n+' ('+lastSc[w]+'/100). '+(LAYERS[w].id==='meas'?'We can\'t yet prove impact, so step one is a baseline.':'This is where training money moves the score most.')+'</p>'+
+ '<div class="kpis"><div class="kpi"><span class="small">Training time cost</span><b>'+eur(train)+'</b><span class="small">'+H+' people × '+hr+' h × '+wk+' wks</span></div>'+
+ '<div class="kpi"><span class="small">Licences / year</span><b>'+eur(licY)+'</b></div>'+
+ '<div class="kpi"><span class="small">Assumed value, year 1</span><b>'+eur(val)+'</b><span class="small">'+sv+' h × '+vw+' wks after training × '+Math.round(re*100)+'% ramp</span></div>'+
+ '<div class="kpi"><span class="small">Net year 1 (assumed)</span><b style="color:'+(net>=0?'#506D55':'#A84928')+'">'+eur(net)+'</b><span class="small">'+(be!=null?'break-even ≈ '+be.toFixed(1)+' h saved/person/wk':'')+'</span></div>'+
+ '<div class="kpi"><span class="small">Steady-state value / yr</span><b>'+eur(steady)+'</b><span class="small">full year, 100% realisation'+(pay?'; payback ≈ '+pay.toFixed(1)+' mo':'')+'</span></div></div>'+
+ '<p class="small">Value only materialises if saved hours are redeployed to valuable work.</p>'+
+ '<p><b>The ask:</b> fund a '+wk+'-week programme focused on '+low(LAYERS[w].n)+', re-run this index at the end, and track 1 adoption + 1 impact metric (e.g. weekly active AI users; time from code change to release).</p>'+
+ '<p class="small"><b>Success criteria:</b> index +10 points; weekly active AI users ≥70% of licences; no rise in production incidents.</p>'}
+$('cfoBtn').onclick=function(){cfo();$('cfo').classList.remove('hidden');$('cfoClose').focus()};
+$('cfoClose').onclick=function(){$('cfo').classList.add('hidden')};
+$('cfoPrint').onclick=function(){window.print()};
+['cHead','cLic','cHrs','cWk','cRate','cSave','cReal'].forEach(function(i){$(i).addEventListener('input',cfo)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('cfo').classList.add('hidden')});
+// Hand-off to Skilling Planner
+$('toPlanner').onclick=function(){var lv=lvlOf;
+ var L={tool:lv(lastSc[0]),build:lv(lastSc[1]),mind:lv(lastSc[2]),meas:lv(lastSc[3])};
+ try{var cur=JSON.parse(localStorage.getItem('al-skill-ind')||'null')||{};cur.lv=L;
+  localStorage.setItem('al-skill-ind',JSON.stringify(cur));localStorage.setItem('al-skill-prefill',JSON.stringify({score:lastAvg,sample:isSample,at:Date.now()}));localStorage.setItem('al-skill-tab','"ind"')}catch(e){}
+ var code='AUGENLOOP-IDX:'+btoa(unescape(encodeURIComponent(JSON.stringify({v:1,lv:L,scores:{tool:lastSc[0],build:lastSc[1],mind:lastSc[2],meas:lastSc[3]},level:lvlOf(lastAvg),levelName:LEVELS[lvlOf(lastAvg)].n,score:lastAvg,sample:isSample}))));
+ var t=$('idxCode');t.value=code;$('idxBox').classList.remove('hidden');
+ function fb(){$('idxStatus').textContent='Select the code above and copy it (Ctrl/Cmd+C).';t.focus();t.select();toast('Copy the code shown, then paste it in the Skilling Planner')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){$('idxStatus').textContent='Copied ✓. The Skilling Planner already has your result in this browser.';toast('Copied ✓')},fb);else fb()};
+load();sync();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "signals-green-week-quiet",
+  "twin": "signals-red-week-listed",
+  "prompt": "The weekly tests passed last night. Say what waits, before you start new work.",
+  "spec": "Incident 261123-weekly-tests-red: a green weekly run puts nothing on the list.",
+  "run": "node tools/signals.js --at 2026-11-20 | grep -c 'Full tests' || true",
+  "expect": {
+    "exit": 0,
+    "stdout": "^0$"
+  }
+}

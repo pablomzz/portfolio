@@ -1,0 +1,662 @@
+{
+ "v": 3,
+ "asof": "2026-12-13",
+ "note": "Public, generic resources. Each group lists the Grow gap names it serves in 'gaps'. A signed-in person's private notes (hide, have, partial, notes) live in their own account doc 'growres' and are applied only in their view.",
+ "tracks": [
+  {
+   "id": "ai-te",
+   "name": "AI Transformation & Enablement",
+   "umb": "AI Champion",
+   "prio": "focus",
+   "intro": "For AI Champion, AI Adoption and AI Enablement roles, ordered by what recruiters for these roles probe most: proof of value, change leadership, governance and hands-on work.",
+   "groups": [
+    {
+     "id": "value",
+     "name": "Measured impact and value",
+     "why": "AI roles are judged on results. These show what to measure and how others report AI impact.",
+     "gaps": [
+      "AI adoption",
+      "AI strategy",
+      "Data analysis"
+     ]
+    },
+    {
+     "id": "change",
+     "name": "Change and stakeholders",
+     "why": "AI adoption roles are change roles. A named change model helps recruiters read coaching work as change leadership.",
+     "gaps": [
+      "Change mgmt",
+      "Stakeholders",
+      "AI adoption"
+     ]
+    },
+    {
+     "id": "gov",
+     "name": "AI governance and responsible AI",
+     "why": "Many AI postings ask for responsible AI and governance.",
+     "gaps": [
+      "AI governance",
+      "Risk & compliance"
+     ]
+    },
+    {
+     "id": "adopt",
+     "name": "Adoption frameworks and playbooks",
+     "why": "Vendor playbooks that enterprise clients already follow.",
+     "gaps": [
+      "AI adoption"
+     ]
+    },
+    {
+     "id": "cert",
+     "name": "Certifications",
+     "why": "Short, recognised AI credentials that match AI Champion and Enablement titles.",
+     "gaps": [
+      "GenAI",
+      "Cloud",
+      "AI governance"
+     ]
+    },
+    {
+     "id": "basics",
+     "name": "AI fluency basics",
+     "why": "For anyone starting out: enough to explain AI to others and teach it.",
+     "gaps": [
+      "GenAI",
+      "AI strategy"
+     ]
+    },
+    {
+     "id": "code",
+     "name": "Coding for AI work",
+     "why": "Light Python and SQL are enough to build small automations and read usage data.",
+     "gaps": [
+      "Coding",
+      "Python",
+      "SQL"
+     ]
+    },
+    {
+     "id": "agents",
+     "name": "Agents and automation",
+     "why": "Enablement roles ask you to build agents, not only teach them.",
+     "gaps": [
+      "Agentic AI",
+      "AI automation",
+      "GenAI",
+      "Coding"
+     ]
+    },
+    {
+     "id": "evals",
+     "name": "AI evaluation",
+     "why": "How to tell whether an AI workflow actually works, which is the question leaders ask after a pilot.",
+     "gaps": [
+      "AI evaluation"
+     ]
+    },
+    {
+     "id": "strat",
+     "name": "AI strategy and the business case",
+     "why": "For Lead and Head titles, and postings that mention an MBA: AI framed as value, cost and risk.",
+     "gaps": [
+      "AI strategy",
+      "MBA",
+      "Leadership scope"
+     ]
+    },
+    {
+     "id": "train",
+     "name": "Training and facilitation",
+     "why": "Formats that make sessions end in decisions and practice.",
+     "gaps": [
+      "Training",
+      "Facilitation",
+      "CoP"
+     ]
+    },
+    {
+     "id": "plat",
+     "name": "AI in SAP and Salesforce",
+     "why": "Some AI roles sit inside SAP or Salesforce shops. A short tour of their AI features is enough to talk the language.",
+     "gaps": [
+      "SAP or Salesforce"
+     ]
+    },
+    {
+     "id": "pm",
+     "name": "AI for project managers and PMP",
+     "why": "Some AI roles still ask for PMP.",
+     "gaps": [
+      "PMP",
+      "Project management"
+     ]
+    },
+    {
+     "id": "keep",
+     "name": "Stay current",
+     "why": "A few minutes a week so interview examples stay fresh.",
+     "gaps": []
+    }
+   ],
+   "items": [
+    {
+     "g": "value",
+     "n": "DORA 2025: State of AI-assisted Software Development",
+     "u": "https://dora.dev/research/2025/dora-report/",
+     "t": "Report",
+     "h": "3",
+     "c": "Free",
+     "gap": "Research on how AI assistance changes software delivery, with metrics you can reuse."
+    },
+    {
+     "g": "value",
+     "n": "McKinsey: The state of AI in 2026",
+     "u": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+     "t": "Report",
+     "h": "1",
+     "c": "Free",
+     "gap": "Market figures on AI adoption and value, useful to put your own numbers in context."
+    },
+    {
+     "g": "value",
+     "n": "Microsoft Copilot Dashboard (Viva Insights)",
+     "u": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard",
+     "t": "Docs",
+     "h": "2",
+     "c": "Free",
+     "gap": "Microsoft's official measures of Copilot adoption and impact."
+    },
+    {
+     "g": "change",
+     "n": "Prosci ADKAR model",
+     "u": "https://www.prosci.com/methodology/adkar",
+     "t": "Framework",
+     "h": "1",
+     "c": "Free to read",
+     "gap": "The change model most recruiters and clients recognise."
+    },
+    {
+     "g": "change",
+     "n": "Kotter's 8 steps for leading change",
+     "u": "https://www.kotterinc.com/methodology/8-steps/",
+     "t": "Framework",
+     "h": "1",
+     "c": "Free",
+     "gap": "A classic change sequence for leading an organisation-wide rollout."
+    },
+    {
+     "g": "gov",
+     "n": "NIST AI Risk Management Framework",
+     "u": "https://www.nist.gov/itl/ai-risk-management-framework",
+     "t": "Framework",
+     "h": "4",
+     "c": "Free",
+     "gap": "The free reference framework for AI risk. Good base for a responsible AI line on a CV."
+    },
+    {
+     "g": "gov",
+     "n": "ISO/IEC 42001 AI management system",
+     "u": "https://www.iso.org/standard/42001",
+     "t": "Standard",
+     "h": "6",
+     "c": "Paid (free preview)",
+     "gap": "The certifiable AI management standard, for audit-level governance roles."
+    },
+    {
+     "g": "gov",
+     "n": "EU AI Act explorer",
+     "u": "https://artificialintelligenceact.eu/",
+     "t": "Reference",
+     "h": "2",
+     "c": "Free",
+     "gap": "The EU risk tiers, to classify AI use cases."
+    },
+    {
+     "g": "gov",
+     "n": "OECD AI Principles",
+     "u": "https://oecd.ai/en/ai-principles",
+     "t": "Principles",
+     "h": "0.5",
+     "c": "Free",
+     "gap": "Short principles many company AI policies quote."
+    },
+    {
+     "g": "adopt",
+     "n": "Microsoft Cloud Adoption Framework: AI adoption",
+     "u": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/",
+     "t": "Playbook",
+     "h": "3",
+     "c": "Free",
+     "gap": "Microsoft's AI adoption playbook for enterprises."
+    },
+    {
+     "g": "adopt",
+     "n": "Microsoft Copilot adoption hub and Champions Community",
+     "u": "https://adoption.microsoft.com/en-us/copilot/",
+     "t": "Playbook + community",
+     "h": "2",
+     "c": "Free",
+     "gap": "Copilot rollout kits and a champions community."
+    },
+    {
+     "g": "adopt",
+     "n": "Google Cloud AI Adoption Framework",
+     "u": "https://cloud.google.com/resources/cloud-ai-adoption-framework-whitepaper",
+     "t": "Whitepaper",
+     "h": "2",
+     "c": "Free (form)",
+     "gap": "Google's maturity model for AI adoption."
+    },
+    {
+     "g": "cert",
+     "n": "Google Cloud Generative AI Leader",
+     "u": "https://cloud.google.com/learn/certification/generative-ai-leader",
+     "t": "Certification",
+     "h": "15-20",
+     "c": "USD 99",
+     "gap": "A business-level GenAI credential, no coding."
+    },
+    {
+     "g": "cert",
+     "n": "AWS Certified AI Practitioner",
+     "u": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+     "t": "Certification",
+     "h": "25-35",
+     "c": "USD 100",
+     "gap": "An entry AI credential from AWS."
+    },
+    {
+     "g": "cert",
+     "n": "IAPP AI Governance Professional (AIGP)",
+     "u": "https://iapp.org/certify/aigp/",
+     "t": "Certification",
+     "h": "40+",
+     "c": "Paid",
+     "gap": "The best-known AI governance certification."
+    },
+    {
+     "g": "basics",
+     "n": "AI Fluency: Framework and Foundations (Claude Academy)",
+     "u": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+     "t": "Course",
+     "h": "4",
+     "c": "Free",
+     "gap": "A short framework for working well with AI, good for teaching others."
+    },
+    {
+     "g": "basics",
+     "n": "Generative AI for Everyone (DeepLearning.AI)",
+     "u": "https://www.deeplearning.ai/courses/generative-ai-for-everyone/",
+     "t": "Course",
+     "h": "5",
+     "c": "Free to audit",
+     "gap": "GenAI basics for non-engineers."
+    },
+    {
+     "g": "basics",
+     "n": "Elements of AI",
+     "u": "https://www.elementsofai.com/",
+     "t": "Course",
+     "h": "self-paced",
+     "c": "Free",
+     "gap": "A free introduction to AI concepts."
+    },
+    {
+     "g": "basics",
+     "n": "AI For Everyone (Andrew Ng)",
+     "u": "https://www.deeplearning.ai/courses/ai-for-everyone",
+     "t": "Course",
+     "h": "7",
+     "c": "Free to watch, certificate USD 49",
+     "gap": "How companies pick AI projects and build an AI strategy, in business terms."
+    },
+    {
+     "g": "code",
+     "n": "DeepLearning.AI: AI Python for Beginners",
+     "u": "https://www.deeplearning.ai/short-courses/ai-python-for-beginners/",
+     "t": "Course",
+     "h": "11",
+     "c": "Free",
+     "gap": "Python taught through AI tasks."
+    },
+    {
+     "g": "code",
+     "n": "Python for Everybody (py4e)",
+     "u": "https://www.py4e.com",
+     "t": "Course",
+     "h": "30+",
+     "c": "Free",
+     "gap": "Full beginner Python with a free book and exercises."
+    },
+    {
+     "g": "code",
+     "n": "SQLBolt",
+     "u": "https://sqlbolt.com/",
+     "t": "Interactive lessons",
+     "h": "4",
+     "c": "Free",
+     "gap": "Enough SQL to pull adoption and usage numbers yourself."
+    },
+    {
+     "g": "agents",
+     "n": "Hugging Face AI Agents Course",
+     "u": "https://huggingface.co/learn/agents-course/unit0/introduction",
+     "t": "Course",
+     "h": "3-4 a week",
+     "c": "Free, certificate included",
+     "gap": "How agents work and how to build one in code, with a free certificate."
+    },
+    {
+     "g": "agents",
+     "n": "Anthropic: Building effective agents",
+     "u": "https://www.anthropic.com/engineering/building-effective-agents",
+     "t": "Article",
+     "h": "1",
+     "c": "Free",
+     "gap": "Patterns for agent design, useful to explain your own agents."
+    },
+    {
+     "g": "agents",
+     "n": "Microsoft Learn: Agent in a day",
+     "u": "https://learn.microsoft.com/en-us/training/paths/agents-online-workshop/",
+     "t": "Learning path",
+     "h": "4 modules",
+     "c": "Free",
+     "gap": "Build agents in Microsoft 365 Copilot and Copilot Studio."
+    },
+    {
+     "g": "evals",
+     "n": "Your AI Product Needs Evals (Hamel Husain)",
+     "u": "https://hamel.dev/blog/posts/evals/",
+     "t": "Article",
+     "h": "1",
+     "c": "Free",
+     "gap": "A plain guide to testing an AI workflow, with a worked case."
+    },
+    {
+     "g": "evals",
+     "n": "Anthropic: Demystifying evals for AI agents",
+     "u": "https://anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "t": "Guide",
+     "h": "1",
+     "c": "Free",
+     "gap": "How to design and keep evaluation sets for agents."
+    },
+    {
+     "g": "strat",
+     "n": "Wharton: AI For Business specialization",
+     "u": "https://www.coursera.org/specializations/ai-for-business-wharton",
+     "t": "Specialization",
+     "h": "44",
+     "c": "Paid (Coursera, aid available)",
+     "gap": "A university name on AI strategy and governance, a partial answer to MBA-preferred postings."
+    },
+    {
+     "g": "train",
+     "n": "Liberating Structures menu",
+     "u": "https://www.liberatingstructures.com/ls",
+     "t": "Method library",
+     "h": "2",
+     "c": "Free",
+     "gap": "Facilitation methods where every person takes part."
+    },
+    {
+     "g": "plat",
+     "n": "Trailhead: Get Ready for Agentforce",
+     "u": "https://trailhead.salesforce.com/content/learn/trails/get-ready-for-agentforce",
+     "t": "Trail",
+     "h": "2",
+     "c": "Free (Trailhead account)",
+     "gap": "Salesforce's AI agent product, in under two hours."
+    },
+    {
+     "g": "plat",
+     "n": "SAP Learning: Discovering SAP Business AI",
+     "u": "https://learning.sap.com/courses/discovering-sap-business-ai",
+     "t": "Course",
+     "h": "1",
+     "c": "Free",
+     "gap": "A 40-minute tour of SAP's AI features."
+    },
+    {
+     "g": "pm",
+     "n": "PMI: Generative AI Overview for Project Managers",
+     "u": "https://www.pmi.org/shop/p-/elearning/generative-ai-overview-for-project-managers/el083",
+     "t": "eLearning",
+     "h": "5 PDUs",
+     "c": "Free (PMI account)",
+     "gap": "PMI's own AI course; also counts toward PMP education hours."
+    },
+    {
+     "g": "pm",
+     "n": "PMI: PMP certification requirements",
+     "u": "https://www.pmi.org/certifications/project-management-pmp",
+     "t": "Certification",
+     "h": "35 h training + exam",
+     "c": "Paid",
+     "gap": "Check the rules (3 years leading projects with a degree, 35 hours of training) before committing."
+    },
+    {
+     "g": "keep",
+     "n": "One Useful Thing (Ethan Mollick)",
+     "u": "https://www.oneusefulthing.org/",
+     "t": "Newsletter",
+     "h": "0.25/wk",
+     "c": "Free",
+     "gap": "AI at work, with examples you can cite in AI adoption conversations."
+    },
+    {
+     "g": "keep",
+     "n": "The Batch (DeepLearning.AI)",
+     "u": "https://www.deeplearning.ai/the-batch/",
+     "t": "Newsletter",
+     "h": "0.25/wk",
+     "c": "Free",
+     "gap": "Weekly AI news in plain words, to keep your examples current."
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery & Program",
+   "umb": "Delivery",
+   "prio": "later",
+   "intro": "Lower priority. For Delivery and Program roles.",
+   "groups": [
+    {
+     "id": "pmp",
+     "name": "PMP and program management",
+     "why": "PMP is the certification Delivery postings name most.",
+     "gaps": [
+      "PMP",
+      "Project management",
+      "Program mgmt"
+     ]
+    },
+    {
+     "id": "flow",
+     "name": "Flow and scaling",
+     "why": "Kanban and SAFe credentials that Delivery postings name.",
+     "gaps": [
+      "Kanban",
+      "Flow metrics",
+      "SAFe",
+      "ART/RTE"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "g": "pmp",
+     "n": "PMI: PMP certification requirements",
+     "u": "https://www.pmi.org/certifications/project-management-pmp",
+     "t": "Certification",
+     "h": "35 h training + exam",
+     "c": "Paid",
+     "gap": "The official rules and the application."
+    },
+    {
+     "g": "flow",
+     "n": "The Kanban Guide (2025)",
+     "u": "https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf",
+     "t": "Guide",
+     "h": "0.5",
+     "c": "Free",
+     "gap": "Four pages on flow, WIP and flow metrics."
+    },
+    {
+     "g": "flow",
+     "n": "Scaled Agile: Release Train Engineer",
+     "u": "https://www.scaledagile.com/role/release-train-engineer",
+     "t": "Certification",
+     "h": "course + 2 h exam",
+     "c": "Paid",
+     "gap": "The RTE credential named in SAFe Delivery roles."
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "name": "Process & Operating Model",
+   "umb": "Operating Model",
+   "prio": "later",
+   "intro": "Lower priority. For Process, Strategy and Operating Model roles.",
+   "groups": [
+    {
+     "id": "ba",
+     "name": "Business analysis and process design",
+     "why": "For postings that ask for requirements and process modelling.",
+     "gaps": [
+      "Business analysis",
+      "Process design"
+     ]
+    },
+    {
+     "id": "om",
+     "name": "Operating model and ways of working",
+     "why": "The vocabulary Operating Model roles use for team design and goals.",
+     "gaps": [
+      "Ways of working",
+      "OKRs",
+      "Kaizen/Kata",
+      "Agile transformation"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "g": "ba",
+     "n": "IIBA: Entry Certificate in Business Analysis (ECBA)",
+     "u": "https://www.iiba.org/business-analysis-certifications/ecba/",
+     "t": "Certification",
+     "h": "exam",
+     "c": "Paid (USD 196 members, 316 others)",
+     "gap": "The entry business analysis credential, with no training hours required."
+    },
+    {
+     "g": "ba",
+     "n": "Camunda Academy: BPMN 2.0",
+     "u": "https://academy.camunda.com/camunda-bpmn",
+     "t": "Course",
+     "h": "8",
+     "c": "Free (account)",
+     "gap": "Process modelling in BPMN, the notation most process roles expect."
+    },
+    {
+     "g": "om",
+     "n": "Team Topologies: key concepts",
+     "u": "https://teamtopologies.com/key-concepts",
+     "t": "Reference",
+     "h": "1",
+     "c": "Free",
+     "gap": "Team types and interaction modes, the common language of operating-model work."
+    },
+    {
+     "g": "om",
+     "n": "What Matters: OKR templates",
+     "u": "https://www.whatmatters.com/resources/okr-templates",
+     "t": "Templates",
+     "h": "1",
+     "c": "Free",
+     "gap": "Ready OKR planners for one OKR cycle with a team."
+    },
+    {
+     "g": "om",
+     "n": "Toyota Kata (Mike Rother)",
+     "u": "https://public.websites.umich.edu/~jmondisa/TK/Homepage.html",
+     "t": "Reference",
+     "h": "2",
+     "c": "Free",
+     "gap": "The improvement kata, a habit for continuous improvement."
+    }
+   ]
+  },
+  {
+   "id": "effect",
+   "name": "Engineering Effectiveness",
+   "umb": "Effectiveness",
+   "prio": "later",
+   "intro": "Lower priority. For Developer Productivity and Atlassian / Jira roles.",
+   "groups": [
+    {
+     "id": "dx",
+     "name": "Developer productivity metrics",
+     "why": "The metric frames these roles expect you to defend.",
+     "gaps": [
+      "Dev productivity",
+      "Eng effectiveness",
+      "DevOps/CI-CD"
+     ]
+    },
+    {
+     "id": "tools",
+     "name": "Atlassian and Jira",
+     "why": "Credentials for Atlassian-heavy roles.",
+     "gaps": [
+      "Atlassian",
+      "Jira"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "g": "dx",
+     "n": "The SPACE of Developer Productivity",
+     "u": "https://queue.acm.org/detail.cfm?id=3454124",
+     "t": "Paper",
+     "h": "1",
+     "c": "Free",
+     "gap": "The research frame most productivity roles quote."
+    },
+    {
+     "g": "dx",
+     "n": "DX Core 4",
+     "u": "https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/",
+     "t": "Guide",
+     "h": "1",
+     "c": "Free",
+     "gap": "Joins DORA, SPACE and developer experience into four measures."
+    },
+    {
+     "g": "dx",
+     "n": "DORA 2025: State of AI-assisted Software Development",
+     "u": "https://dora.dev/research/2025/dora-report/",
+     "t": "Report",
+     "h": "3",
+     "c": "Free",
+     "gap": "The latest DORA research, focused on AI-assisted delivery."
+    },
+    {
+     "g": "tools",
+     "n": "Atlassian Community Learning",
+     "u": "https://community.atlassian.com/learning",
+     "t": "Courses and certifications",
+     "h": "varies",
+     "c": "Free courses, paid exams",
+     "gap": "Jira courses and Atlassian certifications in one place."
+    }
+   ]
+  }
+ ]
+}

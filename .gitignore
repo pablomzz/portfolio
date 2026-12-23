@@ -1,0 +1,24 @@
+node_modules
+# built pages and backups
+out*.html
+dummy.html
+*.bak.html
+reinvention-kit.html
+scratch/
+# test output, rebuilt on every run
+tests/run*.out
+tests/logs-*.txt
+tests/timing.txt
+tests/preview*.html
+tests/reinvention-kit*.html
+tests/*.png
+tests/guard/out*/
+tests/guard/base-png/
+tests/guard/baseline*.json
+# agent worktrees for parallel sessions
+.claude/worktrees/
+# hook decision log, written by tools/hook-log.js
+.claude/logs/
+# bands monitor reports, written by tools/check-bands.js
+ops/out/
+__pycache__/

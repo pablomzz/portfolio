@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Current Condition Walk — AugenLoop Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;margin:0 0 .4em;line-height:1.2}em{font-family:Fraunces,serif;color:var(--terra)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 18px}.brand{display:flex;align-items:center;gap:2px;font-family:Fraunces,serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:15px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-1px}
+.eye:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#5A3A28;left:4px;top:1.5px}
+.lede{color:var(--muted);margin:.2em 0 0}h1{font-size:clamp(28px,6vw,42px);margin-top:12px}
+.mono,label.l{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(90,58,40,.07);margin-bottom:18px}
+.grid{display:grid;gap:14px}@media(min-width:800px){.g3{grid-template-columns:2fr 2fr 1fr}.cands{grid-template-columns:1fr}}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{resize:vertical;min-height:96px}input:focus,textarea:focus,select:focus{outline:2px solid var(--terra2);outline-offset:1px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{border:1px solid var(--line);background:var(--alt);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+.pill:hover,.pill.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font:12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted);margin-right:6px}
+.btn{font:500 15px 'DM Sans';border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--terra);color:#fff}
+.btn.ghost{background:transparent;color:var(--terra);border:1.5px solid var(--terra)}.btn.sm{padding:6px 12px;font-size:13px}
+.btn:hover{filter:brightness(1.07)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tc{position:relative;border-left:6px solid var(--terra)}.tc.dragging{opacity:.5}.tc.over{outline:2px dashed var(--honey)}
+.tc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.rank{font-family:Fraunces,serif;font-size:28px;color:var(--terra);font-style:italic}
+.handle{cursor:grab;font-size:20px;color:var(--muted);user-select:none;padding:0 6px}
+.metrics{display:grid;gap:10px}@media(min-width:640px){.metrics{grid-template-columns:1fr 1fr}}
+.m{background:var(--alt);border-radius:16px;padding:10px 12px}.m b{display:block;font-size:15px}
+.sec{margin-top:10px}.sec ul{margin:4px 0 0;padding-left:20px}
+.smart{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sb{font:12px 'DM Sans',system-ui,sans-serif;border-radius:999px;padding:3px 10px;border:1px solid}
+.ok{color:var(--sage);border-color:var(--sage);background:#EEF3EC}.no{color:var(--terra);border-color:var(--terra2);background:#FBEDE6}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}.score{font-family:Fraunces;font-size:20px}
+details summary{cursor:pointer;color:var(--plum);font-weight:500}
+pre{white-space:pre-wrap;background:var(--alt);border-radius:16px;padding:14px;font:13px/1.5 'DM Mono',monospace;max-height:340px;overflow:auto}
+.note{background:#FFF6E3;border:1px solid #EBD3A3;border-radius:14px;padding:8px 12px;font-size:13px;color:#6b5020}
+details.sugg{background:var(--alt);border:1px dashed var(--line);border-radius:14px;padding:8px 12px;margin-top:10px;color:var(--muted)}details.sugg summary{color:var(--muted);font-size:14px}details.sugg textarea{color:var(--muted)}
+.hand{background:#FFF6E3;border:1px solid #EBD3A3;border-radius:16px;padding:12px;margin-top:12px}.hand textarea{font:12px 'DM Mono',monospace;min-height:64px}
+.ccok{color:var(--sage);font-size:14px}.ccbad{color:var(--terra);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}
+.steps button{font:500 13px 'DM Sans';border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:44px}
+.steps button[aria-current=step]{background:var(--text);color:#fff;border-color:var(--text)}
+.steps button.done:not([aria-current=step]){border-color:var(--sage);color:var(--sage)}
+.tip{background:#EEF3EC;border:1px solid #C9D8C6;border-radius:14px;padding:10px 12px;font-size:14px;color:#33493A;margin:10px 0}
+.tip b{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.f{display:block;margin:10px 0}.f>span{display:block;margin-bottom:4px}
+.two{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.list{list-style:none;margin:10px 0;padding:0}.list li{display:flex;gap:6px;align-items:center;background:var(--alt);border-radius:14px;padding:6px 8px;margin-bottom:6px}
+.list li .tx{flex:1;min-width:0;overflow-wrap:anywhere}.list li .n{font:12px 'DM Sans',system-ui,sans-serif;color:var(--muted);min-width:22px}
+.ib{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;min-width:44px;min-height:44px;cursor:pointer;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.stat{background:var(--alt);border-radius:14px;padding:8px 10px}.stat b{display:block;font-family:Fraunces,serif;font-size:22px}
+svg.run{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:-4px 0 0;position:sticky;bottom:0;padding:10px 0;background:var(--bg);z-index:2}
+.code{font:12px/1.4 'DM Mono',monospace;word-break:break-all;background:var(--alt);border-radius:14px;padding:10px;min-height:44px;max-height:120px;overflow:auto}
+.err{color:var(--terra);font-size:14px}.okm{color:var(--sage);font-size:14px}
+.sum dt{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:10px}.sum dd{margin:2px 0 0}
+a{color:var(--terra)}a.btn{display:inline-flex;align-items:center;text-decoration:none}
+</style></head><body><div class="wrap">
+<a href="#main" class="sr-only">Skip to content</a>
+<header class="open">
+ <h1>Current Condition <em>Walk</em></h1>
+ <p class="say">Go and see how the work runs today.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A phone-first go-and-see: grasp how the process really runs today, with numbers and what you saw, before anyone sets a target.</p></details>
+</header>
+<main id="main">
+<div class="note" id="sampleNote" hidden>Showing <b>sample data</b> (fictional team). Replace it with what you observe.</div>
+<nav aria-label="Walk steps"><ol class="steps" id="steps"></ol></nav>
+
+<section class="card" data-step="0" aria-labelledby="h0"><h2 id="h0" tabindex="-1">1 · Focus process &amp; metric</h2>
+<div class="tip"><b>Kata tip</b>In Toyota Kata you never set a target first. You go and see the process (the "gemba") and grasp its current condition: one outcome metric, how it behaves over time, and the steps people actually follow.</div>
+<div class="row"><button class="btn ghost sm" id="loadSample" type="button">Load sample (fictional)</button><button class="btn ghost sm" id="reset" type="button">Start over</button></div>
+<label class="f"><span class="l">Team</span><input id="team" type="text" placeholder="e.g. Payments squad" autocomplete="off"></label>
+<label class="f"><span class="l">Focus process</span><input id="process" type="text" placeholder="e.g. Code review, from PR opened to merged" autocomplete="off"></label>
+<div class="two"><label class="f"><span class="l">Outcome metric</span><input id="metric" type="text" placeholder="e.g. PR review wait time" autocomplete="off"></label>
+<label class="f"><span class="l">Unit</span><input id="unit" type="text" placeholder="e.g. hours" autocomplete="off"></label></div>
+<label class="f"><span class="l">Walk date</span><input id="date" type="date"></label>
+<p class="hint">Pick a metric you can count or time right now by watching. One process, one metric — keep it narrow.</p>
+</section>
+
+<section class="card" data-step="1" aria-labelledby="h1" hidden><h2 id="h1" tabindex="-1">2 · Measure data points</h2>
+<div class="tip"><b>Kata tip</b>Record 5–10 real observations, each with when it happened. A single number hides variation; a run chart shows whether the process is stable, drifting, or erratic.</div>
+<form id="ptForm" class="two"><label class="f"><span class="l">Value (<span id="unitL">unit</span>)</span><input id="pv" type="number" step="any" inputmode="decimal" required></label>
+<label class="f"><span class="l">When</span><input id="pt" type="datetime-local"></label>
+<button class="btn" type="submit">Add data point</button></form>
+<p id="ptMsg" class="hint" role="status" aria-live="polite"></p>
+<div class="stats"><div class="stat"><span class="mono">Points</span><b id="sN">0</b></div><div class="stat"><span class="mono">Median</span><b id="sMed">–</b></div><div class="stat"><span class="mono">Range</span><b id="sRng">–</b></div></div>
+<div id="chart"></div>
+<ul class="list" id="ptList" aria-label="Data points"></ul>
+</section>
+
+<section class="card" data-step="2" aria-labelledby="h2" hidden><h2 id="h2" tabindex="-1">3 · Process steps as observed</h2>
+<div class="tip"><b>Kata tip</b>Write the steps you actually watched happen, in order — not the official process doc. Waits, handoffs and rework loops count as steps.</div>
+<form id="stForm" class="row"><label class="f" style="flex:1;min-width:200px"><span class="l">Step</span><input id="st" type="text" required autocomplete="off" placeholder="e.g. PR waits in queue for a reviewer"></label><button class="btn" type="submit">Add step</button></form>
+<ol class="list" id="stList" aria-label="Process steps"></ol>
+<p class="sr-only" role="status" aria-live="polite" id="stMsg"></p>
+</section>
+
+<section class="card" data-step="3" aria-labelledby="h3" hidden><h2 id="h3" tabindex="-1">4 · Observations</h2>
+<div class="tip"><b>Kata tip</b>What did you <i>see</i>, not what you think. "3 PRs sat 4+ hours with no reviewer assigned" is a fact; "reviewers are lazy" is an opinion. Facts lead to good experiments later.</div>
+<form id="obForm"><label class="f"><span class="l">What did you see?</span><textarea id="ob" required placeholder="e.g. Reviewer switched to a meeting mid-review; PR resumed next morning"></textarea></label><button class="btn" type="submit">Add observation</button></form>
+<p id="obWarn" class="hint" role="status" aria-live="polite"></p>
+<ul class="list" id="obList" aria-label="Observations"></ul>
+</section>
+
+<section class="card" data-step="4" aria-labelledby="h4" hidden><h2 id="h4" tabindex="-1">5 · Summary card</h2>
+<div class="tip"><b>Next in the kata</b>With the current condition grasped, the next step is a target condition: where you want this metric to be by a date. Copy the code below and paste it into the Target Condition Generator.</div>
+<dl class="sum" id="sum"></dl>
+<h3 style="margin-top:16px">AUGENLOOP-CC code</h3>
+<div class="code" id="ccOut" tabindex="0" role="region" aria-label="Current condition code"></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="copy" type="button">Copy code</button>
+<a class="btn ghost" id="tcLink" href="target-condition.html">Open Target Condition Generator</a>
+<a class="btn ghost" id="md" href="#" download="current-condition.md">Export Markdown</a></div>
+<p class="hint" id="copyWhy">Paste this code there to start your target condition from this baseline.</p>
+<p id="copyMsg" class="okm" role="status" aria-live="polite"></p>
+</section>
+
+<div class="nav" id="navBar"><button class="btn ghost" id="prev" type="button">← Back</button><button class="btn" id="next" type="button">Next →</button></div>
+<section class="card" style="margin-top:18px"><details><summary>Edit an existing walk (paste a code)</summary>
+<label class="f"><span class="l">Paste an AUGENLOOP-CC code</span><textarea id="ccIn" placeholder="AUGENLOOP-CC:eyJ2Ijox…"></textarea></label>
+<button class="btn ghost" id="loadCC" type="button">Load code</button>
+<p id="ccMsg" role="status" aria-live="polite"></p>
+</details></section>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Lab prototype · sample data — no data leaves your browser.</footer>
+</div>
+<script>
+(function(){
+var PFX="AUGENLOOP-CC:",KEY="augenloop-ccwalk-draft",NAMES=["Focus","Measure","Steps","Observe","Summary"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function blank(){return {team:"",process:"",metric:"",unit:"",date:today(),points:[],steps:[],obs:[],sample:false,step:0}}
+var S=blank();
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.points)S=Object.assign(blank(),o)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function median(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function fmt(n){return n==null?"–":String(Math.round(n*100)/100)}
+function vals(){return S.points.map(function(p){return p.v})}
+function encode(o){return PFX+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decode(code){var c=String(code||"").trim().replace(/\s+/g,"");if(c.indexOf(PFX)!==0)throw new Error("Code must start with "+PFX);
+ var o=JSON.parse(decodeURIComponent(escape(atob(c.slice(PFX.length)))));if(!o||o.v!==1)throw new Error("Unsupported code version");return o}
+function ccObj(){var m=median(vals());return {v:1,metric:S.metric,unit:S.unit,value:m==null?null:Math.round(m*100)/100,date:S.date||today(),team:S.team,observations:S.obs.slice(),steps:S.steps.slice()}}
+function fields(){["team","process","metric","unit","date"].forEach(function(k){$(k).value=S[k]||""})}
+["team","process","metric","unit","date"].forEach(function(k){$(k).addEventListener("input",function(){S[k]=this.value;save();$("unitL").textContent=S.unit||"unit"})});
+function stepsNav(){var h="";NAMES.forEach(function(n,i){var done=i<4&&isDone(i);h+='<li><button type="button" data-go="'+i+'"'+(i===S.step?' aria-current="step"':'')+(done?' class="done"':'')+'>'+(i+1)+' '+n+(done?'<span class="sr-only"> (done)</span>':'')+'</button></li>'});$("steps").innerHTML=h}
+function isDone(i){return i===0?!!(S.metric&&S.unit):i===1?S.points.length>=5:i===2?S.steps.length>0:S.obs.length>0}
+function go(i,focus){S.step=Math.max(0,Math.min(4,i));save();document.querySelectorAll("[data-step]").forEach(function(s){s.hidden=+s.dataset.step!==S.step});
+ $("prev").disabled=S.step===0;$("next").hidden=S.step===4;render();if(focus){var h=$("h"+S.step);h.focus();h.scrollIntoView({block:"start"})}}
+$("steps").addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(b)go(+b.dataset.go,true)});
+$("prev").onclick=function(){go(S.step-1,true)};$("next").onclick=function(){go(S.step+1,true)};
+function chart(){var p=S.points;if(p.length<2){$("chart").innerHTML='<p class="hint">Add at least 2 points to see the run chart.</p>';return}
+ var W=340,H=170,L=40,R=14,T=12,B=26,v=vals(),mn=Math.min.apply(0,v),mx=Math.max.apply(0,v);if(mx===mn){mx+=1;mn-=1}
+ var md=median(v),x=function(i){return L+i*(W-L-R)/(p.length-1)},y=function(n){return T+(mx-n)*(H-T-B)/(mx-mn)};
+ var pts=p.map(function(q,i){return x(i).toFixed(1)+","+y(q.v).toFixed(1)}).join(" ");
+ var s='<svg class="run" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Run chart of '+p.length+' points, median '+fmt(md)+' '+esc(S.unit)+', range '+fmt(mn)+' to '+fmt(mx)+'">';
+ s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(md)+'" y2="'+y(md)+'" stroke="#506D55" stroke-dasharray="4 3"/><text x="'+(W-R-2)+'" y="'+(y(md)-5)+'" text-anchor="end" font-size="10" fill="#506D55" font-family="DM Mono">median '+fmt(md)+'</text>';
+ s+='<text x="'+(L-4)+'" y="'+(y(mx)+4)+'" text-anchor="end" font-size="10" fill="#6E5F55">'+fmt(mx)+'</text><text x="'+(L-4)+'" y="'+(y(mn)+4)+'" text-anchor="end" font-size="10" fill="#6E5F55">'+fmt(mn)+'</text>';
+ s+='<polyline points="'+pts+'" fill="none" stroke="#A84928" stroke-width="2"/>';
+ p.forEach(function(q,i){s+='<circle cx="'+x(i)+'" cy="'+y(q.v)+'" r="3.5" fill="#A84928"/>'});
+ s+='<text x="'+L+'" y="'+(H-8)+'" font-size="10" fill="#6E5F55">'+esc(short(p[0].t))+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="#6E5F55">'+esc(short(p[p.length-1].t))+'</text></svg>';
+ $("chart").innerHTML=s}
+function short(t){return t?String(t).replace("T"," ").slice(5,16):"—"}
+function listHTML(arr,kind,num){return arr.map(function(t,i){var lbl=kind==="pt"?short(t.t)+" · "+fmt(t.v)+" "+S.unit:t;
+ return '<li><span class="n">'+(i+1)+'</span><span class="tx">'+esc(lbl)+'</span>'+(num?'<button class="ib" type="button" data-k="'+kind+'" data-a="up" data-i="'+i+'" aria-label="Move step '+(i+1)+' up"'+(i===0?' disabled':'')+'>↑</button><button class="ib" type="button" data-k="'+kind+'" data-a="dn" data-i="'+i+'" aria-label="Move step '+(i+1)+' down"'+(i===arr.length-1?' disabled':'')+'>↓</button>':'')+'<button class="ib" type="button" data-k="'+kind+'" data-a="rm" data-i="'+i+'" aria-label="Remove item '+(i+1)+'">✕</button></li>'}).join("")}
+function render(){stepsNav();$("sampleNote").hidden=!S.sample;$("unitL").textContent=S.unit||"unit";
+ var v=vals(),md=median(v);$("sN").textContent=v.length;$("sMed").textContent=fmt(md);$("sRng").textContent=v.length?fmt(Math.min.apply(0,v))+"–"+fmt(Math.max.apply(0,v)):"–";
+ $("ptList").innerHTML=listHTML(S.points,"pt");$("stList").innerHTML=listHTML(S.steps,"st",true);$("obList").innerHTML=listHTML(S.obs,"ob");chart();
+ if(S.step===4)summary()}
+function summary(){var o=ccObj(),miss=[];if(!S.metric)miss.push("the metric");if(!S.unit)miss.push("the unit");if(S.points.length<5)miss.push("at least 5 data points ("+S.points.length+" so far)");
+ var h=(S.sample?'<dd class="note">Sample data — fictional.</dd>':'')+'<dt>Team</dt><dd>'+esc(S.team||"—")+'</dd><dt>Process</dt><dd>'+esc(S.process||"—")+'</dd><dt>Current condition</dt><dd><b>'+esc(S.metric||"No metric")+'</b>: median <b>'+fmt(median(vals()))+' '+esc(S.unit)+'</b> across '+S.points.length+' points'+(S.points.length?' (range '+$("sRng").textContent+')':'')+', walk on '+esc(o.date)+'</dd>';
+ h+='<dt>Steps observed</dt><dd>'+(S.steps.length?'<ol>'+S.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ol>':'—')+'</dd><dt>Observations</dt><dd>'+(S.obs.length?'<ul>'+S.obs.map(function(s){return '<li>'+esc(s)+'</li>'}).join("")+'</ul>':'—')+'</dd>';
+ if(miss.length)h+='<dd class="err">Still missing: '+esc(miss.join(", "))+'. '+(S.points.length?"You can still copy the code.":"The code needs at least one data point.")+'</dd>';
+ $("copy").disabled=!S.points.length;$("copyWhy").textContent=S.points.length?"Paste this code there to start your target condition from this baseline.":"The button is off because there is no data point yet. Add one in step 2.";
+ $("sum").innerHTML=h;$("ccOut").textContent=encode(o);
+ var md=$("md");if(md.dataset.u)URL.revokeObjectURL(md.dataset.u);var u=URL.createObjectURL(new Blob([markdown(o)],{type:"text/markdown"}));md.href=u;md.dataset.u=u}
+function markdown(o){var L=["# Current condition — "+(S.metric||"no metric yet"),"",(S.sample?"> Sample data (fictional).\n":"")+"- Team: "+(S.team||"—"),"- Process: "+(S.process||"—"),"- Walk date: "+o.date,"- Median: "+fmt(median(vals()))+" "+S.unit+" (n="+S.points.length+", range "+$("sRng").textContent+")","","## Data points","| # | When | Value |","|---|---|---|"];
+ S.points.forEach(function(p,i){L.push("| "+(i+1)+" | "+short(p.t)+" | "+fmt(p.v)+" |")});
+ L.push("","## Process steps (as observed)");S.steps.forEach(function(s,i){L.push((i+1)+". "+s)});
+ L.push("","## Observations");S.obs.forEach(function(s){L.push("- "+s)});
+ L.push("","## Handoff code (paste into Target Condition Generator)","","    "+encode(o),"","_AugenLoop Lab prototype — generated in your browser._");return L.join("\n")}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=b.dataset.k,i=+b.dataset.i,a=b.dataset.a,arr=k==="pt"?S.points:k==="st"?S.steps:S.obs;
+ if(a==="rm")arr.splice(i,1);else{var j=a==="up"?i-1:i+1;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;$("stMsg").textContent="Moved to position "+(j+1)}
+ save();render();if(a!=="rm"){var nb=document.querySelector('[data-k="st"][data-a="'+a+'"][data-i="'+(a==="up"?i-1:i+1)+'"]');(nb&&!nb.disabled?nb:$("st")).focus()}});
+function nowLocal(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$("pt").value=nowLocal();
+$("ptForm").onsubmit=function(e){e.preventDefault();var v=parseFloat($("pv").value);if(isNaN(v)){$("ptMsg").textContent="Enter a number.";return}
+ S.points.push({v:v,t:$("pt").value||nowLocal()});S.points.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});$("pv").value="";$("pt").value=nowLocal();save();render();
+ $("ptMsg").textContent="Added. "+S.points.length+" point"+(S.points.length>1?"s":"")+(S.points.length<5?" — aim for 5–10.":" — enough for a first picture.");$("pv").focus()};
+$("stForm").onsubmit=function(e){e.preventDefault();var t=$("st").value.trim();if(!t)return;S.steps.push(t);$("st").value="";save();render();$("stMsg").textContent="Step "+S.steps.length+" added";$("st").focus()};
+var OPIN=/\b(lazy|bad|always|never|should|think|feel|obviously|don't care|careless|incompetent|vag[oa]s?|mal|siempre|nunca|deber[ií]an?|creo|pienso|siento|obviamente|no les importa|incapa(?:z|ces))\b/i;
+$("ob").addEventListener("input",function(){$("obWarn").textContent=OPIN.test(this.value)?"Sounds like an interpretation. Can you describe what you saw or counted instead?":""});
+$("obForm").onsubmit=function(e){e.preventDefault();var t=$("ob").value.trim();if(!t)return;S.obs.push(t);$("ob").value="";$("obWarn").textContent="Observation "+S.obs.length+" added";save();render();$("ob").focus()};
+var SAMPLE={team:"Sample squad (fictional)",process:"Code review: PR opened → merged",metric:"PR review wait time",unit:" hours".trim(),date:"2026-11-18",
+ points:[["2026-11-16T09:10",3.5],["2026-11-16T11:40",6],["2026-11-16T15:05",1.2],["2026-11-17T09:30",18],["2026-11-17T13:20",4.5],["2026-11-17T16:45",2.8],["2026-11-18T10:00",22],["2026-11-18T14:15",5]].map(function(a){return {t:a[0],v:a[1]}}),
+ steps:["Author opens PR and posts link in team chat","PR waits in queue until someone volunteers","Reviewer reads diff, leaves comments","Author addresses comments (often next day)","Second review pass","CI re-runs, then merge"],
+ obs:["2 of 8 PRs waited overnight with no reviewer assigned","Reviewer was pulled into a meeting mid-review on 3 PRs","Small PRs (<100 lines) were all reviewed within 3 hours","Nobody looked at the review queue between 12:00 and 13:30"]};
+$("loadSample").onclick=function(){S=Object.assign(blank(),JSON.parse(JSON.stringify(SAMPLE)),{sample:true,step:S.step});fields();save();render()};
+$("reset").onclick=function(){if(!confirm("Clear this walk?"))return;S=blank();fields();save();render()};
+$("copy").onclick=function(){var t=$("ccOut").textContent,m=$("copyMsg");function ok(){m.textContent="Copied — now paste this code into the Target Condition Generator."}
+ function fb(){var r=document.createRange();r.selectNodeContents($("ccOut"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){m.textContent="Code selected — copy it manually."}}
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+$("loadCC").onclick=function(){var m=$("ccMsg");try{var o=decode($("ccIn").value);
+ S=Object.assign(blank(),{metric:String(o.metric||""),unit:String(o.unit||""),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today(),team:String(o.team||""),
+  steps:(o.steps||[]).map(String),obs:(o.observations||[]).map(String),points:typeof o.value==="number"?[{t:(o.date||today())+"T12:00",v:o.value}]:[]});
+ fields();save();go(0,false);m.className="okm";m.textContent="Loaded. The code carries only the median, so it is restored as one data point — add fresh observations to rebuild the run chart."}
+ catch(e){m.className="err";m.textContent="Could not read that code: "+e.message}};
+fields();go(S.step||0,false);
+window.__CC={encode:encode,decode:decode,ccObj:ccObj,median:median,state:function(){return S}};
+})();
+</script>
+</body></html>

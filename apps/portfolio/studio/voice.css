@@ -1,0 +1,7 @@
+/* Rule 2, the voice. The title of a screen is in a light serif face, with a short line under it. One title on a screen, and never a number or a tool bar.
+   Light type needs size: weight 300 from 56 pixels, and 400 below. A project that has a title face of its own keeps it.
+   Rule 3, the pace. A screen settles in half a second, once. */
+.st-title{font-family:Fraunces,Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:-.015em!important}
+.st-line::after{content:"";display:block;width:44px;height:1px;margin-top:14px;background:color-mix(in oklab,var(--st-own) 60%,var(--st-paper))}
+@keyframes st-settle{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){.st-settle{animation:st-settle .5s cubic-bezier(.2,.7,.2,1) backwards}}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseline Diff · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0 0 .4em;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.1rem}
+em{font-family:'Fraunces',serif;font-style:italic;color:var(--terra)}
+.mono,.pill,label{font-family:'DM Sans',system-ui,sans-serif;font-size:.78rem}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 20px}
+.brand{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;vertical-align:-.08em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.3em;height:.3em;background:#5a3a26;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.tagline{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(42,33,28,.06);margin-bottom:18px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--alt);color:var(--muted)}
+.pill.sample{background:var(--honey);color:#2A211C}
+.pill.sev-high{background:var(--terra);color:#fff}.pill.sev-med{background:var(--honey);color:#2A211C}.pill.sev-low{background:var(--sage);color:#fff}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:14px;padding:10px;font:.8rem 'DM Mono',monospace;background:var(--bg);color:var(--text)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.filebtn{font:500 .9rem 'DM Sans',sans-serif;border-radius:99px;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;min-height:44px}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button:hover,.filebtn:hover{border-color:var(--terra)}
+button:focus-visible,.filebtn:focus-within,textarea:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.map{margin-top:12px;padding:14px;border-radius:18px;background:var(--alt);border:1px solid var(--line)}.map h3{font-size:1.05rem;margin:0 0 4px}.map .mg{display:grid;gap:8px;margin:10px 0}@media(min-width:700px){.map .mg{grid-template-columns:repeat(2,1fr)}}.map label{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-family:'DM Sans',system-ui,sans-serif}.map select{padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:inherit;min-width:0}.warnbox{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--honey);background:#FBF0DA;border-radius:0 16px 16px 0;font-size:.9rem}.warnbox ul{margin:4px 0 0;padding-left:18px}
+.msg{margin-top:8px;color:var(--muted);font-size:.9rem}.msg.err{color:var(--terra)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--alt);border-radius:18px;padding:12px}
+.kpi b{display:block;font:700 1.5rem 'Fraunces',serif}
+.kpi span{font-family:'DM Sans',system-ui,sans-serif;font-size:.75rem;color:var(--muted)}
+.hot{border-left:6px solid var(--terra);}
+.hot.med{border-left-color:#885E1D}.hot.low{border-left-color:var(--sage)}
+.hot .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.hot .rank{font:700 1.6rem 'Fraunces',serif;color:var(--terra)}
+.box{background:var(--alt);border-radius:14px;padding:10px 12px;margin-top:10px}
+.box.exp{background:#EEF3EC}
+.charts{display:grid;gap:18px}
+svg text{font-family:'DM Sans',system-ui,sans-serif;fill:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:.75rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+@media(min-width:800px){.kpis{grid-template-columns:repeat(4,1fr)}.charts{grid-template-columns:1fr 1fr}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}h1{font-size:2.6rem}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+summary{cursor:pointer}details.card summary h2{margin:0}.grid2{gap:14px}@media(max-width:799px){.grid2>*+*{margin-top:12px}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>Baseline <em>Diff</em></h1>
+ <p class="say">Did the change help? Compare before and after.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Did the experiment work? Compare a before and an after export of PRs or deploys — with confidence intervals, not vibes.</p></details>
+</header>
+<main id="main">
+
+<section class="card">
+  <h2>1 · Your two periods</h2>
+  <p class="mono" style="color:var(--muted);margin-top:0">CSV with headers. Auto-detects columns like created_at, first_review_at, merged_at / deployed_at. ISO dates or epoch.</p>
+  <div class="grid2">
+    <div><label for="csvA">Before (baseline)</label><textarea id="csvA" spellcheck="false" placeholder="id,created_at,first_review_at,merged_at"></textarea>
+      <div class="btns"><label class="filebtn">Upload before CSV<input type="file" id="fileA" accept=".csv,text/csv"></label></div></div>
+    <div><label for="csvB">After (experiment)</label><textarea id="csvB" spellcheck="false" placeholder="id,created_at,first_review_at,merged_at"></textarea>
+      <div class="btns"><label class="filebtn">Upload after CSV<input type="file" id="fileB" accept=".csv,text/csv"></label></div></div>
+  </div>
+  <div class="btns">
+    <button class="primary" id="run">Compare periods</button>
+    <button id="sample">Load sample</button>
+    <button id="clear">Clear</button>
+  </div>
+  <div id="mapPanel"></div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<div id="out"></div>
+
+<details class="card">
+  <summary><h2 style="display:inline">How this is computed</h2></summary>
+  <ul>
+    <li><b>Cycle time</b> = end (merged/deployed) − created, in hours. <b>Review wait</b> = first review − created. Rows with missing or negative durations, unreadable dates, or a repeated id are dropped and counted in the warnings. Comma, semicolon and tab separators are detected from the header line.</li>
+    <li><b>p50 / p85</b>: linear-interpolated percentiles of the sorted durations.</li>
+    <li><b>Difference</b> = after − before (negative = faster). <b>95% CI</b>: percentile bootstrap — 2000 resamples (1000 when both periods together exceed 20,000 rows); each period is resampled with replacement independently, the percentile difference recomputed, and the 2.5th / 97.5th percentiles of those 2000 differences taken. RNG is mulberry32 seeded with 20261119, so results are reproducible.</li>
+    <li><b>Mann-Whitney U</b> (cross-check, rank-based, no normality assumption): pooled ranks with ties averaged; U = R<sub>after</sub> − n<sub>a</sub>(n<sub>a</sub>+1)/2; z via normal approximation with tie correction and continuity correction; two-sided p. Effect size: probability that a random after item is faster than a random before item.</li>
+    <li><b>Verdict</b> (per metric, on p50): <i>likely real improvement</i> if the CI lies entirely below 0 <i>and</i> MW p &lt; 0.05; <i>likely real regression</i> if the CI lies entirely above 0 and p &lt; 0.05; otherwise <i>inconclusive</i>, and the result names which criterion failed (median CI, rank test, or both). p85 gets a CI but no test. Fewer than 30 items in a period triggers a sample-size warning.</li>
+    <li>Statistics show the change is unlikely to be noise — not that your experiment caused it. Seasonality, holidays, team changes, repo mix and incidents can all move these numbers.</li>
+  </ul>
+</details>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser.</footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LS='augenloop.baselineDiff.v1';
+const ROLES={created:['created_at','created','opened_at','open_at','start','started_at','createdat','creation_date'],review:['first_review_at','first_reviewed_at','review_at','first_review','reviewed_at','first_response_at'],end:['merged_at','merged','deployed_at','deploy_at','closed_at','finished_at','completed_at','end','released_at']};
+const ROLE_LBL={created:'Created / start',review:'First review (optional)',end:'Merged / deployed (end)'};
+let mapping={A:null,B:null}, sampleLoaded=false;
+
+function save(){try{localStorage.setItem(LS,JSON.stringify({a:$('csvA').value,b:$('csvB').value,mapping,sampleLoaded}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){$('csvA').value=s.a||'';$('csvB').value=s.b||'';mapping=s.mapping||{A:null,B:null};sampleLoaded=!!s.sampleLoaded}}catch(e){}}
+
+function sniff(t){const line=(t.split(/\r?\n/).find(l=>l.trim())||'');const cnt=ch=>line.split(ch).length-1;const c={',':cnt(','),';':cnt(';'),'\t':cnt('\t')};return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
+function parseCSV(t){const D=sniff(t);const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c===D){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);
+  if(!rows.length)return{headers:[],data:[]};const headers=rows[0].map(h=>h.trim());return{delim:D,headers,data:rows.slice(1).map(x=>Object.fromEntries(headers.map((h,i)=>[h,(x[i]||'').trim()])))}}
+function norm(h){return h.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
+function detect(headers){const m={},sure={};for(const role in ROLES){const cands=ROLES[role];let hit=headers.find(h=>cands.includes(norm(h)));sure[role]=!!hit;if(!hit){const key={created:'creat',review:'review',end:/merg|deploy|close/}[role];hit=headers.find(h=>key instanceof RegExp?key.test(norm(h)):norm(h).includes(key))}m[role]=hit||''}return{m,sure}}
+function toMs(v){if(!v)return NaN;if(/^\d{9,13}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.');return n<1e11?n*1000:n}const d=Date.parse(v.includes('T')||v.includes('Z')?v:v.replace(' ','T'));return d}
+// 05/10/2026 can be May or October, so it is counted and not guessed.
+const UNCLEAR=/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}(\D|$)/;
+function durations(parsed,m){const cyc=[],rev=[];let unclear=0,bad=0,badEnd=0,noEnd=0,neg=0,negRev=0,dup=0;const idCol=parsed.headers.find(h=>['id','number','pr','pr_id','key','deploy_id'].includes(norm(h)));const seen=new Set();const ms=v=>{if(UNCLEAR.test(v||'')){unclear++;return NaN}return toMs(v)};
+  for(const row of parsed.data){if(idCol&&row[idCol]){if(seen.has(row[idCol])){dup++;continue}seen.add(row[idCol])}const c=ms(row[m.created]);if(isNaN(c)){bad++;continue}const ev=row[m.end],e=ms(ev);if(!ev)noEnd++;else if(isNaN(e))badEnd++;else if(e<c)neg++;else cyc.push((e-c)/36e5);if(m.review){const r=ms(row[m.review]);if(!isNaN(r)){if(r>=c)rev.push((r-c)/36e5);else negRev++}}}
+  return{cyc,rev,unclear,bad,badEnd,noEnd,neg,negRev,dup,n:parsed.data.length}}
+
+// stats
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pct(sorted,p){const n=sorted.length;if(!n)return NaN;const i=(n-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return sorted[lo]+(sorted[hi]-sorted[lo])*(i-lo)}
+const srt=a=>Float64Array.from(a).sort();
+// O(n) selection (Floyd-Rivest-free quickselect) so bootstrap avoids sorting every resample
+function kth(a,k){let lo=0,hi=a.length-1;while(hi>lo){const pv=a[(lo+hi)>>1];let i=lo,j=hi;while(i<=j){while(a[i]<pv)i++;while(a[j]>pv)j--;if(i<=j){const t=a[i];a[i]=a[j];a[j]=t;i++;j--}}if(k<=j)hi=j;else if(k>=i)lo=i;else break}return a[k]}
+function pctSel(a,p){const n=a.length,i=(n-1)*p,lo=Math.floor(i),hi=Math.ceil(i),x=kth(a,lo);if(hi===lo)return x;let y=Infinity;for(let q=lo+1;q<n;q++)if(a[q]<y)y=a[q];return x+(y-x)*(i-lo)}
+function bootstrap(a,b,p,B=bootB(a.length+b.length),seed=20261119){const rnd=mulberry32(seed),na=a.length,nb=b.length,ra=new Float64Array(na),rb=new Float64Array(nb),d=new Float64Array(B);for(let k=0;k<B;k++){for(let i=0;i<na;i++)ra[i]=a[(rnd()*na)|0];for(let i=0;i<nb;i++)rb[i]=b[(rnd()*nb)|0];d[k]=pctSel(rb,p)-pctSel(ra,p)}d.sort();return[pct(d,.025),pct(d,.975)]}
+function bootB(n){return n>20000?1000:2000}
+function erfc(x){const z=Math.abs(x),t=1/(1+.5*z);const r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r}
+// O(n log n): one sort of pooled values (index order), then average ranks over tie runs
+function mannWhitney(a,b){const na=a.length,nb=b.length,N=na+nb,v=new Float64Array(N);v.set(a);v.set(b,na);const idx=new Uint32Array(N);for(let i=0;i<N;i++)idx[i]=i;idx.sort((x,y)=>v[x]-v[y]);let rb=0,tie=0;for(let i=0;i<N;){let j=i;while(j+1<N&&v[idx[j+1]]===v[idx[i]])j++;const r=(i+j)/2+1,t=j-i+1;if(t>1)tie+=t*t*t-t;for(let k=i;k<=j;k++)if(idx[k]>=na)rb+=r;i=j+1}
+  const U=rb-nb*(nb+1)/2,mu=na*nb/2,sd=Math.sqrt(na*nb/12*((N+1)-tie/(N*(N-1))));const z=sd>0?(U-mu-Math.sign(U-mu)*.5)/sd:0;const p=Math.min(1,erfc(Math.abs(z)/Math.SQRT2));return{U,z,p,pFaster:1-U/(na*nb)}}
+function analyse(a,b){if(a.length<2||b.length<2)return null;const A=srt(a),B=srt(b);const res={na:a.length,nb:b.length};for(const [k,p] of [['p50',.5],['p85',.85]]){const ba=pct(A,p),bb=pct(B,p);res[k]={before:ba,after:bb,diff:bb-ba,rel:ba>0?(bb-ba)/ba:NaN,ci:bootstrap(A,B,p)}}res.mw=mannWhitney(a,b);
+  const ci=res.p50.ci;res.ciBelow=ci[1]<0;res.ciAbove=ci[0]>0;res.mwSig=res.mw.p<.05;res.verdict=ci[1]<0&&res.mw.p<.05?'improve':ci[0]>0&&res.mw.p<.05?'regress':'inconclusive';return res}
+
+// format
+function inconclusiveText(name,r){const ci=`${fs(r.p50.ci[0])} to ${fs(r.p50.ci[1])}`,p=fp(r.mw.p),dir=r.ciBelow?'below':'above';
+  if((r.ciBelow||r.ciAbove)&&!r.mwSig)return `The median moved by ${fs(r.p50.diff)} and the 95% bootstrap interval (${ci}) is entirely ${dir} zero, but the Mann-Whitney rank test is not significant (p=${p} ≥ 0.05). The median shifted, yet the distributions as a whole are not clearly different — failed criterion: rank test.`;
+  if(r.mwSig)return `The Mann-Whitney rank test is significant (p=${p}), but the 95% bootstrap interval for the median difference (${ci}) includes zero — failed criterion: median CI. The distributions differ somewhere, but the median change is not pinned down.`;
+  return `The median moved by ${fs(r.p50.diff)}, but the 95% bootstrap interval (${ci}) includes zero and the Mann-Whitney test is not significant (p=${p}) — both criteria failed; the change could be noise.`}
+function frel(x){return isFinite(x)?`${x>0?'+':x<0?'−':''}${Math.abs(Math.round(x*100))}%`:'n/a (before = 0)'}
+function fh(h){if(!isFinite(h))return'—';const s=h<0?'−':'',x=Math.abs(h);return s+(x<1?Math.round(x*60)+'m':x<48?x.toFixed(1)+'h':(x/24).toFixed(1)+'d')}
+function fs(h){return(h>0?'+':'')+fh(h)}
+function fp(p){return p<.001?'<0.001':p.toFixed(3)}
+const VERD={improve:['likely real improvement','sev-low'],regress:['likely real regression','sev-high'],inconclusive:['inconclusive result','sev-med']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// charts
+function ecdfSVG(a,b,title){const W=520,H=230,L=44,R=12,T=14,Bm=34,all=[...a,...b].sort((x,y)=>x-y),xmax=pct(all,.95)||1;const sx=v=>L+Math.min(v,xmax)/xmax*(W-L-R),sy=f=>T+(1-f)*(H-T-Bm);
+  const path=arr=>{const s=[...arr].sort((x,y)=>x-y),n=s.length;let d=`M${L},${sy(0)}`;s.forEach((v,i)=>{if(v>xmax)return;d+=`H${sx(v).toFixed(1)}V${sy((i+1)/n).toFixed(1)}`});return d+`H${W-R}`};
+  let g='';for(let i=0;i<=4;i++){const v=xmax*i/4;g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${H-Bm}" stroke="#E6D8C3"/><text x="${sx(v)}" y="${H-Bm+16}" font-size="10" text-anchor="middle">${fh(v)}</text>`}
+  for(const f of [0,.5,.85,1])g+=`<line x1="${L}" x2="${W-R}" y1="${sy(f)}" y2="${sy(f)}" stroke="#E6D8C3" ${f==.5||f==.85?'stroke-dasharray="3 3"':''}/><text x="${L-6}" y="${sy(f)+3}" font-size="10" text-anchor="end">${f==.85?'p85':f==.5?'p50':f*100+'%'}</text>`;
+  return `<figure style="margin:0"><figcaption class="mono" style="color:var(--muted)">${title} · ECDF (share done within x, clipped at p95)</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title} ECDF before vs after">${g}<path d="${path(a)}" fill="none" stroke="#7A4E6B" stroke-width="2.2"/><path d="${path(b)}" fill="none" stroke="#A84928" stroke-width="2.2"/></svg></figure>`}
+function histSVG(a,b,title){const W=520,H=200,L=44,R=12,T=14,Bm=34,all=[...a,...b].sort((x,y)=>x-y),xmax=pct(all,.95)||1,K=20;const bin=arr=>{const c=new Array(K).fill(0);arr.forEach(v=>{c[Math.min(K-1,Math.floor(Math.min(v,xmax)/xmax*K))]++});return c.map(x=>x/arr.length)};const ha=bin(a),hb=bin(b),ym=Math.max(...ha,...hb)||1,bw=(W-L-R)/K,sy=f=>T+(1-f/ym)*(H-T-Bm);
+  let g='';for(let i=0;i<=4;i++){const v=xmax*i/4,x=L+(W-L-R)*i/4;g+=`<text x="${x}" y="${H-Bm+16}" font-size="10" text-anchor="middle">${fh(v)}</text>`}g+=`<line x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}" stroke="#E6D8C3"/><text x="${L-6}" y="${T+8}" font-size="10" text-anchor="end">${Math.round(ym*100)}%</text>`;
+  const bars=(h,col)=>h.map((f,i)=>`<rect x="${(L+i*bw+1).toFixed(1)}" y="${sy(f).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(H-Bm-sy(f)).toFixed(1)}" fill="${col}" fill-opacity=".45" rx="2"/>`).join('');
+  return `<figure style="margin:0"><figcaption class="mono" style="color:var(--muted)">${title} · overlaid distributions (share of items per bin)</figcaption><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${title} histogram before vs after">${g}${bars(ha,'#7A4E6B')}${bars(hb,'#A84928')}</svg></figure>`}
+const legend=`<p class="mono" style="margin:4px 0 10px"><span style="color:#7A4E6B">■ before</span> &nbsp; <span style="color:#A84928">■ after</span></p>`;
+
+// mapping UI
+function renderMap(pa,pb,da,db){const anyUnsure=['created','end'].some(r=>!da.sure[r]||!db.sure[r])||!mapping.A||!mapping.B;
+  const sel=(P,parsed,role)=>`<label>${ROLE_LBL[role]}<select data-p="${P}" data-r="${role}"><option value="">— none —</option>${parsed.headers.map(h=>`<option ${mapping[P][role]===h?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`;
+  $('mapPanel').innerHTML=`<details class="map" ${anyUnsure?'open':''}><summary><b>Column mapping</b> <span class="pill">${anyUnsure?'please check':'auto-detected'}</span></summary><div class="grid2">${[['A',pa,'Before'],['B',pb,'After']].map(([P,p,t])=>`<div><h3>${t}</h3><div class="mg">${['created','review','end'].map(r=>sel(P,p,r)).join('')}</div></div>`).join('')}</div></details>`;
+  $('mapPanel').querySelectorAll('select').forEach(s=>s.onchange=()=>{mapping[s.dataset.p][s.dataset.r]=s.value;save();run(false)})}
+
+let lastReport='';
+const UNCLEAR_TXT='Dates such as 05/10/2026 can start with the day or the month, so they were not read. Export dates such as 2026-10-05.';
+function run(redetect=true){const ta=$('csvA').value.trim(),tb=$('csvB').value.trim();$('msg').className='msg';if(!ta||!tb){$('msg').textContent='Paste or upload both a before and an after CSV — or press “Load sample”.';$('out').innerHTML='';return}
+  const pa=parseCSV(ta),pb=parseCSV(tb),da=detect(pa.headers),db=detect(pb.headers);
+  const valid=(P,p)=>mapping[P]&&['created','end'].every(r=>p.headers.includes(mapping[P][r]));
+  if(redetect||!valid('A',pa))mapping.A=da.m;
+  if(redetect||!valid('B',pb))mapping.B=db.m;
+  renderMap(pa,pb,da,db);save();
+  if(!mapping.A.created||!mapping.A.end||!mapping.B.created||!mapping.B.end){$('msg').className='msg err';$('msg').textContent='Could not find start and end columns — pick them in the column mapping panel.';$('out').innerHTML='';return}
+  const A=durations(pa,mapping.A),B=durations(pb,mapping.B);
+  const metrics=[['Cycle time',A.cyc,B.cyc],['Review wait',A.rev,B.rev]].map(([name,a,b])=>({name,a,b,r:analyse(a,b)}));
+  if(!metrics[0].r){$('msg').className='msg err';$('msg').textContent='Need at least 2 valid durations per period for cycle time. Check the mapping and date formats.'+(A.unclear+B.unclear?' '+UNCLEAR_TXT:'');$('out').innerHTML='';return}
+  const dn=d=>d===';'?'semicolon':d==='\t'?'tab':'comma';$('msg').textContent=`Parsed ${A.n} before rows (${dn(pa.delim)}-separated) and ${B.n} after rows (${dn(pb.delim)}-separated). Used ${A.cyc.length} / ${B.cyc.length} for cycle time.`;
+  const warns=[];metrics.forEach(m=>{if(!m.r){if(m.a.length+m.b.length)warns.push(`${m.name}: not enough data to compare.`);return}if(m.r.na<30||m.r.nb<30)warns.push(`${m.name}: small sample (before n=${m.r.na}, after n=${m.r.nb}). Under ~30 per period, CIs are wide and p85 is especially noisy.`);if(m.r.na<10||m.r.nb<10)warns.push(`${m.name}: under 10 items in a period — treat any verdict as anecdote.`)});
+  const drop=(k,txt)=>{if(A[k]||B[k])warns.push(`${A[k]+B[k]} ${txt} (before ${A[k]}, after ${B[k]}).`)};
+  drop('dup','rows were duplicate ids and were excluded');drop('bad','rows had an empty or unreadable start date and were excluded');drop('badEnd','rows had a non-date end value and were excluded from cycle time');drop('neg','rows ended before they started and were excluded from cycle time');drop('noEnd','rows had no end date (still open?) and were excluded from cycle time');drop('negRev','rows had a first review before creation and were excluded from review wait');
+  if(A.unclear+B.unclear)warns.push(`${UNCLEAR_TXT} Dates left out: ${A.unclear} before, ${B.unclear} after.`);
+  warns.push('p85 differences show a bootstrap CI only; the verdict and the rank test apply to the median / whole distribution, not p85.');
+  const caveats=['Seasonality: holidays, quarter-end, release freezes or on-call rotations can shift flow on their own.','Team changes: joiners/leavers, reorgs or new reviewers change the baseline.','Work mix: different repos, ticket sizes or a big migration can masquerade as an effect.','Measurement: changed tooling, bots or branch rules can alter timestamps.','Survivorship: very recent unmerged items are excluded, which can flatter the after period.'];
+  const overall=metrics[0].r.verdict;
+  let h=`<section class="card"><div class="row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0">2 · Verdict</h2>${sampleLoaded?'<span class="pill sample">sample data</span>':''}</div>`;
+  h+=metrics.filter(m=>m.r).map(m=>{const v=VERD[m.r.verdict],r=m.r;const txt=m.r.verdict==='improve'?`The after period's median ${m.name.toLowerCase()} is ${fh(-r.p50.diff)} shorter (${frel(r.p50.rel)}), and the whole 95% interval is below zero.`:m.r.verdict==='regress'?`The after period's median ${m.name.toLowerCase()} is ${fh(r.p50.diff)} longer (${frel(r.p50.rel)}), and the whole 95% interval is above zero.`:inconclusiveText(m.name,r);
+    return `<div class="hot ${m.r.verdict==='improve'?'low':m.r.verdict==='regress'?'':'med'}" style="padding:10px 14px;margin:10px 0;border-radius:14px;background:var(--alt)"><b>${m.name}:</b> <span class="pill ${v[1]}">${v[0]}</span><p style="margin:6px 0 0">${txt}</p></div>`}).join('');
+  if(warns.length)h+=`<div class="warnbox"><b>Sample-size & data warnings</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
+  h+=`<div class="warnbox" style="border-left-color:var(--plum);background:var(--alt)"><b>Before you claim the win</b><ul>${caveats.map(c=>`<li>${c}</li>`).join('')}</ul></div></section>`;
+  h+=`<section class="card"><h2>3 · Numbers</h2><div class="scroll" tabindex="0" role="region" aria-label="Numbers table (scrolls horizontally)"><table><thead><tr><th>Metric</th><th>n before / after</th><th>Stat</th><th>Before</th><th>After</th><th>Diff (after−before)</th><th>95% bootstrap CI</th></tr></thead><tbody>`;
+  metrics.filter(m=>m.r).forEach(m=>['p50','p85'].forEach((k,i)=>{const s=m.r[k];h+=`<tr><td>${i?'':m.name}</td><td>${i?'':m.r.na+' / '+m.r.nb}</td><td>${k}</td><td>${fh(s.before)}</td><td>${fh(s.after)}</td><td><b>${fs(s.diff)}</b> (${frel(s.rel)})</td><td>${fs(s.ci[0])} … ${fs(s.ci[1])}</td></tr>`}));
+  h+=`</tbody></table></div><h3 style="margin-top:14px">Mann-Whitney U cross-check</h3><div class="scroll" tabindex="0" role="region" aria-label="Mann-Whitney table (scrolls horizontally)"><table><thead><tr><th>Metric</th><th>U</th><th>z</th><th>p (two-sided)</th><th>P(after item faster)</th></tr></thead><tbody>${metrics.filter(m=>m.r).map(m=>`<tr><td>${m.name}</td><td>${m.r.mw.U.toFixed(0)}</td><td>${m.r.mw.z.toFixed(2)}</td><td>${fp(m.r.mw.p)}</td><td>${Math.round(m.r.mw.pFaster*100)}%</td></tr>`).join('')}</tbody></table></div></section>`;
+  h+=`<section class="card"><h2>4 · Distributions</h2>${legend}<div class="charts">${metrics.filter(m=>m.r).map(m=>ecdfSVG(m.a,m.b,m.name)+histSVG(m.a,m.b,m.name)).join('')}</div></section>`;
+  lastReport=report(metrics,warns,caveats,overall);
+  h+=`<section class="card"><h2>5 · Export</h2><p>Share the result as a Markdown report.</p><a class="filebtn" style="display:inline-block;text-decoration:none" id="dl" download="baseline-diff-report.md" href="data:text/markdown;charset=utf-8,${encodeURIComponent(lastReport)}">Download Markdown report</a></section>`;
+  $('out').innerHTML=h}
+
+function report(metrics,warns,caveats){let s=`# Baseline Diff report\n\n_Generated ${new Date().toISOString().slice(0,10)} with AugenLoop Baseline Diff (prototype)._${sampleLoaded?'\n\n> **SAMPLE DATA** — synthetic, not real team results.':''}\n\n## Verdict\n\n`;
+  metrics.filter(m=>m.r).forEach(m=>s+=`- **${m.name}: ${VERD[m.r.verdict][0]}** — p50 ${fh(m.r.p50.before)} → ${fh(m.r.p50.after)} (${fs(m.r.p50.diff)}, 95% CI ${fs(m.r.p50.ci[0])} to ${fs(m.r.p50.ci[1])}); Mann-Whitney p=${fp(m.r.mw.p)}\n`);
+  s+=`\n## Numbers\n\n| Metric | Stat | n before/after | Before | After | Diff | 95% CI |\n|---|---|---|---|---|---|---|\n`;metrics.filter(m=>m.r).forEach(m=>['p50','p85'].forEach(k=>{const x=m.r[k];s+=`| ${m.name} | ${k} | ${m.r.na}/${m.r.nb} | ${fh(x.before)} | ${fh(x.after)} | ${fs(x.diff)} | ${fs(x.ci[0])} … ${fs(x.ci[1])} |\n`}));
+  if(warns.length)s+=`\n## Warnings\n\n${warns.map(w=>'- '+w).join('\n')}\n`;s+=`\n## Caveats\n\n${caveats.map(c=>'- '+c).join('\n')}\n\n## Method\n\nPercentile bootstrap (${bootB(metrics[0].r.na+metrics[0].r.nb)} resamples, seeded mulberry32 = 20261119) on after − before; Mann-Whitney U (normal approx., tie-corrected) as cross-check. Verdict: CI excludes 0 and p < 0.05.\n`;return s}
+
+// sample
+function genSample(){const rnd=mulberry32(42),gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const mk=(start,n,revMu,cycMu,tag)=>{let s='id,repo,created_at,first_review_at,merged_at\n';for(let i=0;i<n;i++){const c=start+rnd()*28*864e5,rw=Math.exp(revMu+.9*gauss())*36e5,cy=rw+Math.exp(cycMu+.8*gauss())*36e5;s+=`${tag}-${i+1},sample-repo-${1+(i%3)},${new Date(c).toISOString()},${new Date(c+rw).toISOString()},${new Date(c+cy).toISOString()}\n`}return s.trim()};
+  $('csvA').value=mk(Date.UTC(2026,8,1),70,Math.log(14),Math.log(20),'SAMPLE-B');$('csvB').value=mk(Date.UTC(2026,9,1),65,Math.log(6),Math.log(17),'SAMPLE-A');sampleLoaded=true;mapping={A:null,B:null};run(true)}
+
+function readFile(inp,ta){inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(ta).value=r.result;sampleLoaded=false;save()};r.readAsText(f)}}
+readFile($('fileA'),'csvA');readFile($('fileB'),'csvB');
+['csvA','csvB'].forEach(id=>$(id).addEventListener('input',()=>{sampleLoaded=false;save()}));
+$('run').onclick=()=>{$('msg').className='msg';$('msg').textContent='Computing… (large files take a second or two)';setTimeout(()=>run(true),30)};$('sample').onclick=genSample;$('clear').onclick=()=>{if(($('csvA').value||$('csvB').value)&&!confirm('Clear both periods?'))return;$('csvA').value=$('csvB').value='';mapping={A:null,B:null};sampleLoaded=false;$('out').innerHTML='';$('mapPanel').innerHTML='';$('msg').textContent='';save()};
+load();if($('csvA').value&&$('csvB').value)run(false);
+</script>
+</body>
+</html>

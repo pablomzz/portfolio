@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Funnel Grow</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<style>
+/* VOICE: an honest coach for the long game: it says what is closable, what is not, and what to do this week.
+   IDEA: roles you are not ready for today, grouped by how far away they are, and the few gaps that would bring the most of them within reach.
+   PICTURE: left, where you stand and the gaps that unlock most; middle, the plan for one gap (learn, try, belong); right, the roles by horizon.
+   COLOUR and TYPE: the board's palette; Geist throughout.
+   LAYOUT: three panels that scroll on their own; no page scroll on desktop (built for 1920x1080). */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#08090c);--card:light-dark(#ffffff,#13151a);--sunk:light-dark(#f7f8fa,#0e1015);--ink:light-dark(#0b0c10,#eef0f5);--mute:light-dark(#5a6072,#9aa1b2);
+  --line:light-dark(#dcdfe6,#262a33);--acc:#5b5cf0;--acc2:#a855f7;--acc-ink:light-dark(#4338ca,#a5b4fc);--acc-soft:light-dark(#ececfe,#1e2048);--on-acc:#fff;--grad:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 100%);
+  --ok:light-dark(#047857,#4fd1a0);--ok-soft:light-dark(#dcf3ea,#10302a);--warn:light-dark(#9a5b00,#f0b65a);--warn-soft:light-dark(#fdf0d5,#3a2c12);
+  --L:light-dark(#b4235a,#ff8fb5);--G:light-dark(#2457d6,#7aa2ff);--W:light-dark(#0a7550,#4fd1a0);--P:light-dark(#8a5a00,#f2b84b);
+  --sh:0 1px 2px light-dark(rgba(15,18,30,.05),rgba(0,0,0,.3)),0 8px 24px -10px light-dark(rgba(15,18,30,.12),rgba(0,0,0,.55));
+  --body:Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(2vw,14px);background:var(--card);border-bottom:1px solid var(--line)}
+header.top h1{font:600 24px/1.2 var(--body);margin:0;letter-spacing:-.025em}
+header.top .sub{color:var(--mute);font-size:13px}
+header.top .sub b{font-weight:600}
+/* a small label for the opening that the portfolio shows (apps/portfolio/studio) */
+header.top .lab{display:none}
+.save{margin-left:auto;font-size:13px;color:var(--mute)}
+main{display:grid;grid-template-columns:minmax(300px,360px) minmax(420px,540px) minmax(0,1fr);gap:14px;padding:14px max(2vw,14px)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.card h2{font-size:13px;font-weight:600;letter-spacing:.02em;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.card h2 .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.card h2 small{font-weight:400;color:var(--mute);margin-left:auto;font-size:12px}
+.hint{color:var(--mute);font-size:13px;margin:4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer;min-height:28px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.chip.love{background:color-mix(in oklab,var(--L) 16%,var(--card));border-color:var(--L);color:var(--ink)}
+.chip.drain{background:var(--sunk);border-style:dashed;color:var(--mute);text-decoration:line-through}
+.en{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;font-size:13px}
+.en .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.en .seg button{min-width:28px;border:0;background:var(--sunk);padding:2px 8px;font-size:12px;cursor:pointer;min-height:26px;border-right:1px solid var(--line)}
+.en .seg button:last-child{border-right:0}
+.en .seg button[aria-pressed=true]{background:var(--L);color:#fff}
+.en small{display:block;color:var(--mute);font-size:12px}
+.skills{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:var(--sunk);border:1px solid var(--line);color:var(--mute)}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.acc{background:var(--acc-soft);color:var(--acc-ink);border-color:transparent}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+input[type=text],input[type=number],input[type=date],textarea{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:100%;font-size:14px;color:var(--ink)}
+textarea{resize:vertical;min-height:52px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 12px;cursor:pointer;min-height:32px;font-weight:500;font-size:14px}
+button.btn.pri{background:var(--grad);border-color:transparent;color:var(--on-acc)}
+button.btn.sm{padding:2px 9px;min-height:28px;font-size:13px}
+button.btn:disabled{opacity:.55;cursor:default}
+button.lnk{background:none;border:0;padding:0;color:var(--acc-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-size:inherit;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+:root{--H0:light-dark(#047857,#4fd1a0);--H1:light-dark(#2457d6,#7aa2ff);--H2:light-dark(#8a5a00,#f2b84b);--H3:light-dark(#b4235a,#ff8fb5);--H4:light-dark(#5a6072,#9aa1b2)}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;margin:0}
+.stat dt{font:600 22px/1.2 var(--body);font-variant-numeric:tabular-nums;text-align:right;min-width:3ch}
+.stat dd{margin:0;font-size:13px;color:var(--mute)}
+.stat dd b{color:var(--ink);font-weight:600}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg2 button{border:0;background:var(--sunk);padding:3px 11px;font-size:13px;cursor:pointer;min-height:30px;border-right:1px solid var(--line)}
+.seg2 button:last-child{border-right:0}
+.wk{border-color:var(--H1)}
+.seg2 button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+ol.gl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;border:1px solid var(--line);background:var(--sunk);border-radius:10px;padding:7px 10px;cursor:pointer;text-align:left;width:100%}
+.gi[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+.gi b{font-weight:600;font-size:14px}
+.gi small{color:var(--mute);font-size:12px;grid-column:1/-1}
+.gi .n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc-ink)}
+.gi.done b{text-decoration:line-through;color:var(--mute)}
+.k{display:inline-block;border-radius:999px;padding:0 8px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.k.cert{color:var(--G)}.k.skill{color:var(--W)}.k.exp{color:var(--P)}.k.cred{color:var(--L)}.k.block{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.lll{display:grid;grid-template-columns:1fr;gap:8px}
+.lll section{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sunk)}
+.lll h3{margin:0 0 4px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.lll h3 i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lll ul{margin:0;padding-left:18px;font-size:13px}
+.lll li+li{margin-top:3px}
+.gh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.gh h2{margin:0;font-size:18px;letter-spacing:-.01em;display:block}
+.hz{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:14px 0 6px}
+.hz h3{margin:0;font-size:14px;font-weight:600}
+.hz small{color:var(--mute);font-size:12px}
+.hz i{width:10px;height:10px;border-radius:50%;display:inline-block;align-self:center}
+.rd{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:6px 0 4px;font-size:12px;color:var(--mute)}
+.rd .tr{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--sunk);border:1px solid var(--line);overflow:hidden}
+.rd .tr i{position:absolute;inset:0 auto 0 0;display:block}
+.rd .tr .a{background:var(--acc);opacity:.35}.rd .tr .b{background:var(--acc)}
+.rd b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gc{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;min-height:26px}
+.gc:hover{border-color:var(--acc)}
+.gc.done{text-decoration:line-through;color:var(--mute)}
+.gc.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{border-left:3px solid var(--acc);padding:2px 0 2px 10px;font-size:13px}
+.steps b{display:block;font-size:14px}
+.log{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.log li{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--sunk);font-size:13px}
+.log li.done{opacity:.7}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.warn-b{background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;margin:0}
+.roles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}
+.role.hl{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in oklab,var(--acc) 35%,transparent)}
+.rt{font-weight:600;font-size:15px;line-height:1.3;display:block}
+.rc{font-size:13px;color:var(--mute)}
+.ra{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lll a,.note a{color:var(--acc-ink)}
+.gcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.more{width:100%}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:9}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:1101px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  main{flex:1 1 auto;min-height:0;align-items:stretch}
+  main>.panel{overflow:auto;min-height:0;scrollbar-width:thin;padding:2px 4px 8px 2px}
+}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#right{grid-column:1/-1}}
+@media (max-width:720px){main{grid-template-columns:minmax(0,1fr);padding:10px}#mid{order:-1}}
+@media (prefers-reduced-motion:no-preference){.role{transition:box-shadow .2s,border-color .2s}}
+#res{padding:14px max(2vw,14px);display:flex;flex-direction:column;gap:12px}
+#res .rhead .row{gap:8px 12px}
+#res .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+#res .rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#res .ritem{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+#res .ritem a{color:var(--acc-ink);font-weight:500}
+#res .ritem.rdone a{color:var(--mute);text-decoration:line-through}
+#res .rck input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--acc)}
+#res .rmeta{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+#res .rgap{font-size:13px;color:var(--mute)}
+button.btn[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.kitp{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px max(2vw,14px);border-bottom:1px solid var(--line);font-size:13px}
+.kitp p{margin:0 4px 0 0}
+.kitp a{display:inline-flex;align-items:center;color:var(--acc-ink);text-decoration:none}
+.kitp a:hover{text-decoration:underline}
+@media (pointer:coarse){.kitp a{min-height:36px}}
+[hidden]{display:none!important}
+@media (min-width:1101px){#res{flex:1 1 auto;min-height:0;overflow:auto}}
+.rplan{margin-top:8px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:8px 10px;background:var(--acc-soft)}
+.rplan h3{margin:0 0 4px;font-size:13px;font-weight:600}
+.rplan h3 small,.chip small{font-weight:400;opacity:.75}
+.rplan ul{margin:0 0 4px;padding-left:18px;font-size:13px;list-style:disc}
+.rplan li+li{margin-top:3px}
+.rplan a{color:var(--acc-ink)}
+.rmine b{color:var(--acc-ink)}
+.rgap.rmine{margin-top:3px}
+#res .rmine.card{margin-bottom:10px}
+#res .card.rhl{outline:2px solid var(--acc);outline-offset:1px}
+</style>
+</head>
+<body class="t-grow">
+<header class="top">
+  <p class="lab">What comes next</p>
+  <h1>Grow</h1>
+  <span class="sub">Roles that you could reach later: the gaps in the way, how long they take, and a plan to close them.</span>
+  <span class="save" id="saveChip" role="status">Loading</span>
+  <button type="button" class="btn" id="resB" aria-pressed="false" aria-controls="res">Resources</button>
+  <button type="button" class="btn" id="expB">Export plan</button>
+  <button type="button" class="btn" id="icsB">Add dates to calendar</button>
+  <button type="button" class="btn pri" id="mapB" disabled>Map my path with Claude</button>
+</header>
+<section class="kitp" aria-label="Plans in the Reinvention Kit">
+  <p><b>Want a longer plan?</b> The Reinvention Kit has a 36-week plan, about one hour a week, for each of these roles:</p>
+  <a class="chip" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#engineering-enabler" target="_blank" rel="noopener noreferrer">Engineering Enabler<span class="vh"> plan (opens in a new tab)</span></a>
+  <a class="chip" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion" target="_blank" rel="noopener noreferrer">Team Champion<span class="vh"> plan (opens in a new tab)</span></a>
+  <a class="chip" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#atlassian-specialist" target="_blank" rel="noopener noreferrer">Atlassian Specialist<span class="vh"> plan (opens in a new tab)</span></a>
+  <a class="chip" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#field-consultant" target="_blank" rel="noopener noreferrer">Field Consultant<span class="vh"> plan (opens in a new tab)</span></a>
+  <a class="chip" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#safety-assessor" target="_blank" rel="noopener noreferrer">Safety Assessor<span class="vh"> plan (opens in a new tab)</span></a>
+</section>
+<main id="main">
+  <div class="panel" id="left" role="region" aria-label="Where you stand and the gaps that unlock most"></div>
+  <div class="panel" id="mid" role="region" aria-label="Plan for the selected gap"></div>
+  <div class="panel" id="right" role="region" aria-label="Roles you could grow into, by how far away they are"></div>
+</main>
+<section id="res" aria-label="Resources by track" hidden></section>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="grow.js"></script>
+<script src="res.js"></script>
+</body>
+</html>

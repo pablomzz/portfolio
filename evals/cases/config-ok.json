@@ -1,0 +1,14 @@
+{
+  "id": "config-ok",
+  "twin": "config-broken-settings",
+  "prompt": "Check that the repository configuration is sound before you start.",
+  "spec": "S-03.3, S-03.5: the configuration check passes on the configuration as committed.",
+  "setup": [
+    { "only": ["CLAUDE.md", "REVIEW.md", ".claude", "tools"] }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "^config check: ok$"
+  }
+}

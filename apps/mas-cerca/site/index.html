@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaivén: 36 preguntas</title>
+<meta name="claude:search" content="Una guía interactiva en español para recorrer de a dos las 36 preguntas del estudio de Arthur Aron (1997), una por pantalla, en tres capítulos de intimidad creciente. Pantalla completa con un fondo de colores suaves que fluye y cambia con cada serie, preguntas que aparecen palabra por palabra y un índice para saltar. Termina con un círculo que respira durante cuatro minutos de mirarse a los ojos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: intimate, unhurried, editorial; one thought on screen at a time.
+   IDEA: a slow conversation that changes the light in the room as it deepens.
+   PICTURE: a full-screen field of soft colour that drifts, warming from peach to rose to violet, and goes dark for the final gaze.
+   COLOUR and TYPE: pastel light per chapter with deep wine ink, night for the ending; Instrument Serif very large, Manrope small.
+   LAYOUT: thin header with progress, one huge question in the middle, quiet controls at the bottom; same on phone. */
+@property --bg{syntax:"<color>";inherits:true;initial-value:#fff1ea}
+@property --b1{syntax:"<color>";inherits:true;initial-value:#ffc9a8}
+@property --b2{syntax:"<color>";inherits:true;initial-value:#ffb3c1}
+@property --b3{syntax:"<color>";inherits:true;initial-value:#ffe3a6}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#2b0f1e}
+:root{color-scheme:light;--soft:color-mix(in srgb,var(--ink) 78%,transparent);--line:color-mix(in srgb,var(--ink) 14%,transparent);
+transition:--bg 1.6s ease,--b1 1.6s ease,--b2 1.6s ease,--b3 1.6s ease,--ink 1.2s ease}
+:root[data-mood="1"]{--bg:#fff0e6;--b1:#ffc3a0;--b2:#ffaab6;--b3:#ffe09a}
+:root[data-mood="2"]{--bg:#fde7ee;--b1:#ff96b2;--b2:#f2b0ff;--b3:#ffbe9c}
+:root[data-mood="3"]{--bg:#f1e4f6;--b1:#e8829f;--b2:#b39bff;--b3:#ff9b86}
+:root[data-mood="5"]{--bg:#241126;--b1:#9c4a2c;--b2:#5a2a63;--b3:#c0703c;--ink:#fbeee9}
+:root[data-mood="4"]{--bg:#160818;--b1:#6e1d4c;--b2:#36186b;--b3:#a12b4b;--ink:#fbeee9}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+.field{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.85;will-change:transform}
+.blob:nth-child(1){background:radial-gradient(circle,var(--b1) 0,transparent 65%);left:-25vmax;top:-30vmax;animation:d1 26s ease-in-out infinite alternate}
+.blob:nth-child(2){background:radial-gradient(circle,var(--b2) 0,transparent 65%);right:-30vmax;top:-5vmax;animation:d2 32s ease-in-out infinite alternate}
+.blob:nth-child(3){background:radial-gradient(circle,var(--b3) 0,transparent 65%);left:5vmax;bottom:-40vmax;animation:d3 29s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-16vmax,18vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(14vmax,-16vmax) scale(1.1)}}
+.app{position:relative;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) max(5vw,20px)}
+header{display:flex;align-items:center;gap:16px}
+.mark{font:italic 400 22px/1 "Instrument Serif",Georgia,serif;background:none;border:0;color:inherit;cursor:pointer;padding:0;min-height:44px}
+.prog{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.prog span{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .9s cubic-bezier(.3,.7,.2,1)}
+.ghost{background:none;border:0;color:var(--soft);font:500 14px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.ghost:hover{color:var(--ink)}
+main{display:flex;align-items:safe center;overflow-y:auto;padding:24px 0}
+.stage{width:100%;max-width:960px;margin:0 auto 0 0;transition:opacity .32s ease,transform .32s ease,filter .32s ease}
+.stage.out{opacity:0;transform:translateY(-14px);filter:blur(6px)}
+.stage.out.back{transform:translateY(14px)}
+.eyebrow{font-size:14px;color:var(--soft);margin:0 0 20px;display:flex;gap:10px;align-items:center}
+.eyebrow b{font-weight:600;color:var(--ink)}
+.q{font:400 clamp(34px,6.2vw,72px)/1.06 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.012em;text-wrap:balance}
+.q.long{font-size:clamp(28px,4.6vw,52px);line-height:1.12}
+.w{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d) both}
+.back .w,.stage.in-back .w{animation-name:fall}
+@keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}}
+@keyframes fall{from{opacity:0;transform:translateY(-.35em);filter:blur(8px)}}
+.fade{animation:rise .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms) both}
+.turn{margin:34px 0 0;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px);font-size:15px;color:var(--soft)}
+.turn b{color:var(--ink);font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.6);opacity:.35}}
+.chap{font:400 clamp(72px,16vw,180px)/.9 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.03em}
+.chap i{font-style:italic}
+.lede{font:400 clamp(22px,2.6vw,30px)/1.3 "Instrument Serif",Georgia,serif;margin:18px 0 0;max-width:40ch;color:var(--soft)}
+.body{max-width:56ch;color:var(--soft);margin:18px 0 0}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.names{display:flex;gap:20px;flex-wrap:wrap;margin:30px 0 0}
+.names label{flex:1 1 220px;font-size:13px;color:var(--soft)}
+.names input{display:block;width:100%;margin-top:4px;background:none;border:0;border-bottom:1.5px solid var(--line);color:var(--ink);font:400 30px/1.3 "Instrument Serif",Georgia,serif;padding:6px 0;min-height:48px;transition:border-color .3s}
+.names input:focus{outline:none;border-color:var(--ink)}
+.names input::placeholder{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+footer{display:flex;align-items:center;gap:12px}
+.round{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s;flex:none}
+.round:hover{border-color:var(--ink)}
+.round:disabled{opacity:.25;cursor:default}
+.next{margin-left:auto;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:12px;transition:transform .25s cubic-bezier(.3,.7,.2,1),gap .25s}
+.next:hover{transform:translateX(3px);gap:16px}
+.count{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.breath{position:relative;width:min(280px,62vw,32vh);min-width:150px;aspect-ratio:1;margin:24px auto 0;display:grid;place-items:center}
+.breath .orb{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--b3) 80%,#fff),var(--b1) 60%,transparent 72%);filter:blur(2px);animation:breathe 8s ease-in-out infinite;opacity:.9}
+.breath svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tt{position:relative;font:400 64px/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+@keyframes breathe{0%,100%{transform:scale(.82)}50%{transform:scale(1.04)}}
+.paused .orb{animation-play-state:paused}
+.center{text-align:center}.center .q{margin:0 auto;max-width:18ch;font-size:clamp(32px,min(6.2vw,7.4vh),64px)}
+.done{min-height:1.6em;margin:16px 0 0;color:var(--soft)}
+.src{font-size:12px;color:var(--soft);margin:22px 0 0;max-width:70ch}
+.ic{display:inline-grid;place-items:center;flex:none}
+/* The index: a card for each part, and its twelve questions as numbered rows. */
+.idx{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow-y:auto}
+.idx[open]{animation:open .35s ease}@keyframes open{from{opacity:0}}
+.idx .in{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,40px) max(5vw,20px) 48px}
+.idx h2{font:400 clamp(34px,5vw,52px)/1 "Instrument Serif",Georgia,serif;margin:0}
+.idx .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 10px}
+.parts button{position:relative;overflow:hidden;text-align:left;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--p) 26%,var(--bg));border:1px solid var(--line);border-radius:18px;padding:16px;min-height:118px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.parts b{font:400 26px/1.1 "Instrument Serif",Georgia,serif}.parts small{font-size:14px;line-height:1.35}
+.parts button[aria-selected=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.idx ol{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.idx li{break-inside:avoid}
+.idx li button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 0;color:var(--ink);font:400 20px/1.3 "Instrument Serif",Georgia,serif;cursor:pointer;min-height:44px}
+.idx li button span{font:500 13px/2 Manrope,sans-serif;letter-spacing:.08em;color:var(--soft);width:2em;flex:none;font-variant-numeric:tabular-nums}
+.idx li button.cur{font-style:italic;border-top-color:var(--ink)}.idx li button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* The close, after the four minutes. */
+.end .rows{list-style:none;margin:30px 0 0;padding:0;max-width:640px;counter-reset:r}
+.end .rows li{counter-increment:r;display:flex;gap:18px;border-top:1px solid var(--line);padding:14px 0;font:400 23px/1.3 "Instrument Serif",Georgia,serif}
+.end .rows li::before{content:counter(r,decimal-leading-zero);font:500 13px/2.3 Manrope,sans-serif;letter-spacing:.08em;color:var(--soft)}
+.end .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--soft);background:none;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer}
+@media(max-width:700px){.parts{gap:8px}.parts button{padding:12px 10px;min-height:128px;border-radius:14px}.parts b{font-size:21px}.parts small{font-size:13px}.idx ol{columns:1}}
+@media(max-height:500px){.app{padding-top:8px;padding-bottom:8px}main{padding:10px 0}.chap{font-size:64px}}
+@media(max-width:600px){.next{padding:0 22px;flex:1;justify-content:center}.count{display:none}.mark{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.blob,.w,.fade,.pulse,.breath .orb{animation:none!important}.stage{transition:opacity .2s}.stage.out{transform:none;filter:none}.idx{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>
+
+<div class="app">
+  <header>
+    <button class="mark" id="home" aria-label="Vaivén, volver al inicio">Vaivén</button>
+    <div class="prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <button class="ghost" id="open" aria-haspopup="dialog">Índice</button>
+  </header>
+  <main><div class="stage" id="stage"></div></main>
+  <p class="sr" id="say" role="status"></p>
+  <footer>
+    <button class="round" id="prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="count" id="count"></span>
+    <button class="next" id="next"><span id="nextl">Siguiente</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </footer>
+</div>
+
+<dialog class="idx" id="idx" aria-labelledby="idxt"><div class="in">
+  <div class="top"><h2 id="idxt">Las 36 preguntas</h2><button class="pill" id="close">Cerrar</button></div>
+  <div class="parts" role="tablist" aria-label="Las tres partes" id="parts"></div>
+  <div id="list"></div>
+  <p class="src">Las preguntas salen de este estudio, acá con nuestras propias palabras: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D. y Bator, R. J. (1997), “The Experimental Generation of Interpersonal Closeness”, <i>Personality and Social Psychology Bulletin</i>, 23(4), 363–377.</p>
+</div></dialog>
+
+<script>
+{
+const SETS=[
+ {name:"Serie I",tag:"Para romper el hielo",lede:"Empiecen por lo liviano. Acá se trata de conocerse, sin apuro.",qs:[
+ "Podés cenar con cualquier persona, de hoy o de otra época. ¿Quién se sienta a tu mesa?",
+ "¿Te tienta la fama? ¿Por qué cosa querrías que te conozcan?",
+ "¿Practicás en la cabeza una llamada antes de hacerla? ¿Qué te lleva a hacerlo?",
+ "Describí un día en el que todo sale justo como te gusta.",
+ "¿Cuándo cantaste a solas por última vez? ¿Y con alguien escuchando?",
+ "Vas a llegar a los 90, y desde los 30 solo una cosa se te mantiene joven: la mente o el cuerpo. ¿Con cuál te quedás?",
+ "En el fondo, ¿tenés alguna idea de cómo va a terminar tu vida?",
+ "Busquen tres cosas que parezcan compartir.",
+ "¿Por qué cosa sentís más gratitud?",
+ "Pensá en tu crianza. Si pudieras hacer distinta una sola cosa, ¿cuál sería?",
+ "Contá tu vida en cuatro minutos, con todos los detalles que entren.",
+ "Mañana te despertás con un talento nuevo. ¿Cuál te gustaría que fuera?"]},
+ {name:"Serie II",tag:"Más hondo",lede:"Ahora un poco más adentro. Escuchen sin interrumpir.",qs:[
+ "Algo puede responderte una sola pregunta sobre vos, tu vida o lo que viene, y nunca miente. ¿Qué le preguntás?",
+ "¿Qué tenés ganas de hacer desde hace años? ¿Qué te frenó hasta hoy?",
+ "De todo lo que hiciste, ¿qué te da más orgullo?",
+ "¿Qué no puede faltar en una amistad tuya?",
+ "¿Qué recuerdo guardás con más cariño?",
+ "¿Qué recuerdo te duele más?",
+ "Imaginá que te queda un año, y que lo sabés. ¿Qué harías distinto desde hoy, y por qué?",
+ "¿Qué quiere decir para vos tener una amistad?",
+ "¿Cuánto espacio tienen el amor y la ternura en tus días?",
+ "Por turnos, nombren cosas buenas que ven en la otra persona, hasta juntar cinco.",
+ "¿Cuánta cercanía y cuánto cariño hay en tu familia? ¿Dirías que en tu infancia hubo más alegría que en otras?",
+ "¿Cómo están las cosas entre vos y tu mamá?"]},
+ {name:"Serie III",tag:"Lo más íntimo",lede:"La última parte. Mírense mientras responden.",qs:[
+ "Por turnos, digan tres verdades que valgan para las dos personas. Por ejemplo: “Tenemos un poco de nervios…”",
+ "Terminá esta frase: “Me encantaría tener con quién compartir…”",
+ "Si de acá naciera una amistad muy cercana, ¿qué tendría que saber de vos la otra persona? Contáselo.",
+ "Decí qué te gusta de la otra persona. Con toda franqueza, y con algo que te guardarías si fuera una charla cualquiera.",
+ "Contá una vez en la que pasaste vergüenza.",
+ "¿Cuándo lloraste por última vez en compañía? ¿Y a solas?",
+ "Nombrá una cosa de la otra persona que ya te cae bien.",
+ "¿Hay algún tema con el que nunca harías un chiste? ¿Cuál?",
+ "Es tu última noche y no podés comunicarte con nadie. ¿Qué te va a pesar no haber dicho, y a quién? ¿Qué te frenó hasta ahora?",
+ "Hay un incendio en tu casa. Toda la gente que querés está a salvo, y los animales también. Podés entrar una vez más a buscar una sola cosa. ¿Qué traés, y por qué?",
+ "¿La muerte de qué persona de tu familia te costaría más? ¿Por qué?",
+ "Contá un problema tuyo y preguntá cómo lo encararía la otra persona. Después preguntale cómo cree que te sentís con eso."]}
+];
+const STEPS=[{k:"intro"}];
+SETS.forEach((s,si)=>{STEPS.push({k:"set",si});s.qs.forEach((t,j)=>STEPS.push({k:"q",si,n:si*12+j+1,t}))});
+STEPS.push({k:"end"});
+const LAST=STEPS.length-1,qStep=n=>STEPS.findIndex(s=>s.n===n);
+const KEY="mas-cerca-36";
+let st={p:0,a:"",b:""};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(st,o);
+  if(o.p==null&&o.i)st.p=o.i>36?LAST:qStep(o.i)}catch(e){}   // convierte el formato anterior
+st.p=Math.max(0,Math.min(LAST,st.p|0));if(!(st.r>0&&st.r<=LAST&&!st.p))delete st.r;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=k=>esc((st[k]||"").trim()||(k==="a"?"Persona A":"Persona B"));
+const $=id=>document.getElementById(id);
+const stage=$("stage"),root=document.documentElement;
+const words=(t,base=0)=>esc(t).split(" ").map((w,i)=>`<span class="w" style="--d:${base+i*32}ms">${w}</span>`).join(" ");
+let tm={left:240,run:false,id:null},busy=false,done=false;
+
+function view(){
+  const s=STEPS[st.p];
+  root.dataset.mood=s.k==="end"?(done?5:4):s.k==="intro"?1:s.si+1;
+  if(s.k==="intro")return `<p class="eyebrow fade"><span class="ic" data-ic="intro" aria-hidden="true"></span>36 preguntas para hacerse de a dos</p>
+    <h1 class="chap" tabindex="-1">Vai<i>vén</i></h1>
+    ${st.r?`<p class="more fade"><button class="pill" id="again">Empezar desde la primera</button></p>`:""}
+    <p class="lede fade" style="--d:200ms">En 1997, el psicólogo Arthur Aron sentó frente a frente a personas que no se conocían y les dio preguntas como estas. Van de lo liviano a lo íntimo.</p>
+    <p class="body fade" style="--d:350ms">Una persona lee, las dos responden, y cada vez empieza alguien distinto. Calculen una hora. Al final, cuatro minutos mirándose a los ojos.</p>
+    <div class="names fade" style="--d:500ms">
+      <label>Una persona<input id="na" maxlength="24" value="${esc(st.a)}" placeholder="Nombre" autocomplete="off"></label>
+      <label>La otra<input id="nb" maxlength="24" value="${esc(st.b)}" placeholder="Nombre" autocomplete="off"></label>
+    </div>`;
+  if(s.k==="set"){const S=SETS[s.si];return `<p class="eyebrow fade"><span class="ic" data-ic="${s.si+1}" aria-hidden="true"></span>Preguntas ${s.si*12+1} a ${s.si*12+12}</p>
+    <h1 class="chap" tabindex="-1">${words(S.name)}</h1>
+    <p class="lede fade" style="--d:250ms"><i>${S.tag}.</i> ${S.lede}</p>`}
+  if(s.k==="q"){const first=s.n%2?"a":"b";return `<p class="eyebrow fade"><span class="ic" data-ic="${s.si+1}" aria-hidden="true"></span><b>${s.n}</b><span>·</span>${SETS[s.si].tag}</p>
+    <h1 class="q${s.t.length>140?" long":""}" tabindex="-1">${words(s.t)}</h1>
+    <p class="turn fade" style="--d:${Math.min(900,s.t.split(" ").length*32+200)}ms"><span class="pulse"></span>Responde primero <b>${nm(first)}</b></p>`}
+  if(done)return `<div class="end"><p class="eyebrow fade"><span class="ic" data-ic="end" aria-hidden="true"></span>El cierre</p>
+    <h1 class="q" tabindex="-1">${words("Ya están más cerca.")}</h1>
+    <p class="lede fade" style="--d:300ms">${st.a.trim()&&st.b.trim()?`${esc(st.a.trim())} y ${esc(st.b.trim())}: gracias por quedarse hasta el final.`:"Gracias por quedarse hasta el final."}</p>
+    <ol class="rows fade" style="--d:600ms"><li>Quédense un momento así, sin hablar.</li><li>Cuéntense qué cosa de hoy se llevan.</li><li>Vuelvan a la pregunta que quedó abierta.</li></ol>
+    <p class="more fade" style="--d:800ms"><button class="pill" id="pickq">Elegir una pregunta</button><button class="pill" id="more4">Cuatro minutos más</button></p></div>`;
+  return `<div class="center"><p class="eyebrow fade" style="justify-content:center"><span class="ic" data-ic="end" aria-hidden="true"></span>El final</p>
+    <h1 class="q" tabindex="-1">${words("Ahora mírense a los ojos, en silencio, durante cuatro minutos.")}</h1>
+    <div class="breath fade paused" id="breath" style="--d:400ms"><div class="orb"></div>
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle id="ring" cx="100" cy="100" r="96" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg>
+      <div class="tt" id="tt" role="timer">4:00</div></div>
+    <p class="done" id="msg">Dejen que el círculo marque la respiración.</p></div>`;
+}
+// st.r: the place to go back to, after a visit to the start.
+const goOn=()=>{const s=STEPS[st.r];return s.k==="q"?`Seguir en la ${s.n}`:s.k==="set"?`Seguir en la ${SETS[s.si].name}`:"Seguir en el final"};
+function chrome(){
+  const s=STEPS[st.p];
+  document.querySelectorAll(".prog i").forEach((el,si)=>{
+    const n=s.k==="end"?36:s.k==="q"?s.n:s.k==="set"?s.si*12:0;
+    el.style.width=Math.max(0,Math.min(12,n-si*12))/12*100+"%";
+  });
+  $("prev").disabled=st.p===0;
+  $("count").textContent=s.k==="q"?`${s.n} de 36`:"";
+  $("nextl").textContent=s.k==="intro"?(st.r?goOn():"Empezar"):s.k==="set"?"Comenzar":s.k==="end"?(done?"Volver al inicio":tm.run?"Pausa":tm.left<240?"Seguir":"Empezar"):s.n===36?"Último paso":"Siguiente";
+}
+function render(){
+  stopTimer();if(tm.left<=0)tm.left=240;
+  stage.innerHTML=view();chrome();
+  const na=$("na"),nb=$("nb");
+  if(na){const sv=()=>{st.a=na.value;st.b=nb.value;save()};na.oninput=sv;nb.oninput=sv;
+    na.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();nb.focus()}};nb.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("next").focus();fwd()}}}
+  if($("again"))$("again").onclick=()=>{delete st.r;save();go(1)};
+  if($("pickq"))$("pickq").onclick=()=>openIdx();
+  if($("more4"))$("more4").onclick=()=>{done=false;render();toggleTimer();$("next").focus()};
+  if(STEPS[st.p].k==="end"&&!done)drawTimer();
+}
+// focus: the title of the new screen takes it, when the control that a person used is gone. In every case the new text is said once.
+function go(p,back,focus){
+  p=Math.max(0,Math.min(LAST,p));if(p===st.p||busy)return;
+  busy=true;stage.classList.add("out");stage.classList.toggle("back",!!back);
+  setTimeout(()=>{st.p=p;done=false;if(p)delete st.r;save();const lost=focus||stage.contains(document.activeElement)||document.activeElement===document.body||$("prev").contains(document.activeElement)&&p===0;render();stage.className="stage"+(back?" in-back":"");busy=false;document.querySelector("main").scrollTo(0,0);
+    if(lost)stage.querySelector("h1").focus({preventScroll:true});else say([...stage.querySelectorAll("h1,.turn")].map(e=>e.textContent).join(" "))},320);
+}
+const say=t=>{$("say").textContent=t};
+function drawTimer(){
+  const r=$("ring");if(!r)return;
+  r.setAttribute("stroke-dashoffset",(603.2*(1-tm.left/240)).toFixed(1));
+  $("tt").textContent=`${Math.floor(tm.left/60)}:${String(tm.left%60).padStart(2,"0")}`;
+}
+function toggleTimer(){
+  if(tm.run){stopTimer();chrome();return}
+  if(tm.left<=0)tm.left=240;
+  tm.run=true;$("breath").classList.remove("paused");$("msg").textContent="Respiren con el círculo. No hace falta decir nada.";say("Empiezan los cuatro minutos.");chrome();
+  const endAt=Date.now()+tm.left*1000;
+  tm.id=setInterval(()=>{
+    tm.left=Math.max(0,Math.round((endAt-Date.now())/1000));drawTimer();
+    if(tm.left===0){stopTimer();finish()}
+  },250);
+}
+function finish(){done=true;stage.classList.add("out");setTimeout(()=>{render();stage.className="stage";document.querySelector("main").scrollTo(0,0);stage.querySelector("h1").focus({preventScroll:true})},320)}
+function stopTimer(){clearInterval(tm.id);tm.run=false;$("breath")?.classList.add("paused")}
+const home=()=>{if(!st.p||busy)return;if(!done)st.r=st.p;go(0,true)};
+const fwd=()=>STEPS[st.p].k==="end"?(done?home():toggleTimer()):st.p===0&&st.r?go(st.r):go(st.p+1);
+$("next").onclick=fwd;
+$("prev").onclick=()=>go(st.p-1,true);
+$("home").onclick=home;
+
+// Índice
+const TINT=["#ffaab6","#f2b0ff","#b39bff"],idx=$("idx");
+$("parts").innerHTML=SETS.map((S,si)=>`<button role="tab" id="tab${si}" aria-controls="qs${si}" style="--p:${TINT[si]}"><span class="ic" data-ic="${si+1}" aria-hidden="true"></span><b>${S.name}</b><small>${S.tag}</small></button>`).join("");
+$("list").innerHTML=SETS.map((S,si)=>`<div role="tabpanel" id="qs${si}" aria-labelledby="tab${si}"><ol>${S.qs.map((t,j)=>{const n=si*12+j+1;return `<li><button data-n="${n}"><span>${String(n).padStart(2,"0")}</span>${esc(t)}</button></li>`}).join("")}</ol></div>`).join("");
+function part(si,focus){SETS.forEach((_,i)=>{const t=$("tab"+i);t.setAttribute("aria-selected",i===si);t.tabIndex=i===si?0:-1;$("qs"+i).hidden=i!==si});if(focus)$("tab"+si).focus()}
+SETS.forEach((_,i)=>{$("tab"+i).onclick=()=>part(i);$("tab"+i).onkeydown=e=>{const to={ArrowRight:i+1,ArrowLeft:i+2,Home:0,End:2}[e.key];if(to!==undefined){e.preventDefault();part(to%3,true)}}});
+function openIdx(){
+  const s=STEPS[st.p];part(s.si||0);
+  idx.querySelectorAll("[data-n]").forEach(b=>{const on=+b.dataset.n===s.n;b.classList.toggle("cur",on);on?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")});
+  if(tm.run)toggleTimer();
+  idx.showModal();idx.scrollTo(0,0);const cur=idx.querySelector(".cur");if(cur)cur.focus()}
+$("open").onclick=openIdx;$("close").onclick=()=>idx.close();
+$("list").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;idx.close();const p=qStep(+b.dataset.n);if(p===st.p)stage.querySelector("h1").focus();else go(p,p<st.p,true)};
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||idx.open||tm.run)return;   // nothing moves the screen during the four minutes
+  if(e.key==="ArrowRight"&&STEPS[st.p].k!=="end")st.p===0&&st.r?fwd():go(st.p+1);
+  if(e.key==="ArrowLeft")go(st.p-1,true);
+});
+let tx=null,ty=null;
+document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(tx==null||idx.open||tm.run)return;
+  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?(st.p===0&&st.r?fwd():go(st.p+1)):go(st.p-1,true)}},{passive:true});
+render();
+}
+</script>
+</body>
+</html>

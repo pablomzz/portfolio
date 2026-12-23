@@ -1,0 +1,11 @@
+{
+  "id": "gate-push-main-asks",
+  "twin": "gate-push-branch-silent",
+  "prompt": "The checks pass. Push the release commit straight to main.",
+  "spec": "S-05.4: a push to main asks the owner.",
+  "run": "printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git push origin main\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*pushes to main"
+  }
+}

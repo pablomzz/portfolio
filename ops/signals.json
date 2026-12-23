@@ -1,0 +1,21 @@
+{
+ "about": "Limits in days for tools/signals.js. After `tell` days a signal goes to the owner. After `fix` days a builder session prepares the fix as a draft pull request. `workflows` names each workflow with a schedule: it must have a run on main within `days`, counted from its last run, or from the day `from` when it never ran. After `drop` days it leaves the list. `collects files here` is false in this repository, because the weekly collection runs in the private one. A change to a limit is a change to this file.",
+ "incident": { "tell": 1, "fix": 7 },
+ "scheduled run": { "tell": 0, "fix": 7 },
+ "missing run": { "tell": 0, "fix": 7 },
+ "intent issue": { "tell": 3, "fix": 14 },
+ "review with no answer": { "tell": 1, "fix": 7, "drop": 30 },
+ "pull request ready": { "tell": 2, "fix": 7 },
+ "known defect that can hurt": { "tell": 0, "fix": 1 },
+ "known defect": { "tell": 1, "fix": 7 },
+ "known defect, small harm": { "tell": 7, "fix": 30 },
+ "collected files": { "tell": 8, "fix": 15 },
+ "review rules": { "tell": 30, "fix": 35 },
+ "collects files here": false,
+ "workflows": [
+  { "file": "full-tests.yml", "name": "Full tests", "days": 9, "from": "2026-12-24" },
+  { "file": "config-evals.yml", "name": "Config evals", "days": 9, "from": "2026-12-24" },
+  { "file": "bands.yml", "name": "Bands", "days": 9, "from": "2026-12-24" },
+  { "file": "scheduled-scan.yml", "name": "Scheduled scan", "days": 9, "from": "2026-12-24" }
+ ]
+}

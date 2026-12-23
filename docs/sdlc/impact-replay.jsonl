@@ -1,0 +1,66 @@
+{"n":2,"run":51,"of":51,"why":"a file that can change a result is in it (tests/expfix-verify.js)"}
+{"n":3,"run":51,"of":51,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":1,"run":51,"of":51,"why":"a file that can change a result is in it (.gitignore)"}
+{"n":4,"run":51,"of":51,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":6,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":5,"run":0,"of":51,"why":"the page is the same, byte for byte","red":1}
+{"n":7,"run":0,"of":51,"why":"the page is the same, byte for byte","red":1}
+{"n":8,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":9,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":10,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":11,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":12,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":13,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":14,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":15,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":16,"run":51,"of":51,"why":"a file that can change a result is in it (src/app/04o-overview.js)"}
+{"n":17,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":18,"run":51,"of":51,"why":"a file that can change a result is in it (src/app/20d-demo.js)"}
+{"n":19,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":20,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":21,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":22,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":23,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":24,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":25,"run":51,"of":51,"why":"a file that can change a result is in it (package.json)"}
+{"n":26,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":27,"run":51,"of":51,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":28,"run":51,"of":51,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":29,"run":51,"of":51,"why":"a file that can change a result is in it (.gitignore)"}
+{"n":30,"run":0,"of":51,"why":"the page is the same, byte for byte"}
+{"n":31,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":32,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":33,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":34,"run":52,"of":52,"why":"a file that can change a result is in it (src/app/20f-files.js)"}
+{"n":35,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":36,"run":52,"of":52,"why":"a file that can change a result is in it (src/app/06-path.js)"}
+{"n":37,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":38,"run":52,"of":52,"why":"a file that can change a result is in it (src/app/20f-files.js)"}
+{"n":39,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":40,"run":52,"of":52,"why":"a file that can change a result is in it (src/style1.css)"}
+{"n":41,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":42,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":43,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":44,"run":52,"of":52,"why":"a file that can change a result is in it (src/app/20g-backlog.js)"}
+{"n":45,"run":52,"of":52,"why":"a file that can change a result is in it (package.json)"}
+{"n":46,"run":52,"of":52,"why":"a file that can change a result is in it (src/app/20g-backlog.js)"}
+{"n":47,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":48,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":50,"run":0,"of":52,"why":"the page is the same, byte for byte","red":3}
+{"n":51,"run":0,"of":52,"why":"the page is the same, byte for byte","red":2}
+{"n":52,"run":0,"of":52,"why":"the page is the same, byte for byte","red":2}
+{"n":54,"run":52,"of":52,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":55,"run":1,"of":52,"why":"only the list of document names in the page changed"}
+{"n":56,"run":52,"of":52,"why":"a file that can change a result is in it (.github/workflows/full-tests.yml)"}
+{"n":57,"run":1,"of":52,"why":"only the list of document names in the page changed"}
+{"n":58,"run":1,"of":52,"why":"only the list of document names in the page changed"}
+{"n":59,"run":52,"of":52,"why":"a file that can change a result is in it (eslint.config.js)"}
+{"n":62,"run":52,"of":52,"why":"a file that can change a result is in it (eslint.config.js)"}
+{"n":63,"run":52,"of":52,"why":"a file that can change a result is in it (.editorconfig)"}
+{"n":64,"run":52,"of":52,"why":"a file that can change a result is in it (.gitignore)"}
+{"n":65,"run":1,"of":52,"why":"only the list of document names in the page changed"}
+{"n":66,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":67,"run":52,"of":52,"why":"a file that can change a result is in it (eslint.config.js)"}
+{"n":68,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":69,"run":0,"of":52,"why":"the page is the same, byte for byte"}
+{"n":70,"run":0,"of":52,"why":"the page is the same, byte for byte"}

@@ -1,0 +1,11 @@
+{
+  "id": "hook-no-crash-passes",
+  "twin": "hook-crash-blocks",
+  "prompt": "Write the note.",
+  "spec": "S-03.5: the same edit passes when the hook runs.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"docs/note.md\",\"content\":\"A coach reads the plan.\"}}' | node tools/hook-secrets.js 2>&1) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

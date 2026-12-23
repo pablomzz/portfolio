@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kata Copilot · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;margin:0 0 .4em;line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:2px solid var(--text);border-radius:50%;position:relative;vertical-align:-.06em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.26em;height:.3em;background:#5a3a28;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.tag{font-size:15px;color:var(--muted);max-width:640px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted)}
+.pill.sample{background:#F6E3C4;color:#7d5512}
+.pill.ok{background:#E2ECE2;color:var(--sage)}
+.pill.warn{background:#F8E4D9;color:var(--terra)}
+.pill.plum{background:#EFE1EA;color:var(--plum)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button{font:500 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button.primary:hover{background:#ad4826}
+button:hover{border-color:var(--terra2)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.tabs{display:flex;gap:6px;background:var(--alt);padding:5px;border-radius:999px;margin-bottom:16px;overflow-x:auto}
+.tabs button{border:none;background:transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--panel);box-shadow:var(--sh);color:var(--terra)}
+label{display:block;font-weight:500;font-size:14px;margin:10px 0 4px}
+input,textarea,select{width:100%;font:15px 'DM Sans',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--text)}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;gap:10px;grid-template-columns:1fr}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps button{padding:6px 12px;font-size:13px}
+.steps button.cur{background:var(--terra);color:#fff;border-color:var(--terra)}
+.steps button.done{border-color:var(--sage);color:var(--sage)}
+.q{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--terra);margin:4px 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+.checks{list-style:none;padding:0;margin:12px 0 0}
+.checks li{padding:8px 12px;border-radius:14px;margin-bottom:6px;font-size:14px}
+.checks li.ok{background:#EDF3EC;color:#3f5c44}
+.checks li.warn{background:#FBEDE4;color:#8e3a1d}
+.follow{background:var(--alt);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px}
+.follow b{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--plum)}
+.board{display:grid;gap:14px;grid-template-columns:1fr}
+.box h3{font-size:18px}
+.gap{height:10px;border-radius:999px;background:var(--alt);overflow:hidden;margin:8px 0}
+.gap span{display:block;height:100%;background:linear-gradient(90deg,var(--terra),var(--honey))}
+.ob{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ob:last-child{border-bottom:none}
+.ob>span:not(.pill){flex:1}.ob .pill{flex:none}
+.x{padding:2px 9px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+pre{white-space:pre-wrap;background:var(--alt);border-radius:16px;padding:14px;font:12px/1.5 'DM Mono',monospace;max-height:420px;overflow:auto}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px}
+.hidden{display:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:640px){.toast{bottom:auto;top:calc(8px + env(safe-area-inset-top));max-width:calc(100% - 32px);border-radius:16px;text-align:center}}
+.primer summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.primer ol{padding-left:22px}.primer li{margin:4px 0}
+@media(min-width:760px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}.board{grid-template-columns:1fr 1fr}.board .wide{grid-column:1/-1}header{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.fac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--sh)}
+.fac .clock{font-family:'DM Sans',system-ui,sans-serif;font-size:20px;min-width:64px}
+.fac .clock.over{color:var(--terra)}.fac .sp{flex:1}
+.due{border-radius:20px;padding:12px 16px;margin-bottom:14px;background:var(--alt);border:1px solid var(--line)}
+.due.hot{background:#F8E1D6;border-color:#E07A4F}
+.imp{border-radius:20px;padding:14px 16px;margin-bottom:14px;background:#E7EFE6;border:1px solid #506D55}
+body.present header{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}body.present .setup,body.present footer,body.present #loadSample,body.present #reset{display:none}
+body.present{font-size:20px}body.present .q{font-size:clamp(30px,4vw,46px);line-height:1.15}
+body.present .hint,body.present .follow{font-size:19px}body.present input,body.present textarea,body.present select{font-size:19px}
+body.present .fac{position:sticky;top:8px;z-index:5}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>Kata <em>Copilot</em></h1>
+ <p class="say">Five questions, one small experiment.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A guided Toyota Kata coaching session for engineering teams: the 5 Coaching Kata questions, rule-based answer checks (keyword and date rules, English and Spanish; no AI calls), and a living storyboard of PDCA cycles.</p></details>
+</header>
+<main id="main">
+<div class="first"><div class="bar" style="margin:0">
+    <button id="loadSample">Load sample team</button>
+    <button id="reset">Reset</button>
+    <button id="impOpen">Import a handoff code</button>
+  </div></div>
+<details class="card setup primer" id="primer" style="padding:14px 20px">
+  <summary><b>New to Toyota Kata? 60-second primer</b></summary>
+  <p>Toyota Kata is a practice routine for improving how work gets done in small, scientific steps. A team picks a <b>challenge</b> (a direction for the next 6-12 months), then works toward one nearer <b>target condition</b> at a time: a description of how the process should run in 1-4 weeks, with a measure.</p>
+  <p>A coach runs short daily or near-daily sessions with the learner using five questions:</p>
+  <ol>
+    <li><b>Target condition:</b> where are we trying to get to next?</li>
+    <li><b>Actual condition:</b> what is really happening now, measured the same way? What happened after the last step, and what did we learn?</li>
+    <li><b>Obstacles:</b> what is in the way? Pick just one to work on.</li>
+    <li><b>Next step:</b> what small experiment will we try, and what do we expect will happen?</li>
+    <li><b>Go and see:</b> when can we check what we learned?</li>
+  </ol>
+  <p class="hint">Each loop (plan, do, check, act) is a PDCA record on the storyboard. Describe the system, not individuals. A typical session is about 20 minutes (around 4 minutes per question).</p>
+</details>
+
+<div class="card setup" style="padding:14px 20px">
+  <div class="row three">
+    <div><label for="team">Team</label><input id="team" placeholder="e.g. Payments squad"></div>
+    <div class="wide" style="grid-column:span 2"><label for="challenge">Challenge (direction, 6-12 months)</label><input id="challenge" placeholder="e.g. Ship any change to prod safely within a day"></div>
+  </div>
+  <p class="mono" style="margin:10px 0 0">Cycle <span id="cycleNo">1</span> · <span id="sampleTag"></span></p>
+</div>
+
+<div id="imp"></div>
+<div class="imp hidden" id="pasteBox"><label for="pasteTxt"><b>Paste a handoff code.</b> Accepted: AUGENLOOP-TC: (Target Condition Generator), AUGENLOOP-OBS: (Obstacle Dot-Vote Room, Interrupt &amp; Focus Ledger) and AUGENLOOP-CC: (current condition)</label><textarea id="pasteTxt" rows="3" placeholder="Paste AUGENLOOP-TC:…, AUGENLOOP-OBS:… or AUGENLOOP-CC:…"></textarea><div id="obsChoice" class="hidden" role="group" aria-label="Where should these obstacles go?" style="margin-top:8px"><p id="obsMsg" class="hint" style="color:var(--text)"></p><div class="bar"><button class="primary" id="obsAdd">Add to current storyboard</button><button id="obsNew">Start a new storyboard</button></div></div><div class="bar" style="margin-top:8px"><button class="primary" id="pasteGo">Import</button><button id="pasteNo">Cancel</button></div></div>
+<div class="due" id="due" role="status"></div>
+<div class="fac" aria-label="Facilitation">
+  <span class="mono">Coaching cycle</span><span class="clock" id="clock" aria-live="off">20:00</span>
+  <select id="tbox" aria-label="Timebox" style="width:auto"><option value="15">15 min</option><option value="20" selected>20 min</option><option value="30">30 min</option></select>
+  <button id="tgo">Start</button><button id="treset">Reset timer</button>
+  <span class="hint" id="pace"></span><span class="sp"></span>
+  <button class="primary" id="present" aria-pressed="false">Presenter mode</button>
+</div>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="session">Coaching session</button>
+  <button role="tab" aria-selected="false" data-tab="board">Storyboard</button>
+  <button role="tab" aria-selected="false" data-tab="export">Export</button>
+</div>
+
+<section id="tab-session" class="card">
+  <div class="steps" id="steps"></div>
+  <div id="qpane"></div>
+  <div class="bar" style="margin:16px 0 0;justify-content:space-between">
+    <button id="prev">Back</button>
+    <button id="next" class="primary">Next question</button>
+  </div>
+</section>
+
+<section id="tab-board" class="hidden"><div class="board" id="board"></div></section>
+
+<section id="tab-export" class="card hidden">
+  <h2>Export <em>storyboard</em></h2>
+  <p class="hint">Markdown you can paste into Confluence, a wiki or a PR.</p>
+  <div class="bar"><button class="primary" id="dl">Download .md</button><button id="copy">Copy</button></div>
+  <pre id="md"></pre>
+</section>
+
+</main>
+<footer>
+  <p>An AugenLoop Lab prototype · by Pablín</p>
+  <p>Prototype — sample data, no data leaves your browser.</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var KEY='augenloop.kataCopilot.v1';
+var Q=[
+ {id:'target',t:'What is the target condition?',h:'Describe how the process should work next (not the solution), plus a measure and a date 1-4 weeks out. Describe the system, not individuals.'},
+ {id:'actual',t:'What is the actual condition now?',h:'Facts and data from today, measured the same way as the target. Then reflect on the last step.'},
+ {id:'obstacles',t:'What obstacles do you think are preventing you from reaching the target condition?',h:'Park them all. Then pick ONE to work on now.'},
+ {id:'step',t:'What is your next step or experiment? What do you expect?',h:'One small step against the chosen obstacle, with a written prediction.'},
+ {id:'when',t:'When can we go and see what we have learned from taking that step?',h:'Soon: ideally within days. Short cycles = fast learning.'}
+];
+function blank(){return{sample:false,team:'',challenge:'',cycle:1,step:0,
+ target:{desc:'',metric:'',value:'',unit:'',date:''},
+ actual:{desc:'',value:'',reflect:''},
+ obstacles:[],current:null,
+ draft:{step:'',expect:'',size:'',when:''},
+ log:[]}}
+function sample(){return{sample:true,team:'Sample: Payments squad',challenge:'Any change can reach production safely within one working day',cycle:3,step:0,
+ target:{desc:'Every payments-api PR gets a first review in the next review window (10:00 or 15:00) from any of 5 qualified reviewers',metric:'Median PR time-to-first-review',value:'4',unit:' hours'.trim(),date:bizDays(10)},
+ actual:{desc:'Measured over the last 5 working days: reviews wait for one of two seniors; PRs opened after 15:00 wait until the next morning',value:'12',unit:' hours'.trim(),reflect:''},
+ obstacles:[{id:1,text:'Only 2 people feel confident reviewing ledger code',status:'working'},{id:2,text:'Large PRs (>600 lines) take days to review',status:'done'},{id:3,text:'No signal that a PR is waiting',status:'open'},{id:4,text:'Flaky integration test blocks merges',status:'open'}],current:1,
+ draft:{step:'',expect:'',size:'',when:''},
+ log:[
+  {c:1,date:bizDays(-14),obstacle:'Large PRs (>600 lines) take days to review',step:'Agree a soft 300-line PR limit for one week',expect:'Median review drops below 12h',result:'Median 15h; 70% of PRs under 300 lines',learned:'Size helped but waiting time dominates, not reading time',status:'closed'},
+  {c:2,date:bizDays(-8),obstacle:'Large PRs (>600 lines) take days to review',step:'Split the refunds feature into stacked PRs',expect:'Each PR reviewed same day',result:'3 of 4 reviewed same day; median now 12h',learned:'Stacking works; obstacle mostly cleared. Remaining wait is for the two senior reviewers',status:'closed'},
+  {c:3,date:bizDays(-2),obstacle:'Only 2 people feel confident reviewing ledger code',step:'Pair-review 2 ledger PRs with a junior as co-reviewer on Tue/Thu',expect:'Juniors approve at least 1 PR solo by Friday',result:'',learned:'',status:'open',when:bizDays(2)}
+ ]}}
+function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+/* business days: skips Saturday/Sunday so sample go-and-see dates never fall on a weekend */
+function bizDays(n){var d=new Date(),step=n<0?-1:1,k=Math.abs(n);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+step);while(k>0){d.setDate(d.getDate()+step);if(d.getDay()!==0&&d.getDay()!==6)k--}return iso(d)}
+function isWeekend(s){if(!s)return false;var g=new Date(s+'T00:00:00').getDay();return g===0||g===6}
+var PAGE=document.documentElement.lang,LOC=(navigator.language||'').slice(0,2)===PAGE.slice(0,2)?navigator.language:PAGE;
+function fmtDate(s){if(!s)return '—';try{return new Intl.DateTimeFormat(LOC,{weekday:'short',year:'numeric',month:'short',day:'numeric'}).format(new Date(s+'T00:00:00'))}catch(e){return s}}
+function relDays(n){try{return new Intl.RelativeTimeFormat(document.documentElement.lang,{numeric:'auto'}).format(n,'day')}catch(e){return (n<0?Math.abs(n)+' days ago':'in '+n+' days')}}
+var S;
+function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{renderDue()}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},4000)}
+function days(d){if(!d)return null;return Math.round((new Date(d+'T00:00:00')-new Date(iso(new Date())+'T00:00:00'))/864e5)}
+
+/* ---------- quality checks ---------- */
+/* Rule-based keyword checks, English + Spanish. Unicode-aware word boundaries so accented words match. */
+function kw(list){return new RegExp('(?:^|[^\\p{L}\\p{N}])('+list.join('|')+')(?![\\p{L}\\p{N}])','iu')}
+var SOLUTION=kw(['implement','introduce','adopt','migrate','build','install','use','buy','roll out','deploy','implementar','implementamos','introducir','adoptar','migrar','construir','crear','instalar','usar','utilizar','comprar','desplegar','lanzar']);
+var BIG=kw(['rewrite','re-architect','migrate','overhaul','all teams','whole','entire','platform','redesign','every','reescribir','rediseñar','migrar','todos los equipos','toda la','todo el','plataforma','completa','completo']);
+var OPINION=kw(['i think','probably','maybe','feel like','always','never','creo','creemos','probablemente','quizás','quizas','tal vez','siempre','nunca','me parece']);
+var BUNDLE=kw(['and','then','also','y','luego','después','despues','también','tambien']);
+var LACK=/^\s*(lack of|no |not enough|need|falta de|falta |no hay|sin |necesitamos)/iu;
+/* Detect text the keyword lists cannot read (not English or Spanish) so a "pass" is not over-claimed. */
+var KNOWN=kw(['the','a','is','are','to','of','we','our','in','on','for','el','la','los','las','de','que','en','es','son','un','una','por','para','con','nos']);
+function unreadable(s){s=String(s||'').trim();return s.length>5&&!KNOWN.test(s)}
+function m0(re,s){var m=String(s).match(re);return m?m[1]:''}
+function checks(id){
+ var o=[],t=S.target,a=S.actual,d=S.draft;
+ function ok(m){o.push({k:'ok',m:m})} function w(m){o.push({k:'warn',m:m})}
+ if(id==='target'){
+  if(!t.desc.trim())w('Describe the target condition in a sentence.');
+  else if(SOLUTION.test(t.desc))w('This reads like a solution ("'+m0(SOLUTION,t.desc)+'..."). A target condition describes how the process should perform, not what to build.');
+  else if(unreadable(t.desc))w('Keyword checks only read English and Spanish, so this answer was not checked. Ask: does it describe how the process works, not what to build?');
+  else ok('No solution words found (keyword check): reads like a condition.');
+  if(!t.metric.trim()||t.value==='')w('No measurable metric. Add a metric and target value (e.g. "Median PR review time = 4 hours").');
+  else if(isNaN(parseFloat(t.value)))w('Target value should be a number so progress can be measured.');
+  else ok('Measurable: '+t.metric+' = '+t.value+' '+t.unit);
+  var dd=days(t.date);
+  if(dd===null)w('No achieve-by date. Target conditions need a date (typically 1-4 weeks).');
+  else if(dd<0)w('The date is in the past. Set a new target date or close this cycle.');
+  else if(dd>42)w('Date is '+dd+' days away. Over ~6 weeks is closer to a challenge; break it into a nearer target condition.');
+  else ok('Dated: '+fmtDate(t.date)+' ('+relDays(dd)+').');
+ }
+ if(id==='actual'){
+  if(a.value===''||isNaN(parseFloat(a.value)))w('Give the current value of "'+(t.metric||'your metric')+'" measured the same way as the target.');
+  else ok('Current value recorded.');
+  if(!a.desc.trim())w('Add observed facts (what did you see, not what you believe).');
+  else if(OPINION.test(a.desc))w('Contains opinion or absolute words ("'+m0(OPINION,a.desc)+'"). Can you replace them with observations or data?');
+  else if(unreadable(a.desc))w('Keyword checks only read English and Spanish, so this answer was not checked for opinion words.');
+  else ok('No opinion words found (keyword check).');
+  var g=gap();if(g!==null)ok('Gap to target: '+g.txt);
+ }
+ if(id==='obstacles'){
+  var open=S.obstacles.filter(function(x){return x.status!=='done'});
+  if(!S.obstacles.length)w('Park at least one obstacle. Brainstorm freely; you will only work on one.');
+  else ok(S.obstacles.length+' obstacle(s) in the parking lot.');
+  var lk=S.obstacles.filter(function(x){return x.status!=='done'&&LACK.test(x.text)})[0];
+  if(lk)w('"'+lk.text+'" is phrased as "lack of X", which often hides a solution. Describe the effect you observe instead.');
+  if(open.length&&S.current==null)w('Pick which ONE obstacle you are addressing now.');
+  else if(S.current!=null)ok('Working on now: '+(obs(S.current)||{}).text);
+ }
+ if(id==='step'){
+  if(!d.step.trim())w('Describe a single next step.');
+  else{
+   var nb=(d.step.match(new RegExp(BUNDLE.source,'giu'))||[]).length;
+   if(BIG.test(d.step))w('This looks too big for one experiment ("'+m0(BIG,d.step)+'"). What is the smallest step you could take in the next few days?');
+   if(nb>=2||d.step.length>180)w('Several steps bundled together. One step at a time keeps cause and effect visible.');
+   if(unreadable(d.step))w('Keyword checks only read English and Spanish, so step size was not checked. Is it one small step?');
+   else if(!BIG.test(d.step)&&nb<2&&d.step.length<=180)ok('No "too big" words found (keyword check).');
+  }
+  if(!d.expect.trim())w('Write down what you expect to happen. Without a prediction there is nothing to learn from.');
+  else if(!/\d/.test(d.expect))w('Make the expectation checkable: include a number or observable outcome.');
+  else ok('Prediction is checkable.');
+  if(d.size==='weeks')w('Experiments taking weeks slow learning. Can you shrink it to days?');
+ }
+ if(id==='when'){
+  var n=days(d.when);
+  if(n===null)w('Set a date to go and see.');
+  else if(n<0)w('That date is in the past.');
+  else if(n>7)w(fmtDate(d.when)+' is '+relDays(n)+'. Kata coaching usually checks back in 1-3 working days.');
+  else ok('Check-in '+fmtDate(d.when)+' ('+relDays(n)+'). Good, short cycle.');
+  if(isWeekend(d.when))w(fmtDate(d.when)+' is a weekend. Pick a working day when the team is there to go and see.');
+  if(t.date&&d.when&&d.when>t.date)w('Check-in is after the target date. Consider a nearer check or a new target.');
+ }
+ return o;
+}
+var SL={open:'Open',working:'Working on',done:'Cleared'};
+function obs(id){for(var i=0;i<S.obstacles.length;i++)if(S.obstacles[i].id===id)return S.obstacles[i];return null}
+function gap(){var tv=parseFloat(S.target.value),av=parseFloat(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
+ var g=Math.abs(av-tv);return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
+function followUp(id){
+ var t=S.target,f={
+  target:'If you reached '+(t.value||'the target')+' '+(t.unit||'')+', how would the team work differently? What would we see?',
+  actual:'What did you learn from your last step? '+(lastOpen()?'Your open experiment "'+lastOpen().step+'" expected: '+lastOpen().expect+'. What actually happened?':'How do you know the current value — did you go and see?'),
+  obstacles:'Which obstacle are you addressing now? Why that one, and how do you know it is in the way?',
+  step:'Which obstacle does this step address'+(S.current!=null?' ("'+(obs(S.current)||{}).text+'")':'')+'? What would surprise you?',
+  when:'Who will gather the data, and how will we know if the expectation held?'};
+ return f[id];
+}
+function lastOpen(){for(var i=S.log.length-1;i>=0;i--)if(S.log[i].status==='open')return S.log[i];return null}
+
+/* ---------- session UI ---------- */
+function renderSteps(){
+ $('steps').innerHTML=Q.map(function(q,i){var done=checks(q.id).every(function(c){return c.k==='ok'})&&checks(q.id).length;
+  return '<button class="'+(i===S.step?'cur':done?'done':'')+'" data-s="'+i+'">'+(i+1)+'. '+['Target','Actual','Obstacles','Next step','Go & see'][i]+'</button>'}).join('');
+}
+function field(lbl,id,val,type,ph){return '<div><label for="'+id+'">'+lbl+'</label>'+(type==='ta'?'<textarea id="'+id+'" placeholder="'+esc(ph||'')+'">'+esc(val)+'</textarea>':'<input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'">')+'</div>'}
+function renderQ(){
+ var q=Q[S.step],h='<p class="mono">Question '+(S.step+1)+' of 5</p><p class="q">'+q.t+'</p><p class="hint">'+q.h+'</p>',t=S.target,a=S.actual,d=S.draft;
+ if(q.id==='target'){h+=field('Target condition','t_desc',t.desc,'ta','Describe the desired process state')+'<div class="row three">'+field('Metric','t_metric',t.metric,'text','e.g. Median PR review time')+field('Target value','t_value',t.value,'number')+field('Unit','t_unit',t.unit,'text','hours, %, deploys/day')+'</div>'+field('Achieve by','t_date',t.date,'date')}
+ if(q.id==='actual'){var lo=lastOpen();
+  if(lo)h+='<div class="follow"><b>Reflect on last step first</b><br>Step: '+esc(lo.step)+'<br>Expected: '+esc(lo.expect)+'<div class="row two">'+field('What actually happened?','r_result',lo.result,'ta')+field('What did we learn?','r_learned',lo.learned,'ta')+'</div><div class="bar" style="margin-top:8px"><button id="closeExp">Close this PDCA record</button></div></div>';
+  h+=field('Observed facts now','a_desc',a.desc,'ta','What do you see when you go and look?')+'<div class="row two">'+field('Current value of "'+esc(t.metric||'your metric')+'"','a_value',a.value,'number')+'<div><label>Target</label><input disabled value="'+esc(t.value+' '+t.unit)+'"></div></div>'}
+ if(q.id==='obstacles'){h+='<div class="row" style="grid-template-columns:1fr auto;align-items:end">'+field('Add obstacle to parking lot','o_new','','text','Something in the way, as an observable effect')+'<button id="o_add" class="primary">Park it</button></div><div style="margin-top:10px">'+
+  (S.obstacles.map(function(o){return '<div class="ob"><input type="radio" name="cur" style="width:auto;margin-top:4px" aria-label="Work on this" data-cur="'+o.id+'" '+(S.current===o.id?'checked':'')+(o.status==='done'?' disabled':'')+'><span'+(o.status==='done'?' style="text-decoration:line-through;color:var(--muted)"':'')+'>'+esc(o.text)+'</span><span class="pill '+(o.status==='done'?'ok':o.status==='working'?'warn':'')+'" style="flex:none">'+SL[o.status]+'</span><button class="x" data-done="'+o.id+'">'+(o.status==='done'?'reopen':'cleared')+'</button><button class="x" data-del="'+o.id+'" aria-label="Delete">×</button></div>'}).join('')||'<p class="hint">Parking lot is empty.</p>')+'</div>'}
+ if(q.id==='step'){h+=field('Next step / experiment','d_step',d.step,'ta','One small thing you will try')+field('What do you expect will happen?','d_expect',d.expect,'ta','Include a number or observable result')+'<div><label for="d_size">How long will it take?</label><select id="d_size"><option value="">Choose…</option>'+['hours','days','weeks'].map(function(s){return '<option '+(d.size===s?'selected':'')+'>'+s+'</option>'}).join('')+'</select></div>'}
+ if(q.id==='when'){h+=field('Go-and-see date','d_when',d.when,'date')+'<div class="follow"><b>Summary of this cycle</b><br>Obstacle: '+esc((obs(S.current)||{}).text||'(none chosen)')+'<br>Step: '+esc(d.step||'—')+'<br>Expect: '+esc(d.expect||'—')+'</div><div class="bar" style="margin-top:12px"><button class="primary" id="commit">Log experiment &amp; start next cycle</button></div>'}
+ h+='<ul class="checks">'+checks(q.id).map(function(c){return '<li class="'+c.k+'">'+(c.k==='ok'?'✓ ':'! ')+esc(c.m)+'</li>'}).join('')+'</ul><div class="follow"><b>Coach follow-up</b><br>'+esc(followUp(q.id))+'</div>';
+ $('qpane').innerHTML=h;
+ $('prev').disabled=S.step===0;$('next').textContent=S.step===4?'Go to storyboard':'Next question';
+}
+function rerenderChecks(){var q=Q[S.step];var ul=document.querySelector('#qpane .checks');if(ul)ul.innerHTML=checks(q.id).map(function(c){return '<li class="'+c.k+'">'+(c.k==='ok'?'✓ ':'! ')+esc(c.m)+'</li>'}).join('');renderSteps();save()}
+var MAP={t_desc:['target','desc'],t_metric:['target','metric'],t_value:['target','value'],t_unit:['target','unit'],t_date:['target','date'],a_desc:['actual','desc'],a_value:['actual','value'],d_step:['draft','step'],d_expect:['draft','expect'],d_size:['draft','size'],d_when:['draft','when']};
+$('qpane').addEventListener('input',function(e){var m=MAP[e.target.id];
+ if(m){S[m[0]][m[1]]=e.target.value;rerenderChecks();return}
+ var lo=lastOpen();if(lo&&e.target.id==='r_result'){lo.result=e.target.value;save()}if(lo&&e.target.id==='r_learned'){lo.learned=e.target.value;save()}});
+$('qpane').addEventListener('change',function(e){if(e.target.dataset.cur){S.current=+e.target.dataset.cur;S.obstacles.forEach(function(o){if(o.status==='working')o.status='open'});obs(S.current).status='working';renderQ();renderSteps();save()}
+ if(e.target.id==='d_size'){S.draft.size=e.target.value;rerenderChecks()}});
+$('qpane').addEventListener('keydown',function(e){if(e.target.id==='o_new'&&e.key==='Enter'){e.preventDefault();addOb()}});
+function addOb(){var v=$('o_new').value.trim();if(!v)return;var id=S.obstacles.reduce(function(m,o){return Math.max(m,o.id)},0)+1;S.obstacles.push({id:id,text:v,status:'open'});save();renderQ();renderSteps();$('o_new').focus()}
+$('qpane').addEventListener('click',function(e){var b=e.target;
+ if(b.id==='o_add')addOb();
+ if(b.dataset.done){var o=obs(+b.dataset.done);o.status=o.status==='done'?'open':'done';if(o.status==='done'&&S.current===o.id)S.current=null;save();renderQ();renderSteps()}
+ if(b.dataset.del){S.obstacles=S.obstacles.filter(function(o){return o.id!==+b.dataset.del});if(S.current===+b.dataset.del)S.current=null;save();renderQ();renderSteps()}
+ if(b.id==='closeExp'){var lo=lastOpen();if(!lo.result.trim()){toast('Record what actually happened first');return}lo.status='closed';save();renderQ();toast('PDCA record closed')}
+ if(b.id==='commit'){var bad=['step','when'].some(function(k){return checks(k).some(function(c){return c.k==='warn'})});
+  if(!S.draft.step.trim()||!S.draft.expect.trim()||!S.draft.when){toast('Fill step, expectation and date');return}
+  if(bad&&!confirm('Some quality checks still flag issues. Log anyway?'))return;
+  S.log.push({c:S.cycle,date:new Date().toISOString().slice(0,10),obstacle:(obs(S.current)||{}).text||'',step:S.draft.step,expect:S.draft.expect,result:'',learned:'',status:'open',when:S.draft.when});
+  S.cycle++;S.draft={step:'',expect:'',size:'',when:''};S.step=1;save();renderAll();toast('Logged. Next cycle starts at "Actual condition".')}
+});
+$('steps').addEventListener('click',function(e){if(e.target.dataset.s){S.step=+e.target.dataset.s;save();renderQ();renderSteps()}});
+$('prev').onclick=function(){if(S.step>0){S.step--;save();renderQ();renderSteps()}};
+$('next').onclick=function(){if(S.step<4){S.step++;save();renderQ();renderSteps();window.scrollTo({top:$('tab-session').offsetTop-10})}else tab('board')};
+
+/* ---------- storyboard ---------- */
+function renderBoard(){var t=S.target,a=S.actual,g=gap(),pct=0;
+ if(g){var base=null;/* progress relative to first-known actual */pct=g.av===g.tv?100:Math.max(4,Math.min(100,100-g.g/Math.max(Math.abs(g.tv),Math.abs(g.av))*100))}
+ var h='<div class="card box"><span class="pill">Challenge</span><h3 style="margin-top:8px">'+esc(S.challenge||'—')+'</h3><p class="hint">'+esc(S.team)+'</p></div>';
+ h+='<div class="card box"><span class="pill ok">Target condition</span><h3 style="margin-top:8px">'+esc(t.metric||'—')+': '+esc(t.value)+' '+esc(t.unit)+'</h3><p class="hint">'+esc(t.desc)+'<br>By '+esc(t.date||'—')+'</p></div>';
+ h+='<div class="card box"><span class="pill warn">Actual condition</span><h3 style="margin-top:8px">'+esc(a.value||'—')+' '+esc(t.unit)+'</h3><p class="hint">'+esc(a.desc)+'</p>'+(g?'<div class="gap" role="img" aria-label="Closeness to target '+Math.round(pct)+'%"><span style="width:'+pct+'%"></span></div><p class="mono">Gap: '+esc(g.txt)+'</p>':'')+'</div>';
+ h+='<div class="card box"><span class="pill plum">Obstacle parking lot</span><div style="margin-top:8px">'+(S.obstacles.map(function(o){return '<div class="ob"><span'+(o.status==='done'?' style="text-decoration:line-through;color:var(--muted)"':'')+'>'+esc(o.text)+'</span><span class="pill '+(o.status==='done'?'ok':o.status==='working'?'warn':'')+'">'+SL[o.status]+'</span></div>'}).join('')||'<p class="hint">Empty</p>')+'</div></div>';
+ h+='<div class="card box wide"><span class="pill sample" style="background:var(--alt);color:var(--muted)">Experiment log · PDCA records</span><div class="tw" style="margin-top:10px"><table><thead><tr><th>#</th><th>Date</th><th>Obstacle</th><th>Step (Plan/Do)</th><th>Expected</th><th>Happened (Check)</th><th>Learned (Act)</th><th>Status</th></tr></thead><tbody>'+
+  (S.log.map(function(r){return '<tr><td>'+r.c+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.obstacle)+'</td><td>'+esc(r.step)+'</td><td>'+esc(r.expect)+'</td><td>'+esc(r.result)+'</td><td>'+esc(r.learned)+'</td><td><span class="pill '+(r.status==='closed'?'ok':'warn')+'">'+(r.status==='open'?'see '+esc(r.when||''):'closed')+'</span></td></tr>'}).join('')||'<tr><td colspan="8" class="hint">No experiments yet. Finish a session to log one.</td></tr>')+'</tbody></table></div></div>';
+ $('board').innerHTML=h;
+}
+/* ---------- markdown ---------- */
+function md(){var t=S.target,a=S.actual,g=gap(),L=[];
+ L.push('# Kata Storyboard — '+(S.team||'Team')+(S.sample?' (sample data)':''),'','**Challenge:** '+(S.challenge||'—'),'','## Target condition','- '+(t.desc||'—'),'- Metric: '+(t.metric||'—')+' = '+t.value+' '+t.unit,'- Achieve by: '+(t.date||'—'),'','## Actual condition','- '+(a.desc||'—'),'- Current: '+(a.value||'—')+' '+t.unit+(g?' (gap '+g.txt+')':''),'','## Obstacle parking lot');
+ S.obstacles.forEach(function(o){L.push('- ['+(o.status==='done'?'x':' ')+'] '+o.text+(o.status==='working'?' (working on now)':''))});
+ L.push('','## Experiment log (PDCA)','','| # | Date | Obstacle | Step | Expected | What happened | Learned | Status |','|---|---|---|---|---|---|---|---|');
+ S.log.forEach(function(r){L.push('| '+[r.c,r.date,r.obstacle,r.step,r.expect,r.result,r.learned,r.status==='open'?'open — see '+(r.when||''):'closed'].map(function(x){return String(x||'').replace(/\|/g,'/').replace(/\n/g,' ')}).join(' | ')+' |')});
+ L.push('','_Exported from Kata Copilot (AugenLoop Lab prototype) on '+new Date().toISOString().slice(0,10)+'_');return L.join('\n')}
+$('dl').onclick=function(){var b=new Blob([md()],{type:'text/markdown'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='kata-storyboard.md';l.click();setTimeout(function(){URL.revokeObjectURL(u)},500)};
+$('copy').onclick=function(){try{navigator.clipboard.writeText(md()).then(function(){toast('Copied')},function(){toast('Copy failed')})}catch(e){toast('Copy failed')}};
+
+/* ---------- shell ---------- */
+function tab(n){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===n)});['session','board','export'].forEach(function(k){$('tab-'+k).classList.toggle('hidden',k!==n)});if(n==='board')renderBoard();if(n==='export')$('md').textContent=md()}
+document.querySelector('.tabs').addEventListener('click',function(e){if(e.target.dataset.tab)tab(e.target.dataset.tab)});
+$('team').oninput=function(){S.team=this.value;save()};$('challenge').oninput=function(){S.challenge=this.value;save()};
+$('loadSample').onclick=function(){if(confirm('Replace current storyboard with the sample team?')){S=sample();save();renderAll();toast('Sample loaded')}};
+$('reset').onclick=function(){if(confirm('Clear everything and start a blank storyboard?')){S=blank();save();renderAll();toast('Reset')}};
+function renderAll(){$('team').value=S.team;$('challenge').value=S.challenge;$('cycleNo').textContent=S.cycle;$('sampleTag').innerHTML=S.sample?'<span class="pill sample">sample data</span>':'your data';renderSteps();renderQ();var cur=document.querySelector('.tabs [aria-selected=true]').dataset.tab;tab(cur)}
+
+/* ---------- facilitation ---------- */
+var T={left:1200,run:false,id:null,start:0};
+function fmtT(x){var a=Math.abs(x);return (x<0?'+':'')+Math.floor(a/60)+':'+('0'+a%60).slice(-2)}
+function tick(){$('clock').textContent=fmtT(T.left);$('clock').classList.toggle('over',T.left<0);
+ var total=+$('tbox').value*60,per=total/5,used=total-T.left,should=Math.min(4,Math.floor(used/per));
+ $('pace').textContent=T.run||T.left!==total?(S.step<should?'Behind pace: aim for Q'+(should+1)+' now':'On pace · ~'+Math.round(per/60)+' min per question'):'Coaching cycle: '+Math.round(total/60)+' min (≈'+Math.round(per/60)+' min per question)'}
+$('tgo').onclick=function(){if(T.run){clearInterval(T.id);T.run=false;this.textContent='Resume'}else{T.run=true;this.textContent='Pause';T.id=setInterval(function(){T.left--;tick();if(T.left===0)toast('Timebox reached — wrap up with Go & see')},1000)}};
+$('treset').onclick=function(){clearInterval(T.id);T.run=false;T.left=+$('tbox').value*60;$('tgo').textContent='Start';tick()};
+$('tbox').onchange=function(){if(!T.run){T.left=+this.value*60;tick()}};
+$('present').onclick=function(){var on=document.body.classList.toggle('present');this.setAttribute('aria-pressed',on);this.textContent=on?'Exit presenter':'Presenter mode';try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}if(on)tab('session')};
+document.addEventListener('keydown',function(e){var tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='ArrowRight'&&S.step<4)$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key==='p'||e.key==='P')$('present').click();if(e.key==='Escape'&&document.body.classList.contains('present'))$('present').click()});
+function renderDue(){var lo=lastOpen(),el=$('due');if(!lo){el.innerHTML='<b>Next up:</b> no open experiment — run Q1-5 and log one at the end.';el.className='due';return}
+ var n=days(lo.when),when=n==null?'no date':n<0?'overdue ('+relDays(n)+')':relDays(n);
+ el.className='due'+(n!=null&&n<=0?' hot':'');el.innerHTML='<b>Next go &amp; see '+esc(when)+'</b> ('+esc(fmtDate(lo.when))+') · Cycle '+lo.c+': '+esc(lo.step)+' <button class="x" id="goReflect" style="margin-left:6px">Reflect now →</button>'}
+$('due').addEventListener('click',function(e){if(e.target.id==='goReflect'){S.step=1;save();tab('session');renderQ();renderSteps();renderDue()}});
+function checkImport(){var r;try{r=JSON.parse(localStorage.getItem('augenloop.handoff.tc')||'null')}catch(e){r=null}if(!r){$('imp').innerHTML='';return}
+ $('imp').innerHTML='<div class="imp"><b>Target condition from the generator</b><br>'+esc(r.statement)+'<div class="bar" style="margin-top:10px"><button class="primary" id="impYes">Use as target (new storyboard)</button><button id="impNo">Dismiss</button></div></div>'}
+function applyTC(r){S=blank();S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||''};
+ /* hypotheses from the generator arrive as open candidates; the example step is NOT pre-filled — decide it after going to see */
+ S.obstacles=(r.obstacles||[]).map(function(t,i){return{id:i+1,text:String(typeof t==='string'?t:(t&&(t.text||t.obstacle))||'')+' (hypothesis)',status:'open'}}).filter(function(o){return o.text!==' (hypothesis)'});S.step=1;
+ try{localStorage.removeItem('augenloop.handoff.tc')}catch(x){}save();tab('session');renderAll();checkImport();toast('Imported target condition. Go and see, then record the actual condition.')}
+$('imp').addEventListener('click',function(e){if(e.target.id==='impNo'){try{localStorage.removeItem('augenloop.handoff.tc')}catch(x){}checkImport()}
+ if(e.target.id==='impYes'){try{applyTC(JSON.parse(localStorage.getItem('augenloop.handoff.tc')))}catch(x){toast('Could not read handoff')}}});
+$('impOpen').onclick=function(){$('pasteBox').classList.remove('hidden');$('pasteTxt').focus()};
+$('pasteNo').onclick=function(){$('pasteBox').classList.add('hidden');$('obsChoice').classList.add('hidden');pendingObs=null};
+function dec(t){return JSON.parse(decodeURIComponent(escape(atob(t.split(/\s|`/)[0]))))}
+function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim()}
+function near(a,b){var A=norm(a).split(' ').filter(function(w){return w.length>2}),B=norm(b).split(' ').filter(function(w){return w.length>2});if(!A.length||!B.length)return false;
+ var inB={};B.forEach(function(w){inB[w]=1});var c=A.filter(function(w){return inB[w]}).length;return c/Math.max(A.length,B.length)>=0.6}
+var pendingObs=null;
+function importObs(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-OBS:')+14))}catch(x){toast('That text could not be read');return}
+ var list=(r&&Array.isArray(r.obstacles)?r.obstacles:[]).map(function(o){return String(typeof o==='string'?o:(o&&(o.obstacle||o.text))||'').trim()}).filter(Boolean);
+ if(!list.length){toast('No obstacles found in that text');return}
+ pendingObs=list;
+ var dup=list.filter(function(t){return S.obstacles.some(function(o){return norm(o.text)===norm(t)})}).length;
+ var nd=list.filter(function(t){return !S.obstacles.some(function(o){return norm(o.text)===norm(t)})&&S.obstacles.some(function(o){return near(o.text,t)})});
+ var empty=!S.obstacles.length&&!S.log.length&&!S.target.desc;
+ if(empty){applyObs(false);return}
+ $('obsMsg').textContent=list.length+' obstacle(s) found. '+(dup?dup+' already parked (will be skipped). ':'')+(nd.length?nd.length+' look similar to parked ones: '+nd.map(function(t){return '"'+t+'"'}).join(', ')+' (they will be added, marked "similar"). ':'')+'Add them to the current storyboard ('+(S.team||'untitled')+') or start a new one?';
+ $('obsChoice').classList.remove('hidden');$('obsAdd').focus()}
+function applyObs(fresh){var list=pendingObs||[];pendingObs=null;$('obsChoice').classList.add('hidden');
+ if(fresh){var keep=S.sample;S=blank();}
+ var n=0,id=S.obstacles.reduce(function(m,o){return Math.max(m,o.id)},0);
+ list.forEach(function(t){if(S.obstacles.some(function(o){return norm(o.text)===norm(t)}))return;var sim=S.obstacles.some(function(o){return near(o.text,t)});S.obstacles.push({id:++id,text:t.slice(0,300)+(sim?' (similar to a parked obstacle)':''),status:'open'});n++});
+ S.step=2;save();tab('session');renderAll();$('pasteTxt').value='';$('pasteBox').classList.add('hidden');toast(n+' candidate obstacle(s) parked'+(list.length-n?', '+(list.length-n)+' already parked':'')+'. Pick one to work on.')}
+$('obsAdd').onclick=function(){applyObs(false)};$('obsNew').onclick=function(){if(confirm('Start a new storyboard? The current one will be replaced.'))applyObs(true)};
+function importCC(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-CC:')+13))}catch(x){toast('That text could not be read');return}
+ if(!r||typeof r.value!=='number'){toast('No current condition value found');return}
+ if(S.target.metric&&r.metric&&norm(S.target.metric)!==norm(r.metric)&&!confirm('The code measures "'+r.metric+'" but the target uses "'+S.target.metric+'". Use it as the actual condition anyway?'))return;
+ if(!confirm('Set the actual condition to '+r.value+' '+(r.unit||'')+' (measured '+(r.date||'?')+')?'))return;
+ S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
+ if(!S.target.metric&&r.metric){S.target.metric=r.metric;S.target.unit=r.unit||''}if(!S.team&&r.team)S.team=r.team;
+ S.step=1;save();tab('session');renderAll();$('pasteTxt').value='';$('pasteBox').classList.add('hidden');toast('Current condition imported')}
+$('pasteGo').onclick=function(){var v=$('pasteTxt').value.trim();if(v.indexOf('AUGENLOOP-OBS:')>=0){importObs(v);return}if(v.indexOf('AUGENLOOP-CC:')>=0){importCC(v);return}var i=v.indexOf('AUGENLOOP-TC:');if(i<0){toast('Paste AUGENLOOP-TC:, AUGENLOOP-OBS: or AUGENLOOP-CC: text');return}
+ try{var r=JSON.parse(decodeURIComponent(escape(atob(v.slice(i+13).split(/\s/)[0]))));if(!r||!r.statement)throw 0;
+  if((S.log.length||S.obstacles.length||S.target.desc)&&!confirm('A target condition starts a new storyboard and replaces the current one'+(S.sample?' (sample data)':'')+'. Continue?'))return;applyTC(r);$('pasteTxt').value='';$('pasteBox').classList.add('hidden')}catch(x){toast('That text could not be read')}};
+var _ra=renderAll;renderAll=function(){_ra();renderDue();tick()};
+load();renderAll();checkImport();
+})();
+</script>
+</body>
+</html>

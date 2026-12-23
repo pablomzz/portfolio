@@ -1,0 +1,86 @@
+/* The kit's look for the five job pages. It is used only inside the kit's page (html.one, set by jobs-look.js), and it
+   comes after each page's own styles. The colours are the kit's tokens from src/style1.css. */
+html.one,html.one[data-theme]{
+  --k-line:light-dark(#dfe1e6,#38393d);--k-text:light-dark(#172b4d,#e6e7ea);--k-sub:light-dark(#44546f,#a9abb0);--k-brand:light-dark(#1868db,#669df1);
+  --k-on:light-dark(#ffffff,#1f1f21);--k-soft:light-dark(#e9f2fe,#1c2b41);--k-link:light-dark(#1868db,#8fb8f6);--k-raise:light-dark(#ffffff,#242528);--k-sunk:light-dark(#f7f8f9,#161618);
+  --bg:light-dark(#ffffff,#1f1f21);--bg2:light-dark(#f1f2f4,#2a2b2e);--panel:var(--k-sunk);--panel-s:var(--k-raise);--card:var(--k-raise);--card2:var(--k-sunk);--surface:var(--k-raise);--sunk:var(--k-sunk);
+  --ink:var(--k-text);--mute:var(--k-sub);--muted:var(--k-sub);--line:var(--k-line);--line2:var(--k-line);--ctl:light-dark(#8590a2,#7d808a);
+  --acc:var(--k-brand);--acc2:var(--k-brand);--acc3:var(--k-brand);--acc-ink:var(--k-link);--acc-soft:var(--k-soft);--on-acc:var(--k-on);
+  --accent:var(--k-brand);--accent-ink:var(--k-on);--accent-soft:var(--k-soft);
+  --ok:light-dark(#216e4e,#7ee2b8);--ok-soft:light-dark(#dcfff1,#143a2b);--warn:light-dark(#a54800,#f5cd47);--warn-soft:light-dark(#fff4e5,#3b2b10);--bad:light-dark(#ae2e24,#fd9891);
+  --glow:transparent;--grad:linear-gradient(var(--k-brand),var(--k-brand));
+  --mono:var(--body);--bad-soft:light-dark(#ffeceb,#42221f);--sh:none;--sh1:none;--sh2:none;--sh3:light-dark(0 8px 12px rgba(9,30,66,.15),0 8px 12px rgba(3,4,4,.56)),0 0 1px light-dark(rgba(9,30,66,.31),rgba(3,4,4,.5));
+  --spring:ease;--out:ease;
+  --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+html.one[data-theme=light]{color-scheme:light}
+html.one[data-theme=dark]{color-scheme:dark}
+html.one body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;background:var(--bg)}
+html.one .aura,html.one .gridbg,html.one .grain,html.one .projects,html.one .vsw,html.one .seg::after,html.one .card::before,html.one .drawer::before{display:none!important}
+html.one *,html.one *::before,html.one *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important}
+/* only the motion that tells something stays: work in progress, a voice, the place where a card lands, a new star */
+@media(prefers-reduced-motion:no-preference){
+  html.one .spin{animation:sp .8s linear infinite!important}
+  html.one .speaking i{animation:p 1s infinite!important}
+  html.one .card.landed{animation:land .8s ease!important}
+  html.one .star.pop svg{animation:starpop .3s ease!important}
+}
+html.one .live::before{display:none}
+html.one h1{font:600 24px/28px var(--body);letter-spacing:-.01em;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;min-height:0;margin:0}
+html.one body>header{padding:0 2px 8px}
+html.one .bar[role=search]{background:var(--bg);padding-inline:2px}
+html.one .dlg .big,html.one .ms{font-family:var(--body);font-weight:600;font-size:20px}
+html.one .fit{font-family:var(--body)}
+html.one :is(.col,.card,.fltp,.menu,.drawer,.helpb,.fcol,.uchip,.coblk,.snip,.rep,.coach,.drop,.empty,.loading div,.toast,.recp,.cvv iframe,.panel>.card){border-radius:8px}
+html.one :is(.btn,.inp,.more,.xp,.qa button,.sg,.sg button,.dlg textarea,.dlg input,.toast button,#profd input,#profd select){border-radius:4px}
+html.one .bar input[type=search]{border-radius:4px;height:36px;font-size:14px}
+html.one .btn{height:36px;font-weight:500}
+html.one :is(.btn.pri,.chip[aria-pressed=true],.uchip[aria-pressed=true],.cvb[aria-pressed=true],.tag.sug,.toast button,#fltN,#profd [data-pf=save]){color:var(--k-on)}
+html.one .card:hover{transform:none;border-color:var(--k-brand)}
+html.one .board{padding-inline:2px}
+html.one .cvv{padding:0}
+html.one .cvv iframe{border:0}
+html.one header.top{background:var(--bg);padding-inline:2px}
+html.one header.top h1{font-size:24px}
+@media(max-width:600px){html.one .bar input[type=search]{height:44px;font-size:16px}}
+/* text on the brand colour is dark in dark mode */
+html.one :is(.uchip[aria-pressed=true],.uchip[aria-pressed=true] small,.uchip[aria-pressed=true] .n,.zb.ctr,.zb.ctr span,.en .seg button[aria-pressed=true],.mic[aria-pressed=true],.pill:hover span,.qa button[data-adv]:hover){color:var(--k-on)}
+/* one title for each view: the board's header shows only on the board */
+html.one body.cvmode>header{display:none}
+html.one body.cvmode .cvv:not([hidden]){flex:1 1 auto;height:100dvh;min-height:0;padding:0}
+/* the funnel's counts as plain numbers */
+html.one .meter{border:0;background:none;box-shadow:none}
+html.one .meter .seg{flex-direction:row;align-items:baseline;gap:6px;padding:4px 0;border:0;background:none}
+html.one .meter .seg b{font:600 16px/20px var(--body);letter-spacing:0}
+html.one .meter .seg::before,html.one .meter .seg i,html.one .hb{display:none}
+html.one .meter .seg.hot :is(span,b){color:var(--k-link);opacity:1}
+/* fewer boxes inside boxes */
+html.one :is(.gi:not([aria-pressed=true]),.obs li:not(.on),.exp,.lll section,.log li,.prop,.gap,.stat,details.q){border-color:transparent}
+html.one .zb.ctr{box-shadow:none}
+html.one .col:not(.over),html.one .list .empty,html.one .col .more{border-color:transparent}
+html.one .col.applied{--stc:light-dark(#8270db,#8f7ee7)}
+html.one .card h2{font:600 14px/20px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+html.one .card h2 :is(span:not(.dot),small){font-size:12px;font-weight:400;color:var(--k-sub)}
+html.one .trust span{padding:0;background:none;color:var(--k-sub)}
+html.one .paperwrap{border:0;padding:0;background:none}
+/* what is chosen looks the same everywhere, and it is not only a shade */
+html.one .sg button[aria-pressed=true]{background:var(--k-soft);color:var(--k-link);font-weight:600;box-shadow:0 0 0 1px var(--k-brand)}
+html.one .chip[aria-pressed=true]{background:var(--k-brand);border-color:var(--k-brand)}
+html.one nav.tabs a[aria-current=page]{background:none;border-radius:0;box-shadow:inset 0 -2px var(--k-brand);color:var(--k-link)}
+html.one :is(input:not([type=checkbox]),textarea,select){border-color:var(--ctl);border-radius:4px}
+html.one :is(.sortw,.recp label):focus-within{outline:2px solid var(--k-link);outline-offset:2px}
+html.one .kitp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+html.one .kitp p{margin:0}
+@media(pointer:coarse){html.one :is(.btn,.chip,.star,.xp,.sg button,.qa button,.en .seg button){min-height:44px;min-width:44px}html.one .qa{gap:12px}html.one :is(input:not([type=checkbox]),textarea,select){font-size:16px}}
+/* on a phone the roles come first: each list already shows its count */
+@media(max-width:600px){
+  html.one h1,html.one header.top h1{font-size:20px;line-height:24px;min-height:0}
+  html.one :is(.meter,.sortw span){display:none}
+  html.one .col{max-height:none}html.one .list{overflow:visible}
+  html.one .bar[role=search]{margin-top:0;padding-block:6px}
+  html.one .bar[role=search] .chip{padding-inline:10px}
+  html.one .sortw{flex:0 1 auto;padding-left:4px}html.one .sortw select{min-width:0}
+  html.one #starF{font-size:0}html.one #starF .n{font-size:13px}
+}
+html.one input[type=file]{width:210px;max-width:100%!important;min-width:0}
+/* on a narrow screen the ⋯ menu hangs from the edge of the bar, not from its button, so it never goes off the screen */
+@media(max-width:600px){html.one .mw{position:static}html.one #moreM{left:auto!important;right:0!important;top:calc(100% - 4px)}}

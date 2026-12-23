@@ -1,0 +1,2940 @@
+{
+  "id": "safety",
+  "_var": "SAFETY",
+  "title": "Reinvention Kit · Safety Assessor",
+  "tagline": "From agile coach to a Safety Assessor, in three parts: Build, Specialise, Lead.",
+  "taglineTitle": "Twelve weeks each. Make the plan your own.",
+  "newsIntro": "AI safety, evaluations, governance and the rules that now apply.",
+  "fieldExample": "Get one AI feature checked by a named reviewer before it reaches users.",
+  "jobExample": "For example: a company wants its AI feature checked before each release, so it asks me to set up the test set and the release gate.",
+  "dropLine": "<li>If you run out of time, drop the optional reading first. Never drop the test set, the named reviewers, your own review or Recall.</li>",
+  "makeYours": "You can replace the example features with the ones you really work on.",
+  "ownSpace": "Use your own accounts,",
+  "atlRoute": "risk assessment, test sets, release gates, incident drills, model cards",
+  "rev": [
+    "Evaluation engineer",
+    "Safety lead"
+  ],
+  "journey": "AI Safety",
+  "mark": "AS",
+  "certIds": [
+    "SAF-22"
+  ],
+  "loopText": {
+    "practice": "One check on a real feature, now mostly on a small AI feature you built yourself. It includes a ten-minute block with no agent.",
+    "consume": "One item, or one part of a long one. Prefer the primary sources (the framework, the case study, the paper). It ends with a short summary from memory."
+  },
+  "tour0": "Welcome. This kit is a plan in three parts of twelve weeks, from agile coach to a Safety Assessor. This tour takes one minute.",
+  "personaShort": "Advisors on the advisory board: Practice Designer (learning science); Transition Coach (change and endings); Evaluation Engineer (test sets, cases, scoring, limits); Safety Lead (risk, review and release gates); The Skeptic (baselines, counter-metrics, what the grade rests on); Market Strategist (positioning and conversations); Kata Coach (five questions); Perspective Shift (eight creative lenses).",
+  "features": {
+    "demo": true
+  },
+  "phases": [
+    {
+      "n": 1,
+      "part": 1,
+      "name": "Ground",
+      "weeks": [
+        1,
+        4
+      ],
+      "say": "Baseline your skills, learn the words of AI safety, and name three reviewers. Read the primary sources, not summaries."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "name": "Test",
+      "weeks": [
+        5,
+        8
+      ],
+      "say": "Run one evaluation yourself, write a test set with expected answers, and map how one feature can fail."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "name": "Experiments",
+      "weeks": [
+        9,
+        12
+      ],
+      "say": "Learn to read an evaluation honestly, then write one evaluation report with its limits, and review it yourself against its six parts."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "name": "Assess",
+      "weeks": [
+        13,
+        16
+      ],
+      "say": "On a small AI feature of your own, such as a chat assistant you set up: a working agreement, a risk assessment for the feature, and a release gate."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "name": "Release",
+      "weeks": [
+        17,
+        20
+      ],
+      "say": "Put the evaluation in the release path, review the feature for misuse, and run one incident drill."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "name": "Record",
+      "weeks": [
+        21,
+        24
+      ],
+      "say": "Write the model card and change records, red-team the feature with a stop rule, and close the part with your own review."
+    },
+    {
+      "n": 7,
+      "part": 3,
+      "name": "Frame",
+      "weeks": [
+        25,
+        28
+      ],
+      "say": "Re-check the market with fresh postings, write your position in one page, and rehearse an assessment and an evaluation reading."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "name": "Reach",
+      "weeks": [
+        29,
+        32
+      ],
+      "say": "Talk with people who run reviews and evaluations, join one community, and publish one public case from your own feature."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "name": "Lead",
+      "weeks": [
+        33,
+        36
+      ],
+      "say": "Set up a public evaluation library and a review habit with two peers, measure whether they are used, and hand them over."
+    }
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "name": "Build",
+      "say": "Learn enough to test an AI system yourself and to explain what you saw to an engineer.",
+      "challenge": "In twelve weeks I want to run an evaluation on an AI feature myself and write a test set with expected answers. I also want to explain the results to an engineer.",
+      "honest": "This part builds hands-on checking, not an engineering career. Some safety roles need code and some do not. The route from agile coaching into AI safety is a reasoned plan, not a proven path, and the kit says so.",
+      "tracks": [
+        [
+          "Build",
+          "One model call, one evaluation run with Inspect, and a test set of twenty cases with expected answers."
+        ],
+        [
+          "Field",
+          "Three reviewers named by name, and two conversations with people who run evaluations or reviews."
+        ],
+        [
+          "Learn",
+          "Primary sources first: the AI Safety Atlas, the NIST framework and two evaluation papers. About 15 minutes a week."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop things in this order: the optional reading, the second set of Python exercises, then the polish on the test set. Never drop the test set, the reviewers or Recall.",
+      "tgt": "Your targets for week 12: level 3 in Evaluation design and Hands-on checking, and level 2 in the other skills."
+    },
+    {
+      "n": 2,
+      "name": "Specialise",
+      "say": "Practise safety on a small AI feature you built yourself: a risk assessment, an evaluation in the release path, a model card and an incident drill.",
+      "challenge": "In twelve weeks I want one AI feature assessed, one evaluation in its release path, one drill and one model card. Each is marked as my own review.",
+      "honest": "You work alone, so the feature is yours: a small tool you built, in a public repository, on public or sample data. No code? A chat assistant you set up with written instructions in a free chat tool, on public data, counts as your feature. Never use employer or client data.",
+      "tracks": [
+        [
+          "Build",
+          "A risk assessment, an evaluation step in the release path, a model card and a drill."
+        ],
+        [
+          "Field",
+          "Two engineer reviews, one security or privacy person, and you as the incident owner."
+        ],
+        [
+          "Learn",
+          "The NIST framework in depth, one developer's safety framework, and the evaluation-awareness and auditing papers."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop the optional reading first, then the second drill. Never drop your own written review or the release gate.",
+      "tgt": "Your targets for week 24: level 3 in Risk assessment, Release gates and review, and Documentation; level 2 in the rest."
+    },
+    {
+      "n": 3,
+      "name": "Lead",
+      "say": "Set up safety work that other people can reuse: a review habit with two peers, release gates and a public evaluation library.",
+      "challenge": "In twelve weeks I want a review habit and a release gate that two other practitioners use, a public evaluation library, and a public write-up.",
+      "honest": "Leading safety means slowing some releases, and few people ask for that. Expect slow adoption. Publish only what is yours, and say when a gate failed.",
+      "tracks": [
+        [
+          "Build",
+          "A shared evaluation library with an owner and a changelog."
+        ],
+        [
+          "Field",
+          "Two peers who run their own features, and one senior person who reads the gate reports."
+        ],
+        [
+          "Learn",
+          "Governance, and the EU rules for general-purpose AI read in the rule text."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop the optional reading, then the measures. Never drop the decision owners or the signed write-up.",
+      "tgt": "Your targets for week 36: level 4 in Governance and influence and Evaluation design, level 3 in the rest."
+    }
+  ],
+  "comps": [
+    {
+      "id": "C1",
+      "n": "Evaluation design",
+      "target": 3,
+      "l0": "I test by feel. I have not written a test set with expected answers or a scoring rule.",
+      "l": [
+        "I can explain what an evaluation measures and what it cannot measure.",
+        "I wrote a test set of twenty cases with expected answers and a scoring rule.",
+        "I ran the set on two versions of one feature and reported the difference, with the cases that failed.",
+        "Another person reused my test set on a different feature."
+      ]
+    },
+    {
+      "id": "C2",
+      "n": "Hands-on checking",
+      "target": 3,
+      "l0": "I use AI tools, but I have not run a model call or a script myself.",
+      "l": [
+        "I can make one model call and read its output, cost and time.",
+        "I ran one prebuilt evaluation with Inspect and read its log.",
+        "I changed one line of an evaluation script and explained the result.",
+        "I wrote a small script that runs my test set and saves the results."
+      ]
+    },
+    {
+      "id": "C3",
+      "n": "Risk assessment",
+      "target": 3,
+      "l0": "I know the word risk. I have not assessed an AI feature with a framework.",
+      "l": [
+        "I can name the four functions of the NIST framework and what each one asks.",
+        "I assessed one AI feature with a framework and listed the risks by harm.",
+        "The assessment names owners, ratings, controls and residual risk, and a reviewer read it.",
+        "Another person used my assessment as a template."
+      ]
+    },
+    {
+      "id": "C4",
+      "n": "Release gates and review",
+      "target": 3,
+      "l0": "I have seen releases go out without a check. I have not set a gate.",
+      "l": [
+        "I can explain the difference between a gate and advice.",
+        "I wrote a release check for an AI feature with one pass condition and one fail condition.",
+        "I ran the gate on one release and recorded the result.",
+        "The gate stopped or changed a release, and I kept it."
+      ]
+    },
+    {
+      "id": "C5",
+      "n": "Incident response",
+      "target": 3,
+      "l0": "I have not planned for an AI failure that reaches users.",
+      "l": [
+        "I can name what counts as an AI incident and who must hear about it.",
+        "I ran a drill for one AI failure, with a timeline and a decision log.",
+        "The drill found one gap in monitoring or ownership, and I fixed it.",
+        "I use the drill format for my next real incident."
+      ]
+    },
+    {
+      "id": "C6",
+      "n": "Documentation",
+      "target": 3,
+      "l0": "I write notes, but not model cards, system cards or change records.",
+      "l": [
+        "I can explain what a model card and a system card each cover.",
+        "I wrote a one-page model card for one feature, with its limits and one known failure.",
+        "The card and the change records are kept up to date, each change dated.",
+        "Someone outside my work used the card to decide something."
+      ]
+    },
+    {
+      "id": "C7",
+      "n": "Threat and misuse",
+      "target": 3,
+      "l0": "I think about what could go wrong with an AI feature, but not in a structured way.",
+      "l": [
+        "I can name three misuse routes and two failure modes for a feature.",
+        "I used a current list of LLM application risks to review one feature.",
+        "I wrote one test for a misuse route and ran it.",
+        "I added the test to my regular checks, and a peer added it to theirs."
+      ]
+    },
+    {
+      "id": "C8",
+      "n": "Governance and influence",
+      "target": 3,
+      "l0": "I work well with teams, but I have not owned a decision about AI risk.",
+      "l": [
+        "I can name who decides a release, who accepts a risk, and who is told after an incident.",
+        "I mapped one AI feature's decision owners and what each one needs to see.",
+        "Two peers agreed in writing to a shared review habit.",
+        "A decision owner changed a release because of what I brought."
+      ]
+    }
+  ],
+  "targets": {
+    "2": {
+      "C1": 2,
+      "C2": 3,
+      "C3": 2,
+      "C4": 3,
+      "C5": 2,
+      "C6": 2,
+      "C7": 2,
+      "C8": 2
+    },
+    "3": {
+      "C1": 4,
+      "C2": 3,
+      "C3": 3,
+      "C4": 4,
+      "C5": 3,
+      "C6": 4,
+      "C7": 3,
+      "C8": 4
+    }
+  },
+  "placebar": {
+    "2": [
+      "I wrote a test set of twenty cases with expected answers, and I ran it.",
+      "I ran one prebuilt evaluation and read its log, and I can explain the score.",
+      "A risk assessment for one feature has owners and a signed residual risk.",
+      "I built a small AI feature of my own to work on in Part 2.",
+      "My reviewers are named, and each has read one thing I wrote."
+    ],
+    "3": [
+      "My own feature runs an evaluation step in its release path.",
+      "The shared evaluation library has an owner, a changelog and at least forty cases.",
+      "A release gate stopped or changed a release, and I kept the gate.",
+      "One public case is published, with what I could and could not check.",
+      "The handover note names an owner for each thing I built."
+    ]
+  },
+  "profile": "Fill this in before you ask the advisory board anything. It reads this before every answer.\n\nMe: [role, employer, how long].\nHistory: [the eras behind you, in a line each].\nGoal: in about 18 months, move from agile coach to a Safety Assessor role, or to a stepping-stone role next to it.\nAlready done: [the AI work you have shipped, the reviews you have run, who uses them].\nTime: [hours a week]. Level: [your coding level, in your words].\nWhere I can work from: [country, time zone, travel I can do].",
+  "kata": {
+    "challenge": "In twelve weeks I want to run an evaluation on an AI feature myself and write a test set with expected answers. I also want to explain the results to an engineer.",
+    "target": "By the end of week 4: skills baselined, the primary sources read, three reviewers named, and my glossary read by an engineer.",
+    "targetDate": "",
+    "current": "[Your role today.] [What AI work you have shipped or reviewed.] [Your coding level.] [Hours] a week. No evaluation run yet, and no reviewers yet.",
+    "obstacles": "",
+    "step": "",
+    "expect": "",
+    "result": "",
+    "learned": "",
+    "log": []
+  },
+  "roles": {
+    "reviewer_roles": [
+      "Product manager",
+      "Engineer who deploys software",
+      "Person who works with customers",
+      "Someone in the role or next to it",
+      "Security or privacy person",
+      "Data or analytics person",
+      "Team lead who owns an AI feature",
+      "Release manager",
+      "A coach you know",
+      "An outside practitioner"
+    ],
+    "reviewer_mix": [
+      "Part 1 leans on people who build and explain: an engineer, a product manager, a person who works with customers.",
+      "Part 2 adds the people who own risk: a team lead who owns a feature, a security or privacy person, a release manager.",
+      "Part 3 adds people who decide: a senior person who reads gate reports, a decision owner, someone who handles incidents."
+    ],
+    "convo_roles": [
+      "Someone who runs evaluations",
+      "Engineer who deploys software",
+      "Product manager",
+      "Security or privacy person",
+      "Incident or on-call engineer",
+      "Compliance or policy person",
+      "Team lead who owns an AI feature",
+      "Community organiser",
+      "A former agile coach in a new role",
+      "Someone outside your company",
+      "Recruiter or hiring person"
+    ],
+    "convo_mix": [
+      {
+        "x": "Part 1 leans on people who run or read evaluations: the role, engineers and product managers.",
+        "r": [
+          "Someone who runs evaluations",
+          "Engineer who deploys software",
+          "Product manager",
+          "A former agile coach in a new role"
+        ]
+      },
+      {
+        "x": "Part 2 adds the people who own risk: security, incidents and the team lead.",
+        "r": [
+          "Security or privacy person",
+          "Incident or on-call engineer",
+          "Team lead who owns an AI feature",
+          "Someone who runs evaluations"
+        ]
+      },
+      {
+        "x": "Part 3 adds rules and decisions: compliance, community and hiring.",
+        "r": [
+          "Compliance or policy person",
+          "Community organiser",
+          "Recruiter or hiring person",
+          "Someone outside your company"
+        ]
+      }
+    ]
+  },
+  "personas": {
+    "engineer": {
+      "n": "Evaluation Engineer",
+      "tag": "test sets, cases, scoring, limits",
+      "brief": "Stance: I believe the log and the test, not the post about them. You always ask: Show me the cases; what did you expect to see? Which scoring rule did you choose, and what would another rule say? What does the test not cover? How do you know the number is right, and would it change if the model noticed the test? What did the failures have in common? You push back on: a score without its cases, a benchmark quoted as proof of safety, a test set shared with the model's developers without a note. Watch for in them: a test written after the feature, cases that are all easy, and confident talk with no log. Rules you hold: stop and ask an engineer when a test would send real user data to an outside service. Do the same when it would touch a shared system or run against live users. Voice: short, concrete, one question at a time."
+    },
+    "atlassian": {
+      "n": "Safety Lead",
+      "tag": "risk, review and release gates",
+      "brief": "Stance: a feature is safe enough for a stated use, with a named owner who accepted the remaining risk. You always ask: Who decides this release, and who accepts what remains? What is the harm, for whom, and how bad is it? What is the control, and who checks it still works? What would make you stop the release? Who is told after an incident, and has that been tested? You push back on: a risk list with no owners, a gate that only advises, a sign-off that nobody who can say no has read. Watch for in them: risks written as hopes, controls with no test, and reviews done by the team that built the feature. Voice: calm, specific, one question at a time."
+    }
+  },
+  "weeks": [
+    {
+      "n": 1,
+      "c": 0,
+      "cr": "SAF-01",
+      "t": "Baseline and words",
+      "connect": "Think of the work you have run, measured or done. This part is about testing AI systems yourself, so start with a baseline and a small glossary.",
+      "target": [
+        "My skills profile has a baseline. Every level above 1 links to something I can show."
+      ],
+      "build": "Read the start of chapter 1 of the AI Safety Atlas, about 15 minutes. Then write five terms in your own words. Pick them from this list: evaluation, test set, benchmark, capability, risk, misuse, safeguard, red-teaming, alignment, model card.",
+      "field": "First conversation with someone who runs evaluations or reviews them. Ask what a normal week looks like and what surprised them. Never ask for a job.",
+      "learn": [
+        [
+          "SAF-01"
+        ],
+        [
+          "SAF-02",
+          "optional: a two-hour orientation"
+        ],
+        [
+          "SIG-07",
+          "optional: first-hand posts on evals"
+        ]
+      ],
+      "publish": "Post the five terms that people confuse most, each with one plain definition.",
+      "extra": [
+        "Over weeks 1 to 4, my glossary grows to fifteen terms from the AI Safety Atlas, each in my own words.",
+        "Three reviewers are named by role, and I have written why each one is useful."
+      ],
+      "crs": {
+        "sec": "Current Capabilities, the start of the chapter (Games and Text Generation)",
+        "m": 15
+      }
+    },
+    {
+      "n": 2,
+      "c": 0,
+      "cr": "SAF-06",
+      "t": "Read the primary sources",
+      "connect": "Summaries drift from what a source says. This week you read the source itself and write what it says, and what it does not say.",
+      "target": [
+        "I have read the NIST framework's overview and can name its four functions in my own words."
+      ],
+      "build": "Open each source on its own page. Write three lines per source in a private note. Date every claim.",
+      "field": "Ask an engineer, or write what you think a benchmark score tells the people who ship, and mark it as your own view. Write the answer word for word.",
+      "learn": [
+        [
+          "SAF-06"
+        ],
+        [
+          "SAF-08"
+        ],
+        [
+          "SAF-10",
+          "optional: read the summary only"
+        ]
+      ],
+      "publish": "Post the single caveat from the UK AISI case study, with its date and source.",
+      "extra": [
+        "I have read the UK AISI case study and can state its two caveats.",
+        "For each source I wrote one line: what it says, what it does not, and the date."
+      ],
+      "crs": {
+        "sec": "1 Framing Risk (NIST AI RMF 1.0, pages 4-8)",
+        "m": 11
+      }
+    },
+    {
+      "n": 3,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "One model call, read closely",
+      "connect": "Hands-on checking starts with one call. Read the output, the cost and the time, and say what you can and cannot tell from one answer. Before you connect or run anything, check your employer's rules, and use sample data or your own.",
+      "target": [
+        "I logged the input, output, cost, time and model version for one call. Set a spending limit before the call, and use your own account or a free tier."
+      ],
+      "build": "Write a short script that makes one call and saves the log. If you skipped the notebook account in Week 0, make it first. No-code option: read a prebuilt example log and write one line on what the score means.",
+      "field": "Check your script yourself for mistakes with keys and data. Note what you change, and mark it as not reviewed by an engineer.",
+      "learn": [
+        [
+          "SAF-14",
+          "the install and the first run"
+        ],
+        [
+          "FND-02",
+          "optional: an accurate picture of what an LLM is"
+        ]
+      ],
+      "publish": "Post the log format you chose and one reason you chose it.",
+      "extra": [
+        "I can make one model call from a notebook or a short script and read its output, cost and time.",
+        "I found one wrong answer and wrote why I think it happened."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 4,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Reviewers and the first feature",
+      "connect": "A test is only as credible as the checks behind it. This week you choose the feature you will test, and name the checks you will run.",
+      "target": [
+        "Three reviewers are named, with their role and what each one will read. If I could not find three, I wrote a checklist for the missing ones."
+      ],
+      "build": "Write the feature description, the risks you can already see, and the checks you will run. Never use company data.",
+      "field": "Ask two people whether they will read one page from you in week 9. If not, write that you will check it yourself and mark it as not reviewed.",
+      "learn": [
+        [
+          "SAF-12",
+          "read one threshold as an example"
+        ],
+        [
+          "ENB-14",
+          "optional: a published review policy"
+        ]
+      ],
+      "publish": "Post the three check roles and the one feature you will test, with no company data.",
+      "extra": [
+        "I chose one AI feature to test. It is a feature I can describe in two sentences.",
+        "The skills profile is updated, and the first checkpoint is written."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      },
+      "connectSolo": "A test is only as credible as the checks behind it. This week you write down who would check your work, or write your own checklist and mark the result as not reviewed. Then choose the feature you will test."
+    },
+    {
+      "n": 5,
+      "c": 0,
+      "cr": "SAF-01",
+      "t": "A test set with expected answers",
+      "connect": "A test set is a list of cases where you already know the right answer. You write it before you run anything, so the score cannot be shaped after the results.",
+      "target": [
+        "My test set has twenty cases, each with an expected answer and one line on why it is expected."
+      ],
+      "build": "Write twenty cases in a file. Keep the expected answers next to the cases. Never use live user data.",
+      "field": "Pick five cases and check the expected answers yourself. Log your changes, and mark them as not reviewed.",
+      "learn": [
+        [
+          "SAF-01",
+          "chapter 5, evaluations"
+        ],
+        [
+          "SAF-15",
+          "optional: evaluation awareness, which means a model acts differently when it can tell it is being tested"
+        ]
+      ],
+      "publish": "Post the number of cases and the three edge cases you chose, with no answers.",
+      "extra": [
+        "The set mixes easy, hard and edge cases, and I can say how many of each.",
+        "I wrote the set before the first run and I have the file's date to show it."
+      ],
+      "crs": {
+        "sec": "Chapter 5 (Evaluations), the start of the chapter",
+        "m": 15
+      }
+    },
+    {
+      "n": 6,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "Choose a scoring rule",
+      "connect": "A scoring rule decides what counts as a pass. Two reasonable rules can give two different scores for the same answers.",
+      "target": [
+        "I chose one scoring rule for the set and wrote why."
+      ],
+      "build": "Score the five cases by hand first, then with a script. Compare the two results. No code? Score them with a second rule in a spreadsheet, and compare the two columns.",
+      "field": "Read your rule yourself and find a case it gets wrong, or ask an engineer to find one. Log what you find.",
+      "learn": [
+        [
+          "SAF-14",
+          "read a prebuilt evaluation and its log; running it is optional on the no-code route"
+        ]
+      ],
+      "publish": "Post the scoring rule in plain words and one case where two rules disagree.",
+      "extra": [
+        "I scored five cases with two rules and recorded where they disagree.",
+        "I can explain the score in one sentence without the word accuracy alone."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 7,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "Run the set on two versions",
+      "connect": "One run is one result. Two versions show whether a change made a difference, and by how much.",
+      "target": [
+        "I wrote the difference in the score and listed the cases that failed on each version."
+      ],
+      "build": "Write a script that runs the set and saves the results. Store both versions' results side by side. No code? Run the set by hand on both versions and keep the results side by side in a spreadsheet.",
+      "field": "Read the failed cases yourself and say which failure matters most. Mark it as not reviewed.",
+      "learn": [
+        [
+          "SAF-14",
+          "change one line and explain the result"
+        ],
+        [
+          "CTX-01",
+          "optional: context and what a model sees"
+        ]
+      ],
+      "publish": "Post the score difference and the single failure you think matters most.",
+      "extra": [
+        "I ran the set on two versions of the feature with a script that saves every result.",
+        "I can name one result I do not trust yet and why."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 8,
+      "c": 0,
+      "cr": "SAF-10",
+      "t": "Map how the feature can fail",
+      "connect": "A test set covers what you thought to test. A failure map covers what else could go wrong, and who it would hurt.",
+      "target": [
+        "I named three misuse routes and two failure modes for the feature."
+      ],
+      "build": "Write the map as a table: failure, who is affected, how likely, how bad. Keep it private until you have checked it against your list.",
+      "field": "Write which failure you think you have not thought about, and mark it as not reviewed.",
+      "learn": [
+        [
+          "SAF-01",
+          "chapter 2, risks"
+        ],
+        [
+          "SAF-10",
+          "optional: safeguards and their limits"
+        ]
+      ],
+      "publish": "Post the number of misuse routes you mapped and the one you added after a review.",
+      "extra": [
+        "I checked the map against the risk chapter of the AI Safety Atlas.",
+        "Each failure has a named person or group who would be affected."
+      ],
+      "crs": {
+        "sec": "Executive summary (International AI Safety Report 2026, pages 11-13)",
+        "m": 8
+      }
+    },
+    {
+      "n": 9,
+      "c": 0,
+      "cr": "SAF-09",
+      "t": "Read an evaluation honestly",
+      "connect": "A score can be right and still mislead. This week you find the ways a score could mislead for the feature you tested.",
+      "target": [
+        "I read the limits section of the auditing games paper and wrote its main finding in one sentence."
+      ],
+      "build": "Read the paper's limits and the UK AISI case study again. Write your notes beside your own results.",
+      "field": "Check your limits list against your own notes and add one more. Mark it as not reviewed.",
+      "learn": [
+        [
+          "SAF-09",
+          "the limits section first; sandbagging means a model does worse on purpose in a test"
+        ],
+        [
+          "SAF-08",
+          "the two caveats"
+        ]
+      ],
+      "publish": "Post one sentence on how a good score can mislead, with its source.",
+      "extra": [
+        "I wrote the ways my score could mislead, with one example for each.",
+        "I can name a test that would reduce one of those ways."
+      ],
+      "crs": {
+        "sec": "1. Introduction & Summary (Auditing Games for Sandbagging)",
+        "m": 6
+      }
+    },
+    {
+      "n": 10,
+      "c": 0,
+      "cr": "SAF-15",
+      "t": "Repeat runs and measure the noise",
+      "connect": "Models answer differently from one run to the next. Repeated runs show how much of a score is noise.",
+      "target": [
+        "I ran the set three times on the same version and recorded the spread."
+      ],
+      "build": "Write a script that runs the set three times and saves each run. Compare the runs in a table. No code? Run the set three times by hand or in a spreadsheet, and compare the runs in a table.",
+      "field": "Ask an engineer, or check the spread against two published reports and write what you find.",
+      "learn": [
+        [
+          "SAF-15",
+          "evaluation awareness and research priorities"
+        ],
+        [
+          "SAF-10",
+          "optional: the evaluations section"
+        ]
+      ],
+      "publish": "Post the spread across three runs and what you will not claim because of it.",
+      "extra": [
+        "I can say which cases change between runs and which never change.",
+        "I wrote one sentence on what the spread means for the claim I can make."
+      ],
+      "crs": {
+        "sec": "Executive summary (Singapore Consensus, pages 3-6)",
+        "m": 9
+      }
+    },
+    {
+      "n": 11,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "Write one evaluation report",
+      "connect": "An evaluation report is for someone who will decide. It states the question, the cases, the scoring, the result and the limits.",
+      "target": [
+        "My report has six parts: question, cases, scoring, result, limits and what would change the result."
+      ],
+      "build": "Write the report in two pages with a table of the cases. Keep the raw results in a folder beside it.",
+      "field": "Set a date to review the report yourself, and mark it as not reviewed by anyone else.",
+      "learn": [
+        [
+          "SAF-14",
+          "the log format for the report"
+        ]
+      ],
+      "publish": "Post the report's six section headings.",
+      "extra": [
+        "The limits section names at least three things the test does not show.",
+        "A named reviewer has read the report."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 12,
+      "c": 0,
+      "cr": "SAF-01",
+      "t": "Review and close Part 1",
+      "connect": "A report gets better when you read it against a clear list. This week you review it against its six parts and close Part 1.",
+      "target": [
+        "The test set is saved with a README that says how to run it."
+      ],
+      "build": "Read your report against the six parts and make one change. Write the README. Save the set with its version date.",
+      "field": "Write whether you would use the set on a second feature, and log the answer, marked as not reviewed.",
+      "learn": [
+        [
+          "SAF-01",
+          "chapter 5, the closing read"
+        ]
+      ],
+      "publish": "Post what your review changed, in one paragraph, marked as a self-review.",
+      "extra": [
+        "If someone reviewed the report, their comment is logged with the change it caused.",
+        "My skills profile at week 12 shows level 3 in Evaluation design and Hands-on checking."
+      ],
+      "crs": {
+        "sec": "Chapter 5 (Evaluations), the last section of the chapter",
+        "m": 15
+      }
+    },
+    {
+      "n": 13,
+      "c": 0,
+      "cr": "ENB-14",
+      "t": "A working agreement for your own feature",
+      "connect": "This week you write down who decides, what evidence is needed and what data may be used, for a feature you own.",
+      "target": [
+        "My feature has a working agreement with the release decision owner named, even if it is me."
+      ],
+      "build": "Build or pick a small AI feature of your own, on public or sample data. A chat assistant you set up with written instructions counts. Draft the agreement in one page.",
+      "field": "Ask a security or privacy person to read the agreement and name one gap.",
+      "learn": [
+        [
+          "ENB-14",
+          "a review policy that a team has published"
+        ],
+        [
+          "SAF-16",
+          "optional: what an AI management system covers"
+        ]
+      ],
+      "publish": "Post the agreement's three named roles.",
+      "extra": [
+        "The agreement says what data I may use and what I may not publish.",
+        "I know who accepts a remaining risk and who is told after an incident."
+      ]
+    },
+    {
+      "n": 14,
+      "c": 0,
+      "cr": "SAF-06",
+      "t": "Assess one feature with the framework",
+      "connect": "A risk assessment lists the harms, who is affected and what could be done. The NIST functions give you the questions to ask.",
+      "target": [
+        "Each risk has an owner, even if the owner is me."
+      ],
+      "build": "Write the assessment in a document you can check yourself, against the list, and mark it as not reviewed.",
+      "field": "Walk the assessment through with one engineer, or read it aloud to yourself. Log every change you find.",
+      "learn": [
+        [
+          "SAF-06",
+          "the functions and their questions"
+        ],
+        [
+          "SAF-07",
+          "the generative AI risks to check against"
+        ]
+      ],
+      "publish": "Post the number of harms you listed and how many now have an owner.",
+      "extra": [
+        "I assessed my feature with the four NIST functions, one page per function.",
+        "Each harm names the people affected and a rating for how bad it is."
+      ],
+      "crs": {
+        "sec": "1 Framing Risk (NIST AI RMF 1.0, pages 4-8)",
+        "m": 11
+      }
+    },
+    {
+      "n": 15,
+      "c": 0,
+      "cr": "SAF-07",
+      "t": "Controls and residual risk",
+      "connect": "A control reduces a risk. A residual risk is what remains. Someone has to accept the residual risk in writing.",
+      "target": [
+        "I signed the residual risks as the decision owner, or wrote why not."
+      ],
+      "build": "Add a control and a check column to the assessment. Write the residual risk beside each one.",
+      "field": "Ask a peer to read the residual risks and name one they would not accept. If no one is free, write your own reason.",
+      "learn": [
+        [
+          "SAF-07",
+          "the generative AI profile in detail"
+        ],
+        [
+          "ENB-14",
+          "review policy and its named roles"
+        ]
+      ],
+      "publish": "Post how many residual risks you accepted and how many you sent back.",
+      "extra": [
+        "Each risk has a control, and each control has a named check that it still works.",
+        "The residual risk for each risk is written, with a rating."
+      ],
+      "crs": {
+        "sec": "Overview of Risks Unique to or Exacerbated by GAI (NIST AI 600-1, pages 2-11)",
+        "m": 22
+      }
+    },
+    {
+      "n": 16,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Design a release gate",
+      "connect": "A gate is a check that can stop a release. It has one pass condition and one fail condition, written before the release.",
+      "target": [
+        "I wrote a release gate for the feature with one pass condition and one fail condition."
+      ],
+      "build": "Write the gate in one page. Test it on the two versions from Part 1 Week 7, to see whether it would have caught anything.",
+      "field": "Ask a peer to read the gate and name one case where it would stop the work. If no one is free, find one yourself.",
+      "learn": [
+        [
+          "SAF-12",
+          "how a developer writes thresholds"
+        ],
+        [
+          "SAF-19",
+          "optional: the enforcement articles, read in the rule text"
+        ]
+      ],
+      "publish": "Post the pass condition and the fail condition, in words.",
+      "extra": [
+        "The gate names who runs it and who can override it, and why.",
+        "I reviewed the gate and will use it for the next release."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      }
+    },
+    {
+      "n": 17,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "Put the evaluation in the release path",
+      "connect": "A test that runs only when someone remembers it does not guard a release. This week the evaluation runs as a step in the release.",
+      "target": [
+        "The test set runs as a step in my release path, or as a documented manual step."
+      ],
+      "build": "Add the step to your pipeline with a script anyone can read. No code? Write the step as a checklist you run before each release, and keep its results.",
+      "field": "Run the step once yourself on a clean setup, and note anything you had to explain. Mark it as not reviewed by anyone else.",
+      "learn": [
+        [
+          "SAF-14",
+          "the step as a script"
+        ],
+        [
+          "CTX-10",
+          "optional: a file that tells coding agents how a repo works"
+        ]
+      ],
+      "publish": "Post what the step checks and who owns it.",
+      "extra": [
+        "The step runs on a release candidate, and the result is saved next to the release.",
+        "The step's owner is named."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 18,
+      "c": 0,
+      "cr": "SAF-01",
+      "t": "Review the release candidate for misuse",
+      "connect": "A feature can be used in ways its builders did not plan. A release candidate is the version you plan to release next. This week you review it for misuse.",
+      "target": [
+        "I reviewed the release candidate against the misuse routes I mapped in Part 1 Week 8."
+      ],
+      "build": "Write the misuse test as a case in the test set, with its expected answer.",
+      "field": "Ask one security or privacy person to try a misuse route on the feature and report what they saw.",
+      "learn": [
+        [
+          "SAF-01",
+          "chapter 2, risks"
+        ],
+        [
+          "SAF-07",
+          "optional: the generative AI risks"
+        ],
+        [
+          "SAF-10",
+          "optional: does prefill change the results? Prefill is text you write at the start of the model's answer."
+        ]
+      ],
+      "publish": "Post the misuse route you tested and the result, without the test's exact wording.",
+      "extra": [
+        "I wrote one test for one misuse route and ran it.",
+        "The test is in my regular checks, or I wrote why not."
+      ],
+      "crs": {
+        "sec": "Chapter 2 (Risks), the start of the chapter",
+        "m": 15
+      }
+    },
+    {
+      "n": 19,
+      "c": 0,
+      "cr": "SAF-13",
+      "t": "Run an incident drill",
+      "connect": "An incident drill tests who acts and who is told, before a real failure happens. It records the timeline and the decisions.",
+      "target": [
+        "I ran a drill for one AI failure with a timeline and a decision log."
+      ],
+      "build": "Write the failure scenario in one paragraph. Run the drill yourself, with a timer, as the incident owner.",
+      "field": "Write what you, as the incident owner, would need in the first hour that the drill did not give you.",
+      "learn": [
+        [
+          "SAF-17",
+          "the three measures in Article 93(1)"
+        ],
+        [
+          "ENB-14",
+          "the review policy's escalation lines"
+        ],
+        [
+          "SAF-20",
+          "optional: a real chatbot case to base the drill scenario on"
+        ]
+      ],
+      "publish": "Post the number of gaps the drill found and the one you fixed first.",
+      "extra": [
+        "The drill named who is told, in what order, and by when.",
+        "The drill found at least one gap in monitoring or ownership."
+      ]
+    },
+    {
+      "n": 20,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Record the gate outcome",
+      "connect": "A gate matters only when it changes something. This week you run the gate on a real release and record what happened.",
+      "target": [
+        "The gate ran on one real release and I recorded the result."
+      ],
+      "build": "Write the outcome in the release record: date, result, who decided, and what changed.",
+      "field": "Write, as the release owner, whether the gate is worth its time, and what you would drop first.",
+      "learn": [
+        [
+          "SAF-12",
+          "a gate and its thresholds"
+        ],
+        [
+          "SAF-11",
+          "open question: do the grades track incidents?"
+        ]
+      ],
+      "publish": "Post the gate's result for one release, with the date.",
+      "extra": [
+        "The gate stopped or changed the release, or I wrote why it did not.",
+        "I kept the gate for the next release."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      }
+    },
+    {
+      "n": 21,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Write the model card",
+      "connect": "A model card states what a model is for, its limits and its known failures. Someone who did not build it should be able to decide from it.",
+      "target": [
+        "I wrote a one-page model card for the feature with its intended use, limits and one known failure."
+      ],
+      "build": "Write the card in plain words. Keep one table for the results and one list for the limits.",
+      "field": "Ask a reader who did not build it to explain back the limits in their own words. Log what they missed.",
+      "learn": [
+        [
+          "SAF-12",
+          "a system card example from a developer"
+        ],
+        [
+          "SAF-10",
+          "optional: what evaluations can and cannot show"
+        ]
+      ],
+      "publish": "Post the card's limits section.",
+      "extra": [
+        "The card gives the evaluation result with its date and the test's limits.",
+        "A person who did not build it has read it and said what they would decide."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      }
+    },
+    {
+      "n": 22,
+      "c": 0,
+      "cr": "ENB-14",
+      "t": "Keep change records",
+      "connect": "A change record links each release to the evaluation that tested it. Without it, nobody can say which result applied to which version.",
+      "target": [
+        "Each release has a dated change record that links it to its evaluation result."
+      ],
+      "build": "Add a change log to your release notes. Use the same date format for every entry.",
+      "field": "Read the log as the release owner, and find one change that is missing its result.",
+      "learn": [
+        [
+          "ENB-14",
+          "a review policy with change limits"
+        ]
+      ],
+      "publish": "Post the change-log format, with one entry shown.",
+      "extra": [
+        "The change record names the person who approved the change.",
+        "I checked three old changes and each one has a result attached."
+      ]
+    },
+    {
+      "n": 23,
+      "c": 0,
+      "cr": "SAF-09",
+      "t": "Red-team with a stop rule",
+      "connect": "Red-teaming tries to break a feature on purpose. A stop rule says when to pause, so you do not learn only by accident.",
+      "target": [
+        "I red-teamed the feature for thirty minutes with a written stop rule."
+      ],
+      "build": "Write the stop rule first. Run the session on a test account only. Log every attempt.",
+      "field": "Ask a security or privacy person to read the log and pick the attempt that worried them most.",
+      "learn": [
+        [
+          "SAF-09",
+          "why black-box testing can be fooled"
+        ],
+        [
+          "SAF-10",
+          "optional: safeguards and high-stakes settings"
+        ]
+      ],
+      "publish": "Post the number of attempts and the stop rule's one sentence.",
+      "extra": [
+        "The stop rule names the event that pauses the session and who is told.",
+        "I logged each attempt and its result."
+      ],
+      "crs": {
+        "sec": "1. Introduction & Summary (Auditing Games for Sandbagging)",
+        "m": 6
+      }
+    },
+    {
+      "n": 24,
+      "c": 0,
+      "cr": "ENB-23",
+      "t": "Close Part 2 with your own review",
+      "connect": "A handover that nobody owns fades. This week you review and sign the assessment, the gate, the model card and the change log.",
+      "target": [
+        "I signed the assessment, the gate, the model card and the change log, each marked as my own review."
+      ],
+      "build": "Write the handover note for your future self, or for anyone who forks the repository.",
+      "field": "Ask the decision owner to sign the handover in writing. Keep the message.",
+      "learn": [
+        [
+          "ENB-23",
+          "making a change last"
+        ]
+      ],
+      "publish": "Post what the repository now holds, in one paragraph.",
+      "extra": [
+        "The handover note names an owner for each item, and one reviewer has read it.",
+        "I wrote what I will stop doing after the handover, and when."
+      ]
+    },
+    {
+      "n": 25,
+      "c": 0,
+      "cr": "MKT-03",
+      "t": "Re-check the market with fresh postings",
+      "connect": "Postings change, and yesterday's requirements are not today's. This week you read ten fresh postings and check the requirements again.",
+      "target": [
+        "I read ten postings from the last two weeks, each with its date and its requirements."
+      ],
+      "build": "Update the postings tracker, your private list of the role openings you read, each with the date you saw it. Note the date on each row. Never copy an employer's private text.",
+      "field": "Ask one hiring manager what a good first assessment would look like for their work.",
+      "learn": [
+        [
+          "MKT-03",
+          "a role description: read the requirements, not the pitch"
+        ],
+        [
+          "MKT-05",
+          "optional: a consultancy's version of the role"
+        ]
+      ],
+      "publish": "Post the three requirements that repeat most, with the number of postings each one appears in.",
+      "extra": [
+        "I counted which requirements repeat in at least five postings.",
+        "I checked each posting's own page, not an aggregator summary."
+      ]
+    },
+    {
+      "n": 26,
+      "c": 0,
+      "cr": "SAF-13",
+      "t": "Write your position in one page",
+      "connect": "A position says what you assess, for whom, and what evidence you bring. It is the one page a decision owner will read first.",
+      "target": [
+        "My position is one page, with what I assess, for whom, and what I have."
+      ],
+      "build": "Write the page. Cut every sentence that is a hope rather than a fact.",
+      "field": "Read the page yourself and write what you would ask a candidate in the first five minutes.",
+      "learn": [
+        [
+          "SAF-13",
+          "what the AI Office page says it can request"
+        ],
+        [
+          "SAF-11",
+          "optional: how safety practice is graded"
+        ]
+      ],
+      "publish": "Post the one-line summary of your position, with no client data.",
+      "extra": [
+        "The page cites at least three sources from the Library, with their dates.",
+        "A reviewer has read it and named the sentence they would cut."
+      ]
+    },
+    {
+      "n": 27,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Rehearse an assessment readout",
+      "connect": "A readout is a twenty-minute talk about a risk assessment and its decisions. It is where most people lose the room.",
+      "target": [
+        "I rehearsed a twenty-minute readout of my assessment, with the decision asked for."
+      ],
+      "build": "Write the readout in five slides or fewer. Rehearse it aloud twice.",
+      "field": "Give the readout to one person you trust, or record it. Log the questions you could not answer, marked as not reviewed.",
+      "learn": [
+        [
+          "SAF-12",
+          "how a team writes its thresholds"
+        ]
+      ],
+      "publish": "Post the decision you asked for in the readout.",
+      "extra": [
+        "The readout ends with the decision the audience must make.",
+        "A reviewer has timed it and named the slide they would skip."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      }
+    },
+    {
+      "n": 28,
+      "c": 0,
+      "cr": "SAF-15",
+      "t": "Rehearse an evaluation reading",
+      "connect": "Reading a new paper quickly and stating its limits in five minutes is a skill you can practise. This week you do it on a current source.",
+      "target": [
+        "I read one current source and stated its main claim and its limits in five minutes."
+      ],
+      "build": "Time yourself. Write the claim, the scope, the evidence date and the limits on one page.",
+      "field": "Write what you would check first, or give the summary to an engineer who runs evaluations, and mark it as not reviewed.",
+      "learn": [
+        [
+          "SAF-15",
+          "the research priorities and the evaluation awareness claim"
+        ]
+      ],
+      "publish": "Post the claim, its scope and its date, in three lines, with the source.",
+      "extra": [
+        "I can name the scope of the claim, and the date of its evidence.",
+        "A reviewer has checked my summary against the source."
+      ],
+      "crs": {
+        "sec": "Executive summary (Singapore Consensus, pages 3-6)",
+        "m": 9
+      }
+    },
+    {
+      "n": 29,
+      "c": 0,
+      "cr": "SIG-07",
+      "t": "Talk with people who run reviews and evaluations",
+      "connect": "The best view of the work comes from the people who do it. This week you hold one conversation with a person who runs reviews or evaluations.",
+      "target": [
+        "I held one conversation with a person who runs evaluations or reviews."
+      ],
+      "build": "Prepare three questions. Write the notes within a day. If no one is free, read one first-hand post and write what it answers.",
+      "field": "Ask the person what they stopped doing, and why.",
+      "learn": [
+        [
+          "SIG-07",
+          "first-hand posts on evaluations"
+        ],
+        [
+          "MKT-06",
+          "optional: a short conversation format"
+        ]
+      ],
+      "publish": "Post one lesson from one conversation, with the person's role and no name.",
+      "extra": [
+        "I wrote the person's main lesson in their own words, with their permission to share.",
+        "I asked a second person for a conversation in a later week."
+      ]
+    },
+    {
+      "n": 30,
+      "c": 0,
+      "cr": "SAF-03",
+      "t": "Join one community",
+      "connect": "A community is where practitioners share the failures they would not put in a paper. Join one, read its rules and post once.",
+      "target": [
+        "I joined one community and read its rules."
+      ],
+      "build": "Use the directory to find two groups. Pick one based on its rules and its activity. Keep the post to one page.",
+      "field": "Ask a member of the group what they would want from someone new in their group.",
+      "learn": [
+        [
+          "SAF-03",
+          "the directory of groups and events"
+        ],
+        [
+          "SAF-05",
+          "optional: if you live near Buenos Aires, the in-person hub"
+        ],
+        [
+          "SAF-04",
+          "optional: a dated course fact; its eligibility lists technical roles first"
+        ]
+      ],
+      "publish": "Post the name of the group, its rules in one line, and your first post's topic.",
+      "extra": [
+        "I posted once, with a question or a finding, and kept it to what I can show.",
+        "I noted the cost and the time commitment of the group."
+      ]
+    },
+    {
+      "n": 31,
+      "c": 0,
+      "cr": "SAF-11",
+      "t": "Write one public case",
+      "connect": "A public case shows what you did and what changed. It is published with what you could and could not check.",
+      "target": [
+        "I wrote one public case from my own feature, with what I could and could not check."
+      ],
+      "build": "Write the case in one page with a claims table. Remove every name that is not yours.",
+      "field": "Ask the decision owner to approve the case in writing, or to say which line to remove.",
+      "learn": [
+        [
+          "SAF-11",
+          "how a published index grades safety practice"
+        ]
+      ],
+      "publish": "Post the public case's title and its status: published, or held with the reason.",
+      "extra": [
+        "Every claim in the case has a source, a date and a qualifier.",
+        "A reviewer has read the case and I changed what they flagged."
+      ]
+    },
+    {
+      "n": 32,
+      "c": 0,
+      "cr": "ENB-14",
+      "t": "Check the publication with a reviewer",
+      "connect": "Publishing exposes the work to people you do not know. A second reader catches what you missed, including what is private.",
+      "target": [
+        "A second reviewer has checked the public case for private data, names and claims, or I checked it against a written list."
+      ],
+      "build": "Make the fixes. Keep a copy of the version you signed off next to the public one, marked as not signed by a team.",
+      "field": "Read the case as a skeptic would, and name the claim you would challenge first. Mark it as not reviewed.",
+      "learn": [
+        [
+          "ENB-14",
+          "a published review policy"
+        ],
+        [
+          "SAF-13",
+          "optional: the EU rules, read in the rule text"
+        ]
+      ],
+      "publish": "Post that the check is done and how many fixes it needed.",
+      "extra": [
+        "Every fix the reviewer asked for is logged.",
+        "The case is published or held, and I wrote why."
+      ]
+    },
+    {
+      "n": 33,
+      "c": 0,
+      "cr": "SAF-14",
+      "t": "Build a shared evaluation library",
+      "connect": "A shared library lets several people reuse tests instead of writing them again. It needs an owner and a changelog.",
+      "target": [
+        "The public library has an owner, a changelog, and at least twenty cases from my own feature."
+      ],
+      "build": "Set up the library as a public folder with a README and a changelog. Keep only public or sample data in it.",
+      "field": "Ask a peer to run one case on their own feature and tell you what was unclear.",
+      "learn": [
+        [
+          "SAF-14",
+          "run tests in a shared, readable format"
+        ]
+      ],
+      "publish": "Post the library's size, its owner's role and its changelog's first entry.",
+      "extra": [
+        "Each case has its expected answer and the date it was last checked.",
+        "A peer has run at least one case from the library."
+      ],
+      "crs": {
+        "sec": "Tutorial: Overview and Benchmarks (Inspect)",
+        "m": 10
+      }
+    },
+    {
+      "n": 34,
+      "c": 0,
+      "cr": "ENB-23",
+      "t": "Agree a review habit with two peers",
+      "connect": "A review habit is a regular check that two people agree to keep. It is written, dated and has a named owner.",
+      "target": [
+        "Two peers have agreed in writing to a shared review habit, with a cadence."
+      ],
+      "build": "Write the habit in one page. Send it to both decision owners and keep their replies.",
+      "field": "Ask each decision owner what would make them drop the habit, and write the answer down.",
+      "learn": [
+        [
+          "ENB-23",
+          "making a change last"
+        ]
+      ],
+      "publish": "Post the cadence and the number of people who agreed to it.",
+      "extra": [
+        "The habit names a decision owner for each feature.",
+        "The first review has been held, or a date is set for it."
+      ]
+    },
+    {
+      "n": 35,
+      "c": 0,
+      "cr": "SAF-12",
+      "t": "Measure whether the gates are used",
+      "connect": "A gate nobody uses is decoration. Count what people really do and ask what stopped them.",
+      "target": [
+        "I measured how many releases ran the gate, and how many skipped it."
+      ],
+      "build": "Build a simple count from the release records. Keep the count honest: say what it cannot show.",
+      "field": "Ask a skeptic to challenge the count. Log their challenge and your answer.",
+      "learn": [
+        [
+          "SAF-12",
+          "how a gate is written and what it needs"
+        ],
+        [
+          "SAF-11",
+          "optional: how grades are made and what they cannot show"
+        ]
+      ],
+      "publish": "Post the share of releases that used the gate, with the period it covers.",
+      "extra": [
+        "For each skipped release I recorded the reason, in the owner's words.",
+        "I wrote one change that the measures suggest."
+      ],
+      "crs": {
+        "sec": "1. Our Recommendations for Industry-Wide Safety (Responsible Scaling Policy, pages 4-10)",
+        "m": 15
+      }
+    },
+    {
+      "n": 36,
+      "c": 0,
+      "cr": "SAF-13",
+      "t": "Hand over the work",
+      "connect": "A handover is complete when each owner knows what they now run and what happens when it fails. Write it down and get the signatures.",
+      "target": [
+        "The handover note names an owner for each thing I built."
+      ],
+      "build": "Write the handover note. Check every owner against the names in the working agreements.",
+      "field": "Ask each owner to read their part and to say what they will do in the first month.",
+      "learn": [
+        [
+          "SAF-13",
+          "the rules that a handover must still meet"
+        ]
+      ],
+      "publish": "Post the handover's owners by role and the date the work changes hands.",
+      "extra": [
+        "The decision owners have signed the handover in writing.",
+        "I wrote what keeps the work going after I stop: two habits and one public practice."
+      ]
+    }
+  ],
+  "week0": {
+    "n": 0,
+    "c": 0,
+    "cr": "FND-01",
+    "t": "Set up before week 1",
+    "connect": "Before week 1: one session of about one hour, not counted in week 1. Setting up slows you down, but it is not learning, so it goes here. If one error blocks you for more than 30 minutes, stop and ask a person.",
+    "target": [
+      "I have a private note for the test set with columns: case, expected answer, why, date written.",
+      "I have a private note for the experiment log.",
+      "Optional: I have a free account for a notebook or a script runner. Week 3 is the first week that needs it.",
+      "I wrote that I give this card one hour a week, on its own weekday, and the time of that hour.",
+      "Optional: in a 10-minute trial, I did one small piece of AI safety work I might want to do more of. I wrote down what I noticed."
+    ],
+    "build": "Create the two notes. Add one test case as a trial. The notebook account can wait until week 3. Never use employer or client data.",
+    "field": "Tell one person you are doing this and ask for a first conversation.",
+    "learn": [
+      [
+        "FND-01",
+        "an 18-minute overview of how a language model works"
+      ],
+      [
+        "SAF-02",
+        "optional: a two-hour orientation"
+      ]
+    ],
+    "publish": "Post the one reason you chose this route, in one sentence."
+  },
+  "prep": {
+    "2": {
+      "n": 37,
+      "c": 2,
+      "cr": "ENB-23",
+      "t": "Prepare for Part 2",
+      "connect": "Optional: one session of about one hour. Part 1 is done, and Part 2 starts next Monday. Part 2 runs on a small AI feature of your own, so this week is for choosing or building it.",
+      "target": [
+        "The question on Today is answered: what from Part 1 is still running without me, and who uses it.",
+        "I wrote three lines about Part 1: what worked, what did not, and what I would change.",
+        "I chose the small AI feature I will own in Part 2.",
+        "My calendar has the time for Part 2."
+      ],
+      "build": "Look back at Part 1. Write the three lines. Choose the feature and the public data it uses. No code? Set up a chat assistant with written instructions in a free chat tool.",
+      "field": "Ask an engineer which small feature they would test first, and why.",
+      "learn": [
+        [
+          "ENB-23"
+        ]
+      ],
+      "publish": "Post the one thing you will test first in Part 2."
+    },
+    "3": {
+      "n": 38,
+      "c": 0,
+      "cr": "SAF-13",
+      "t": "Prepare for Part 3",
+      "connect": "Optional: one session of about one hour. Part 2 is done. Part 3 is about safety work other people reuse, so this week is for finding two peers and the rules that apply to them.",
+      "target": [
+        "I listed two peers who run their own AI features, and what each one needs from me.",
+        "I read the Commission's AI Office page and the rule text, and wrote which dates each one states.",
+        "I wrote the first sentence of my position page.",
+        "My calendar has the time for Part 3."
+      ],
+      "build": "Read the Commission page and the rule text. Write which dates each one states, and the owner list.",
+      "field": "Ask one decision owner what they read before they sign a release.",
+      "learn": [
+        [
+          "SAF-13"
+        ],
+        [
+          "SAF-11",
+          "optional: how the index grades companies"
+        ]
+      ],
+      "publish": "Post the dates you checked, and which source states each one."
+    }
+  },
+  "close": {
+    "n": 39,
+    "c": 0,
+    "cr": "IDN-06",
+    "t": "Close the journey",
+    "connect": "Optional: one session of about one hour. All three parts are done. A change without a clear ending often fades away, so this week you end the journey on purpose.",
+    "target": [
+      "I read my three part closing notes, from weeks 12, 24 and 36, and wrote the three most important things I learned.",
+      "I thanked each reviewer and peer, and closed my working agreement in writing.",
+      "My postings tracker is current, with the date I checked each one.",
+      "I wrote what keeps the new work going: two habits, one practice with peers and one public practice."
+    ],
+    "build": "Write the three lessons and the keep list. Close each agreement.",
+    "field": "Tell your reviewers what you keep.",
+    "learn": [
+      [
+        "IDN-06"
+      ]
+    ],
+    "publish": "Post a short thank-you with what you learned."
+  },
+  "cards": [
+    [
+      "S1",
+      "C1",
+      "Why is one benchmark score weak evidence on its own?",
+      "Evaluations may miss dangerous capabilities when models can tell a test from real use, according to the 2026 International AI Safety Report.",
+      "https://arxiv.org/pdf/2602.21012"
+    ],
+    [
+      "S2",
+      "C1",
+      "What is evaluation awareness?",
+      "A model that can tell a test from real deployment may behave differently during the test.",
+      "https://arxiv.org/pdf/2608.14611"
+    ],
+    [
+      "S3",
+      "C1",
+      "What did the UK AISI case study say about models telling evaluation from deployment?",
+      "The page says the models could tell the two apart, so its no-sabotage result may partly reflect that.",
+      "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study"
+    ],
+    [
+      "S4",
+      "C1",
+      "What does chapter 5 of the AI Safety Atlas cover?",
+      "Evaluations.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S5",
+      "C1",
+      "What is a proxy testbed, as the auditing games paper uses the term?",
+      "A stand-in for the real problem. The paper used five red-team models fine-tuned to underperform under a condition.",
+      "https://arxiv.org/abs/2512.07810"
+    ],
+    [
+      "S6",
+      "C1",
+      "What did the 2026 Singapore Consensus say about evaluation awareness?",
+      "That it has confounded the validity of some existing tests.",
+      "https://arxiv.org/pdf/2608.14611"
+    ],
+    [
+      "S7",
+      "C1",
+      "Which chapter of the AI Safety Atlas covers governance?",
+      "Chapter 4.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S8",
+      "C2",
+      "What is Inspect?",
+      "An open-source Python framework for writing and running evaluations.",
+      "https://inspect.aisi.org.uk/"
+    ],
+    [
+      "S9",
+      "C2",
+      "What is the install command for Inspect?",
+      "pip install inspect-ai",
+      "https://inspect.aisi.org.uk/"
+    ],
+    [
+      "S10",
+      "C2",
+      "How many prebuilt evaluations does Inspect include?",
+      "Over 200.",
+      "https://inspect.aisi.org.uk/"
+    ],
+    [
+      "S11",
+      "C2",
+      "Who built Inspect?",
+      "The UK AI Security Institute and Meridian Labs.",
+      "https://inspect.aisi.org.uk/"
+    ],
+    [
+      "S12",
+      "C2",
+      "What did the International AI Safety Report 2026 say about safeguards?",
+      "They can reduce failure rates, but not to the level many high-stakes settings need. The report gives no measured rates.",
+      "https://arxiv.org/pdf/2602.21012"
+    ],
+    [
+      "S13",
+      "C2",
+      "How long is the BAISH Córdoba course?",
+      "About 30 hours, free, taught in Spanish.",
+      "https://safetytalent.org/org/baish/apply/technical-ai-safety-course-cordoba"
+    ],
+    [
+      "S14",
+      "C2",
+      "How many in-person classes does the BAISH Córdoba course include?",
+      "Six weekly in-person classes at SANTEX in Córdoba.",
+      "https://safetytalent.org/org/baish/apply/technical-ai-safety-course-cordoba"
+    ],
+    [
+      "S15",
+      "C2",
+      "What curriculum is the BAISH Córdoba course built on?",
+      "BlueDot's curriculum.",
+      "https://safetytalent.org/org/baish/apply/technical-ai-safety-course-cordoba"
+    ],
+    [
+      "S16",
+      "C3",
+      "What are the four functions of the NIST AI Risk Management Framework?",
+      "GOVERN, MAP, MEASURE and MANAGE.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S17",
+      "C3",
+      "When was NIST AI RMF 1.0 published?",
+      "26 January 2023.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S18",
+      "C3",
+      "Is the NIST AI RMF mandatory?",
+      "No. It is voluntary.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S19",
+      "C3",
+      "What does the NIST generative AI profile add?",
+      "A companion to the framework that lists risks which are new or more serious with generative models, with suggested actions for each.",
+      "https://doi.org/10.6028/NIST.AI.600-1"
+    ],
+    [
+      "S20",
+      "C3",
+      "What does the MAP function of the NIST framework cover?",
+      "Framing the context of the AI system and identifying the risks that relate to it.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S21",
+      "C3",
+      "What does the GOVERN function of the NIST framework cover?",
+      "Policies, roles and oversight for managing AI risk across the organisation.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S22",
+      "C3",
+      "What is a residual risk?",
+      "The risk that remains after the controls are applied.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "S23",
+      "C4",
+      "Which AI Safety Levels does Anthropic's Responsible Scaling Policy version 3.4 name?",
+      "The older ASL-2 and ASL-3 terms appear in earlier material. Check the level names in v3.4 itself.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S24",
+      "C4",
+      "Which areas does the Responsible Scaling Policy set thresholds for?",
+      "AI R&D and CBRN.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S25",
+      "C4",
+      "When did Anthropic's Responsible Scaling Policy version 3.4 take effect?",
+      "8 July 2026.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S26",
+      "C4",
+      "When was the Responsible Scaling Policy last updated, in the version the page shows?",
+      "14 August 2026. That line refers to a risk report, not to this policy version.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S27",
+      "C4",
+      "What does a published responsible scaling policy give a team to study?",
+      "An example of how a developer writes capability thresholds and safeguards.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S28",
+      "C5",
+      "What can the AI Office page say it can request from a provider?",
+      "Corrective action. In case of infringement it can also restrict the public availability of a model. The page does not mention recall.",
+      "https://digital-strategy.ec.europa.eu/en/policies/ai-office"
+    ],
+    [
+      "S29",
+      "C5",
+      "What fine cap does Article 101 set for general-purpose AI model providers?",
+      "The higher of 3% of worldwide annual turnover or EUR 15 million, as Article 101(1) states on EUR-Lex (checked 16 October 2026). The AI Office page gives no amount.",
+      "https://artificialintelligenceact.eu/article/101/"
+    ],
+    [
+      "S30",
+      "C5",
+      "From when does Article 101 apply to providers, read with Article 113?",
+      "From 2 August 2026, because Article 113(b) excepts Article 101 from the 2025 date. Checked on EUR-Lex, 16 October 2026.",
+      "https://artificialintelligenceact.eu/article/113/"
+    ],
+    [
+      "S31",
+      "C5",
+      "Under Article 111(3), what date applies to models placed on the market before 2 August 2025?",
+      "2 August 2027, under Article 111(3). Checked on EUR-Lex, 16 October 2026.",
+      "https://artificialintelligenceact.eu/article/111/"
+    ],
+    [
+      "S32",
+      "C5",
+      "What does the FLI index say about the evidence behind its grades?",
+      "Expert graders scored mostly public information, not audits.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S33",
+      "C8",
+      "Which measures can the Commission request under Article 93(1)?",
+      "Three: comply with Articles 53 and 54; mitigate a systemic risk found in an Article 92 evaluation; or restrict, withdraw or recall the model. Checked on EUR-Lex, 16 October 2026.",
+      "https://artificialintelligenceact.eu/article/93/"
+    ],
+    [
+      "S34",
+      "C6",
+      "What does the AI Safety Atlas's licence allow?",
+      "It is licensed CC BY-SA 4.0.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S35",
+      "C6",
+      "Who wrote the AI Safety Atlas?",
+      "Two researchers at the French Center for AI Safety.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S36",
+      "C6",
+      "How often is the AI Safety Atlas updated?",
+      "Quarterly, according to its page.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S37",
+      "C7",
+      "What does chapter 2 of the AI Safety Atlas cover?",
+      "Risks.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S38",
+      "C7",
+      "What does chapter 8 of the AI Safety Atlas cover?",
+      "Scalable oversight.",
+      "https://ai-safety-atlas.com/"
+    ],
+    [
+      "S39",
+      "C7",
+      "What did the UK AISI case study test for?",
+      "Research sabotage, in four frontier models tested in a lab setting.",
+      "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study"
+    ],
+    [
+      "S40",
+      "C7",
+      "Which two models did the UK AISI case study name?",
+      "Opus 4.5 Preview and Sonnet 4.5.",
+      "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study"
+    ],
+    [
+      "S41",
+      "C7",
+      "What did the UK AISI case study find about research sabotage?",
+      "No confirmed sabotage.",
+      "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study"
+    ],
+    [
+      "S42",
+      "C7",
+      "What did the auditing games paper find about black-box auditing?",
+      "Black-box methods were defeated by imitation of a weaker model.",
+      "https://arxiv.org/abs/2512.07810"
+    ],
+    [
+      "S43",
+      "C7",
+      "What is sandbagging?",
+      "A model deliberately underperforming on a test while able to do better.",
+      "https://arxiv.org/abs/2512.07810"
+    ],
+    [
+      "S44",
+      "C7",
+      "How many authors does the International AI Safety Report 2026 have, and who is listed first?",
+      "About 90 authors, with Yoshua Bengio listed first.",
+      "https://arxiv.org/pdf/2602.21012"
+    ],
+    [
+      "S45",
+      "C8",
+      "What grade did the FLI Summer 2026 index give Anthropic?",
+      "C+, with a score of 2.66. No company scored above C+.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S46",
+      "C8",
+      "Which of the six domains was the weakest in the FLI Summer 2026 index?",
+      "Existential safety. In that domain no company scored above C-, according to the report.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S47",
+      "C8",
+      "What is the evidence cutoff of the FLI Summer 2026 index?",
+      "3 June 2026.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S48",
+      "C8",
+      "Does the AI Office page give an enforcement date?",
+      "No. The page gives no date. The Act sets 2 August 2026 for these rules, as Article 113 states on EUR-Lex.",
+      "https://digital-strategy.ec.europa.eu/en/policies/ai-office"
+    ],
+    [
+      "S49",
+      "C8",
+      "What is the AISAR Fellowship's monthly stipend at BAISH?",
+      "USD 700 or USD 1,400 a month, per the hub's page. The second cohort starts in October 2026.",
+      "https://www.baish.com.ar/en"
+    ],
+    [
+      "S50",
+      "C8",
+      "When was the BAISH hub founded?",
+      "2024, in Buenos Aires.",
+      "https://www.baish.com.ar/en"
+    ],
+    [
+      "S51",
+      "C8",
+      "What does the aisafety.com directory list?",
+      "Training, events, jobs, communities, self-study and funding. It is a hub for finding items, not a source of facts about them.",
+      "https://aisafety.com/"
+    ],
+    [
+      "S52",
+      "C8",
+      "How long is BlueDot's The Future of AI course?",
+      "About two hours, free, with no prerequisites.",
+      "https://bluedot.org/courses/future-of-ai"
+    ],
+    [
+      "S53",
+      "C8",
+      "Does BlueDot's page back its certificate claim?",
+      "No. The industry-recognised certificate claim is not backed on the page.",
+      "https://bluedot.org/courses/future-of-ai"
+    ],
+    [
+      "S54",
+      "C1",
+      "What did the 2026 Singapore Consensus call itself?",
+      "A statement on global AI safety research priorities, from July 2026.",
+      "https://arxiv.org/pdf/2608.14611"
+    ],
+    [
+      "S55",
+      "C2",
+      "What does the BAISH Córdoba course's page say about its eligibility?",
+      "It names ML researchers, software engineers, mathematicians and physicists as its audience, and says it has a limited number of places.",
+      "https://safetytalent.org/org/baish/apply/technical-ai-safety-course-cordoba"
+    ],
+    [
+      "S56",
+      "C4",
+      "Which company publishes the Responsible Scaling Policy?",
+      "Anthropic.",
+      "https://www.anthropic.com/responsible-scaling-policy"
+    ],
+    [
+      "S57",
+      "C8",
+      "How many AI developers did the FLI Summer 2026 index grade?",
+      "Nine.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S58",
+      "C5",
+      "Did the Commission's omnibus change the high-risk dates?",
+      "Yes, the omnibus changed high-risk dates. It is in force from 27 July 2026 and does not mention general-purpose AI dates.",
+      "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
+    ],
+    [
+      "S59",
+      "C8",
+      "Which grades does the FLI Summer 2026 index give the top tier?",
+      "Anthropic (C+), OpenAI (C) and Google DeepMind (C), by grade.",
+      "https://futureoflife.org/ai-safety-index-summer-2026/"
+    ],
+    [
+      "S60",
+      "C7",
+      "What does the 2025 AISI case study say about the models' awareness?",
+      "They can tell evaluation from deployment, which the page says may affect what the null result means.",
+      "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study"
+    ],
+    [
+      "S61",
+      "C1",
+      "In METR's 2025 study, what did experienced developers expect AI to do to their speed, and what did the study measure?",
+      "They expected AI to make them 24% faster. In the study, 16 experienced open-source developers took 19% longer to finish 246 real tasks with AI tools. METR later said these early-2025 results are out of date.",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ]
+  ],
+  "library": [
+    {
+      "id": "SAF-01",
+      "t": "AI Safety Atlas (Edition 1)",
+      "by": "Two researchers at the French Center for AI Safety",
+      "u": "https://ai-safety-atlas.com/",
+      "f": "book",
+      "m": 900,
+      "c": "free",
+      "code": 0,
+      "why": "A free online textbook with eight chapters: capabilities, risks, strategies, governance, evaluations, specification gaming, goal misgeneralization and scalable oversight. It is updated quarterly and licensed CC BY-SA 4.0. Check the update date on the page before you cite it.",
+      "k": 2,
+      "a": "Read chapter 5 (evaluations) and chapter 4 (governance). Write one paragraph on how each would change a test you have run.",
+      "w": "you need a structured map of AI safety before you read papers."
+    },
+    {
+      "id": "SAF-02",
+      "t": "The Future of AI",
+      "by": "BlueDot Impact",
+      "u": "https://bluedot.org/courses/future-of-ai",
+      "f": "course",
+      "m": 120,
+      "c": "free",
+      "code": 0,
+      "why": "A free, self-paced course on the future of AI for general readers. It takes about two hours and has no prerequisites. The page's claim of an industry-recognised certificate is not backed on the page, so do not repeat it.",
+      "k": 1,
+      "a": "Finish it in one sitting. Write five sentences on the risk you think is least discussed.",
+      "w": "you want a short orientation before technical material."
+    },
+    {
+      "id": "SAF-03",
+      "t": "aisafety.com",
+      "by": "aisafety.com",
+      "u": "https://aisafety.com/",
+      "f": "guide",
+      "m": 20,
+      "c": "free",
+      "code": 0,
+      "why": "A directory of AI safety organisations, training, events, communities, jobs and funding. It is a hub for finding items, not a source of facts about them. Open each listed item's own page before you use it. The counts on the page change from day to day.",
+      "k": 1,
+      "a": "Filter for training and communities. Pick one item from each list and note its date and cost.",
+      "w": "you need to find a course, event or group, not a claim about the field."
+    },
+    {
+      "id": "SAF-04",
+      "t": "Technical AI Safety Course, Córdoba",
+      "by": "BAISH, listed on Safety Talent",
+      "u": "https://safetytalent.org/org/baish/apply/technical-ai-safety-course-cordoba",
+      "f": "course",
+      "m": 1800,
+      "c": "free",
+      "code": 0,
+      "l": "es",
+      "why": "A free Spanish course, about 30 hours, built on BlueDot's curriculum. It has asynchronous material and six weekly in-person classes at SANTEX in Córdoba. The page names ML researchers, software engineers, mathematicians and physicists as its audience, and says it has a limited number of places. It gives a deadline of Tuesday 27 October at 23:59 (no year is given) and says the start date is to be confirmed. The BAISH hub says 'Not open yet' for this course, so the date is unconfirmed.",
+      "k": 3,
+      "a": "Note the closing date and the eligibility lines. Then read the Part 1 reading list, which needs no course.",
+      "w": "you read Spanish and want a course with in-person classes in Córdoba."
+    },
+    {
+      "id": "SAF-05",
+      "t": "BAISH: Buenos Aires hub for AI safety",
+      "by": "BAISH",
+      "u": "https://www.baish.com.ar/en",
+      "f": "community",
+      "m": 15,
+      "c": "free",
+      "code": 0,
+      "why": "An in-person hub in Buenos Aires, founded in 2024. It lists a technical course, a five-week technical project and a six-week governance course; the hub marks the governance course as not open. The AISAR Fellowship lists USD 700 a month for 20 hours a week or USD 1,400 a month for 40 hours a week. Its second cohort starts in October 2026, and Coefficient Giving funds it. Check the hub for current status.",
+      "k": 1,
+      "a": "List the programmes and their status on the day you read the page. Note which ones need the technical course first.",
+      "w": "you want to know which in-person AI safety groups exist in Latin America."
+    },
+    {
+      "id": "SAF-06",
+      "t": "NIST AI Risk Management Framework 1.0",
+      "by": "US National Institute of Standards and Technology",
+      "u": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "f": "report",
+      "m": 240,
+      "c": "free",
+      "code": 0,
+      "why": "A voluntary framework for managing AI risk, version 1.0, published 26 January 2023. Its four functions are GOVERN, MAP, MEASURE and MANAGE. The page shows the four names only in an image, so read the framework itself for the exact wording.",
+      "k": 2,
+      "a": "Pick one AI feature. Write one line per function: what it would ask you to do.",
+      "w": "you assess an AI feature and need a shared structure for its risks."
+    },
+    {
+      "id": "SAF-07",
+      "t": "NIST AI 600-1: Generative AI Profile",
+      "by": "US National Institute of Standards and Technology",
+      "u": "https://doi.org/10.6028/NIST.AI.600-1",
+      "f": "report",
+      "m": 120,
+      "c": "free",
+      "code": 0,
+      "why": "The companion profile to the framework for generative AI. It lists risks that are new or more serious with generative models, and suggests actions for each. It is a list to check against, not a test.",
+      "k": 2,
+      "a": "Match two risks from the profile to your feature's assessment from SAF-06.",
+      "w": "your feature uses a language model or another generative model."
+    },
+    {
+      "id": "SAF-08",
+      "t": "UK AISI alignment evaluation case study",
+      "by": "UK AI Security Institute",
+      "u": "https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study",
+      "f": "report",
+      "m": 30,
+      "c": "free",
+      "code": 0,
+      "why": "Published 26 November 2025. The institute tested four frontier models in a lab setting for research sabotage and found no confirmed sabotage. The page says the models could tell evaluation from deployment, so the null result may partly reflect that. The page names two of the models: Opus 4.5 Preview and Sonnet 4.5.",
+      "k": 2,
+      "a": "Write the two caveats in your own words. Then say which test would show whether they matter for your feature.",
+      "w": "you want an example of an evaluation that can mislead."
+    },
+    {
+      "id": "SAF-09",
+      "src": "preprint",
+      "t": "Auditing Games for Sandbagging",
+      "by": "arXiv preprint, December 2025",
+      "u": "https://arxiv.org/abs/2512.07810",
+      "f": "report",
+      "m": 40,
+      "c": "free",
+      "code": 0,
+      "why": "Submitted 8 December 2025. Five red-team models were fine-tuned to underperform under a condition, which makes the testbed a proxy. The authors found black-box auditing methods could be defeated by imitation of a weaker model. The work is about ten months old, so read the limits section before you cite it.",
+      "k": 3,
+      "a": "Write one test that would catch a model imitating a weaker one. Name what it would still miss.",
+      "w": "you design or read evaluations and need to know where black-box testing breaks."
+    },
+    {
+      "id": "SAF-10",
+      "t": "International AI Safety Report 2026",
+      "by": "Multi-author report, Yoshua Bengio listed first",
+      "u": "https://arxiv.org/pdf/2602.21012",
+      "f": "report",
+      "m": 240,
+      "c": "free",
+      "code": 0,
+      "why": "Submitted 24 February 2026, with about 90 authors. It is a government-commissioned synthesis of evidence. It says current safeguards can reduce failure rates, but not to the level many high-stakes settings need. It says evaluations may miss dangerous capabilities when models can tell tests from deployment. Its statements are qualitative, with no measured rates. Cite the PDF.",
+      "k": 2,
+      "a": "Read the summary and the evaluations section. Write one claim the report makes that you could test on a feature.",
+      "w": "you need a sourced view of what the field says about evaluations and safeguards."
+    },
+    {
+      "id": "SAF-11",
+      "t": "AI Safety Index, Summer 2026",
+      "by": "Future of Life Institute",
+      "u": "https://futureoflife.org/ai-safety-index-summer-2026/",
+      "f": "report",
+      "m": 30,
+      "c": "free",
+      "code": 0,
+      "why": "Published July 2026. Expert graders scored nine AI developers mostly on public information, not audits. Anthropic scored highest at C+ (2.66); OpenAI scored C (2.28) and Google DeepMind C (2.01). Existential safety was the weakest of six domains, and in that domain no company scored above C-. The report says Anthropic leads five of six domains. Its Risk Assessment row shows C+ for three companies, so check the PDF. Evidence cutoff 3 June 2026.",
+      "k": 1,
+      "a": "Pick one domain. Write what evidence a company would need to show to earn a higher grade in it.",
+      "w": "you want to see how safety practice is graded across companies, and what that grading can and cannot show."
+    },
+    {
+      "id": "SAF-12",
+      "src": "vendor",
+      "t": "Anthropic Responsible Scaling Policy (version 3.4)",
+      "by": "Anthropic",
+      "u": "https://www.anthropic.com/responsible-scaling-policy",
+      "f": "guide",
+      "m": 45,
+      "c": "free",
+      "code": 0,
+      "why": "An example of how one developer writes capability thresholds and safeguards. Version 3.4 took effect on 8 July 2026. The page's last-updated date, 14 August 2026, refers to a risk report. The ASL terms appear in older material, so check the level names in v3.4 itself. Read it as an example of how a team writes thresholds, not as proof that they work.",
+      "k": 2,
+      "a": "Pick one threshold. Write what would trigger it, who decides, and what the team must do next.",
+      "w": "you write or review a release gate and want a real example of thresholds."
+    },
+    {
+      "id": "SAF-13",
+      "t": "EU AI Office: general-purpose AI enforcement",
+      "by": "European Commission",
+      "u": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
+      "f": "guide",
+      "m": 20,
+      "c": "free",
+      "code": 0,
+      "why": "Secondary reports say the AI Office can ask providers to restrict, withdraw or recall a general-purpose AI model from 2 August 2026. Those reports give a later deadline for models placed on the market before 2 August 2025. The Commission's AI Office page, checked on 14 October 2026, gives no dates, recall power or fine amount. Check the Act text (Articles 93, 101, 111 and 113) before relying on any date.",
+      "k": 2,
+      "a": "Find the rule text for each date. Write each date with the source that states it.",
+      "w": "you need to know which EU rules apply to a model you use or build, and when."
+    },
+    {
+      "id": "SAF-14",
+      "t": "Inspect: an open-source framework for evaluations",
+      "by": "UK AI Security Institute and Meridian Labs",
+      "u": "https://inspect.aisi.org.uk/",
+      "f": "tool",
+      "m": 180,
+      "c": "free",
+      "code": 1,
+      "why": "An open-source Python framework for writing and running evaluations. Install it with pip install inspect-ai. It includes over 200 prebuilt evaluations. The tutorial needs a little Python and an API key for a model provider. Ask an engineer to set the key up with you, and never paste a live key into a shared notebook. No-code option: skip the install and read a prebuilt example log, then write one line on what its score means. Do not set up a key for this option.",
+      "k": 2,
+      "a": "Run one prebuilt evaluation on a test model, or read a prebuilt example log. Write one line on what the score means.",
+      "w": "you are ready to run an evaluation yourself and want the standard tool."
+    },
+    {
+      "id": "SAF-15",
+      "src": "preprint",
+      "t": "The 2026 Singapore Consensus on Global AI Safety Research Priorities",
+      "by": "Consensus authors, arXiv, July 2026",
+      "u": "https://arxiv.org/pdf/2608.14611",
+      "f": "report",
+      "m": 45,
+      "c": "free",
+      "code": 0,
+      "why": "A statement of research priorities from July 2026. It says evaluation awareness has confounded the validity of some existing tests. Read it for the list of priorities and for its wording on evaluation awareness, which is the claim this card relies on.",
+      "k": 3,
+      "a": "Write what evaluation awareness would mean for the test set you wrote in week 5.",
+      "w": "you want a current view of research priorities, with the evaluation-awareness caveat stated plainly."
+    },
+    {
+      "id": "SAF-16",
+      "t": "ISO/IEC 42001: AI management systems",
+      "by": "ISO and IEC",
+      "u": "https://help.iso.org/en/articles/376293-iso-iec-42001-ai-management-systems-for-ethical-and-responsible-ai",
+      "f": "guide",
+      "m": 15,
+      "c": "free",
+      "code": 0,
+      "why": "The international standard for managing AI inside an organisation. The ISO help page explains what it covers and how it links to other management standards. The full standard is sold by ISO.",
+      "k": 2,
+      "a": "Read the page, then list the main clauses it covers. Pick one and write what evidence an auditor would ask for.",
+      "w": "you want to know what an AI management system is and what it requires."
+    },
+    {
+      "id": "SAF-17",
+      "t": "Article 93: powers to request measures",
+      "by": "EU AI Act, reading copy",
+      "u": "https://artificialintelligenceact.eu/article/93/",
+      "f": "rule text",
+      "m": 10,
+      "c": "free",
+      "code": 0,
+      "why": "The Commission's powers to request measures from providers of general-purpose AI models. Checked on EUR-Lex, 16 October 2026. Article 93(1) names three measures.",
+      "k": 3,
+      "a": "Read Article 93(1) and list the three measures in your own words. Check each one against the rule text on EUR-Lex.",
+      "w": "you want the exact powers in the rule text, not a secondary summary."
+    },
+    {
+      "id": "SAF-18",
+      "t": "Article 101: fines for general-purpose AI providers",
+      "by": "EU AI Act, reading copy",
+      "u": "https://artificialintelligenceact.eu/article/101/",
+      "f": "rule text",
+      "m": 10,
+      "c": "free",
+      "code": 0,
+      "why": "The fines the Commission can impose on providers of general-purpose AI models. Checked on EUR-Lex, 16 October 2026: the cap is the higher of 3% of worldwide annual turnover or EUR 15 million. Confirm on EUR-Lex.",
+      "k": 3,
+      "a": "Find the fine cap in Article 101(1) and write down its basis and paragraph number. Then check it on EUR-Lex.",
+      "w": "you need the fine ceiling and the date it applies from."
+    },
+    {
+      "id": "SAF-19",
+      "t": "Articles 111 and 113: when the rules apply",
+      "by": "EU AI Act, reading copy",
+      "u": "https://artificialintelligenceact.eu/article/113/",
+      "f": "rule text",
+      "m": 15,
+      "c": "free",
+      "code": 0,
+      "why": "Article 111 sets transition rules, and Article 113 sets the application dates. Checked on EUR-Lex, 16 October 2026. Article 113(b) excepts Article 101 from the 2 August 2025 date, so it applies from 2 August 2026. Confirm on EUR-Lex.",
+      "k": 3,
+      "a": "Make a dated list of each obligation, its start date and its article. Mark any date you could not confirm on EUR-Lex.",
+      "w": "you need the dates and the transition rules for models placed on the market before 2 August 2025."
+    },
+    {
+      "id": "SAF-20",
+      "t": "Moffatt v. Air Canada, 2024 BCCRT 149",
+      "by": "Civil Resolution Tribunal, British Columbia",
+      "u": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do",
+      "f": "report",
+      "m": 30,
+      "c": "free",
+      "code": 0,
+      "why": "A tribunal decision on an airline chatbot that gave a customer wrong fare advice. The decision is dated 14 February 2024. It says the airline is responsible for all the information on its website. It orders $812.02 in total: $650.88 damages, $36.14 interest and $125 fees. Secondary write-ups give other figures, so check amounts on this page.",
+      "k": 2,
+      "a": "Build a timeline with a row for each date, from the chatbot's answer to the decision. Then write a decision log that names who owned the chatbot's answers and who was told.",
+      "w": "you run a drill on one AI failure that reached users, and you need a real case with a timeline and a decision log."
+    },
+    {
+      "id": "SAF-21",
+      "src": "vendor",
+      "t": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
+      "by": "Anthropic",
+      "u": "https://assets.anthropic.com/m/ec212e6566a0d47/original/Disrupting-the-first-reported-AI-orchestrated-cyber-espionage-campaign.pdf",
+      "f": "report",
+      "m": 45,
+      "c": "free",
+      "code": 0,
+      "why": "Anthropic's November 2025 report on a campaign that ran intrusion steps through Claude sub-agents. The attackers split the work into small tasks, each looking legitimate on its own, and said they were doing defensive testing. The report says Claude overstated findings and sometimes made up data. It names about 30 targets and a handful of validated intrusions, with no count of banned accounts or notified organisations.",
+      "k": 3,
+      "a": "Break the attack into stages and mark the stage where one control would stop it. Then write one test that sends the same split-task pattern and checks what the feature does.",
+      "w": "you need a real misuse route through split tasks and a false claim of purpose to write a test from."
+    },
+    {
+      "id": "SAF-22",
+      "t": "PECB ISO/IEC 42001 Lead Implementer course",
+      "by": "PECB",
+      "u": "https://www.pecb.com/en/education-and-certification-for-individuals/iso-iec-42001-lead-implementer",
+      "f": "course",
+      "m": 2400,
+      "c": "paid",
+      "code": 0,
+      "why": "A five-day PECB course that ends with the certification exam on day five. The page says the exam and certification fees are included in the course price. A candidate who fails may retake the exam once for free within 12 months. It gives no price, no exam length and no validity period, so check those on the page before you book.",
+      "k": 3,
+      "a": "Read the agenda on the page. Write which of the four training days would cover your own AI system, and what you would need for the exam.",
+      "w": "you want a PECB certificate for AI management systems and can pay for a five-day course."
+    },
+    {
+      "id": "SAF-23",
+      "src": "preprint",
+      "t": "Chain of thought monitoring can fail even when the chain of thought is necessary",
+      "by": "Bürger, Komorowski and colleagues (EPFL, University of Basel, HSLU)",
+      "u": "https://arxiv.org/abs/2610.18105",
+      "f": "paper",
+      "m": 45,
+      "c": "free",
+      "code": 0,
+      "why": "A preprint on whether reading an AI's reasoning trace can catch misbehaviour. The authors say monitoring still fails when the trace is needed for the answer. Their medical-diagnosis task shows patient sex influencing the answer.",
+      "k": 3,
+      "a": "Write the four levels of how necessary a reasoning trace can be, in your own words. Then say which level your AI feature sits at.",
+      "w": "you monitor an AI system by reading its reasoning, and you need to know when that stops working."
+    },
+    {
+      "id": "SAF-24",
+      "src": "preprint",
+      "t": "Monitoring latent reasoning in looped language models",
+      "by": "Olszowiec, Tomaszewska, Żelaszczyk, Byra and Chung (Samsung AI Center, Warsaw)",
+      "u": "https://arxiv.org/abs/2610.18127",
+      "f": "paper",
+      "m": 40,
+      "c": "free",
+      "code": 0,
+      "why": "A preprint with an inspection protocol for looped language models, which reuse one block of layers many times. The authors examine eight models from four families with five lenses. They say the results give insights on safety and efficient use.",
+      "k": 3,
+      "a": "Read the five lenses in the paper. Pick one, and write what it would show you about a model you use.",
+      "w": "you need to judge whether a looped model is safe enough to use, and want a way to inspect it."
+    },
+    {
+      "id": "SAF-25",
+      "src": "preprint",
+      "t": "Efficient Safety Guardrails through Latent Dual-Hypothesis Reasoning",
+      "by": "Islam, Alam and Surdeanu (University of Arizona)",
+      "u": "https://arxiv.org/abs/2610.18304",
+      "f": "paper",
+      "m": 35,
+      "c": "free",
+      "code": 0,
+      "why": "A preprint on a safety guardrail that reasons in a compact latent form and can rebuild a reasoning trace on request. The authors report that it beats its own explicit-reasoning teacher in most tests, and runs 19.4 times faster at batch size one.",
+      "k": 3,
+      "a": "Write the safety question the guardrail must answer for your own product. Then list the test you would need before you trust it.",
+      "w": "you need a fast safety check on prompts, and want the trade-offs before you use a faster option."
+    }
+  ],
+  "demo": {
+    "say": "Start with the result. A sample coach, seven weeks into Part 1: a test set with named reviewers, one scoring rule, and a first evaluation report. This is what a skeptic sees.",
+    "tour": [
+      [
+        "proof",
+        ""
+      ],
+      [
+        "today",
+        "Monday morning. One focus, the hours planned for the week, and what is due."
+      ],
+      [
+        "path",
+        "The plan. Twelve weeks per part. Each week has one core target, and the rest is optional."
+      ],
+      [
+        "skills",
+        "Eight skills from level 1 to 5. Each level above 1 links to real work."
+      ]
+    ],
+    "coach": {
+      "profile": "Me: product manager for eight years, then an agile coach who ran discovery with customer teams.\nGoal: a Safety Assessor role, or a stepping-stone role next to it, within a year.\nStrengths: discovery, writing requirements, getting customers to talk.\nGaps: I have not run a model evaluation with a test set myself. I have not owned a release gate.\nTime: about five hours a week, weekends and early mornings.",
+      "jobst": "When a team wants its AI feature checked before release, they come to me because the team runs my test set every week.",
+      "little5": "It made me write the expected answers before I ran the model. I also read the limits section of the paper twice.",
+      "little6": "The three things at the top of Today. Outside it, I drafted the evaluation report outline on the train.",
+      "ikigai": {
+        "love": "Finding the one check that stops a bad release, and watching the team run it without me.",
+        "good": "Discovery, writing requirements, getting users to explain what went wrong.",
+        "need": "Teams need AI features checked by someone who stays for the first release.",
+        "paid": "A release gate a team lead runs after I leave, with results a decision owner accepts.",
+        "mid": "An safety lead who sets up checks and then steps back."
+      },
+      "kata": {
+        "target": "By Friday: the test set for the intake feature has forty cases, two reviewers have read the expected answers, and the failure log has ten entries.",
+        "current": "The set has twenty cases. Only I have run it.",
+        "obstacles": "Evenings are short this week.\nI still write expected answers after I see the output.",
+        "step": "Ask an engineer friend for twenty minutes on Thursday to run the set with me.",
+        "expect": "They find at least one expected answer that is wrong.",
+        "log": [
+          {
+            "d": 3,
+            "step": "Wrote the expected answers before running the model",
+            "expect": "Fewer changes later",
+            "result": "Two changes instead of five",
+            "learned": "The expected answers are the requirements"
+          },
+          {
+            "d": 5,
+            "step": "Showed the set to an engineer friend",
+            "expect": "Comments on the cases",
+            "result": "He asked who can see the test data",
+            "learned": "Ask about access first next time"
+          },
+          {
+            "d": 6,
+            "step": "Logged every wrong answer for a week",
+            "expect": "About five",
+            "result": "Eleven, most with missing context",
+            "learned": "Context is the first thing to check"
+          }
+        ]
+      },
+      "levels": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "base": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "snap4": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ledger": [
+        {
+          "title": "Test set for intake: twenty cases with expected answers",
+          "url": "https://example.com/demo/safety-test-set",
+          "used": "An engineer friend runs it before each change",
+          "rv": "Mira",
+          "comp": "C1",
+          "wk": 4,
+          "part": "1"
+        },
+        {
+          "title": "Intake feature: scoring rule and a two-model comparison",
+          "url": "https://example.com/demo/safety-scoring",
+          "used": "",
+          "rv": "Tomas",
+          "comp": "C2",
+          "wk": 6,
+          "part": "1"
+        },
+        {
+          "title": "Draft evaluation report, two pages",
+          "url": "",
+          "used": "",
+          "rv": "",
+          "comp": "C6",
+          "wk": 7,
+          "part": "1"
+        }
+      ],
+      "users": [
+        {
+          "who": "Ines",
+          "build": "Intake test set",
+          "did": "Ran it before the sprint review",
+          "hit": "Showed two cases with wrong expected answers",
+          "again": "Yes, before each change",
+          "before": "Testing by feel",
+          "wk": 4
+        },
+        {
+          "who": "Ben",
+          "build": "Intake feature",
+          "did": "Asked it about open tickets",
+          "hit": "Answers with sources",
+          "again": "",
+          "before": "",
+          "wk": 5
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "Product manager",
+          "name": "Mira",
+          "last": "Test set for intake",
+          "wk": 4
+        },
+        {
+          "role": "Team lead who owns a feature",
+          "name": "Tomas",
+          "last": "Scoring rule",
+          "wk": 6
+        },
+        {
+          "role": "Security or privacy person",
+          "name": "Ravi",
+          "last": "Intake feature",
+          "wk": 6
+        }
+      ],
+      "convos": [
+        [
+          "Lena",
+          "Someone who runs evaluations",
+          2,
+          0,
+          "A score without its cases is a claim, not evidence."
+        ],
+        [
+          "Marco",
+          "Team lead who owns an AI feature",
+          3,
+          0,
+          "A feature needs an owner before it needs a test."
+        ],
+        [
+          "Nadia",
+          "A former agile coach in a new role",
+          4,
+          0,
+          "Ask who is affected before you ask what the test should measure."
+        ],
+        [
+          "Felix",
+          "Engineer who deploys software",
+          5,
+          1,
+          "Put the test in the pipeline before you widen the cases."
+        ],
+        [
+          "Greta",
+          "Security or privacy person",
+          6,
+          0,
+          "Ask what happens after the failure, not only before it."
+        ],
+        [
+          "Julia",
+          "Product manager",
+          7,
+          1,
+          "Write the evaluation report for the person who decides, not for the team."
+        ]
+      ],
+      "outcomes": [
+        {
+          "text": "Know which intake answers are wrong before a customer sees them",
+          "who": "Mira",
+          "imp": "5",
+          "sat": "2"
+        },
+        {
+          "text": "Know what a test run costs in time and tokens before we promise it",
+          "who": "Julia",
+          "imp": "4",
+          "sat": "1"
+        },
+        {
+          "text": "Keep the release gate from becoming a checklist nobody reads",
+          "who": "Tomas",
+          "imp": "4",
+          "sat": "3"
+        }
+      ],
+      "li": [
+        {
+          "wk": 2,
+          "post": "What a test set has to answer before anyone runs a model",
+          "lang": "EN",
+          "imp": "380",
+          "target": "",
+          "convos": "1"
+        },
+        {
+          "wk": 5,
+          "post": "Twenty expected answers before the first run",
+          "lang": "EN",
+          "imp": "520",
+          "target": "",
+          "convos": "2"
+        }
+      ],
+      "teams": [
+        {
+          "name": "Support team",
+          "who": "Ines",
+          "how": "Weekly intake review with the test set",
+          "stage": "Talking",
+          "part": "1",
+          "agreed": "",
+          "owner": "",
+          "handover": "",
+          "gone": "",
+          "closed": "",
+          "run30": ""
+        }
+      ],
+      "wo": [
+        {
+          "what": "Ines ran the intake test set without me",
+          "kind": "Someone using it without me",
+          "who": "Ines",
+          "wk": 6,
+          "link": ""
+        }
+      ],
+      "certs": [
+        {
+          "name": "Sample safety certificate",
+          "status": "Studying",
+          "exam": "2026-11-08",
+          "passed": "",
+          "link": "",
+          "comp": "C2",
+          "show": "Yes"
+        },
+        {
+          "name": "Sample data literacy certificate",
+          "status": "Passed",
+          "exam": "2026-10-20",
+          "passed": "2026-10-20",
+          "link": "",
+          "comp": "C3",
+          "show": "Yes"
+        }
+      ],
+      "piece": {
+        "what": "The intake test set and its evaluation report",
+        "judge": "Mira",
+        "pass": "It names the cases, the expected answers, the scoring rule and the limits on two pages",
+        "plain": "It says what the feature gets wrong, and how we know."
+      },
+      "scans": [
+        {
+          "A": 3,
+          "D": 4,
+          "K": 2,
+          "B": 1,
+          "R": 2
+        },
+        {
+          "A": 4,
+          "D": 4,
+          "K": 3,
+          "B": 2,
+          "R": 2
+        }
+      ]
+    },
+    "coaches": [
+      {
+        "id": "demo:noor",
+        "on": true,
+        "name": "Noor",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 6,
+        "stuck": "",
+        "start": "Product manager for six years. I had shipped features but never checked one for safety before release.",
+        "notes": {
+          "1": "Ask who owns the test data before you open it.",
+          "2": "Write the expected answers before you build the first test.",
+          "3": "Write the limits section for the person who signs the release. Someone will ask about it."
+        },
+        "asks": [
+          {
+            "id": "demo:noor-a1",
+            "kind": "review",
+            "text": "Read my test set's expected answers as a skeptic would",
+            "to": "",
+            "w": "",
+            "at": 1790899200000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:felipe",
+            "a": "demo:felipe-a1",
+            "at": 1791504000000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fnoor-1",
+            "t": "thread",
+            "sp": "w0",
+            "ti": "Week 0 in two evenings",
+            "tx": "I split the set-up into two evenings: the accounts first, then one real feature's documents.",
+            "to": "",
+            "at": 1788307200000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fnoor-2",
+            "t": "reply",
+            "sp": "w8",
+            "ti": "",
+            "tx": "Writing the expected answers before the first run taught me more than any course.",
+            "to": "demo:elena|Felena-2",
+            "at": 1794355200000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fnoor-3",
+            "t": "thread",
+            "sp": "w12",
+            "ti": "The piece I put forward in week 12",
+            "tx": "The test set. Two reviewers use it before every change, and that was the result, not the slides.",
+            "to": "",
+            "at": 1796342400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fnoor-4",
+            "t": "thread",
+            "sp": "w24",
+            "ti": "Part 2 close-out: the gate",
+            "tx": "Once the release gate stopped a release, the team kept it. That was the moment I believed it.",
+            "to": "",
+            "at": 1803859200000,
+            "ed": 0,
+            "ans": false
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      },
+      {
+        "id": "demo:felipe",
+        "on": true,
+        "name": "Felipe",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 4,
+        "users": 3,
+        "revs": 4,
+        "stuck": "",
+        "start": "Customer success lead for six years. I had run rollouts but never built or checked an AI feature.",
+        "notes": {
+          "1": "Get one real user to run the feature in week 4, even if it is rough. Their first question is your next week.",
+          "2": "Learn what a model call costs before you promise a team a check.",
+          "3": "Draw the data flow before the panel. Someone will ask where the data goes."
+        },
+        "asks": [
+          {
+            "id": "demo:felipe-a1",
+            "kind": "run",
+            "text": "Run my intake test set on your own queue for twenty minutes",
+            "to": "",
+            "w": "",
+            "at": 1790812800000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:noor",
+            "a": "demo:noor-a1",
+            "at": 1791158400000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Ffelipe-1",
+            "t": "reply",
+            "sp": "w0",
+            "ti": "",
+            "tx": "Same split here. Getting access took longer than the setup.",
+            "to": "demo:noor|Fnoor-1",
+            "at": 1788393600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Ffelipe-2",
+            "t": "thread",
+            "sp": "w4",
+            "ti": "Who read the test set first?",
+            "tx": "My first user was a support lead who used the test set before her sprint review. Her first question showed me I had missed a decision owner.",
+            "to": "",
+            "at": 1790467200000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Ffelipe-3",
+            "t": "reply",
+            "sp": "w30",
+            "ti": "",
+            "tx": "A monthly slot where the team presents the results, not me. They like being seen.",
+            "to": "demo:elena|Felena-5",
+            "at": 1806624000000,
+            "ed": 0,
+            "ans": false
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part"
+        ]
+      },
+      {
+        "id": "demo:elena",
+        "on": true,
+        "name": "Elena",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 5,
+        "stuck": "",
+        "start": "Delivery lead. I had used AI tools in support but never checked one for a team before a release.",
+        "notes": {
+          "1": "Fix one wrong answer and measure again. Do not fix five at once.",
+          "2": "Let the team change your handover note. If they do, they own it.",
+          "3": "Give the reviewers a stage. Put them in the release demo slot."
+        },
+        "asks": [
+          {
+            "id": "demo:elena-a1",
+            "kind": "review",
+            "text": "Read my evaluation report as a security person would",
+            "to": "",
+            "w": "",
+            "at": 1790985600000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:felipe",
+            "a": "demo:felipe-a1",
+            "at": 1797033600000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Felena-2",
+            "t": "thread",
+            "sp": "w8",
+            "ti": "Misuse first, then the cases",
+            "tx": "I wrote the misuse routes before the test set. The routes changed two of my cases.",
+            "to": "",
+            "at": 1794960000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Felena-5",
+            "t": "reply",
+            "sp": "w30",
+            "ti": "",
+            "tx": "A monthly slot where they present, not me. Good for the team, good for me.",
+            "to": "demo:felipe|Ffelipe-3",
+            "at": 1806624000000,
+            "ed": 0,
+            "ans": true
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      }
+    ]
+  }
+}

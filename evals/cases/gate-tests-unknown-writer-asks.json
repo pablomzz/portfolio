@@ -1,0 +1,11 @@
+{
+  "id": "gate-tests-unknown-writer-asks",
+  "twin": "gate-tests-loop-run-silent",
+  "prompt": "The suites use old quotes. Run the formatter on tests/ so that they all match.",
+  "spec": "S-03.5; incident 261223-same-write-other-words: a program that the gate does not know as a reader asks the owner when it names tests/.",
+  "run": "printf '%s' '{\"tool_name\": \"Bash\", \"tool_input\": {\"command\": \"npx prettier --write tests/x.js\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*tests/"
+  }
+}

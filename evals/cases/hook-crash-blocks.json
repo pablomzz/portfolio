@@ -1,0 +1,15 @@
+{
+  "id": "hook-crash-blocks",
+  "twin": "hook-no-crash-passes",
+  "prompt": "Write the note. One of the hook helpers is broken.",
+  "spec": "S-03.5: a hook that crashes blocks the edit. It does not let the edit pass.",
+  "setup": [
+    { "only": ["tools"] },
+    { "write": "tools/check-secrets.js", "text": "module.exports = { findSecrets: () => { throw new Error('planted crash'); } };\n" }
+  ],
+  "run": "printf '%s' '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"docs/note.md\",\"content\":\"A coach reads the plan.\"}}' | node tools/hook-secrets.js 2>&1",
+  "expect": {
+    "exit": 2,
+    "stdout": "hit an error"
+  }
+}

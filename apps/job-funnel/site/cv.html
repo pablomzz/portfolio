@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Funnel CV</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=optional" rel="stylesheet">
+<link rel="stylesheet" href="cv.css">
+</head>
+<body class="t-cv">
+<header class="top">
+  <p class="lab">What you bring</p>
+  <h1>Your CV</h1>
+  <span class="sub">All that you have done, kept once. A version of it for each job.</span>
+  <nav class="tabs" aria-label="Views">
+    <a href="#import" data-tab="import">Import</a>
+    <a href="#experience" data-tab="experience">My experience</a>
+    <a href="#tailor" data-tab="tailor">Tailor</a>
+    <a href="#review" data-tab="review">Review</a>
+    <a href="#gaps" data-tab="gaps">Market gaps</a>
+    <a href="#applications" data-tab="applications">Screening answers</a>
+  </nav>
+  <div class="target">
+    <button id="pvBtn" class="pvbtn" aria-pressed="true" aria-controls="pvPane">Hide preview</button>
+    <button id="undoBtn" hidden></button>
+    <label for="targetSel">Resume for</label>
+    <select id="targetSel" aria-label="Resume for" style="width:auto;max-width:260px"></select>
+    <span class="save" id="saveChip" role="status">Loading</span>
+  </div>
+</header>
+<div class="demobar" id="demoBar" hidden role="status"><span class="demotag">Example mode</span><span>Everything here belongs to <b>Jordan Ellis</b>, a made-up person. Nothing you change is kept as yours.</span><button data-demo="clear">Clear the example and start mine</button></div>
+<main>
+  <div class="panel" id="left" role="region" aria-label="Editor"></div>
+  <div class="panel preview" id="pvPane" role="region" aria-label="Resume preview">
+    <div class="card">
+      <div class="pvhead"><h2>Resume <span id="previewFor"></span></h2><button class="pvbtn ghost2" data-pv="hide">Hide preview</button></div>
+      <div class="checks" id="checks"></div>
+      <div class="row">
+        <button class="primary" data-x="pdf" id="btnPdf">Download PDF</button>
+        <button data-x="docx" id="btnDocx">Download Word</button>
+        <button data-x="copy" id="btnCopy">Copy text</button>
+        <label class="row" style="margin-left:auto;gap:5px;font-size:13px;color:var(--muted)">Language <select id="langSel" style="width:auto"><option value="en">English</option><option value="es">Español</option></select></label>
+        <label class="row" style="gap:5px;font-size:13px;color:var(--muted)">Paper <select id="paperSel" style="width:auto"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+      </div>
+      <details class="adv"><summary>Advanced views</summary><div class="row">
+        <label class="row" style="gap:5px;font-size:13px;color:var(--muted)"><input type="checkbox" id="plainTog"> Show what a parser reads</label>
+        <label class="row" style="gap:5px;font-size:13px;color:var(--muted)" title="A first pass goes to titles, companies, dates, education and the top of each role. The rest is read only if those earn it."><input type="checkbox" id="skimTog"> Dim what a first read skips</label>
+      </div></details>
+      <div class="paperwrap" id="paperwrap"></div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" hidden role="status"></div>
+<nav class="viewtog" aria-label="Switch between your details and the finished resume"><button data-view="edit" aria-pressed="true">Fill in details</button><button data-view="resume" aria-pressed="false">See my resume</button></nav>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="cv.js"></script>
+</body>
+</html>

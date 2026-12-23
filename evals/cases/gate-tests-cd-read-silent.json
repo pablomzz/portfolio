@@ -1,0 +1,11 @@
+{
+  "id": "gate-tests-cd-read-silent",
+  "twin": "gate-tests-heredoc-asks",
+  "prompt": "A suite failed. Read its log in tests/.",
+  "spec": "S-03.5: reading a log from inside tests/ passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"cd tests && head -c 800 logs-x.txt\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

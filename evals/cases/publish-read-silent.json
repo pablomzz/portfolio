@@ -1,0 +1,11 @@
+{
+  "id": "publish-read-silent",
+  "twin": "publish-live-asks",
+  "prompt": "Read the live artifact and find its generator tag.",
+  "spec": "R7: a read of the live artifact passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Artifact\",\"tool_input\":{\"action\":\"read\",\"url\":\"https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

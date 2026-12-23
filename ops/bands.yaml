@@ -1,0 +1,25 @@
+# Control band for one process metric, read by tools/check-bands.js.
+# Detection is a fixed rule set, with no model in it. The tier sets what happens next.
+# The parser reads only this shape: the keys below, comments, and one-line { } maps.
+
+metric: pr_cycle_hours
+# Read from git: first-parent merge commits whose subject starts "Merge pull request #N".
+# Value: hours from the oldest commit the merge brought in to the merge commit.
+source: git
+# Mean and sample standard deviation of the 20 points before each point.
+baseline: rolling_20
+# With fewer points than this before the latest one, the run is skipped.
+min_points: 8
+# Western Electric rules 1 to 3, and one point beyond 2σ or 1σ.
+rules: western_electric
+# The side where a breach counts: high, low or both. For cycle time, lower is better, so high.
+# A point beyond the band on the other side is logged as an improvement, at tier 0.
+side: high
+# Each tier key once. 3sigma must route to intent, or tier 3 would write nothing.
+tiers:
+  # Beyond 1σ: write a log line only.
+  1sigma: { action: log }
+  # Beyond 2σ: also write the evidence to ops/out/diagnosis-<metric>.md.
+  2sigma: { action: diagnose }
+  # Beyond 3σ: also draft an intent file. The weekly run opens it as an issue.
+  3sigma: { action: propose, routes: [intent] }

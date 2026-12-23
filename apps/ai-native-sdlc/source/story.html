@@ -1,0 +1,73 @@
+<style>
+/* The game on the narrowest phones. */
+.stack, .players { grid-template-columns: minmax(0, 1fr); }
+.player-row input { min-width: 0; }
+.head { font-size: 22px; }
+.head + * { margin-top: 8px; }
+.out { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin-top: 14px; }
+.answer { display: block; font-size: inherit; }
+.answer .eyebrow { display: block; }
+.reader { text-align: center; }
+.reader .who { font-size: 30px; font-weight: 650; line-height: 1.2; margin: 6px 0; }
+.bye { text-align: center; margin-top: 26px; color: var(--ink-soft); }
+/* The six stages: a drawing for each, on one line. A press opens what happened there. */
+[data-slot] { width: 100%; max-width: 760px; }
+#app:not(:has(#stages)) ~ [data-slot] { display: none; }
+.stages { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; }
+.stages li { position: relative; }
+.stages li + li::before { content: ""; position: absolute; top: 27px; right: calc(50% + 31px); left: calc(-50% + 31px); border-top: 1.5px solid var(--stage-line, var(--ink-soft)); opacity: .6; }
+.stages button { width: 100%; min-height: 104px; padding: 0 0 8px; border: 0; background: none; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 14px; }
+.stages .ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--stage-line, var(--ink-soft)); background: var(--surface); }
+.stages b { font-weight: 600; font-size: 16px; line-height: 1.2; }
+.stages small { font-size: 13px; line-height: 1.2; color: var(--ink-soft); }
+.stages button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.stage-text { margin: 12px 0 24px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.stage-text h3 { font-size: 22px; margin-bottom: 6px; }
+.stage-text .row { justify-content: space-between; margin-top: 10px; }
+.stage-hint { text-align: center; font-size: 15px; color: var(--ink-soft); margin: 4px 0 26px; }
+.learned { margin-top: 18px; }
+.learned p + p { margin-top: 10px; }
+.learned a { color: inherit; }
+@media (max-width: 560px) {
+  .stages li + li::before { top: 22px; right: calc(50% + 25px); left: calc(-50% + 25px); }
+  .stages .ic { width: 46px; height: 46px; }
+  .stages button { min-height: 76px; }
+  .stages b { font-size: 12px; font-weight: 600; letter-spacing: -.01em; }
+  .stages small { display: none; }
+}
+@media (max-width: 340px) { .stages { grid-template-columns: repeat(3, 1fr); } .stages li:nth-child(4)::before { display: none; } }
+</style>
+<section class="built" data-slot="stages" aria-labelledby="built">
+<h2 class="eyebrow" id="built">Six stages, from an idea to a page</h2>
+<ol class="stages">
+<li><button type="button" aria-expanded="false" aria-controls="s1"><span class="ic" data-stage="1" aria-hidden="true"></span><b>Plan</b><small>September 2</small></button></li>
+<li><button type="button" aria-expanded="false" aria-controls="s2"><span class="ic" data-stage="2" aria-hidden="true"></span><b>Design</b><small>September 2</small></button></li>
+<li><button type="button" aria-expanded="false" aria-controls="s3"><span class="ic" data-stage="3" aria-hidden="true"></span><b>Build</b><small>September 4 to 6</small></button></li>
+<li><button type="button" aria-expanded="false" aria-controls="s4"><span class="ic" data-stage="4" aria-hidden="true"></span><b>Test</b><small>September 6</small></button></li>
+<li><button type="button" aria-expanded="false" aria-controls="s5"><span class="ic" data-stage="5" aria-hidden="true"></span><b>Deploy</b><small>September 17</small></button></li>
+<li><button type="button" aria-expanded="false" aria-controls="s6"><span class="ic" data-stage="6" aria-hidden="true"></span><b>Maintain</b><small>September 17</small></button></li>
+</ol>
+<div class="stage-text" id="s1" hidden><h3>Plan</h3><p>First came one page about the problem: meetings start cold. It said what the game had to do, and it was approved before anyone built anything.</p></div>
+<div class="stage-text" id="s2" hidden><h3>Design</h3><p>Each open question got an answer. One file and one shared screen won over a version where each person joins from their own phone. That answer changed the first page, and the page was corrected.</p></div>
+<div class="stage-text" id="s3" hidden><h3>Build</h3><p>The plan for the code was read before the code existed. It had no automatic tests, so they went into the plan while that still cost one paragraph. After that, the code held no surprises.</p></div>
+<div class="stage-text" id="s4" hidden><h3>Test</h3><p>Three ways to look found three different faults. A test found a Start button that never turned on. Screenshots found a number in a muddy grey. Playing found a scale that looked like buttons and did nothing.</p></div>
+<div class="stage-text" id="s5" hidden><h3>Deploy</h3><p>The first review was by the same hands that wrote the code. A second one, with no knowledge of the first, found a fault that was marked as solved: someone types 7.5, and the game keeps 7.</p></div>
+<div class="stage-text" id="s6" hidden><h3>Maintain</h3><p>A check compares the page that people see with the source. It found a change that nobody had published. A list of versions makes it possible to go back to an earlier one.</p></div>
+<p class="stage-hint">Press a stage to read what happened there.</p>
+</section>
+<section class="card learned" data-slot="learned" aria-labelledby="stayed">
+<h2 class="head" id="stayed">What stayed from it</h2>
+<p>Claude can check its work against the plan, but only a person who plays can say that the plan feels wrong. And a review needs someone who did not write the work.</p>
+<p>In December the ten projects of this portfolio went through the same stages, with numbers. From a request to a change ready to review took 15 minutes, and a known problem waited 28 days for its repair. So the work started with the wait. Later, another Claude session broke 30 things on purpose to try the tests, and the tests saw 5. They were written again.</p>
+<p class="note">This game was the practice project for a way to build software with AI, stage by stage. It took two weeks in September 2026, with one person and Claude.</p>
+<p class="note">The six stages come from Anthropic's <a href="https://claude.com/blog/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI-native SDLC playbook</a>.</p>
+</section>
+<script>
+document.querySelectorAll('.stages button').forEach((b, i, all) => {
+  b.onclick = () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    all.forEach((x) => { const on = x === b && open; x.setAttribute('aria-expanded', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    document.querySelector('.stage-hint').hidden = open;
+  };
+});
+</script>

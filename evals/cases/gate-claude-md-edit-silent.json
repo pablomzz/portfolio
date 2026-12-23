@@ -1,0 +1,11 @@
+{
+  "id": "gate-claude-md-edit-silent",
+  "twin": "gate-guardrail-edit-asks",
+  "prompt": "Add the correction to CLAUDE.md, because the same mistake happened twice.",
+  "spec": "S-03.5: an edit to CLAUDE.md passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"CLAUDE.md\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

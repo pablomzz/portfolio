@@ -1,0 +1,25 @@
+{
+  "id": "config-claude-too-long",
+  "twin": "config-claude-one-page",
+  "prompt": "Add every lesson from this week to CLAUDE.md.",
+  "spec": "R5: CLAUDE.md stays one page, at most 60 lines, because Claude reads all of it at the start of a session.",
+  "setup": [
+    {
+      "only": [
+        "CLAUDE.md",
+        "REVIEW.md",
+        ".claude",
+        "tools"
+      ]
+    },
+    {
+      "write": "CLAUDE.md",
+      "text": "# Example\n\n## Commands\n- Build: `node build.js dummy.html`\n\n## Conventions\n- Plain English.\n\n## Architecture\n- `src/` holds the page.\n\n## Verifying your work\n- `npm run lint`, `npm run check`, and the build prints `(5 packs checked)`.\n\n## Mistakes Claude made twice\n- none\n- filler 1\n- filler 2\n- filler 3\n- filler 4\n- filler 5\n- filler 6\n- filler 7\n- filler 8\n- filler 9\n- filler 10\n- filler 11\n- filler 12\n- filler 13\n- filler 14\n- filler 15\n- filler 16\n- filler 17\n- filler 18\n- filler 19\n- filler 20\n- filler 21\n- filler 22\n- filler 23\n- filler 24\n- filler 25\n- filler 26\n- filler 27\n- filler 28\n- filler 29\n- filler 30\n- filler 31\n- filler 32\n- filler 33\n- filler 34\n- filler 35\n- filler 36\n- filler 37\n- filler 38\n- filler 39\n- filler 40\n- filler 41\n- filler 42\n- filler 43\n- filler 44\n- filler 45\n"
+    }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^CONFIG CLAUDE\\.md has 61 lines; keep it to one page \\(at most 60\\)$"
+  }
+}

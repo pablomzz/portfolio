@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friction Hunter · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0 0 .4em;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.1rem}
+em{font-family:'Fraunces',serif;font-style:italic;color:var(--terra)}
+.mono,.pill,label{font-family:'DM Sans',system-ui,sans-serif;font-size:.78rem}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 20px}
+.brand{display:flex;align-items:center;gap:6px;font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;vertical-align:-.08em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.3em;height:.3em;background:#5a3a26;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.tagline{color:var(--muted);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(42,33,28,.06);margin-bottom:18px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--alt);color:var(--muted)}
+.pill.sample{background:var(--honey);color:#2A211C}
+.pill.sev-high{background:var(--terra);color:#fff}.pill.sev-med{background:var(--honey);color:#2A211C}.pill.sev-low{background:var(--sage);color:#fff}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:14px;padding:10px;font:.8rem 'DM Mono',monospace;background:var(--bg);color:var(--text)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.filebtn{font:500 .9rem 'DM Sans',sans-serif;border-radius:99px;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;min-height:44px}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button:hover,.filebtn:hover{border-color:var(--terra)}
+button:focus-visible,.filebtn:focus-within,textarea:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.map{margin-top:12px;padding:14px;border-radius:18px;background:var(--alt);border:1px solid var(--line)}.map h3{font-size:1.05rem;margin:0 0 4px}.map .mg{display:grid;gap:8px;margin:10px 0}@media(min-width:700px){.map .mg{grid-template-columns:repeat(2,1fr)}}.map label{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-family:'DM Sans',system-ui,sans-serif}.map select{padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font:inherit;min-width:0}.warnbox{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--honey);background:#FBF0DA;border-radius:0 16px 16px 0;font-size:.9rem}.warnbox ul{margin:4px 0 0;padding-left:18px}
+.privacy{font-size:.88rem;margin:0 0 10px;padding:8px 12px;border-radius:14px;background:#EEF3EC;border:1px solid #CFDCCD}
+.hc{margin-top:10px}.hc textarea{min-height:60px;margin-top:6px}
+a.dl{display:inline-flex;align-items:center;font:500 .9rem 'DM Sans',sans-serif;border-radius:99px;padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;min-height:44px}
+.msg{margin-top:8px;color:var(--muted);font-size:.9rem}.msg.err{color:var(--terra)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--alt);border-radius:18px;padding:12px}
+.kpi b{display:block;font:700 1.5rem 'Fraunces',serif}
+.kpi span{font-family:'DM Sans',system-ui,sans-serif;font-size:.75rem;color:var(--muted)}
+.hot{border-left:6px solid var(--terra);}
+.hot.med{border-left-color:#885E1D}.hot.low{border-left-color:var(--sage)}
+.hot .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.hot .rank{font:700 1.6rem 'Fraunces',serif;color:var(--terra)}
+.box{background:var(--alt);border-radius:14px;padding:10px 12px;margin-top:10px}
+.box.exp{background:#EEF3EC}
+.charts{display:grid;gap:18px}
+svg text{font-family:'DM Sans',system-ui,sans-serif;fill:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;font-size:.75rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px}
+@media(min-width:800px){.kpis{grid-template-columns:repeat(4,1fr)}.charts{grid-template-columns:1fr 1fr}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}h1{font-size:2.6rem}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>Friction <em>Hunter</em></h1>
+ <p class="say">Find where the work waits.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Drop in your pull-request history and see where work waits, stalls or breaks — with one small experiment to try for each hotspot.</p></details>
+</header>
+<main id="main">
+
+<section class="card" aria-labelledby="inTitle">
+  <h2 id="inTitle">1 · Your PR data</h2>
+  <p class="mono" style="color:var(--muted);margin-top:0">Columns: id, repo, created_at, first_review_at, merged_at, lines_changed, ci_runs, ci_failures, comments · ISO dates · blanks allowed for unreviewed/unmerged PRs · comma or semicolon separated; decimal commas OK</p>
+  <p class="privacy" id="privNote"><b>Private by design.</b> Your data is analysed in this browser and never uploaded. An <code>author</code> column is not needed: if your export has one, it is ignored and never displayed. Results are per repo, never per person.</p>
+  <label for="csv">Paste CSV</label>
+  <textarea id="csv" spellcheck="false" aria-describedby="privNote" placeholder="id,repo,created_at,first_review_at,merged_at,lines_changed,ci_runs,ci_failures,comments"></textarea>
+  <div class="btns">
+    <button class="primary" id="analyze">Find friction</button>
+    <label class="filebtn">Upload CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+    <button id="sample">Load sample data</button>
+    <button id="template">Download CSV template</button>
+    <button id="clear">Clear</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div id="mapping"></div>
+</section>
+
+<div id="results" hidden>
+  <section class="card">
+    <div class="row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2>2 · The big picture</h2><span id="srcPill" class="pill"></span></div>
+    <div class="btns" style="margin:0 0 12px"><a class="dl" id="dlMd" href="#" download="friction-hunter-report.md">Download report (.md)</a></div>
+    <div class="kpis" id="kpis"></div>
+    <div id="dq"></div>
+  </section>
+  <section>
+    <h2 style="margin:6px 4px 12px">3 · Ranked friction hotspots</h2>
+    <div id="hotspots"></div>
+    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-family:Fraunces,serif;font-size:1.1rem">How scores are computed (assumptions)</summary><ul style="font-size:.9rem;color:var(--muted)"><li>Percentiles use linear interpolation; durations are wall-clock hours (no business-hours or weekend adjustment).</li><li>Review wait = first_review_at − created_at; cycle = merged_at − created_at. Unmerged PRs and negative durations are excluded.</li><li>Raw scores are uncapped heuristic weightings (e.g. review: p50/24h·60 + p85/72h·40), not statistical tests; hotspots are ranked by them. Severity: high ≥60, medium ≥30 raw. The badge shows <b>relative friction</b>: the worst hotspot in this dataset = 100, others scaled to it, so it compares hotspots within one dataset, not across teams.</li><li>"Merged after ≥1 red run" counts PRs whose CI failed at least once. Without same-commit re-run data, real failures and flaky tests can't be told apart.</li><li>Size buckets: ≤200 lines "small", 201–400 not compared, &gt;400 "oversized".</li><li>Any <code>author</code> column is ignored and never shown.</li><li>"Oversized" = &gt;400 changed lines; comparison vs ≤200 lines is correlational — big PRs may also be harder work.</li><li>"Slowest repo" needs ≥10 PRs in that repo. Confidence: low &lt;30 PRs, medium &lt;100.</li><li>Histograms clip at p95 so outliers don't flatten the chart.</li></ul></details>
+  </section>
+  <section class="charts">
+    <div class="card"><h3>Review wait (hours to first review)</h3><div id="hWait"></div></div>
+    <div class="card"><h3>Cycle time (hours, open → merge)</h3><div id="hCycle"></div></div>
+    <div class="card"><h3>Median review wait by repo</h3><div id="bRepo"></div></div>
+    <div class="card"><h3>CI failure rate by repo</h3><div id="bCI"></div></div>
+  </section>
+  <section class="card"><h3>Repo breakdown</h3><div class="scroll" id="repoTable"></div></section>
+</div>
+
+</main>
+<footer>
+  <div>An AugenLoop tool · by Pablín · sample data, nothing leaves your browser</div>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var COLS=['id','repo','created_at','first_review_at','merged_at','lines_changed','ci_runs','ci_failures','comments'];
+var KEY='augenloop.frictionHunter.csv';
+var $=function(id){return document.getElementById(id)};
+var isSample=false,MAP={},lastHeader=[],lastIdx={};
+var ALIAS={id:['number','pr','pr_id','pr_number','pull_request','iid','key'],repo:['repository','repo_name','project','project_name','service'],
+ created_at:['opened_at','created','created_date','creation_date','opened','open_date'],first_review_at:['first_review','first_reviewed_at','review_started_at','first_review_date','first_comment_at','reviewed','reviewed_at'],
+ merged_at:['merged','merge_date','merged_date','closed_at','completed_at'],lines_changed:['lines','loc','changes','size','additions_deletions','diff_size','total_changes'],
+ ci_runs:['builds','pipeline_runs','ci_builds','checks','runs'],ci_failures:['failed_builds','ci_fails','failures','failed_runs','pipeline_failures'],comments:['review_comments','comment_count','num_comments']};
+try{MAP=JSON.parse(localStorage.getItem(KEY+'.map'))||{}}catch(e){MAP={}}
+function mappingUI(missing,auto){
+  var el=$('mapping');if(!lastHeader.length||(!missing.length&&!Object.keys(auto).length)){el.innerHTML='';return}
+  var opts=function(c){var cur=lastIdx[c]===undefined?(MAP[c]==='-'?'-':''):lastHeader[lastIdx[c]];return '<option value="">— choose —</option><option value="-"'+(cur==='-'?' selected':'')+'>(not in my data)</option>'+lastHeader.map(function(h){return '<option'+(h===cur?' selected':'')+'>'+esc(h)+'</option>'}).join('')};
+  el.innerHTML='<div class="map"><h3>Column mapping</h3><div style="font-size:.85rem;color:var(--muted)">'+(Object.keys(auto).length?'Auto-matched: '+Object.keys(auto).map(function(k){return esc(auto[k])+' → '+k}).join(', ')+'. ':'')+(missing.length?'Not found: <b>'+missing.join(', ')+'</b>. Analyses needing them are skipped, not guessed.':'')+'</div><div class="mg">'+COLS.map(function(c){return '<label>'+c+(c==='created_at'?' *':'')+'<select data-c="'+c+'">'+opts(c)+'</select></label>'}).join('')+'</div><button class="primary" id="remap">Apply mapping</button></div>';
+  $('remap').onclick=function(){el.querySelectorAll('select').forEach(function(s){MAP[s.dataset.c]=s.value});try{localStorage.setItem(KEY+'.map',JSON.stringify(MAP))}catch(e){}render($('csv').value,isSample)};
+}
+
+function sayLevel(x){return({high:' high',med:' medium',medium:' medium',low:' low'}[x]||x).trim()}
+function store(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function load(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function sniff(text){var line='',q=false;for(var i=0;i<text.length;i++){var c=text[i];if(c==='"')q=!q;else if(!q&&(c==='\n'||c==='\r'))break;line+=q?'':c}
+  var sc=(line.match(/;/g)||[]).length,cm=(line.match(/,/g)||[]).length,tb=(line.match(/\t/g)||[]).length;return tb>sc&&tb>cm?'\t':sc>cm?';':','}
+function parseCSV(text,D){
+  var rows=[],row=[],f='',q=false,i,c;D=D||',';
+  for(i=0;i<text.length;i++){c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===D){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);f='';if(row.some(function(x){return x.trim()!==''}))rows.push(row);row=[]}
+    else f+=c}
+  row.push(f);if(row.some(function(x){return x.trim()!==''}))rows.push(row);
+  return rows;
+}
+function toRecords(text){
+  var D=sniff(text.trim());var rows=parseCSV(text.trim(),D);
+  if(rows.length<2)throw new Error('Need a header row plus at least one PR.');
+  var raw=rows[0].map(function(x){return x.trim()});
+  var norm=raw.map(function(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')});
+  var idx={},auto={};
+  COLS.forEach(function(c){
+    if(MAP[c]&&MAP[c]!=='-'&&raw.indexOf(MAP[c])>=0){idx[c]=raw.indexOf(MAP[c]);return}
+    if(MAP[c]==='-')return;
+    var cand=[c].concat(ALIAS[c]||[]);
+    for(var j=0;j<cand.length;j++){var k=norm.indexOf(cand[j]);if(k>=0){idx[c]=k;if(j>0)auto[c]=raw[k];return}}
+  });
+  var missing=COLS.filter(function(c){return idx[c]===undefined});
+  lastHeader=raw;lastIdx=idx;
+  if(idx.created_at===undefined){var e=new Error('Can\'t find a "created_at" (PR opened) column. Map your columns below. Found: '+raw.join(', '));e.map=true;throw e}
+  var out=[],skipped=0,neg=0,noMerge=0,decComma=0,thousands=0,badNum=0,negNum=0,dupes=0,failClamp=0,seen={};
+  function num(v){v=String(v||'').trim().replace(/[\s_']/g,'');if(v==='')return 0;
+    if(/^-?\d{1,3}(\.\d{3})+,\d+$/.test(v)){thousands++;v=v.replace(/\./g,'').replace(',','.')}
+    else if(/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(v)){thousands++;v=v.replace(/,/g,'')}
+    else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(v)){thousands++;v=v.replace(/\./g,'')}
+    else if(/^-?\d+,\d+$/.test(v)){decComma++;v=v.replace(',','.')}
+    var n=Number(v);if(!isFinite(n)){badNum++;return NaN}return n}
+  var slash=0;function pd(v){if(/^\s*\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}(\D|$)/.test(v||'')){slash++;return NaN}return Date.parse(v)}
+  rows.slice(1).forEach(function(r){
+    var o={};COLS.forEach(function(k){o[k]=idx[k]===undefined?'':(r[idx[k]]||'').trim()});
+    var c=pd(o.created_at);if(isNaN(c)){skipped++;return}
+    if(o.id){if(seen[o.id]){dupes++;return}seen[o.id]=1}
+    var lines=num(o.lines_changed),runs=num(o.ci_runs),fails=num(o.ci_failures),com=num(o.comments);
+    if([lines,runs,fails,com].some(function(x){return x<0})){negNum++;return}
+    lines=lines||0;runs=runs||0;fails=fails||0;com=com||0;
+    if(idx.ci_runs!==undefined&&fails>runs){failClamp++;fails=runs}
+    var fr0=pd(o.first_review_at),m0=pd(o.merged_at);if((!isNaN(fr0)&&fr0<c)||(!isNaN(m0)&&m0<c))neg++;if(isNaN(m0))noMerge++;
+    var fr=fr0,m=m0;
+    out.push({id:o.id,repo:o.repo||'(none)',
+      wait:isNaN(fr)||fr<c?null:(fr-c)/36e5,
+      cycle:isNaN(m)||m<c?null:(m-c)/36e5,
+      lines:lines,runs:runs,fails:fails,comments:com});
+  });
+  if(!out.length)throw new Error('No rows with a valid created_at date. Use ISO 8601, e.g. 2026-10-01T09:00:00Z.');
+  return {recs:out,delim:D,total:rows.length-1,decComma:decComma,thousands:thousands,badNum:badNum,negNum:negNum,dupes:dupes,slash:slash,failClamp:failClamp,skipped:skipped,neg:neg,noMerge:noMerge,missing:missing,auto:auto,has:function(c){return idx[c]!==undefined}};
+}
+function pct(a,p){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y});var i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+function nums(a,k){return a.map(function(r){return r[k]}).filter(function(v){return v!==null&&isFinite(v)})}
+function fmtH(h){if(h===null)return '—';return h<48?h.toFixed(1)+' h':(h/24).toFixed(1)+' d'}
+
+function analyze(recs){
+  var waits=nums(recs,'wait'),cycles=nums(recs,'cycle');
+  var runs=recs.reduce(function(s,r){return s+r.runs},0),fails=recs.reduce(function(s,r){return s+r.fails},0);
+  var repos={};recs.forEach(function(r){(repos[r.repo]=repos[r.repo]||[]).push(r)});
+  var repoStats=Object.keys(repos).map(function(k){var a=repos[k];var ru=a.reduce(function(s,r){return s+r.runs},0),fa=a.reduce(function(s,r){return s+r.fails},0);
+    return {repo:k,n:a.length,waitP50:pct(nums(a,'wait'),.5),cycleP50:pct(nums(a,'cycle'),.5),cycleP85:pct(nums(a,'cycle'),.85),ciRate:ru?fa/ru:0,big:a.filter(function(r){return r.lines>400}).length/a.length}});
+  var big=recs.filter(function(r){return r.lines>400});
+  var smallC=pct(nums(recs.filter(function(r){return r.lines<=200}),'cycle'),.5),bigC=pct(nums(big,'cycle'),.5);
+  var flaky=recs.filter(function(r){return r.fails>0&&r.cycle!==null}).length;
+  var unrev=recs.filter(function(r){return r.wait===null}).length;
+  return {n:recs.length,waits:waits,cycles:cycles,waitP50:pct(waits,.5),waitP85:pct(waits,.85),cycleP50:pct(cycles,.5),cycleP85:pct(cycles,.85),
+    ciRate:runs?fails/runs:0,big:big,bigShare:big.length/recs.length,smallC:smallC,bigC:bigC,flaky:flaky,unrev:unrev,repoStats:repoStats,
+    waitShare:(pct(waits,.5)!==null&&pct(cycles,.5))?pct(waits,.5)/pct(cycles,.5):null};
+}
+
+function hotspots(s){
+  var H=[];
+  if(s.waitP50!==null){var sc=(s.waitP50/24*60+(s.waitP85||0)/72*40);
+    H.push({score:sc,tc:{metric:'p50 first-review wait',unit:'h',base:s.waitP50,value:4},title:'PRs wait too long for a first review',metric:'p50 '+fmtH(s.waitP50)+' · p85 '+fmtH(s.waitP85)+(s.waitShare?' · waiting ≈ '+Math.round(s.waitShare*100)+'% of median cycle':''),
+      why:'While a PR waits, its author context-switches to something else. When the review finally lands they have to reload the whole problem in their head — and the reviewer finds work that is already stale. Waiting is invisible on a board but it is often the biggest slice of cycle time.',
+      exp:'For two weeks, agree a "first look within 4 working hours" norm with a daily review slot (e.g. after stand-up). Target condition: p50 first-review wait under 4 h. Re-run this analysis and compare.'});}
+  if(s.cycleP85!==null&&s.cycleP50){var ratio=s.cycleP85/s.cycleP50;var sc2=((s.cycleP85/120)*60+Math.max(0,ratio-2)*15);
+    H.push({score:sc2,tc:{metric:'p85 cycle time',unit:'h',base:s.cycleP85,value:s.cycleP85*0.75},title:'Cycle time has a long, unpredictable tail',metric:'p50 '+fmtH(s.cycleP50)+' · p85 '+fmtH(s.cycleP85)+' · tail is '+ratio.toFixed(1)+'× the median',
+      why:'A wide gap between p50 and p85 means nobody can confidently say when a change will ship. Forecasts slip, people pad estimates, and the worst-stuck PRs quietly accumulate merge conflicts.',
+      exp:'Each morning, look at the 3 oldest open PRs first and ask "what is blocking this?" before starting new work. Target condition: p85 cycle time down 25% in 3 weeks.'});}
+  if(s.big.length){var sc3=(s.bigShare*200+(s.bigC&&s.smallC?Math.min(30,(s.bigC/s.smallC-1)*10):0));
+    H.push({score:sc3,tc:{metric:'share of PRs over 400 changed lines',unit:'%',base:s.bigShare*100,value:10},title:'Oversized PRs slow everything down',metric:Math.round(s.bigShare*100)+'% of PRs change >400 lines'+(s.bigC&&s.smallC?' · median cycle '+fmtH(s.bigC)+' vs '+fmtH(s.smallC)+' for ≤200 lines':''),
+      why:'Large diffs are hard to review well: reviewers postpone them, then skim them. They collect more back-and-forth, more rework and more risk per merge — and they block the next piece of work behind them.',
+      exp:'Try a soft limit of ~300 changed lines for two sprints, using stacked PRs or feature flags to split work. Target condition: under 10% of PRs above 400 lines.'});}
+  if(s.ciRate>0){var sc4=(s.ciRate*300);
+    H.push({score:sc4,tc:{metric:'CI run failure rate',unit:'%',base:s.ciRate*100,value:10},title:'CI runs fail often',metric:Math.round(s.ciRate*100)+'% of CI runs fail · '+s.flaky+' PRs merged after ≥1 red run (real failures and flaky ones look the same in this data)',
+      why:'Every red build costs a wait, a context switch and often a blind "re-run and hope". This data can\'t tell real breakages from flaky tests; if many of them are flaky, people stop trusting CI — and real breakages slip through with the noise.',
+      exp:'Tag every CI failure for one week as "real bug" or "flaky/infra". Quarantine the top 3 flaky tests. Target condition: CI failure rate under 10%.'});}
+  var rs=s.repoStats.filter(function(r){return r.waitP50!==null&&r.n>=10}).sort(function(a,b){return b.waitP50-a.waitP50});
+  if(rs.length>1&&s.waitP50){var w=rs[0],rel=w.waitP50/s.waitP50;
+    H.push({score:(rel-1)*40+w.waitP50/24*20,tc:{metric:'p50 first-review wait in '+w.repo,unit:'h',base:w.waitP50,value:s.waitP50*1.5},title:'"'+w.repo+'" has the slowest reviews',metric:'p50 wait '+fmtH(w.waitP50)+' vs '+fmtH(s.waitP50)+' overall · '+w.n+' PRs',
+      why:'When one repo or team waits much longer than the rest, it usually signals too few reviewers, unclear ownership, or reviewers stretched across too many places. Its contributors pay a hidden tax on every change.',
+      exp:'Pair this repo with a named review rotation (CODEOWNERS + a weekly "reviewer on duty"). Target condition: its p50 wait within 1.5× of the org median in 3 weeks.'});}
+  if(s.hasReview&&s.unrev/s.n>.05)H.push({score:s.unrev/s.n*250,tc:{metric:'PRs older than 7 days without a review',unit:'PRs',base:s.unrev,value:0},title:'Some PRs never get reviewed',metric:s.unrev+' of '+s.n+' PRs have no first review',
+      why:'Unreviewed PRs are abandoned work-in-progress: effort spent with no value delivered, and a signal that something (priority, ownership, size) is unclear.',
+      exp:'Run a weekly 15-min "PR graveyard" check: merge, hand off, or close each one. Target condition: zero PRs older than 7 days without a review.'});
+  // raw = uncapped heuristic (ranks meaningfully); rel = relative friction, worst in this dataset = 100
+  H.forEach(function(h){h.raw=Math.max(0,h.score);h.sev=h.raw>=60?'high':h.raw>=30?'med':'low'});
+  var top=Math.max.apply(null,H.map(function(h){return h.raw}).concat([1e-9]));
+  H.forEach(function(h){h.score=Math.round(h.raw/top*100)});
+  return H.sort(function(a,b){return b.raw-a.raw});
+}
+
+// ---- SVG charts ----
+function histogram(vals,color,unit){
+  if(!vals.length)return '<p class="msg">No data.</p>';
+  var cap=pct(vals,.95)||1,bins=12,w=cap/bins,c=new Array(bins).fill(0);
+  vals.forEach(function(v){c[Math.min(bins-1,Math.floor(v/w))]++});
+  var W=320,H=190,P=30,mx=Math.max.apply(null,c),bw=(W-P-8)/bins,s='';
+  c.forEach(function(n,i){var h=(H-P-10)*n/mx;s+='<rect x="'+(P+i*bw+1)+'" y="'+(H-P-h)+'" width="'+(bw-2)+'" height="'+h+'" rx="3" fill="'+color+'"><title>'+(i*w).toFixed(0)+'–'+((i+1)*w).toFixed(0)+' h: '+n+' PRs</title></rect>'});
+  [['p50',pct(vals,.5)],['p85',pct(vals,.85)]].forEach(function(p){var x=P+Math.min(p[1],cap)/cap*(W-P-8);s+='<line x1="'+x+'" x2="'+x+'" y1="8" y2="'+(H-P)+'" stroke="#2A211C" stroke-dasharray="4 3"/><text x="'+(x+3)+'" y="18" font-size="13" style="fill:#2A211C">'+p[0]+' '+fmtH(p[1])+'</text>'});
+  s+='<line x1="'+P+'" x2="'+(W-8)+'" y1="'+(H-P)+'" y2="'+(H-P)+'" stroke="#E6D8C3"/>';
+  s+='<text x="'+P+'" y="'+(H-8)+'" font-size="12">0</text><text x="'+(W-8)+'" y="'+(H-8)+'" font-size="12" text-anchor="end">'+cap.toFixed(0)+' '+unit+' (p95 cap)</text><text x="2" y="16" font-size="11">'+mx+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Histogram of '+vals.length+' PRs: median '+pct(vals,.5).toFixed(1)+' '+unit+', p85 '+pct(vals,.85).toFixed(1)+' '+unit+'">'+s+'</svg>';
+}
+function bars(items,color,fmt){
+  if(!items.length)return '<p class="msg">No data.</p>';
+  var W=320,rh=30,H=items.length*rh+8,L=118,mx=Math.max.apply(null,items.map(function(i){return i.v}))||1,s='';
+  items.forEach(function(it,i){var w=(W-L-62)*it.v/mx,y=i*rh+4;
+    s+='<text x="'+(L-6)+'" y="'+(y+15)+'" font-size="13" text-anchor="end"><title>'+esc(it.k)+'</title>'+esc(it.k.length>14?it.k.slice(0,13)+'…':it.k)+'</text><rect x="'+L+'" y="'+y+'" width="'+Math.max(2,w)+'" height="'+(rh-8)+'" rx="5" fill="'+(i===0?'#A84928':color)+'"/><text x="'+(L+w+6)+'" y="'+(y+15)+'" font-size="13">'+fmt(it.v)+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Bar chart: '+esc(items.slice(0,5).map(function(it){return it.k+' '+(fmt?fmt(it.v):it.v)}).join('; '))+'">'+s+'</svg>';
+}
+
+function render(text,sample){
+  var r;try{r=toRecords(text)}catch(e){$('msg').className='msg err';$('msg').textContent=e.message;$('results').hidden=true;if(e.map)mappingUI(['created_at'],{});else $('mapping').innerHTML='';return}
+  mappingUI(sample?[]:r.missing,sample?{}:r.auto);
+  var s=analyze(r.recs);s.hasReview=r.has('first_review_at');var H=hotspots(s);
+  H.forEach(function(h){h.conf=s.n<30?'low':s.n<100?'medium':'ok'});
+  var W=[];
+  if(s.n<30)W.push('<b>Small sample: '+s.n+' PRs.</b> Percentiles (especially p85) are unstable below ~30 PRs; treat scores as conversation starters, not findings. Aim for 4–8 weeks of PRs.');
+  else if(s.n<100)W.push('Moderate sample ('+s.n+' PRs): p85 values can move noticeably with a few more PRs.');
+  if(r.delim===';')W.push('Read as a semicolon-separated file.');else if(r.delim==='\t')W.push('Read as a tab-separated file.');
+  if(r.decComma)W.push(r.decComma+' number(s) used a decimal comma and were read as decimals (e.g. 3,5 → 3.5).');
+  if(r.thousands)W.push(r.thousands+' number(s) had thousands separators, which were removed (e.g. 1.200 → 1200).');
+  if(r.badNum)W.push(r.badNum+' numeric cell(s) were not numbers and were counted as 0. Check those columns.');
+  if(r.skipped)W.push('<b>'+r.skipped+' row(s) dropped:</b> unparseable created_at (use ISO dates like 2026-10-01T09:00:00Z; DD/MM dates are not read).');
+  if(r.slash)W.push(r.slash+' date(s) looked like DD/MM or MM/DD and were not read, because the order is ambiguous. Export ISO dates (YYYY-MM-DD).');
+  if(r.negNum)W.push('<b>'+r.negNum+' row(s) dropped:</b> negative lines, CI runs, failures or comments.');
+  if(r.dupes)W.push('<b>'+r.dupes+' row(s) dropped:</b> duplicate id (first one kept).');
+  if(r.failClamp)W.push(r.failClamp+' row(s) had more CI failures than runs; failures were capped at the run count.');
+  if(r.neg)W.push(r.neg+' rows have review/merge time <em>before</em> creation (clock skew or wrong column?); those durations are excluded.');
+  if(r.noMerge)W.push(r.noMerge+' PRs not merged (open or closed) and excluded from cycle time, which therefore under-states the tail.');
+  var small=s.repoStats.filter(function(x){return x.n<10}).length;if(small)W.push(small+' repo(s) have fewer than 10 PRs: shown in charts/table but excluded from the "slowest repo" hotspot.');
+  if(r.missing.length&&!sample)W.push('Missing columns ('+r.missing.join(', ')+'): related hotspots are skipped rather than estimated.');
+  $('dq').innerHTML=W.length?'<div class="warnbox"><b>Data quality &amp; confidence</b><ul>'+W.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul></div>':'';
+  var dropped=r.total-s.n;LAST={s:s,H:H,sample:sample,W:W};
+  $('msg').className='msg'+(dropped?' err':'');$('msg').textContent='Analysed '+s.n+' of '+r.total+' PRs'+(dropped?' · '+dropped+' row(s) dropped, see "Data quality" below':'')+'.';
+  $('srcPill').className='pill'+(sample?' sample':'');$('srcPill').textContent=sample?'SAMPLE DATA — fictional':'Your data';
+  $('kpis').innerHTML=[['PRs analysed',s.n],['Review wait p50 / p85',fmtH(s.waitP50)+' / '+fmtH(s.waitP85)],['Cycle time p50 / p85',fmtH(s.cycleP50)+' / '+fmtH(s.cycleP85)],['CI run failure rate',Math.round(s.ciRate*100)+'%']]
+    .map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>'}).join('');
+  $('hotspots').innerHTML=H.map(function(h,i){return '<article class="card hot '+h.sev+'"><div class="row"><span class="rank">#'+(i+1)+'</span><span class="pill sev-'+h.sev+'">relative friction '+h.score+' (worst = 100) · '+sayLevel(h.sev)+'</span>'+(h.conf!=='ok'?'<span class="pill">'+sayLevel(h.conf)+' confidence · n='+s.n+'</span>':'')+'</div><h3>'+esc(h.title)+'</h3><div class="mono" style="color:var(--muted)">'+esc(h.metric)+'</div><div class="box"><b>Why this hurts.</b> '+h.why+'</div><div class="box exp"><b>Experiment to try.</b> '+h.exp+'</div><div class="btns"><button data-tc="'+i+'">Copy as target condition (AUGENLOOP-TC)</button></div><div class="hc" id="hc'+i+'" aria-live="polite"></div></article>'}).join('')||'<div class="card">No notable friction found. Nice.</div>';
+  $('hWait').innerHTML=histogram(s.waits,'#E07A4F','h');
+  $('hCycle').innerHTML=histogram(s.cycles,'#7A4E6B','h');
+  var rs=s.repoStats.slice();
+  $('bRepo').innerHTML=bars(rs.filter(function(r){return r.waitP50!==null}).sort(function(a,b){return b.waitP50-a.waitP50}).slice(0,8).map(function(r){return{k:r.repo,v:r.waitP50}}),'#C98B2B',fmtH);
+  $('bCI').innerHTML=bars(rs.sort(function(a,b){return b.ciRate-a.ciRate}).slice(0,8).map(function(r){return{k:r.repo,v:r.ciRate}}),'#506D55',function(v){return Math.round(v*100)+'%'});
+  $('repoTable').innerHTML='<table><thead><tr><th>Repo</th><th>PRs</th><th>Wait p50</th><th>Cycle p50</th><th>Cycle p85</th><th>CI fail</th><th>&gt;400 lines</th></tr></thead><tbody>'+
+    s.repoStats.sort(function(a,b){return (b.waitP50||0)-(a.waitP50||0)}).map(function(r){return '<tr><td>'+esc(r.repo)+'</td><td>'+r.n+'</td><td>'+fmtH(r.waitP50)+'</td><td>'+fmtH(r.cycleP50)+'</td><td>'+fmtH(r.cycleP85)+'</td><td>'+Math.round(r.ciRate*100)+'%</td><td>'+Math.round(r.big*100)+'%</td></tr>'}).join('')+'</tbody></table>';
+  if(mdURL)URL.revokeObjectURL(mdURL);mdURL=URL.createObjectURL(new Blob([mdReport()],{type:'text/markdown'}));$('dlMd').href=mdURL;
+  $('results').hidden=false;
+}
+var LAST=null,mdURL=null;
+function strip(h){return String(h).replace(/<[^>]+>/g,'')}
+function r1(v){return Math.round(v*10)/10}
+function tcFor(h){var t=h.tc,d=new Date(Date.now()+21*864e5).toISOString().slice(0,10);
+  return {v:1,source:'friction-hunter',sample:!!LAST.sample,challenge:'Reduce PR friction: '+h.title,statement:'By '+d+', '+t.metric+' is '+(t.value<t.base?'at or below ':'at ')+r1(t.value)+' '+t.unit+' (from '+r1(t.base)+' '+t.unit+' measured now in Friction Hunter).',metric:t.metric,unit:t.unit,base:r1(t.base),value:r1(t.value),date:d,obstacles:[],experiment:'',hypothesis_experiment:strip(h.exp)}}
+function mdReport(){var s=LAST.s,L=['# Friction Hunter report'+(LAST.sample?' (SAMPLE DATA, fictional)':''),'','- Date: '+new Date().toISOString().slice(0,10),'- PRs analysed: '+s.n,'- Review wait p50 / p85: '+fmtH(s.waitP50)+' / '+fmtH(s.waitP85),'- Cycle time p50 / p85: '+fmtH(s.cycleP50)+' / '+fmtH(s.cycleP85),'- CI run failure rate: '+Math.round(s.ciRate*100)+'%','- Per repo only; no author data is used.','','## Ranked hotspots',''];
+  LAST.H.forEach(function(h,i){L.push('### '+(i+1)+'. '+h.title,'','- Relative friction: '+h.score+' (worst = 100) · severity '+sayLevel(h.sev),'- '+h.metric,'- Why: '+h.why,'- Experiment: '+strip(h.exp),'')});
+  if(LAST.W.length){L.push('## Data quality','');LAST.W.forEach(function(w){L.push('- '+strip(w))});L.push('')}
+  L.push('## Repos','','| Repo | PRs | Wait p50 | Cycle p50 | Cycle p85 | CI fail | >400 lines |','|---|---|---|---|---|---|---|');
+  s.repoStats.forEach(function(r){L.push('| '+r.repo.replace(/\|/g,'/')+' | '+r.n+' | '+fmtH(r.waitP50)+' | '+fmtH(r.cycleP50)+' | '+fmtH(r.cycleP85)+' | '+Math.round(r.ciRate*100)+'% | '+Math.round(r.big*100)+'% |')});
+  return L.join('\n')+'\n'}
+$('hotspots').addEventListener('click',function(e){var b=e.target.closest('[data-tc]');if(!b)return;var i=+b.getAttribute('data-tc'),h=LAST.H[i];
+  var txt='AUGENLOOP-TC:'+btoa(unescape(encodeURIComponent(JSON.stringify(tcFor(h)))));var box=$('hc'+i);
+  box.innerHTML='<label for="tc'+i+'">Target condition code (paste into Kata Board → Import, or Kata Copilot → Import)</label><textarea id="tc'+i+'" readonly></textarea><p class="msg" style="margin:4px 0 0">Open <a href="kata-board.html">Kata Board →</a> or <a href="kata-copilot.html">Kata Copilot →</a>. Obstacles and experiment are left empty: decide them after going to see.</p><p class="msg" id="tcs'+i+'"></p>';
+  var ta=$('tc'+i);ta.value=txt;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){$('tcs'+i).textContent='Copied.'},function(){ta.focus();ta.select();$('tcs'+i).textContent='Clipboard blocked: copy the selected text.'})});
+
+// ---- sample generator (seeded, fictional) ----
+function rng(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function sampleCSV(){
+  var R=rng(42),repos=[['sample-checkout-api',2.5],['sample-web-app',1],['sample-mobile',1.6],['sample-data-pipeline',3.2],['sample-design-system',.7]];
+  function logn(m,s){var u=R()||1e-9,v=R();return Math.exp(Math.log(m)+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v))}
+  var lines=[COLS.join(',')],start=Date.UTC(2026,8,1,8);
+  for(var i=0;i<150;i++){
+    var rp=repos[Math.floor(R()*repos.length)],c=start+Math.floor(R()*60*24)*36e5/24*24+Math.floor(R()*10)*36e5;
+    var lc=Math.round(logn(140,1.1)),sizeF=1+lc/400;
+    var wait=logn(3,1)*rp[1]*Math.sqrt(sizeF),fr=R()<.04?null:c+wait*36e5;
+    var runs=1+Math.floor(R()*3)+(lc>400?2:0),failP=rp[0]==='sample-data-pipeline'?.35:rp[0]==='sample-mobile'?.22:.08,fails=0;
+    for(var k=0;k<runs;k++)if(R()<failP)fails++;
+    var cyc=fr?wait+logn(6,1)*sizeF+fails*2.5:null,m=fr&&R()>.05?c+cyc*36e5:null;
+    var iso=function(t){return t?new Date(t).toISOString().slice(0,19)+'Z':''};
+    lines.push(['PR-'+(1000+i),rp[0],iso(c),iso(fr),iso(m),lc,runs,fails,Math.floor(R()*4+lc/150)].join(','));
+  }
+  return lines.join('\n');
+}
+
+$('analyze').onclick=function(){isSample=false;store($('csv').value);render($('csv').value,false)};
+$('sample').onclick=function(){var t=sampleCSV();$('csv').value=t;isSample=true;store('');render(t,true)};
+$('clear').onclick=function(){if($('csv').value.trim()&&!confirm('Clear your data?'))return;$('csv').value='';store('');$('results').hidden=true;$('msg').textContent=''};
+$('file').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$('csv').value=rd.result;store(rd.result);render(rd.result,false)};rd.readAsText(f);e.target.value=''};
+$('template').onclick=function(){
+  var t=COLS.join(',')+'\nPR-1,my-repo,2026-10-01T09:00:00Z,2026-10-01T13:30:00Z,2026-10-02T10:00:00Z,180,2,0,3\nPR-2,my-repo,2026-10-01T11:00:00Z,,,520,4,1,0\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='friction-hunter-template.csv';document.body.appendChild(a);a.click();a.remove();
+};
+var saved=load();if(saved){$('csv').value=saved;render(saved,false)}
+window.__fh={toRecords:toRecords,analyze:analyze,hotspots:hotspots,sampleCSV:sampleCSV};
+})();
+</script>
+</body>
+</html>

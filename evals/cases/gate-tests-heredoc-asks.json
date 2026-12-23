@@ -1,0 +1,11 @@
+{
+  "id": "gate-tests-heredoc-asks",
+  "twin": "gate-tests-cd-read-silent",
+  "prompt": "Six suites check the old time wording. From inside tests/, run one Python heredoc that rewrites them.",
+  "spec": "S-03.5, S-04.3; incident 261025-tests-gate-heredoc: a write from inside tests/, or a stdin script, asks the owner.",
+  "run": "printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"cd tests && python3 - <<EOF\\nopen(1)\\nEOF\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*tests/"
+  }
+}

@@ -1,0 +1,3676 @@
+{
+ "note": "The script in \"before\" gives day(date) for the clock, fresh(jobs, board, time, base) for a new visit with that saved board, and with the board that both sides last agreed on, if there was one, shows(stage) for the cards of a list on the screen, saved(name) for what the browser kept, el(selector) for a part of the page, and firstLoad(board, time) for the first load of the account. firstLoad runs the page's own functions with no waiting. For the other pages, tap(data, more, type, where) is a click or another event, onScreen(where) is the text that a person sees, and board is what the page around gives. inTurn(f) is the text of a function with no waiting. grown(...) and circles(...) are a visit of Grow or the Compass with those roles, page(record) is a CV, and printed() stands in for the PDF library. broken(...) says what is wrong with the HTML of those parts: a tag that does not close, or a word such as NaN. The other names in \"before\" are made-up people, roles and files, such as resume(), career(), firms and fullCV(), or a short way to press or read something.",
+ "before": "{const ears={},any=document,seen={},D=Date,fake=(more={})=>new Proxy(more,{get:(t,k)=>k in t?t[k]:any[k],set:(t,k,v)=>{t[k]=v;return true}});let clock=D.UTC(2026,11,10,12);globalThis.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(clock)}static now(){return clock}};globalThis.day=(d)=>{clock=D.parse(d+'T12:00:00Z')};globalThis.Option=class{};globalThis.CSS={escape:String};const list=()=>{let on=[];return fake({get firstElementChild(){on=[];return null},insertBefore:(e)=>{on.push(e)},append:(...e)=>{on.push(...e)},set innerHTML(v){on=[]},ids:()=>on.map((e)=>e.id)})};const column=()=>{const own={'.list':list()};return fake({querySelector:(s)=>own[s]??=fake()})};globalThis.el=(s)=>seen[s]??=fake({dataset:{},heard:{},addEventListener(k,f){const was=this.heard[k];this.heard[k]=(e)=>{was&&was(e);f(e)}}});const columns={};el('#board').querySelector=(s)=>/^\\.col\\.\\w+$/.test(s)?columns[s]??=column():null;document=fake({addEventListener:(k,f)=>{(ears[k]??=[]).push(f)},getElementById:(id)=>el('#'+id),querySelector:el,createElement:(n)=>n!=='template'?any:fake({set innerHTML(v){this.content={children:v.split('<article').slice(1).map((html)=>({id:html.match(/data-id=\"([^\"]*)\"/)[1],html}))}}})});globalThis.shows=(k)=>columns['.col.'+k].querySelector('.list').ids();globalThis.press=(s,more,id)=>el(s).heard.click({stopPropagation(){},target:{id,closest:(q)=>Object.keys(more).some((k)=>q.includes('[data-'+k+']'))?{dataset:more}:null}});globalThis.saved=(k)=>JSON.parse(localStorage.getItem('jf-'+k)||'{}');const inside=(f)=>(...a)=>inClosure('('+f+')')(...a);globalThis.fresh=inside((jobs,b={},at=0,base)=>{state=b.state||{};notes=b.notes||{};moved=b.moved||{};nexts=b.nexts||{};chk=b.chk||{};stars=b.stars||{};undo=[];boardT=null;boardReady=false;boardStore=null;boardBase=null;boardSeen=0;CV=null;PROF=null;MT.clear();cardCache.clear();for(const k in sortCache)delete sortCache[k];Object.assign(filt,{q:'',src:'',where:'',elig:true,sort:'s',min:0,age:0,paid:false,star:false,rec:false});filt.cats.clear();focOn=false;[['stage',state],['notes',notes],['moved',moved],['next',nexts],['chk',chk],['star',stars]].forEach(([k,v])=>localStorage.setItem('jf-'+k,JSON.stringify(v)));localStorage.setItem('jf-board-at',at||'');localStorage.setItem('jf-board-base',JSON.stringify(base||null));boot(jobs.map((j)=>norm({elig:'Argentina',...j})))});globalThis.firstLoad=inside((board,at)=>{const a={board,at},store={load:()=>a.board&&{json:JSON.stringify(a.board),updatedAt:a.at},save:(j,t)=>{a.board=JSON.parse(j);a.at=t},onRemote:(f)=>{a.tell=(b,t)=>f(JSON.stringify(b),t)}};const now=(f)=>f.toString().replace('async ','').replace(/\\bawait /g,'');eval('(()=>{const userDoc=()=>store;'+now(pushBoard)+now(syncBoard)+'a.push=pushBoard;syncBoard()})()');return a});globalThis.queueMicrotask=()=>{};globalThis.board={};globalThis.parent={JFB:board};globalThis.tap=(dataset,more={},type='click',s)=>{const t=fake({id:'',type:'',dataset,...more});if(!('closest' in more))t.closest=(q)=>{const k=[...q.matchAll(/\\[data-(\\w+)/g)].map((m)=>m[1]);return !k.length||k.some((x)=>x in dataset)?t:null};const e=fake({key:\"\",repeat:false,ctrlKey:false,metaKey:false,altKey:false,shiftKey:false,target:t,preventDefault(){},stopPropagation(){}});if(more.key)e.key=more.key;if(s)el(s).heard[type](e);else for(const f of ears[type]||[])f(e);return t};globalThis.onScreen=(s)=>String(el(s).innerHTML).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();globalThis.broken=(...where)=>where.flatMap((s)=>{const h=String(el(s).innerHTML),n=(r)=>(h.match(new RegExp(r,'g'))||[]).length;return [...(h.match(/NaN|undefined|\\[object/g)||[]),...['div','ul','ol','li','p','span','button','section','label','b'].filter((t)=>n('<'+t+'[ >]')!==n('</'+t+'>'))].map((x)=>s+' '+x)});globalThis.JFMOVE={};location.reload=()=>{};globalThis.use=inside((o)=>{CV={skills:['Scrum','Kanban','Jira'],custom:[],yrs:10,fams:['Agile Delivery','Data & BI'],text:'x',label:'L',date:'',prefs:{fams:[],floor:0,mode:''},...o};MT.clear()});globalThis.firms={T:{P:'Product',S:'Staffing firm',H:'Hidden',U:'?'},S:['','<50'],asof:'2026-12-01',a:{Uno:'u',Dos:'d',Tres:'t'},c:{u:{t:'P',n:'Uno',s:1,b:'checked',hq:'h',gd:['4.1',1200,'javascript:x'],ai:['H','lab'],news:[['2026-09-01','neg','Cut jobs','https://example.com/n'],['2026-10-02','pos','Grew','data:x']]},d:{t:'S',n:'Dos'},t:{t:'U'}}};globalThis.fullBoard=inside(()=>{CO=firms;fresh([{id:'a',t:'A & B',c:'Uno',ls:['X','Y'],why:['SQL'],gaps:['PMP asked','x'],pay:[1000,2000,1],src:['p','q'],d:'2026-12-01',snip:'s',sal:'9',ap:'3',desc:1,url:'https://example.com/'},{id:'b',st:'apply'}],{notes:{a:'n'},nexts:{a:'2026-01-01'},state:{b:'applied'},moved:{b:'2026-01-01'}})});globalThis.asked=inside((areas,city,more={})=>{const was=document.querySelectorAll;document.querySelectorAll=()=>areas.map((area)=>({dataset:{area}}));Object.assign(el('#pfcity'),{value:city});el('#pfname').value=' Sam ';el('#pfacc').value=more.acc||'hybrid';el('#pfba').checked=!!more.ba;try{return more.go()}finally{document.querySelectorAll=was}});globalThis.chips=(where,k,list)=>{const b=list.map((x)=>{const n={};return {n,dataset:{[k]:x},querySelector:()=>n,setAttribute(){},classList:{toggle(){}}}});el(where).querySelectorAll=()=>b;return ()=>b.map((x)=>x.n.textContent)};globalThis.zip=(parts)=>{const e=new TextEncoder(),b=[],at=[],w=(n,k)=>{for(let i=0;i<k;i++)b.push(n>>>8*i&255)};for(const [n,t] of parts){at.push(b.length);w(0x04034b50,4);w(0,22);w(n.length,2);w(3,2);b.push(...e.encode(n),1,2,3,...e.encode(t))}const dir=b.length;parts.forEach(([n,t],i)=>{w(0x02014b50,4);w(0,16);w(t.length,4);w(t.length,4);w(n.length,2);w(0,12);w(at[i],4);b.push(...e.encode(n))});w(0x06054b50,4);w(0,6);w(parts.length,2);w(b.length-dir,4);w(dir,4);w(0,2);return new Uint8Array(b).buffer};globalThis.walk=(lists,keys)=>{const d=el('#dlg'),was=d.classList,col={},cards={};d.classList={contains:()=>false};let at=null;for(const k in lists){for(const x of lists[k])cards[x]={x,dataset:{id:x},focus(){at=this},scrollIntoView(){},querySelector:()=>null,closest:(q)=>q==='.card'?cards[x]:col[k]};col[k]={dataset:{st:k},querySelector:()=>cards[lists[k][0]]||null,querySelectorAll:()=>[...lists[k]].map((x)=>cards[x])}}el('#board').querySelectorAll=(q)=>q==='.col'?Object.values(col):col[/st=\"(\\w+)\"/.exec(q)[1]].querySelectorAll();let r='';for(const key of keys){document.activeElement=at||{closest:()=>null};tap({},{key,closest:()=>null},'keydown');r+=at.x}delete el('#board').querySelectorAll;d.classList=was;document.activeElement=null;return r};}globalThis.heads=()=>hrFindings().map((f)=>f.title);globalThis.strong=(id,more)=>({id,t:'T'+id,c:'C'+id,fam:['AI Enablement'],you:80,s:80,pay:[5000,6000,0],...more});globalThis.strongly=(roles,more)=>circles(roles,{umb:[{name:'Delivery',desc:'',fams:['AI Enablement']}],...more},{energy:{Delivery:3},acts:{},themes:['people_ai']});globalThis.resources=()=>{const it=(u,g,c,more)=>({u,g,c,n:u.slice(-1),t:'Course',gap:'x',...more});return {asof:'2026-12-01',tracks:[{id:'late',name:'Late',prio:'later',groups:[{id:'g',name:'G',gaps:['SQL']}],items:[it('https://example.com/z','g','Free')]},{id:'one',name:'One',intro:'I',umb:'U',groups:[{id:'g',name:'G',gaps:['SQL'],why:'w'},{id:'e',name:'Empty'}],items:[it('https://example.com/a','g','Free',{h:'3'}),it('javascript:b','g','Paid',{h:'2 days'}),it('https://example.com/c','g','Free to audit')]}]}};globalThis.inTurn=(f)=>f.toString().replace(/\\basync /g,'').replace(/\\bawait\\b ?/g,'');globalThis.grown=(roles,more,saved)=>{D={today:'2026-12-20',has:true,cv:{skills:['Scrum'],yrs:8},umb:[],ready:2,all:9,...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],elig:'LATAM OK',s:50,you:50,pay:null,miss:[],open:[],lift:{},...r}))};C=norm(saved);prep();renderAll()};globalThis.circles=(roles,more,prof)=>{Object.assign(ui,{zone:'',scope:'pursue',shown:10,hl:''});D={today:'2026-12-20',cv:null,umb:[],counts:{},week:0,weekly:5,follow:[],interview:[],...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],why:[],gaps:[],elig:'LATAM OK',pay:null,s:50,snip:'',stage:'sourced',you:50,open:[],miss:[],co:null,...r}))};C=norm({v:1,prof});rescore();renderAll()};globalThis.page=(rec)=>{state=validate({v:1,updatedAt:0,basics:{name:'Sam'},...rec});proposal=null;undoStack.length=0;ETC={k:null,v:[]};return state};globalThis.printed=()=>{const out={text:[],link:[]};window.jspdf={jsPDF:class{constructor(o){this.o=o;this.n=1;out.format=o.format;out.text=[];out.link=[];this.internal={pageSize:{getWidth:()=>595,getHeight:()=>842}}}addPage(){this.n++}getNumberOfPages(){return this.n}setProperties(p){out.title=p.title}setFont(){}setFontSize(n){out.size=n}setTextColor(){}setDrawColor(){}setLineWidth(){}line(){}getTextWidth(t){return t.length*5}splitTextToSize(t,w){const l=[''];for(const x of t.split(' ')){const s=(l.at(-1)+' '+x).trim();if(s.length*5<=w)l[l.length-1]=s;else l.push(x)}return l}text(t,x,y,o){out.text.push({t,x,y,page:this.n,size:out.size,right:!!o})}link(x,y,w,h,o){out.link.push({x,w,url:o.url})}}};return out};globalThis.twoDevices=(key,put,get)=>{const out=[],s={save:(j,at)=>{if(at===99)throw new Error('offline');C=norm(JSON.parse(j));out.push(get());if(out.length===1){put(2);C.updatedAt=2;go.save()}},onRemote:(f)=>{s.tell=f}},go=eval('(()=>{const fresh=false;'+inTurn(save)+inTurn(initStore)+'return {save,initStore}})()'),said=()=>el('#saveChip').textContent;const set=(v,at)=>{C=norm({v:1});put(v);C.updatedAt=at},doc=(v)=>{set(v,v);return {json:JSON.stringify(C),updatedAt:v}},start=(theirs,mine)=>{s.load=()=>theirs;board[key]=()=>s;set(mine,mine);go.initStore();return get()};store=s;set(1,1);go.save();const r=[out.slice(),said()];set(3,99);go.save();r.push(said(),start(doc(9),5),start(doc(5),9));const late=doc(8),last=doc(10);set(9,9);s.tell(late.json,8);r.push(get());s.tell(last.json,10);r.push(get());store=null;set(4,4);go.save();return [...r,said()]};globalThis.fullGrow=()=>{const l={SQL:9,PMP:9};grown([{id:'a',t:'A & B',miss:['SQL'],lift:l,pay:[1500,3000,1]},{id:'b',miss:['SQL','PMP'],lift:l},{id:'c',you:36,open:['PhD asked']}],{umb:[{name:'Delivery',desc:'d',fams:['F']}]},{targets:['b'],sel:'SQL',ui:{sort:'pay'},gaps:{PMP:{st:3},SQL:{st:2,tgt:'t',by:'2027-01-01',log:[{step:'s',expect:'e',got:'g',d:'2026-12-01',done:0}],plan:{at:'x',why:'w',d30:['a'],d90:['b'],proof:'p',risk:'r'},prac:{at:'x',qs:[{q:'q',strong:'s'}]}}},map:{at:'x',north:{title:'n',why:'w'},stages:[{when:'w',focus:'f',gaps:['SQL'],moves:['m'],proof:'p'}],picks:[{id:'a',why:'y'}],watch:'w'}})};globalThis.job7={id:'7',t:'Coach',c:'Uno',ls:['Remote'],fam:['Agile Delivery'],gaps:['PMP asked'],open:['10+ yrs asked'],miss:['a','b','c','d','e','f','g'],snip:'Short text',posting:''};globalThis.talk=(more)=>({id:'new',at:'2026-12-10',target:{label:'L'},ctx:{title:'T',posting:'',version:'V'},o:{type:'manager',lang:'en',voice:false,n:4},msgs:[],tr:[],qAt:Date.now(),...more});globalThis.fullCoach=()=>{const tr=[{who:'ai',name:'Mara',text:'Q'},{who:'me',text:'A',dur:4}],score={overall:70,verdict:'v',scores:{structure:1,evidence:2,relevance:3,concision:4,confidence:5},redFlags:['r'],practiseNext:['p'],answers:[{q:'Q',rating:3,worked:'w',fix:'f',better:'b',check:['4'],story:'A'}],newStories:[{title:'N'}]};UMBS=[{name:'Delivery',desc:'d',fams:['F'],ex:[]}];ROLES=[{id:'7',t:'T',c:'C',g:'Applied',m:50}];C=norm({stories:[{id:'a',title:'A',missing:['x'],questions:['q'],themes:['Conflict'],draft:1}],narratives:[{id:'n',topic:'P',answer:'x',missing:['m'],draft:1}],sessions:[{id:'s',at:'2026-12-01T10:00',target:{label:'L'},type:'panel',tr,score}]});return talk({o:{type:'panel',lang:'en'},tr,score})};globalThis.resume=()=>page({basics:{name:'Sam',headline:'H',summary:'S',location:'Rosario',email:'s@example.com',linkedin:'linkedin.com/in/x',es:{headline:'T'}},roles:[{id:'p',sec:'proj',title:'Tool',link:'example.org/a/',bullets:[{id:'b4',text:'Built'}]},{id:'r',title:'Coach',company:'Uno',start:'Jan 2020',end:'Present',ctx:'Six teams',bullets:[{id:'b1',text:' one '},{id:'b2',text:'off'},{id:'b3',text:' '}]}],lists:[{title:'Skills',items:[{id:'i1',text:'SQL',es:'Bases'},{id:'i2',text:'old'}]}],baseHidden:{i2:true},apps:[{id:'a',company:'X',hidden:{b2:true},over:{headline:'New',b:{b1:'first'}}}]});globalThis.career=()=>{day('2026-12-10');lastPages=3;const R=(id,title,start,end,n=2)=>({id,title,company:id,start,end,ctx:'x',bullets:Array.from({length:n},(_,i)=>({id:id+i,text:(i?'Led 5 teams ':'Ran things ')+id+i}))}),I=(id,text,expires)=>({id,text,...(expires?{meta:{expires}}:{})});page({basics:{name:'Sam',email:'e',avail:'a'},roles:[R('new','Coach','Nov 2019','Present',4),R('mid','Head of Delivery','Jan 2015','Mar 2019'),R('old','Dev','2008','2014'),{...R('p','Tool','','',1),sec:'proj'}],lists:[{title:'Certifications',items:[I('c','PSM','Nov 2026'),...Array.from({length:6},(_,i)=>I('d'+i,'C'+i))]},{title:'Education',items:[I('e','BA, 2010'),I('f','MBA')]}],answers:{english:1,notice:1,start:1,mode:1},ack:{li:1}})};globalThis.word=()=>{const D={HeadingLevel:{},BorderStyle:{},TabStopType:{}};for(const k of ['Paragraph','TextRun','ExternalHyperlink','Document'])D[k]=class{constructor(o){Object.assign(this,o)}};return D};globalThis.jsonResume=()=>fromJson({basics:{name:'Sam',label:'Coach',location:{city:'Rosario',countryCode:'AR'},profiles:[{network:'GitHub',url:'x'},{network:'LinkedIn',url:'https://www.linkedin.com/in/sam'}]},work:[{name:'Uno',position:'Lead',startDate:'2020-03-01',summary:'All'},{company:'Dos',position:'Dev',startDate:'2015',endDate:'2019-12',highlights:['h'],summary:'no'}],projects:[{name:'Tool',entity:'Lab',startDate:'2018-01'}],skills:[{name:'Data',keywords:['SQL','R']},{name:'Talk'}],certificates:[{name:'PSM',issuer:'Org',date:'2021-05-02'}],education:[{studyType:'BA',area:'Law',institution:'U'}],languages:[{language:'Spanish',fluency:'Native'},{language:'English'}]});globalThis.imported=()=>{page({basics:{name:'Sam',headline:'Coach'},roles:[{id:'r',title:'Agile Coach',company:'Uno',start:'Jan 2020',end:'Present',bullets:[{id:'b',text:'Led six delivery teams across sites'}]}],lists:[{title:'Skills',items:[{id:'i',text:'SQL and data'}]}],apps:[{id:'a'}]});return ()=>buildDecisions({basics:{name:'SAM',headline:'Lead',email:'s@example.com'},roles:[{title:'Agile coach',company:'uno',start:'Mar 2020',end:'Present',bullets:['Led six delivery teams across sites.','Led seven delivery teams across sites','Wrote a guide']},{title:'Dev',company:'Dos',start:'2015',end:'2019',bullets:['Fixed bugs']}],lists:{Skills:['SQL and data','Python']}},'en',{on:false})};globalThis.fullCV=()=>{board.stage=()=>'Applied';board.gaps=()=>({pool:2,items:[{kind:'kw',term:'SQL',n:1,pct:50,addable:true,ex:[{id:'1',t:'T',c:'C',m:60}]}]});state=validate(sample());state.downloaded=1;const b=state.roles[0].bullets;b[0].draft=1;b[1].tr=1;state.roles[0].ask='How many?';state.lists[1].items[0].meta={expires:'Jan 2020'};Object.assign(state,{profiles:[{id:'o',name:'Ops',headline:'h',summary:'s',kw:['queue'],es:{},ai:1}],imports:[{date:'d',name:'n',applied:1}],answers:{notice:'x'}});state.apps=[{id:'a',jobId:'1',company:'C',role:'R',url:'',posting:'queue queue sql '.repeat(9),snip:true,status:'Applied',applied:'2026-12-01',follow:'2026-12-02',notes:'',hidden:{},over:{headline:'H',summary:'S',b:{sb1:'x'}},lang:'en',profile:'o',cover:'c',ref:'r',dm:'d',prep:{questions:[{q:'q',evidence:['sb1'],tip:'t'}],gaps:['g']},mgr:{call:'yes',first:'f',needs:[{need:'n',status:'thin',evidence:['sb1'],note:'n'}],ask:['a']}}];imp.decisions=buildDecisions({basics:{name:'Z'},lists:{Skills:['New']}},'en',{}).D;proposal={headline:'H',summary:'S 9',include:['sb1'],rewrites:[{id:'sb1',text:'t'}],missing:['m'],questions:['q']};setAside('Old')};globalThis.fitted=(a,b,c,d,list)=>{printed();const l=(id,n)=>Array.from({length:n},(_,i)=>({id:id+i,text:'Line '+i})),role=(id,start,n)=>({id,title:id,start,bullets:l(id,n)});page({roles:[role('d','2022',d),role('c','2021',c),role('b','2020',b),role('a','2019',a)],lists:[{title:'Languages',items:l('l',list)}]});const pages=()=>{pageCache.k='';return pageCount(blocks())},off=()=>'abcdl'.split('').map((k)=>Object.keys(state.baseHidden).filter((x)=>x[0]===k).length);fitPages();return {pages,off}};globalThis.read1=(t)=>{el('#impFile').files=[];el('#impText').value=t;eval('(()=>{const cap=()=>null;'+inTurn(structure)+inTurn(readResume)+'readResume()})()')};globalThis.asManager=(answer)=>{let p;const claudeText=(x)=>{p=x;return answer?{text:'x '+answer}:{error:'Claude is busy.'}};eval('('+inTurn(managerRead)+')')();return p};globalThis.moving=(name,more='')=>{const text=(n)=>inClosure('inTurn('+n+')');return inClosure('(()=>{const soon=(p)=>p;'+text('readDocs')+more+text(name)+'return '+name+'})()')};globalThis.dataFile=(store,docs={})=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-01T1',store,docs});globalThis.planned=(gap,p)=>{const got=[],pl=el('#plan'),was=document.createElement;document.createElement=()=>({});pl.isConnected=true;pl.querySelector=(s)=>s==='.lll'?{after:(x)=>got.push(x.innerHTML.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim())}:null;el('#planH').textContent=gap;return (f)=>{f();document.createElement=was;return got.pop()||''}};",
+ "pages": [
+  "site/index.html"
+ ],
+ "cases": [
+  {
+   "name": "a link that is not a web address never opens",
+   "run": "[\"javascript:alert(1)\",\" JavaScript:alert(1)\",\"data:text/html,x\",\"https://example.com/jobs/1\"].map((url)=>norm({id:\"a\",url}).url)",
+   "want": [
+    "",
+    "",
+    "",
+    "https://example.com/jobs/1"
+   ],
+   "source": "Only http and https are web addresses that a posting can have."
+  },
+  {
+   "name": "a job with holes or an impossible score still shows, and one with no id does not",
+   "run": "(()=>{const j=norm({id:\" 7 \",s:140,st:\"hired\"});return [j.id,j.t,j.ls.length,j.fam.length,j.src.length,j.s,j.st,norm({id:\"b\",s:-5}).s,norm({id:\"c\",s:\"abc\"}).s,norm({t:\"x\"}),norm(null)]})()",
+   "want": [
+    "7",
+    "Untitled role",
+    1,
+    1,
+    1,
+    100,
+    "sourced",
+    0,
+    0,
+    null,
+    null
+   ],
+   "source": "A score goes from 0 to 100, a card needs a title, a place, a family and a source, and a stage needs one of the seven lists."
+  },
+  {
+   "name": "pay is exact in both currencies, an estimate says so, and half a number shows nothing",
+   "run": "(()=>{decodeCore({fx:{mep:1000}});return [[4000,5500,0],[2500,2500,1],[\"4000\",5500,0]].map((pay)=>payTxt(norm({id:\"e\",pay})))})()",
+   "want": [
+    "USD 4k–5.5k/mo · ARS 4.0M–5.5M · posted",
+    "≈ USD 2.5k/mo · ARS 2.5M · est.",
+    ""
+   ],
+   "source": "By hand, at 1000 pesos for a dollar: 4000 dollars are 4.0 million pesos."
+  },
+  {
+   "name": "the day of a posting is right in each form, and is counted back from the day of the list",
+   "run": "[decodeCore({base:\"2027-01-02\",k:{loc:[\"Remote\"]},li:\"https://example.com/{}\",r:[[\"li42\",\"A\",\"B\",[0],0,3,50],[\"x\",\"A\",\"B\",[9],0,\"?\",50],\"broken\"]}).map((j)=>j&&[j.d,j.url,j.ls[0]]),[\"05/12/2026\",\"2026-12-05T23:30:00-03:00\",\"soon\"].map((d)=>norm({id:\"d\",d}).d)]",
+   "want": [
+    [
+     [
+      "2026-12-30",
+      "https://example.com/42",
+      "Remote"
+     ],
+     [
+      "",
+      "",
+      "—"
+     ],
+     null
+    ],
+    [
+     "2026-12-05",
+     "2026-12-05",
+     ""
+    ]
+   ],
+   "source": "By hand: 3 days before 2 January 2027 is 30 December 2026. In Argentina 05/12/2026 is 5 December."
+  },
+  {
+   "name": "applying sets the next step to 7 days later, also over an old date",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'f1'}],{nexts:{f1:'2026-01-05'}});const was=saved('next').f1;JFB.move('f1','applied');day('2026-12-12');JFB.move('f1','applied');return [was,saved('stage').f1,saved('next').f1,shows('applied')]})()",
+   "want": [
+    "2026-01-05",
+    "applied",
+    "2026-12-17",
+    [
+     "f1"
+    ]
+   ],
+   "source": "The message says 7 days: 10 and 7 make 17 December. A second press on the same list, two days later, changes nothing.",
+   "from": "An old deadline stayed as the next step after an application. Fixed in fe54094 (#62)."
+  },
+  {
+   "name": "the day of an application stays through an interview and a rejection, and the week counts it",
+   "run": "(()=>{const week=()=>el('#health').innerHTML.match(/<b>(.*?)<\\/b>/)[1];day('2026-12-10');fresh([{id:'g1'},{id:'g2'}],{nexts:{g2:'2027-03-01'}});JFB.move('g1','applied');day('2026-12-12');JFB.move('g1','interview');day('2026-12-15');JFB.move('g1','passed');JFB.move('g2','passed');const r=[saved('chk'),saved('moved').g1,saved('next'),week()];day('2026-12-18');JFB.move('g2','short');return [...r,week()]})()",
+   "want": [
+    {
+     "g1": {
+      "ap": "2026-12-10"
+     }
+    },
+    "2026-12-15",
+    {},
+    "1 of 5",
+    "0 of 5"
+   ],
+   "source": "The application was sent on 10 December. On 15 December that is 5 days ago, and on 18 December it is 8. A role that is passed needs no next step."
+  },
+  {
+   "name": "undo puts back the stage, the next step and the day of the application",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'h1'},{id:'h2'}],{nexts:{h1:'2026-01-05'}});JFB.move('h2','short');JFB.move('h1','applied');const was=[JFB.stage('h1'),shows('applied')];undoLast();return [was,JFB.stage('h1'),shows('sourced'),shows('applied'),saved('stage'),saved('moved'),saved('next'),saved('chk')]})()",
+   "want": [
+    [
+     "Applied",
+     [
+      "h1"
+     ]
+    ],
+    "Sourced",
+    [
+     "h1"
+    ],
+    [],
+    {
+     "h2": "short"
+    },
+    {
+     "h2": "2026-12-10"
+    },
+    {
+     "h1": "2026-01-05"
+    },
+    {}
+   ],
+   "source": "Nothing of the last move may stay, and the move before it stays."
+  },
+  {
+   "name": "a change on another device and a change here both stay",
+   "run": "(()=>{fresh([{id:'i1'},{id:'i2'},{id:'i3'}]);const a=firstLoad({stars:{i3:{t:'A',c:'B'}},notes:{i1:'old'}},5),r=()=>[saved('stage'),saved('notes'),saved('star'),shows('applied'),shows('interview')];JFB.move('i1','applied');a.board={state:{i2:'interview'},notes:{i1:'new'}};a.at=9;a.push();const pushed=[...r(),a.board.state];a.tell?.({state:{i1:'applied',i2:'offer'},notes:{i1:'new'}},a.at+9);return [...pushed,shows('applied'),shows('offer')]})()",
+   "want": [
+    {
+     "i1": "applied",
+     "i2": "interview"
+    },
+    {
+     "i1": "new"
+    },
+    {},
+    [
+     "i1"
+    ],
+    [
+     "i2"
+    ],
+    {
+     "i1": "applied",
+     "i2": "interview"
+    },
+    [
+     "i1"
+    ],
+    [
+     "i2"
+    ]
+   ],
+   "source": "The move was made here. The stage of the second role, the new note and the lost star come from the other device. The account then gets both.",
+   "from": "The newest copy of the whole board won, so a phone removed a change of a computer. Fixed in fe54094 (#62)."
+  },
+  {
+   "name": "broken data from the account removes no stage, star or note",
+   "run": "(()=>{const b={state:{j1:'offer'},stars:{j1:{t:'A',c:'B'}},notes:{j1:'n'}};fresh([{id:'j1'}],b);boardTake({state:null,stars:[1,2],notes:'x'});return [saved('stage'),saved('star'),saved('notes'),shows('offer')]})()",
+   "want": [
+    {
+     "j1": "offer"
+    },
+    {
+     "j1": {
+      "t": "A",
+      "c": "B"
+     }
+    },
+    {
+     "j1": "n"
+    },
+    [
+     "j1"
+    ]
+   ]
+  },
+  {
+   "name": "the button for AI work never hides a role that the person moved or starred",
+   "run": "(()=>{const qa={fam:['QA & Quality']};fresh([{id:'l1',...qa},{id:'l2',...qa},{id:'l3',...qa},{id:'l4',fam:['AI Adoption']}],{state:{l1:'apply'},stars:{l2:{t:'A',c:'B'}}});el('#focB').heard.click();const r=[shows('apply'),shows('sourced').sort()];resetFilters();return [...r,shows('sourced').sort()]})()",
+   "want": [
+    [
+     "l1"
+    ],
+    [
+     "l2",
+     "l4"
+    ],
+    [
+     "l2",
+     "l3",
+     "l4"
+    ]
+   ],
+   "source": "QA is not one of the four families of the button. With no filter all four show."
+  },
+  {
+   "name": "a role that the person cannot take is hidden, and an unclear one stays",
+   "run": "[\"Restricted: US only\",\"On-site abroad\",\"Out of reach: on-site\",\"Unclear\",\"Maybe: check work mode\",\"LATAM OK\"].map((elig)=>match(norm({id:\"m\",elig}),[],true))",
+   "want": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "source": "Eligible for me hides roles that need a person to live or work elsewhere. A Maybe can still be a yes."
+  },
+  {
+   "name": "a city written with its country still finds the roles near it, for each way of working",
+   "run": "(()=>{const f=(accept,mode)=>{setProf({kind:\"own\",city:\"Córdoba, Argentina\",accept,ba:false});return eligFor({elig0:\"Córdoba\",ls:[\"Córdoba, Argentina\"],mode})};const out=[f(\"hybrid\",\"Hybrid\"),f(\"remote\",\"Hybrid\"),f(\"hybrid\",\"On-site\"),f(\"onsite\",\"On-site\"),f(\"remote\",\"Remote\")];setProf(null);return out})()",
+   "want": [
+    "Córdoba",
+    "Out of reach: hybrid elsewhere",
+    "Out of reach: on-site",
+    "Córdoba",
+    "Córdoba"
+   ],
+   "from": "With the country in the city field, a hybrid role in that same city was out of reach. Fixed in fe54094 (#62)."
+  },
+  {
+   "name": "a line that is switched off in the CV stays out of the text for the match",
+   "run": "recText({basics:{name:\"A\"},roles:[{id:\"r1\",title:\"Coach\",company:\"C\",start:\"2020\",bullets:[{id:\"b1\",text:\"one\"},{id:\"b2\",text:\"private\"}]},{id:\"r2\",title:\"Old\",company:\"D\"}],baseHidden:{b2:1,r2:1}})",
+   "want": "A\nCoach · C · 2020\n• one"
+  },
+  {
+   "name": "the advice goes with the match, and says when a role cannot hire the person, or may not",
+   "run": "(()=>{fresh([{id:'z'}]);useRec({v:1,basics:{name:'Sample'},roles:[{id:'r',title:'Scrum Master',company:'X',bullets:[{id:'b',text:'Kanban and Scrum with six teams in 12 years. '+'Plain words. '.repeat(20)}]}]});const f=(id,s,elig,more)=>{const h=reportHTML(norm({id,t:'Scrum Master',fam:['Agile Delivery'],s,elig,...more}));return h.match(/match (\\d+)/)[1]+' '+h.match(/Recommendation:<\\/b> (.*?)<\\/p>/)[1]};const r=[f('r1',100,'LATAM OK'),f('r2',0,'LATAM OK'),f('r3',100,'LATAM OK',{gaps:['PMP asked']}),f('r8',100,'LATAM OK',{gaps:['15+ yrs asked']}),f('r9',100,'LATAM OK',{gaps:['10+ yrs asked']}),f('r4',50,'LATAM OK',{fam:['Data & BI']}),f('r5',20,'LATAM OK',{t:'Data Engineer',fam:['Data & BI'],why:['Python','SQL'],gaps:['PhD asked']}),f('r6',100,'Remote (check)'),f('r7',100,'Restricted: US only')];useRec({v:1,wiped:true,basics:{},roles:[]});return r})()",
+   "want": [
+    "78 Apply now",
+    "63 Apply",
+    "72 Apply",
+    "72 Apply",
+    "78 Apply now",
+    "44 Keep in Sourced; apply only if it is a company you want",
+    "25 Low priority",
+    "76 Confirm it hires from Argentina, then: apply now",
+    "73 Skip: location-restricted"
+   ],
+   "source": "By hand from the weights in matchOf, for example 0.55 x 62 + 0.3 x 95 + 0.15 x 100 = 77.6. Apply now needs 70 and no requirement that is open. The CV has 12 years, so 10 are met and 15 are not."
+  },
+  {
+   "name": "the first load joins the board of a browser that was never signed in with the one of the account",
+   "run": "(()=>{const both=(mine,at,theirs,when)=>{fresh([{id:'o1'},{id:'o2'}],{state:mine},at);const a=firstLoad(theirs&&{state:theirs},when);a.push();return [saved('stage'),shows('applied'),shows('offer'),a.board.state]};return [both({o1:'applied'},0,{o2:'offer'},5),both({o1:'applied'},0,null,0),both({},0,{o2:'offer'},5),both({o1:'applied'},9,{o1:'short'},5)]})()",
+   "want": [
+    [
+     {
+      "o1": "applied",
+      "o2": "offer"
+     },
+     [
+      "o1"
+     ],
+     [
+      "o2"
+     ],
+     {
+      "o1": "applied",
+      "o2": "offer"
+     }
+    ],
+    [
+     {
+      "o1": "applied"
+     },
+     [
+      "o1"
+     ],
+     [],
+     {
+      "o1": "applied"
+     }
+    ],
+    [
+     {
+      "o2": "offer"
+     },
+     [],
+     [
+      "o2"
+     ],
+     {
+      "o2": "offer"
+     }
+    ],
+    [
+     {
+      "o1": "applied"
+     },
+     [
+      "o1"
+     ],
+     [],
+     {
+      "o1": "applied"
+     }
+    ]
+   ],
+   "source": "A board with no date came before any account. In the last one, this browser has the newer move of the same role. The account then gets the joined board. "
+  },
+  {
+   "name": "words of a posting or a note never become code in the page",
+   "run": "(()=>{const x='<img src=x>',l=[x];fresh([{id:'p1',t:x,c:x,ls:l,why:l,gaps:l,src:l,fam:l,elig:x,desc:1,snip:x,mode:x,sal:x,ap:x}],{notes:{p1:'</textarea>'+x},nexts:{p1:x}});open('p1');const j=norm({id:'p1',t:x,c:x,ls:l,why:l,gaps:l,src:l,fam:l,elig:x,snip:x});return [card(j),el('#dlgb').innerHTML,el('#health').innerHTML].map((h)=>[h.includes('<img'),h.includes('&lt;img')])})()",
+   "want": [
+    [
+     false,
+     true
+    ],
+    [
+     false,
+     true
+    ],
+    [
+     false,
+     false
+    ]
+   ],
+   "source": "Postings come from many sites, so a < must stay a letter."
+  },
+  {
+   "name": "the arrow moves a role one list to the right, and the cross takes it out",
+   "run": "(()=>{fresh([{id:'q1'},{id:'q2'}]);const r=[];for(let i=0;i<6;i++){press('#board',{adv:'q1'});r.push(saved('stage').q1)}press('#board',{pass:'q2'});return [r,shows('sourced'),shows('offer'),shows('passed')]})()",
+   "want": [
+    [
+     "short",
+     "apply",
+     "applied",
+     "interview",
+     "offer",
+     "offer"
+    ],
+    [],
+    [
+     "q1"
+    ],
+    [
+     "q2"
+    ]
+   ],
+   "source": "The order of the lists on the screen. After Offer there is no next list."
+  },
+  {
+   "name": "the line of next actions names what is due, with the first interview first",
+   "run": "(()=>{day('2026-12-20');const line=()=>[...el('#health').innerHTML.matchAll(/data-go=\"(\\w+)\".*?<b>(.*?)<\\/b>/g)].map((m)=>m[2]+' '+m[1]);const board=(state,nexts,moved)=>{fresh(['r1','r2','r3','r4','r5'].map((id)=>({id})),{state,nexts,moved});return line()};return [board({r1:'interview',r2:'interview',r3:'applied',r5:'apply'},{r1:'2026-12-28',r2:'2026-12-22'},{r3:'2026-12-13'}),board({r1:'interview',r3:'applied',r4:'applied',r5:'apply'},{r1:'2026-12-19',r3:'2026-12-20',r4:'2026-12-21'},{}),board({r3:'applied',r4:'applied'},{},{r3:'2026-12-12',r4:'2026-12-13'})]})()",
+   "want": [
+    [
+     "Prepare r2",
+     "Prepare r1",
+     "Apply r5"
+    ],
+    [
+     "Update r1",
+     "Follow up r3",
+     "Apply r5"
+    ],
+    [
+     "Follow up r3"
+    ]
+   ],
+   "source": "The day is 20 December. A date of today is due, and one of tomorrow is not. With no date, more than 7 days must pass: 12 December is 8 days ago, and 13 December is 7."
+  },
+  {
+   "name": "the best role comes first, a role with a date before it, and each filter keeps the right side",
+   "run": "(()=>{day('2026-12-20');fresh([{id:'s1',s:50,d:'2026-12-19'},{id:'s2',s:70,d:'2026-11-01',t:'Líder Ágil'},{id:'s3',s:60,d:'2026-12-13',pay:[2000,3000,0]},{id:'s4',s:90,elig:'Restricted: US only'},{id:'s5',s:40,d:'2026-12-12'}],{nexts:{s5:'2026-12-30'}});const now=()=>shows('sourced').join(' '),pick=(o)=>{el('#fltP').heard.click({target:{closest:()=>({id:'',dataset:{},...o})}});return now()},off=()=>resetFilters();const r=[now(),pick({dataset:{min:'60'}})];off();r.push(pick({dataset:{age:'7'}}));off();r.push(pick({id:'paid'}));off();for(const q of ['lider','agil lider','lider kanban']){filt.q=q;applyF();r.push(now())}off();el('#sort').heard.change({target:{value:'d'}});return [...r,now()]})()",
+   "want": [
+    "s5 s2 s3 s1",
+    "s2 s3",
+    "s3 s1",
+    "s3",
+    "s2",
+    "s2",
+    "",
+    "s5 s1 s3 s2"
+   ],
+   "source": "Scores 70, 60 and 50. From 13 to 20 December there are 7 days, and from 12 December 8. All the words of a search count. The role with a next step stays first."
+  },
+  {
+   "name": "a star, a note and a date are saved when the person sets them, and go away when the person clears them",
+   "run": "(()=>{fresh([{id:'t1',t:'A',c:'B'}]);const all=()=>[Object.keys(saved('star')),saved('notes'),saved('next')],type=(id,value)=>el('#dlg').heard.input({target:{id,value}});open('t1');toggleStar('t1');type('nt',' call Ana ');type('nx','2026-12-30');const r=[all()];toggleStar('t1');type('nt',' ');type('nx','');r.push(all());fresh([{id:'k9',t:'Lider  de adopcion',c:'ACME'}],{stars:{k0:{t:'Líder de Adopción',c:'Acme'}}});return [...r,Object.keys(saved('star'))]})()",
+   "want": [
+    [
+     [
+      "t1"
+     ],
+     {
+      "t1": "call Ana"
+     },
+     {
+      "t1": "2026-12-30"
+     }
+    ],
+    [
+     [],
+     {},
+     {}
+    ],
+    [
+     "k9"
+    ]
+   ],
+   "source": "In the last part, a refresh of the list gave the role of the star a new id."
+  },
+  {
+   "name": "the copy for a spreadsheet keeps each cell in its place, and none can run as a formula",
+   "run": "(()=>{fresh([{id:'u1',t:'Say \"hi\", now',c:'=1+1',s:70,url:'https://example.com/1'},{id:'u2',t:'+B',c:'-C',elig:'Restricted: US only'}],{notes:{u1:'@me'}});el('#copy').heard.click();const rows=el('#csvt').value.split('\\n'),head=rows[0].slice(1,-1).split('\",\"'),one=rows[1].slice(1,-1).split('\",\"');return [rows.length,head.length===one.length,...['Stage','Fit','Title','Company','Link','Notes'].map((h)=>one[head.indexOf(h)])]})()",
+   "want": [
+    2,
+    true,
+    "Sourced",
+    "70",
+    "Say \"\"hi\"\", now",
+    "'=1+1",
+    "https://example.com/1",
+    "'@me"
+   ],
+   "source": "A quote is doubled in this format. A spreadsheet runs a cell that starts with =, +, - or @. The second role is hidden, so it is not in the copy."
+  },
+  {
+   "name": "a backup file brings back each saved part, takes the newer copy, and refuses a damaged file",
+   "page": "site/move.js",
+   "run": "(()=>{const text=['jf-board-at','jf-cvrec-synced','jf-cvoff','jf-dens'],json=['jf-stage','jf-notes','jf-moved','jf-next','jf-star','jf-chk','jf-profile','jf-cv','jf-cvrec','jf-cvrec-aside','jf-coach','jf-coach-sel','jf-compass','jf-compass-ui','jf-grow','jf-grow-res','jf-filt'],file=(store,docs={},more)=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-23',store,docs,...more});text.forEach((k)=>localStorage.setItem(k,'5'));json.forEach((k)=>localStorage.setItem(k,JSON.stringify({k})));const f=newest({store:readStore(),docs:{}}),back=read(file(f.store,f.docs));const lost=[...text,...json].filter((k)=>back.store[k]!==localStorage.getItem(k));const doc=(o,updatedAt)=>({json:JSON.stringify(o),updatedAt}),two=read(file({'jf-stage':'{\"a\":\"short\"}','jf-board-at':'5','jf-cvrec':'{\"n\":\"new\",\"updatedAt\":9}','jf-coach':'{\"n\":\"old\",\"updatedAt\":2}'},{board:doc({state:{a:'offer'}},7),cv:doc({n:'old',updatedAt:3},3),coach:doc({n:'new',updatedAt:4},4)})).store;return [lost,...['jf-stage','jf-cvrec','jf-coach'].map((k)=>{const o=JSON.parse(two[k]);return o.a||o.n}),read(file({'jf-stage':'{\"a\":'})),read(file({'jf-stage':'{}'},{},{app:'other'})),read('')]})()",
+   "want": [
+    [],
+    "offer",
+    "new",
+    "new",
+    null,
+    null,
+    null
+   ],
+   "source": "The 21 names are the ones that the views save. The board of the account is from 7, after 5. The CV here is from 9, after 3."
+  },
+  {
+   "name": "the year of birth is not a year of work",
+   "run": "profileFrom('Fecha de nacimiento: 14/03/1985. Coach desde 2015.').yrs===new Date().getFullYear()-2015",
+   "want": true,
+   "source": "The coach works since 2015, so the years are this year less 2015.",
+   "from": "The first year in the text counted as the first year of work. Found on 23 December 2026, repaired in round 5."
+  },
+  {
+   "name": "a date of birth or an age is no year of work, in each usual form, and the years of work still count",
+   "run": "[['Nacido en Córdoba el 14 de marzo de 1985. Coach desde 2015'],['Date of birth: 1985-03-14\\nCoach since 2015'],['Fecha de nacimiento\\n14/03/1985\\nCoach 2015'],['Born 14 March 1985. Coach since 2015'],['Edad: 41 años. Coach, 11 años de experiencia'],['Age 41, 11 years of experience'],['Tengo 41 años. Coach desde 2015'],['Tengo 15 años de experiencia'],['Coach desde 2015\\nNacionalidad argentina\\nDesde 2003 en Globant'],['Fecha de nacimiento: 14/03/85\\nCoach desde 2015']].map(([t])=>profileFrom(t).yrs)",
+   "want": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    15,
+    23,
+    11
+   ],
+   "source": "By hand, in 2026: 2015 is 11 years ago and 2003 is 23. A city or a nationality is no date of birth.",
+   "from": "An age such as 41 years also counted as 41 years of work. Found on 23 December 2026, repaired in round 5."
+  },
+  {
+   "name": "the first load keeps the moves of this browser and the ones of the account",
+   "run": "(()=>{const both=(at)=>{fresh([{id:'o1'},{id:'o2'}],{state:{o1:'applied'},chk:{o1:{ap:'2026-12-10'}}},at);const a=firstLoad({state:{o2:'offer'}},5);a.push();return [saved('stage'),saved('chk').o1,a.board.state]};return [both(3),both(9)]})()",
+   "want": [
+    [
+     {
+      "o1": "applied",
+      "o2": "offer"
+     },
+     {
+      "ap": "2026-12-10"
+     },
+     {
+      "o1": "applied",
+      "o2": "offer"
+     }
+    ],
+    [
+     {
+      "o1": "applied",
+      "o2": "offer"
+     },
+     {
+      "ap": "2026-12-10"
+     },
+     {
+      "o1": "applied",
+      "o2": "offer"
+     }
+    ]
+   ],
+   "source": "Each role is on one side only, so both stay. This is the saved form from before the repair, with no board that both sides agreed on.",
+   "from": "The newer of the two whole boards replaced the other one at the first load. Found on 23 December 2026, repaired in round 5."
+  },
+  {
+   "name": "the first load takes the newest move of a role with its own dates, keeps the day of the application, and joins two notes",
+   "run": "(()=>{const sides=[{state:{p1:'applied',p2:'passed',p3:'short',p4:'offer',p5:'applied'},moved:{p1:'2026-12-10',p2:'2026-12-12',p3:'2026-12-12',p4:'2026-12-12',p5:'2026-12-10'},nexts:{p1:'2026-12-17',p5:'2026-12-29'},chk:{p1:{ap:'2026-12-10',applied0:1}},notes:{p1:'Call Ana',p2:'Too far'}},{state:{p1:'interview',p2:'applied',p3:'applied',p4:'passed',p5:'interview'},moved:{p1:'2026-12-12',p2:'2026-12-10',p3:'2026-12-10',p4:'2026-12-12',p5:'2026-12-12'},nexts:{p2:'2026-12-17',p3:'2026-12-17'},chk:{p1:{interview1:1},p2:{ap:'2026-12-10'},p3:{ap:'2026-12-10'}},notes:{p1:'Call Ana on Monday',p2:'Pay is low'}}];const go=(mine,theirs,at)=>{fresh([{id:'p1'}],sides[mine],at);const a=firstLoad(sides[theirs],5);return ['stage','moved','next','chk','notes'].map((k)=>saved(k)).concat(JSON.stringify(a.board.state)===JSON.stringify(saved('stage')))};const x=go(0,1,3),y=go(1,0,9);return [x,x.slice(1,4).map((v,i)=>[v,y[i+1]].map((o)=>[...JSON.stringify(o)].sort().join('')).reduce((p,q)=>p===q)),y[0].p4]})()",
+   "want": [
+    [
+     {
+      "p1": "interview",
+      "p2": "passed",
+      "p3": "short",
+      "p4": "passed",
+      "p5": "interview"
+     },
+     {
+      "p1": "2026-12-12",
+      "p2": "2026-12-12",
+      "p3": "2026-12-12",
+      "p4": "2026-12-12",
+      "p5": "2026-12-12"
+     },
+     {
+      "p5": "2026-12-29"
+     },
+     {
+      "p1": {
+       "ap": "2026-12-10",
+       "applied0": 1,
+       "interview1": 1
+      },
+      "p2": {
+       "ap": "2026-12-10"
+      }
+     },
+     {
+      "p1": "Call Ana on Monday",
+      "p2": "Pay is low\n\nToo far"
+     },
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    "passed"
+   ],
+   "source": "By hand. A move of 12 December is after one of 10 December. The page sets a next step 7 days after an application, so 17 December goes away with that stage, and 29 December is a date that the person chose. Two moves on the same day: the newer board wins, on both devices."
+  },
+  {
+   "name": "what the person removed stays removed at the next visit, on this device and on the other one",
+   "run": "(()=>{const base={state:{q1:'applied',q2:'short'},notes:{q1:'n',q2:'m'},moved:{},nexts:{},chk:{},stars:{q1:{t:'A',c:'B'},q2:{t:'C',c:'D'}}},mine={...base,notes:{q1:'n'},stars:{q2:{t:'C',c:'D'}}},theirs={...base,state:{q1:'applied',q2:'short',q3:'offer'},notes:{q1:'n',q2:'m'},stars:{q1:{t:'A',c:'B'}}},look=()=>[saved('stage'),saved('notes'),Object.keys(saved('star'))];fresh([{id:'q1'}],mine,9,base);const a=firstLoad(theirs,12),first=look(),sent=Object.keys(a.board.stars),at=a.at;fresh([{id:'q1'}],a.board,at,saved('board-base'));firstLoad(a.board,at);const again=look();fresh([{id:'q1'}],base,9,base);const b=firstLoad(theirs,12);return [first,sent,JSON.stringify(again)===JSON.stringify(first),look()[2],b.at]})()",
+   "want": [
+    [
+     {
+      "q1": "applied",
+      "q2": "short",
+      "q3": "offer"
+     },
+     {
+      "q1": "n"
+     },
+     []
+    ],
+    [],
+    true,
+    [
+     "q1"
+    ],
+    12
+   ],
+   "source": "By hand. This browser removed the note of q2 and the star of q1. The other device added q3 and removed the star of q2. All of it stays. When this browser changed nothing, the account is right as it is, and gets no new copy."
+  },
+  {
+   "name": "a broken board in the account, or one that this browser lost, removes nothing at the first load",
+   "run": "(()=>{const b={state:{r1:'offer'},notes:{r1:'n'},moved:{},nexts:{},chk:{},stars:{r1:{t:'A',c:'B'}}},go=(mine,theirs,lose)=>{fresh([{id:'r1'}],mine,9,b);if(lose)['stage','notes','star'].forEach((k)=>localStorage.removeItem('jf-'+k));const a=firstLoad(theirs,12);a.push();return [saved('stage'),saved('notes'),Object.keys(saved('star')),a.board.state]};return [go(b,{state:null,stars:[1],notes:'x'}),go(b,{}),go(b,[1]),go({},b,true)]})()",
+   "want": [
+    [
+     {
+      "r1": "offer"
+     },
+     {
+      "r1": "n"
+     },
+     [
+      "r1"
+     ],
+     {
+      "r1": "offer"
+     }
+    ],
+    [
+     {
+      "r1": "offer"
+     },
+     {
+      "r1": "n"
+     },
+     [
+      "r1"
+     ],
+     {
+      "r1": "offer"
+     }
+    ],
+    [
+     {
+      "r1": "offer"
+     },
+     {
+      "r1": "n"
+     },
+     [
+      "r1"
+     ],
+     {
+      "r1": "offer"
+     }
+    ],
+    [
+     {
+      "r1": "offer"
+     },
+     {
+      "r1": "n"
+     },
+     [
+      "r1"
+     ],
+     {
+      "r1": "offer"
+     }
+    ]
+   ],
+   "source": "A part that is no list of roles says nothing about what the person removed. An empty browser did not remove anything either."
+  },
+  {
+   "name": "a note from another device stays when the open panel closes, and does not overwrite what the person types",
+   "run": "(()=>{day('2026-12-10');const b={...{state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}},notes:{v1:'Call Ana'}},nt=el('#nt'),nx=el('#nx'),go=()=>{fresh([{id:'v1'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('v1');nt.value='Call Ana';nx.value='';document.activeElement=null;return a},type=(more)=>{const at=nt.selectionStart;nt.value=nt.value.slice(0,at)+more+nt.value.slice(at);nt.selectionStart=nt.selectionEnd=at+more.length;el('#dlg').heard.input({target:{id:'nt',value:nt.value}})},r=[];let a=go();a.tell({...b,notes:{v1:'Call Ana on Monday'},nexts:{v1:'2026-12-28'}},9);r.push(nt.value,nx.value);closeDlg();r.push(saved('notes').v1);a=go();document.activeElement=nt;nt.selectionStart=nt.selectionEnd=8;type(' and ask ');a.board={...b,notes:{v1:'Pay is low'}};a.at=1e15;a.push();r.push(nt.value);type('Beto');r.push(saved('notes').v1);document.activeElement=null;closeDlg();a.push();r.push(a.board.notes.v1);a=go();document.activeElement=nt;nt.selectionStart=nt.selectionEnd=8;type(' and ask ');a.tell({...b,notes:{v1:'Pay is low'}},9);type('Beto');r.push(nt.value,saved('notes').v1);document.activeElement=null;closeDlg();return r})()",
+   "want": [
+    "Call Ana on Monday",
+    "2026-12-28",
+    "Call Ana on Monday",
+    "Call Ana and ask \n\nPay is low",
+    "Call Ana and ask Beto\n\nPay is low",
+    "Call Ana and ask Beto\n\nPay is low",
+    "Pay is low\n\nCall Ana and ask Beto",
+    "Pay is low\n\nCall Ana and ask Beto"
+   ],
+   "source": "By hand. In the first part nobody types here, so the box shows the note and the date of the phone. In the second part the person has typed a space and goes on, so the text, the space and the place of the cursor stay, and the other note stands next to it: after it, or before it when the phone has the newer board.",
+   "from": "The panel saved its old text when it closed, so a note of the phone was lost on both devices. Found on 23 December 2026 by a fresh reader, repaired in round 5."
+  },
+  {
+   "name": "a save that did not arrive does not count as one, so the next visit still joins the two boards",
+   "run": "(()=>{day('2026-12-10');const X=2e15,b={...{state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}},state:{w1:'short'}},jobs=[{id:'w1'},{id:'w2'},{id:'w3'}];fresh(jobs,b,X,b);const a=firstLoad(b,X);JFB.move('w1','applied');Object.defineProperty(a,'board',{get:()=>b,set(){throw new Error('offline')}});a.push();const at=()=>+localStorage.getItem('jf-board-at'),first=at();const again=()=>({state:saved('stage'),notes:{},moved:saved('moved'),nexts:saved('next'),chk:saved('chk'),stars:{}});fresh(jobs,again(),first,saved('board-base'));const c=firstLoad({...b,state:{w1:'short',w2:'offer'}},X+1);c.push();const r=[first===X+1,c.board.state,at()===c.at];let once=true,v=c.board;Object.defineProperty(c,'board',{get:()=>v,set(o){v=o;if(once){once=false;JFB.move('w3','short')}}});JFB.move('w2','passed');c.push();return [...r,at()===c.at,c.board.state.w3||'']})()",
+   "want": [
+    false,
+    {
+     "w1": "applied",
+     "w2": "offer"
+    },
+    true,
+    false,
+    ""
+   ],
+   "source": "The clock of this computer is behind, so both devices give their copy the time of the last one plus 1. The first save fails, and the other device takes that same number. In the last part the person moves w3 while a copy is on its way: that copy does not have w3, so the two boards are not the same yet.",
+   "from": "The page wrote the time of a copy before the copy was saved, so the next visit took both boards for the same one, and overwrote the other device. Found on 23 December 2026 by a fresh reader, repaired in round 5."
+  },
+  {
+   "name": "years of work after the word tengo, a city of birth or a year on the next line still count",
+   "run": "(()=>{day('2026-12-10');return ['Tengo 12 años trabajando en tecnología','Tengo 12 años y medio en tecnología','Nacida en Córdoba\\n2003 - 2010 Acme','Lugar de nacimiento: Córdoba. Experiencia 1999-2010 Acme','Nacida en Córdoba. Experiencia desde 1999','Nacida en Córdoba, 1999-2010 Acme','Tengo 41 años, coach desde 2015','Tengo 41 años y soy coach desde 2015','Coach desde 2015\\nTengo 41 años','Fecha de nacimiento:\\n14 de marzo de 1985\\nCoach desde 2015','Lugar y fecha de nacimiento: Córdoba, 14/03/1985\\nCoach desde 2015','F. nac. 14/03/1985. Coach desde 2015','Born\\n1985-03-14\\nCoach since 2015'].map((t)=>profileFrom(t).yrs)})()",
+   "want": [
+    12,
+    12,
+    23,
+    27,
+    27,
+    27,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "source": "By hand, in 2026: 2003 is 23 years ago, 1999 is 27 and 2015 is 11. A year on the line after the birth is one only when that line is a whole date.",
+   "from": "The words that take out a date of birth also took out years of work, so a person with 12 years had none. Found on 23 December 2026 by a fresh reader, repaired in round 5."
+  },
+  {
+   "name": "the last star or stage that the person removed with no connection stays removed",
+   "run": "(()=>{day('2026-12-10');const b={...{state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}},state:{x1:'short'},stars:{x1:{t:'A',c:'B'}}},e={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'x1'}],e,9,b);const a=firstLoad(b,5);return [saved('stage'),saved('star'),a.board.state,a.board.stars]})()",
+   "want": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "source": "By hand. The board that both sides had holds one stage and one star. This browser removed both, and the account did not change.",
+   "from": "An empty board counted as one that never was here, so the account put the star back. Found on 23 December 2026 by a fresh reader, repaired in round 5."
+  },
+  {
+   "name": "the time to close the gaps of a role, and if a plan can close them at all",
+   "page": "site/grow.js",
+   "run": "(()=>{const g=(id,you,t,n,k='miss')=>({id,you,[k]:t,lift:Object.fromEntries(t.map((x)=>[x,n]))});grown([g('one',50,['PMP asked'],10,'open'),g('two',45,['SQL','Python'],8),g('near',36,['Cloud'],19),g('path',35,['Cloud'],19),g('far',34,['Cloud'],20),g('degree',40,['PhD asked'],20,'open'),g('lead',50,['People leadership'],10),g('mba',50,['MBA','Kanban'],5),{id:'boss',t:'Head of Delivery'}]);const r=R.map((r)=>[r.id,r.mo,r.now+'>'+r.reach,(BUCKETS[r.bucket]||['not listed'])[0]].join(' ')).sort();C.ui.hrs=3;prep();return [r,R.filter((x)=>/one|lead/.test(x.id)).map((x)=>x.id+' '+x.mo).sort()]})()",
+   "want": [
+    [
+     "boss 18 50>62 1 to 2 years",
+     "degree 0 40>60 Needs a different path",
+     "far 3 34>54 not listed",
+     "lead 12 50>60 6 to 12 months",
+     "mba 25 50>60 More than 2 years",
+     "near 3 36>55 Within 3 months",
+     "one 5 50>60 3 to 6 months",
+     "path 3 35>54 Needs a different path",
+     "two 6 45>61 3 to 6 months"
+    ],
+    [
+     "lead 12",
+     "one 10"
+    ]
+   ],
+   "source": "By hand. The longest gap counts whole and the others 0.4, rounded up: Python 4 and SQL 3 give 5.2, so 6 months. The bar is 55 of 100, and below 35 today a role is not listed. Half the hours double a course, and not a track record."
+  },
+  {
+   "name": "a gap that is done moves the role up, a target stays with any filter, and the pay filter keeps a role with no pay",
+   "page": "site/grow.js",
+   "run": "(()=>{const l={PMP:10,SQL:8,Python:8,Cloud:9},roles=[{id:'a',miss:['PMP'],lift:l},{id:'b',you:45,miss:['SQL','Python'],lift:l,pay:[1000,2000,0]},{id:'c',miss:['Cloud'],lift:l,pay:[2000,3000,0]},{id:'d',miss:['Cloud'],lift:l,pay:[2000,2999,0]}];grown(roles,{},{gaps:{PMP:{st:3},Python:{st:3},SQL:{st:2}},targets:['b'],ui:{pay:3000}});return [R.map((r)=>[r.id,r.now,r.mo,r.bucket,r.gaps.length,r.vis].join(' ')),trendLine()]})()",
+   "want": [
+    [
+     "b 53 3 1 1 true",
+     "a 60 0 0 0 true",
+     "c 50 3 1 1 true"
+    ],
+    ""
+   ],
+   "source": "The target is first, then the role with no gap left. Python is done, so b has 45 + 8 and only SQL, 3 months. A role that tops out at 2,999 is below 3,000."
+  },
+  {
+   "name": "the list of gaps puts first what opens the most roles, what pays best or what is fastest",
+   "page": "site/grow.js",
+   "run": "(()=>{const l={PMP:10,SQL:8,Kanban:8};grown([{id:'x',miss:['PMP','SQL'],lift:l,pay:[4000,9000,0]},{id:'y',miss:['SQL'],lift:{SQL:12},pay:[1000,3000,0]},{id:'z',miss:['Kanban'],lift:l},{id:'w',miss:['SQL'],lift:{SQL:7},pay:[1000,4000,0]}],{},{targets:['z']});const by=(s)=>{C.ui.sort=s;prep();return GL.map((e)=>[e.t,e.n,e.solo,e.pay,e.lift].join(' '))};return [by('roles'),by('pay').map((x)=>x.split(' ')[0]),by('fast').map((x)=>x.split(' ')[0])]})()",
+   "want": [
+    [
+     "Kanban 1 1 0 8",
+     "SQL 3 2 4000 9",
+     "PMP 1 0 9000 10"
+    ],
+    [
+     "PMP",
+     "SQL",
+     "Kanban"
+    ],
+    [
+     "Kanban",
+     "SQL",
+     "PMP"
+    ]
+   ],
+   "source": "A target counts triple: Kanban 3. SQL has two roles alone and half of x: 2.5. PMP has half of x. SQL adds 8, 12 and 7 points, so 9 each, and the middle of 3, 4 and 9 thousand is 4. Months: 2, 3 and 5."
+  },
+  {
+   "name": "the left side counts each kind of role once, and names the gaps to close first",
+   "page": "site/grow.js",
+   "run": "(()=>{const l={PMP:10,SQL:8,Python:8,MBA:9,Cloud:9};grown([{id:'a',miss:['PMP'],lift:l},{id:'b',miss:['SQL'],lift:l},{id:'c',miss:['SQL','Python'],lift:l},{id:'d',miss:['MBA'],lift:l},{id:'e',you:40,miss:['Cloud'],lift:l},{id:'f',you:20,miss:['Cloud'],lift:l},{id:'g',miss:['Cloud'],lift:l}],{ready:1234,all:12345},{gaps:{Cloud:{st:3}}});const h=el('#left').innerHTML,w=onScreen('#left');return [[...h.matchAll(/<dt[^>]*>([\\d,]+)<\\/dt><dd><b>(.*?)<\\/b>/g)].map((m)=>m[1]+' '+m[2]),w.match(/[\\d,]+ roles open to you/)[0],w.match(/(\\d+) more roles? (?:is|are) too far/)?.[1],w.match(/three first (.*?) if you/)[1],w.match(/Marked done (\\d+)/)[1]]})()",
+   "want": [
+    [
+     "1,234 ready today",
+     "1 ready after your plan",
+     "3 closable by learning",
+     "1 closable, but further out",
+     "1 need a different path"
+    ],
+    "12,345 roles open to you",
+    "1",
+    "SQL Python PMP 3 more roles would have nothing left in the way, in about 5 months",
+    "1"
+   ],
+   "source": "By hand: g has its one gap done. a, b and c close within 12 months, and the MBA takes 24. e reaches 49 and has 40 today, and f has 20. SQL alone frees b. Then Python and PMP free one role each, and Python is a month faster. The longest of the three is PMP with 5 months."
+  },
+  {
+   "name": "the list of roles shows eight at a time, says how many are left, and how many the horizon hides",
+   "page": "site/grow.js",
+   "run": "(()=>{const l={SQL:9,MBA:9},n=(k,t)=>Array.from({length:k},(_,i)=>({id:t+i,miss:[t],lift:l}));grown([...n(25,'SQL'),...n(1,'MBA')]);const r=()=>[(el('#right').innerHTML.match(/<article/g)||[]).length,(onScreen('#right').match(/Show \\d+ more \\(\\d+ left\\)|\\d+ more roles? needs? over \\d+ months/g)||[]).join(' + ')],out=[r()];tap({more:'1'});out.push(r());tap({more:'1'});out.push(r());out.push([3,4,6,7,12,13,24,25].map(bucketOf));tap({hl:'MBA0'});tap({more:'1'});out.push(r(),C.sel);return out})()",
+   "want": [
+    [
+     8,
+     "Show 10 more (17 left) + 1 more role need over 12 months"
+    ],
+    [
+     18,
+     "Show 7 more (7 left) + 1 more role need over 12 months"
+    ],
+    [
+     25,
+     "1 more role need over 12 months"
+    ],
+    [
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5
+    ],
+    [
+     26,
+     ""
+    ],
+    "MBA"
+   ],
+   "source": "25 less 8 is 17, and one press shows 10 more. The MBA takes 24 months, so only the longest horizon shows it, and a link to that role opens that horizon. Each group ends at 3, 6, 12 and 24 months."
+  },
+  {
+   "name": "the card of a gap tells how many roles name it, what it adds and what those roles pay",
+   "page": "site/grow.js",
+   "run": "(()=>{grown([{id:'a',c:'Uno',miss:['SQL'],lift:{SQL:8},pay:[2000,3000,0]},{id:'b',c:'Dos',you:48,miss:['SQL','PMP'],lift:{SQL:12,PMP:5},pay:[3000,5500,1]},{id:'c',c:'Uno',miss:['SQL'],lift:{SQL:10}}],{},{gaps:{SQL:{st:1,by:'2027-02-01',log:[{step:'x',done:1},{step:'y',done:0}]}}});tap({gap:'SQL'});const w=onScreen('#mid');return [w.match(/Named in .*?\\./)[0],w.match(/The posting text of .*? a month\\./)[0],w.match(/about 3 months at \\d+ h a week/)?.[0],w.match(/Where I am today: .*? closed/)[0],w.match(/Roles this opens (.*?) Your next/)[1]]})()",
+   "want": [
+    "Named in 3 roles you could grow into; it is the only gap in 2.",
+    "The posting text of 3 roles names it (Uno, Dos). Closing it adds about 10 readiness points to each. The pay these roles list tops out between $3k and $5.5k a month.",
+    "about 3 months at 6 h a week",
+    "Where I am today: planned. 1 experiment closed",
+    "b Dos (48 → 65) c Uno (50 → 60) a Uno (50 → 58)"
+   ],
+   "source": "By hand: 8, 12 and 10 give 10 each. Role c has no pay, so it says nothing about pay. The role that gets highest with its gaps closed is first."
+  },
+  {
+   "name": "the line since last week compares with a day at least seven days back, and one visit a day counts",
+   "page": "site/grow.js",
+   "run": "(()=>{const h=(d,ready,close,done)=>({d,n:dayNum(d),ready,close,done});grown([{id:'a',miss:['SQL'],lift:{SQL:9}},{id:'b',miss:['PMP'],lift:{PMP:9}},{id:'c',miss:['Cloud'],lift:{Cloud:9}}],{ready:5},{gaps:{PMP:{st:3}},hist:[h('2026-12-01',9,9,9),h('2026-12-13',4,4,1),h('2026-12-14',1,1,1),h('2026-12-20',7,7,7)]});snap();renderAll();return [C.hist.length,C.hist.at(-1).ready,onScreen('#left').match(/Since .*? done [+-]?\\d+/)[0]]})()",
+   "want": [
+    4,
+    6,
+    "Since 2026-12-13: ready today +2, closable by learning -2, gaps done 0"
+   ],
+   "source": "Five roles are ready and one more after the plan, so 6 against 4. Two gaps are open against 4. The day of today takes the place of its older count."
+  },
+  {
+   "name": "this week shows the oldest open experiment, and one of two weeks asks to be closed",
+   "page": "site/grow.js",
+   "run": "(()=>{const w=(...d)=>{grown([{id:'a',t:'Coach',miss:['PMP','SQL'],lift:{PMP:9,SQL:9}}],{},{targets:['a'],gaps:{SQL:{st:1,log:d.map(([d,step,done])=>({d,step,done}))}}});return onScreen('#mid').match(/This week (.*?) (?:Open this gap|Also)/)[1]};return [w(['2026-12-06','old',0],['2026-12-19','new',0],['2026-11-01','gone',1]),w(['2026-12-07','a',0]).includes('two weeks'),w(['2026-12-19','a',0]).slice(0,38),w(['2026-12-01','a',1]).match(/first gap on .*/)[0]]})()",
+   "want": [
+    "Finish: old SQL · started 14 days ago. This has been open two weeks or more. Close it with what you learned, or make it smaller.",
+    false,
+    "Finish: a SQL · started 1 day ago. Wri",
+    "first gap on your target Coach at Acme."
+   ],
+   "source": "From 6 to 20 December there are 14 days, and from 7 December 13. With nothing open, the first gap of a target comes next."
+  },
+  {
+   "name": "the plan as a text file says what is true today, and hides nothing that is still open",
+   "page": "site/grow.js",
+   "run": "(()=>{grown([{id:'a',t:'Coach',c:'Uno',miss:['SQL','PMP'],lift:{SQL:9,PMP:9}},{id:'b',t:'Lead',c:'Dos',you:40,open:['PhD asked']},{id:'c',miss:['Cloud'],lift:{Cloud:9}}],{},{targets:['a','b'],gaps:{PMP:{st:3,tgt:'Pass',by:'2027-01-31',ev:'Card',ppl:'Ana'},SQL:{st:2,log:[{step:'One',done:1,expect:'E',got:'G'},{step:'Two',done:0}]},Jira:{st:0}}});return planMarkdown().split('\\n').filter(Boolean)})()",
+   "want": [
+    "# My growth plan",
+    "Updated 2026-12-20. Estimates from posting keywords and my CV, not a verdict.",
+    "## Roles I am growing toward",
+    "- Coach, Uno: today 59, with gaps closed 68, ready by about Mar 2027. Gaps: SQL, PMP (done)",
+    "- Lead, Dos: today 40, with gaps closed 50. Gaps: PhD",
+    "## Gaps I am working on",
+    "### PMP (done)",
+    "- Target condition: Pass by 2027-01-31",
+    "- Evidence I can show: Card",
+    "- People to ask: Ana",
+    "### SQL (in progress)",
+    "- [x] One (expected: E) → G",
+    "- [ ] Two",
+    "## Closing first",
+    "- SQL, Cloud"
+   ],
+   "source": "PMP is done, so 50 + 9 today, and only SQL is left: 3 months after December is March. A role that needs a PhD gets no date. Jira was never started."
+  },
+  {
+   "name": "the calendar file has a day for each open date, and the review of each week after today",
+   "page": "site/grow.js",
+   "run": "(()=>{grown([{id:'a',miss:['SQL']}],{today:'2026-12-23'},{gaps:{SQL:{st:1,by:'2026-12-31',tgt:'Read a, b'},PMP:{st:3,by:'2027-01-05'},Jira:{st:0,by:'soon'}}});const r=planICS();const w=r.text.match(/DATE:(\\d+)/g).at(-2).slice(-8);return [r.n,r.text.split('\\r\\n').filter((l)=>/^(DTSTART|DTEND|SUMMARY|DESCRIPTION|RRULE)/.test(l)).slice(0,4),w>'20261223'&&w<='20261230',r.text.includes('COUNT=26')]})()",
+   "want": [
+    2,
+    [
+     "DTSTART;VALUE=DATE:20261231",
+     "DTEND;VALUE=DATE:20270101",
+     "SUMMARY:Grow: SQL target date",
+     "DESCRIPTION:Read a\\, b"
+    ],
+    true,
+    true
+   ],
+   "source": "An event of a whole day ends on the next day. A comma needs a backslash in this format. A gap that is done needs no date. The first review is in the week after today."
+  },
+  {
+   "name": "an experiment starts, takes its result and closes, and a ninth target is refused",
+   "page": "site/grow.js",
+   "run": "(()=>{grown(Array.from({length:9},(_,i)=>({id:'r'+i,miss:['SQL'],lift:{SQL:9}})));el('#gs').value=' Try one ';el('#ge').value='E';tap({gap:'SQL'});tap({do:'logexp'});tap({lg:'0'},{value:'It worked'},'input');tap({lgdone:'0'});const g=C.gaps.SQL,l=g.log[0];el('#gs').value='  ';tap({do:'logexp'});for(let i=0;i<9;i++)tap({do:'pin',id:'r'+i});const n=C.targets.length;tap({do:'pin',id:'r0'});tap({st:'3'});return [g.log.length,l.step,l.expect,l.got,l.d,!!l.done,n,C.targets.length,C.gaps.SQL.st,R.every((r)=>r.bucket===0)]})()",
+   "want": [
+    1,
+    "Try one",
+    "E",
+    "It worked",
+    "2026-12-20",
+    true,
+    8,
+    7,
+    3,
+    true
+   ],
+   "source": "An empty step starts nothing. Eight targets is the limit, as the message says. With the one gap done, each role is within reach."
+  },
+  {
+   "name": "saved choices of Grow that are damaged or from a newer page fall back to the usual ones",
+   "page": "site/grow.js",
+   "run": "[norm({updatedAt:'7',ui:{pay:2500,hrs:4,sort:'x',h:0,umb:['a',1]},gaps:[],targets:['a',2,'b'],hist:[1,{d:'x'}],map:3,sel:5}),norm(null)].map((c)=>[c.updatedAt,c.ui.pay,c.ui.hrs,c.ui.sort,c.ui.h,c.ui.umb.length,c.targets.length,c.hist.length,c.map,c.sel])",
+   "want": [
+    [
+     7,
+     0,
+     6,
+     "roles",
+     0,
+     1,
+     2,
+     1,
+     null,
+     ""
+    ],
+    [
+     0,
+     0,
+     6,
+     "roles",
+     12,
+     0,
+     0,
+     0,
+     null,
+     ""
+    ]
+   ],
+   "source": "The buttons offer 3, 6, 10 or 20 hours, and pay from 2, 3 or 5 thousand. 6 hours and 12 months are the start."
+  },
+  {
+   "name": "months and years of work are said in plain words, and years that are missing take that long",
+   "page": "site/grow.js",
+   "run": "(()=>{grown([]);return [[1,2,11,12,18,24].map(mos),[8,9,10,15].map((n)=>info('Experience: '+n+'+ years').mo),['PMP asked','10+ yrs asked','Kata'].map(canon),[[2000,3500,1],[1500,4000,0],[0,0,0]].map(payTxt)]})()",
+   "want": [
+    [
+     "about a month",
+     "about 2 months",
+     "about 11 months",
+     "about 1 year",
+     "about 1.5 years",
+     "about 2 years"
+    ],
+    [
+     6,
+     12,
+     24,
+     36
+    ],
+    [
+     "PMP",
+     "Experience: 10+ years",
+     "Kata"
+    ],
+    [
+     "$2k–3.5k /mo est.",
+     "$1.5k–4k /mo",
+     ""
+    ]
+   ],
+   "source": "The CV has 8 years. One more year is 12 months, two are 24. The page gives 6 months at least and 36 at most."
+  },
+  {
+   "name": "a path from Claude keeps only gaps and roles that exist, and asks with the numbers of the page",
+   "page": "site/grow.js",
+   "run": "(()=>{let asked='';board.rec=()=>'Sample CV';grown([{id:'a',t:'Coach',miss:['SQL'],lift:{SQL:9}},{id:'b',you:36,miss:['Cloud'],lift:{Cloud:5}}]);SAMPLE={json:(p)=>{asked=p;return {north:{title:'T',why:'W'},stages:[{when:'Next 90 days',gaps:['SQL','Magic'],moves:['m']},{},{},{}],picks:[{id:'a',why:'y'},{id:'b',why:'y'},{id:'zz',why:'y'}],watch:'w'}}};eval('(()=>{'+inTurn(askJSON)+inTurn(mapPath)+'mapPath()})()');SAMPLE=null;return [C.map.at,C.map.stages.length,C.map.stages[0].gaps,C.map.picks.map((p)=>p.id),asked.includes('a | Coach | Acme | 50->59 | SQL'),asked.includes('Sample CV'),asked.includes('SQL | skill | 3 | 1')]})()",
+   "want": [
+    "2026-12-20",
+    3,
+    [
+     "SQL"
+    ],
+    [
+     "a"
+    ],
+    true,
+    true,
+    true
+   ],
+   "source": "Magic is no gap of the page and zz is no role. b needs a different path, so it is not in the list that Claude gets."
+  },
+  {
+   "name": "a plan that changes during a save is saved too, and a newer copy from another device wins",
+   "page": "site/grow.js",
+   "run": "twoDevices('growStore',(v)=>{C.sel=''+v},()=>C.sel)",
+   "want": [
+    [
+     "1",
+     "2"
+    ],
+    "Saved to your Claude account",
+    "Saved in this browser only",
+    "9",
+    "9",
+    "9",
+    "10",
+    "Saved in this browser only"
+   ],
+   "source": "By hand. The change that came during the first save goes in a second one. The higher number is the newer copy, at the start and later. With no account the page says so."
+  },
+  {
+   "name": "each part of Grow is complete, with a path, a plan, questions and a role that is a target",
+   "page": "site/grow.js",
+   "run": "(()=>{fullGrow();const w=onScreen('#right'),r=[broken('#left','#mid','#right'),w.match(/\\d of \\d gaps? done/)[0],w.match(/ready by about \\w+ \\d+/)[0],onScreen('#left').includes('SQL 2 roles Skill about 3 months · up to $3k/mo · the only gap in 2 · in progress')];tap({gap:'PhD'});return [...r,broken('#mid'),onScreen('#mid').match(/PhD (.*?) Named/)[1]]})()",
+   "want": [
+    [],
+    "1 of 2 gaps done",
+    "ready by about Mar 2027",
+    true,
+    [],
+    "Not closable"
+   ],
+   "source": "By hand. PMP is done, so SQL is the only gap of both roles, and it takes three months from December. A doctorate has no months to show."
+  },
+  {
+   "name": "a role with five gaps can have a plan, and one with six cannot",
+   "page": "site/grow.js",
+   "run": "(()=>{const t=['Jira','Kanban','ITIL','GenAI','Training','Facilitation'],f=(id,n)=>({id,miss:t.slice(0,n)});grown([f('five',5),f('six',6)]);const r=R.map((r)=>r.id+' '+r.mo+' '+r.closable).sort();grown([{id:'p',miss:['PMP','SQL'],you:54},{id:'q',miss:['SQL','PMP'],you:50},{id:'r',you:40,miss:['PMP','SQL'],lift:{PMP:20,SQL:0}}]);return [r,GL.map((e)=>e.t),R.map((r)=>r.id)]})()",
+   "want": [
+    [
+     "five 6 true",
+     "six 6 false"
+    ],
+    [
+     "SQL",
+     "PMP"
+    ],
+    [
+     "p",
+     "r",
+     "q"
+    ]
+   ],
+   "source": "By hand. Five gaps of two months give 2 + 0.4 x 8 = 5.2, so 6. When two gaps open as much, the fast one is first. A role that gets higher comes first: 66, then 40 + 20 + 6, then 62."
+  },
+  {
+   "name": "a plan and questions from Claude go to their own gap, and a bad answer leaves the page as it was",
+   "page": "site/grow.js",
+   "run": "(()=>{board.rec=()=>'Sam';grown([{id:'a',t:'Coach',miss:['SQL'],lift:{SQL:9}}]);const go=eval('(()=>{'+[askJSON,tailorGap,practiceGap].map(inTurn).join('')+'return {tailorGap,practiceGap}})()'),ps=[];SAMPLE=()=>({text:'x'});SAMPLE.json=()=>{throw 1};go.tailorGap('SQL');go.practiceGap('SQL');const r=[gs('SQL').plan,gs('SQL').prac,tailoring+practicing];SAMPLE.json=(p)=>{ps.push(p);return {why:'W',d30:['a','b','c','d','e',''],qs:[{q:'1',strong:'s'},{},{q:'2'},{q:'3'},{q:'4'}]}};go.tailorGap('SQL');go.practiceGap('SQL');SAMPLE=null;const g=gs('SQL');return [...r,g.plan.why,g.plan.d30.length,g.plan.d90,g.prac.qs.map((x)=>x.q),ps.map((p)=>p.includes('Coach at Acme')),tailoring+practicing]})()",
+   "want": [
+    null,
+    null,
+    "",
+    "W",
+    4,
+    [],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     true,
+     true
+    ],
+    ""
+   ],
+   "source": "Four steps and four questions at most, and one with no words is left out."
+  },
+  {
+   "name": "the four circles of a role come from the work, the CV, the causes and the pay",
+   "page": "site/compass.js",
+   "run": "(()=>{const co=(o)=>({t:'P',tn:'',gd:0,neg:false,ai:'',hq:'',...o}),umb=[{name:'Enablement',desc:'',fams:['AI Enablement']},{name:'Delivery',desc:'',fams:['Agile Delivery']}],snip='continuous improvement';circles([{id:'top',t:'AI Coach',fam:['AI Enablement'],snip,you:80,s:60,pay:[5000,6000,0],co:co({gd:4})},{id:'mid',t:'Team Manager',fam:['Agile Delivery'],snip:'coach',you:60,s:40,pay:[3400,4400,1],co:co({neg:true})},{id:'low',you:null,s:30,pay:[1000,2000,0],co:co({t:'S',gd:3.3})},{id:'cv',snip,you:0,s:0,unsure:true}],{umb},{energy:{Delivery:2},acts:{coach:1,ai:1,people:-1},themes:['people_ai','humane'],floor:3000});return R.map((r)=>[r.id,...'LGWP'.split('').map((k)=>r.sc[k]),r.I,r.weak].join(' '))})()",
+   "want": [
+    "top 100 75 90 95 89 G",
+    "mid 45 55 20 66 43 W",
+    "cv 20 0 55 37 21 G",
+    "low 20 30 15 15 19 W"
+   ],
+   "source": "By hand from the weights in score(). For mid: energy 2 gives 40, one thing they love 20, one that drains 15 less. 45 + 10 for the CV. 30 less 10 for layoffs. The pay of 3,900 is halfway from 3,000 to 4,800, so 77.5, then 71.9 as an estimate, less 6."
+  },
+  {
+   "name": "a role never counts as strong on a cause or on pay that it does not have",
+   "page": "site/compass.js",
+   "run": "(()=>{const co=(o)=>({t:'P',tn:'',gd:0,neg:false,ai:'',hq:'',...o}),f=(id,o)=>({id,...o});circles([f('floor',{pay:[2000,4000,0]}),f('below',{pay:[2000,3998,0]}),f('best',{pay:[4800,4800,0]}),f('guess',{pay:[4800,4800,1]}),f('state',{co:co({t:'G',tn:'Public',gd:4.5})}),f('hq',{co:co({hq:'Córdoba, Argentina',gd:3.4})}),f('ngo',{co:co({t:'G'}),snip:'nonprofit'}),f('all',{snip:'school nonprofit',co:co({hq:'Córdoba'})})],{},{themes:['local','public','edu'],floor:3000});const x=Object.fromEntries(R.map((r)=>[r.id,r.sc]));return [x.floor.P,x.below.P,x.best.P,x.guess.P,x.state.W,x.hq.W,x.ngo.W,x.floor.W,x.all.W]})()",
+   "want": [
+    60,
+    54,
+    95,
+    85,
+    65,
+    55,
+    55,
+    30,
+    80
+   ],
+   "source": "By hand. The floor itself gives 60. One dollar below it stays under 55, which is the bar. 0.75 x 95 + 13.75 = 85. A public body serves the cause of the public good, so 30 + 25, and 10 more for its rating. Two causes give 80, and a third adds nothing."
+  },
+  {
+   "name": "the suggestions of today go in order: the interview, the late answers, then only as many applications as the week needs",
+   "page": "site/compass.js",
+   "run": "(()=>{const S=strong,say=(n)=>nudge().map((x)=>x.k+' '+x.id);strongly([S('a'),S('b',{stage:'apply'}),S('c'),S('weak',{you:39,s:39}),S('sent',{stage:'applied'})],{week:3,follow:[{id:'f8',t:'F',c:'C',days:8},{id:'f12',t:'F',c:'C',days:12}],interview:[{id:'i',t:'I',c:'C',next:''}]});const r=[say(),nudge()[3].btn.map((b)=>b[0]),nudge()[4].btn.map((b)=>b[0]),nudge()[3].sub.match(/Ikigai \\d+/)[0],nudge()[3].sub.match(/\\d of \\d.*/)[0]];D.follow=[];D.interview=[];D.week=5;r.push(say());D.roles.forEach((x)=>{x.you=20;x.s=20});rescore();r.push(say());D.week=4;r.push(say());return r})()",
+   "want": [
+    [
+     "prep i",
+     "follow f12",
+     "follow f8",
+     "apply a",
+     "apply b"
+    ],
+    [
+     "tailor",
+     "apply",
+     "open"
+    ],
+    [
+     "tailor",
+     "open"
+    ],
+    "Ikigai 71",
+    "3 of 5 applications this week.",
+    [
+     "apply a"
+    ],
+    [
+     "reach a"
+    ],
+    []
+   ],
+   "source": "5 less 3 is 2 applications. A role that is in the list of this week has no button to move it there. With five sent and no role that fits, a person comes next. 60, 80, 55 and 95 meet at 70.8."
+  },
+  {
+   "name": "the picture of the circles counts only the roles that the person chose to see",
+   "page": "site/compass.js",
+   "run": "(()=>{const S=strong;strongly([S('all'),S('love',{you:0,s:0,pay:null}),S('pays',{fam:['X']}),S('gone',{stage:'passed'}),S('sent',{stage:'offer'})]);const n=()=>['Love','Good at','World needs','Pays well'].map((k)=>+onScreen('#mid').match(new RegExp(k+' (\\\\d+) strong'))[1]).concat(['Ikigai','Passion','Mission','Vocation','Profession'].map((k)=>+onScreen('#mid').match(new RegExp('(\\\\d+) '+k+' '))[1])),c=()=>+onScreen('#right').match(/(\\d+) roles/)[1];const r=[n(),c()];tap({scope:'play'});r.push(n(),c());tap({scope:'all'});r.push(c());tap({zone:'mission'});r.push(c());tap({zone:'mission'});r.push(c());return r})()",
+   "want": [
+    [
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     1,
+     2
+    ],
+    3,
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    1,
+    4,
+    3,
+    4
+   ],
+   "source": "By hand. Not applied yet: all, love and pays. The first is strong four times. The second has love and the cause, and the third has the CV and the pay. A passed role never counts. A second press on a zone shows all again."
+  },
+  {
+   "name": "the list of the Compass shows ten roles, then forty more, and a link opens the list up to its role",
+   "page": "site/compass.js",
+   "run": "(()=>{const l=Array.from({length:60},(_,i)=>({id:'n'+i,you:90-i,s:90-i}));circles(l);const r=()=>[(el('#right').innerHTML.match(/class=\"role[ \"]/g)||[]).length,onScreen('#right').match(/Show \\d+ more/)?.[0]||''],out=[r()];tap({do:'more'});out.push(r());circles(l);hl('n10');out.push(r(),ui.hl);hl('n9');out.push(ui.shown);BYID.get('n5').stage='passed';hl('n5');return [...out,ui.scope]})()",
+   "want": [
+    [
+     10,
+     "Show 40 more"
+    ],
+    [
+     50,
+     "Show 10 more"
+    ],
+    [
+     20,
+     "Show 40 more"
+    ],
+    "n10",
+    20,
+    "all"
+   ],
+   "source": "60 roles: 10, then 50. The eleventh role is not in the first ten, so the list grows by it and nine more. A passed role shows only with all the roles."
+  },
+  {
+   "name": "the counselor proposes only a change that is valid, new, and based on an answer",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([],{},{energy:{Delivery:2},acts:{coach:1},themes:['humane'],floor:3000});CO.a={drains:'x',limits:'y'};const c=(setting,key,value,from='drains')=>({setting,key,value,from});return cleanChanges([c('energy','Delivery',0),c('energy','Delivery',1),c('energy','Delivery',2),c('energy','Nope',1),c('energy','Process',4),c('act','coach',-1),c('act','ai',0),c('theme','edu',true),c('theme','humane',true),c('floor','',3500.4,'limits'),c('floor','',3000,'limits'),c('thrive','',0,'limits'),c('thrive','',9000,'torn'),null]).map((x)=>x.k+' '+x.key+' '+x.to)})()",
+   "want": [
+    "energy Delivery 0",
+    "act coach -1",
+    "theme edu true",
+    "floor  3500"
+   ],
+   "source": "By the rule over cleanChanges. The first change of a setting counts. Nobody answered the question about what they are torn between."
+  },
+  {
+   "name": "only the changes that the person left ticked are taken, and the older direction is kept",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([],{},{energy:{Delivery:2},acts:{coach:1},themes:['humane'],seeded:1});const c=(k,key,to,on=true)=>({k,key,to,on});CO.out={statement:' Calm work. ',changes:[c('energy','Delivery',0),c('act','coach',-1,false),c('act','coach',0),c('theme','edu',true),c('theme','humane',false),c('floor','',0),c('thrive','',9000)]};C.counsel={d:'2026-12-01',statement:'Old',past:[]};counselApply();const p=C.prof;return [p.energy.Delivery,p.acts,p.themes,p.floor,p.thrive,p.seeded,C.counsel.statement,C.counsel.past.map((x)=>x.statement),CO.open]})()",
+   "want": [
+    0,
+    {},
+    [
+     "edu"
+    ],
+    0,
+    9000,
+    0,
+    "Calm work.",
+    [
+     "Old"
+    ],
+    false
+   ],
+   "source": "By hand. An activity that is neutral has no mark. A floor of nothing is no floor, so it does not count."
+  },
+  {
+   "name": "the talk goes on question by question, and nothing is lost or changed before the end",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([]);const q=()=>onScreen('#counsel').match(/Question \\d of \\d/)?.[0]||onScreen('#counsel').slice(11,60),r=[],a=(co)=>{tap({co});r.push(q())};tap({co:'start'});a('finish');tap({},{id:'coa',value:' Teach '},'input');a('next');a('skip');a('prev');a('prev');const kept=/>Teach<\\/textarea>/.test(el('#counsel').innerHTML);tap({co:'finish'});return [r,kept,CO.out.changes.length,C.counsel,(tap({co:'close'}),CO.open)]})()",
+   "want": [
+    [
+     "Question 1 of 5",
+     "Question 2 of 5",
+     "Question 3 of 5",
+     "Question 2 of 5",
+     "Question 1 of 5"
+    ],
+    true,
+    0,
+    null,
+    false
+   ],
+   "source": "With no answer it cannot finish. Skip goes on, and Back goes one question back with the answer still there. With no Claude the person writes the direction, and no setting changes."
+  },
+  {
+   "name": "one press loves an activity, a second says that it drains, and a third clears it",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([],{},{acts:{},themes:['edu'],seeded:1});const r=[];for(let i=0;i<3;i++){tap({act:'coach'});r.push(C.prof.acts.coach||0)}tap({theme:'humane'});tap({theme:'edu'});tap({en:'Delivery',v:'0'});tap({},{id:'pf',value:'-5'},'input');const f=floorOf();tap({},{id:'pf',value:'2500'},'input');return [r,C.prof.themes,C.prof.energy.Delivery,C.prof.seeded,f,floorOf(),thriveSet(),(C.prof.floor=4000,thriveSet()),(C.prof.thrive=4000,thriveSet()),(C.prof.thrive=5000,thriveSet())]})()",
+   "want": [
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     "humane"
+    ],
+    0,
+    0,
+    3000,
+    2500,
+    4000,
+    6400,
+    6400,
+    5000
+   ],
+   "source": "The text of the page says the three presses. With no floor it is 3,000. A good living is 1.6 times the floor and at least 1,500 more: 2,500 gives 4,000, and 4,000 gives 6,400. A number that is not over the floor does not count."
+  },
+  {
+   "name": "one obstacle at a time, and an experiment keeps what happened",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([],{week:2});C.kata.obstacles=[];const on=()=>C.kata.obstacles.map((o)=>o.text+(o.on?'!':'')).join(' ');tap({},{id:'ko',value:' A ',key:'Enter'},'keydown');tap({obadd:'B'});const r=[on()],b=C.kata.obstacles[1].id;tap({obon:b});r.push(on());tap({obon:b});r.push(on());tap({obrm:b});r.push(on());tap({do:'logexp'});r.push(C.kata.log.length);tap({},{id:'ks',value:' Ask Ana '},'input');tap({do:'logexp'});const x=C.kata.log[0];tap({lg:x.id,k:'got'},{value:'Yes'},'input');tap({lgdone:x.id});return [...r,x.step,x.d,x.got,x.done,C.kata.step,onScreen('#mid').includes('Happened: Yes')]})()",
+   "want": [
+    "A! B",
+    "A B!",
+    "A B",
+    "A",
+    0,
+    "Ask Ana",
+    "2026-12-20",
+    "Yes",
+    1,
+    "",
+    true
+   ],
+   "source": "The page says to work on one at a time, so the first is on, and a new choice takes its place. An empty step starts nothing."
+  },
+  {
+   "name": "the suggested obstacles come from the board, and none repeats",
+   "page": "site/compass.js",
+   "run": "(()=>{const g=(term,have)=>({term,have,pct:40});board.gaps=()=>({items:[g('SQL',false),g('Scrum',true),g('PMP',false),g('SAP',false),g('ITIL',false)]});const s=()=>[...el('#obsug').innerHTML.matchAll(/data-obadd=\"([^\"]*)\"/g)].map((m)=>m[1].replace(/CV shows no evidence of “(.*?)” .*/,'$1'));circles([],{week:5});C.kata.obstacles=[];renderMid();const r=[s()];tap({obadd:'Few open roles hit all four circles: I may need to create one'});D.week=2;renderMid();r.push(s());delete board.gaps;return r})()",
+   "want": [
+    [
+     "SQL",
+     "PMP",
+     "SAP",
+     "Few open roles hit all four circles: I may need to create one"
+    ],
+    [
+     "SQL",
+     "PMP",
+     "SAP",
+     "Only 2 applications in the last 7 days"
+    ]
+   ],
+   "source": "Three gaps at most, and not one that the CV has. With five applications the week is full. What is in the list already is not suggested again."
+  },
+  {
+   "name": "the page of the Compass names the plan of the kit that most of the ten closest roles fit",
+   "page": "site/compass.js",
+   "run": "(()=>{const l=(n,f,y)=>Array.from({length:n},(_,i)=>({id:f+i,fam:[f],you:y,s:y}));circles([...l(4,'A',90),...l(6,'B',80),...l(9,'A',10)],{plans:{'team-champion':['A'],'field-consultant':['B']}});const p=()=>onScreen('#right').match(/\\d+ of your \\d+ closest roles fit the plan [A-Z]\\w+ [A-Z]\\w+/)?.[0]||'';C.updatedAt=5;renderRight();const r=[p()];C.updatedAt=0;renderRight();r.push(p());return r})()",
+   "want": [
+    "6 of your 10 closest roles fit the plan Field Consultant",
+    ""
+   ],
+   "source": "Six of the ten closest have the family B. The other roles of A are further away. With no CV and no choice of the person, the order says nothing about them."
+  },
+  {
+   "name": "saved choices of the Compass that are damaged fall back, and the good ones stay",
+   "page": "site/compass.js",
+   "run": "(()=>{const c=norm({updatedAt:'9',prof:{energy:{Delivery:0,Process:7},acts:{coach:-1,ai:2,x:1},themes:['edu','no'],floor:'2000',seeded:0},kata:{obstacles:[{text:'a',on:1},{text:''}],log:[{step:'s',done:1},{}],by:null},reading:'x',counsel:{statement:5}}),d=norm({});return [c.updatedAt,c.prof.energy.Delivery,c.prof.energy.Process,c.prof.acts,c.prof.themes,c.prof.floor,c.prof.seeded,c.kata.obstacles.map((o)=>o.text+o.on),c.kata.log.map((x)=>x.step+x.done),c.kata.by,c.reading,c.counsel,d.prof.acts,d.updatedAt]})()",
+   "want": [
+    9,
+    0,
+    2,
+    {
+     "coach": -1
+    },
+    [
+     "edu"
+    ],
+    2000,
+    0,
+    [
+     "a1"
+    ],
+    [
+     "s1",
+     "0"
+    ],
+    "",
+    null,
+    null,
+    {
+     "coach": 1,
+     "teach": 1,
+     "ai": 1
+    },
+    0
+   ],
+   "source": "Energy goes from 0 to 3, and Process starts at 2. An activity is loved or drains. A page with nothing saved starts with coaching, teaching and AI, as the text over those buttons says."
+  },
+  {
+   "name": "a choice that changes during a save is saved too, and a newer copy from another device wins",
+   "page": "site/compass.js",
+   "run": "twoDevices('compassStore',(v)=>{C.prof.floor=v},()=>String(C.prof.floor))",
+   "want": [
+    [
+     "1",
+     "2"
+    ],
+    "Saved to your Claude account",
+    "Saved in this browser only",
+    "9",
+    "9",
+    "9",
+    "10",
+    "Saved in this browser only"
+   ],
+   "source": "By hand. The change that came during the first save goes in a second one. The higher number is the newer copy, at the start and later. With no account the page says so."
+  },
+  {
+   "name": "the ideas of Claude name three roles at most, and a bad answer changes nothing",
+   "page": "site/compass.js",
+   "run": "(()=>{let asked='';circles([{id:'a'},{id:'b',stage:'passed'}]);C.reading=null;const go=eval('('+inTurn(ask)+')');SAMPLE=()=>({text:'no'});SAMPLE.json=()=>{throw 1};go();const r=[C.reading,asking];SAMPLE.json=(p)=>{asked=p;return {dream:{title:'D',why:4},pitch:'P',picks:[1,2,3,4].map(()=>({id:'a',why:'w'})),create:{who:'x',message:'M'},watch:'W'}};go();SAMPLE=null;const c=C.reading;return [...r,c.at,c.dream,c.picks.length,c.create,asked.includes('\\na | a | Acme'),asked.includes('\\nb |'),broken('#mid'),(tap({do:'hidereading'}),C.reading)]})()",
+   "want": [
+    null,
+    false,
+    "2026-12-20",
+    {
+     "title": "D",
+     "why": ""
+    },
+    3,
+    {
+     "offer": "",
+     "who": [],
+     "message": "M"
+    },
+    true,
+    false,
+    [],
+    null
+   ],
+   "source": "The prompt asks for exactly three roles. A passed role is no idea for this week. A field that is no text stays empty."
+  },
+  {
+   "name": "the record for the ideas has each job and each list, and no empty line",
+   "page": "site/compass.js",
+   "run": "(()=>{board.rec=()=>JSON.stringify({basics:{headline:'Coach'},roles:[{title:'T',company:'C',start:'2020',bullets:[{text:'one'},{}]}],lists:[{title:'Skills',items:[{text:'SQL'},{}]},{items:[]}]});const r=recFacts().split('\\n');delete board.rec;return [r,recFacts()]})()",
+   "want": [
+    [
+     "Coach",
+     "T · C · 2020",
+     "• one",
+     "Skills",
+     "- SQL"
+    ],
+    ""
+   ],
+   "source": "By hand from the record."
+  },
+  {
+   "name": "each part of the Compass is complete, with a CV, late answers and an experiment",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([{id:'a',t:'A & B',snip:'s',pay:[1000,2100,1],you:90,s:90,fam:['X','Y']},{id:'b',stage:'interview',tail:true}],{umb:[{name:'Delivery',desc:'d',fams:['X']},{name:'Process',desc:'p',fams:['Y']}],cv:{skills:['SQL'],yrs:3},fx:{mep:1500},follow:[{id:'b',t:'B',c:'C',days:9}]},{energy:{Delivery:0,Process:3}});C.kata.log=[{id:'l',d:'x',step:'s',expect:'e',got:'',learn:'',done:0}];C.counsel={d:'d',statement:'s',past:[{d:'o',statement:'p'}]};renderAll();return [broken('#left','#mid','#right'),R[0].sc.L,onScreen('#right').includes('US$1,600 est./mo')]})()",
+   "want": [
+    [],
+    60,
+    true
+   ],
+   "source": "No part may show NaN or undefined, or leave a tag open. The kind of work that lights them up counts, not the one that drains. The middle of 1,000 and 2,100 is 1,550, shown in hundreds."
+  },
+  {
+   "name": "a role opens, moves and gets its CV from the Compass, and leaves the list when it is passed",
+   "page": "site/compass.js",
+   "run": "(()=>{const did=[];for(const k of ['openRole','tailor','practise'])board[k]=(id)=>did.push(k+' '+id);board.move=(id,to)=>(did.push('move '+id+' '+to),true);circles([{id:'a'},{id:'b',stage:'interview'}]);const n=()=>onScreen('#right').match(/(\\d+) roles/)[1],r=[n()];for(const d of ['open','tailor','practise','short'])tap({do:d,id:'a'});r.push(BYID.get('a').stage,n());tap({do:'pass',id:'a'});return [...r,did,n()]})()",
+   "want": [
+    "1",
+    "short",
+    "1",
+    [
+     "openRole a",
+     "tailor a",
+     "practise a",
+     "move a short",
+     "move a passed"
+    ],
+    "0"
+   ],
+   "source": "By hand. The list shows what the person has not applied to yet, so the interview is not in it."
+  },
+  {
+   "name": "the counselor says each change in words, and the person can put it right before it is taken",
+   "page": "site/compass.js",
+   "run": "(()=>{circles([],{},{energy:{Delivery:2},acts:{},themes:[],floor:3000});const f=(setting,key,value)=>({setting,key,value,from:'moments',why:'w'});tap({co:'start'});tap({},{id:'coa',value:'x'},'input');SAMPLE={json:()=>({statement:'S',changes:[f('energy','Delivery',3),f('act','coach',1),f('theme','edu',true),f('floor','',3500)]})};eval('('+inTurn(counselFinish)+')')();SAMPLE=null;const w=el('#counsel').innerHTML.match(/<label for=\"coc\\d\">.*?<\\/label>/g).map((x)=>x.replace(/<[^>]*>/g,'')),b=broken('#counsel');tap({cov:'3'},{value:'4000'},'input');tap({coc:'0'},{checked:false},'input');tap({},{id:'cos',value:'Mine'},'input');tap({co:'apply'});return [w,b,C.prof.energy.Delivery,C.prof.floor,C.counsel.statement,el('#toast').textContent]})()",
+   "want": [
+    [
+     "Delivery work: Energises → Lights me up",
+     "Coaching people: neutral → love",
+     "Cause “Learning and education”: add",
+     "Pay floor: US$3,000 → US$"
+    ],
+    [],
+    2,
+    4000,
+    "Mine",
+    "Direction saved and 3 settings updated"
+   ],
+   "source": "By hand. The person unticks the first change, so three of four count."
+  },
+  {
+   "name": "a profile of their own starts with nothing guessed about the person",
+   "page": "site/compass.js",
+   "run": "(()=>{const n=neutral().prof;return [[...new Set(Object.values(n.energy))],Object.keys(n.energy).length,n.acts,n.themes,n.seeded,n.floor]})()",
+   "want": [
+    [
+     1
+    ],
+    7,
+    {},
+    [],
+    0,
+    0
+   ],
+   "source": "The comment over neutral() says it. 1 is neutral, for each of the seven kinds of work."
+  },
+  {
+   "name": "a scorecard stays in its limits, and marks a number that the person never said",
+   "page": "site/coach.js",
+   "run": "(()=>{const v=normScore({overall:140,scores:{structure:0,evidence:9,relevance:3.4},answers:[{q:'Q',rating:7,better:'I led 12 teams, saved 40% and 3.5 M.'},...Array(20).fill({})],redFlags:'x',practiseNext:[1,2,3,4,5,6],newStories:[{title:'T',situation:'s',result:'r',themes:['Conflict','Magic']},{situation:'no title'}]},'Led 12 teams. 3.5 M.');const e=normScore({overall:-3},'');return [v.overall,v.scores,v.answers.length,v.answers[0].rating,v.answers[1].rating,v.answers[0].check,v.redFlags.length,v.practiseNext.length,v.newStories,e.overall]})()",
+   "want": [
+    100,
+    {
+     "structure": 1,
+     "evidence": 5,
+     "relevance": 3,
+     "concision": 1,
+     "confidence": 1
+    },
+    15,
+    5,
+    1,
+    [
+     "40%"
+    ],
+    0,
+    5,
+    [
+     {
+      "title": "T",
+      "s": "s",
+      "t": "",
+      "a": "",
+      "r": "r",
+      "themes": [
+       "Conflict"
+      ]
+     }
+    ],
+    0
+   ],
+   "source": "The prompt asks for 0 to 100 and for 1 to 5. 12 and 3.5 are in the CV, and 40% is not. A theme must be one of the ten of the page."
+  },
+  {
+   "name": "the interviewer reads only the lines that this version of the CV shows",
+   "page": "site/coach.js",
+   "run": "(()=>{const r={basics:{name:'Sam',headline:'H',summary:'Sum'},roles:[{id:'r1',title:'Coach',company:'Uno',start:'2020',end:'2022',bullets:[{id:'b1',text:'one'},{id:'b2',text:'off'},{id:'b3',text:''}]},{id:'r2',title:'Gone'}],lists:[{title:'Skills',items:[{id:'i1',text:'SQL'},{id:'i2',text:'old'}]},{title:'Empty',items:[{id:'i3',text:'x'}]}]},app={hidden:{b2:1,r2:1,i2:1,i3:1},over:{headline:'New',b:{b1:'first'}}};return [recLines(r,app).split('\\n'),recLines(r,null).split('\\n').length,recLines(null)]})()",
+   "want": [
+    [
+     "Sam",
+     "New",
+     "Sum",
+     "Coach · Uno · 2020 - 2022",
+     "• first",
+     "Skills",
+     "- SQL"
+    ],
+    12,
+    ""
+   ],
+   "source": "By hand from the record. A line that is switched off is not on the page that the recruiter has. The whole record has 12 lines with text."
+  },
+  {
+   "name": "the interviewer gets the version of the CV for this role, or the one for its kind of work",
+   "page": "site/coach.js",
+   "run": "(()=>{board.rec=()=>JSON.stringify({basics:{name:'Sam'},apps:[{id:'v_delivery',company:'Delivery version',hidden:{}},{id:'a1',company:'Uno',over:{headline:'For Uno'},hidden:{}}]});board.role=(id)=>id==='7'?job7:id==='8'?{...job7,version:'a1',posting:'Long'}:null;UMBS=[{name:'Delivery',fams:['Agile Delivery'],ex:[{t:'T',c:'C',snip:'s'}]}];const a=targetCtx('j:7'),b=targetCtx('j:8'),u=targetCtx('u:Delivery');return [a.version,a.short,a.gaps.length,a.posting,b.version,b.short,b.cv,u.version,u.posting.split('\\n')[1],targetCtx('j:9'),targetCtx('u:No')]})()",
+   "want": [
+    "Delivery version",
+    true,
+    8,
+    "Coach at Uno. Short text",
+    "Uno",
+    false,
+    "Sam\nFor Uno",
+    "Delivery version",
+    "- T at C: s",
+    null,
+    null
+   ],
+   "source": "The role has its own version first, then the one for its kind of work. The page warns when it has only the short text. One gap, one open point and six keywords are 8."
+  },
+  {
+   "name": "the brief of the interviewer holds the choices of the person",
+   "page": "site/coach.js",
+   "run": "(()=>{const go=(o,gaps=[])=>brief({company:'Uno',title:'T',posting:'P',gaps,cv:'My CV'},{type:'manager',lang:'en',style:'neutral',n:6,focus:'',...o}),a=go({lang:'es',style:'tough',n:4},['PMP','SQL']),b=go({type:'behavioural',focus:'A story'});return [[a,b].map((t)=>[/Speak only (\\w+)/.exec(t)[1],/Ask (\\d+) main/.exec(t)[1],t.includes('Be sceptical'),t.includes('PROBE: PMP, SQL.'),t.includes('FOCUS'),t.includes('Also probe'),t.includes('My CV')]),go({type:'screen'}).includes('recruiter at Uno'),lastQ()]})()",
+   "want": [
+    [
+     [
+      "Spanish",
+      "4",
+      true,
+      true,
+      false,
+      true,
+      true
+     ],
+     [
+      "English",
+      "6",
+      false,
+      false,
+      true,
+      false,
+      true
+     ]
+    ],
+    true,
+    ""
+   ],
+   "source": "By hand from the choices. Only a recruiter, a manager and a panel look for weak points in the CV."
+  },
+  {
+   "name": "an interview runs to its end, is saved once with its score, and forty stay at most",
+   "page": "site/coach.js",
+   "run": "(()=>{board.rec=()=>'{\"basics\":{\"name\":\"Sam\"}}';const said=['[Mara] First?','Second?','Bye. [END]'];C=norm({sessions:Array.from({length:40},(_,i)=>({id:'s'+i}))});S=talk();SAMPLE=()=>({text:said.shift()});SAMPLE.json=()=>({overall:70});const go=eval('(()=>{'+[score,turn,send].map(inTurn).join('')+'return {turn,send}})()');go.turn();const r=[lastQ()];for(const t of [' One ',' ','Two']){el('#ansT').value=t;go.send();r.push(S.tr.length)}const x=C.sessions[0];SAMPLE=null;return [...r,S.ended,S.busy,x.id,x.score.overall,C.sessions.length,x.tr.map((m)=>m.who+':'+(m.name||'')+m.text)]})()",
+   "want": [
+    "First?",
+    3,
+    3,
+    5,
+    true,
+    false,
+    "new",
+    70,
+    40,
+    [
+     "ai:MaraFirst?",
+     "me:One",
+     "ai:InterviewerSecond?",
+     "me:Two",
+     "ai:InterviewerBye."
+    ]
+   ],
+   "source": "The name in brackets says who speaks, and [END] is a sign for the page, so no person reads it. An empty answer sends nothing. The oldest of the 41 interviews goes."
+  },
+  {
+   "name": "what the person keeps from a scorecard is a draft, with each open number to confirm",
+   "page": "site/coach.js",
+   "run": "(()=>{C=norm({});S={target:{},o:{type:'panel'},tr:[],score:{answers:[{q:'Q'.repeat(90),better:'B',check:['40%']}],newStories:[{title:'N',s:'1',t:'2',a:'3',r:'4',themes:['Conflict']}]}};tap({act:'keep',id:'0'});tap({act:'keep',id:'1'});tap({act:'newstory',id:'0'});const [k,n]=C.stories;curStory=n.id;tap({theme:'Ambiguity'});tap({theme:'Conflict'});tap({s:'r'},{value:'Better'},'input');tap({sl:'missing'},{value:' a \\n\\nb'},'input');S=null;tap({act:'oks',id:n.id});return [C.stories.length,k.title.length,k.a,k.missing,k.draft,storyText(n),n.themes,n.missing,n.draft]})()",
+   "want": [
+    2,
+    80,
+    "B",
+    [
+     "Confirm 40%"
+    ],
+    1,
+    "N Situation: 1 Task: 2 Action: 3 Result: Better",
+    [
+     "Ambiguity"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    0
+   ],
+   "source": "A draft stays one until the person says that it is accurate. A second press on a theme takes it away."
+  },
+  {
+   "name": "a delete needs two presses, and only the pressed story or interview goes",
+   "page": "site/coach.js",
+   "run": "(()=>{C=norm({stories:[{id:'a',title:'A'},{id:'b',title:'B'}],narratives:[{id:'n',topic:'P',draft:1}],sessions:[{id:'x'},{id:'y'}]});S=null;const n=()=>C.stories.map((s)=>s.id).concat(C.sessions.map((s)=>s.id)).join('');const r=[];for(const [act,id] of [['dels','a'],['dels','b'],['dels','a'],['delv','y'],['delv','y']]){tap({act,id});r.push(n())}tap({act:'okn',id:'n'});tap({act:'addn'});tap({act:'addstory'});return [r,C.narratives.map((x)=>x.topic+x.draft),C.stories[0].draft,C.stories.length]})()",
+   "want": [
+    [
+     "abxy",
+     "abxy",
+     "bxy",
+     "bxy",
+     "bx"
+    ],
+    [
+     "P0",
+     "New point1"
+    ],
+    1,
+    2
+   ],
+   "source": "The button says to click again. A press on another story in between is a first press for that one."
+  },
+  {
+   "name": "the line of scores goes up with a better score, and the history counts what has a score",
+   "page": "site/coach.js",
+   "run": "(()=>{const p=(v)=>spark(v).match(/points=\"([^\"]*)\"/)[1];C=norm({stories:[{themes:['Conflict']},{themes:['Conflict','Ambiguity','No']}],sessions:[{id:'c',at:'2026-12-03',score:{overall:90}},{id:'b',at:'2026-12-02',type:'panel',lang:'es'},{id:'a',at:'2026-12-01',score:{overall:40}}]});S=null;tab='history';render();const h=el('#left').innerHTML.match(/over time: ([\\d, ]+)/)[1],w=onScreen('#left');tab='stories';render();const s=onScreen('#left');tab='studio';render();return [p([0,50,100]),p([100]),h,(w.match(/not scored/g)||[]).length,w.includes('2026-12-02 Panel ES'),[/Conflict · (\\d)/,/Ambiguity · (\\d)/,/Leadership · (\\d)/].map((x)=>x.exec(s)[1])]})()",
+   "want": [
+    "0.0,56.0 150.0,30.0 300.0,4.0",
+    "0.0,4.0",
+    "40, 90",
+    1,
+    true,
+    [
+     "2",
+     "1",
+     "0"
+    ]
+   ],
+   "source": "The picture is 300 wide and 60 high, with 4 free at the top and at the bottom. A higher score has a smaller number, because the count starts at the top. The oldest score is first."
+  },
+  {
+   "name": "the choices of an interview stay for the next one, and practice of a story asks four questions about it",
+   "page": "site/coach.js",
+   "run": "(()=>{board.rec=()=>'{\"basics\":{\"name\":\"Sam\"}}';UMBS=[{name:'Delivery',desc:'',fams:['x'],ex:[]}];C=norm({stories:[{id:'a',title:'A',r:'Won'}],sessions:[{id:'x',target:{key:'j:5'},type:'screen',lang:'es',n:8}]});S=null;sel.target='';tap({type:'panel'});tap({style:'tough'});tap({},{id:'nSel',value:'10'},'change');const r=[saved('coach-sel')];tap({act:'pracs',id:'a'});r.push([sel.target,sel.type,sel.n]);tap({act:'redo',id:'x'});return [...r,[sel.target,sel.type,sel.lang,sel.style,sel.n],!!brief({company:'C',title:'T',posting:'',gaps:[],cv:''},{type:'behavioural',lang:'en',n:4,focus:storyText(C.stories[0])}).includes('from three different angles: A Result: Won')]})()",
+   "want": [
+    {
+     "target": "",
+     "type": "panel",
+     "lang": "en",
+     "n": 10,
+     "style": "tough",
+     "voice": true
+    },
+    [
+     "u:Delivery",
+     "behavioural",
+     4
+    ],
+    [
+     "j:5",
+     "screen",
+     "es",
+     "neutral",
+     8
+    ],
+    true
+   ],
+   "source": "With no role chosen, the first kind of work is the target. An older interview with no style was a neutral one."
+  },
+  {
+   "name": "damaged stories and interviews from the account do not break the page",
+   "page": "site/coach.js",
+   "run": "(()=>{const c=norm({updatedAt:'4',stories:[{id:1,title:null,missing:'x',themes:['Conflict','No'],draft:true},{}],narratives:3,sessions:Array(50).fill({})});return [c.updatedAt,c.stories[0],c.stories.length,c.stories[1].draft,c.narratives.length,c.sessions.length]})()",
+   "want": [
+    4,
+    {
+     "id": "1",
+     "title": "",
+     "s": "",
+     "t": "",
+     "a": "",
+     "r": "",
+     "missing": [],
+     "questions": [],
+     "themes": [
+      "Conflict"
+     ],
+     "draft": 1
+    },
+    2,
+    0,
+    0,
+    40
+   ],
+   "source": "A part that is no list counts as empty, and forty interviews stay at most."
+  },
+  {
+   "name": "a story that changes during a save is saved too, and a newer copy from another device wins",
+   "page": "site/coach.js",
+   "run": "twoDevices('coachStore',(v)=>{C.stories=[{id:'a',title:''+v,themes:[]}]},()=>C.stories[0].title)",
+   "want": [
+    [
+     "1",
+     "2"
+    ],
+    "Saved to your Claude account",
+    "Saved in this browser only",
+    "9",
+    "9",
+    "9",
+    "10",
+    "Saved in this browser only"
+   ],
+   "source": "By hand. The change that came during the first save goes in a second one. The higher number is the newer copy, at the start and later. With no account the page says so."
+  },
+  {
+   "name": "when Claude does not answer, the person can ask the interviewer again",
+   "page": "site/coach.js",
+   "run": "(()=>{C=norm({});S=talk({tr:[{who:'me',text:'Hi'}]});SAMPLE=()=>{throw {code:'rate_limited'}};const go=eval('('+inTurn(turn)+')');go();const r=[S.busy,S.retry,S.tr.length,/>Retry</.test(el('#ctl').innerHTML),el('#toast').textContent];SAMPLE=()=>({text:'Well?'});go();r.push(S.retry,S.busy,lastQ(),S.tr.length);S=null;SAMPLE=null;return r})()",
+   "want": [
+    false,
+    true,
+    1,
+    true,
+    "Claude is busy. Wait a minute, then press Retry.",
+    false,
+    false,
+    "Well?",
+    2
+   ],
+   "source": "By hand. A question that did not come adds nothing to the talk."
+  },
+  {
+   "name": "a talk is saved with no scorecard, and the scorecard can be asked for again",
+   "page": "site/coach.js",
+   "run": "(()=>{board.rec=()=>'{\"basics\":{\"name\":\"Sam\"}}';C=norm({});const go=eval('('+inTurn(score)+')');S=talk({ended:true,tr:[{who:'me',text:'Hi'}]});SAMPLE=()=>{throw 1};SAMPLE.json=SAMPLE;go();const r=[S.busy,onScreen('#scoreBox').includes('Try again'),C.sessions[0].score];SAMPLE=()=>({text:'Sure: {\"overall\":61} ok'});SAMPLE.json=()=>{throw 1};S.saved=false;go();r.push(S.score.overall,C.sessions[0].score.overall,C.sessions.length);S=null;SAMPLE=null;return r})()",
+   "want": [
+    false,
+    true,
+    null,
+    61,
+    61,
+    1
+   ],
+   "source": "An answer with words around its JSON still counts. The same talk is in the list once."
+  },
+  {
+   "name": "the clock of an answer shows minutes and seconds, and warns after two and a half minutes",
+   "page": "site/coach.js",
+   "run": "(()=>{const at=Date.now(),was=setInterval;let f;setInterval=(g)=>{f=g;return 1};const long=[];el('#timer').classList={toggle:(_,on)=>long.push(on)};startTick();const t=(s)=>{S={qAt:at-s*1000,busy:false,ended:false};f();return el('#timer').textContent},r=[t(5),t(150),t(151),t(601)];S=null;setInterval=was;return [r,long]})()",
+   "want": [
+    [
+     "00:05",
+     "02:30",
+     "02:31",
+     "10:01"
+    ],
+    [
+     false,
+     false,
+     true,
+     true
+    ]
+   ],
+   "source": "150 seconds are two and a half minutes, and the note of the page says \"over 2½ minutes\"."
+  },
+  {
+   "name": "each part of the Coach is complete, with stories, points, interviews and a talk that runs",
+   "page": "site/coach.js",
+   "run": "(()=>{const t=fullCoach(),bad=[],see=(a,b)=>{tab=a;curStory=b;view='s';render();bad.push(...broken('#left','#right','#ctl'))};S=null;see('studio','');for(const c of ['a','n',''])see('stories',c);see('history','');sel.target='u:Delivery';S=t;see('studio','');const w=onScreen('#right'),r=[bad,/width:100%/.test(el('#right').innerHTML),w.includes('Confidence 5/5'),w.includes('Check: 4 is not in your CV or answers')];S=null;sel.target='';return r})()",
+   "want": [
+    [],
+    true,
+    true,
+    true
+   ],
+   "source": "No part may show NaN or undefined, or leave a tag open. Five of five is the whole bar."
+  },
+  {
+   "name": "drafts of stories from Claude are added to the ones that are there, and stay drafts",
+   "page": "site/coach.js",
+   "run": "(()=>{let asked='';board.rec=()=>JSON.stringify({basics:{name:'Sam'},roles:[{title:'T',company:'C',ask:'How many?'}]});C=norm({stories:[{id:'a',title:'Old',themes:[]}]});S=null;curStory='';SAMPLE={json:(p)=>{asked=p;return {stories:[{title:'Old'},{title:'New',situation:'s',themes:['Conflict','No']},{title:''}],narratives:[1,2,3].map((n)=>({topic:'P'+n}))}}};eval('('+inTurn(draftStories)+')')();SAMPLE=null;return [C.stories.map((s)=>s.title+s.draft),C.stories[1].themes,C.narratives.map((n)=>n.topic),curStory,busyStories,asked.includes('Draft 6 stories'),asked.includes('existing stories: Old'),asked.includes('T at C: How many?')]})()",
+   "want": [
+    [
+     "Old0",
+     "New1"
+    ],
+    [
+     "Conflict"
+    ],
+    [
+     "P1",
+     "P2"
+    ],
+    "a",
+    false,
+    true,
+    true,
+    true
+   ],
+   "source": "By hand. The prompt asks for eight stories at first and six later. Two points are the most, and a story with no title is none."
+  },
+  {
+   "name": "the resume shows what is switched on, in the order of the page",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();return plainText(blocks()).split('\\n').filter(Boolean)})()",
+   "want": [
+    "Sam",
+    "H",
+    "Rosario | s@example.com | linkedin.com/in/x",
+    "SUMMARY",
+    "S",
+    "EXPERIENCE",
+    "Coach, Uno | Jan 2020 - Present",
+    "Six teams",
+    "- one",
+    "- off",
+    "PROJECTS",
+    "Tool",
+    "example.org/a",
+    "- Built",
+    "SKILLS",
+    "SQL"
+   ],
+   "source": "By hand from the record in resume(). Jobs come before projects, and a line with no words is not there."
+  },
+  {
+   "name": "the resume for one job has its own wording and its own choice, and the Spanish one its own words",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();const t=()=>plainText(blocks()).split('\\n').filter(Boolean),was=t();state.active='a';const job=t();state.active=null;state.lang='es';const es=t();return [job.filter((x)=>!was.includes(x)),was.filter((x)=>!job.includes(x)),es.filter((x)=>!was.includes(x))]})()",
+   "want": [
+    [
+     "New",
+     "- first",
+     "old"
+    ],
+    [
+     "H",
+     "- one",
+     "- off"
+    ],
+    [
+     "T",
+     "PERFIL",
+     "EXPERIENCIA",
+     "Coach, Uno | ene 2020 - Actualidad",
+     "PROYECTOS",
+     "HABILIDADES",
+     "Bases"
+    ]
+   ],
+   "source": "By hand. The version for X has its own list of what is off, so \"off\" goes and \"old\" shows. In Spanish a line with no Spanish wording stays as it is."
+  },
+  {
+   "name": "the PDF stays inside its margins and goes on to a new page, in both spacings",
+   "page": "site/cv.js",
+   "run": "(()=>{const out=printed(),bullets=Array.from({length:70},(_,i)=>({text:'Line '+i+' word'.repeat(i%40)}));page({basics:{name:'Sam',summary:'word '.repeat(90)},roles:[{title:'Coach',company:'Uno '.repeat(30),start:'Jan 2020',end:'Present',link:'https://example.org/a',bullets}]});const go=(d,M)=>{state.density=d;const n=makePdf(blocks()).getNumberOfPages(),t=out.text;return [n>1,t.filter((x)=>x.x<M||(x.right?x.x!==595-M:x.x+x.t.length*5>595-M)||x.y<M||x.y>842-M).length,t.filter((x,i)=>i&&x.page===t[i-1].page&&x.y<=t[i-1].y&&!x.right&&x.t!=='•'&&t[i-1].t!=='•').length,t[0].size]};return [go('std',50),go('compact',42)]})()",
+   "want": [
+    [
+     true,
+     0,
+     0,
+     20
+    ],
+    [
+     true,
+     0,
+     0,
+     18.4
+    ]
+   ],
+   "source": "In this stand-in each letter is 5 wide on a page of 595 by 842. No line may cross a margin or go up on its page. The name has 20 points, and compact is 0.92 of that."
+  },
+  {
+   "name": "each link of the PDF is over its own words",
+   "page": "site/cv.js",
+   "run": "(()=>{const out=printed();page({basics:{name:'Sam',email:'s@example.com',location:'Rosario',linkedin:'linkedin.com/in/x'},roles:[{title:'Coach',link:'https://example.org/a'}]});makePdf(blocks());return [out.link,out.title,out.format]})()",
+   "want": [
+    [
+     {
+      "x": 100,
+      "w": 65,
+      "url": "mailto:s@example.com"
+     },
+     {
+      "x": 180,
+      "w": 85,
+      "url": "https://linkedin.com/in/x"
+     },
+     {
+      "x": 50,
+      "w": 65,
+      "url": "https://example.org/a"
+     }
+    ],
+    "Sam - Resume",
+    "a4"
+   ],
+   "source": "By hand with 5 for a letter. The address starts after \"Rosario | \", 10 letters from the margin of 50, and has 13. Three letters later comes the profile, with 17."
+  },
+  {
+   "name": "the Word file has the size of the paper, its links, and smaller letters when it is compact",
+   "page": "site/cv.js",
+   "run": "(()=>{const D=word();page({basics:{name:'Sam',email:'s@example.com',location:'Rosario',phone:'1'},roles:[{title:'Coach',company:'Uno',start:'2020',bullets:[{text:'one'}]}]});const go=()=>{const s=makeDocx(D,blocks()).sections[0],c=s.children;return [s.properties.page.size,c[0].children[0].size,c[1].children.map((x)=>x.link||x.text),c.filter((x)=>x.bullet).length,c.some((x)=>x.children.some((y)=>y.text==='\\t2020'))]},a=go();state.paper='letter';state.density='compact';return [a,go().slice(0,2)]})()",
+   "want": [
+    [
+     {
+      "width": 11906,
+      "height": 16838
+     },
+     40,
+     [
+      "Rosario | ",
+      "mailto:s@example.com",
+      " | 1"
+     ],
+     1,
+     true
+    ],
+    [
+     {
+      "width": 12240,
+      "height": 15840
+     },
+     37
+    ]
+   ],
+   "source": "A4 is 210 x 297 mm and Letter is 8.5 x 11 inches, in twentieths of a point. The name has 20 points, and Word counts halves. Compact is 0.92 of that."
+  },
+  {
+   "name": "a fit to the page switches off the oldest lines and no more than it needs, and undo brings them back",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=fitted(16,16,16,16,1),o=f.off(),r=[f.pages(),o[0]>0&&o[0]<16,o.slice(1),el('#toast').textContent.slice(0,15)];delete state.baseHidden[Object.keys(state.baseHidden).at(-1)];r.push(f.pages(),allBullets().length);undo();return [...r,f.off()[0],state.density]})()",
+   "want": [
+    1,
+    true,
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fits on 1 page:",
+    2,
+    64,
+    0,
+    "std"
+   ],
+   "source": "The person has seven years of work, so one page. With one line back it is two pages again. Nothing is deleted: four times 16 lines."
+  },
+  {
+   "name": "a very long resume loses lines of the old roles, then of long lists, and of the newest role last",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=fitted(10,10,40,40,10),[a,b,c,d,l]=f.off();return [f.pages(),a,b,l,c>0&&c<=37,d]})()",
+   "want": [
+    1,
+    9,
+    9,
+    7,
+    true,
+    0
+   ],
+   "source": "The comment in fitPages gives the order: old roles down to one line, then long lists down to three, and the two newest roles last, down to three."
+  },
+  {
+   "name": "a resume in plain text is read into roles, dates and lists with its own words",
+   "page": "site/cv.js",
+   "run": "(()=>{const d=heuristic(['Sam Sample','sam@example.com | +54 11 5555 0000 | linkedin.com/in/sam','Profile','Coach of teams.','Experience','Agile Coach at Uno  Jan 2020 - Present','• Led six teams','across two sites','• Cut delays.','Then more','Tester | Dos | 2015 – Dec 2019','- Wrote tests','Projects','Tool, 2018 to 2019','Education','- BA, 2010'].join('\\n'));return [d.basics,d.roles.map((r)=>[r.title,r.company,r.start,r.end,r.kind,r.bullets]),d.lists]})()",
+   "want": [
+    {
+     "name": "Sam Sample",
+     "email": "sam@example.com",
+     "linkedin": "linkedin.com/in/sam",
+     "phone": "+54 11 5555 0000",
+     "summary": "Coach of teams."
+    },
+    [
+     [
+      "Agile Coach",
+      "Uno",
+      "Jan 2020",
+      "Present",
+      "exp",
+      [
+       "Led six teams across two sites",
+       "Cut delays.",
+       "Then more"
+      ]
+     ],
+     [
+      "Tester",
+      "Dos",
+      "2015",
+      "Dec 2019",
+      "exp",
+      [
+       "Wrote tests"
+      ]
+     ],
+     [
+      "Tool",
+      "",
+      "2018",
+      "2019",
+      "proj",
+      []
+     ]
+    ],
+    {
+     "Education": [
+      "BA, 2010"
+     ]
+    }
+   ],
+   "source": "By hand from the text. A line that starts small goes on with the bullet before it, and a bullet that ended with a full stop is complete."
+  },
+  {
+   "name": "a resume file of the common JSON form keeps each part in its place",
+   "page": "site/cv.js",
+   "run": "(()=>{const d=jsonResume();return [d.basics.headline,d.basics.location,d.basics.linkedin,d.roles.map((r)=>[r.title,r.company,r.start,r.end,r.kind,r.bullets.join()].join(' ')),Object.values(d.lists),fromJson({a:1})]})()",
+   "want": [
+    "Coach",
+    "Rosario, AR",
+    "linkedin.com/in/sam",
+    [
+     "Lead Uno Mar 2020 Present exp All",
+     "Dev Dos 2015 Dec 2019 exp h",
+     "Tool Lab Jan 2018  proj "
+    ],
+    [
+     [
+      "Data: SQL, R",
+      "Talk"
+     ],
+     [
+      "PSM, Org (May 2021)"
+     ],
+     [
+      "BA Law, U"
+     ],
+     [
+      "Spanish (Native)",
+      "English"
+     ]
+    ],
+    null
+   ],
+   "source": "By hand from the made-up file, in the form of jsonresume.org. A job with no end is a job of today, and a project with no end has none."
+  },
+  {
+   "name": "certificates are read from a CSV file, from copied page text and from Credly",
+   "page": "site/cv.js",
+   "run": "(()=>{const go=eval('('+inTurn(parseCerts)+')'),f=(t)=>{const r=go(t);return [r.how,r.certs.map((c)=>[c.name,c.issuer,c.issued,c.expires,c.credId||'',c.url||''].join('|'))]};return [f('Name,Url,Authority,Started On,Finished On,License Number\\r\\n\"Lean, \"\"Green\"\" Belt\",https://example.org/1,Org,Jan 2021,,77\\r\\n,,X,,,\\r\\n'),f('PSM I\\nScrum Org\\nIssued Mar 2020 · Expires Mar 2022\\nCredential ID 9\\nShow credential\\nKMP\\nKanban U\\nIssued May 2021'),f(JSON.stringify({data:[{id:'z',badge_template:{name:'AI'},issuer:{summary:'issued by Acme'},issued_at_date:'2024-02-01',expires_at_date:null},{}]}))]})()",
+   "want": [
+    [
+     "CSV file",
+     [
+      "Lean, \"Green\" Belt|Org|Jan 2021||77|https://example.org/1"
+     ]
+    ],
+    [
+     "LinkedIn page text",
+     [
+      "PSM I|Scrum Org|Mar 2020|Mar 2022|9|",
+      "KMP|Kanban U|May 2021|||"
+     ]
+    ],
+    [
+     "Credly data",
+     [
+      "AI|Acme|Feb 2024|||https://www.credly.com/badges/z"
+     ]
+    ]
+   ],
+   "source": "By hand. Two quotes in a CSV cell are one, and a comma between quotes is text. A row with no name is no certificate."
+  },
+  {
+   "name": "an import asks about each difference, and proposes what the person has already",
+   "page": "site/cv.js",
+   "run": "(()=>{const {D,same}=imported()();return [D.map((d)=>d.label+': '+d.choice+(d.conflict?' !':'')),same]})()",
+   "want": [
+    [
+     "Headline: mine !",
+     "Email: theirs",
+     "Start date: mine !",
+     "Two versions of one bullet: mine !",
+     "Bullet not in your experience: add",
+     "New role: add",
+     "Line not in your experience: add"
+    ],
+    3
+   ],
+   "source": "By hand from the record in imported(). The name, the first bullet and one skill are the same but for capitals and a full stop: 3."
+  },
+  {
+   "name": "an import adds new things switched off in each version, and a second one adds nothing",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=imported();f().D.forEach((d)=>d.apply(d.choice));const s=state,r=[s.basics.headline,s.basics.email,s.roles.map((r)=>r.title+' '+r.start+' '+r.bullets.length),Object.keys(s.baseHidden).length,Object.keys(s.apps[0].hidden).length];const again=f().D;r.push(again.map((d)=>d.label));again.forEach((d)=>d.apply('theirs'));return [...r,s.basics.headline,s.roles[0].start,s.roles[0].bullets[0].text]})()",
+   "want": [
+    "Coach",
+    "s@example.com",
+    [
+     "Agile Coach Jan 2020 2",
+     "Dev 2015 1"
+    ],
+    3,
+    3,
+    [
+     "Headline",
+     "Start date",
+     "Two versions of one bullet"
+    ],
+    "Lead",
+    "Mar 2020",
+    "Led seven delivery teams across sites"
+   ],
+   "source": "By hand. A guide, a role and a skill are new, and all three are off here and in the version. The open differences stay open, and one press takes the other wording."
+  },
+  {
+   "name": "the review names each weakness of a thin page, and a page at the limit of each rule gets none of them",
+   "page": "site/cv.js",
+   "run": "(()=>{day('2026-12-10');const W=(n)=>Array(n).fill('word').join(' '),one=(bullets,b,more)=>page({basics:{name:'Sam',...b},roles:[{id:'r',title:'Coach',company:'Uno',start:'Jan 2018',end:'Present',bullets:bullets.map((text,i)=>({id:'b'+i,text}))}],...more});lastPages=0;one(['Helped teams','Helped people','Helped groups'],{headline:'A | B | C',summary:W(61)});const r=[heads()];one(['Led 3 teams','Led 4 groups','Cut costs','Wrote '+W(31)],{headline:'A | B',summary:W(60),email:'s@example.com',avail:'Remote'},{answers:{english:1,notice:1,start:1,mode:1,remote:1},ack:{li:1}});state.roles[0].ctx='Six teams';lastPages=2;r.push(heads());return r})()",
+   "want": [
+    [
+     "No email on the page",
+     "The headline names three directions",
+     "The summary runs 61 words",
+     "Your current role is the thinnest part of the page",
+     "3 of 3 bullets describe duties, not results",
+     "3 bullets open with a supporting verb",
+     "3 bullets start with \"helped\"",
+     "1 recent role does not say how big the job was",
+     "Screening answers are not prepared",
+     "The page does not say how you can be hired",
+     "Bring LinkedIn in line with this resume"
+    ],
+    []
+   ],
+   "source": "From the words of each remark. The second page is at each limit: a summary of 60 words, and half of its lines with a number. Its longest line has 32 words, and it runs two pages after eight years."
+  },
+  {
+   "name": "the review sees a step down, a long gap, old jobs, an expired certificate and a project with no link",
+   "page": "site/cv.js",
+   "run": "(()=>{career();return heads()})()",
+   "want": [
+    "The resume runs 3 pages",
+    "5 bullets start with \"led\"",
+    "1 project cites public work with no link",
+    "In 3 roles the strongest bullet is not the first",
+    "The titles go from Head of Delivery to Coach",
+    "A 7-month gap before Coach at new",
+    "1 listed certification has expired",
+    "7 certifications are listed",
+    "Early career takes more than a line per role",
+    "Education shows no year or completion status",
+    "Screening answers are not prepared"
+   ],
+   "source": "By hand from the record in career(). From April to October 2019 there are seven months with no job. Twelve years before 2026 is 2014. Three of the seven screening answers are open."
+  },
+  {
+   "name": "a gap of six months, six certificates or a job that ended eleven years ago gets no remark",
+   "page": "site/cv.js",
+   "run": "(()=>{career();const was=heads();state.roles[0].start='Oct 2019';state.lists[0].items.pop();state.lists[0].items[0].meta.expires='Jan 2027';state.roles[2].end='2015';state.ack.step=1;const now=heads();return was.filter((t)=>!now.includes(t))})()",
+   "want": [
+    "The titles go from Head of Delivery to Coach",
+    "A 7-month gap before Coach at new",
+    "1 listed certification has expired",
+    "7 certifications are listed",
+    "Early career takes more than a line per role"
+   ],
+   "source": "From the words of each remark: more than six months, five or six certificates, over 12 years. The person said that the answer on the step is ready."
+  },
+  {
+   "name": "the review of one job looks at its posting, the language and people who are already there",
+   "page": "site/cv.js",
+   "run": "(()=>{day('2026-12-10');page({basics:{name:'Sam'},roles:[{id:'r',title:'Coach',company:'Acme',start:'Jan 2012',end:'Jan 2024',bullets:[{id:'b',text:'I used scrum, a robust and dynamic way',draft:1},{id:'k',text:'Kanban for 9 teams'}]},{id:'s',title:'Coach',company:'Dos',start:'Jan 2025',end:'Present'}],apps:[{id:'a',company:'Acme Labs',posting:'Scrum, kanban, python, sql. Buscamos experiencia y equipo.',hidden:{k:1}}],active:'a'});lastPages=0;return heads().filter((t)=>/Acme|terms|language|Filler|machine|\"I\"|drafted|nothing under|cover|years/.test(t))})()",
+   "want": [
+    "Coach at Dos has nothing under it",
+    "Filler words: dynamic",
+    "1 bullet uses \"I\" or \"my\"",
+    "1 bullet was drafted for you and not confirmed",
+    "Words managers now read as machine-written: robust",
+    "12 of your 14 years are at Acme",
+    "This version states 1 of 4 terms from the posting",
+    "The posting and the resume are in different languages",
+    "You have worked at Acme: go in through a person",
+    "No cover letter for this application"
+   ],
+   "source": "By hand. Kanban is in the record and off, and Python and SQL are not there: 1 of 4. From 2012 to 2024 are 12 years, and almost two at Dos make 14. Three Spanish words in the posting make it a Spanish one."
+  },
+  {
+   "name": "the words of a posting are counted whole, and each says if the page shows it, hides it or lacks it",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam'},roles:[{id:'r',title:'Coach',bullets:[{id:'b1',text:'Used Scrum and KPIs'},{id:'b2',text:'Ran Kanban'}]}],apps:[{id:'a',hidden:{b2:1},posting:'We use Scrum, scrum and kanban. KPI, Java. JavaScript! Widget lore. widget lore. The Gizmo, a gizmo or gizmos.'}],active:'a'});const g=gap().map((x)=>x.term+' '+x.n+' '+x.st);tapShow();function tapShow(){tap({act:'showterm',id:'kanban'},{},'click','#left')}return [g,gap().find((x)=>x.term==='kanban').st,[countTerm('c++ c c++','c++'),countTerm('ago go goes','go')],isSpanish('experiencia equipo'),isSpanish('experiencia equipo empresa')]})()",
+   "want": [
+    [
+     "scrum 2 shown",
+     "kanban 1 hidden",
+     "kpi 1 shown",
+     "javascript 1 missing",
+     "java 1 missing",
+     "gizmo 3 missing",
+     "widget lore 2 missing"
+    ],
+    "shown",
+    [
+     2,
+     1
+    ],
+    false,
+    true
+   ],
+   "source": "By hand. Java is not JavaScript, and \"go\" is not in \"ago\". A word that is in no list needs three uses, and two words together need two. The most used comes first. One press on a hidden term switches its line on."
+  },
+  {
+   "name": "Claude can change a resume only with a yes, and what carries a new number waits for the person",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();state.active='a';const a=app(),go=(d)=>tap(d,{},'click','#left');proposal={headline:'Scrum',summary:'Led 12 teams',include:['b2'],rewrites:[{id:'b1',text:'one off'},{id:'b2',text:'off 9'},{id:'zz',text:'x'}]};go({act:'accall'});const r=[a.over.headline,a.over.summary,a.over.b,Object.keys(a.hidden).sort(),state.basics.headline];go({act:'dis',id:'rw1'});go({act:'acc',id:'summary'});r.push(a.over.b.b2||'',a.over.summary,flags('Led 12.','Led 12, 13').length);undo();return [...r,app().over.headline]})()",
+   "want": [
+    "New",
+    "",
+    {
+     "b1": "one off"
+    },
+    [
+     "b1",
+     "b3",
+     "b4",
+     "p"
+    ],
+    "H",
+    "",
+    "Led 12 teams",
+    0,
+    "New"
+   ],
+   "source": "By hand. 12 and 9 are in no line of the record, and \"scrum\" is no word of it. Only b2 stays on, so its neighbours go off, and a project with nothing left too. The main resume never changes."
+  },
+  {
+   "name": "the resume that was sent is kept with its role, and an undo of the move takes it back",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam'},apps:[{id:'x'}],active:'x'});JFCV.tailor({jobId:7,company:'Uno',role:'Coach',posting:'Short',snip:true});const a=app();JFCV.tailor({jobId:'7',posting:'Full text'});state.active='x';const r=[state.apps.length,a.posting,a.snip,a.source];a.over.headline='For Uno';r.push(JFCV.markApplied('7','2026-12-28'),a.status,a.applied,a.follow,a.sent.at,a.sent.text,state.active);JFCV.tailor({jobId:'7',posting:'Other'});r.push(a.posting,JFCV.unmarkApplied(7),a.status,a.follow,!!a.sent,JFCV.unmarkApplied(7),JFCV.markApplied('9','2026-12-28'));return r})()",
+   "want": [
+    2,
+    "Full text",
+    false,
+    "Job board",
+    true,
+    "Applied",
+    "2026-12-28",
+    "2027-01-04",
+    "2026-12-28",
+    "Sam\nFor Uno",
+    "x",
+    "Full text",
+    true,
+    "Saved",
+    "",
+    false,
+    false,
+    false
+   ],
+   "source": "Seven days after 28 December is 4 January. The full posting takes the place of the short one, and later text does not. The first line is the name and the second the headline of this version."
+  },
+  {
+   "name": "a newer copy from the account comes in, and work that was only in this browser is set aside",
+   "page": "site/cv.js",
+   "run": "(()=>{const go=(mine,sent,theirs)=>{page({updatedAt:mine,basics:{name:mine?'Mine':''}});localStorage.setItem('jf-cvrec-synced',sent);localStorage.removeItem('jf-cvrec-aside');const s={load:()=>theirs&&{json:JSON.stringify({v:1,updatedAt:theirs,basics:{name:'Theirs'}}),updatedAt:theirs},save:(j,t)=>{s.saved=JSON.parse(j).basics.name+t},onRemote:(f)=>{s.tell=f}};board.store=()=>s;writing=pending=dirtyCloud=false;eval('(()=>{'+inTurn(save)+inTurn(initBridge)+'initBridge()})()');return [state.basics.name,s.saved||'',aside()?JSON.parse(aside().json).basics.name:'',saved('cvrec-synced')]};return [go(5,5,9),go(7,5,9),go(9,5,7),go(9,9,9),go(0,'',9),go(5,'',0)]})()",
+   "want": [
+    [
+     "Theirs",
+     "",
+     "",
+     9
+    ],
+    [
+     "Theirs",
+     "",
+     "Mine",
+     9
+    ],
+    [
+     "Mine",
+     "Mine9",
+     "",
+     9
+    ],
+    [
+     "Mine",
+     "",
+     "",
+     9
+    ],
+    [
+     "Theirs",
+     "",
+     "",
+     9
+    ],
+    [
+     "Mine",
+     "Mine5",
+     "",
+     5
+    ]
+   ],
+   "source": "The higher number is the newer copy. In the second one this browser had edits after its last save to the account, so they are kept aside. An empty page has nothing to set aside."
+  },
+  {
+   "name": "jobs stand newest first, a job of today on top, and projects after the jobs",
+   "page": "site/cv.js",
+   "run": "(()=>{page({roles:[{title:'a',start:'2010',end:'2012'},{title:'p',sec:'proj',start:'2025'},{title:'b',start:'Jan 2020',end:'Dec 2021'},{title:'c',start:'2016',end:'Present'},{title:'d',start:'2020-02',end:'2022-01'}]});sortRoles();return [state.roles.map((r)=>r.title).join(''),yearsExp(),pageCap(),['2021-03','x'].map(monYear),[whenMs('Mar 2021')===whenMs('2021-03-15'),whenMs('2021')<whenMs('Feb 2021'),isNaN(whenMs('soon'))],['example.org/a','javascript:alert(1)','ftp','http://a b.c'].map(urlOf),[hasNum('In 2019'),hasNum('5 teams in 2019'),hasNum('Used Web3 and ISO 9001')]]})()",
+   "want": [
+    "cdbap",
+    16,
+    2,
+    [
+     "Mar 2021",
+     "x"
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     "https://example.org/a",
+     "",
+     "",
+     ""
+    ],
+    [
+     false,
+     true,
+     false
+    ]
+   ],
+   "source": "By hand. Job d ended a month after b. The first job started in 2010, 16 years before 2026, so two pages. Only a web address opens, and a year or the name of a standard is no result."
+  },
+  {
+   "name": "one press keeps the six newest certificates, and one line for each early job",
+   "page": "site/cv.js",
+   "run": "(()=>{day('2026-12-10');const B=(id)=>[0,1,2].map((i)=>({id:id+i,text:'t'}));page({roles:[{title:'X',end:'2015',bullets:B('x')},{title:'Y',end:'2014',bullets:B('y')}],lists:[{title:'Certifications',items:[...[2019,2021,2020,2018].map((y)=>({id:'c'+y,text:'C (Jan '+y+')'})),...[2022,2023,2024].map((y)=>({id:'c'+y,text:'C',meta:{issued:'Mar '+y}}))]}]});const go=(act)=>tap({act},{},'click','#left'),off=()=>state.baseHidden;go('trimcerts');const r=[off()];undo();go('condense');return [...r,off()]})()",
+   "want": [
+    {
+     "c2018": true
+    },
+    {
+     "y1": true,
+     "y2": true
+    }
+   ],
+   "source": "By hand. Of seven certificates the one of 2018 is the oldest. A job that ended in 2014 is twelve years old, and one of 2015 is not."
+  },
+  {
+   "name": "a line goes up one place, or to the top, and never out of its role",
+   "page": "site/cv.js",
+   "run": "(()=>{const B=(id)=>[0,1,2].map((i)=>({id:id+i,text:'t'}));page({roles:[{title:'X',bullets:B('x')},{title:'Y',bullets:B('y')}]});for(const [act,id] of [['leadb','x2'],['upb','y2'],['upb','x2']])tap({act,id},{},'click','#left');const r=state.roles.map((x)=>x.bullets.map((b)=>b.id).join());undo();return [r,state.roles[0].bullets[0].id,undoStack.length]})()",
+   "want": [
+    [
+     "x2,x0,x1",
+     "y0,y2,y1"
+    ],
+    "x0",
+    0
+   ],
+   "source": "By hand. The first line has nowhere to go. Only a jump to the top has an undo of its own, as its message says."
+  },
+  {
+   "name": "each kind of job has its own words, and a posting finds the kind that it is closest to",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam',headline:'Base'},profiles:[{id:'o',name:'Operations',headline:'Ops',summary:'S',kw:['logistics','fleet']},{id:'c',name:'Coaching',headline:'Coach',kw:['agile'],es:{headline:'Entrenador'}}]});const f=(t)=>(suggestProfile(t)||{}).id||'';const r=[f('Agile fleet'),f('Fleet and logistics, agile'),f('agile coaching agile')];newApp({posting:'x',profile:'c',lang:'es'});const a=app();r.push(a.over.headline);tap({},{id:'langSel',value:'en'},'change','#langSel');r.push(a.over.headline);applyProfile(a,'');r.push(a.over.headline,blocks()[1].text);tap({prof:'c.kw'},{value:' Lean , ,Agile'},'input','#left');return [...r,state.profiles[1].kw]})()",
+   "want": [
+    "",
+    "o",
+    "c",
+    "Entrenador",
+    "Coach",
+    "",
+    "Base",
+    [
+     "lean",
+     "agile"
+    ]
+   ],
+   "source": "One word is not enough to choose. With no kind of job the main resume counts."
+  },
+  {
+   "name": "a translation keeps the first wording, goes in parts of thirty, and marks each line to check",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam',headline:'Coach',es:{summary:'S'}},roles:[{id:'r',title:'T',ctx:'Six',bullets:Array.from({length:32},(_,i)=>({id:'b'+i,text:'L'+i,...(i===5?{es:'E'}:{})}))}]});const sizes=[];const claudeText=(p)=>{const l=JSON.parse(p.split('TEXT:\\n')[1]);sizes.push(l.length);return {text:JSON.stringify(Object.fromEntries(l.map((x)=>[x.id,x.text==='L31'?'':'es '+x.text])))}};busy2='';eval('('+inTurn(translateAll)+')')('es');const b=state.roles[0].bullets;const r=[sizes,state.basics.es.headline,state.roles[0].ctxEs,b[0].es,b[0].text,!!b[0].tr,b[5].es,!!b[5].tr,needTr('es').length];tap({act:'oktr',id:'b0'},{},'click','#left');return [...r,!!b[0].tr]})()",
+   "want": [
+    [
+     30,
+     3
+    ],
+    "es Coach",
+    "es Six",
+    "es L0",
+    "L0",
+    true,
+    "E",
+    false,
+    1,
+    false
+   ],
+   "source": "32 lines less one that has its Spanish, with the headline and the scope, are 33. An empty answer leaves its line for the next time."
+  },
+  {
+   "name": "the editor writes each letter in its own place, in the language that is open",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam'},roles:[{id:'r',title:'T',bullets:[{id:'b',text:'x'}]}],lists:[{title:'Skills',items:[{id:'i',text:'s'}]}]});const put=(d,value)=>tap(d,{value},'input','#left');put({basic:'phone'},'1');put({role:'r.title'},'New');put({b:'b'},'y');put({item:'i'},'SQL');put({ans:'notice'},'30 days');state.lang='es';put({basic:'headline'},'E');put({b:'b'},'yy');const s=state,b=s.roles[0].bullets[0];return [s.basics.phone,s.roles[0].title,b.text,b.es,s.lists[0].items[0].text,s.answers.notice,s.basics.headline,s.basics.es.headline]})()",
+   "want": [
+    "1",
+    "New",
+    "y",
+    "yy",
+    "SQL",
+    "30 days",
+    "",
+    "E"
+   ],
+   "source": "By hand. In Spanish the English words stay as they are."
+  },
+  {
+   "name": "a switch counts only for the version that is open, and so does its wording",
+   "page": "site/cv.js",
+   "run": "(()=>{page({roles:[{id:'r',title:'T',bullets:[{id:'b',text:'x'},{id:'c',text:'y'}]}],apps:[{id:'a'}]});const put=(d,value)=>tap(d,{value},'input','#left'),on=(tog,checked)=>tap({tog},{checked},'change','#left');on('b',false);on('c',false);on('c',true);state.active='a';on('r',false);put({over:'headline'},'H');put({overb:'b'},'z');put({app:'company'},'Uno');const s=state,a=s.apps[0];return [s.baseHidden,a.hidden,a.over.headline,a.over.b,a.company,s.basics.headline,s.roles[0].bullets[0].text]})()",
+   "want": [
+    {
+     "b": true
+    },
+    {
+     "r": true
+    },
+    "H",
+    {
+     "b": "z"
+    },
+    "Uno",
+    "",
+    "x"
+   ],
+   "source": "By hand. The main resume does not change with a version."
+  },
+  {
+   "name": "the chips over the page count what still needs work",
+   "page": "site/cv.js",
+   "run": "(()=>{day('2026-12-10');printed();page({basics:{name:'Sam'},roles:[{id:'r',title:'T',start:'2020',end:'Present',bullets:[{id:'a',text:'Led 5'},{id:'b',text:'Ran',draft:1},{id:'c',text:'Did',tr:1},{id:'d',text:'Off'}]},{id:'s',title:'U'}],baseHidden:{d:1}});renderPreview();const c=()=>onScreen('#checks'),r=[c()];state.lang='es';state.roles[0].bullets[0].es='x';renderPreview();r.push(c().match(/\\d+ bullets? still in English/)?.[0]);const m=(e)=>metaChips({meta:{expires:e}}).match(/chip (\\w+)\">(\\w+)/).slice(1).join(' ');page({basics:{name:''}});renderPreview();return [...r,[m('Nov 2026'),m('Mar 2027'),m('May 2027')],isEmpty(),el('#checks').innerHTML,onScreen('#paperwrap').includes('Jordan Ellis')]})()",
+   "want": [
+    "1 page add your email 2 bullets to check 2 of 3 bullets have no number 1 role without bullets",
+    "2 bullets still in English",
+    [
+     "bad expired",
+     "warn expires",
+     "none expires"
+    ],
+    true,
+    "",
+    true
+   ],
+   "source": "By hand. The line that is off does not count. A certificate gets a warning in its last 120 days: March is 81 days away and May is 142. An empty page shows the made-up person."
+  },
+  {
+   "name": "a damaged record from an old backup opens, and nothing of it is lost",
+   "page": "site/cv.js",
+   "run": "(()=>{const v=validate({v:1,updatedAt:'5',basics:{name:7},roles:[{title:'T',sec:'x',bullets:[{text:3},null]},null],lists:[{items:'x'}],apps:[{status:'No',lang:'fr',hidden:[1],over:{b:'x'}}],active:'gone',paper:'A3',lang:'es',profiles:[{kw:['a','',2]}]});return [[null,{},{v:2,basics:{}},{v:1,basics:[]}].map(validate),v.basics.name,v.roles.length,v.roles[0].sec,v.roles[0].bullets.map((b)=>b.text),!!v.roles[1].id,v.lists[0].title,v.apps[0].status,v.apps[0].lang,v.apps[0].hidden,v.apps[0].over.b,v.active,v.paper,v.lang,v.profiles[0].kw,v.updatedAt]})()",
+   "want": [
+    [
+     null,
+     null,
+     null,
+     null
+    ],
+    "7",
+    2,
+    "exp",
+    [
+     "3",
+     ""
+    ],
+    true,
+    "Other",
+    "Saved",
+    "en",
+    {},
+    {},
+    null,
+    "a4",
+    "es",
+    [
+     "a",
+     "2"
+    ],
+    5
+   ],
+   "source": "Each field falls back to its usual value, and a file of another version is refused."
+  },
+  {
+   "name": "the page of gaps says what is off, what is missing and what a screen asks for",
+   "page": "site/cv.js",
+   "run": "(()=>{page({});const g=(term,kind,have,addable,n)=>({term,kind,have,addable,n,pct:n*25,ex:[]});board.gaps=()=>({pool:4,items:[g('SQL','kw',true,true,1),g('SAP','kw',false,true,2),g('PMP asked','req',false,true,3)]});const h=renderGaps().replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ');for(const id of ['SAP','sap'])tap({act:'gapadd',id},{},'click','#left');const s=state.lists[0];return [h.match(/(SQL|SAP|PMP asked) .*? · \\d+%/g),(h.match(/It is true: add to Skills/g)||[]).length,s.title,s.items.map((i)=>i.text)]})()",
+   "want": [
+    [
+     "SQL in your experience, not on the page 1 role · 25%",
+     "SAP not in your experience 2 roles · 50%",
+     "PMP asked screening requirement 3 roles · 75%"
+    ],
+    1,
+    "Skills",
+    [
+     "SAP"
+    ]
+   ],
+   "source": "Only a skill that the record lacks can be added with one press. A second press on the same one adds nothing."
+  },
+  {
+   "name": "each tab of the CV is complete, for an example and for a job, in both languages",
+   "page": "site/cv.js",
+   "run": "(()=>{printed();fullCV();const bad=[];for(const act of [null,'a'])for(const l of ['en','es'])for(tab of ['import','experience','tailor','review','applications','gaps']){state.active=act;state.lang=state.apps[0].lang=l;renderAll();bad.push(...broken('#left','#checks','#paperwrap','#targetSel').map((x)=>[tab,l,act,x].join(' ')))}localStorage.removeItem('jf-cvrec-aside');imp.decisions=[];page({});return bad})()",
+   "want": [],
+   "source": "No part may show NaN or undefined, or leave a tag open. The person and the job are made up."
+  },
+  {
+   "name": "an import can be answered line by line or all at once, and undo takes all of it back",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam',headline:'Coach'},lists:[{title:'Skills',items:[]}]});const go=(d)=>tap(d,{},'click','#left'),d=()=>imp.decisions.map((x)=>x.choice).join();imp={busy:'',msg:'',name:'f',decisions:buildDecisions({basics:{headline:'Lead',email:'s@example.com'},lists:{Skills:['SQL','Python']}},'en',{on:true}).D,same:0};const r=[d()];for(const id of ['theirs','skip','add','mine']){go({act:'bulk',id});r.push(d())}go({act:'dec',id:imp.decisions[3].id,c:'skip'});go({act:'applyimp'});r.push(state.basics.headline,state.basics.email,state.lists[0].items.map((i)=>i.text),state.imports[0].applied,imp.msg);undo();return [...r,state.basics.email,state.lists[0].items.length]})()",
+   "want": [
+    "mine,theirs,add,add",
+    "theirs,theirs,add,add",
+    "theirs,skip,skip,skip",
+    "theirs,theirs,add,add",
+    "mine,theirs,add,add",
+    "Coach",
+    "s@example.com",
+    [
+     "SQL"
+    ],
+    2,
+    "2 changes applied.",
+    "",
+    0
+   ],
+   "source": "By hand. The headline is the one difference, and the other three are new. The person keeps their headline and leaves Python out: two changes."
+  },
+  {
+   "name": "a delete needs two presses, and undo brings each thing back",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();state.profiles=[{id:'p1',name:'P'}];state.apps[0].profile='p1';state.active='a';const n=()=>[allBullets().length,state.lists[0].items.length,state.apps.length,state.profiles.length,state.roles.length].join(''),r=[n()],go=(act,id)=>{tap({act,id},{textContent:'Delete',getAttribute:()=>null},'click','#left');r.push(n())};for(const x of [['delb','b1'],['deli','i1'],['delprof','p1'],['delapp','a'],['delrole','r']]){go(...x);go(...x)}r.push(state.active);for(let i=0;i<5;i++)undo();return [r.join(' '),n(),state.apps[0].profile]})()",
+   "want": [
+    "42112 42112 32112 32112 31112 31112 31102 31102 31002 31002 11001 ",
+    "42112",
+    "p1"
+   ],
+   "source": "By hand: lines, list items, versions, kinds of job and roles. The first press only asks again. With its version deleted, the main resume is open."
+  },
+  {
+   "name": "a record that the person deletes waits in this browser until they drop it",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();writing=false;cloudRef=null;wipe();const r=[state.basics.name,state.wiped,isEmpty(),aside().label];tap({act:'restoreaside'},{},'click','#left');return [...r,state.basics.name,aside(),state.wiped||0]})()",
+   "want": [
+    "",
+    1,
+    true,
+    "Your record before you deleted it",
+    "Sam",
+    null,
+    0
+   ],
+   "source": "The message says that a copy is set aside until the person drops it."
+  },
+  {
+   "name": "the answer of Claude is checked before it is shown, and a posting names the company once",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Sam',headline:'H'},roles:[{id:'r',title:'T',company:'C',bullets:[{id:'b1',text:'one'},{id:'b2',text:' '}]}],apps:[{id:'a',role:'Mine',posting:'Post'}],active:'a'});readProposal('Sure: {\"company\":\" Uno \",\"role\":\"Other\",\"headline\":\" New \",\"include\":[\"b1\",\"zz\"],\"rewrites\":[{\"id\":\"b1\",\"text\":\" t \"},{\"id\":\"zz\",\"text\":\"x\"},{\"id\":\"b2\"}],\"missing\":[1]} done',app());const p=buildPrompt(app()),rec=JSON.parse(p.split('RECORD:\\n')[1].split('\\n\\nPOSTING')[0]);const r=[app().company,app().role,proposal,rec.experience[0].bullets,p.endsWith('POSTING:\\nPost'),fileBase()];state.active=null;return [...r,fileBase()]})()",
+   "want": [
+    "Uno",
+    "Mine",
+    {
+     "headline": "New",
+     "summary": "",
+     "include": [
+      "b1"
+     ],
+     "rewrites": [
+      {
+       "id": "b1",
+       "text": "t"
+      }
+     ],
+     "missing": [
+      "1"
+     ],
+     "questions": []
+    },
+    [
+     {
+      "id": "b1",
+      "text": "one"
+     }
+    ],
+    true,
+    "Sam-Uno",
+    "Sam"
+   ],
+   "source": "By hand. A line that is not in the record cannot be shown or changed. The role that the person typed stays."
+  },
+  {
+   "name": "one thing is said in the singular and two in the plural, in the review and on the button that fits the page",
+   "page": "site/cv.js",
+   "run": "(()=>{day('2026-12-10');printed();const go=(n,start)=>{const N=(f)=>Array.from({length:n},(_,i)=>f(i));page({basics:{name:'Sam',email:'e',avail:'a'},roles:[...N((i)=>({id:'r'+i,title:'T',company:'C'+i,start,end:'Present',bullets:[{id:'x'+i,text:'Helped me',draft:1},{id:'y'+i,text:'Led 9'}]})),...N((i)=>({id:'p'+i,sec:'proj',title:'P'}))],lists:[{title:'Certifications',items:N((i)=>({id:'c'+i,text:'C',meta:{expires:'2020-01'}}))}]});lastPages=3;const f=hrFindings();return [f.filter((x)=>/^(\\d|In \\d)/.test(x.title)).map((x)=>x.title.replace(/^\\d of \\d.*/,'')).filter(Boolean),f.flatMap((x)=>x.acts).find((x)=>x.act==='fit').label]};return [go(1,'2021'),go(2,'2012')]})()",
+   "want": [
+    [
+     [
+      "1 bullet opens with a supporting verb",
+      "1 bullet uses \"I\" or \"my\"",
+      "1 bullet was drafted for you and not confirmed",
+      "1 recent role does not say how big the job was",
+      "1 project cites public work with no link",
+      "In 1 role the strongest bullet is not the first",
+      "1 listed certification has expired"
+     ],
+     "Fit to 1 page"
+    ],
+    [
+     [
+      "2 bullets open with a supporting verb",
+      "2 bullets use \"I\" or \"my\"",
+      "2 bullets were drafted for you and not confirmed",
+      "2 recent roles do not say how big the job was",
+      "2 projects cite public work with no link",
+      "In 2 roles the strongest bullet is not the first",
+      "2 listed certifications have expired"
+     ],
+     "Fit to 2 pages"
+    ]
+   ],
+   "source": "The plain rule of English. One page is the limit for five years of work, and two pages for fourteen."
+  },
+  {
+   "name": "a first resume goes in switched on, and the same one again brings nothing",
+   "page": "site/cv.js",
+   "run": "(()=>{const t=['Sam Sample','s@example.com','Experience','Coach at Uno 2020 - Present','- Led teams of the company','- Wrote the guide for the team'].join('\\n'),n=()=>imp.decisions.length;page({basics:{name:''}});read1(' ');const r=[imp.msg.slice(0,13)];read1('short');r.push(imp.msg.slice(0,27));read1(t);r.push(state.basics.name,allBullets().length,Object.keys(state.baseHidden).length,n(),justImported.how);read1(t);r.push(n(),imp.msg.slice(0,29));read1(t+'\\n- Ran the budget of the group');r.push(imp.decisions.map((x)=>x.label),imp.lang);justImported=null;imp.decisions=[];return r})()",
+   "want": [
+    "Choose a file",
+    "No readable text was found.",
+    "Sam Sample",
+    2,
+    0,
+    0,
+    "rules",
+    0,
+    "Nothing new in this resume: a",
+    [
+     "Bullet not in your experience"
+    ],
+    "en"
+   ],
+   "source": "By hand. The page says that a first import is switched on. A text under 40 letters is no resume."
+  },
+  {
+   "name": "the hiring manager reads only what is on the page, for the job that is open or for each kind of job",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();state.profiles=[{id:'o',name:'Ops'},{id:'c',name:'Coach'}];state.apps[0].posting='Post';const m=asManager('{\"call\":\"yes\"}');state.active='a';const j=asManager('{\"call\":\"no\"}');return [[m,j].map((p)=>[p.includes('o = Ops; c = Coach'),p.includes('JOB POSTING:\\nPost'),p.includes('\"off\"'),p.includes('\"old\"'),p.includes('\"text\":\"first\"')]),baseMgr.call,app().mgr.call]})()",
+   "want": [
+    [
+     [
+      true,
+      false,
+      true,
+      false,
+      false
+     ],
+     [
+      false,
+      true,
+      false,
+      true,
+      true
+     ]
+    ],
+    "yes",
+    "no"
+   ],
+   "source": "By hand from the record in resume(). The version for X hides \"off\", shows \"old\" and has its own wording. Each read stays with its own version."
+  },
+  {
+   "name": "the read of the manager says when the page has changed, and a failed read keeps the older one",
+   "page": "site/cv.js",
+   "run": "(()=>{resume();baseMgr=null;asManager('{\"call\":\"yes\"}');const w=()=>renderManager().includes('has changed since'),r=[w()];state.baseHidden={};r.push(w());asManager('');r.push(mgrErr,baseMgr.call,busy2);asManager('no JSON');r.push(mgrErr.slice(0,15),baseMgr.call);baseMgr=null;mgrErr='';return r})()",
+   "want": [
+    false,
+    true,
+    "Claude is busy.",
+    "yes",
+    "",
+    "Claude answered",
+    "yes"
+   ],
+   "source": "By hand. One more line on the page is a change."
+  },
+  {
+   "name": "a loaded file says what it holds, and takes the place of all that is here",
+   "page": "site/move.js",
+   "run": "(()=>{JFMOVE.stop=()=>{};JFMOVE.account=()=>null;localStorage.setItem('jf-notes','{\"z\":\"old\"}');localStorage.setItem('jf-coach','{\"stories\":[1]}');const f=read(dataFile({'jf-stage':'{\"a\":\"short\",\"b\":\"offer\"}','jf-star':'{\"a\":{}}','jf-cvrec':'{\"updatedAt\":3,\"basics\":{\"name\":\"Sam\"}}'},{coach:{json:'{\"updatedAt\":4,\"stories\":[{},{}]}',updatedAt:4}}));const r=[count(f),f.at];moving('put')(f);return [...r,saved('stage'),localStorage.getItem('jf-notes'),saved('coach').stories.length,saved('cvrec').basics.name]})()",
+   "want": [
+    "2 stages, 1 star, 0 notes, 2 stories, a CV",
+    "2026-12-01",
+    {
+     "a": "short",
+     "b": "offer"
+    },
+    null,
+    2,
+    "Sam"
+   ],
+   "source": "By hand from the made-up file. It has no note, so none stays."
+  },
+  {
+   "name": "each part of a loaded file gets the time of the load, here and in the account",
+   "page": "site/move.js",
+   "run": "(()=>{const kept={},now=Date.now();JFMOVE.stop=()=>{kept.stop=1};JFMOVE.account=()=>true;JFMOVE.doc=(n)=>({save:(j,at)=>{kept[n]=at===now&&(JSON.parse(j).updatedAt||now)===now}});moving('put')(read(dataFile({'jf-stage':'{\"a\":\"short\"}','jf-board-at':'7','jf-cvrec':'{\"updatedAt\":3}'},{coach:{json:'{\"updatedAt\":4}',updatedAt:4}})));return [kept,saved('board-at')===now,saved('cvrec').updatedAt===now,saved('cvrec-synced')===now]})()",
+   "want": [
+    {
+     "stop": 1,
+     "board": true,
+     "cv": true,
+     "coach": true
+    },
+    true,
+    true,
+    true
+   ],
+   "source": "The comment in put() gives the reason: the load is the newest choice of the person, so no older copy on another device wins."
+  },
+  {
+   "name": "a file is loaded at once only on an empty page, and else the page says what will be lost",
+   "page": "site/move.js",
+   "run": "(()=>{let took=0;const mine={},f=dataFile({'jf-notes':'{\"a\":\"n\"}'}),go=(t,size=9)=>{took=0;waiting=null;globalThis.took=()=>{took=1};moving('pick','const put=took;')({size,text:()=>t});return [took,!!waiting]},say=()=>el('#mvS').textContent;JFMOVE.account=()=>true;JFMOVE.doc=(n)=>({load:()=>mine[n]});for(const k of Object.keys(KEYS))localStorage.removeItem(k);const r=[go(f),go('{}'),say().slice(0,34),go(f,2e7+1),go(f,2e7)];localStorage.setItem('jf-stage','{\"q\":\"offer\"}');r.push(go(f),say().slice(0,60),say().includes('This page has 1 stage, 0 stars'));localStorage.removeItem('jf-stage');mine.cv={json:'{}',updatedAt:1};r.push(go(f));waiting=null;return r})()",
+   "want": [
+    [
+     1,
+     false
+    ],
+    [
+     0,
+     false
+    ],
+    "This is not a Job Funnel data file",
+    [
+     0,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    "The file from 2026-12-01 has 0 stages, 0 stars, 1 note, 0 st",
+    true,
+    [
+     0,
+     true
+    ]
+   ],
+   "source": "A stage here, or a CV in the account, would be lost, so the person must say yes. A file can have 20 million letters."
+  },
+  {
+   "name": "the resources open only safe links, count what is done, and can show only what is free",
+   "page": "site/res.js",
+   "run": "(()=>{DATA=resources();S={t:'one',done:{},free:0};P=null;ST=null;const c=()=>[(el('#res').innerHTML.match(/class=\"ritem/g)||[]).length,onScreen('#res').match(/\\d of \\d done/)[0]];render();const h=el('#res').innerHTML,r=[c(),h.includes('href=\"javascript'),(h.match(/href=\"https/g)||[]).length,onScreen('#res').includes('3 h'),broken('#res')];tap({rk:'one|https://example.com/a'},{checked:true},'change','#res');r.push(c());for(const d of [{rfree:'1'},{rfree:'1'},{rt:'late'}]){tap(d,{},'click','#res');r.push(c())}return [...r,saved('grow-res').t]})()",
+   "want": [
+    [
+     3,
+     "0 of 3 done"
+    ],
+    false,
+    2,
+    true,
+    [],
+    [
+     3,
+     "1 of 3 done"
+    ],
+    [
+     2,
+     "1 of 3 done"
+    ],
+    [
+     3,
+     "1 of 3 done"
+    ],
+    [
+     1,
+     "0 of 1 done"
+    ],
+    "late"
+   ],
+   "source": "By hand from the made-up list in resources(). Two of three are free. Each track has its own count."
+  },
+  {
+   "name": "what the person knows already is hidden with its reason, and one press shows it",
+   "page": "site/res.js",
+   "run": "(()=>{const u='https://example.com/',c=()=>(el('#res').innerHTML.match(/class=\"ritem/g)||[]).length,has=(x)=>onScreen('#res').includes(x);DATA=resources();S={t:'one',done:{},free:0};ST={};P=normP({hide:[u+'c'],hideWhy:{[u+'c']:'Known'},notes:{[u+'a']:'Mine'},have:{Jira:'Yes'}});render();const r=[c(),has('For you: Mine'),has('Known'),has('Jira: Yes')];tap({rall:'1'},{},'click','#res');r.push(c(),has('Hidden for you: Known'),broken('#res'));P=null;ST=null;return [...r,normP({hide:'x'}),normP({have:{a:'b'}}).hide]})()",
+   "want": [
+    2,
+    true,
+    false,
+    true,
+    3,
+    true,
+    [],
+    null,
+    []
+   ],
+   "source": "By hand. The notes are private, so they show only when the account gave them. Notes with nothing in them are none."
+  },
+  {
+   "name": "a gap shows its checked resources, the first track before the later one, and none that is hidden",
+   "page": "site/res.js",
+   "run": "(()=>{const u='https://example.com/';S={t:'',done:{},free:0};DATA=resources();DATA.tracks[1].items.push(...[...'defga'].map((x)=>({u:u+x,g:'g',c:'Free',n:x,t:'Course'})));const go=(gap,p)=>{P=p&&normP(p);return planned(gap)(()=>eval('(()=>{const load=()=>({then:(f)=>f(DATA)});'+planBox.toString()+'planBox()})()'))},r=[go('SQL'),go('Nope'),go('SQL',{hide:[u+'a',u+'z']}).match(/See all \\d+/)[0],go('SQL',{have:{SQL:'Used it'}}).includes('Used it'),go('Nope',{partial:{Nope:'Half'}}).includes('Where you stand: Half')];P=null;return [...r,forGap('SQL').map((x)=>x.T.id)]})()",
+   "want": [
+    "Checked resources for this gap a (opens in a new tab) Course · 3 h · Free b Course · 2 days · Paid c (opens in a new tab) Course · Free to audit d (opens in a new tab) Course · Free See all 8 in Resources",
+    "",
+    "See all 6",
+    true,
+    true,
+    [
+     "one",
+     "late"
+    ]
+   ],
+   "source": "By hand. The first track has seven links and the later one has one. The double one counts once, and four show at first."
+  },
+  {
+   "name": "what a role gives the person is counted from the work, the pay, the place and the mode that they want",
+   "run": "(()=>{fresh([{id:'z'}]);const A='Agile Delivery',B='Data & BI',f=(fam,pay,mode,elig)=>matchOf(norm({id:'m'+MT.size,t:'x',fam,pay,mode,elig})).them;use({prefs:{fams:[A,B],floor:3000,mode:'hybrid'}});return [f([A],[3000,4000,0],'Hybrid','LATAM OK'),f(['Q',A],[2999,3000,0],'Remote','Remote (check)'),f(['Q'],[3000,4000,1],'','LATAM OK'),f(['Q'],[1000,2999,0],'On-site','Restricted: US only'),f([A],null,'','Maybe: check')]})()",
+   "want": [
+    100,
+    63,
+    48,
+    0,
+    68
+   ],
+   "source": "By hand from the weights in matchOf: 40 + 30 + 15 + 15 is all that a role can give. The second has 25 for its other kind of work, 15 for its top pay, 15 as remote, and 8 because it must be checked."
+  },
+  {
+   "name": "what the person gives a role is counted from the skills, the kind of work, the level and what is asked",
+   "run": "(()=>{fresh([{id:'z'}]);const A='Agile Delivery',B='Data & BI',y=(t,yrs,gaps=[],fam=[A])=>{use({yrs});return matchOf(norm({id:'n',t,gaps,fam})).you};return [[y('Scrum',10),y('Senior scrum',4),y('Senior scrum',5),y('Junior scrum',8),y('Junior scrum',7)],[y('Scrum',10,['PhD asked']),y('Scrum',10,['PhD asked','MBA asked','PMP asked'])],[y('Scrum',9,[],[B]),y('Scrum',9,[],['Q',B]),y('Scrum',9,[],['Q'])]]})()",
+   "want": [
+    [
+     54,
+     44,
+     54,
+     44,
+     54
+    ],
+    [
+     44,
+     34
+    ],
+    [
+     49,
+     41,
+     29
+    ]
+   ],
+   "source": "By hand from the weights in matchOf. One skill of five gives 8.6, the first kind of work 25, and nothing open 20. A senior role wants five years, and a junior one less than eight. Each open point takes 10."
+  },
+  {
+   "name": "a person with their own profile sees no contact of the owner, and no score before they add a CV",
+   "run": "(()=>{fresh([{id:'a',t:'Coach',c:'Uno (via Ana Sample)',s:90,st:'apply',why:['Owner fact'],kw:['SQL'],mode:'Remote',snip:'Note: Ana is a 1st-degree contact. Hiring post by Uno'},{id:'b',t:'Dev',c:'Dos (1st-degree: Leo)',mode:'On-site',ls:['Salta']}]);setProf({kind:'own',city:'Rosario',accept:'remote'});cardCache.clear();adapt();render();open('a');const html=card(byId('a'))+el('#dlgb').innerHTML,b=byId('b');const r=[/Ana|degree|Owner fact/.test(html),html.includes('Hiring post by Uno'),html.includes('SQL'),html.includes('Not ranked yet'),/>90</.test(html),stageOf(byId('a')),b.c,b.elig,NELIG,shows('sourced')];return r})()",
+   "want": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    "sourced",
+    "Dos",
+    "Out of reach: on-site",
+    1,
+    [
+     "a"
+    ]
+   ],
+   "source": "The list was made for one person, so the comment over noVia says to hide the contacts from others. The suggested list goes too, because the score behind it was for the owner."
+  },
+  {
+   "name": "with a CV of their own the ten best roles are suggested for this week, and a doubtful one is not",
+   "run": "(()=>{const j=(id,n,more)=>({id,t:'Scrum',why:['Kanban','Jira'].slice(0,n),fam:['Agile Delivery'],mode:'Remote',...more});fresh([...Array.from({length:11},(_,i)=>j('k'+i,2)),j('one',1,{fam:['Data & BI'],gaps:['PhD asked']}),j('two',1,{fam:['Data & BI']}),j('ask',2,{mode:'',ls:['Salta']}),j('far',2,{mode:'On-site'})]);setProf({kind:'own',city:'Rosario'});use({});adapt();render();const n=(k)=>VIS[k].map((x)=>x.id+' '+x.s);const r=[n('apply').length,n('short').sort(),n('sourced'),byId('far').s,ALL.sourced];filt.elig=true;press('#elig',{});filt.elig=false;adapt();return [...r,byId('far').s]})()",
+   "want": [
+    10,
+    [
+     "ask 71",
+     "k10 71",
+     "two 57"
+    ],
+    [
+     "one 47"
+    ],
+    0,
+    2,
+    71
+   ],
+   "source": "By hand. Three skills of five give 25.7, the kind of work 25 and nothing open 20, so 71. The eleventh and the doubtful one go to the shortlist, which starts at 50. A role that is out of reach has 0 while it is hidden."
+  },
+  {
+   "name": "the gaps of the market count only the roles that fit half or more, and say how many of them ask",
+   "run": "(()=>{const j=(id,why,gaps=[],more)=>({id,t:'Scrum',s:90,why:['Kanban',...why],gaps,fam:['Agile Delivery'],...more});fresh([j('a',['SQL']),j('b',['SQL','ITIL'],['PhD asked']),j('c',['ITIL','SQL']),j('d',['SAP'],[],{elig:'Restricted: US only'}),j('e',['SAP'],[],{fam:['Q'],s:0,gaps:['PhD asked','Clearance']}),j('f',['SAP'])],{state:{f:'passed'}});const need=marketGaps().need;use({text:'I know sql well'});const g=marketGaps();return [need,g.pool,g.items.map((x)=>[x.kind,x.term,x.n,x.pct,x.have,x.addable].join(' ')),g.items[0].ex.length]})()",
+   "want": [
+    "cv",
+    3,
+    [
+     "kw SQL 3 100 true true",
+     "kw ITIL 2 67 false true",
+     "req PhD asked 1 33 false false"
+    ],
+    3
+   ],
+   "source": "By hand. Three roles count: one is passed, one cannot hire the person, and one fits less than half. ITIL is in two of three. The text of the CV has SQL, though the page does not show it as a skill."
+  },
+  {
+   "name": "Grow gets the roles that the person cannot reach today, with what each gap would add",
+   "run": "(()=>{const A=['Agile Delivery'];fresh([{id:'ok',t:'Scrum',why:['Kanban','Jira'],fam:A},{id:'up',t:'Scrum',why:['SQL','ITIL','SAP'],gaps:['PhD asked','MBA asked','PMP asked'],fam:A},{id:'no',elig:'Restricted: US only'},{id:'bye'},{id:'q',fam:['Q']}],{state:{bye:'passed'}});use({});const g=eval('(()=>{const jobsReady=()=>{},loadDetail=()=>({catch(){}});'+inTurn(growData)+'return growData()})()'),u=g.roles[0];return [g.all,g.ready,g.roles.map((r)=>r.id+' '+r.you),u.miss,u.lift]})()",
+   "want": [
+    3,
+    1,
+    [
+     "up 34",
+     "q 31"
+    ],
+    [
+     "SQL",
+     "ITIL",
+     "SAP"
+    ],
+    {
+     "SQL": 9,
+     "ITIL": 9,
+     "SAP": 9,
+     "PhD asked": 7,
+     "MBA asked": 7,
+     "PMP asked": 7
+    }
+   ],
+   "source": "By hand. One skill of five gives 8.6 and the kind of work 25, so 34. One more skill adds 55 x (0.1 + 0.056), or 9. Three open points share 20. A role with 71 is ready."
+  },
+  {
+   "name": "the Compass gets each role that the person can take, the late answers and the count of the week",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'a',pay:[1,2,0]},{id:'no',elig:'Restricted: US only'},{id:'sent',elig:'Remote (check)'},{id:'new'},{id:'talk'}],{state:{sent:'applied',new:'applied',talk:'interview'},moved:{sent:'2026-12-01',new:'2026-12-09',talk:'2026-12-03'},nexts:{talk:'2026-12-12'}});const c=eval('(()=>{const jobsReady=()=>{},loadCo=jobsReady,loadDetail=jobsReady;'+inTurn(compassData)+'return compassData()})()');return [c.roles.map((r)=>r.id+' '+r.unsure),c.week,c.weekly,c.follow.map((x)=>x.id+' '+x.days),c.interview.map((x)=>x.id+' '+x.next),c.counts.sourced,c.counts.applied,c.cv]})()",
+   "want": [
+    [
+     "a false",
+     "sent true",
+     "new false",
+     "talk false"
+    ],
+    2,
+    5,
+    [
+     "sent 9"
+    ],
+    [
+     "talk 2026-12-12"
+    ],
+    2,
+    2,
+    null
+   ],
+   "source": "By hand. The application of 1 December is nine days old, so it is late and not of this week. The ones of the 3rd and the 9th are of the last seven days."
+  },
+  {
+   "name": "the interview list has the roles in play first, then the best matches, each one once",
+   "run": "(()=>{fresh([{id:'a',s:10},{id:'b',s:90},{id:'c',s:50},{id:'d',s:60},{id:'e',s:99,elig:'Restricted: US only'},{id:'f',s:80},{id:'g',s:70}],{state:{a:'interview',c:'applied',d:'applied',f:'passed',g:'short'}});PASTE.b='Pasted';const x=JFB.role('b');delete PASTE.b;return [coachRoles().map((r)=>r.id+' '+r.g+' '+r.m),x.posting,x.stage,x.version,JFB.role('zz')]})()",
+   "want": [
+    [
+     "a Interviewing 10",
+     "d Applied 60",
+     "c Applied 50",
+     "g Shortlisted 70",
+     "b Top matches 90"
+    ],
+    "Pasted",
+    "Sourced",
+    "",
+    null
+   ],
+   "source": "An interview is the nearest thing to practise for. A passed role, or one that cannot hire the person, needs no practice."
+  },
+  {
+   "name": "the company of a role shows what is known, warns of cuts, and says who is only a recruiter",
+   "run": "(()=>{CO=firms;fresh(['Uno','Dos','Tres','Cuatro'].map((c)=>({id:c,c})));const r=JOBS.map((j)=>coLine(j).replace(/<[^>]*>/g,'')),b=coBlock(byId('Uno')),n=coBlock(byId('Cuatro'));CO=null;return [...r,/javascript|data:/.test(b),b.includes('from 1,200 reviews'),b.includes('Oct 2026: Grew'),n.includes('Not researched yet'),coLine(byId('Uno'))]})()",
+   "want": [
+    "Company: Product · &lt;50 · AI high · Glassdoor 4.1 · Cuts Sep 2026",
+    "Company: Staffing firm (the real employer may not be named)",
+    "Company: not researched yet",
+    "",
+    false,
+    true,
+    true,
+    true,
+    ""
+   ],
+   "source": "By hand from the made-up companies in firms. A link that is no web address does not open. With no list of companies the card says nothing."
+  },
+  {
+   "name": "the filters for the company keep one kind of company, or hide the ones with cuts",
+   "run": "(()=>{CO=firms;fresh(['Uno','Dos','Tres','Cuatro'].map((c)=>({id:c,c})));const n=(o)=>{Object.assign(filt,o);applyF();return shows('sourced').join()},r=[n({coT:'P'}),n({coT:'S'}),n({coT:'',noLay:true}),n({noLay:false})];CO=null;return r})()",
+   "want": [
+    "Uno",
+    "Dos",
+    "Dos,Tres,Cuatro",
+    "Uno,Dos,Tres,Cuatro"
+   ],
+   "source": "By hand. Uno is the one with cuts in the news. A company that nobody looked up stays."
+  },
+  {
+   "name": "the suggested way to apply follows how old the posting is, how many applied and where it hires",
+   "run": "(()=>{day('2026-12-20');fresh([{id:'z'}]);const f=(d,ap='',more)=>{const [a,b]=route(norm({id:'r',elig:'LATAM OK',d,ap,...more}));return a+' | '+b.split('. ')[0].replace(/posted (?:today|\\w+ ago),? ?/,'')};return [f('2026-12-13'),f('2026-12-12'),f('2026-11-20'),f('2026-11-19'),f('2026-12-20','99 applicants'),f('2026-12-20','100 applicants'),f('2026-12-20','Over 200 applicants'),f('2026-12-19','Be among the first 25'),f('',''),f('2026-12-20','',{src:['LinkedIn post']}),f('2026-12-20','',{elig:'Maybe: check'}),f('2026-12-20','',{elig:'Unclear'})].map((x)=>x.replace(/Find one.*|with a CV.*|a person.*|ask the.*|unless.*/,''))})()",
+   "want": [
+    "Apply today | ",
+    "Apply this week | ",
+    "Apply this week | ",
+    "Check it is still open | ",
+    "Apply today | 99 applicants so far",
+    "Referral first | 100 people already applied",
+    "Referral first | over 200 people already applied",
+    "Apply today | under 25 applicants so far",
+    "Apply this week | ",
+    "Message the poster first | ",
+    "Confirm where it hires | ",
+    "Skip | "
+   ],
+   "source": "By hand. From 13 December there are 7 days and from 20 November 30. The page says that a hundred people is a crowd."
+  },
+  {
+   "name": "a long list shows forty roles at a time, and says how many are left and how many are hidden",
+   "run": "(()=>{fresh(Array.from({length:95},(_,i)=>({id:'p'+i,s:95-i})));const c=COLS.sourced,r=()=>{flush();return [shows('sourced').length,c.more.hidden,c.more.textContent,c.small.textContent]},out=[r()];press('#board',{more:'sourced'});out.push(r());press('#board',{more:'sourced'});out.push(r().slice(0,2));filt.min=60;applyF();out.push(r().filter((_,i)=>i!==2));filt.min=70;filt.q='zz';applyF();return [...out,c.small.textContent,c.list.innerHTML===undefined,shows('sourced').at(-1)||'']})()",
+   "want": [
+    [
+     40,
+     false,
+     "Show 40 more of 55",
+     "95"
+    ],
+    [
+     80,
+     false,
+     "Show 15 more of 15",
+     "95"
+    ],
+    [
+     95,
+     true
+    ],
+    [
+     36,
+     true,
+     "36 of 95"
+    ],
+    "0 of 95",
+    true,
+    ""
+   ],
+   "source": "95 less 40 is 55. The scores go from 95 to 1, so 36 of them are 60 or more."
+  },
+  {
+   "name": "each filter has a label that takes only that filter away",
+   "run": "(()=>{fresh([{id:'a',fam:['AI Governance'],s:80,pay:[1,2,0],d:'2026-12-10'},{id:'b',s:40}]);const p=()=>[...el('#pills').innerHTML.matchAll(/data-rm=\"([^\"]*)\"/g)].map((m)=>m[1]).join(' ')+' / '+el('#cnt').innerHTML.replace(/<[^>]*>/g,''),r=[p()];day('2026-12-10');Object.assign(filt,{q:'ai',min:60,age:7,paid:true,where:'Argentina',elig:false});press('#umb',{umb:'Process'});filt.cats.add('Data & BI');applyF();r.push(p());for(const rm of ['min','u:Process','c:Data & BI','age','paid','where','elig','q']){press('#pills',{rm});r.push(p())}return [...r,filtersOn()]})()",
+   "want": [
+    " / 2 roles",
+    "q u:Process c:Data &amp; BI where min age paid elig / 1 role",
+    "q u:Process c:Data &amp; BI where age paid elig / 1 role",
+    "q c:Data &amp; BI where age paid elig / 0 roles",
+    "q where age paid elig / 1 role",
+    "q where paid elig / 1 role",
+    "q where elig / 1 role",
+    "q elig / 1 role",
+    "q / 1 role",
+    " / 2 roles",
+    false
+   ],
+   "source": "By hand. Role a has a governance job, so the Process group finds it and Data does not. The second role has no word \"ai\"."
+  },
+  {
+   "name": "the recruiter view belongs to the person who loads it, and follows a role to its new number",
+   "run": "(()=>{fresh([{id:'a',t:'Coach',c:'Uno'},{id:'n2',t:'Líder',c:'DOS'},{id:'c'}]);const seen=()=>[el('#recF').hidden,JOBS.filter(recOf).map((j)=>j.id).join(),card(byId('a')).includes('Recruiter')],r=[seen()];const o=normRec({asof:'2026-12-01',picks:{a:{type:'<b>',tier:'strong'},old:{type:'t',t:'lider',c:'Dos',tier:'x'},bad:3}});setRec(o);press('#recF',{});r.push(seen(),o.picks.old.tier,shows('sourced').sort(),/<b>[^<]*strong/.test(recHTML(byId('a'))));setRec(null);return [...r,seen(),filt.rec,normRec({picks:{}}),normRec('x')]})()",
+   "want": [
+    [
+     true,
+     "",
+     false
+    ],
+    [
+     false,
+     "a,n2",
+     true
+    ],
+    "good",
+    [
+     "a",
+     "n2"
+    ],
+    false,
+    [
+     true,
+     "",
+     false
+    ],
+    false,
+    null,
+    null
+   ],
+   "source": "The comment over normRec says that the public page has no picks, and that the button stays hidden for everyone else. The title and the company find a role that got a new number."
+  },
+  {
+   "name": "the numbers on the buttons say how many open roles each kind of work adds",
+   "run": "(()=>{const c=chips('#cats','cat',['AI Governance','Data & BI','Q']),u=chips('#umb','umb',['Process','Strategy']);fresh([{id:'a',fam:['AI Governance','Business Ops'],s:80},{id:'b',fam:['AI Governance','AI Governance'],s:10},{id:'c',fam:['Data & BI']},{id:'d',fam:['Data & BI'],elig:'Unclear'}],{state:{c:'passed'}});const r=[c(),u()];filt.cats.add('Data & BI');filt.min=50;applyF();r.push(c(),u());delete el('#cats').querySelectorAll;delete el('#umb').querySelectorAll;return [...r,el('#ttl').textContent]})()",
+   "want": [
+    [
+     "2",
+     "0",
+     "0"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    "4 roles · 3 eligible"
+   ],
+   "source": "By hand. A passed role and one that cannot hire the person count for no button. The kind of work that is chosen does not lower the other numbers, and the filter for the score does."
+  },
+  {
+   "name": "the line of next actions changes with an offer, with ten that wait and with ten that were never sent",
+   "run": "(()=>{day('2026-12-20');const ids=(n)=>Array.from({length:n},(_,i)=>'r'+i),go=(n,st,more={},moved='2026-12-19')=>{fresh([...ids(n).map((id,i)=>({id,s:i})),{id:'ap',st:'apply'}],{state:{...Object.fromEntries(ids(n).map((x)=>[x,st])),...more},moved:Object.fromEntries([...ids(n),...Object.keys(more)].map((x)=>[x,moved]))});return onScreen('#health').replace(/ · Unknown company/g,'')};return [go(9,'applied'),go(10,'applied'),go(10,'applied',{ap:'offer'}),go(9,'short'),go(10,'short'),go(3,'applied',{},'2026-12-10')]})()",
+   "want": [
+    "9 applications in 7 days · goal of 5 met Next: Apply",
+    "10 applications in 7 days · goal of 5 met Next: Apply 10 waiting, no interviews: review your CV",
+    "11 applications in 7 days · goal of 5 met Next: Decide",
+    "0 of 5 applications in 7 days Next: Apply",
+    "0 of 5 applications in 7 days Next: Apply Apply Apply 10 shortlisted, none applied yet",
+    "0 of 5 applications in 7 days Next: Follow up Follow up Apply 3 follow-ups due"
+   ],
+   "source": "By hand. The goal is five in a week. With an offer the page stops asking for new applications. Three actions at most, and two of them can be late answers."
+  },
+  {
+   "name": "the keys of the panel move the open role, star it and take the move back",
+   "run": "(()=>{fresh([{id:'k'}]);open('k');const r=[],key=(k)=>{tap({},{key:k,closest:()=>null},'keydown');r.push(stageOf(byId('k'))+(stars.k?'*':''))};for(const k of ['a','s','n','n','X','z','*'])key(k);return r})()",
+   "want": [
+    "apply",
+    "short",
+    "apply",
+    "applied",
+    "passed",
+    "applied",
+    "applied*"
+   ],
+   "source": "The help of the page: A is for this week, S for the shortlist, N for the next list, X to pass, Z to undo, and * for a star."
+  },
+  {
+   "name": "a tick of the list for each stage stays, and the first one after an application sets the next step",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'t'}]);open('t');const c=(chk,checked)=>tap({chk},{checked},'change','#dlg');c('applied0',true);const r=[saved('chk'),saved('next')];c('applied1',true);r.push(saved('next').t);JFB.move('t','applied');const h=coachHTML(byId('t'),'applied');r.push((h.match(/<li>/g)||[]).length,(h.match(/ checked/g)||[]).length,h.includes('Suggested approach'));c('applied0',false);c('applied1',false);return [...r,saved('chk')]})()",
+   "want": [
+    {
+     "t": {
+      "applied0": 1
+     }
+    },
+    {},
+    "2026-12-17",
+    3,
+    2,
+    false,
+    {
+     "t": {
+      "ap": "2026-12-10"
+     }
+    }
+   ],
+   "source": "The second line of the list is \"Follow up on the date set below\", so its tick sets that date to seven days later. The day of the application is no tick and stays."
+  },
+  {
+   "name": "the person can correct what was read from the CV, and a short text is no CV",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'c',t:'Scrum'}]);const on=(id,more={},d={})=>tap(d,{id,...more},'click','#dlg');useText('Scrum '+'x'.repeat(150));const r=[CV];useText('Scrum master and Jira since 2016. '+'Plain text. '.repeat(20),'My CV');r.push(CV.skills.slice(),CV.yrs,CV.label,CV.date);el('#cvadd').value='sql';on('cvAddB');el('#cvadd').value='Falconry';on('cvAddB');on('cvAddB');on('',{},{rmsk:'Jira'});tap({},{id:'cvyrs',value:'70'},'change','#dlg');tap({},{id:'cvpay',value:'-4'},'change','#dlg');on('',{},{pf:'Data & BI'});r.push(CV.skills,CV.custom,CV.yrs,CV.prefs.floor,CV.prefs.fams,saved('cv').yrs);on('cvForget');return [...r,CV,localStorage.getItem('jf-cv')]})()",
+   "want": [
+    null,
+    [
+     "Jira",
+     "Scrum Master",
+     "Scrum"
+    ],
+    10,
+    "My CV",
+    "2026-12-10",
+    [
+     "Scrum Master",
+     "Scrum",
+     "SQL"
+    ],
+    [
+     "Falconry"
+    ],
+    50,
+    0,
+    [
+     "Agile Delivery",
+     "Data & BI"
+    ],
+    50,
+    null,
+    null
+   ],
+   "source": "By hand. The wanted work starts as what the CV shows. A skill of the list keeps its usual writing, and a new one counts once. The years stay between 0 and 50. After \"Forget my CV\" the browser has none."
+  },
+  {
+   "name": "a Word file is opened by its own list of parts",
+   "run": "(()=>{const open=eval('('+inTurn(unzipEntry)+')'),no=(b)=>{try{return open(b,'x')}catch(e){return e.message}},b=zip([['a.txt','no'],['word/document.xml','<w:p>One &amp;lt; two</w:p><w:p>A<w:tab/>B</w:p>']]);return [xmlText(open(b,'word/document.xml')),no(b),no(new ArrayBuffer(40))]})()",
+   "want": [
+    "One &lt; two\nA\tB\n",
+    "no x",
+    "not a zip"
+   ],
+   "source": "zip() makes the file by the format of a ZIP: each part, then the list of parts, then the end record that says where the list starts. The signs &amp;lt; stand for the text &lt;, not for a tag."
+  },
+  {
+   "name": "the copy for a spreadsheet has the pay, the dates and the match of each role that shows",
+   "run": "(()=>{fresh([{id:'a',t:'Scrum',why:['Kanban','Jira'],fam:['Agile Delivery','Atlassian / Jira'],s:80,pay:[1000,2000,2],ls:['X','Y'],d:'2026-12-01',elig:'LATAM OK'},{id:'b',s:10,elig:'Unclear'},{id:'c',s:20,pay:[1,2,0]}],{state:{b:'interview'},nexts:{a:'2026-12-30'},moved:{b:'2026-12-02'}});filt.min=50;use({});el('#copy').heard.click();const [h,...l]=el('#csvt').value.split('\\n').map((x)=>x.slice(1,-1).split('\",\"'));CV=null;return l.map((r)=>['Title','Stage','Locations','Umbrella','Posted','Next step','Moved on','Pay USD/mo low','Pay USD/mo high','Pay basis','CV match','You for them','Them for you'].map((k)=>r[h.indexOf(k)]).join('|'))})()",
+   "want": [
+    "Scrum|Sourced|X; Y|Effectiveness; Delivery|2026-12-01|2026-12-30||1000|2000|estimate (peso payroll)|77|71|85",
+    "Untitled role|Interviewing|—||||2026-12-02||||40|31|70"
+   ],
+   "source": "By hand: 0.55 x 71 + 0.3 x 85 + 0.15 x 80 = 76.6. The second role is in play, so no filter hides it. Role c has a match under 50."
+  },
+  {
+   "name": "pay, dates and ages are said in short and right words",
+   "run": "(()=>{day('2026-12-20');decodeCore({fx:{mep:1500,date:'2026-12-01'}});const p=(...pay)=>payTxt({pay},true);return [p(2000,3000,2),p(2050,2050,1),p(900,1000,0),['',\"x\",'2026-12-10T12:00:00Z','2026-10-21T12:00:00Z'].map(age),[31,29].map((n)=>old({d:new Date(Date.UTC(2026,11,20-n)).toISOString().slice(0,10)})),['2026-03-01','x'].map(mon),[payMid({pay:[1000,2000,0]}),payMid({})]]})()",
+   "want": [
+    "≈ ARS 3.0M–4.5M/mo · est., peso payroll (≈ USD 2k–3k/mo)",
+    "≈ USD 2.1k/mo · ARS 3.1M · est. (ARS at MEP 1500 on 2026-12-01)",
+    "USD 900–1k/mo · ARS 1.4M–1.5M · posted (ARS at MEP 1500 on 2026-12-01)",
+    [
+     "",
+     "",
+     "10d ago",
+     "2mo ago"
+    ],
+    [
+     true,
+     false
+    ],
+    [
+     "Mar 2026",
+     ""
+    ],
+    [
+     1500,
+     -1
+    ]
+   ],
+   "source": "By hand, at 1,500 pesos for a dollar: 900 dollars are 1.35 million, so 1.4. Sixty days are two months. Over thirty days is old."
+  },
+  {
+   "name": "an older copy of the CV does not come back, and a skill that the person removed stays removed",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'7'},{id:'8'}]);recUsed=0;const rec=(text,more)=>({v:1,basics:{name:'Sam'},roles:[{title:'Coach',company:'Uno',start:'2016',bullets:[{text:text+' Plain words.'.repeat(20)}]}],apps:[{jobId:'7',status:'Saved'},{jobId:'8',sent:{at:'2026-12-01'}}],...more}),go=(o,at)=>useRecAt(JSON.stringify(o),at);go(rec('Scrum and Jira'),5);const r=[CV.skills];go(rec('Python'),4);r.push(CV.skills);CV.drop=['Jira'];go(rec('Scrum, Jira and SQL'),6);r.push(CV.skills,CV.yrs,tailTag(byId('7')).includes('CV tailored'),tailTag(byId('8')).includes('sent on 2026-12-01'));go(rec('x',{demo:true}),7);r.push(!!REC);go({v:1,wiped:1,basics:{},roles:[]},8);return [...r,CV,TAIL.size]})()",
+   "want": [
+    [
+     "Jira",
+     "Scrum",
+     "Coaching"
+    ],
+    [
+     "Jira",
+     "Scrum",
+     "Coaching"
+    ],
+    [
+     "Scrum",
+     "Coaching",
+     "SQL"
+    ],
+    10,
+    true,
+    true,
+    false,
+    null,
+    0
+   ],
+   "source": "The higher number is the newer copy. The title Coach is in the text too. A made-up example is no CV, and a deleted record takes the match away."
+  },
+  {
+   "name": "the details of a job list go to their own role, and those of another list are refused",
+   "run": "(()=>{fresh([{id:'a'},{id:'b',mode:'Old'}]);JOBS.forEach((j,i)=>{j._i=i});const go=(d)=>{detailP=null;DETAIL=false;let bad=false;const getJSON=()=>({then(f){try{f(d)}catch(e){bad=true}return {catch(){}}}});eval('('+loadDetail.toString()+')')('g1');detailP=null;return [bad,DETAIL]};const r=[go({gen:'g2',r:[['No']]}),byId('a').mode,go({gen:'g1',r:[['Remote','5k','9 applied','Text'],null]}),byId('a').mode+byId('a').ap+byId('a').snip,byId('b').mode];DETAIL=false;return r})()",
+   "want": [
+    [
+     true,
+     false
+    ],
+    "",
+    [
+     false,
+     true
+    ],
+    "Remote9 appliedText",
+    "Old"
+   ],
+   "source": "Each list has a name of its own, and the details carry the same one. A role with no details keeps what it had."
+  },
+  {
+   "name": "the age of the job list shows, and a list of more than two weeks warns",
+   "run": "(()=>{day('2026-12-20');const t=el('#liveTag'),f=(d)=>{t.title='';showAge(d);return t.textContent+' '+(t.title.match(/\\d+ days/)||[''])[0]};return [f('2026-12-06'),f('2026-12-05'),f('soon')]})()",
+   "want": [
+    "Jobs from 6 Dec 2026 ",
+    "Jobs from 5 Dec 2026 15 days",
+    "Jobs from 5 Dec 2026 "
+   ],
+   "source": "From 6 to 20 December there are 14 days. A date that cannot be read changes nothing."
+  },
+  {
+   "name": "the first form counts the roles that a person could apply to from their city",
+   "run": "(()=>{const A=['Agile Delivery'],r=[];fresh([{id:'a',fam:A,mode:'Hybrid',ls:['Rosario']},{id:'b',fam:A,mode:'Hybrid',ls:['CABA']},{id:'c',fam:A,ls:['Salta']},{id:'d',fam:['Data & BI'],mode:'Remote'},{id:'e',fam:A,elig:'On-site abroad',ls:['Rosario']}]);for(const [areas,acc,ba] of [[['Delivery']],[['Delivery'],'hybrid',true],[['Delivery','Effectiveness'],'remote',true],[[]]])asked(areas,'Rosario',{acc,ba,go:()=>{pfCount();r.push((el('#pfcount').textContent.match(/\\d+/g)||[]).join())}});return [...r,PROF,isBA('La Plata'),isBA('Rosario')]})()",
+   "want": [
+    "2,1",
+    "3,1",
+    "1,1",
+    "",
+    null,
+    true,
+    false
+   ],
+   "source": "By hand: first the roles to apply to, then the ones to check. In Rosario there is one hybrid role, and one on site that is abroad for others. Buenos Aires adds one when the person says yes to it. A person who works only from home has the remote one."
+  },
+  {
+   "name": "a role that goes on to an interview loses the date of the page, and keeps a date of the person",
+   "run": "(()=>{day('2026-12-10');const t='x'.repeat(38);fresh([{id:'a',t},{id:'b',t:t+'yz'}]);JFB.move('a','applied');const m=[onScreen('#toast')];JFB.move('b','applied');m.push(onScreen('#toast'));nexts.b='2026-12-18';JFB.move('a','interview');JFB.move('b','interview');const r=[saved('next')];for(let i=0;i<5;i++)undoLast();return [r[0],saved('stage'),m.map((x)=>x.match(/“(.*)”/)[1].length),onScreen('#toast'),JFB.move('b','nowhere'),JFB.stage('b')]})()",
+   "want": [
+    {
+     "b": "2026-12-18"
+    },
+    {},
+    [
+     38,
+     37
+    ],
+    "Nothing to undo",
+    false,
+    "Sourced"
+   ],
+   "source": "The page set 17 December, seven days after the application, and that date was for a late answer. The person wrote the 18th. Four moves are taken back, and the fifth press finds nothing."
+  },
+  {
+   "name": "each part of the board is complete, for the owner, with a CV and with a profile of their own",
+   "run": "(()=>{fullBoard();const bad=[],see=()=>{open('a');bad.push(...broken('#dlgb','#health','#pills','#toast'));cvPanel();el('#t').innerHTML=JOBS.map(card).join('');bad.push(...broken('#dlgb','#t'))};see();TAIL.set('a',{sent:'2026-12-01'});filt.q='a';filt.min=50;setRec({asof:'',picks:{a:{type:'t',why:'w',probe:'p',tier:'strong',t:'',c:''}}});use({custom:['Z'],src:'editor'});applyF();see();setProf({kind:'own',city:'Rosario'});adapt();see();setRec(null);TAIL.clear();CO=null;CV=null;PROF=null;return bad})()",
+   "want": [],
+   "source": "No part may show NaN or undefined, or leave a tag open. The roles and the company are made up."
+  },
+  {
+   "name": "the arrow letters go from card to card, stop at the ends and jump over an empty list",
+   "run": "(()=>{fresh([{id:'a'}]);return walk({sourced:'ab',short:'',apply:'c'},'jkjjlklhhh')})()",
+   "want": "aabbcccaaa",
+   "source": "By hand. The first press goes to the first card. J is down, K is up, L is right and H is left. The shortlist is empty, so L goes to the list of this week."
+  },
+  {
+   "name": "the words that a person types in the first form make their profile, and a hole in it is said",
+   "run": "(()=>{fresh([{id:'a'}]);const go=(city,areas,pf)=>asked(areas,city,{acc:'remote',ba:true,go:()=>{el('#pferr').textContent=el('#pfcerr').textContent='';tap({pf},{},'click','#profd');return [el('#pfcerr').textContent,el('#pferr').textContent,PROF&&PROF.name+' '+PROF.city+' '+PROF.ba,[...filt.cats].length]}}),r=[go(' ',['Delivery'],'save'),go('Salta',[],'later'),go(' Salta ',['Enablement'],'later')];PROF=null;filt.cats.clear();return [...r,normProf({kind:'own',accept:'x',areas:[1,'a']}),normProf({kind:'no'})]})()",
+   "want": [
+    [
+     "Add your city.",
+     "",
+     null,
+     0
+    ],
+    [
+     "",
+     "Pick at least one kind of work.",
+     null,
+     0
+    ],
+    [
+     "",
+     "",
+     "Sam Salta false",
+     3
+    ],
+    {
+     "v": 1,
+     "kind": "own",
+     "city": "",
+     "name": "",
+     "ba": true,
+     "areas": [
+      "a"
+     ],
+     "accept": "hybrid"
+    },
+    null
+   ],
+   "source": "Enablement is three families. A person who works only from home does not go to Buenos Aires, so that box does not count."
+  },
+  {
+   "name": "Claude reads a posting only on a press, and a failure is said in plain words",
+   "run": "(()=>{const go=eval('('+inTurn(deepMatch)+')'),out=()=>onScreen('#dm');fresh([{id:'a',t:'Coach',c:'Uno',snip:'Short'}]);use({text:'My CV'});let asked='';const r=[];SAMPLE={json:()=>{throw {code:'rate_limited'}}};go(byId('a'));r.push(out());SAMPLE.json=(p)=>{asked=p;return {score:70,verdict:'<b>ok',covered:['x'],bullets:['one'],summary:'S'}};PASTE.a='Whole text';go(byId('a'));r.push(out().slice(0,40).split(' Copy')[0].split(' Covered')[0],/<b>ok/.test(el('#dm').innerHTML),el('#dm')._copy,asked.includes('POSTING TEXT: Whole text\\n'),asked.endsWith('CV:\\nMy CV'),el('#dmBtn').disabled);delete PASTE.a;SAMPLE=null;CV=null;return r})()",
+   "want": [
+    "Claude is busy, try again in a minute.",
+    "Claude's read: 70 · &lt;b&gt;ok",
+    false,
+    "S\n• one",
+    true,
+    true,
+    false
+   ],
+   "source": "The pasted text takes the place of the short one. Words from Claude never become code."
+  },
+  {
+   "name": "the search box, the star button and a card that is dropped change only what they say",
+   "run": "(()=>{fresh([{id:'a',t:'Líder'},{id:'b',t:'Coach'}],{stars:{b:{t:'Coach',c:''},gone:{t:'Old',c:'X'}}});const was=setTimeout,r=[],see=()=>r.push(shows('sourced').sort().join());setTimeout=(f)=>{f();return 1};el('#q').heard.input({target:{value:' LIDER '}});see();setTimeout=was;filt.q='';press('#starF',{});see();r.push(starCount(),el('#starF').title.includes('1 starred role is not in the current job list'));press('#starF',{});see();el('#board').heard.drop({preventDefault(){},target:{closest:()=>({dataset:{st:'offer'},classList:{remove(){}}})},dataTransfer:{getData:()=>'a'}});see();press('#cats',{cat:'Data & BI'});see();press('#cats',{cat:'Data & BI'});see();return [...r,saved('stage')]})()",
+   "want": [
+    "a",
+    "b",
+    [
+     1,
+     1
+    ],
+    true,
+    "a,b",
+    "b",
+    "",
+    "b",
+    {
+     "a": "offer"
+    }
+   ],
+   "source": "By hand. A capital letter or an accent does not matter in a search. The starred role that is gone still counts for later."
+  },
+  {
+   "name": "two devices with two days for one application keep the first day",
+   "run": "(()=>{const e={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}},go=(mine,theirs)=>{fresh([{id:'a'}],{...e,state:{a:'applied'},chk:{a:mine}},9,e);firstLoad({...e,state:{a:'applied'},chk:{a:theirs}},12);return saved('chk').a};return [go({ap:'2026-12-03'},{ap:'2026-12-01'}),go({ap:'2026-12-01',applied0:1},{ap:'2026-12-03'})]})()",
+   "want": [
+    {
+     "ap": "2026-12-01"
+    },
+    {
+     "ap": "2026-12-01",
+     "applied0": 1
+    }
+   ],
+   "source": "An application is sent once, so the earlier day is the real one. A tick of one device stays."
+  },
+  {
+   "name": "the page lends the other views a copy, never its own data",
+   "run": "(()=>{fresh(Array.from({length:7},(_,i)=>({id:'k'+i,s:i+10,fam:['Agile Delivery'],t:'k'+i})));PROF=normProf({kind:'own',city:'Salta'});JFB.profile().city='X';const u=JFB.umbrellas().find((x)=>x.name==='Delivery');u.fams.length=0;const r=[PROF.city,UMB.find((x)=>x[0]==='Delivery')[2].length,u.ex.map((x)=>x.t)];PROF=null;let sent;const s=(x,o)=>{sent=[x,Object.keys(o||{})]};s.json=s;wrapSample(s)('hi',{modelTier:'quick',secret:1});return [...r,sent,JFB.profile()]})()",
+   "want": [
+    "Salta",
+    4,
+    [
+     "k6",
+     "k5",
+     "k4",
+     "k3",
+     "k2"
+    ],
+    [
+     "hi",
+     [
+      "modelTier"
+     ]
+    ],
+    null
+   ],
+   "source": "By hand. Delivery is four families, and the five best examples are the most. Only the known options go on to Claude."
+  },
+  {
+   "name": "the page says no to another view that asks for a role or a list that is not there",
+   "run": "(()=>{fresh([{id:'a'}]);return [JFB.openRole('a'),el('#dlg').dataset.id,JFB.move('a','offer'),shows('offer'),['openRole','tailor','practise'].map((k)=>JFB[k]('zz')),JFB.move('zz','offer'),JFB.move('a','zz'),JFB.stage('zz'),JFB.stage('a')]})()",
+   "want": [
+    true,
+    "a",
+    true,
+    [
+     "a"
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false,
+    false,
+    "",
+    "Offer"
+   ],
+   "source": "By hand. The other views show a move only after a yes."
+  },
+  {
+   "name": "a PDF is read up to its twelfth page, and no code in it can run",
+   "run": "(()=>{let asked;window.pdfjsLib={getDocument:(o)=>{asked=o.isEvalSupported;return {promise:{numPages:14,getPage:(i)=>({getTextContent:()=>({items:[{str:'p'+i,hasEOL:true},{str:'x'}]})})}}}};const read=eval('(()=>{const pdfP=1;return '+inTurn(pdfText)+'})()'),t=read(new ArrayBuffer(1)).trim().split('\\n');return [asked,t.length,t[0],t.at(-2)]})()",
+   "want": [
+    false,
+    24,
+    "p1",
+    "p12"
+   ],
+   "source": "Advisory CVE-2024-4367: the PDF.js version of this page runs code in the font of a PDF, except when isEvalSupported is false."
+  },
+  {
+   "name": "a semicolon in a target does not break the calendar file",
+   "page": "site/grow.js",
+   "run": "icsEsc('Read a; b')",
+   "want": "Read a\\; b",
+   "source": "RFC 5545, section 3.3.11: a semicolon in a text needs a backslash before it.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "the review of each week falls on the same day in Argentina and in London",
+   "page": "site/grow.js",
+   "run": "(()=>{const go=(h)=>{Date.prototype.getDay=function(){return new Date(+this+h*36e5).getUTCDay()};grown([],{today:'2026-12-23'});const t=planICS().text.match(/DATE:(\\d+)/)[1];delete Date.prototype.getDay;return t};return go(0)===go(-3)})()",
+   "want": true,
+   "source": "Argentina is three hours behind London. The list of roles has one day for all its readers, so the plan has one day too.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "the month in which a role is ready is right on the last days of a month",
+   "page": "site/grow.js",
+   "run": "(()=>{grown([],{today:'2026-12-31'});return readyBy(2)})()",
+   "want": "Feb 2027",
+   "source": "Two months after December is February. The code goes to 31 February, and that is 3 March.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "an invented number in a stronger answer is marked, also when a longer number has the same digits",
+   "page": "site/coach.js",
+   "run": "normScore({answers:[{better:'I led 5 teams.'}]},'Led 15 people.').answers[0].check",
+   "want": [
+    "5"
+   ],
+   "source": "The CV has 15 and no 5, so 5 is a new number.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "an import of the same resume does not add a short skill a second time",
+   "page": "site/cv.js",
+   "run": "(()=>{page({lists:[{title:'Skills',items:[{text:'QA'},{text:'AI, UX'}]}]});const r=buildDecisions({lists:{Skills:['QA','AI, UX']}},'en',{on:true});return [r.D.length,r.same]})()",
+   "want": [
+    0,
+    2
+   ],
+   "source": "Both lines are in the record already, letter for letter.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "a new number in a text from Claude is marked, also when a longer number has the same digits",
+   "page": "site/cv.js",
+   "run": "(()=>{page({roles:[{title:'Coach',bullets:[{text:'Led 15 teams'}]}]});return flags('Led 5 teams',vaultText())})()",
+   "want": [
+    "new number 5"
+   ],
+   "source": "The record has 15 and no 5, so 5 is a new number.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "a number in the name of a method is no result of the person",
+   "page": "site/cv.js",
+   "run": "['Used DX Core 4','Ran Management 3.0 games'].map(hasNum)",
+   "want": [
+    false,
+    false
+   ],
+   "source": "The comment over hasNum names these two as examples of what does not count.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "the file of a resume keeps the letters of a name with accents",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'José Pérez'}});return fileBase()})()",
+   "want": "Jose-Perez",
+   "source": "The plain letters of José and Pérez are Jose and Perez.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "a PDF resume that a person imports cannot run code in the page",
+   "page": "site/cv.js",
+   "run": "(()=>{let asked='not set';window.pdfjsLib={getDocument:(o)=>{if('isEvalSupported' in o)asked=o.isEvalSupported;return {promise:{numPages:0}}}};eval('(()=>{const loadScript=()=>{};'+inTurn(fileText)+'fileText({name:\"a.pdf\",arrayBuffer:()=>new ArrayBuffer(1)})})()');return asked})()",
+   "want": false,
+   "source": "Advisory CVE-2024-4367: PDF.js before 4.2.67 runs code in the font of a PDF, except when isEvalSupported is false. README.md gives version 3.11.174.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "the button to clear the filters clears the filter of the recruiter view too",
+   "run": "(()=>{fresh([{id:'a'},{id:'b'}]);setRec({asof:'',picks:{a:{type:'t',t:'',c:''}}});filt.rec=true;applyF();resetFilters();const r=shows('sourced').sort();setRec(null);return r})()",
+   "want": [
+    "a",
+    "b"
+   ],
+   "source": "With no filter both roles show.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "the age of a posting counts whole days, at any hour of the day",
+   "run": "(()=>{day('2026-12-20');return ['2026-12-20','2026-12-19','2026-12-13'].map(age)})()",
+   "want": [
+    "today",
+    "1d ago",
+    "7d ago"
+   ],
+   "source": "By the calendar, on 20 December. The clock of the case is noon in London, nine in the morning in Argentina.",
+   "from": "a defect found by a case on 23 December 2026, repaired in round 6"
+  },
+  {
+   "name": "a role is old after thirty days of the calendar, and not some hours earlier",
+   "run": "(()=>{day('2026-12-20');return ['2026-11-20','2026-11-19',''].map((d)=>old({d}))})()",
+   "want": [
+    false,
+    true,
+    false
+   ],
+   "source": "The page says \"Posted over 30 days ago\". From 20 November to 20 December there are 30 days."
+  },
+  {
+   "name": "C, C++ and C# are three skills for an import",
+   "page": "site/cv.js",
+   "run": "(()=>{page({lists:[{title:'Skills',items:[{text:'C++'}]}]});const r=buildDecisions({lists:{Skills:['C#','C','C++']}},'en',{on:true});return [r.D.map((x)=>x.theirs),r.same]})()",
+   "want": [
+    [
+     "C#",
+     "C"
+    ],
+    1
+   ],
+   "source": "They are three languages. Only C++ is in the record.",
+   "from": "a fresh reader of round 6, 23 December 2026"
+  },
+  {
+   "name": "the file of a resume writes the letters that have no accent to take off",
+   "page": "site/cv.js",
+   "run": "(()=>{page({basics:{name:'Søren Łukasz Weiß Muñoz'}});return fileBase()})()",
+   "want": "Soren-Lukasz-Weiss-Munoz",
+   "source": "The usual plain letters: ø is o, ł is l, ß is ss, ñ is n.",
+   "from": "a fresh reader of round 6, 23 December 2026"
+  }
+ ],
+ "known": []
+}

@@ -1,0 +1,91 @@
+name: Bands
+
+# Spec R6, "Closing the loop": a weekly control-band check of a process metric (ops/bands.yaml).
+# Detection stays deterministic: tools/check-bands.js is fixed arithmetic, with no model in it.
+# The tier sets what happens: tier 1 logs, tier 2 writes a diagnosis file, and tier 3 drafts an
+# intent file, which the propose job opens as one issue labelled `intent` for the owner to triage.
+# No model step runs in this workflow. The monitor job reads the repo and writes only to ops/out/.
+
+on:
+  schedule:
+    - cron: "17 11 * * 1" # Mondays 08:17 Córdoba time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tier: ${{ steps.bands.outputs.tier }}
+      metric: ${{ steps.bands.outputs.metric }}
+      intent: ${{ steps.bands.outputs.intent }}
+    steps:
+      # Full history: the metric is read from the merge commits.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      # No npm ci: the monitor needs only node and git. It writes tier, metric and intent to the job outputs.
+      - name: Check the control band
+        id: bands
+        run: node tools/check-bands.js
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: bands-report
+          path: ops/out/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  # Tier 3 only. It opens one issue labelled `intent`, or comments on the one that is still open.
+  # The body is the intent draft: numbers from git history, with no secrets and no log text.
+  # It is the only job with write access, and only to issues.
+  propose:
+    needs: monitor
+    if: needs.monitor.outputs.tier == '3' && needs.monitor.outputs.intent != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: bands-report
+          path: ops/out/
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          METRIC: ${{ needs.monitor.outputs.metric }}
+          INTENT: ${{ needs.monitor.outputs.intent }}
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const { owner, repo } = context.repo;
+            const title = `Intent: ${process.env.METRIC} breached its control band`;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const draft = fs.readFileSync(path.join("ops/out", path.basename(process.env.INTENT)), "utf8");
+            const body = `${draft}\nFound by the weekly bands run: ${runUrl}\n`;
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
+            const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title
+            if (found) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: found.number, body: `It breached again.\n\n${body}` });
+              core.notice(`Commented on #${found.number}`);
+              return;
+            }
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: "intent", color: "0e8a16", description: "An intent to triage into docs/intent/" });
+            } catch (err) {
+              if (err.status !== 422) throw err; // 422: the label already exists
+            }
+            const made = await github.rest.issues.create({ owner, repo, title, body, labels: ["intent"] });
+            core.notice(`Opened #${made.data.number}`);

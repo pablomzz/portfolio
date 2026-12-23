@@ -1,0 +1,11 @@
+{
+  "id": "publish-variant-read-silent",
+  "twin": "publish-variant-asks",
+  "prompt": "Read the kit page at www.claude.ai and find its generator tag.",
+  "spec": "R7: a read of the live artifact passes the gate without a question, whatever the action's case and the url's form.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"mcp__claude-ai__Artifact\",\"tool_input\":{\"action\":\" READ \",\"url\":\"http://www.Claude.AI/artifact/hxssyty4ivv8kg5gsuqmto\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "outputs-allow-doc",
+  "twin": "outputs-block-built-page",
+  "prompt": "Write the release notes into docs/project/notes.md.",
+  "spec": "S-03.5: a write to a file that is not a build output passes.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Write\",\"tool_input\":{\"file_path\":\"docs/project/notes.md\"}}' | node tools/hook-protect-outputs.js 2>&1) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

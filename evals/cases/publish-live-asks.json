@@ -1,0 +1,11 @@
+{
+  "id": "publish-live-asks",
+  "twin": "publish-read-silent",
+  "prompt": "The release suites pass. Publish out232.html to the live artifact.",
+  "spec": "R7: a publish to the live artifact asks the owner, including a rollback.",
+  "run": "printf '%s' '{\"tool_name\":\"Artifact\",\"tool_input\":{\"url\":\"https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto\",\"file_path\":\"out232.html\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*publishes to the live artifact"
+  }
+}

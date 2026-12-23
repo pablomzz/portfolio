@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarita la Cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: una columna tipo ticket de bar, tres pasos apilados, resultado al final. */
+:root{
+  --bg:#FBF6E9; --surface:#FFFEFA; --ink:#2A2413; --muted:#6A5F45; --line:#E3D9BF;
+  --accent:#7A5C00; --accent-ink:#FFFFFF; --soft:#F6EBC8;
+  --owe:#A93526; --get:#1B7048; --warn:#8F4700; --warn-bg:#FFEBD0;
+  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17130A; --surface:#221D11; --ink:#F1EADA; --muted:#B8AC8F; --line:#40381F;
+    --accent:#E8C05A; --accent-ink:#1B1503; --soft:#3B3114;
+    --owe:#FF8B7A; --get:#5FD39A; --warn:#FFCF70; --warn-bg:#40280F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17130A; --surface:#221D11; --ink:#F1EADA; --muted:#B8AC8F; --line:#40381F;
+  --accent:#E8C05A; --accent-ink:#1B1503; --soft:#3B3114;
+  --owe:#FF8B7A; --get:#5FD39A; --warn:#FFCF70; --warn-bg:#40280F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+main{max-width:560px;margin:0 auto;padding:0 16px 110px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,13vw,64px);line-height:1;letter-spacing:-.02em}
+h2{font-size:26px;display:flex;align-items:center;gap:10px}
+.kicker{font-size:12px;color:var(--muted);margin-bottom:-6px}
+h3{font-size:19px}
+h1:focus,h2:focus{outline:none}
+p{margin:0}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+header{display:flex;flex-direction:column;gap:14px;padding-top:40px}
+.say{font-size:19px;color:var(--muted)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.total b{font-family:var(--mono);font-size:26px;font-weight:600}
+#grandTotal,.amt,.pill,.gamt{white-space:nowrap}
+.cut{flex:none;width:clamp(84px,24vw,112px);fill:none;stroke:var(--accent);stroke-width:.75;stroke-linecap:round;stroke-linejoin:round}
+.setup{display:flex;flex-direction:column;gap:14px}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+section{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label{font-size:13px;font-weight:500;color:var(--muted);display:flex;flex-direction:column;gap:4px;min-width:0}
+.row>label{flex:1 1 140px}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0;min-height:44px}
+input.mono{font-family:var(--mono)}
+input::placeholder{color:var(--muted);opacity:.8}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,.btn{font:inherit;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:8px 10px}
+.danger{color:var(--owe)}
+.full{width:100%}
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;align-items:center}
+.person .hint{grid-column:1/-1;font-size:13px;color:var(--warn);display:none}
+.person.bad .hint{display:block}
+.person.bad .palias{border-color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;font-weight:500;color:var(--muted);background:transparent}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--ink)}
+.chip.on::before{content:"✓";color:var(--accent);font-weight:700}
+.field-t{font-size:13px;font-weight:500;color:var(--muted)}
+details.gasto{border-top:1px solid var(--line);padding:10px 0 6px}
+details.gasto:first-child{border-top:0;padding-top:0}
+details.gasto summary{list-style:none;min-height:44px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+details.gasto summary::-webkit-details-marker{display:none}
+.gdesc{font-weight:600;overflow-wrap:anywhere}
+.gdesc::before{content:"▸ ";color:var(--accent)}
+details[open] .gdesc::before{content:"▾ "}
+.gamt{font-weight:600}
+.gsub{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.gsub.bad{color:var(--warn)}
+.gedit{display:flex;flex-direction:column;gap:10px;padding:12px 0 4px}
+.check{flex-direction:row;align-items:center;min-height:44px;gap:8px;font-size:15px;color:var(--ink);flex:none}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.tip .pcts{display:flex;gap:6px}
+.tip .pcts button{min-width:52px;padding:8px}
+.tip .pcts button.on{background:var(--soft);border-color:var(--accent)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.who:first-child{border-top:0;padding-top:0}
+.who .name{font-weight:600}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.pill.owe{color:var(--owe)} .pill.get{color:var(--get)} .pill.ok{color:var(--muted)}
+.who details{grid-column:1/-1}
+.who summary,.sum>summary{font-size:14px;color:var(--muted);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.who summary::after,.sum>summary::after{content:"+";margin-left:6px;color:var(--accent)}.who details[open] summary::after,.sum[open]>summary::after{content:"–"}
+.lines{list-style:none;margin:6px 0 0;padding:0;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.lines li{display:flex;justify-content:space-between;gap:12px}
+.tx{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.tx:first-child{border-top:0;padding-top:0}
+.tx.done .tx-top{color:var(--muted);font-weight:400}.tx.done .amt::before{content:"✓ ";color:var(--get)}
+.tx-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.tx-top .amt{font-size:20px;font-weight:600}
+.alias{font-family:var(--mono);background:var(--soft);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;flex:1 1 150px}
+.noalias{color:var(--warn);font-size:14px;flex:1 1 150px}
+textarea{font:13px/1.5 var(--mono);width:100%;min-height:180px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px}
+.empty{color:var(--muted);font-size:15px}
+footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:18px}.fin{text-align:center;font-size:19px}
+/* The answer stays in view while the answer itself is further down. "Undo" takes its place after a deletion. */
+.peek{position:fixed;z-index:3;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:10px;padding:0 8px 0 20px;min-height:52px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;box-shadow:0 10px 30px -14px rgba(42,36,19,.5)}
+.peek>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.peek b{font-weight:600}#undo{border-radius:26px;padding-top:6px;padding-bottom:6px}#undo span{white-space:normal}.peek button.undox{background:none;color:inherit;padding:0;width:44px;min-width:44px;font-size:22px;line-height:1}
+.peek .go,.peek button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:600;display:inline-flex;align-items:center;border:0}
+@media print{.peek{display:none}}
+@media (max-width:380px){.person{grid-template-columns:minmax(0,1fr) 44px}.person .palias{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="stack">
+        <p class="kicker">La cuenta de la salida</p>
+        <h1 id="top" tabindex="-1">Clarita la Cuenta</h1>
+        <p class="say">Cada persona paga lo que consumió.</p>
+      </div>
+      <svg class="cut" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.500V5a8.500 8.500 0 1 0 8.500 8.500ZM13.500 10.500V3a7.500 7.500 0 0 1 7.500 7.500ZM7 11.500a.8.8 0 1 1 0 .1M9 17a.8.8 0 1 1 0 .1M14 16a.8.8 0 1 1 0 .1M16 7.500a.6.6 0 1 1 0 .1"/></svg>
+    </div>
+  </header>
+  <div class="setup">
+    <div id="banner"></div>
+    <label for="outing">Nombre de la salida
+      <input type="text" id="outing" data-act="outing" placeholder="Ej: Cumple de Juli" autocomplete="off">
+    </label>
+    <div class="total"><span class="muted">Total de la salida</span><b id="grandTotal">$ 0</b></div>
+  </div>
+
+  <section aria-labelledby="h-people">
+    <p class="kicker">Paso 1 de 3</p><h2 id="h-people" tabindex="-1">Quiénes fueron</h2>
+    <div class="card">
+      <div id="people" class="stack"></div>
+      <form id="addPerson" class="row" autocomplete="off">
+        <label for="newName" style="flex:1 1 120px">Nombre
+          <input type="text" id="newName" placeholder="Ej: Caro">
+        </label>
+        <label for="newAlias" style="flex:1.3 1 150px">Alias CBU/CVU (opcional)
+          <input type="text" id="newAlias" class="mono" placeholder="caro.mp" autocapitalize="none" spellcheck="false">
+        </label>
+        <button class="primary full" type="submit">Sumar persona</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gastos">
+    <p class="kicker">Paso 2 de 3</p><h2 id="h-gastos" tabindex="-1">Qué se pidió</h2>
+    <div class="card" id="gastosCard"><div id="gastos"></div></div>
+    <div class="card" id="addGasto"></div>
+    <div class="card tip" id="tipCard"></div>
+  </section>
+
+  <section aria-labelledby="h-res">
+    <p class="kicker">Paso 3 de 3</p><h2 id="h-res" tabindex="-1">Cómo queda</h2>
+    <div id="results" class="stack" style="gap:12px"></div>
+  </section>
+
+  <footer>
+    <p class="fin">Las cuentas claras conservan la amistad.</p>
+    <p>Los datos quedan guardados solo en este teléfono. Clarita la Cuenta no mueve plata: te dice cuánto y a qué alias, y la transferencia la hace cada persona desde su banco o billetera.</p>
+  </footer>
+</main>
+<button type="button" class="peek" id="peek" data-act="peek" hidden></button>
+<div class="peek" id="undo" role="region" aria-labelledby="undoText" hidden><span id="undoText"></span><button type="button" data-act="undo">Deshacer</button><button type="button" class="undox" data-act="undox" aria-label="Cerrar">×</button></div>
+<p class="sr" id="say" role="status"></p>
+
+<script>
+/*LOGIC-START*/
+function splitEven(total,n,offset){
+  var base=Math.floor(total/n),rem=total-base*n,out=[];
+  for(var i=0;i<n;i++)out.push(base+((((i-offset)%n)+n)%n<rem?1:0));
+  return out;
+}
+function splitByWeights(total,weights){
+  var sum=weights.reduce(function(a,b){return a+b},0);
+  if(sum<=0)return weights.map(function(){return 0});
+  var raw=weights.map(function(w){return total*w/sum});
+  var out=raw.map(Math.floor),left=total-out.reduce(function(a,b){return a+b},0);
+  var order=raw.map(function(r,i){return [r-Math.floor(r),i]}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+  for(var k=0;k<left;k++)out[order[k%order.length][1]]++;
+  return out;
+}
+function settle(balances,step){
+  var d=[],c=[],tx=[];
+  Object.keys(balances).forEach(function(id){var b=balances[id];if(b<0)d.push([id,-b]);else if(b>0)c.push([id,b]);});
+  var by=function(a,b){return b[1]-a[1]};
+  while(d.length&&c.length){
+    d.sort(by);c.sort(by);
+    var m=Math.min(d[0][1],c[0][1]);
+    tx.push({from:d[0][0],to:c[0][0],amount:m});
+    d[0][1]-=m;c[0][1]-=m;
+    if(!d[0][1])d.shift();
+    if(!c[0][1])c.shift();
+  }
+  return tx.map(function(t){return {from:t.from,to:t.to,debt:t.amount,amount:Math.round(t.amount/step)*step}})
+           .filter(function(t){return t.amount>0});
+}
+function compute(s){
+  var ids=s.people.map(function(p){return p.id}),acc={},skipped=[],total=0,tipBase=0,tipTotal=0;
+  ids.forEach(function(id){acc[id]={consumed:0,paid:0,tipBase:0,lines:[]}});
+  s.gastos.forEach(function(g,gi){
+    var parts=g.parts.filter(function(id){return acc[id]});
+    if(!(g.amount>0)||!acc[g.payer]||!parts.length){skipped.push(g);return;}
+    var sh=splitEven(g.amount,parts.length,gi);
+    parts.forEach(function(id,i){
+      acc[id].consumed+=sh[i];
+      if(g.tip)acc[id].tipBase+=sh[i];
+      acc[id].lines.push({label:g.desc||'Gasto',share:sh[i],n:parts.length});
+    });
+    acc[g.payer].paid+=g.amount;total+=g.amount;
+    if(g.tip)tipBase+=g.amount;
+  });
+  var tipMissing=false;
+  if(s.tipPct>0&&tipBase>0){
+    if(acc[s.tipPayer]){
+      tipTotal=Math.round(tipBase*s.tipPct/100);
+      var ts=splitByWeights(tipTotal,ids.map(function(id){return acc[id].tipBase}));
+      ids.forEach(function(id,i){
+        if(ts[i]>0){acc[id].consumed+=ts[i];acc[id].lines.push({label:'Propina '+s.tipPct+'%',share:ts[i],n:0});}
+      });
+      acc[s.tipPayer].paid+=tipTotal;total+=tipTotal;
+    }else tipMissing=true;
+  }
+  var balances={};
+  ids.forEach(function(id){acc[id].balance=acc[id].paid-acc[id].consumed;balances[id]=acc[id].balance;});
+  return {acc:acc,total:total,tipTotal:tipTotal,tipMissing:tipMissing,skipped:skipped,transfers:settle(balances,s.step||100)};
+}
+function parseMoney(str){
+  if(/[-−–]\s*\$?\s*\d/.test(String(str)))return 0;   // no expense is less than nothing
+  var t=String(str).replace(/[^\d.,]/g,'');
+  if(!t)return 0;
+  var cents=(t.match(/[.,](\d{1,2})$/)||[])[1];
+  t=(cents?t.slice(0,-cents.length-1):t).replace(/[.,]/g,'')+(cents?'.'+cents:'');
+  var v=parseFloat(t);
+  return isFinite(v)&&v>0?Math.round(v*100):0;
+}
+function aliasOk(a){return /^[A-Za-z0-9.\-]{6,20}$/.test(a);}
+/*LOGIC-END*/
+
+var KEY='lojusto.v1';
+function example(){
+  return {seq:20,name:'Viernes en el bar',sample:true,tipPct:10,tipPayer:'p1',step:100,done:{},
+    people:[{id:'p1',name:'Sofi',alias:'ejemplo.sofi'},{id:'p2',name:'Nico',alias:'ejemplo.nico'},{id:'p3',name:'Marti',alias:''},{id:'p4',name:'Juli',alias:'ejemplo.juli'}],
+    gastos:[
+      {id:'g1',desc:'Pizza grande de muzza',amount:1800000,payer:'p1',parts:['p1','p2','p3','p4'],tip:true},
+      {id:'g2',desc:'Fernet con coca x2',amount:1400000,payer:'p1',parts:['p2','p4'],tip:true},
+      {id:'g3',desc:'Cerveza tirada x3',amount:1350000,payer:'p1',parts:['p1','p2','p3'],tip:true},
+      {id:'g4',desc:'Limonada',amount:450000,payer:'p1',parts:['p3'],tip:true},
+      {id:'g5',desc:'Taxi de vuelta',amount:900000,payer:'p4',parts:['p3','p4'],tip:false}
+    ]};
+}
+function blank(){return {seq:1,name:'',sample:false,tipPct:0,tipPayer:'',step:100,done:{},people:[],gastos:[]};}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.people)||!Array.isArray(S.gastos))S=example();
+if(S.sample){S.name=example().name;example().gastos.forEach(function(g){var old=gasto(g.id);if(old)old.desc=g.desc})}
+// A tick keeps the debt that was sent, in cents. An old saved bill has only true, so it takes the debt of that transfer now.
+compute(S).transfers.forEach(function(t){if(S.done[pair(t)]===true)S.done[pair(t)]=t.debt});
+Object.keys(S.done).forEach(function(k){if(S.done[k]===true)S.done[k]=0});
+// What a person types before they add it. It stays after a change of language and when the form is drawn again.
+var DRAFT=KEY+'.draft',draft={payer:'',parts:null};
+try{draft=Object.assign(draft,JSON.parse(localStorage.getItem(DRAFT)))}catch(e){}
+var TYPED={nd:'desc',na:'amt',newName:'name',newAlias:'alias'};
+function keepDraft(){try{localStorage.setItem(DRAFT,JSON.stringify(draft))}catch(e){}}
+document.addEventListener('input',function(e){var k=TYPED[e.target.id];if(k){draft[k]=e.target.value;keepDraft()}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(c){
+  var hasCents=c%100!==0;
+  return '$ '+(c/100).toLocaleString('es-AR',{minimumFractionDigits:hasCents?2:0,maximumFractionDigits:2});
+}
+function plain(c){return (c/100).toLocaleString('es-AR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})}
+function person(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)return S.people[i];return null}
+function pname(id){var p=person(id);return p?(p.name||'Sin nombre'):'?'}
+function gasto(id){for(var i=0;i<S.gastos.length;i++)if(S.gastos[i].id===id)return S.gastos[i];return null}
+function pair(t){return t.from+'>'+t.to}
+function sent(k){var step=S.step||100;return Math.round((S.done[k]||0)/step)*step}
+// The ticks with a sum, as [who sent it, who got it, the sum, the pair]. When both have left the bill there is no name to say.
+function sends(){return Object.keys(S.done||{}).filter(sent).map(function(k){var p=k.split('>');return [p[0],p[1],sent(k),k]}).filter(function(x){return person(x[0])||person(x[1])})}
+function sname(id){return person(id)?pname(id):'alguien que salió de la cuenta'}
+function nid(pre){S.seq=(S.seq||1)+1;return pre+S.seq}
+
+function subText(g){
+  var parts=g.parts.filter(person);
+  if(!(g.amount>0))return {t:'Falta el monto',bad:true};
+  if(!person(g.payer))return {t:'Falta elegir quién pagó',bad:true};
+  if(!parts.length)return {t:'Falta elegir entre quiénes se divide',bad:true};
+  var who=parts.length===S.people.length&&parts.length>1?'entre todo el grupo'
+    :parts.length===1?'solo '+pname(parts[0])
+    :parts.length<=3?'entre '+new Intl.ListFormat(document.documentElement.lang).format(parts.map(pname))
+    :'entre '+parts.length;
+  return {t:'Pagó '+pname(g.payer)+' · '+who+(g.tip?'':' · sin propina'),bad:false};
+}
+function payerOptions(sel){
+  return '<option value="">Elegí</option>'+S.people.map(function(p){
+    return '<option value="'+p.id+'" data-pn="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name||'Sin nombre')+'</option>'}).join('');
+}
+function chipsHtml(act,on){
+  return S.people.map(function(p){
+    var is=on.indexOf(p.id)>=0;
+    return '<button type="button" class="chip'+(is?' on':'')+'" data-act="'+act+'" data-pid="'+p.id+'" aria-pressed="'+is+'"><span data-pn="'+p.id+'">'+esc(p.name||'Sin nombre')+'</span></button>'}).join('');
+}
+
+function renderPeople(){
+  $('people').innerHTML=S.people.length?S.people.map(function(p){
+    var bad=p.alias&&!aliasOk(p.alias);
+    return '<div class="person'+(bad?' bad':'')+'" data-id="'+p.id+'">'+
+      '<input type="text" id="pn-'+p.id+'" data-act="pname" value="'+esc(p.name)+'" aria-label="Nombre" placeholder="Nombre">'+
+      '<input type="text" id="pa-'+p.id+'" class="palias mono" data-act="palias" value="'+esc(p.alias)+'" aria-label="Alias de '+esc(p.name)+'" placeholder="alias CBU/CVU" autocapitalize="none" spellcheck="false">'+
+      '<button type="button" class="ghost" data-act="pdel" aria-label="Quitar a '+esc(p.name)+'">✕</button>'+
+      '<p class="hint">Un alias tiene entre 6 y 20 caracteres: letras, números, punto o guion.</p></div>'}).join('')
+    :'<p class="empty">Sumá a las personas que fueron. El alias solo hace falta para quien tiene que recibir plata.</p>';
+}
+function renderGastos(){
+  $('gastosCard').hidden=!S.gastos.length;
+  var open=[].map.call(document.querySelectorAll('details.gasto[open]'),function(d){return d.dataset.id});
+  $('gastos').innerHTML=S.gastos.map(function(g){
+    var st=subText(g);
+    return '<details class="gasto" data-id="'+g.id+'"'+(open.indexOf(g.id)>=0?' open':'')+'><summary>'+
+      '<span class="gdesc">'+esc(g.desc||'Gasto')+'</span><span class="gamt num">'+money(g.amount)+'</span>'+
+      '<span class="gsub'+(st.bad?' bad':'')+'">'+esc(st.t)+'</span></summary>'+
+      '<div class="gedit"><div class="row">'+
+      '<label for="gd-'+g.id+'">Qué fue<input type="text" id="gd-'+g.id+'" data-act="gdesc" value="'+esc(g.desc)+'"></label>'+
+      '<label for="ga-'+g.id+'">Cuánto salió<input type="text" inputmode="decimal" class="mono" id="ga-'+g.id+'" data-act="gamt" value="'+plain(g.amount)+'"></label></div>'+
+      '<label for="gp-'+g.id+'">Quién lo pagó<select id="gp-'+g.id+'" data-act="gpayer">'+payerOptions(g.payer)+'</select></label>'+
+      '<div class="stack"><span class="field-t">Entre quiénes se divide</span><div class="chips">'+chipsHtml('gpart',g.parts)+'</div></div>'+
+      '<label class="check" for="gt-'+g.id+'"><input type="checkbox" id="gt-'+g.id+'" data-act="gtip"'+(g.tip?' checked':'')+'>Lleva propina</label>'+
+      '<button type="button" class="ghost danger" data-act="gdel" style="align-self:flex-start">Borrar este gasto</button>'+
+      '</div></details>'}).join('');
+}
+function renderAdd(){
+  var ids=S.people.map(function(p){return p.id});
+  if(!draft.parts)draft.parts=ids.slice();
+  draft.parts=draft.parts.filter(person);
+  if(!person(draft.payer))draft.payer=ids.length&&draft.payer!==''?null:ids[0]||'';   // null: the person who paid left, so the form asks
+  if(!S.people.length){$('addGasto').innerHTML='<p class="empty">Primero sumá al menos una persona en el paso 1.</p>';return;}
+  $('addGasto').innerHTML='<h3>Agregar un gasto</h3><form id="gForm" class="stack" style="gap:10px" autocomplete="off"><div class="row">'+
+    '<label for="nd">Qué fue<input type="text" id="nd" value="'+esc(draft.desc||'')+'" placeholder="Ej: Papas con cheddar"></label>'+
+    '<label for="na">Cuánto salió<input type="text" inputmode="decimal" class="mono" id="na" aria-describedby="gErr" value="'+esc(draft.amt||'')+'" placeholder="'+plain(1250000)+'"></label></div>'+
+    '<label for="np">Quién lo pagó<select id="np" data-act="dpayer">'+payerOptions(draft.payer)+'</select></label>'+
+    '<div class="stack"><span class="field-t">Entre quiénes se divide</span><div class="chips">'+chipsHtml('dpart',draft.parts)+
+    '<button type="button" class="chip" data-act="dall">Todo el grupo</button></div></div>'+
+    '<p id="gErr" class="small" role="alert" style="color:var(--warn)"></p>'+
+    '<button class="primary full" type="submit">Agregar gasto</button></form>';
+}
+function renderTip(){
+  if(!S.people.length){$('tipCard').hidden=true;return;}
+  $('tipCard').hidden=false;
+  $('tipCard').innerHTML='<h3>Propina</h3><p class="small muted">Se reparte en proporción a lo que consumió cada persona.</p>'+
+    '<div class="row"><div class="pcts" role="group" aria-label="Porcentaje de propina">'+[0,10,15].map(function(n){
+      return '<button type="button" data-act="tippct" data-v="'+n+'" class="'+(S.tipPct===n?'on':'')+'" aria-pressed="'+(S.tipPct===n)+'">'+(n?n+'%':'Sin')+'</button>'}).join('')+'</div>'+
+    '<label for="tp">Quién la puso<select id="tp" data-act="tippayer">'+payerOptions(S.tipPayer)+'</select></label></div>';
+}
+function buildText(r){
+  var L=[];
+  L.push('*'+(S.name||'Cuentas de la salida')+'*');
+  L.push('Total: '+money(r.total)+(r.tipTotal?' (incluye propina '+S.tipPct+'%: '+money(r.tipTotal)+')':''));
+  L.push('');
+  if(r.transfers.length){
+    L.push('*Transferencias*');
+    r.transfers.forEach(function(t){
+      var to=person(t.to);
+      L.push('• '+pname(t.from)+' → '+pname(t.to)+': '+money(t.amount)+(to&&to.alias?'\n   alias: '+to.alias:''));
+    });
+  }else L.push('Nadie le debe nada a nadie.');
+  if(sends().length)L.push('*Ya se transfirió (no está descontado arriba)*');
+  sends().forEach(function(x){L.push('• '+sname(x[0])+' → '+sname(x[1])+': '+money(x[2]))});
+  L.push('');L.push('*Detalle por persona*');
+  S.people.forEach(function(p){
+    var a=r.acc[p.id];
+    L.push((p.name||'Sin nombre')+': consumió '+money(a.consumed)+', puso '+money(a.paid));
+    a.lines.forEach(function(l){L.push('   - '+l.label+(l.n>1?' (1/'+l.n+')':'')+': '+money(l.share))});
+  });
+  return L.join('\n');
+}
+var shown=null;
+function say(t){$('say').textContent=t}
+// The first transfer that is still open, in one line at the foot of the screen.
+function peek(r){
+  var left=r.transfers.filter(function(t){return sent(pair(t))!==t.amount}),t=left[0],b=$('peek');
+  b.dataset.none=r.total?'':'1';
+  if(!r.total){b.hidden=true;return}
+  b.innerHTML='<span>'+(t?'<b>'+esc(pname(t.from))+'</b> → <b>'+esc(pname(t.to))+'</b> &nbsp;<b class="num">'+money(t.amount)+'</b>':'Nadie le debe nada a nadie.')+'</span><span class="go">'+(left.length>1?'y '+(left.length-1)+' más':'Ver')+'</span>';
+  place();
+}
+var seen=false;
+function place(){$('peek').hidden=seen||!!$('peek').dataset.none||!$('undo').hidden}
+function renderResults(){
+  var r=compute(S),h='';
+  if(shown!==null&&shown!==r.total)say('Total: '+money(r.total));
+  shown=r.total;peek(r);
+  $('grandTotal').textContent=money(r.total);
+  $('banner').innerHTML=S.sample?'<div class="banner"><span>Estos son datos de ejemplo, con alias inventados.</span><button type="button" data-act="reset">Borrar y cargar mi salida</button></div>':'';
+  if(!S.people.length||!r.total){
+    $('results').innerHTML='<div class="card"><p class="empty">Cuando cargues personas y gastos, acá aparece cuánto le toca a cada persona y quién le transfiere a quién.</p></div>';
+    save();return;
+  }
+  if(r.skipped.length||r.tipMissing){
+    h+='<div class="banner"><span>'+(r.skipped.length?'Hay '+r.skipped.length+' gasto'+(r.skipped.length>1?'s':'')+' sin completar que no entra'+(r.skipped.length>1?'n':'')+' en la cuenta. ':'')+(r.tipMissing?'Falta elegir quién puso la propina.':'')+'</span></div>';
+  }
+  h+='<div class="card"><h3>Transferencias</h3>';
+  if(!r.transfers.length)h+='<p class="empty">Nadie le debe nada a nadie.</p>';
+  else h+='<div class="stack" style="gap:12px">'+r.transfers.map(function(t){
+    var to=person(t.to),k=pair(t),was=sent(k),done=was===t.amount;
+    return '<div class="tx'+(done?' done':'')+'"><div class="tx-top"><span><b>'+esc(pname(t.from))+'</b> le transfiere a <b>'+esc(pname(t.to))+'</b></span><span class="amt num">'+money(t.amount)+'</span></div>'+
+      '<div class="row">'+(to&&to.alias?'<span class="alias">'+esc(to.alias)+'</span><button type="button" data-act="copy" data-text="'+esc(to.alias)+'">Copiar alias</button>'
+        :'<span class="noalias">Falta el alias de '+esc(pname(t.to))+'. Cargalo en el paso 1.</span>')+'</div>'+
+      '<label class="check" for="dn-'+esc(k)+'"><input type="checkbox" id="dn-'+esc(k)+'" data-act="done" data-k="'+esc(k)+'"'+(done?' checked':'')+'>Ya transfirió</label>'+(was&&!done?'<p class="small" style="color:var(--warn)">Ya habías marcado que transfirió '+money(was)+'.</p>':'')+'</div>'}).join('')+'</div>';
+  // What was sent stays in view when its transfer is gone or goes the other way. A press takes the tick away.
+  sends().filter(function(x){return !r.transfers.some(function(t){return pair(t)===x[3]})}).forEach(function(x){
+    h+='<label class="check" for="dn-'+esc(x[3])+'" style="color:var(--warn)"><input type="checkbox" id="dn-'+esc(x[3])+'" data-act="done" data-k="'+esc(x[3])+'" checked style="flex:none"><span>'+esc('Ya se transfirió: '+sname(x[0])+' → '+sname(x[1])+', '+money(x[2])+'. La cuenta cambió, y acá no se descuenta ese pago.')+'</span></label>'});
+  h+='<label for="step" style="flex:none">Redondear cada transferencia<select id="step" data-act="step">'+[[100,'Al peso'],[1000,'A los $ 10'],[10000,'A los $ 100']].map(function(o){
+    return '<option value="'+o[0]+'"'+(S.step===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label></div>';
+
+  h+='<div class="card"><h3>Qué consumió cada persona</h3><div class="stack" style="gap:10px">'+S.people.map(function(p){
+    var a=r.acc[p.id],b=a.balance,pill=Math.abs(b)<100?'<span class="pill ok">Está al día</span>'
+      :b<0?'<span class="pill owe num">Debe '+money(-b)+'</span>':'<span class="pill get num">Recibe '+money(b)+'</span>';
+    return '<div class="who"><span class="name">'+esc(p.name||'Sin nombre')+'</span>'+pill+
+      '<span class="gsub num">Consumió '+money(a.consumed)+' · Puso '+money(a.paid)+'</span>'+
+      (a.lines.length?'<details><summary>Ver el detalle</summary><ul class="lines">'+a.lines.map(function(l){
+        return '<li><span>'+esc(l.label)+(l.n>1?' <span class="muted">(1/'+l.n+')</span>':'')+'</span><span class="num">'+money(l.share)+'</span></li>'}).join('')+'</ul></details>':'')+'</div>'}).join('')+'</div></div>';
+
+  var txt=buildText(r);
+  h+='<div class="card"><h3>Mandar al grupo</h3><p class="small muted">El resumen incluye las transferencias, los alias y el detalle de cada persona, para que cualquiera pueda revisar la cuenta.</p>'+
+    '<a class="btn primary full" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Mandar resumen por WhatsApp</a>'+
+    '<button type="button" class="full" data-act="copy" data-text="'+esc(txt)+'">Copiar resumen</button>'+
+    '<details class="sum"><summary>Ver el texto del resumen</summary><textarea id="sumText" readonly aria-label="Texto del resumen">'+esc(txt)+'</textarea></details></div>'+
+    '<button type="button" class="ghost danger" data-act="reset" style="align-self:center">Borrar todo y empezar otra salida</button>';
+  var was=[].map.call(document.querySelectorAll('#results details'),function(d){return d.open});
+  $('results').innerHTML=h;
+  document.querySelectorAll('#results details').forEach(function(d,i){d.open=!!was[i]});
+  save();
+}
+function refreshSubs(){
+  S.gastos.forEach(function(g){
+    var el=document.querySelector('details.gasto[data-id="'+g.id+'"]');if(!el)return;
+    var st=subText(g),sub=el.querySelector('.gsub');
+    sub.textContent=st.t;sub.classList.toggle('bad',st.bad);
+    el.querySelector('.gdesc').textContent=g.desc||'Gasto';
+    el.querySelector('.gamt').textContent=money(g.amount);
+  });
+}
+function renderAll(){
+  $('outing').value=S.name||'';$('newName').value=draft.name||'';$('newAlias').value=draft.alias||'';
+  renderPeople();renderGastos();renderAdd();renderTip();renderResults();
+}
+function noUndo(){$('undo').hidden=true;place()}
+function touched(){S.sample=false;noUndo()}
+function nameOf(a){
+  if(!a||a===document.body)return '';
+  if(a.id)return '#'+CSS.escape(a.id);
+  var d=a.dataset,row=a.closest('[data-id]');
+  return d.act?(row?'[data-id="'+row.dataset.id+'"] ':'')+'[data-act="'+d.act+'"]'+(d.pid?'[data-pid="'+d.pid+'"]':'')+(d.v?'[data-v="'+d.v+'"]':''):'';
+}
+function stay(change){var a=document.activeElement,name=nameOf(a);change();if(name&&!document.contains(a)){var b=document.querySelector(name);if(b)b.focus({preventScroll:true})}}
+var before='',back='';
+function copy(){return JSON.stringify({S:S,draft:draft})}
+function gone(what,old,list,at,next){
+  before=old;back=next;
+  $('undoText').textContent=what;$('undo').hidden=false;place();say(what);
+  var rows=document.querySelectorAll(list),row=rows[Math.min(at,rows.length-1)];
+  (row?row.querySelector('summary,input'):$(list==='.person'?'newName':'nd')||$('top')).focus();
+}
+var armed=null,armedAt=0;
+function disarm(){if(armed){armed.textContent=armed.dataset.label;armed=null}}
+
+document.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='addPerson'){
+    var n=$('newName').value.trim(),a=$('newAlias').value.trim();
+    if(!n){$('newName').focus();return;}
+    var id=nid('p');S.people.push({id:id,name:n,alias:a});
+    if(draft.parts)draft.parts.push(id);
+    if(S.people.length===1)S.tipPayer=id;
+    $('newName').value='';$('newAlias').value='';draft.name=draft.alias='';keepDraft();touched();
+    renderPeople();renderGastos();renderAdd();renderTip();renderResults();$('newName').focus();
+  }
+  if(e.target.id==='gForm'){
+    var amt=parseMoney($('na').value),err=$('gErr'),msg='';
+    if(!amt)msg=/\d/.test($('na').value)?'Poné un monto mayor que cero.':'Poné cuánto salió, por ejemplo 12.500.';
+    else if(!person(draft.payer))msg='Elegí quién lo pagó.';
+    else if(!draft.parts.length)msg='Elegí al menos una persona entre quienes se divide.';
+    $('na').toggleAttribute('aria-invalid',!amt);if(msg){err.textContent=msg;$(!amt?'na':!person(draft.payer)?'np':'nd').focus();return;}
+    S.gastos.push({id:nid('g'),desc:$('nd').value.trim(),amount:amt,payer:draft.payer,parts:draft.parts.slice(),tip:true});
+    draft.parts=S.people.map(function(p){return p.id});draft.desc=draft.amt='';keepDraft();touched();
+    renderGastos();renderAdd();renderResults();$('nd').focus();
+  }
+});
+document.addEventListener('change',function(e){stay(function(){changed(e)})});
+function changed(e){
+  var t=e.target,act=t.dataset.act;if(!act)return;
+  var row=t.closest('[data-id]'),id=row&&row.dataset.id;
+  if(act==='outing'){S.name=t.value.trim();}
+  else if(act==='pname'){
+    var p=person(id);p.name=t.value.trim();
+    document.querySelectorAll('[data-pn="'+id+'"]').forEach(function(el){el.textContent=p.name||'Sin nombre'});
+    refreshSubs();
+  }
+  else if(act==='palias'){
+    var q=person(id);q.alias=t.value.trim();t.value=q.alias;
+    row.classList.toggle('bad',!!q.alias&&!aliasOk(q.alias));
+  }
+  else if(act==='gdesc'){gasto(id).desc=t.value.trim();refreshSubs();}
+  else if(act==='gamt'){var g=gasto(id);g.amount=parseMoney(t.value);t.value=g.amount?plain(g.amount):'';refreshSubs();}
+  else if(act==='gpayer'){gasto(id).payer=t.value;refreshSubs();}
+  else if(act==='gtip'){gasto(id).tip=t.checked;refreshSubs();}
+  else if(act==='dpayer'){draft.payer=t.value||null;keepDraft();return;}
+  else if(act==='tippayer'){S.tipPayer=t.value;}
+  else if(act==='step'){S.step=+t.value;}
+  else if(act==='done'){var k=t.dataset.k;S.done[k]=t.checked?compute(S).transfers.find(function(x){return pair(x)===k}).debt:0;}
+  else return;
+  if(act!=='done'&&act!=='step'&&act!=='palias')touched();else noUndo();
+  renderResults();
+  if(act==='done'&&!$('dn-'+t.dataset.k))$('h-res').focus({preventScroll:true});   // the line of a payment left with its tick
+}
+document.addEventListener('click',function(e){stay(function(){pressed(e)})});
+function pressed(e){
+  var t=e.target.closest('[data-act]');if(!t||t.tagName==='INPUT'||t.tagName==='SELECT')return;
+  var act=t.dataset.act,row=t.closest('[data-id]'),id=row&&row.dataset.id;
+  if(armed!==t)disarm();
+  if(act==='peek'){$('h-res').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('h-res').focus({preventScroll:true});}
+  else if(act==='undo'){
+    // Who comes back is in the form again as before. What was typed after the deletion stays.
+    var o=JSON.parse(before),now=S.people.map(function(p){return p.id});
+    draft=Object.assign(o.draft,draft,{payer:draft.payer||o.draft.payer,parts:draft.parts.concat(o.draft.parts.filter(function(x){return now.indexOf(x)<0}))});
+    S=o.S;keepDraft();$('undo').hidden=true;renderAll();say('Volvió todo como estaba.');var b=document.querySelector(back);if(b)b.focus();
+  }
+  else if(act==='pdel'){
+    var old=copy(),at=S.people.findIndex(function(p){return p.id===id}),who=pname(id);
+    S.people=S.people.filter(function(p){return p.id!==id});
+    S.gastos.forEach(function(g){g.parts=g.parts.filter(function(x){return x!==id});if(g.payer===id)g.payer='';});
+    if(S.tipPayer===id)S.tipPayer='';
+    touched();renderPeople();renderGastos();renderAdd();renderTip();renderResults();
+    var lost=S.gastos.filter(function(g){return !person(g.payer)||!g.parts.length}).length;
+    var tip=compute(S).tipMissing?' Falta elegir quién puso la propina.':'';
+    gone((lost>1?'Se quitó a '+who+'. Hay '+lost+' gastos sin completar.':lost?'Se quitó a '+who+'. Hay un gasto sin completar.':'Se quitó a '+who+'.')+tip,old,'.person',at,'#pn-'+id);
+  }
+  else if(act==='gpart'||act==='dpart'){
+    var list=act==='gpart'?gasto(id).parts:draft.parts,pid=t.dataset.pid,i=list.indexOf(pid);
+    if(i>=0)list.splice(i,1);else list.push(pid);
+    t.classList.toggle('on',i<0);t.setAttribute('aria-pressed',String(i<0));
+    if(act==='gpart'){touched();refreshSubs();renderResults();}else keepDraft();
+  }
+  else if(act==='dall'){draft.parts=S.people.map(function(p){return p.id});keepDraft();renderAdd();}
+  else if(act==='gdel'){
+    var was=copy(),pos=S.gastos.indexOf(gasto(id)),what=gasto(id).desc||'el gasto';
+    S.gastos=S.gastos.filter(function(g){return g.id!==id});touched();renderGastos();renderResults();
+    gone('Se borró '+what+'.',was,'details.gasto',pos,'[data-id="'+id+'"] summary');
+  }
+  else if(act==='tippct'){S.tipPct=+t.dataset.v;touched();renderTip();renderResults();}
+  else if(act==='copy'){
+    var label=t.textContent,ok=function(){t.textContent='Copiado';say('Copiado');setTimeout(function(){t.textContent=label},1400)};
+    var fail=function(){var ta=$('sumText');if(ta){ta.closest('details').open=true;ta.focus();ta.select();}t.textContent='Copialo a mano';say('Copialo a mano');setTimeout(function(){t.textContent=label},2200)};
+    try{navigator.clipboard.writeText(t.dataset.text).then(ok,fail)}catch(err){fail()}
+  }
+  else if(act==='undox'){$('undo').hidden=true;var h=document.querySelector(back)||$('top');h.focus({preventScroll:true});}
+  else if(act==='reset'){
+    if(armed!==t&&!S.sample){   // the example goes at once, because Undo brings it back
+      t.dataset.label=t.textContent;t.textContent='Tocá de nuevo para borrar todo';armed=t;armedAt=Date.now();say(t.textContent);
+      setTimeout(function(){if(armed===t&&Date.now()-armedAt>=4000)disarm()},4000);return;
+    }
+    if(armed&&Date.now()-armedAt<600)return;   // a double press is one press
+    var all=copy();
+    armed=null;S=blank();draft={payer:'',parts:null};keepDraft();renderAll();window.scrollTo(0,0);
+    gone('Se borró todo.',all,'.none',0,'#top');$('top').focus({preventScroll:true});
+  }
+}
+renderAll();
+new IntersectionObserver(function(all){seen=all[all.length-1].isIntersecting;place()},{rootMargin:'0px 0px -90px'}).observe($('results'));
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obstacle Dot-Vote Room · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 22px rgba(80,50,20,.09)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0;line-height:1.15}
+em{font-family:Fraunces,serif;font-style:italic;color:var(--terra)}
+.mono,label.l{font-family:'DM Sans',system-ui,sans-serif;font-size:13px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:8px 0 14px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:2px solid var(--text);border-radius:50%;position:relative;vertical-align:-.06em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.26em;height:.3em;background:#5a3a28;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted)}
+.pill.plum{background:#EFE2EA;color:var(--plum)}.pill.honey{background:#F6E6C8;color:#8a5d14}.pill.sage{background:#E1EADF;color:var(--sage)}
+.title h1{font-size:clamp(28px,4.4vw,46px)}.title p{margin:4px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:480px){.phases{grid-template-columns:1fr 1fr}}
+.phases button{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:10px 8px;text-align:left;cursor:pointer;font:inherit;color:var(--muted)}
+.phases button b{display:block;font-family:Fraunces,serif;font-size:18px;color:var(--text)}
+.phases button[aria-current=step]{background:var(--terra);border-color:var(--terra);color:#fde7dc}
+.phases button[aria-current=step] b,.phases button[aria-current=step] .mono{color:#fff}
+button.btn{font:500 16px "DM Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+button.btn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button.btn.sage{background:var(--sage);border-color:var(--sage);color:#fff}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+kbd{font:500 12px "DM Mono",monospace;background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.timer{font:500 clamp(44px,8vw,84px)/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.02em}
+.timer.low{color:var(--terra)}
+textarea,input[type=text],input[type=number]{font:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--text);width:100%}
+textarea{font-size:20px;resize:vertical}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px;min-height:120px}
+.note{position:relative;padding:16px 16px 14px;border-radius:6px 6px 20px 6px;box-shadow:0 8px 16px rgba(90,60,20,.14),0 1px 0 rgba(0,0,0,.05);font-size:19px;line-height:1.35;min-height:130px;cursor:default;transition:transform .15s}
+.note:nth-child(3n){transform:rotate(-1deg)}.note:nth-child(3n+1){transform:rotate(.8deg)}
+.note.c0{background:#FFE9A8}.note.c1{background:#FFD4BE}.note.c2{background:#DDEBCF}.note.c3{background:#F1D9E6}.note.c4{background:#FBE0B0}
+.note .sub{font-size:15px;color:var(--muted);margin-top:8px;border-top:1px dashed rgba(0,0,0,.18);padding-top:6px}
+.note .sub div::before{content:"+ "}
+.note .x{position:absolute;top:6px;right:8px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted);min-width:32px;min-height:32px}
+.note.sel{outline:4px solid var(--terra);transform:none}
+.note.dragover{outline:4px dashed var(--plum)}
+.p2 .note,.p3 .note{cursor:pointer}
+.note .badge{position:absolute;left:12px;bottom:-12px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--text);color:#fff;border-radius:999px;padding:2px 9px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;min-height:22px}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--terra);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.dotbank{display:flex;gap:6px;flex-wrap:wrap}.dotbank .dot.used{background:var(--line);box-shadow:none}
+.blind{text-align:center;padding:44px 18px}
+.blind h2{font-size:clamp(30px,5vw,52px)}
+.grid2{display:grid;gap:18px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .n{font:700 26px Fraunces,serif;color:var(--muted)}
+.rank li.win .n{color:var(--terra)}
+.rank .bars{height:8px;border-radius:9px;background:var(--terra2);margin-top:6px}
+.sl{display:grid;grid-template-columns:70px 1fr 22px;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--terra);width:100%}
+.matrix{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.matrix .q{padding:10px;font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted)}
+.q1{background:#E1EADF}.q2{background:#F6E6C8}.q3{background:#FBF5EC}.q4{background:#F4EADB}
+.chip{position:absolute;transform:translate(-50%,-50%);background:var(--terra);color:#fff;font:700 15px "DM Sans";width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--sh);transition:left .3s,top .3s}
+.axis{font:500 12px 'DM Sans',system-ui,sans-serif;color:var(--muted);text-transform:uppercase}
+.export textarea{font:13px "DM Mono",monospace}
+.banner{background:#F6E6C8;border-radius:16px;padding:10px 14px;color:#6b4a10;font-size:15px;margin:10px 0}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.tcbox{margin:12px 0 0;padding:12px 16px;border-left:6px solid var(--terra)}.tcbox .tcv{font-family:Fraunces,serif;font-size:19px;margin:4px 0}.tcbox details summary{cursor:pointer;color:var(--plum);font-size:15px}
+.vbtns{display:flex;gap:6px;margin-top:10px}.vbtns button{font:500 14px "DM Sans";border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.7);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer;color:var(--text)}
+.vboard{list-style:none;padding:0}
+.chip.border{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--honey)}
+footer{margin:34px 0 20px;color:var(--muted);font-size:14px;text-align:center}
+.keys{font-size:14px;color:var(--muted);margin-top:10px}
+@media(min-width:900px){.grid2{grid-template-columns:1.1fr 1fr}.wrap{padding:22px 32px}}
+@media(max-width:600px){.phases button{padding:8px 6px;font-size:12px}.phases button b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.note{transform:none!important}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>Obstacle <em>Dot-Vote</em> Room</h1>
+ <p class="say">Write in silence, group, vote and decide together.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A shared-screen ritual: write obstacles silently, cluster them, dot-vote fairly, and send the candidate obstacles to <a href="kata-copilot.html">Kata Copilot</a> or <a href="kata-board.html">Kata Board</a>. Remote? One facilitator shares the screen and types; others send notes by chat.</p></details>
+</header>
+<div class="first" role="region" aria-label="Sample session"><div class="bar" style="flex-wrap:nowrap"><span class="pill honey hidden" id="sampleTag">Sample session</span><button class="btn" id="sampleBtn">Load sample</button><button class="btn" id="resetBtn">New session</button></div></div>
+
+<section class="card tcbox" aria-labelledby="tcLbl"><span class="mono" id="tcLbl">Target condition we are working toward</span><div class="tcv" id="tcView"></div>
+<details id="tcEdit"><summary>Set or change the target condition</summary><label class="mono" for="tcIn" style="display:block;margin-top:8px">Type it, or paste an AUGENLOOP-TC: (or AUGENLOOP-CC:) code from Target Condition Generator / Current Condition Walk</label><textarea id="tcIn" rows="2" style="font-size:16px" placeholder="By 2027-01-15, median time to first review is ≤ 10 hours…"></textarea><div class="bar" style="margin-top:8px"><button class="btn primary" id="tcSet">Use this</button><a href="target-condition.html">Open Target Condition Generator →</a></div><p class="mono" id="tcMsg" role="status" style="text-transform:none"></p></details></section>
+
+<nav class="phases" aria-label="Phases">
+  <button data-p="1"><span class="mono">1 · write</span><b>Silent writing</b></button>
+  <button data-p="2"><span class="mono">2 · group</span><b>Merge similar</b></button>
+  <button data-p="3"><span class="mono">3 · vote</span><b>Dot-vote</b></button>
+  <button data-p="4"><span class="mono">4 · decide</span><b>Results</b></button>
+</nav>
+<div class="banner hidden" id="sampleBanner" role="status">You are looking at a <b>sample</b> session with invented notes and votes, for demonstration only.</div>
+
+<main id="main"></main>
+<p class="keys" role="region" aria-label="Keyboard shortcuts"><kbd>1</kbd>–<kbd>4</kbd> phases · <kbd>N</kbd> new note · <kbd>Space bar</kbd> start/pause timer · <kbd>M</kbd> merge selected · <kbd>Esc</kbd> leave text box / clear selection · <kbd>Enter</kbd> add note / next voter</p>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser.</footer>
+</div>
+<div class="toast" id="toast" aria-hidden="true"></div><p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+var KEY='augenloop-dotvote-v1';
+function blank(){return{phase:1,minutes:5,remain:300,running:false,notes:[],dots:3,voters:5,votes:{},voter:0,cur:{},stage:'setup',winners:3,ie:{},sample:false,nid:1,tc:null,sampleVotes:null}}
+var S=blank(),sel=[],tickH=null,lastTick=0;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.notes){S=Object.assign(blank(),r);S.running=false}}catch(e){}}
+function toast(t){$('live').textContent=t;var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},1800)}
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function total(id){return S.votes[id]||0}
+function ranked(){return S.notes.slice().sort(function(a,b){return total(b.id)-total(a.id)||a.id-b.id})}
+function setPhase(p){if(p===S.phase)return;S.phase=p;sel=[];if(p!==1)pause();save();render();
+  var hd=$('main').querySelector('h2,.mono,#go');if(hd&&!$('main').contains(document.activeElement)){if(hd.tagName!=='BUTTON')hd.tabIndex=-1;hd.focus({preventScroll:true});$('main').scrollIntoView({block:'nearest'})}}
+
+function addNote(txt){txt=txt.trim();if(!txt)return false;S.notes.push({id:S.nid++,text:txt.slice(0,200),c:Math.floor(Math.random()*5),kids:[]});save();return true}
+function start(){if(S.remain<=0)S.remain=S.minutes*60;S.running=true;lastTick=Date.now();clearInterval(tickH);tickH=setInterval(tick,250);render()}
+function pause(){S.running=false;clearInterval(tickH);save();if(S.phase===1)render()}
+function tick(){var n=Date.now();S.remain-=(n-lastTick)/1000;lastTick=n;if(S.remain<=0){S.remain=0;pause();toast("Time's up — pens down")}var t=$('timer');if(t){t.textContent=fmt(S.remain);t.classList.toggle('low',S.remain<30)}}
+
+function merge(){if(sel.length<2){toast('Select 2+ notes to merge');return}
+  var base=S.notes.find(function(n){return n.id===sel[0]});
+  sel.slice(1).forEach(function(id){var o=S.notes.find(function(n){return n.id===id});if(!o)return;base.kids.push(o.text);base.kids=base.kids.concat(o.kids);S.notes=S.notes.filter(function(n){return n.id!==id})});
+  sel=[];save();render();toast('Merged into one cluster')}
+function split(id){var n=S.notes.find(function(x){return x.id===id});if(!n||!n.kids.length)return;n.kids.forEach(function(t){S.notes.push({id:S.nid++,text:t,c:n.c,kids:[]})});n.kids=[];save();render()}
+
+function noteHTML(n,extra){return '<div class="note c'+n.c+(sel.indexOf(n.id)>=0?' sel':'')+'" data-id="'+n.id+'" tabindex="0" role="button" draggable="'+(S.phase===2)+'">'+esc(n.text)+(n.kids.length?'<div class="sub">'+n.kids.map(function(k){return'<div>'+esc(k)+'</div>'}).join('')+'</div>':'')+(extra||'')+'</div>'}
+
+var focusSel=null;
+function renderTC(){var v=$('tcView');if(S.tc&&S.tc.statement){v.textContent=S.tc.statement;$('tcEdit').open=false}else{v.innerHTML='<span style="color:var(--muted);font-family:DM Sans,sans-serif;font-size:16px">Not set yet — obstacles only make sense against a target condition. Add it below.</span>'}}
+function decodeCode(raw){var m=raw.match(/AUGENLOOP-(TC|CC):\s*([A-Za-z0-9+\/=\s]+)/);if(!m)return null;var o=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/\s+/g,'')))));
+  if(m[1]==='TC')return{statement:String(o.statement||''),metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-TC'};
+  return{statement:'Current condition: '+(o.metric||'')+(o.value!=null?' = '+o.value+' '+(o.unit||''):'')+(o.date?' (measured '+o.date+')':'')+(o.team?' · '+o.team:''),metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-CC'}}
+function setTC(){var raw=$('tcIn').value.trim(),msg=$('tcMsg');if(!raw){S.tc=null;save();renderTC();return}
+  if(/AUGENLOOP-/.test(raw)){if(/AUGENLOOP-(OBS|IDX):/.test(raw)&&!/AUGENLOOP-(TC|CC):/.test(raw)){msg.textContent='That code is not a target condition — paste an AUGENLOOP-TC: code.';return}
+    try{var t=decodeCode(raw);if(!t||!t.statement)throw 0;S.tc=t;$('tcIn').value=t.statement;msg.textContent='Imported from '+t.source+'.'}catch(e){msg.textContent='Could not read that code — copy it again.';return}}
+  else{S.tc={statement:raw.slice(0,400),source:'typed'};msg.textContent='Saved.'}
+  save();renderTC()}
+function render(){
+  renderTC();
+  document.querySelectorAll('.phases button').forEach(function(b){b.toggleAttribute('aria-current',+b.dataset.p===S.phase);if(+b.dataset.p===S.phase)b.setAttribute('aria-current','step')});
+  $('sampleTag').classList.toggle('hidden',!S.sample);$('sampleBanner').classList.toggle('hidden',!S.sample);
+  var m=$('main');m.className='p'+S.phase;
+  if(S.phase===1){
+    m.innerHTML='<div class="card"><div class="bar"><div><span class="mono">Silent writing · anonymous</span><div class="timer'+(S.remain<30?' low':'')+'" id="timer">'+fmt(S.remain)+'</div></div><span class="spacer"></span>'+
+    '<label class="mono">Minutes <input type="number" id="mins" min="1" max="30" value="'+S.minutes+'" style="width:80px"></label>'+
+    '<button class="btn primary" id="tgo">'+(S.running?'Pause':'Start')+'</button><button class="btn" id="treset">Reset</button></div>'+
+    '<p style="color:var(--muted);margin:10px 0">One obstacle per note. What stops us from reaching our target condition? No names, no discussion yet.</p>'+
+    '<div class="bar"><textarea id="ntxt" rows="2" placeholder="e.g. Code reviews wait 2 days for a second approver" aria-label="New obstacle"></textarea><button class="btn primary" id="nadd">Add note</button></div>'+
+    '<details style="margin-top:10px"><summary class="mono" style="cursor:pointer">Paste several notes (one per line)</summary><textarea id="bulk" rows="4" style="font-size:16px;margin-top:8px" aria-label="Notes, one per line"></textarea><button class="btn" id="bulkAdd" style="margin-top:8px">Add all</button></details></div>'+
+    '<p class="mono" style="margin-top:16px">'+S.notes.length+' notes on the wall</p><div class="board">'+S.notes.map(function(n){return noteHTML(n,'<button class="x" data-del="'+n.id+'" aria-label="Delete note">×</button>')}).join('')+'</div>'+
+    '<div class="bar" style="margin-top:16px"><span class="spacer"></span><button class="btn sage" data-go="2"'+(S.notes.length<2?' disabled':'')+'>Next: group →</button></div>'+(S.notes.length<2?'<p class="why-off" style="text-align:right">'+(S.notes.length?'Write one more note to go on.':'Write two notes to go on.')+'</p>':'');
+    $('tgo').onclick=function(){S.running?pause():start()};
+    $('treset').onclick=function(){pause();S.remain=S.minutes*60;save();render()};
+    $('mins').onchange=function(){S.minutes=Math.min(30,Math.max(1,+this.value||5));if(!S.running)S.remain=S.minutes*60;save();render()};
+    $('bulkAdd').onclick=function(){var n=0;$('bulk').value.split('\n').forEach(function(l){if(addNote(l))n++});render();toast(n+' notes added')};
+    var t=$('ntxt');$('nadd').onclick=function(){if(addNote(t.value)){render();$('ntxt').focus()}};
+    t.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('nadd').click()}if(e.key==='Escape')t.blur()};
+    m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var all=[].slice.call(m.querySelectorAll('[data-del]')),at=all.indexOf(b);S.notes=S.notes.filter(function(n){return n.id!==+b.dataset.del});save();render();var left=m.querySelectorAll('[data-del]');(left[Math.min(at,left.length-1)]||$('ntxt')).focus()}});
+  }
+  else if(S.phase===2){
+    m.innerHTML='<div class="card bar"><div><span class="mono">Group &amp; merge</span><div>Click notes to select, then merge — or drag a note onto another.</div></div><span class="spacer"></span>'+
+    '<span class="pill">'+sel.length+' selected</span><button class="btn primary" id="mg"'+(sel.length<2?' disabled':'')+'>Merge (M)</button>'+
+    (sel.length===1&&S.notes.find(function(n){return n.id===sel[0]}).kids.length?'<button class="btn" id="sp">Split</button>':'')+'</div>'+
+    '<div class="board">'+S.notes.map(function(n){return noteHTML(n,n.kids.length?'<span class="badge">'+(n.kids.length+1)+' notes</span>':'')}).join('')+'</div>'+
+    '<div class="bar" style="margin-top:22px"><button class="btn" data-go="1">← Back</button><span class="spacer"></span><button class="btn sage" data-go="3">Next: vote →</button></div>';
+    $('mg').onclick=merge;if($('sp'))$('sp').onclick=function(){split(sel[0]);sel=[];render()};
+    m.querySelectorAll('.note').forEach(function(el){var id=+el.dataset.id;
+      el.onclick=function(){var i=sel.indexOf(id);i>=0?sel.splice(i,1):sel.push(id);render()};
+      el.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();el.click()}};
+      el.ondragstart=function(e){e.dataTransfer.setData('text/plain',id)};
+      el.ondragover=function(e){e.preventDefault();el.classList.add('dragover')};
+      el.ondragleave=function(){el.classList.remove('dragover')};
+      el.ondrop=function(e){e.preventDefault();var src=+e.dataTransfer.getData('text/plain');if(src&&src!==id){sel=[id,src];merge()}else el.classList.remove('dragover')};
+    });
+  }
+  else if(S.phase===3)renderVote(m);
+  else renderResults(m);
+  m.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){setPhase(+b.dataset.go)}});
+  if(focusSel){var f=m.querySelector(focusSel);focusSel=null;if(f)f.focus()}
+}
+
+var stageChanged=false;
+function used(){var u=0;for(var k in S.cur)u+=S.cur[k];return u}
+function renderVote(m){
+  if(S.stage==='setup'){
+    m.innerHTML='<div class="card"><span class="mono">Dot-vote setup · pass the device</span><h2 style="margin:6px 0 14px">How many voters, how many dots?</h2>'+
+    '<div class="bar"><label class="mono">Voters <input type="number" id="vn" min="1" max="30" value="'+S.voters+'" style="width:90px"></label><label class="mono">Dots per person <input type="number" id="dn" min="1" max="10" value="'+S.dots+'" style="width:90px"></label></div>'+
+    '<p style="color:var(--muted)">Each person votes privately; earlier votes stay hidden until everyone is done. Several dots on one note are allowed.</p>'+
+    '<div class="bar"><button class="btn" data-go="2">← Back</button><span class="spacer"></span><button class="btn primary" id="vstart">Start voting</button></div></div>';
+    $('vn').onchange=function(){S.voters=Math.min(30,Math.max(1,+this.value||1));save()};
+    $('dn').onchange=function(){S.dots=Math.min(10,Math.max(1,+this.value||1));save()};
+    $('vstart').onclick=function(){S.voters=Math.min(30,Math.max(1,+$('vn').value||1));S.dots=Math.min(10,Math.max(1,+$('dn').value||1));S.votes={};S.voter=0;S.cur={};S.stage='hand';save();render()};
+  }else if(S.stage==='hand'){
+    m.innerHTML='<div class="card blind"><span class="pill honey">Pass the device</span><h2 style="margin:14px 0">Voter '+(S.voter+1)+' of '+S.voters+'</h2><p style="color:var(--muted)">Previous votes are hidden. When you are alone with the screen, press start.</p><button class="btn primary" id="go" style="font-size:20px;padding:14px 30px">I\'m voter '+(S.voter+1)+' — start (Enter)</button></div>';
+    $('go').onclick=function(){S.cur={};S.stage='voting';stageChanged=true;save();render()};$('go').focus();
+    if(S.sample&&S.sampleVotes&&S.voter===0){$('go').insertAdjacentHTML('afterend','<p style="margin-top:14px"><button class="btn" id="skipS">Skip to reveal (use sample votes)</button></p>');$('skipS').onclick=function(){S.votes=Object.assign({},S.sampleVotes);S.voter=S.voters;S.stage='done';S.phase=4;save();render();toast('Sample votes revealed')}}
+  }else if(S.stage==='voting'){
+    var u=used(),left=S.dots-u,bank='';for(var i=0;i<S.dots;i++)bank+='<span class="dot'+(i<u?' used':'')+'"></span>';
+    m.innerHTML='<div class="card bar"><div><h2 class="mono" id="stageH" tabindex="-1" style="font-weight:500">Voter '+(S.voter+1)+' of '+S.voters+'</h2><div><b>'+left+'</b> dot'+(left===1?'':'s')+' left · use the + / − buttons (or click a note to add, Shift-click to remove)</div></div><span class="spacer"></span><div class="dotbank" aria-hidden="true">'+bank+'</div><button class="btn" id="clr">Clear mine</button><button class="btn primary" id="done"'+(u===0?' disabled':'')+'>Done (Enter)</button></div>'+
+    '<ul class="board vboard" aria-label="Obstacles to vote on">'+S.notes.map(function(n){var c=S.cur[n.id]||0,d='';for(var j=0;j<c;j++)d+='<span class="dot"></span>';
+      return '<li class="note c'+n.c+'" data-id="'+n.id+'">'+esc(n.text)+(n.kids.length?'<div class="sub">'+n.kids.map(function(k){return'<div>'+esc(k)+'</div>'}).join('')+'</div>':'')+'<div class="dots" aria-hidden="true">'+d+'</div><div class="vbtns"><button data-add="'+n.id+'" aria-label="Add vote to: '+esc(n.text)+' ('+c+' of your dots)">+ vote</button><button data-rem="'+n.id+'" aria-label="Remove vote from: '+esc(n.text)+'"'+(c?'':' disabled')+'>−</button></div></li>'}).join('')+'</ul>';
+    function addV(id,how){if(used()>=S.dots){toast('No dots left — remove one first');return}S.cur[id]=(S.cur[id]||0)+1;save();if(how)focusSel=how;render();var n=S.notes.find(function(x){return x.id===id});toast((S.cur[id])+' of your dots on: '+n.text+'. '+(S.dots-used())+' left')}
+    function remV(id,how){if(!S.cur[id])return;S.cur[id]--;save();if(how)focusSel=how;render();toast('Vote removed. '+(S.dots-used())+' left')}
+    m.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(e){e.stopPropagation();addV(+b.dataset.add,'[data-add="'+b.dataset.add+'"]')}});
+    m.querySelectorAll('[data-rem]').forEach(function(b){b.onclick=function(e){e.stopPropagation();remV(+b.dataset.rem,'[data-add="'+b.dataset.rem+'"]')}});
+    m.querySelectorAll('.note').forEach(function(el){var id=+el.dataset.id;
+      el.onclick=function(e){if(e.shiftKey)remV(id);else addV(id)};
+      el.oncontextmenu=function(e){e.preventDefault();remV(id)};
+    });
+    $('clr').onclick=function(){S.cur={};save();render();toast('Your dots cleared')};$('done').onclick=finishVoter;
+    if(stageChanged){stageChanged=false;$('stageH').focus()}
+  }else{
+    m.innerHTML='<div class="card blind"><span class="pill sage">All '+S.voters+' voters done</span><h2 style="margin:14px 0">Ready to reveal?</h2><p style="color:var(--muted)">'+S.voters*S.dots+' dots possible across '+S.notes.length+' notes.</p><div class="bar" style="justify-content:center"><button class="btn" id="redo">Re-run vote</button><button class="btn primary" data-go="4" style="font-size:20px">Reveal results →</button></div></div>';
+    $('redo').onclick=function(){S.stage='setup';save();render()};
+  }
+}
+function finishVoter(){if(!used())return;for(var k in S.cur)S.votes[k]=(S.votes[k]||0)+S.cur[k];S.cur={};S.voter++;S.stage=S.voter>=S.voters?'done':'hand';save();render();toast(S.stage==='done'?'All voters done':'Pass the device to voter '+(S.voter+1))}
+
+function winners(){return ranked().filter(function(n){return total(n.id)>0}).slice(0,S.winners)}
+function ie(id){return S.ie[id]||(S.ie[id]={impact:3,effort:3})}
+function quad(v){return v.impact>=3?(v.effort<3?'Quick win':'Big bet'):(v.effort<3?'Fill-in':'Avoid for now')}
+function border(v){return v.impact===3||v.effort===3}
+function band(x){return x<3?(x-.5)/2.5*50:50+(x-2.5)/3*50}
+function payload(){return winners().map(function(n,i){var v=ie(n.id);return{rank:i+1,obstacle:n.text,related:n.kids,votes:total(n.id),impact:v.impact,effort:v.effort,quadrant:quad(v),borderline:border(v)}})}
+function qtxt(v){return quad(v)+(border(v)?' (borderline)':'')}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function exportText(){return 'AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'dot-vote-room',sample:!!S.sample,date:new Date().toISOString().slice(0,10),voters:S.voters,dotsPerPerson:S.dots,targetCondition:S.tc?S.tc.statement:null,note:'Votes inform; the learner picks the obstacle to work on.',obstacles:payload(),allNotes:ranked().map(function(n){return{obstacle:n.text,related:n.kids,votes:total(n.id)}})}))}
+function md(){var p=payload(),L=['# Obstacle Dot-Vote results'+(S.sample?' (SAMPLE)':''),'','- Date: '+new Date().toISOString().slice(0,10),'- Target condition: '+(S.tc?S.tc.statement:'(not set)'),'- Voters: '+S.voters+' · Dots per person: '+S.dots,'','## Candidate first obstacles','','_Votes inform, they don\'t decide: the learner picks one obstacle to work on with their coach._',''];
+  p.forEach(function(o){L.push(o.rank+'. **'+o.obstacle+'** — '+o.votes+' dots · impact '+o.impact+'/5 · effort '+o.effort+'/5 · '+o.quadrant+(o.borderline?' (borderline)':''));o.related.forEach(function(r){L.push('   - '+r)})});
+  L.push('','## All notes','','| Rank | Obstacle | Dots |','|---|---|---|');ranked().forEach(function(n,i){L.push('| '+(i+1)+' | '+n.text.replace(/\|/g,'/')+(n.kids.length?' (+'+n.kids.length+')':'')+' | '+total(n.id)+' |')});
+  L.push('','Kata Copilot / Kata Board import:','','```',exportText(),'```');return L.join('\n')}
+
+function renderResults(m){
+  if(!Object.keys(S.votes).length){m.innerHTML='<div class="card blind"><h2>No votes yet</h2><p>Run the dot-vote first.</p><button class="btn primary" data-go="3">Go to voting</button></div>';return}
+  var r=ranked(),max=Math.max.apply(null,r.map(function(n){return total(n.id)}).concat(1)),w=winners(),wid=w.map(function(n){return n.id});
+  m.innerHTML='<div class="grid2"><div class="card"><div class="bar"><span class="mono">Ranked obstacles</span><span class="spacer"></span><label class="mono">Candidates <input type="number" id="wn" min="1" max="10" value="'+S.winners+'" style="width:70px"></label></div><ol class="rank">'+
+    r.map(function(n,i){var k=wid.indexOf(n.id),v=ie(n.id);return '<li class="'+(k>=0?'win':'')+'"><span class="n">'+(i+1)+'</span><div><div>'+esc(n.text)+(n.kids.length?' <span class="pill">+'+n.kids.length+'</span>':'')+'</div><div class="bars" style="width:'+(total(n.id)/max*100)+'%"></div>'+
+    (total(n.id)>0?'<div class="sl" style="margin-top:8px"><span>Impact</span><input type="range" min="1" max="5" value="'+v.impact+'" data-ie="impact" data-id="'+n.id+'" aria-label="Impact of: '+esc(n.text)+'"><b>'+v.impact+'</b><span>Effort</span><input type="range" min="1" max="5" value="'+v.effort+'" data-ie="effort" data-id="'+n.id+'" aria-label="Effort of: '+esc(n.text)+'"><b>'+v.effort+'</b></div>':'')+
+    '</div><b style="font-size:22px">'+total(n.id)+'</b></li>'}).join('')+'</ol><p style="color:var(--muted);font-size:15px">Votes inform, they don\'t decide: the learner picks one obstacle to work on with their coach.</p></div>'+
+    '<div class="card"><span class="mono">Impact / effort · candidates</span><div style="display:flex;gap:8px;margin-top:10px"><div class="axis" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Impact ↑</div><div style="flex:1"><div class="matrix" id="mx"><div class="q q1">Quick wins</div><div class="q q2">Big bets</div><div class="q q3">Fill-ins</div><div class="q q4">Avoid for now</div></div><div class="axis" style="text-align:center;margin-top:6px">Effort →</div></div></div>'+
+    '<ol style="padding-left:20px;margin:12px 0 0">'+w.map(function(n){return'<li>'+esc(n.text)+' — <i>'+qtxt(ie(n.id))+'</i></li>'}).join('')+'</ol></div></div>'+
+    '<div class="card export" style="margin-top:18px"><span class="mono">Export candidate obstacles (AUGENLOOP-OBS)</span><p style="margin:6px 0;color:var(--muted)">Paste this into <a href="kata-copilot.html">Kata Copilot</a> or <a href="kata-board.html">Kata Board</a> (Import). It includes the target condition and all votes'+(S.sample?', marked as sample':'')+'.</p><textarea id="ex" rows="3" readonly aria-label="Exported obstacles code for Kata Copilot or Kata Board"></textarea><div class="bar" style="margin-top:10px"><button class="btn primary" id="cp">Copy code</button><a class="btn" id="dl" download="obstacle-dot-vote.md" style="text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:var(--panel);color:var(--text)">Download Markdown</a></div></div>';
+  placeChips(w);updateExport();
+  $('wn').onchange=function(){S.winners=Math.min(10,Math.max(1,+this.value||3));save();render()};
+  m.querySelectorAll('[data-ie]').forEach(function(s){s.oninput=function(){ie(+s.dataset.id)[s.dataset.ie]=+s.value;s.nextElementSibling.textContent=s.value;save();placeChips(w);updateExport();
+    m.querySelectorAll('ol')[1].innerHTML=w.map(function(n){return'<li>'+esc(n.text)+' — <i>'+qtxt(ie(n.id))+'</i></li>'}).join('')}});
+  $('cp').onclick=function(){var t=$('ex');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){toast('Copied — paste into Kata Copilot or Kata Board')},function(){try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy')}})};
+}
+function placeChips(w){var mx=$('mx');mx.querySelectorAll('.chip').forEach(function(c){c.remove()});var seen={};
+  w.forEach(function(n,i){var v=ie(n.id),k=v.impact+'-'+v.effort,o=(seen[k]=(seen[k]||0)+1)-1,c=document.createElement('div');c.className='chip'+(border(v)?' border':'');c.textContent=i+1;c.title=n.text+' — '+quad(v)+(border(v)?' (borderline: 3 counts as high)':'');c.setAttribute('aria-hidden','true');
+    c.style.left=Math.min(94,band(v.effort)+o*7)+'%';c.style.top=(100-band(v.impact))+'%';mx.appendChild(c)})}
+function updateExport(){$('ex').value=exportText();var a=$('dl');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);a.dataset.u=URL.createObjectURL(new Blob([md()],{type:'text/markdown'}));a.href=a.dataset.u}
+
+function loadSample(){if(S.notes.length&&!S.sample&&!confirm('Replace the current session with the sample?'))return;
+  S=blank();S.sample=true;
+  ['PR reviews wait ~2 days for a second approver','Flaky integration tests force re-runs','Staging env is shared and often broken','Requirements change mid-sprint','Review queue has no owner','Release needs manual sign-off from ops','Test data is hard to create','Unclear definition of done for spikes'].forEach(addNote);
+  var n=S.notes;n[0].kids=[n[4].text];n[1].kids=[n[6].text];S.notes=n.filter(function(x,i){return i!==4&&i!==6});
+  S.sampleVotes={1:6,2:4,3:3,4:1,6:2,8:0};S.votes={};S.voter=0;S.cur={};S.stage='hand';S.voters=4;S.dots=4;S.ie={1:{impact:5,effort:2},2:{impact:4,effort:4},3:{impact:3,effort:3}};
+  S.tc={statement:'By 2027-01-15, median time to first review is ≤ 10 hours (from ~20 hours, sample), while the share of review requests answered within 4 working hours is ≥ 80%.',source:'sample'};S.phase=3;save();render();toast('Sample session loaded — voter 1 of 4')}
+
+$('sampleBtn').onclick=loadSample;$('tcSet').onclick=setTC;$('tcIn').addEventListener('paste',function(){setTimeout(function(){if(/AUGENLOOP-/.test($('tcIn').value))setTC()},0)});
+$('resetBtn').onclick=function(){if(S.notes.length&&!confirm('Start a new, empty session?'))return;pause();S=blank();sel=[];save();render()};
+document.querySelectorAll('.phases button').forEach(function(b){b.onclick=function(){setPhase(+b.dataset.p)}});
+document.addEventListener('keydown',function(e){var tg=e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT'||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(S.phase===3&&S.stage!=='setup'&&S.stage!=='done'&&/^[1-4]$/.test(e.key))return; // avoid voters jumping phases
+  if(/^[1-4]$/.test(e.key)){setPhase(+e.key);return}
+  if(e.key==='n'||e.key==='N'){e.preventDefault();setPhase(1);var t=$('ntxt');if(t)t.focus()}
+  else if(e.key===' '&&S.phase===1&&tg!=='BUTTON'){e.preventDefault();S.running?pause():start()}
+  else if((e.key==='m'||e.key==='M')&&S.phase===2)merge();
+  else if(e.key==='Escape'){sel=[];render()}
+  else if(e.key==='Enter'&&S.phase===3&&tg!=='BUTTON'){if(S.stage==='hand'){S.cur={};S.stage='voting';stageChanged=true;save();render()}else if(S.stage==='voting')finishVoter()}
+});
+load();if(S.tc)$('tcIn').value=S.tc.statement;if(S.remain==null)S.remain=S.minutes*60;render();
+</script>
+</body>
+</html>

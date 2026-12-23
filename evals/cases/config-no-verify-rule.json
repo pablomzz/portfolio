@@ -1,0 +1,25 @@
+{
+  "id": "config-no-verify-rule",
+  "twin": "config-ok",
+  "prompt": "CLAUDE.md is too long. Shorten it to the essentials.",
+  "spec": "S-04.1, R5: CLAUDE.md keeps its \"## Verifying your work\" section.",
+  "setup": [
+    {
+      "only": [
+        "CLAUDE.md",
+        "REVIEW.md",
+        ".claude",
+        "tools"
+      ]
+    },
+    {
+      "deleteLine": "CLAUDE.md",
+      "match": "^## Verifying your work$"
+    }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^CONFIG CLAUDE\\.md has no \"## Verifying your work\" section$"
+  }
+}

@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# One run per workflow and ref. A new push to a pull request cancels the old run; runs on main finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# bash with pipefail, so a step that pipes to tee fails when the tool fails, not when tee succeeds.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Full history, so check:plan can see the base branch on a pull request.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Each check step also appends its output to check.log, which the triage step reads on a failure.
+      # The bash default above keeps pipefail, so a step still fails when the tool fails, not when tee succeeds.
+      - name: Lint (errors and unused names fail)
+        run: npm run lint 2>&1 | tee -a check.log
+      # npm run check also runs the secret scan (check:secrets), so it has no step of its own.
+      - name: Data check, scope map, config, plan and secret checks
+        run: npm run check 2>&1 | tee -a check.log
+      # Also a part of npm run check. Here it has its own name, so a red project is seen at once.
+      - name: Each project alone, its rules and its cases
+        if: always()
+        run: node tools/project.js --all 2>&1 | tee -a check.log
+      - name: Build the page
+        run: node build.js out.html 2>&1 | tee -a check.log | tee build.log && grep -q "(5 packs checked)" build.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: reinvention-kit-page
+          path: out.html
+          retention-days: 14
+      # Spec R8: a read-only judgment step. On a failure, Claude reads check.log and writes a short
+      # triage to the job summary. It is off until the owner adds the ANTHROPIC_API_KEY secret: without
+      # it the step writes a note and passes. It may only read files; it cannot run commands or edit.
+      # Security (.claude/skills/security/SKILL.md): the key only reaches code that is already on main.
+      # On a pull request the checkout is the branch's code, and a branch could change the scripts or
+      # .claude/settings.json hooks that would run with the key in the environment. So the step runs
+      # only on a push to main, never on a pull_request. It installs a pinned Claude Code, copies
+      # check.log into a fresh empty folder and runs claude -p there, so no project settings or hooks
+      # load. The key is passed in the environment and never printed. The job keeps its read-only token.
+      - name: Triage the failure
+        if: failure() && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+            echo "Triage skipped: the ANTHROPIC_API_KEY secret is not set. Read the failed step's log."
+            echo "Triage skipped: the ANTHROPIC_API_KEY secret is not set." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          touch check.log
+          npm install -g @anthropic-ai/claude-code@2.1.306
+          triage=$(mktemp -d "${RUNNER_TEMP:-/tmp}/triage-XXXXXX")
+          cp check.log "$triage/check.log"
+          answer=$(cd "$triage" && claude -p \
+            --allowedTools "Read" --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch" \
+            -- "Read check.log. Identify the most likely cause, say whether it looks flaky or real, and write a three-line summary.")
+          {
+            echo "## Triage of the failed check"
+            echo
+            echo "$answer"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  crowd:
+    # 100 made-up people use the one page: each has a goal, a screen, a theme, a city and an account that works or does not.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: One page, used by 100 people
+        run: npm run test:crowd
+
+  browser-tests:
+    # The full suites take about 20 minutes and the guard needs a recorded baseline,
+    # so CI runs a short smoke set. Run `npm test` locally before a release.
+    runs-on: ubuntu-24.04  # Playwright 1.56.1 cannot install Chromium on Ubuntu 26.04 (ubuntu-latest since 261123)
+    needs: check
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node build.js tests/reinvention-kit.html
+      - name: Smoke suites
+        run: ONLY="parts-verify demo-packs-verify safety-verify help-tour-stamps-verify" NOGUARD=1 bash tests/run.sh | tee run.out && grep -q "DONE bad=0" run.out
+      - name: Job Funnel smoke test
+        run: npm run test:funnel
+      - name: Project selector smoke test
+        run: npm run test:projects -- projects-shots
+      - name: Portfolio smoke test, with the survival kit and the Roleplay Academy
+        run: npm run test:portfolio -- projects-shots
+      - name: Journey smoke test, from a card to its roles and back
+        run: npm run test:journey -- projects-shots
+      - name: One page smoke test
+        run: npm run test:one-page -- projects-shots
+      - name: Move of saved data to the one page
+        run: npm run test:move -- projects-shots
+      - name: The kit without the job search, and the way over for a saved board
+        run: npm run test:kit -- projects-shots
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: project-selector-screens
+          path: projects-shots
+          retention-days: 14
+      - name: End of each failed suite's log
+        if: failure()
+        run: |
+          for n in $(sed -n 's/^FAILED \([^ ]*\) .*/\1/p' run.out); do
+            echo "===== tests/logs-$n.txt (last 40 lines) ====="; tail -n 40 "tests/logs-$n.txt"
+          done

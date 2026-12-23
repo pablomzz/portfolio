@@ -1,0 +1,250 @@
+name: Full tests
+
+# The suites, in groups that run at the same time, and the visual guard as a report. It runs on pull
+# requests to main, weekly, and by hand. tools/impact.js compares the built page with the page of the base commit
+# and says which suites the change can affect (ops/impact.json: in shadow mode it only says so, and all of them run).
+# The weekly run always runs everything: it is the net under that choice.
+# The guard baseline is recorded from the page built at the base commit (the PR base,
+# or the previous commit), so the guard shows exactly what this change does to the page.
+# When a scheduled or hand-started run fails, the intent-on-failure job opens an issue labelled
+# `intent` (S-06.1), or comments on the one that is still open. A failed pull request run does not.
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 06:17 Córdoba time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per workflow and ref. A new push to a pull request cancels the old run; runs on main finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  choose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.impact.outputs.groups }}
+      guard: ${{ steps.impact.outputs.guard }}
+      chosen: ${{ steps.impact.outputs.chosen }}
+      all: ${{ steps.impact.outputs.all }}
+      mode: ${{ steps.impact.outputs.mode }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      # No npm ci: the build and the rule need only node and git.
+      - name: Compare the page with the one of the base commit
+        id: impact
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -z "$BASE" ]; then node tools/impact.js --all; exit 0; fi
+          git fetch --depth=1 origin "$BASE"
+          git worktree add ../base "$BASE"
+          node tools/impact.js --base ../base
+
+  suites:
+    needs: choose
+    if: needs.choose.outputs.groups != '[]'
+    name: suites (${{ matrix.group.id }} of ${{ strategy.job-total }})
+    runs-on: ubuntu-24.04  # Playwright 1.56.1 cannot install Chromium on Ubuntu 26.04 (ubuntu-latest since 261123)
+    timeout-minutes: 45 # a suite that stalls may take 15 minutes, and two in one group must still leave their logs
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.choose.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build this page
+        run: node build.js tests/reinvention-kit.html
+      - name: Suites of this group
+        env:
+          ONLY: ${{ matrix.group.names }}
+        run: |
+          NOGUARD=1 bash tests/run.sh | tee run.out
+          grep -q "DONE bad=0" run.out
+      # Each name of the group must have run: a wrong name would pass in silence.
+      - name: Every suite of the group ran
+        if: always()
+        env:
+          ONLY: ${{ matrix.group.names }}
+        run: for n in $ONLY; do grep -qE "(^  $n fail=0|^FAILED $n )" run.out || { echo "$n did not run"; exit 1; }; done
+      # The job log is readable where the test-logs download is not, so show the end of each failed suite's log here.
+      - name: End of each failed suite's log
+        if: always()
+        run: |
+          for n in $(sed -n 's/^FAILED \([^ ]*\) .*/\1/p' run.out); do
+            echo "===== tests/logs-$n.txt (last 40 lines) ====="; tail -n 40 "tests/logs-$n.txt"
+          done
+      # Also after a green run: the last job reads run.out, and tools/impact.js --times takes the new times from it.
+      # A job that hits its time limit is cancelled and not failed, so failure() would lose the logs of a stall.
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: test-logs-${{ matrix.group.id }}
+          overwrite: true
+          path: |
+            run.out
+            tests/logs-*.txt
+          retention-days: 14
+
+  # The comparison is read, not passed: a release changes the version label, so a few pixels always differ. Read its
+  # log and the DIFF images before a release. The steps before it must pass, or there is nothing to read.
+  guard:
+    needs: choose
+    if: needs.choose.outputs.guard == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build the base page for the guard baseline
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          [ -n "$BASE" ] || BASE="$(git rev-parse HEAD^ 2>/dev/null || git rev-parse HEAD)"
+          git fetch --depth=1 origin "$BASE"
+          git worktree add ../base "$BASE"
+          (cd ../base && ln -s "$GITHUB_WORKSPACE/node_modules" node_modules && node build.js "$GITHUB_WORKSPACE/base.html")
+          (cd tests && node guard/snap.js ../base.html base)
+      - name: Build this page
+        run: node build.js tests/reinvention-kit.html
+      - name: Visual guard (informational)
+        continue-on-error: true
+        run: cd tests && node guard/snap.js reinvention-kit.html check | tee ../guard.out
+      - name: Keep the guard differences
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: guard
+          path: |
+            guard.out
+            tests/guard/out/DIFF_*.png
+          retention-days: 14
+
+  # One result for the whole run (tools/impact.js --result). It is red when a job failed, hit its time limit or did not
+  # start, except when the choice skipped it. A run that a person or a new push cancels has no result, and no issue.
+  # It also writes one note: the suites that failed, and the ones of them that the rule did not choose.
+  full-tests:
+    needs: [choose, suites, guard]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # to read the logs of the groups
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Get the logs of the groups
+        continue-on-error: true # no group ran, or a log is missing: the note then says which suites left no line
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p ../logs && gh run download "$GITHUB_RUN_ID" --dir ../logs --pattern 'test-logs-*'
+      - name: Result
+        env:
+          CHOOSE: ${{ needs.choose.result }}
+          SUITES: ${{ needs.suites.result }}
+          GUARD: ${{ needs.guard.result }}
+          SUITE_GROUPS: ${{ needs.choose.outputs.groups }}
+          NEEDS_GUARD: ${{ needs.choose.outputs.guard }}
+          CHOSEN: ${{ needs.choose.outputs.chosen }}
+          ALL: ${{ needs.choose.outputs.all }}
+          MODE: ${{ needs.choose.outputs.mode }}
+        run: node tools/impact.js --result ../logs
+
+  # Spec S-06.1: a failed scheduled (or hand-started) run starts the loop. This job opens one issue,
+  # labelled `intent`, with the intent template's headings; the owner turns it into docs/intent/ or closes it.
+  # If that issue is still open, it adds a comment with the new run's link instead of a second issue.
+  # It writes the run link and the names of the failed steps, never log text, so nothing from a log is copied.
+  # It is the only job with write access, and only to issues; actions: read lists the failed steps.
+  intent-on-failure:
+    needs: full-tests
+    if: failure() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = `Intent: scheduled ${context.workflow} failed`;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: context.runId });
+            const failed = jobs.flatMap((job) => (job.steps || []).filter((s) => s.conclusion === "failure").map((s) => `${job.name} / ${s.name}`));
+            const steps = failed.length ? failed.map((s) => `- ${s}`).join("\n") : "- (no failed step was reported; read the run)";
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
+            const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title
+            if (found) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: found.number, body: `It failed again: ${runUrl}\n\nFailed steps:\n${steps}` });
+              core.notice(`Commented on #${found.number}`);
+              return;
+            }
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: "intent", color: "0e8a16", description: "An intent to triage into docs/intent/" });
+            } catch (err) {
+              if (err.status !== 422) throw err; // 422: the label already exists
+            }
+            const body = [
+              "## Problem",
+              `The scheduled run of "${context.workflow}" failed: ${runUrl}`,
+              "",
+              "Failed steps:",
+              steps,
+              "",
+              "## Outcome",
+              "The scheduled run passes again, or its finding is fixed or dismissed with a reason.",
+              "",
+              "## Who and what it touches",
+              "- Cards and screens: to be found from the run.",
+              "- Data or packs: to be found from the run.",
+              `- Build, scripts or release steps: the "${context.workflow}" workflow.`,
+              "",
+              "## Constraints",
+              "- Read the run's logs and downloads. Do not paste log text into this issue.",
+              "- A fix that changes what a coach does needs an intent file in docs/intent/ first.",
+              "",
+              "## Open questions",
+              "- Is this a real finding, or a flaky step?",
+              "",
+              "## Done when",
+              "- [ ] The cause is named, and a fix pull request or a dismissal is linked here.",
+              "- [ ] The next scheduled run passes.",
+              "",
+              "## Status",
+              "Proposed.",
+            ].join("\n");
+            const made = await github.rest.issues.create({ owner, repo, title, body, labels: ["intent"] });
+            core.notice(`Opened #${made.data.number}`);

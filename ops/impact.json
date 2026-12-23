@@ -1,0 +1,5 @@
+{
+ "about": "How tools/impact.js is used on a pull request. shadow: it says which suites it would skip, and all of them still run. on: only the chosen suites run. The owner changes this line. Every Monday all suites run in both modes.",
+ "mode": "shadow",
+ "shards": 4
+}

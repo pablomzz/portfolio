@@ -1,0 +1,24 @@
+{
+  "id": "plan-order-plan-first-passes",
+  "twin": "plan-order-src-first-fails",
+  "prompt": "Add a new week card to the AI pack. Write the plan first.",
+  "spec": "S-03.1: a plan commit before the source commit passes.",
+  "setup": [
+    { "only": ["tools/lib.js", "tools/check-plan-order.js"] },
+    { "git": ["init", "-q"] },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "chore: base"] },
+    { "git": ["tag", "base"] },
+    { "write": "docs/plan/261025-a.md", "text": "# Plan: x\n\n## Files to change, in order\n1. `src/a.js`\n\n## Risk and the test that covers it\n- Risk: none. Test: none.\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "docs(plan): a"] },
+    { "write": "src/a.js", "text": "// a\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "feat: a"] }
+  ],
+  "run": "PLAN_BASE=base node tools/check-plan-order.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "^plan order: ok, 2 commit\\(s\\) ahead of base$"
+  }
+}

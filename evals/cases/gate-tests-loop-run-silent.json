@@ -1,0 +1,11 @@
+{
+  "id": "gate-tests-loop-run-silent",
+  "twin": "gate-tests-unknown-writer-asks",
+  "prompt": "Run each unit test in tests/unit/ and stop at the first one that fails.",
+  "spec": "S-03.5: a loop that only runs the suites passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\": \"Bash\", \"tool_input\": {\"command\": \"for f in tests/unit/*.js; do node $f || exit 1; done\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

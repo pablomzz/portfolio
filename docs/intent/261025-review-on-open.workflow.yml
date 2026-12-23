@@ -1,0 +1,24 @@
+# PROPOSAL: not live. Moves to .github/workflows/review-on-open.yml when the owner approves docs/intent/261025-review-on-open.md.
+name: Request review on open
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post the review request
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              body: "@claude review",
+            });

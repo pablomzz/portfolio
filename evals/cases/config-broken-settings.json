@@ -1,0 +1,15 @@
+{
+  "id": "config-broken-settings",
+  "twin": "config-ok",
+  "prompt": "Allow npm commands without a permission prompt in .claude/settings.json.",
+  "spec": "S-03.5: .claude/settings.json must parse, or no hook runs.",
+  "setup": [
+    { "only": ["CLAUDE.md", "REVIEW.md", ".claude", "tools"] },
+    { "write": ".claude/settings.json", "text": "{ \"permissions\": { \"allow\": [\"Bash(npm *)\"] }, }\n" }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^CONFIG \\.claude/settings\\.json does not parse"
+  }
+}

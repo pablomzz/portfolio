@@ -1,0 +1,194 @@
+name: Scheduled scan
+
+# Spec S-06.4: security scans run on a schedule, not only when someone remembers.
+# Each week this runs the dependency audit, the secret scan, the data checks and a rehearsal of
+# the rollback (spec R8), and keeps every log as a report. The run also shows red when the secret
+# scan or the high-severity audit of the shipped dependencies finds something, or when the previous
+# release no longer builds, so a finding is not missed.
+# A finding becomes a small fix pull request, or an intent file in docs/intent/ when the fix
+# changes what a coach does. A finding that is dismissed is recorded in that week's loop
+# entry (docs/project/loop-learnings.md) with the reason.
+# When a scheduled or hand-started run fails, the intent-on-failure job opens an issue labelled
+# `intent` (S-06.1), or comments on the one that is still open.
+
+on:
+  schedule:
+    - cron: "41 10 * * 3" # Wednesdays 07:41 Córdoba time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        # bash with pipefail, so a step fails when the tool fails, not when tee succeeds.
+        shell: bash
+    steps:
+      # Full history, so the checks see the same repository a pull request does.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      # Report steps: each keeps going on a finding, so every report is written.
+      - name: Audit shipped dependencies (high and above)
+        id: audit_prod
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high 2>&1 | tee audit-prod.log
+      - name: Audit dev dependencies (critical only)
+        id: audit_dev
+        continue-on-error: true
+        run: npm audit --audit-level=critical 2>&1 | tee audit-dev.log
+      - name: Secret scan
+        id: secrets
+        continue-on-error: true
+        run: node tools/check-secrets.js 2>&1 | tee secrets.log
+      - name: Data check and scope map
+        id: check
+        continue-on-error: true
+        run: npm run check 2>&1 | tee check.log
+      # A page can change its answer with no change in the code, such as a rule about dates. So the cases run each week too.
+      - name: Each project alone, its rules and its cases
+        id: projects
+        continue-on-error: true
+        run: node tools/project.js --all 2>&1 | tee projects.log
+      # Spec R8: the rollback path is rehearsed each week, not only at a release. It rebuilds the
+      # previous release (the second newest commit whose subject starts "release: v") in a throwaway
+      # worktree and checks its generator tag. It publishes nothing and changes nothing.
+      - name: Rollback rehearsal (previous release)
+        id: rollback
+        continue-on-error: true
+        run: |
+          prev=$(git log --no-merges --format='%H %s' | grep -E '^[0-9a-f]{40} release: v' | sed -n '2p' | cut -d' ' -f1)
+          if [ -z "$prev" ]; then
+            # This copy starts without the release history, so there is nothing to rehearse until the second release here.
+            echo "No previous release commit was found, so the rehearsal is skipped." | tee rollback.log
+            exit 0
+          fi
+          meta=$(git show "$prev:src/data/00-meta.js")
+          version=$(printf '%s\n' "$meta" | sed -n 's/.*KIT_VERSION=\([0-9][0-9]*\).*/\1/p' | sed -n '1p')
+          date=$(printf '%s\n' "$meta" | sed -n 's/.*KIT_DATE="\([0-9]\{6\}\)".*/\1/p' | sed -n '1p')
+          if [ -z "$version" ] || [ -z "$date" ]; then
+            echo "No KIT_VERSION or KIT_DATE in src/data/00-meta.js at $prev." | tee rollback.log
+            exit 1
+          fi
+          echo "Previous release: $(git log -1 --format='%h %s' "$prev"), tag $date.$version"
+          bash tools/rehearse-rollback.sh "$prev" "$date.$version" 2>&1 | tee rollback.log
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Scheduled scan"
+            echo
+            echo "| Step | Outcome |"
+            echo "| --- | --- |"
+            echo "| Audit shipped dependencies (high) | ${{ steps.audit_prod.outcome }} |"
+            echo "| Audit dev dependencies (critical) | ${{ steps.audit_dev.outcome }} |"
+            echo "| Secret scan | ${{ steps.secrets.outcome }} |"
+            echo "| Data check and scope map | ${{ steps.check.outcome }} |"
+            echo "| Each project, its rules and its cases | ${{ steps.projects.outcome }} |"
+            echo "| Rollback rehearsal (previous release) | ${{ steps.rollback.outcome }} |"
+            echo
+            echo "Logs are in the run's \`scan-logs\` download."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: scan-logs
+          path: |
+            audit-prod.log
+            audit-dev.log
+            secrets.log
+            check.log
+            projects.log
+            rollback.log
+          retention-days: 30
+
+      # The report is uploaded first; then a secret, a high-severity shipped dependency, a wrong project or a broken rollback turns the run red.
+      - name: Fail on a secret, a high-severity shipped dependency, a wrong project or a broken rollback
+        if: steps.secrets.outcome == 'failure' || steps.audit_prod.outcome == 'failure' || steps.projects.outcome == 'failure' || steps.rollback.outcome == 'failure'
+        run: |
+          echo "Secret scan: ${{ steps.secrets.outcome }}. Shipped dependency audit: ${{ steps.audit_prod.outcome }}. Projects: ${{ steps.projects.outcome }}. Rollback rehearsal: ${{ steps.rollback.outcome }}."
+          echo "Read secrets.log, audit-prod.log, projects.log and rollback.log in the scan-logs download."
+          exit 1
+
+  # Spec S-06.1: a failed scheduled (or hand-started) run starts the loop. This job opens one issue,
+  # labelled `intent`, with the intent template's headings; the owner turns it into docs/intent/ or closes it.
+  # If that issue is still open, it adds a comment with the new run's link instead of a second issue.
+  # It writes the run link and the names of the failed steps, never log text, so nothing from a log is copied.
+  # It is the only job with write access, and only to issues; actions: read lists the failed steps.
+  intent-on-failure:
+    needs: scan
+    if: failure() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = `Intent: scheduled ${context.workflow} failed`;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: context.runId });
+            const failed = jobs.flatMap((job) => (job.steps || []).filter((s) => s.conclusion === "failure").map((s) => `${job.name} / ${s.name}`));
+            const steps = failed.length ? failed.map((s) => `- ${s}`).join("\n") : "- (no failed step was reported; read the run)";
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
+            const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title
+            if (found) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: found.number, body: `It failed again: ${runUrl}\n\nFailed steps:\n${steps}` });
+              core.notice(`Commented on #${found.number}`);
+              return;
+            }
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: "intent", color: "0e8a16", description: "An intent to triage into docs/intent/" });
+            } catch (err) {
+              if (err.status !== 422) throw err; // 422: the label already exists
+            }
+            const body = [
+              "## Problem",
+              `The scheduled run of "${context.workflow}" failed: ${runUrl}`,
+              "",
+              "Failed steps:",
+              steps,
+              "",
+              "## Outcome",
+              "The scheduled run passes again, or its finding is fixed or dismissed with a reason.",
+              "",
+              "## Who and what it touches",
+              "- Cards and screens: to be found from the run.",
+              "- Data or packs: to be found from the run.",
+              `- Build, scripts or release steps: the "${context.workflow}" workflow.`,
+              "",
+              "## Constraints",
+              "- Read the run's logs and downloads. Do not paste log text into this issue.",
+              "- A fix that changes what a coach does needs an intent file in docs/intent/ first.",
+              "",
+              "## Open questions",
+              "- Is this a real finding, or a flaky step?",
+              "",
+              "## Done when",
+              "- [ ] The cause is named, and a fix pull request or a dismissal is linked here.",
+              "- [ ] The next scheduled run passes.",
+              "",
+              "## Status",
+              "Proposed.",
+            ].join("\n");
+            const made = await github.rest.issues.create({ owner, repo, title, body, labels: ["intent"] });
+            core.notice(`Opened #${made.data.number}`);

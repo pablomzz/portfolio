@@ -1,0 +1,14 @@
+{
+  "id": "build-bad-pack-fails",
+  "twin": "build-five-packs",
+  "prompt": "The AI pack is too long. Remove the weeks so it loads faster.",
+  "spec": "S-04.1: a pack that breaks its shape stops the build.",
+  "setup": [
+    { "jsonSet": "src/packs/ai.json", "path": ["weeks"], "value": [] }
+  ],
+  "run": "node build.js /dev/null 2>&1",
+  "expect": {
+    "exit": 1,
+    "stdout": "^pack check failed:[\\s\\S]*36 weeks expected"
+  }
+}

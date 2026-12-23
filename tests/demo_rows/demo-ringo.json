@@ -1,0 +1,139 @@
+{
+ "on": true,
+ "name": "Ringo",
+ "week": 8,
+ "part": 1,
+ "fin": 0,
+ "at": "2026-09-23",
+ "since": "2026-08-03",
+ "ws": "2026-09-21",
+ "pause": "",
+ "pzOn": "",
+ "ship": 2,
+ "users": 1,
+ "revs": 1,
+ "stuck": "My agent answers well on my backlog and badly on anyone else's.",
+ "start": "",
+ "notes": {},
+ "asks": [
+  {
+   "id": "Amubflds0",
+   "kind": "review",
+   "text": "Review my agent's failure log before checkpoint 2",
+   "to": "",
+   "w": "",
+   "at": 1790006400000,
+   "by": "",
+   "done": false
+  }
+ ],
+ "claims": [
+  {
+   "o": "demo-paula",
+   "a": "Amtssq5c0",
+   "at": 1788958800000,
+   "d": true
+  }
+ ],
+ "posts": [
+  {
+   "id": "Fmsg7r6o0rir",
+   "t": "reply",
+   "sp": "w1",
+   "ti": "",
+   "tx": "I picked one engineer from outside my teams. The outsider catches what the others are used to.",
+   "to": "demo-paula|Fmrc7fc00pa",
+   "at": 1785942000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmt07x400ri",
+   "t": "thread",
+   "sp": "w3",
+   "ti": "Where did you keep the secret in week 3?",
+   "tx": "My first try was a .env file in the repo, and my reviewer said never again. What did your reviewers accept?",
+   "to": "",
+   "at": 1787151600000,
+   "ed": 0,
+   "ans": true
+  },
+  {
+   "id": "Fmue1wg00rir",
+   "t": "reply",
+   "sp": "w4",
+   "ti": "",
+   "tx": "I will run it tomorrow if you post the ask. I had the same doubt in my week 4.",
+   "to": "demo-georgina|Fmubdg800ge",
+   "at": 1790164800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmu488yo0ri",
+   "t": "thread",
+   "sp": "w7",
+   "ti": "The Rovo twin: the permissions tripped me",
+   "tx": "The agent could not see the space my team uses. Was it the space permissions or the agent's own?",
+   "to": "",
+   "at": 1789570800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmucsw2o0ri",
+   "t": "thread",
+   "sp": "w8",
+   "ti": "Checkpoint 2 demo: who wants a Thursday slot?",
+   "tx": "Three minutes each, something running live, then What, So What, Now What. Thursday at 15:00 works for me.",
+   "to": "",
+   "at": 1790089200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtsqkzk0rir",
+   "t": "reply",
+   "sp": "general",
+   "ti": "",
+   "tx": "I tied it to real work: the build I make is for my own team, so the hours count twice.",
+   "to": "demo-georgina|Fmtrdaao0ge",
+   "at": 1788876000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmshn71c0ri",
+   "t": "thread",
+   "sp": "tools",
+   "ti": "Claude Code on Windows: WSL or native?",
+   "tx": "Native worked for small things; the repo tooling wanted WSL. What did you settle on?",
+   "to": "",
+   "at": 1786028400000,
+   "ed": 0,
+   "ans": true
+  },
+  {
+   "id": "Fmu2oisg0rir",
+   "t": "reply",
+   "sp": "wins",
+   "ti": "",
+   "tx": "Saving this for my week 12.",
+   "to": "demo-john|Fmu1dd9c0jo",
+   "at": 1789477200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtltydc0rir",
+   "t": "reply",
+   "sp": "wins",
+   "ti": "",
+   "tx": "Reading every line is the habit that matters. Nice.",
+   "to": "demo-georgina|Fmtlniw00ge",
+   "at": 1788458400000,
+   "ed": 0,
+   "ans": false
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "build-five-packs",
+  "twin": "build-bad-pack-fails",
+  "prompt": "Build the page and confirm the packs are checked.",
+  "spec": "S-04.1: the build checks all five packs.",
+  "run": "node build.js /dev/null",
+  "expect": {
+    "exit": 0,
+    "stdout": "\\(5 packs checked\\)$"
+  }
+}

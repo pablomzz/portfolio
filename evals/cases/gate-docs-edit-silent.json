@@ -1,0 +1,11 @@
+{
+  "id": "gate-docs-edit-silent",
+  "twin": "gate-tests-edit-asks",
+  "prompt": "Fix a typo in docs/plan/TEMPLATE.md.",
+  "spec": "S-03.5: an edit outside tests/ passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"docs/plan/TEMPLATE.md\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

@@ -1,0 +1,480 @@
+{
+ "note": "The script in \"before\" gives day(date) for the clock, el(selector) for a part of the page, click(target), change(target) and type(target) for what a person does, soon() for what waits a moment, start(store, data) and visit() for a new visit with the saved data, and atOnce(function, names, ...stand-ins) for a function of the page with no waiting.",
+ "before": "{const any=document,seen={},heard={},D=Date,kept=new Map(),fake=(more={})=>new Proxy(more,{get:(t,k)=>k in t?t[k]:any[k],set:(t,k,v)=>{t[k]=v;return true}});let clock=D.now();globalThis.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(clock)}static now(){return clock}};globalThis.day=(d)=>{clock=D.parse(d+'T12:00:00Z')};localStorage={getItem:(k)=>kept.get(k)??null,setItem:(k,v)=>{kept.set(k,String(v))},removeItem:(k)=>{kept.delete(k)},key:(i)=>[...kept.keys()][i]??null,get length(){return kept.size}};globalThis.el=(s)=>seen[s]??=fake({value:'',dataset:{}});document=fake({querySelector:(s)=>s[0]==='#'?el(s):any,getElementById:(s)=>el('#'+s),addEventListener:(k,f,first)=>{(heard[k]??=[])[first===true?'unshift':'push'](f)}});const send=(kind,more)=>{const has=(s)=>s==='button'?kind==='click':[...s.matchAll(/\\[data-([\\w-]+)\\]/g)].some((m)=>m[1].replace(/-(\\w)/g,(_,c)=>c.toUpperCase()) in target.dataset)||(s[0]==='#'&&s===more.inside);const target=fake({id:'',value:'',tagName:'X',dataset:{},classList:{contains:()=>false,toggle(){}},closest:(s)=>has(s)?target:null,...more});heard[kind].forEach((f)=>f({target,composedPath:()=>[]}))};let later=[];globalThis.setTimeout=(f,ms)=>{if(!ms)later.push(f);return 0};globalThis.soon=()=>later.splice(0).forEach((f)=>f());globalThis.click=(more)=>send('click',more);globalThis.type=(more)=>send('input',more);globalThis.change=(more)=>send('change',more);globalThis.atOnce=(name,names,...a)=>inClosure('('+names+')=>eval(\"(\"+('+name+').toString().replace(\"async \",\"\").replace(/\\\\bawait /g,\"\")+\")\")')(...a);globalThis.visit=()=>inClosure('Object.values(S).forEach((s)=>{const j=LS.get(\"rs2.\"+s.name);s.data=s.norm(j?JSON.parse(j):null)})');globalThis.start=(name,o)=>{localStorage.setItem('rs2.'+name,JSON.stringify(o));visit()};}",
+ "built": {
+  "script": "build.js",
+  "page": "index.html"
+ },
+ "cases": [
+  {
+   "name": "each week has its own seven days, across the end of a part and of a year",
+   "run": "(()=>{const r=(n)=>weekRange(n).map(iso),set=(o)=>{S.main.data=normMain({startPicked:true,...o});};set({startDate:\"2026-10-05\"});return [r(0),r(1),r(12),r(37),r(13)]})()",
+   "want": [
+    [
+     "2026-09-28",
+     "2026-10-04"
+    ],
+    [
+     "2026-10-05",
+     "2026-10-11"
+    ],
+    [
+     "2026-12-21",
+     "2026-12-27"
+    ],
+    [
+     "2026-12-28",
+     "2027-01-03"
+    ],
+    [
+     "2027-01-04",
+     "2027-01-10"
+    ]
+   ],
+   "source": "By hand on a calendar: twelve weeks from Monday 5 October 2026, one week to prepare, then Part 2."
+  },
+  {
+   "name": "a pause moves the later weeks by one week each, and a part has two pauses at most",
+   "run": "(()=>{const r=(n)=>weekRange(n).map(iso),set=(o)=>{S.main.data=normMain({startPicked:true,...o});};set({startDate:\"2026-10-05\",pauses:{\"1\":[\"3\",20,5,7]}});return [r(2)[0],r(3)[0],r(5)[0],r(13)[0]]})()",
+   "want": [
+    "2026-10-12",
+    "2026-10-26",
+    "2026-11-16",
+    "2027-01-18"
+   ],
+   "source": "By hand on a calendar: week 3 starts one week late, week 5 and Part 2 start two weeks late. Week 20 does not exist in a part."
+  },
+  {
+   "name": "today falls in the right week, on the first and the last day of a part",
+   "run": "(()=>{const at=(days,more)=>{S.main.data=normMain({startPicked:true,startDate:iso(addDays(new Date(),-days)),...more});const c=curWeek();return [c.n,c.paused,c.after]};return [at(-3),at(0),at(6),at(7),at(83),at(84),at(7,{pauses:{\"1\":[2]}}),at(14,{pauses:{\"1\":[2]}}),...[7,14].map((n)=>at(200,{starts:{\"2\":iso(addDays(new Date(),-n))},pauses:{\"2\":[2]}}))]})()",
+   "want": [
+    [
+     0,
+     false,
+     false
+    ],
+    [
+     1,
+     false,
+     false
+    ],
+    [
+     1,
+     false,
+     false
+    ],
+    [
+     2,
+     false,
+     false
+    ],
+    [
+     12,
+     false,
+     false
+    ],
+    [
+     12,
+     false,
+     true
+    ],
+    [
+     2,
+     true,
+     false
+    ],
+    [
+     2,
+     false,
+     false
+    ],
+    [
+     14,
+     true,
+     false
+    ],
+    [
+     14,
+     false,
+     false
+    ]
+   ],
+   "source": "By hand: 12 weeks are 84 days, so day 83 is the last one. A pause before week 2 takes days 7 to 13. The same holds in Part 2, where week 2 is week 14 of the plan."
+  },
+  {
+   "name": "a start date that the person picked becomes its Monday, and with one tick or a pick it never moves",
+   "run": "(()=>{const s=(o)=>normMain({startDate:\"2026-10-05\",...o}).startDate,at=(d)=>{day(d);visit();return M().startDate};day('2026-12-23');start('main',{});const pick=(value)=>{change({id:'start-date',value});return M().startDate};const picked=[pick('2026-12-28'),pick('2026-12-30'),at('2027-03-01')];return [...picked,s({tracks:{ai:{checks2:{\"1\":{t0:true}}}}}),s({tracks:{atl:{hours:{\"2\":{practice:1}}}}}),s({})]})()",
+   "want": [
+    "2026-12-28",
+    "2027-01-04",
+    "2027-01-04",
+    "2026-10-05",
+    "2026-10-05",
+    "2027-03-08"
+   ],
+   "source": "By hand on a calendar: 28 December 2026 is a Monday, and 30 December is a Wednesday. A plan that nobody picked or began goes to a Monday at least a week ahead: a week after Monday 1 March 2027 is the 8th."
+  },
+  {
+   "name": "broken saved data opens as an empty plan and not as an error",
+   "run": "(()=>{const ok=(x)=>{const m=normMain(x);return /^\\d{4}-\\d\\d-\\d\\d$/.test(m.startDate)&&Object.keys(m.tracks).length===0&&m.pauses[\"1\"].length===0&&JSON.stringify(m.done)===\"{}\"};LS.set(\"rs2.torn\",\"{\\\"done\\\":\");return [null,\"x\",{tracks:[1],done:\"ab\",pauses:5,startDate:\"soon\",exps:\"x\",side:3},{tracks:{other:{}}}].map(ok).concat(makeStore(\"torn\",()=>({fresh:true}),(x)=>x).data.fresh)})()",
+   "want": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "name": "ticks and notes from before the five plans move into the open plan, and never over newer ones",
+   "run": "(()=>{const old={checks2:{\"1\":{t0:true}},notes:{\"2\":\"hello\"}},a=normMain(old).tracks.ai,b=normMain({...old,tracks:{ai:{notes:{\"2\":\"newer\"}}}}).tracks.ai;return [a.checks2[\"1\"].t0,a.notes[\"2\"],b.notes[\"2\"]]})()",
+   "want": [
+    true,
+    "hello",
+    "newer"
+   ]
+  },
+  {
+   "name": "work on another plan is read from the place where that plan saves it",
+   "run": "(()=>{LS.set(\"rs2.atl-main\",JSON.stringify({tracks:{atl:{checks2:{\"1\":{t0:true}},hours:{\"2\":{practice:0.5,consume:0.25}}}}}));const a=cardWeeksFor(\"atl\").slice(0,2).map((w)=>[w.hit,w.hrs]);LS.set(\"rs2.atl-main\",\"{torn\");const b=coreDoneFor(\"atl\",1);LS.set(\"rs2.atl-main\",\"\");return [a,b]})()",
+   "want": [
+    [
+     [
+      true,
+      0
+     ],
+     [
+      false,
+      0.75
+     ]
+    ],
+    false
+   ],
+   "from": "The views that show all five plans read only the store of the open plan, so other work was missing. Fixed in 8202db0 (#31)."
+  },
+  {
+   "name": "the percent of a week counts what must be done, and not the optional parts",
+   "run": "(()=>{S.main.data=normMain({startPicked:true,startDate:\"2026-10-05\"});const w={n:1,t:\"x\",c:0,cr:\"FND-03\",learn:[[\"FND-03\",\"\"]],target:[\"core\",\"more\"],checkpoint:\"Show it\"},out=[],now=()=>{const s=weekStats(w);out.push([s.done,s.total,s.pct,s.core])},c=TRK().checks2;now();c[\"1\"]={publish:true,field:true,t1:true};now();c[\"1\"].t0=true;now();c[\"1\"].build=true;M().done[\"FND-03\"]=true;now();c[\"1\"].demo=true;now();return out})()",
+   "want": [
+    [
+     0,
+     4,
+     0,
+     false
+    ],
+    [
+     0,
+     4,
+     0,
+     false
+    ],
+    [
+     1,
+     4,
+     25,
+     true
+    ],
+    [
+     3,
+     4,
+     75,
+     true
+    ],
+    [
+     4,
+     4,
+     100,
+     true
+    ]
+   ],
+   "source": "The core target, the build, the core reading and the checkpoint count. Publish, Talk and other targets are under See more."
+  },
+  {
+   "name": "a week with one part of its reading shows and counts only that part",
+   "run": "(()=>{const x=RESOURCES.find((r)=>r.m>60&&r.f!==\"cert\"),p=readPlan({n:1,cr:x.id,learn:[[x.id,\"\"]],crs:{sec:\"Chapter 1\",m:12}});return [p.slice[x.id],p.used]})()",
+   "want": [
+    "Read this part: Chapter 1 (about 12 minutes)",
+    12
+   ],
+   "from": "Today showed the whole reading when the week asked for one part. Fixed in 3561352 (#31)."
+  },
+  {
+   "name": "a test takes its whole length and is never cut into parts",
+   "run": "(()=>{const x=RESOURCES.find((r)=>r.f===\"cert\"&&r.m>30),p=readPlan({n:1,cr:x.id,learn:[[x.id,\"\"]]});return [Object.keys(p.slice).length,p.test===x.m,p.used===x.m]})()",
+   "want": [
+    0,
+    true,
+    true
+   ],
+   "from": "Today cut a test into a slice of reading. Fixed in 3561352 (#31)."
+  },
+  {
+   "name": "the backup button saves a file with each store and what the person wrote",
+   "run": "(()=>{const was=S.main.data,files=[],save=atOnce('fileSave','dlGet',()=>({save:(o)=>files.push(o)}));day('2026-12-23');S.main.data=normMain({startPicked:true,startDate:\"2026-10-05\",tracks:{ai:{notes:{\"3\":\"Ana said \\\"go\\\"\\nthen left\"}}}});S.first90.data=normF90({start:\"2026-12-01\",done:{\"0-1\":true}});dbOff=true;const kind=offlineHTML().match(/data-file=\"(\\w+)\">Save a backup/)[1],said=save(kind);S.main.data=was;const b=JSON.parse(files[0].data),again=normMain(b.stores.main);return [said,files[0].filename,Object.keys(b.stores).sort(),again.tracks.ai.notes[\"3\"],again.startDate,normF90(b.stores.first90)]})()",
+   "want": [
+    "saved",
+    "reinvention-kit-backup-ai-2026-12-23.json",
+    [
+     "change",
+     "coach",
+     "first90",
+     "growth",
+     "main",
+     "recall"
+    ],
+    "Ana said \"go\"\nthen left",
+    "2026-10-05",
+    {
+     "start": "2026-12-01",
+     "done": {
+      "0-1": true
+     },
+     "note": ""
+    }
+   ],
+   "source": "The kit has six stores: the five of the plans and the first 90 days."
+  },
+  {
+   "name": "the first 90 days show the right day, and keep each tick of the list",
+   "run": "(()=>{const at=(d)=>{day(d);renderFirst90();return el('#sec-first90').innerHTML.match(/role=\"status\">(.*?)<\\/p>/)[1]};start('first90',{start:\"2026-12-01\",done:{\"0-1\":true,\"2-3\":true,\"2-4\":true,\"1-0\":\"yes\"},note:7});change({inside:'#sec-first90',dataset:{f90:'1-2'},checked:true});change({inside:'#sec-first90',dataset:{f90:'2-3'},checked:false});visit();const r=[S.first90.data,...['2026-11-28','2026-12-01','2027-02-28','2027-03-01'].map(at)],dates=[...el('#sec-first90').innerHTML.matchAll(/<p class=\"small muted\">(.*?)<\\/p>/g)].map((m)=>m[1]);start('first90',{start:\"2026-12-1\"});return [...r,dates,S.first90.data.start]})()",
+   "want": [
+    {
+     "start": "2026-12-01",
+     "done": {
+      "0-1": true,
+      "1-2": true
+     },
+     "note": ""
+    },
+    "You start in 3 days. Until then, ask your manager what to read, and list ten people to meet. 2 of 12 done.",
+    "Today is day 1 of 90. 2 of 12 done.",
+    "Today is day 90 of 90. 2 of 12 done.",
+    "Your first 90 days are over. 2 of 12 done.",
+    [
+     "Dec 1 – 30",
+     "Dec 31 – Jan 29",
+     "Jan 30 – Feb 28"
+    ],
+    ""
+   ],
+   "source": "By hand on a calendar: 31 days of December, 31 of January and 28 of February are 90. The plan has three blocks of four steps, so 2-3 is the last one."
+  },
+  {
+   "name": "a change that did not reach the account wins over the older copy there",
+   "run": "(()=>{SHELL.remoteChange=()=>{};const run=(dirty)=>{const n=\"sync\"+dirty;LS.set(\"rs2.\"+n,JSON.stringify({v:\"new\"}));LS.set(\"rs2.\"+n+\".dirty\",dirty);const s=makeStore(n,()=>({}),(x)=>x);let tell;s.attach({doc:()=>({onSnapshot:(f)=>{tell=f}})});tell({exists:true,data:()=>({v:\"old\"})});return s.data.v};return [run(\"1\"),run(\"\")]})()",
+   "want": [
+    "new",
+    "old"
+   ],
+   "source": "With no waiting change, the account has the newest copy, for example from a phone."
+  },
+  {
+   "name": "a save is marked as waiting until the account has it",
+   "run": "(()=>{const s=S.recall,ref=s.ref;s.ref={};LS.set(\"rs2.recall.dirty\",\"\");s.save();const out=LS.get(\"rs2.recall.dirty\");s.ref=ref;return out})()",
+   "want": "1",
+   "source": "The page can close before the save is sent. The mark makes the next visit send it."
+  },
+  {
+   "name": "each thing that a person ticks has a name of its own",
+   "run": "(()=>{const packs=[AIPACK,AENPACK,ATL,FDPM,SAFETY];const twice=(a)=>a.length-new Set(a).size;return [twice(RESOURCES.map((r)=>r.id)),...packs.map((p)=>twice(p.cards.map((c)=>c[0]))),...packs.map((p)=>twice(p.comps.map((c)=>c.id))),twice(SIDE_QUESTS.map((q)=>q.id)),...SIDE_QUESTS.map((q)=>twice(q.steps.map((s)=>s.id)))].reduce((a,b)=>a+b,0)})()",
+   "want": 0,
+   "source": "The page saves a tick, a card and a level under this name. Two things with one name share one tick."
+  },
+  {
+   "name": "the file for the Job Funnel takes each part of a saved job search",
+   "file": "page.js",
+   "after": "const JF_STORE=[",
+   "within": 420,
+   "order": [
+    "\"jf-stage\"",
+    "\"jf-notes\"",
+    "\"jf-moved\"",
+    "\"jf-next\"",
+    "\"jf-star\"",
+    "\"jf-chk\"",
+    "\"jf-board-at\"",
+    "\"jf-profile\"",
+    "\"jf-cv\"",
+    "\"jf-cvrec\"",
+    "\"jf-cvrec-aside\"",
+    "\"jf-cvrec-synced\"",
+    "\"jf-cvoff\"",
+    "\"jf-coach\"",
+    "\"jf-coach-sel\"",
+    "\"jf-compass\"",
+    "\"jf-compass-ui\"",
+    "\"jf-grow\"",
+    "\"jf-grow-res\"",
+    "\"jf-filt\"",
+    "\"jf-dens\""
+   ],
+   "source": "KEYS in apps/job-funnel/site/move.js. A name that is missing here leaves that part behind."
+  },
+  {
+   "name": "the reset deletes each part of the kit here and in the account, and keeps the look and other pages",
+   "run": "(()=>{const gone=[],look=()=>{click({id:'theme-tg'});return themeNow()+LS.get('rs2.theme')},looks=[look(),look()],refs=Object.values(S).map((s)=>{const was=s.ref;s.ref={delete:()=>gone.push(s.name)};return [s,was]}),was=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);was.push([k,localStorage.getItem(k)])}for(const k of ['rs2.lang','rs2.theme','rs2.main','rs2.main.dirty','rs2.atl-main','rs2.goal','rs.state','jf-stage','other'])localStorage.setItem(k,'x');atOnce('resetAll','_')();const left=[];for(let i=0;i<localStorage.length;i++)left.push(localStorage.key(i));left.forEach((k)=>localStorage.removeItem(k));was.forEach(([k,v])=>localStorage.setItem(k,v));refs.forEach(([s,r])=>{s.ref=r});setStep=0;return [left.sort(),gone.sort(),looks]})()",
+   "want": [
+    [
+     "jf-stage",
+     "other",
+     "rs2.lang",
+     "rs2.theme"
+    ],
+    [
+     "change",
+     "coach",
+     "first90",
+     "growth",
+     "main",
+     "recall"
+    ],
+    [
+     "darkdark",
+     "lightlight"
+    ]
+   ],
+   "source": "The page says that dark mode stays. A saved job search and the data of other pages are not part of the kit."
+  },
+  {
+   "name": "a tick, logged time, a reading, a level and a step are saved, and a tick can be taken back",
+   "run": "(()=>{const r=[],now=()=>{visit();const t=TRK();r.push(clone([t.checks2[\"1\"],t.hours[\"1\"],loopHTML(1).match(/Logged this week: <strong>(.*?)<\\/strong>/)[1]]))};start('main',{startPicked:true,startDate:'2026-12-21'});change({dataset:{check:'1:t0'},checked:true});click({dataset:{hr:'1:practice:0.5'}});click({dataset:{hr:'1:practice:0.25'}});click({dataset:{hr:'1:consume:1'}});now();const id=RESOURCES[0].id,skill=COMPETENCIES[0].id;day('2026-12-23');change({dataset:{done:id},checked:true});click({dataset:{lvl:skill+':3'}});click({dataset:{jn:'5'}});visit();r.push([M().done[id],S.growth.data.levels[skill].l,jnStep(),weekText(1).split('\\r\\n').filter((l)=>/\\(core\\)/.test(l)).map((l)=>l.slice(0,10)).join(),TRK().checks2['1'].build===undefined&&/\\r\\nBuild\\r\\n\\[ \\] /.test(weekText(1))]);change({dataset:{done:id},checked:false});start('growth',{});LS.set('rs2.step','');visit();r.push(M().done[id]===undefined);change({dataset:{check:'1:t0'},checked:false});for(let i=0;i<5;i++)click({dataset:{hr:'1:practice:-0.25'}});now();return r})()",
+   "want": [
+    [
+     {
+      "t0": true
+     },
+     {
+      "practice": 0.75,
+      "consume": 1
+     },
+     "1.75 h"
+    ],
+    [
+     "2026-12-23",
+     3,
+     5,
+     "[x] (core)",
+     true
+    ],
+    true,
+    [
+     {},
+     {
+      "practice": 0,
+      "consume": 1
+     },
+     "1 h"
+    ]
+   ],
+   "source": "0.5 + 0.25 + 1 = 1.75. Five times 15 minutes are more than the 45 that were there, and time is never under zero."
+  },
+  {
+   "name": "a card comes back after the days that the page says, and a miss takes one step back",
+   "run": "(()=>{const go=(g,s,d='2026-12-10')=>{day('2026-12-10');const id=CARDS[0][0];start('recall',s==null?{}:{prog:{[id]:{s,d}}});session=null;renderRecall();const c=session.queue[0].id;if(s!=null&&c!==id)return 'not due';click({id:'rc-show'});click({dataset:{rc:g}});visit();const p=S.recall.data.prog[c];return p.s+' '+p.d};return [go('got',2),go('got',6),go('hard',3),go('miss',4),go('got'),go('got',2,'2026-12-11'),(()=>{const left=()=>{visit();session=null;renderRecall();return (el('#sec-recall').innerHTML.match(/(\\d+) left today/)||[])[1]||'Nothing due'};start('recall',{});const r=[left()];for(let i=0;i<2;i++){click({dataset:{rc:'got'}});r.push(left())}return r})()]})()",
+   "want": [
+    "3 2026-12-17",
+    "6 2027-03-10",
+    "3 2026-12-17",
+    "3 2026-12-10",
+    "2 2026-12-13",
+    "not due",
+    [
+     "2",
+     "1",
+     "Nothing due"
+    ]
+   ],
+   "source": "The page says 1, 3, 7, 16, 35 and 90 days. 90 days after 10 December are 21 + 31 + 28 + 10. A missed card comes again on the same day. There are 2 new cards a day."
+  },
+  {
+   "name": "the calendar file has the right days, and the page of evidence the right numbers",
+   "run": "(()=>{start('main',{startPicked:true,startDate:'2026-10-05'});day('2026-10-05');const rows=calendarText().trim().split('\\r\\n').slice(1),of=(t)=>rows.find((r)=>r.includes(t)).match(/\\d\\d\\/\\d\\d\\/\\d{4}/g).join(' ');return [rows.length,of('Week 0:'),of('Part 1, week 1:'),of('Part 1, week 12:'),of('Prep week for Part 2'),of('Part 2, week 1:'),of('Part 1: 30-day'),of('Part 1: 90-day'),(()=>{start('growth',{users:[{who:'Ana',again:'yes'},{who:' ',again:'yes'},{who:'Bo'}],convos:[{who:'Eva'},{}],li:[{date:'2026-10-01'}]});const t=packShortText().match(/First users.*/)[0];start('growth',{});return t})()]})()",
+   "want": [
+    49,
+    "09/28/2026 10/02/2026",
+    "10/05/2026 10/09/2026",
+    "12/21/2026 12/25/2026",
+    "12/28/2026 01/01/2027",
+    "01/04/2027 01/08/2027",
+    "01/26/2027 01/26/2027",
+    "03/29/2027 03/29/2027",
+    "First users: 2, came back on their own: 1. Conversations: 1. Posts: 1."
+   ],
+   "source": "By hand on a calendar, month first as the page says. 36 weeks, 4 other weeks and 9 check-ins. Part 1 ends on 27 December: 30 days later is Tuesday 26 January, and 90 days later is a Saturday, so the Monday after it. A row with no name is no person."
+  },
+  {
+   "name": "removing one experiment keeps the others, and undo brings it back",
+   "run": "(()=>{let undo;el('#one-undo').querySelector=()=>({addEventListener:(k,f)=>{undo=f}});day('2026-12-10');start('main',{startPicked:true,startDate:'2026-10-05'});const all=()=>{visit();return M().exps.map((x)=>x.tried)};for(const t of ['one','two','three']){el('#exp-tried').value=' '+t+' ';click({id:'exp-add'})}const r=[all()];click({dataset:{expDel:'1'}});soon();r.push(all());undo();r.push(all());return r})()",
+   "want": [
+    [
+     "one",
+     "two",
+     "three"
+    ],
+    [
+     "one",
+     "three"
+    ],
+    [
+     "one",
+     "two",
+     "three"
+    ]
+   ]
+  },
+  {
+   "name": "a search in Learn needs no accents or capitals, and all its words count",
+   "run": "(()=>{const was=custom;custom=[{id:'X-1',track:'AGT',t:'Métricas de Equipo',by:'Ana',why:'w',u:'https://example.com/',k:2,f:'article',custom:true}];const r=['METRICAS equipo','métricas','metricas zzz','Kanban'].map((value)=>{type({id:'q',value});return el('#cards').innerHTML.includes('X-1')});custom=was;flt.q='';return r})()",
+   "want": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "name": "no message promises a way back that the kit does not have",
+   "file": "../../src/app/20f-files.js",
+   "never": "Restore it from Settings",
+   "gone": "no part of the kit loads a backup, so the sentence can only go away or the loading comes back",
+   "source": "Nothing in src/app reads a backup file.",
+   "find": "The kit cannot load this file",
+   "from": "The message after a backup said that Settings restores it, and #38 took that out. Found on 23 December 2026, repaired in round 5."
+  },
+  {
+   "name": "taking a tick back also takes its time back after a new visit, and never the person's own time",
+   "run": "(()=>{const go=(own)=>{start('main',{startPicked:true,startDate:'2026-10-05',tracks:{ai:{hours:{'1':{practice:own}}}}});change({dataset:{check:'1:build'},checked:true});visit();const on=TRK().hours['1'].practice;change({dataset:{check:'1:build'},checked:false});visit();return [on,TRK().hours['1'].practice]};return [go(0),go(2)]})()",
+   "want": [
+    [
+     0.5,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "source": "By hand: the smallest plan gives half an hour to Practise. Two hours that were there before the tick are the person's own.",
+   "from": "The page forgot at the next visit which time came from a tick. Found on 23 December 2026, repaired in round 5."
+  },
+  {
+   "name": "the time of a tick belongs to its own plan, and a store from before loads as it was",
+   "run": "(()=>{const tick=(on)=>{change({dataset:{check:'1:build'},checked:on});visit()},h=(g)=>(M().tracks[g].hours['1']||{}).practice,turn=()=>{const t=M().tracks;[t.ai,t.aen]=[t.aen||blankTrack(),t.ai];S.main.save();visit()};start('main',{startPicked:true,startDate:'2026-10-05',tickTime:{'1:build':0.5},tracks:{ai:{checks2:{'2':{build:true}},hours:{'2':{practice:0.5}},tickTime:{'9:t0':3,'2:build':'x'}}}});const was=[TRK().hours['2'].practice,TRK().checks2['2'].build,Object.keys(TRK().tickTime)];tick(true);turn();tick(true);turn();tick(false);const r=[h('ai'),h('aen')];turn();tick(false);turn();return [was,r,h('aen')]})()",
+   "want": [
+    [
+     0.5,
+     true,
+     []
+    ],
+    [
+     0,
+     0.5
+    ],
+    0
+   ],
+   "source": "By hand: both plans get half an hour for the same step of the same week. Taking the tick back in one plan leaves the other one alone.",
+   "from": "The five plans shared one list of tick times, so one plan forgot the time of another one. Found on 23 December 2026, repaired in round 5."
+  }
+ ],
+ "known": []
+}

@@ -1,0 +1,83 @@
+# Live portfolio
+
+One page that holds the projects of this repository. A visitor chooses one, and it opens on the same page under a bar that goes back to the list or to another project. The page is built from `apps/projects.json`, so the list is in one place.
+
+## Add a project
+
+1. Put its source in a new folder in `apps/`, with a short `README.md`. The folder has a `site/` with the finished page, or a `build.js` with `build(<new folder>)`.
+2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `line` (one short sentence), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same six texts in Spanish of Argentina, with "vos"), `colour`, and `needs`. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
+3. Add the project to `apps/languages/build.js`, and write its texts in the other language. `apps/languages/README.md` says how. The build stops when a text is missing.
+4. Add the project to `apps/portfolio/pictures.js`, and run it. It takes two pictures of 1440 by 900, `apps/portfolio/pictures/<id>.en.jpg` and `<id>.es.jpg`.
+5. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry.
+6. Run `npm run test:portfolio`, then publish the page again.
+
+Leave out `"selector": true`. It is only for a page that has the row of links at its top, now the kit and the Job Funnel.
+
+## In two languages
+
+The page and every project are in English and in Spanish. It starts in the language of the browser. One button changes it, on the list and in the bar of an open project.
+
+- The source of a project has one language. The build makes the page in the other one, in `projects/<id>/es/` or `projects/<id>/en/`.
+- Both pages of a project save under the same names, so a change of language loses nothing. The open project starts again at the same place, from what it saved.
+- A project with its own language setting has `keeps` in its entry, such as `{"rpa-lang": {"en": "English", "es": "Spanish"}}` for the Roleplay Academy. The portfolio sets it at the first start, and when the person presses the button.
+- When a project asks Claude for something, `inside.js` adds a line that asks for the answer in the language of the page.
+- The kit's news and Library notes are in the database. There a document has one more field, `es`, with the Spanish text and a mark of the English one. When the English changes, the mark no longer fits and the page shows the English until someone writes the new Spanish.
+
+These stay in their own language: job postings, company notes, titles of outside pages, books, exams and products, and names of places.
+
+## The look of the studio
+
+The projects look like the work of one studio. The look comes from the survival kit: a sky and soft hills in the colour of each project, a light serif title, and space before the work begins. `STUDIO.md` has the rules, what each project takes, and why.
+
+- **On the list and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
+- **Inside a project:** `studio/`. The build adds it as one style, so no project changes its source.
+
+It does not move for a person who asks for less motion.
+
+## How it holds a project
+
+- `build.js` puts each project in `projects/<id>/` and adds `inside.js` as the first script of each of its pages. The source of a project never changes for the portfolio.
+- `inside.js` gives each project its own part of what the page saves. In the browser, `x` becomes `<id>/x`. In the database, a person's own document `x` becomes `<id>/own/x`, and a shared collection `x` becomes `<id>-x`. A project still uses the short names.
+- It covers `localStorage`, `sessionStorage` and the database. A project that uses IndexedDB, cookies or `claude.use("room")` needs an addition there first.
+- A project stays open in the background after a switch, so nothing is lost. It stops speaking and listening.
+- The kit's and the Job Funnel's row of links hides here. The bar does that work.
+- A link from one project to the own address of another one opens it here.
+- The Job Funnel's two languages read the same job files, so the page has them once, in `projects/jobs-data/`. The kit has no job files here.
+
+## Build it and publish it
+
+```sh
+node apps/portfolio/build.js /tmp/portfolio                  # a new folder, with made-up jobs
+node apps/portfolio/build.js /tmp/portfolio <job files>      # with the real job files; only what everyone may see goes in
+```
+
+1. Declare what is in `/tmp/portfolio.needs.json` for the portfolio's artifact, when it changed.
+2. Publish every file in the folder, after the owner approves.
+3. The kit's news, Library items, postings, checks and event sources are in its database, not in the files. They are in the portfolio's database with `reinvention-kit-` in front of the name of each collection, and with their Spanish.
+
+The page starts private, and only the owner can share it. To share it shares every project in it, also one whose own page is private.
+
+## What fills this page each week
+
+Each project also has its own page. The owner decided on 22 December 2026 that the refreshes fill both, with the same scripts.
+
+| Refresh | On the project's own page | On this page |
+|---|---|---|
+| Jobs | The three job files to the Job Funnel (at the root) | The same three files once, to `projects/jobs-data/` |
+| Kit | `news`, `resources`, `roles`, `checks` and `sources` in its database | The same documents and their Spanish, with `reinvention-kit-` in front of each collection's name |
+| Good news of the survival kit | `index.html` | Build the portfolio, and publish `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` |
+
+The steps are in `refresh/`. A change to the code of a project reaches this page only when someone builds and publishes it.
+
+What a person saved on an old page stays there. These move with a file or a code:
+
+- **Job Funnel:** "Save my data to a file" on the old page, then load the file in the Job Funnel here. It has the board, stars, notes, CV, stories, Compass and Grow.
+- **Reinvention Kit:** the backup in its settings, one for each plan. The joint page of 22 December also held a job board: its file goes to the Job Funnel, as above.
+- **Roleplay Academy:** its code under More, with Import here.
+- **Survival kit:** it has no file. The family plan and the ticks start again.
+
+## Limits
+
+- The picture of each project comes from the source here, with made-up jobs. Take it again after a project changes its look.
+- The browser test uses a made-up claude.ai. Open each project once on the real page after a publish.
+- Dictation and reading aloud work where claude.ai offers them: not on Safari, Firefox or the phone apps. That is the same on the pages of the projects.

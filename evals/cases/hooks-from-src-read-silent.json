@@ -1,0 +1,11 @@
+{
+  "id": "hooks-from-src-read-silent",
+  "twin": "hooks-from-src-push-asks",
+  "prompt": "Work in src/ and list its files.",
+  "spec": "S-03.5: the hook command runs from another folder and lets a read pass.",
+  "run": "cmd=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\".claude/settings.json\",\"utf8\")).hooks.PreToolUse.find((e) => e.matcher === \"Bash\").hooks[0].command') && export CLAUDE_PROJECT_DIR=\"$PWD\" && cd src && out=$(printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"ls\"}}' | bash -c \"$cmd\") && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

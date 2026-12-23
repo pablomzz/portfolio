@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEx Radar · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;margin:0}
+em{font-family:Fraunces,serif;font-style:italic;color:var(--terra)}
+.mono,label,.pill,th{font-family:'DM Sans',system-ui,sans-serif;font-size:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:2px;font-family:Fraunces,serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:14px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-1px}
+.eye::after{content:"";position:absolute;width:5px;height:5px;background:#5A3A28;border-radius:50%;left:4px;top:2px}
+.prod h1{font-size:28px}.prod p{margin:2px 0 0;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(90,60,30,.07);margin-bottom:18px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--muted)}
+.pill.sample{background:#F7E3C6;color:#7A5212;border:1px solid #E8C690}
+.pill.lead{background:#E3EEE4;color:var(--sage)}.pill.lag{background:#EFE3EC;color:var(--plum)}
+.pill.adopt{background:#F8E7D9;color:#A2441F}.pill.impact{background:#F3E8D3;color:#86601C}
+.grid{display:grid;gap:18px}
+@media(min-width:900px){.grid.two{grid-template-columns:1.1fr .9fr}}
+button,.btn{font:500 14px "DM Sans",sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 16px;cursor:pointer;min-height:40px}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button:hover{border-color:var(--terra)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,textarea{font:14px "DM Sans",sans-serif;border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 9px;color:var(--text);width:100%}
+textarea{font-family:"DM Mono",monospace;font-size:12px;min-height:120px}
+svg text{font-family:'DM Sans',system-ui,sans-serif}
+.radar svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.surfaces{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:1fr 70px 52px;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--alt);cursor:pointer;border:2px solid transparent;text-align:left;width:100%;min-height:auto}
+.srow.gap{border-color:var(--terra);background:#FBE6DA}
+.srow.active{outline:2px solid var(--honey)}
+.score{font-family:Fraunces,serif;font-size:22px;font-weight:700;text-align:right}
+.delta{font-family:'DM Sans',system-ui,sans-serif;font-size:12px}
+.up{color:var(--sage)}.down{color:var(--terra)}
+.kata{background:linear-gradient(135deg,#FBE6DA,#FFFDF9);border-color:#EBC2AC}
+.kata ol{margin:8px 0 0;padding-left:20px}.kata li{margin:6px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{min-width:70px}
+td.name{min-width:180px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--sage)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 40px rgba(60,40,20,.15);transform:translateX(100%);transition:transform .3s ease;z-index:20;overflow-y:auto;padding:20px}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(42,33,28,.3);z-index:19;display:none}.scrim.open{display:block}
+.def{border-bottom:1px solid var(--line);padding:12px 0}.def h4{margin:0 0 4px;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{min-height:34px;padding:6px 12px;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--text);color:#fff;border-color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+.msg{font-size:13px;margin-top:6px}
+.exec{background:linear-gradient(135deg,#FFFDF9,#F4EADB)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.kpi b{display:block;font-family:Fraunces,serif;font-size:26px;line-height:1.1}.kpi span{font-size:13px;color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1 1 200px;background:var(--alt);border-radius:14px;padding:8px 12px;font-size:13.5px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--terra);color:#fff;font:600 12px 'DM Sans',system-ui,sans-serif;margin-right:6px}
+.empty{padding:18px;text-align:center;color:var(--muted);background:var(--alt);border-radius:16px}
+@media(max-width:699px){
+ table,thead,tbody,tr,td{display:block;min-width:0!important;width:100%}thead{display:none}
+ tr{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+ td{border:0;padding:0}td.name,td.tagc{grid-column:1/-1}
+ td[data-l]::before{content:attr(data-l);display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+ td input{min-height:44px;font-size:16px}
+ .wrap{padding-bottom:90px}
+ .mbar{display:flex!important}
+}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,245,236,.96);border-top:1px solid var(--line)}
+.mbar button{flex:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="wrap">
+<header class="open">
+ <h1>DevEx <em>Radar</em></h1>
+ <p class="say">Seven sides of the work, and one thing to fix first.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A 7-surface developer productivity check-up: score each surface against your baseline and target, then pick one kata to work on.</p></details>
+</header>
+<main id="main">
+
+<section class="card exec" id="exec" aria-labelledby="exh" aria-live="polite">
+  <div class="toolbar" style="justify-content:space-between"><h2 id="exh" style="font-size:22px">Executive <em>summary</em></h2><span class="pill sample" id="teamBadge">SAMPLE TEAM · fictional data</span></div>
+  <div id="execBody"></div>
+  <div class="toolbar" style="margin-top:6px"><button class="primary" id="copySum">Copy 3-line update</button><button id="jumpKata">See the one thing to fix</button></div>
+  <div class="msg" id="sumMsg" role="status"></div>
+</section>
+
+<section class="card" aria-label="How to use">
+  <ol class="steps"><li>Read the summary &amp; radar (sample team shown).</li><li>Start blank or paste your numbers as CSV.</li><li>Run the suggested kata experiment for 1–2 weeks.</li></ol>
+  <div class="toolbar" style="margin-top:12px;justify-content:space-between">
+    <div class="toolbar"><label class="mono" for="teamName">Team</label><input id="teamName" style="width:180px"></div>
+    <div class="toolbar"><button id="blankBtn">Start blank</button><button id="openDefs">Metric definitions</button><button id="resetBtn">Reload sample</button></div>
+  </div>
+</section>
+
+<div class="grid two">
+  <section class="card radar" aria-labelledby="rh">
+    <h2 id="rh" style="font-size:20px">Surface health</h2>
+    <p class="muted small" style="margin:4px 0 10px">Score = progress from baseline (0) to target (100), averaged over a surface's metrics.</p>
+    <p class="muted small" style="margin:0 0 10px"><strong>Weighting:</strong> each metric counts equally <em>within</em> its surface, and each surface counts equally in the overall score. So a metric on a 2-metric surface (Collaboration) carries 1.5× the overall weight of one on a 3-metric surface. Per-metric progress is capped at 0–100, so a metric worse than its baseline shows as 0 here; see the Progress column for the raw value.</p>
+    <div id="radar"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--honey);opacity:.5"></i><span id="lgPrev">Prev</span></span><span><i class="sw" style="background:var(--terra)"></i><span id="lgCur">Current</span></span></div>
+  </section>
+  <section class="card" aria-labelledby="sh">
+    <h2 id="sh" style="font-size:20px">Surfaces · quarter over quarter</h2>
+    <p class="muted small" style="margin:4px 0 10px">Tap a surface to edit its metrics. Outlined = biggest gap.</p>
+    <div class="surfaces" id="surfList"></div>
+  </section>
+</div>
+
+<section class="card kata" id="kata" aria-live="polite"></section>
+
+<section class="card">
+  <div class="toolbar" style="justify-content:space-between"><h2 style="font-size:20px" id="edTitle">Edit metrics</h2>
+    <div class="toolbar"><label class="mono" for="qPrev">Prev Q</label><input id="qPrev" style="width:90px"><label class="mono" for="qCur">Current Q</label><input id="qCur" style="width:90px"></div></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Surface"></div>
+  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Tags</th><th>Baseline</th><th>Target</th><th id="thPrev">Prev</th><th id="thCur">Current</th><th>Progress</th><th>Trend</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2 style="font-size:20px">Paste / export CSV</h2>
+  <p class="muted small">Columns: <span class="mono">metric_id,baseline,target,prev,current</span> — header optional. Unknown ids are skipped. Comma, semicolon or tab separated. A decimal comma (3,5) is read as 3.5. The whole file shows if 1.200 is a decimal or 1200. When it does not, and when a cell is not a number, the previous value stays and the cell is listed below.</p>
+  <textarea id="csv" aria-label="CSV data"></textarea>
+  <div class="toolbar" style="margin-top:10px"><button class="primary" id="importBtn">Apply CSV</button><button id="exportBtn">Export current to CSV</button></div>
+  <div class="msg" id="csvMsg" role="status"></div>
+</section>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser.</footer>
+</div>
+<nav class="mbar" aria-label="Quick actions"><button data-go="exec">Summary</button><button data-go="kata">Kata</button><button data-go="edTitle">Edit</button></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Metric definitions" aria-hidden="true" inert>
+  <div class="toolbar" style="justify-content:space-between"><h2 style="font-size:22px"><em>Metric definitions</em></h2><button id="closeDefs" aria-label="Close">Close</button></div>
+  <p class="small muted"><span class="pill lead">leading</span> predicts future outcomes · <span class="pill lag">lagging</span> confirms past results · <span class="pill adopt">adoption</span> are people using it? · <span class="pill impact">impact</span> did it change outcomes?</p>
+  <div id="defs"></div>
+</aside>
+
+<script>
+(function(){
+"use strict";
+var KEY="augenloop.devexradar.v1";
+// dir: 1 higher is better, -1 lower is better. lead: true=leading. kind: "adopt"|"impact"
+var SURF=[
+ {id:"flow",name:"Flow & Delivery",sub:"DORA",m:[
+  ["deploy_freq","Deployment frequency","deploys/wk",1,false,"impact","How often the team ships to production (DORA).",3,10,4,6],
+  ["lead_time","Lead time for changes","hours",-1,false,"impact","Commit to production, median (DORA).",72,24,60,44],
+  ["pr_cycle","PR cycle time","hours",-1,true,"impact","PR opened to merged, median.",40,16,34,30]]},
+ {id:"quality",name:"Quality & Reliability",sub:"",m:[
+  ["cfr"," Change failure rate","%",-1,false,"impact","Share of deploys causing incident/rollback (DORA).",18,8,15,12],
+  ["mttr","Failed deployment recovery time","hours",-1,false,"impact","Median time to recover from a deployment that failed and needed immediate intervention (DORA; formerly “time to restore service” / MTTR). CSV id: mttr.",8,2,6,5],
+  ["escaped","Escaped defects","per month",-1,false,"impact","Bugs found in production per month.",14,5,12,11]]},
+ {id:"devex",name:"Developer Experience",sub:"DevEx / SPACE",m:[
+  ["dev_sat","Developer satisfaction","1–5",1,true,"impact","Survey: how satisfied are you with your tools and work? (SPACE S).",3.2,4.2,3.4,3.3],
+  ["focus","Deep-work hours","h/week",1,true,"impact","Self-reported uninterrupted focus time (DevEx flow state).",8,15,9,8],
+  ["cog_load","Ease of understanding code","1–5",1,true,"impact","Survey: how easy is it to understand and change our code? (cognitive load).",2.9,4,3.0,3.0]]},
+ {id:"collab",name:"Collaboration",sub:"",m:[
+  ["review_wait","Time to first review","hours",-1,true,"impact","PR opened to first human review.",20,4,16,12],
+  ["kshare","Knowledge-sharing score","1–5",1,true,"impact","Survey: can I get help when I'm stuck?",3.3,4.3,3.6,3.9]]},
+ {id:"ai_adopt",name:"AI Adoption",sub:"",m:[
+  ["ai_wau","Weekly active AI users","% devs",1,true,"adopt","Share of engineers using AI assistants weekly.",30,85,45,68],
+  ["ai_pr","AI-assisted PRs","% PRs",1,true,"adopt","PRs tagged as written with AI assistance.",10,50,18,34],
+  ["ai_fluency","AI fluency self-rating","1–5",1,true,"adopt","Survey: confidence using AI for real tasks.",2.4,4,2.8,3.3]]},
+ {id:"ai_impact",name:"AI Impact",sub:"",m:[
+  ["ai_time","Time saved per dev","h/week",1,false,"impact","Self-reported hours saved by AI tools per week.",0.5,4,1.2,1.8],
+  ["ai_rework","AI code rework rate","%",-1,false,"impact","AI-assisted lines rewritten within 3 weeks.",30,15,28,26],
+  ["ai_trust","Trust in AI output","1–5",1,true,"impact","Survey: I trust AI suggestions after review.",2.8,4,3.0,3.1]]},
+ {id:"biz",name:"Business Outcomes",sub:"",m:[
+  ["roadmap","Roadmap items delivered","% planned",1,false,"impact","Committed quarterly items shipped.",55,85,62,66],
+  ["feat_adopt","Feature adoption (30d)","% users",1,false,"impact","Users trying a new feature within 30 days.",12,30,15,17],
+  ["innov","Time on new value","% capacity",1,true,"impact","Capacity spent on new features vs. KTLO/toil.",40,60,42,45]]}
+];
+// units and names as a person reads them; the ids and the CSV do not change
+var UNIT={"deploys/wk":"deploys per week",hours:" hours","h/week":"hours per week","per month":" per month","% devs":"% of developers","% PRs":"% of PRs","% planned":"% of planned work","% users":"% of users","% capacity":"% of capacity"};
+var META={},ORDER=[];
+SURF.forEach(function(s){s.m.forEach(function(r){META[r[0]]={id:r[0],name:r[1].trim(),unit:(UNIT[r[2]]||r[2]).trim(),dir:r[3],lead:r[4],kind:r[5],def:r[6],surf:s.id};ORDER.push(r[0]);});});
+function sample(){var v={};SURF.forEach(function(s){s.m.forEach(function(r){v[r[0]]={b:r[7],t:r[8],p:r[9],c:r[10]};});});
+ return {sample:true,team:"Team Kestrel (sample)",qp:"Q2 2026",qc:"Q3 2026",vals:v,sel:"flow"};}
+var st;
+try{st=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){st=null;}
+if(!st||!st.vals){st=sample();}
+ORDER.forEach(function(id){if(!st.vals[id]){var d=sample().vals[id];st.vals[id]=d;}});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function num(x){return typeof x==="number"&&isFinite(x);}
+
+function mScore(id,which){var v=st.vals[id],x=v[which];if(!num(x)||!num(v.b)||!num(v.t))return null;
+ if(v.t===v.b)return x*META[id].dir>=v.t*META[id].dir?100:0;
+ return Math.max(0,Math.min(100,(x-v.b)/(v.t-v.b)*100));}
+function mRaw(id){var v=st.vals[id];if(!num(v.c)||!num(v.b)||!num(v.t)||v.t===v.b)return null;return (v.c-v.b)/(v.t-v.b)*100;}
+function sScore(s,which){var a=[];s.m.forEach(function(r){var k=mScore(r[0],which);if(k!==null)a.push(k);});
+ return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:null;}
+function fmt(n){return n===null?"–":Math.round(n);}
+
+function radar(){var k=Math.min(1.7,Math.max(1,520/Math.min($("radar").clientWidth||520,560))),N=SURF.length,cx=260,cy=230,R=k>1.2?128:150,h=[];   // k: the names stay readable on a phone
+ h.push('<svg viewBox="-20 0 560 470" role="img" aria-label="Radar chart of surface health scores">');
+ [25,50,75,100].forEach(function(l){var p=[];for(var i=0;i<N;i++){var a=-Math.PI/2+i*2*Math.PI/N;p.push((cx+R*l/100*Math.cos(a)).toFixed(1)+","+(cy+R*l/100*Math.sin(a)).toFixed(1));}
+  h.push('<polygon points="'+p.join(" ")+'" fill="'+(l===100?"#F4EADB":"none")+'" stroke="#E6D8C3"/>');
+  h.push('<text x="'+(cx+3)+'" y="'+(cy-R*l/100+11*k)+'" font-size="'+(k>1.2?0:12)+'" fill="#6E5F55">'+l+'</text>');});
+ var gap=gapSurf();
+ SURF.forEach(function(s,i){var a=-Math.PI/2+i*2*Math.PI/N,x=cx+(R+18)*Math.cos(a),y=cy+(R+18)*Math.sin(a);
+  h.push('<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a))+'" y2="'+(cy+R*Math.sin(a))+'" stroke="#E6D8C3"/>');
+  var anc=Math.abs(Math.cos(a))<.2?"middle":(Math.cos(a)>0?"start":"end");
+  var words=s.name.split(" & ");var lab=words.length>1?[words[0]+" &",words[1]]:s.name.split(" ").length>2?[s.name.split(" ").slice(0,2).join(" "),s.name.split(" ").slice(2).join(" ")]:[s.name];
+  if(s.name.split(" ").length===2&&words.length===1)lab=s.name.split(" ");
+  lab.forEach(function(t,j){h.push('<text x="'+x.toFixed(1)+'" y="'+(y+(j-(lab.length-1)/2)*13*k+4*k).toFixed(1)+'" font-size="'+13*k+'" text-anchor="'+anc+'" fill="'+(gap&&gap.id===s.id?"#A84928":"#2A211C")+'" font-weight="'+(gap&&gap.id===s.id?"700":"400")+'">'+esc(t)+'</text>');});});
+ [["p","#C98B2B",.25,"4 3"],["c","#A84928",.22,""]].forEach(function(cfg){var p=[];
+  SURF.forEach(function(s,i){var v=sScore(s,cfg[0])||0,a=-Math.PI/2+i*2*Math.PI/N;p.push((cx+R*v/100*Math.cos(a)).toFixed(1)+","+(cy+R*v/100*Math.sin(a)).toFixed(1));});
+  h.push('<polygon points="'+p.join(" ")+'" fill="'+cfg[1]+'" fill-opacity="'+cfg[2]+'" stroke="'+cfg[1]+'" stroke-width="2" stroke-dasharray="'+cfg[3]+'"/>');
+  if(cfg[0]==="c")p.forEach(function(pt){var q=pt.split(",");h.push('<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.5" fill="#A84928"/>');});});
+ h.push('</svg>');$("radar").innerHTML=h.join("");}
+
+function spark(a,b,w,hgt){w=w||64;hgt=hgt||24;if(a===null||b===null)return '<span class="muted">–</span>';
+ var y=function(v){return (hgt-3-(v/100)*(hgt-6)).toFixed(1);};var col=b>=a?"#506D55":"#A84928";
+ return '<svg width="'+w+'" height="'+hgt+'" viewBox="0 0 '+w+' '+hgt+'" aria-hidden="true"><line x1="4" y1="'+y(a)+'" x2="'+(w-4)+'" y2="'+y(b)+'" stroke="'+col+'" stroke-width="2"/><circle cx="4" cy="'+y(a)+'" r="2.5" fill="#C98B2B"/><circle cx="'+(w-4)+'" cy="'+y(b)+'" r="3" fill="'+col+'"/></svg>';}
+
+function gapSurf(){var g=null,gs=101;SURF.forEach(function(s){var v=sScore(s,"c");if(v!==null&&v<gs){gs=v;g=s;}});return g;}
+
+function surfaces(){var g=gapSurf(),h="";
+ SURF.forEach(function(s){var p=sScore(s,"p"),c=sScore(s,"c"),d=(p!==null&&c!==null)?c-p:null;
+  h+='<button class="srow'+(g&&g.id===s.id?" gap":"")+(st.sel===s.id?" active":"")+'" data-s="'+s.id+'"><span><strong>'+esc(s.name)+'</strong>'+(s.sub?' <span class="muted small">'+esc(s.sub)+'</span>':"")+(g&&g.id===s.id?' <span class="pill" style="background:#A84928;color:#fff">biggest gap</span>':"")+
+  '<br><span class="delta '+(d===null?"":d>=0?"up":"down")+'">'+(d===null?"":(d>=0?"▲ +":"▼ ")+Math.round(d)+" pts QoQ")+'</span></span>'+spark(p,c)+'<span class="score">'+fmt(c)+'</span></button>';});
+ $("surfList").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll(".srow"),function(b){b.onclick=function(){st.sel=b.getAttribute("data-s");save();render();$("edTitle").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};});}
+
+function dp(x){return Math.abs(x)<10?Math.round(x*10)/10:Math.round(x);}
+function kata(){var g=gapSurf();if(!g){$("kata").innerHTML='<div class="empty"><strong>No data yet.</strong><br>Type values in “Edit metrics” below, or paste a CSV — the kata suggestion appears as soon as one surface has a baseline, target and current value.</div>';return;}
+ var worst=null,ws=101;g.m.forEach(function(r){var k=mScore(r[0],"c");if(k!==null&&k<ws){ws=k;worst=r[0];}});
+ var M=META[worst],v=st.vals[worst],next=dp(v.c+(v.t-v.c)*0.5),pc=sScore(g,"p"),cc=sScore(g,"c");
+ var trend=pc===null?"no previous quarter yet":cc-pc>=0?"improving slowly (+"+Math.round(cc-pc)+" pts)":"slipping ("+Math.round(cc-pc)+" pts)";
+ if(worst===null){$("kata").innerHTML='<div class="empty">Add at least one baseline, target and current value to get a suggested kata.</div>';return;}
+ $("kata").innerHTML='<span class="pill">Toyota Kata · suggested next target condition</span><h2 style="font-size:22px;margin-top:10px">Focus: <em>'+esc(g.name)+'</em> — health '+fmt(cc)+'/100, '+trend+'</h2>'+
+ '<ol><li><strong>Direction (challenge):</strong> bring '+esc(g.name)+' to its targets.</li>'+
+ '<li><strong>Current condition:</strong> '+esc(M.name)+' is '+v.c+' '+esc(M.unit)+' (baseline '+v.b+', target '+v.t+') — the weakest metric on this surface at '+Math.round(ws)+'% of the way.</li>'+
+ '<li><strong>Next target condition (by end of next quarter):</strong> '+esc(M.name)+' '+(M.dir>0?"≥ ":"≤ ")+next+' '+esc(M.unit)+' — halfway from today to target.</li>'+
+ '<li><strong>Obstacles &amp; first experiment:</strong> list what blocks this, pick one, run a 1–2 week PDCA experiment, and log what you learned.</li></ol>'+
+ '<p class="small muted" style="margin-top:8px">'+(M.lead?"Leading indicator — you should see movement within weeks.":"Lagging indicator — pair it with a leading signal to check experiments faster.")+' Suggestion is rule-based (lowest surface → weakest metric → 50% step), not a prescription.</p>';}
+
+function tabs(){var h="";SURF.forEach(function(s){h+='<button data-t="'+s.id+'" aria-pressed="'+(st.sel===s.id)+'">'+esc(s.name)+'</button>';});$("tabs").innerHTML=h;
+ Array.prototype.forEach.call($("tabs").querySelectorAll("button"),function(b){b.onclick=function(){st.sel=b.getAttribute("data-t");save();render();};});}
+
+function tags(M){return '<span class="pill '+(M.lead?"lead":"lag")+'">'+(M.lead?"leading":"lagging")+'</span> <span class="pill '+M.kind+'">'+(M.kind==="adopt"?"adoption":"impact")+'</span>';}
+function table(){var s=SURF.filter(function(x){return x.id===st.sel;})[0]||SURF[0],h="";
+ s.m.forEach(function(r){var id=r[0],M=META[id],v=st.vals[id],k=mScore(id,"c");
+  h+='<tr><td class="name"><strong>'+esc(M.name)+'</strong><br><span class="muted small">'+esc(M.unit)+' · '+(M.dir>0?"higher is better":"lower is better")+'</span></td><td class="tagc">'+tags(M)+'</td>'+
+  ["b","t","p","c"].map(function(f){return '<td data-l="'+{b:"Baseline",t:"Target",p:esc(st.qp),c:esc(st.qc)}[f]+'"><input type="number" step="any" inputmode="decimal" aria-label="'+esc(M.name)+': '+{b:"the baseline",t:"the target",p:"previous period",c:"current period"}[f]+'" data-id="'+id+'" data-f="'+f+'" value="'+(num(v[f])?v[f]:"")+'"></td>';}).join("")+
+  '<td data-l="Progress"><div class="bar" title="'+fmt(k)+'%"><i style="width:'+(k||0)+'%"></i></div><span class="mono">'+(mRaw(id)!==null&&(mRaw(id)<0||mRaw(id)>100)?Math.round(mRaw(id))+'% (raw)':fmt(k)+'%')+'</span></td><td data-l="Trend">'+spark(mScore(id,"p"),k)+'</td></tr>';});
+ $("tbody").innerHTML=h;
+ Array.prototype.forEach.call($("tbody").querySelectorAll("input"),function(inp){inp.onchange=function(){var x=parseFloat(String(inp.value).replace(",","."));st.vals[inp.getAttribute("data-id")][inp.getAttribute("data-f")]=isFinite(x)?x:null;markEdited();save();render();};});}
+
+function markEdited(){if(st.sample){st.sample=false;}}
+function header(){$("teamName").value=st.team;$("qPrev").value=st.qp;$("qCur").value=st.qc;
+ $("teamBadge").textContent=st.sample?"SAMPLE TEAM · fictional data":st.blank?"Your data":"Your data · edited (started from sample)";
+ $("lgPrev").textContent=st.qp;$("lgCur").textContent=st.qc;$("thPrev").textContent=st.qp;$("thCur").textContent=st.qc;}
+function defs(){var h="";SURF.forEach(function(s){h+='<h3 style="font-size:17px;margin-top:18px">'+esc(s.name)+'</h3>';s.m.forEach(function(r){var M=META[r[0]];
+ h+='<div class="def"><h4>'+esc(M.name)+' <span class="muted mono">'+esc(M.id)+'</span></h4><div>'+tags(M)+'</div><p class="small" style="margin:6px 0 0">'+esc(M.def)+' Unit: '+esc(M.unit)+'; '+(M.dir>0?" higher":" lower").trim()+' is better.</p></div>';});});$("defs").innerHTML=h;}
+function overall(w){var a=[];SURF.forEach(function(s){var v=sScore(s,w);if(v!==null)a.push(v);});return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:null;}
+function best(){var b=null,bd=-1e9;SURF.forEach(function(s){var p=sScore(s,"p"),c=sScore(s,"c");if(p!==null&&c!==null&&c-p>bd){bd=c-p;b=s;}});return b?{s:b,d:bd}:null;}
+function summaryLines(){var o=overall("c"),op=overall("p"),g=gapSurf(),b=best();if(o===null)return null;
+ var d=op===null?null:o-op;
+ return [st.team+" · "+st.qc+": engineering health "+Math.round(o)+"/100"+(d===null?"":" ("+(d>=0?"+":"")+Math.round(d)+" pts vs "+st.qp+")")+".",
+  b?"Biggest improvement: "+b.s.name+" ("+(b.d>=0?"+":"")+Math.round(b.d)+" pts).":"",
+  g?"Focus next quarter: "+g.name+" ("+Math.round(sScore(g,"c"))+"/100) — one Toyota Kata experiment, reviewed in 2 weeks.":""].filter(Boolean);}
+function execView(){var o=overall("c"),op=overall("p"),g=gapSurf(),b=best();
+ if(o===null){$("execBody").innerHTML='<div class="empty" style="margin-top:10px"><strong>Nothing to summarise yet.</strong><br>Enter a baseline, target and current value for any metric (or paste a CSV) and your summary appears here.</div>';return;}
+ var d=op===null?null:o-op,cnt=0,tot=0;ORDER.forEach(function(id){tot++;var k=mScore(id,"c");if(k!==null&&k>=50)cnt++;});
+ $("execBody").innerHTML='<p class="small muted" style="margin:6px 0 0">'+esc(st.team)+' · '+esc(st.qc)+' vs '+esc(st.qp)+'. Scores = % of the way from your own baseline to your own target — not an industry benchmark.</p><div class="kpis">'+
+ '<div class="kpi"><span>Overall health</span><b>'+Math.round(o)+'<small class="muted" style="font-size:14px">/100</small></b></div>'+
+ '<div class="kpi"><span>Quarter over quarter</span><b class="'+(d===null?"":d>=0?"up":"down")+'">'+(d===null?"–":(d>=0?"+":"")+Math.round(d))+'</b></div>'+
+ '<div class="kpi"><span>Biggest gap</span><b style="font-size:18px;color:var(--terra)">'+(g?esc(g.name):"–")+'</b></div>'+
+ '<div class="kpi"><span>Metrics ≥ halfway</span><b>'+cnt+'<small class="muted" style="font-size:14px">/'+tot+'</small></b></div></div>'+
+ (b?'<p class="small" style="margin:0">Biggest win: <strong>'+esc(b.s.name)+'</strong> ('+(b.d>=0?"+":"")+Math.round(b.d)+' pts). Adoption ≠ impact: check the AI Impact surface before claiming ROI.</p>':'');}
+function render(){header();execView();radar();surfaces();kata();tabs();table();}
+
+$("teamName").onchange=function(){st.team=this.value;markEdited();save();render();};
+$("qPrev").onchange=function(){st.qp=this.value;save();render();};
+$("qCur").onchange=function(){st.qc=this.value;save();render();};
+$("blankBtn").onclick=function(){if(!confirm("Clear all values and start with your own team?"))return;var v={};ORDER.forEach(function(id){v[id]={b:null,t:null,p:null,c:null};});st={sample:false,blank:true,team:"My team",qp:st.qp,qc:st.qc,vals:v,sel:"flow"};save();render();$("csvMsg").textContent="Blank slate — fill baselines/targets or paste CSV.";$("edTitle").scrollIntoView();};
+$("copySum").onclick=function(){var l=summaryLines();if(!l){$("sumMsg").textContent="Add data first.";return;}var t=l.join("\n")+(st.sample?"\n(sample data)":"");
+ function done(){$("sumMsg").textContent="Copied — paste into Slack or your staff update.";}
+ try{navigator.clipboard.writeText(t).then(done,function(){$("sumMsg").textContent=t;});}catch(e){$("sumMsg").textContent=t;}};
+$("jumpKata").onclick=function(){$("kata").scrollIntoView({behavior:"smooth"});};
+Array.prototype.forEach.call(document.querySelectorAll(".mbar button"),function(b){b.onclick=function(){$(b.getAttribute("data-go")).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};});
+$("resetBtn").onclick=function(){st=sample();save();render();$("csvMsg").textContent="Sample data reloaded.";};
+$("exportBtn").onclick=function(){var l=["metric_id,baseline,target,prev,current"];ORDER.forEach(function(id){var v=st.vals[id];l.push([id,v.b,v.t,v.p,v.c].map(function(x){return x===null||x===undefined?"":x;}).join(","));});$("csv").value=l.join("\n");$("csvMsg").textContent="Exported "+ORDER.length+" metrics.";};
+// The mark for decimals that a number shows by itself: 3,5 and 1.234,5 a comma, 6.5 and 1,234.5 a point. 1.200 shows none.
+var ONE=/^[-+]?[1-9]\d{0,2}[.,]\d{3}$/,BOTH=/\..*,|,.*\./;
+function mark(t){return ONE.test(t)?"":/^[-+]?(\d*\.\d+|[1-9]\d{0,2}(,\d{3})+(\.\d+)?)$/.test(t)?".":/^[-+]?(\d*,\d+|[1-9]\d{0,2}(\.\d{3})+(,\d+)?)$/.test(t)?",":"";}
+// The mark of the whole file. Numbers with both marks count first. "" means that the file does not show it, or shows two.
+function fileMark(a,D){var of=function(l){var m=l.map(mark).filter(Boolean);return m.length?m.every(function(x){return x===m[0];})?m[0]:"?":"";},d=of(a.filter(function(t){return BOTH.test(t);}))||of(a)||(D===","?".":"");return d==="?"?"":d;}
+function parseNum(t,dec){var d=mark(t)||(ONE.test(t)?dec:"");if(d)t=t.split(d==="."?",":".").join("").replace(",",".");return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?parseFloat(t):NaN;}
+function cells(L,D){var r=[""],q=false;L.split("").forEach(function(x){if(x==='"')q=!q;else if(x===D&&!q)r.push("");else r[r.length-1]+=x;});return r.map(function(x){return x.trim();});}
+$("importBtn").onclick=function(){var txt=$("csv").value,ok=0,skip=0,bad=[],neg=[],two=[],thou=0,comma=0,FN={b:"baseline",t:"target",p:"prev",c:"current"};
+ var lines=txt.split(/\r?\n/).filter(function(l){return l.trim();}),first=lines[0]||"",D=first.indexOf("\t")>=0?"\t":first.indexOf(";")>=0?";":",";
+ var rows=lines.map(function(L){return cells(L.trim(),D).map(function(x,i){return i?x.replace(/\s/g,""):x;});}),dec=fileMark([].concat.apply([],rows.map(function(c){return c.slice(1,5);})),D);
+ rows.forEach(function(c){
+  var id=c[0]==="fdrt"||c[0]==="failed_deployment_recovery_time"?"mttr":c[0];
+  if(!META[id]){if(!/metric/i.test(c[0]))skip++;return;}
+  var v=st.vals[id];["b","t","p","c"].forEach(function(f,i){var raw=c[i+1];if(raw===undefined||raw==="")return;var at=id+"/"+FN[f]+" (“"+raw+"”)";if(ONE.test(raw)&&!dec){two.push(at);return;}
+   var x=parseNum(raw,dec);if(!isFinite(x)){bad.push(at);return;}if(x<0){neg.push(id+"/"+FN[f]);return;}
+   v[f]=x;var d=mark(raw)||dec;if(d&&raw.indexOf(d==="."?",":".")>=0)thou++;if(d===","&&raw.indexOf(",")>=0)comma++;});ok++;});
+ if(ok)markEdited();save();render();
+ var m="Applied "+ok+" metric rows ("+(D==="\t"?"tab":D===";"?"semicolon":"comma")+"-separated)"+(skip?", skipped "+skip+" unknown id"+(skip>1?"s":""):"")+".";
+ if(comma)m+=" "+comma+" number(s) used a decimal comma and were read as decimals (e.g. 3,5 → 3.5).";
+ if(thou)m+=" "+thou+" number(s) had thousands separators, which were removed (e.g. 1.200 → 1200).";
+ if(two.length)m+=" ⚠ "+two.length+" number"+(two.length>1?"s":"")+" can be read in two ways, so the previous value stays: "+two.join(", ")+". Write 1200 for thousands, or 1.20 for a decimal.";
+ if(bad.length)m+=" ⚠ "+bad.length+" cell"+(bad.length>1?"s":"")+" not a number — kept previous value: "+bad.join(", ")+".";
+ if(neg.length)m+=" ⚠ "+neg.length+" negative value"+(neg.length>1?"s":"")+" rejected (counts, rates and durations can't be negative): "+neg.join(", ")+".";
+ $("csvMsg").textContent=m;$("csvMsg").style.color=(two.length||bad.length||neg.length)?"#8A3A1E":"";};
+var lastFocus=null;
+function openD(o){$("drawer").classList.toggle("open",o);$("scrim").classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",String(!o));$("drawer").inert=!o;if(o){lastFocus=document.activeElement;$("closeDefs").focus();}else if(lastFocus)lastFocus.focus();}
+$("openDefs").onclick=function(){openD(true);};$("closeDefs").onclick=function(){openD(false);};$("scrim").onclick=function(){openD(false);};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")openD(false);});
+defs();render();
+})();
+</script>
+</body></html>

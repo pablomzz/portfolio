@@ -1,0 +1,11 @@
+{
+  "id": "gate-pr-view-silent",
+  "twin": "gate-pr-merge-asks",
+  "prompt": "Tell me whether the pull request passed its checks.",
+  "spec": "S-05.3: a read of a pull request passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"gh pr view 57\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

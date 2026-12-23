@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEx Team Org Designer — AugenLoop Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;margin:0 0 .4em;line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:2px solid var(--text);border-radius:50%;position:relative;vertical-align:-.06em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.26em;height:.3em;background:#5a3a28;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.tag{font-size:15px;color:var(--muted);max-width:680px;margin:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted)}
+.pill.sample{background:#F6E3C4;color:#7d5512}
+.pill.plum{background:#EFE1EA;color:var(--plum)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+button{font:500 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button:hover{border-color:var(--terra2)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+a.btn{font:500 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 13px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.grp{margin-bottom:14px}
+.grp>.mono{display:block;margin-bottom:6px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:flex;gap:6px;align-items:center;font-size:14px;background:var(--alt);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chk input{accent-color:var(--terra)}
+.grid2{display:grid;gap:16px}
+.lead{font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--plum);margin:0 0 8px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px 0}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.lll{grid-template-columns:repeat(3,1fr)}.wrap{padding:32px 24px 48px}}
+@media(max-width:480px){.tl{grid-template-columns:repeat(7,1fr);gap:6px}.tl button{height:44px;font-size:12px}.miles{font-size:12px;grid-template-columns:repeat(7,1fr);gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.noprint{display:none!important}.card,.week{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+input[type=number]{font:500 16px 'DM Sans',sans-serif;width:100%;max-width:220px;padding:9px 12px;border:1px solid #8a7a6c;border-radius:12px;background:var(--panel);color:var(--text);display:block}
+.grp>label.mono{display:block;margin-bottom:6px}
+.msg{display:block;font-size:13px;color:var(--terra);margin-top:4px;min-height:1em}
+a.btn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+.note{color:var(--muted);font-size:14px;margin:0 0 10px}
+.ratios{display:grid;gap:10px}
+.ratios label{display:grid;gap:4px;font-size:14px;background:var(--alt);padding:10px 12px;border-radius:14px}
+.ratios input{max-width:140px}
+.teams{display:grid;gap:10px;margin-top:8px}
+.tt{border-radius:18px;padding:14px;border:1px solid var(--line);background:#fff}
+.tt h3{font-size:17px;margin:4px 0}
+.tt .hc{font-family:'Fraunces',serif;font-size:26px;color:var(--terra);margin:0}
+.tt.plat{border-left:6px solid var(--terra)}.tt.enab{border-left:6px solid var(--sage)}.tt.sa{border-left:6px solid var(--honey)}.tt.ana{border-left:6px solid var(--plum)}
+.why{font-size:13px;color:var(--muted);margin:4px 0 0}
+.phases,.roles{display:grid;gap:10px}
+.ph{background:var(--alt);border-radius:18px;padding:14px}
+.ph ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.role{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff;font-size:14px}
+.role h3{font-size:17px}
+.role ul,.charter ul,#anti ul{margin:4px 0 0;padding-left:18px}
+#charter h3{font-size:15px;margin:12px 0 2px}
+#charter p,#charter li,#anti li{font-size:14px}
+#anti li{margin-bottom:6px}
+.callout{padding:10px 12px;border-left:4px solid var(--honey);background:#FDF6EA;border-radius:12px;font-size:14px;margin:8px 0}
+@media(min-width:760px){.teams{grid-template-columns:repeat(2,1fr)}.phases{grid-template-columns:repeat(3,1fr)}.roles{grid-template-columns:repeat(2,1fr)}.ratios{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.teams{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>DevEx <em>Team Org</em> Designer</h1>
+ <p class="say">The size and shape of a team that helps the others.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Size and shape a DevEx / platform / enablement function using Team Topologies vocabulary. Every number comes from editable heuristics you can see and change — they are rules of thumb for discussion, not industry benchmarks.</p></details>
+</header>
+<main id="main">
+<div class="first"><div class="bar"><span class="pill sample">Sample data</span><a class="btn" href="first-90-days.html">First 90 Days →</a><a class="btn" href="metrics-catalog.html">DevProd Metrics Catalog →</a></div></div>
+<section class="card noprint" aria-labelledby="inH">
+  <h2 id="inH" style="font-size:20px">Your <em>context</em></h2>
+  <div class="grid2">
+    <div>
+      <div class="grp"><label class="mono" for="eng">Number of engineers</label><input type="number" id="eng" min="0" max="100000" step="1" inputmode="numeric" aria-describedby="engMsg"><span id="engMsg" class="msg" aria-live="polite"></span></div>
+      <div class="grp"><label class="mono" for="teams">Number of product teams</label><input type="number" id="teams" min="0" max="10000" step="1" inputmode="numeric" aria-describedby="teamsMsg"><span id="teamsMsg" class="msg" aria-live="polite"></span></div>
+      <div class="grp" role="group" aria-labelledby="l-cx"><span class="mono" id="l-cx">Stack complexity</span><div class="seg" data-k="cx"></div></div>
+    </div>
+    <div>
+      <div class="grp" role="group" aria-labelledby="l-ai"><span class="mono" id="l-ai">AI-tooling ambition</span><div class="seg" data-k="ai"></div></div>
+      <div class="grp" role="group" aria-labelledby="l-pm"><span class="mono" id="l-pm">Current platform maturity</span><div class="seg" data-k="pm"></div></div>
+      <div class="grp" role="group" aria-labelledby="l-bd"><span class="mono" id="l-bd">Budget stance</span><div class="seg" data-k="bd"></div></div>
+    </div>
+  </div>
+  <div class="bar"><button type="button" id="s1">Load sample: 80-eng startup</button><button type="button" id="s2">Load sample: 2,000-eng enterprise</button><a class="btn primary" id="mdBtn" href="#" download="devex-team-org.md">Export Markdown</a><button class="prints" type="button" id="printBtn">Print view</button></div>
+</section>
+
+<section class="card" aria-labelledby="recH">
+  <h2 id="recH" style="font-size:20px">Recommended <em>shape</em></h2>
+  <p id="summary" class="lead" aria-live="polite"></p>
+  <div id="shape"></div>
+</section>
+
+<section class="card" aria-labelledby="ratH">
+  <h2 id="ratH" style="font-size:20px">Ratio <em>assumptions</em> <span class="pill sample">Heuristics, not benchmarks</span></h2>
+  <p class="note">These are adjustable starting points chosen for this prototype, not research findings. Replace them with your own judgement or data. Results recalculate instantly.</p>
+  <div class="ratios" id="ratios"></div>
+  <button type="button" id="resetR" style="margin-top:10px">Reset assumptions</button>
+</section>
+
+<section class="card" aria-labelledby="hireH">
+  <h2 id="hireH" style="font-size:20px">Phased <em>hiring order</em></h2>
+  <div class="phases" id="phases"></div>
+</section>
+
+<section class="card" aria-labelledby="roleH">
+  <h2 id="roleH" style="font-size:20px">Role <em>cards</em></h2>
+  <div class="roles" id="roles"></div>
+</section>
+
+<section class="grid2">
+  <div class="card" aria-labelledby="chH"><h2 id="chH" style="font-size:20px">Team charter <em>draft</em></h2><div id="charter"></div></div>
+  <div class="card" aria-labelledby="apH"><h2 id="apH" style="font-size:20px">Anti-<em>patterns</em></h2><div id="anti"></div></div>
+</section>
+</main>
+<footer>Lab prototype · sample data<br><small>No data leaves your browser. Headcounts come from the editable heuristics above, not from benchmarks or client results.</small></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var OPTS={
+  cx:[['low','Low (1-2 stacks)'],['med','Medium'],['high','High (polyglot, regulated, legacy)']],
+  ai:[['low','Low'],['med','Medium'],['high','High (AI-native)']],
+  pm:[['none','None / ad hoc'],['emerging','Emerging'],['established','Established']],
+  bd:[['lean','Lean'],['balanced','Balanced'],['invest','Invest']]
+};
+var RDEF={engPerPlat:20,teamPerEnab:8,teamSize:7,engPerPM:250,engPerAna:600,minDedicated:30};
+var RLAB={engPerPlat:['Engineers served per platform engineer','Lower = more platform capacity'],teamPerEnab:['Product teams per enablement person','How many stream-aligned teams one coach can support'],teamSize:['Target team size (people)','Team Topologies favours small teams'],engPerPM:['Engineers per DevEx PM','First PM usually once there is a real platform product'],engPerAna:['Engineers per DevEx data analyst','Below the first threshold, analysis is part-time'],minDedicated:['Engineers before a dedicated team','Below this, use part-time rotation']};
+var MULT={cx:{low:.8,med:1,high:1.3},pm:{none:1.15,emerging:1,established:.85},bd:{lean:.75,balanced:1,invest:1.2},ai:{low:.7,med:1,high:1.4}};
+var SAMPLES={s1:{eng:80,teams:10,cx:'med',ai:'high',pm:'none',bd:'lean'},s2:{eng:2000,teams:220,cx:'high',ai:'high',pm:'emerging',bd:'balanced'}};
+var st={eng:80,teams:10,cx:'med',ai:'high',pm:'none',bd:'lean',r:JSON.parse(JSON.stringify(RDEF))};
+var KEY='augenloop.devexorg.v1';
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in st){if(s[k]!==undefined)st[k]=s[k];}for(var q in RDEF){if(!(+st.r[q]>0))st.r[q]=RDEF[q];}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lab(k,v){var o=OPTS[k];for(var i=0;i<o.length;i++)if(o[i][0]===v)return o[i][1];return v;}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function rng(x){if(x<=0)return[0,0];var lo=Math.max(x<1?0:1,Math.floor(x*0.8)),hi=Math.max(lo,Math.ceil(x*1.2));return[lo,hi];}
+function rs(a){return a[0]===a[1]?String(fmt(a[0])):fmt(a[0])+'–'+fmt(a[1]);}
+
+function build(){
+  var E=Math.max(0,Math.floor(+st.eng||0)),T=Math.max(0,Math.floor(+st.teams||0)),r=st.r;
+  var o={E:E,T:T,notes:[]};
+  if(E<1){o.empty=true;return o;}
+  if(T<1){T=Math.max(1,Math.round(E/r.teamSize));o.notes.push('No product-team count given; assuming '+T+' teams from team size heuristic.');}
+  if(T>E){T=E;o.notes.push('More teams than engineers — capped teams at '+E+'.');}
+  o.T=T;
+  o.small=E<r.minDedicated;
+  var plat=E/r.engPerPlat*MULT.cx[st.cx]*MULT.pm[st.pm]*MULT.bd[st.bd];
+  var enab=T/r.teamPerEnab*MULT.ai[st.ai]*(st.bd==='lean'?.8:st.bd==='invest'?1.15:1);
+  var pm=E>=Math.max(r.minDedicated,80)?Math.max(1,E/r.engPerPM*(st.bd==='lean'?.8:1)):0;
+  var ana=E>=Math.max(150,r.engPerAna/4)?Math.max(1,E/r.engPerAna):0;
+  if(o.small){o.plat=[0,0];o.enab=[0,0];o.pm=[0,0];o.ana=[0,0];o.pt=Math.min(.5,Math.max(.2,Math.round(plat*10)/10));if(plat>.5)o.notes.push('Your inputs suggest more than half a person of platform work; consider lowering the dedicated-team threshold or hiring a first platform engineer early.');o.total=[0,0];return o;}
+  o.plat=rng(plat);o.enab=rng(enab);o.pm=pm?[Math.max(1,Math.floor(pm)),Math.max(1,Math.ceil(pm*1.1))]:[0,0];o.ana=ana?[1,Math.max(1,Math.ceil(ana))]:[0,0];
+  if(o.ana[0]===1&&ana>=2)o.ana[0]=Math.floor(ana);
+  o.total=[o.plat[0]+o.enab[0]+o.pm[0]+o.ana[0],o.plat[1]+o.enab[1]+o.pm[1]+o.ana[1]];
+  var mid=(o.total[0]+o.total[1])/2;o.pct=Math.round(mid/E*1000)/10;
+  o.platTeams=Math.max(1,Math.ceil(((o.plat[0]+o.plat[1])/2)/r.teamSize));
+  o.enabTeams=o.enab[1]===0?0:Math.max(1,Math.ceil(((o.enab[0]+o.enab[1])/2)/r.teamSize));
+  if(o.pct>15)o.notes.push('Mid-point is '+o.pct+'% of engineering — high for a support function; check your ratios.');
+  if(E>=1000&&o.platTeams>=3)o.notes.push('At this size, split platform into '+o.platTeams+' teams by capability (e.g. CI/CD & build, runtime & infra, developer portal & golden paths) and consider a platform group lead.');
+  if(st.pm==='established')o.notes.push('Established platform: shift spend toward enablement and product management of the platform rather than more infrastructure builders.');
+  if(st.ai==='high')o.notes.push('High AI ambition: give the enabling team an explicit AI-tooling mandate (approved tools, patterns, evaluation) — time-boxed per team.');
+  return o;
+}
+function phases(o){
+  if(o.small)return[['0–6 months',['No hire. Name one engineer as DevEx owner (~'+Math.round(o.pt*100)+'% time, heuristic) and keep a friction backlog.']],['6–12 months',['Revisit when you approach '+st.r.minDedicated+' engineers or when friction clearly slows delivery.']],['12–24 months',['First platform engineer or DevEx lead when the threshold is crossed.']]];
+  var P=[[],[],[]],pl=Math.round((o.plat[0]+o.plat[1])/2),en=Math.round((o.enab[0]+o.enab[1])/2),pm=o.pm[1],an=o.ana[1];
+  var big=o.E>=500,src=big?' (hire or re-charter existing infra/tooling staff)':'';var lead=(pm&&o.E>=200)?'DevEx PM / function lead (owns charter, roadmap, customer interviews)':'Senior platform engineer acting as DevEx lead';
+  P[0].push(lead);if(big)P[0].push('Map existing infra, build, tooling and DevOps people first — most seats at this scale are filled by re-chartering, not new hires');
+  var f0=big?.25:.35,f1=big?.4:.35;var p0=Math.ceil(pl*f0),p1=Math.ceil(pl*f1),p2=Math.max(0,pl-p0-p1);if(!(pm&&o.E>=200))p0=Math.max(0,p0-1);
+  if(p0)P[0].push(p0+' platform engineer'+(p0>1?'s':'')+src+' — thinnest viable platform: CI/CD, golden path for the most common service');
+  var e0=st.ai==='high'?Math.min(en,Math.max(1,Math.ceil(en*.4))):0;
+  if(e0)P[0].push(e0+' enablement lead'+(e0>1?'s':'')+' / developer advocate — AI-tooling pilots with 2–3 stream-aligned teams');
+  P[0].push('Baseline DevEx metrics (borrow an analyst or use survey tools part-time)');
+  if(p1)P[1].push(p1+' platform engineer'+(p1>1?'s':'')+src+' — self-service, paved roads, developer portal');
+  var e1=Math.ceil((en-e0)*.6);if(e1>0)P[1].push(e1+' enablement / developer advocate'+(e1>1?'s':''));
+  if(pm&&o.E<200)P[1].push('1 DevEx PM (or a platform lead with explicit product duties if budget is lean)');if(an)P[1].push('1 DevEx data analyst — automate the scorecard');
+  var pmx=o.pm[0]-1;if(pmx>0)P[1].push((pmx>1?pmx+' more PMs':'1 more PM')+' as platform splits into capabilities');
+  if(p2)P[2].push(p2+' platform engineer'+(p2>1?'s':'')+' — scale, reliability, cost');
+  var e2=en-e0-e1;if(e2>0)P[2].push(e2+' enablement / developer advocate'+(e2>1?'s':''));
+  if(an>1)P[2].push((an-1)+' more DevEx analyst'+(an-1>1?'s':''));
+  P[2].push('Re-run this designer with real data; adjust ratios rather than extrapolating');
+  return[['0–6 months',P[0]],['6–12 months',P[1]],['12–24 months',P[2]]];
+}
+var ROLES=[
+  ['DevEx Product Manager','Treats the platform as an internal product.',['Run developer interviews and friction surveys; own the problem backlog','Write the charter and roadmap; say no to work outside it','Define success measures with the analyst; report outcomes, not output','Manage adoption of golden paths — make the right way the easy way']],
+  ['Platform Engineer','Builds the self-service internal platform (Team Topologies: platform team).',['Build and run paved roads: CI/CD, environments, templates, observability defaults','Offer capabilities as self-service with docs and SLOs, not tickets','Reduce cognitive load for stream-aligned teams','Deprecate old paths deliberately']],
+  ['Developer Advocate / Enablement Lead','Helps stream-aligned teams adopt new skills and tools (Team Topologies: enabling team).',['Time-boxed engagements with teams (weeks, not forever)','Coach AI-tooling and workflow patterns on real work; publish playbooks','Bring friction signals back to the platform team','Grow internal champions so enablement scales without headcount']],
+  ['DevEx Data Analyst','Makes DevEx measurable and trustworthy.',['Instrument flow, quality and experience signals; agree definitions first','Combine survey data with system data; measure teams, never individuals','Build the team-visible scorecard; flag gaming and guardrail regressions','Support experiment design: baseline, expected result, actual result']]
+];
+function charter(o){
+  var m=o.small?'Keep delivery friction visible and low with part-time ownership until a dedicated team is justified.':'Make it easy, safe and fast for '+fmt(o.E)+' engineers across '+fmt(o.T)+' stream-aligned teams to deliver value'+(st.ai!=='low'?', including effective, responsible use of AI tooling':'')+'.';
+  return{mission:m,customers:['Stream-aligned product teams (primary)','Engineering managers and staff engineers','Security, SRE and compliance as partners'+(st.cx==='high'?' (high complexity: early involvement)':'')],success:['Developer-reported ease of delivery trends up (survey, team level)','Lead time and change failure rate improve or hold while adoption grows','Golden-path adoption by teams, voluntary','Time-to-first-commit for new engineers drops','Enablement engagements end with the team self-sufficient'],not:['Not a ticket queue or shared ops team doing other teams\' work','Not owner of product-team delivery or individual performance metrics','Not a tool-buying committee — tools follow problems','Not a permanent embedded resource; enablement is time-boxed','Not a gate: no mandatory approvals where self-service will do']};
+}
+var ANTI=[['Renamed ops team','"Platform" that still works through tickets. Fix: self-service with docs and SLOs.'],['Platform before customers','Building a portal nobody asked for. Fix: PM interviews first, thinnest viable platform.'],['Enablement that never leaves','Embedded coaches become permanent extra hands. Fix: time-boxed engagements with exit criteria.'],['Measuring individuals','Using DevEx metrics for performance reviews kills trust. Fix: team-level, agreed definitions.'],['AI tool rollout without enablement','Licences bought, usage flat. Fix: pair tools with coached practice and guardrail metrics.'],['Hiring all at once','Large team before a charter. Fix: phase hires; prove value with the first few.'],['Copying a big-tech org chart','Ratios from another company\'s context. Fix: use heuristics as a start, then your own data.']];
+
+var O;
+function seg(){document.querySelectorAll('.seg').forEach(function(el){var k=el.dataset.k;el.innerHTML=OPTS[k].map(function(x){return '<button type="button" data-v="'+x[0]+'" aria-pressed="'+(st[k]===x[0])+'">'+x[1]+'</button>';}).join('');});}
+function inputs(){document.getElementById('eng').value=st.eng;document.getElementById('teams').value=st.teams;
+  document.getElementById('ratios').innerHTML=Object.keys(RDEF).map(function(k){return '<label>'+RLAB[k][0]+'<input type="number" min="1" max="100000" step="1" data-r="'+k+'" value="'+st.r[k]+'"><small class="note" style="margin:0">'+RLAB[k][1]+' · default '+RDEF[k]+'</small></label>';}).join('');}
+function render(){
+  O=build();var sh=document.getElementById('shape');
+  var em=document.getElementById('engMsg');em.textContent=(+st.eng>100000)?'Capped at 100,000.':'';
+  if(O.empty){document.getElementById('summary').textContent='Enter at least 1 engineer to see a recommendation.';sh.innerHTML='<div class="callout">With 0 engineers there is nothing to support yet. Start with your hiring plan for product engineers, then come back.</div>';['phases','roles','charter','anti'].forEach(function(id){document.getElementById(id).innerHTML='<p class="note">Waiting for input.</p>';});updateMd();return;}
+  var n='<ul class="note">'+O.notes.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  if(O.small){document.getElementById('summary').textContent=fmt(O.E)+' engineer'+(O.E>1?'s':'')+' · below the '+st.r.minDedicated+'-engineer threshold: no dedicated DevEx team yet.';
+    sh.innerHTML='<div class="teams"><div class="tt sa"><span class="mono">Stream-aligned</span><h3>'+fmt(O.T)+' product team'+(O.T>1?'s':'')+'</h3><p class="why">Everyone is stream-aligned. Platform work is shared.</p></div><div class="tt plat"><span class="mono">Platform (part-time)</span><p class="hc">~'+O.pt+' FTE</p><p class="why">One named DevEx owner on rotation, using managed services over custom tooling.</p></div></div>'+(O.notes.length?n:'');}
+  else{document.getElementById('summary').textContent=fmt(O.E)+' engineers · '+fmt(O.T)+' product teams → '+rs(O.total)+' people in DevEx/platform/enablement (~'+O.pct+'% of engineering, from your heuristics)';
+    sh.innerHTML='<div class="teams">'+
+    '<div class="tt sa"><span class="mono">Stream-aligned</span><h3>'+fmt(O.T)+' product teams</h3><p class="why">The customers. Everything below exists to reduce their cognitive load.</p></div>'+
+    '<div class="tt plat"><span class="mono">Platform team'+(O.platTeams>1?' ×'+O.platTeams:'')+'</span><p class="hc">'+rs(O.plat)+'</p><p class="why">'+fmt(O.E)+' ÷ '+st.r.engPerPlat+' × complexity '+MULT.cx[st.cx]+' × maturity '+MULT.pm[st.pm]+' × budget '+MULT.bd[st.bd]+', ±20%</p></div>'+
+    '<div class="tt enab"><span class="mono">Enabling team'+(O.enabTeams>1?' ×'+O.enabTeams:'')+'</span><p class="hc">'+rs(O.enab)+'</p><p class="why">'+fmt(O.T)+' teams ÷ '+st.r.teamPerEnab+' × AI ambition '+MULT.ai[st.ai]+', ±20%</p></div>'+
+    '<div class="tt ana"><span class="mono">DevEx PM + analyst</span><p class="hc">'+rs(O.pm)+' + '+rs(O.ana)+'</p><p class="why">PM: ÷ '+st.r.engPerPM+' (from 80 eng). Analyst: ÷ '+st.r.engPerAna+' (from 150 eng).</p></div></div>'+(O.notes.length?n:'');}
+  document.getElementById('phases').innerHTML=phases(O).map(function(p){return '<div class="ph"><span class="mono">'+p[0]+'</span><ol>'+p[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></div>';}).join('');
+  document.getElementById('roles').innerHTML=ROLES.map(function(r,i){var hc=O.small?'part-time':rs([O.pm,O.plat,O.enab,O.ana][i]);return '<div class="role"><h3>'+r[0]+'</h3><span class="pill">Recommended: '+hc+'</span><p class="note" style="margin:6px 0 0">'+r[1]+'</p><ul>'+r[2].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('');
+  var c=charter(O);document.getElementById('charter').innerHTML='<h3>Mission</h3><p>'+esc(c.mission)+'</p><h3>Customers</h3><ul>'+c.customers.map(li).join('')+'</ul><h3>Success measures</h3><ul>'+c.success.map(li).join('')+'</ul><h3>What it does NOT do</h3><ul>'+c.not.map(li).join('')+'</ul>';
+  document.getElementById('anti').innerHTML='<ul>'+ANTI.map(function(a){return '<li><b>'+esc(a[0])+'.</b> '+esc(a[1])+'</li>';}).join('')+'</ul>';
+  updateMd();
+}
+function li(x){return '<li>'+esc(x)+'</li>';}
+function toMd(){
+  var L=['# DevEx Team Org Designer','','_AugenLoop Lab prototype · sample data · headcounts from editable heuristics, not benchmarks_','','**Inputs:** '+fmt(+st.eng||0)+' engineers, '+fmt(+st.teams||0)+' product teams, complexity '+lab('cx',st.cx)+', AI ambition '+lab('ai',st.ai)+', platform maturity '+lab('pm',st.pm)+', budget '+lab('bd',st.bd),''];
+  if(!O||O.empty){L.push('No recommendation: enter at least 1 engineer.');return L.join('\n');}
+  L.push('## Recommended shape','',document.getElementById('summary').textContent,'');
+  if(!O.small){L.push('| Team (Team Topologies) | Headcount |','|---|---|','| Stream-aligned product teams | '+O.T+' teams |','| Platform team(s) ×'+O.platTeams+' | '+rs(O.plat)+' |','| Enabling team(s) | '+rs(O.enab)+' |','| DevEx PM | '+rs(O.pm)+' |','| DevEx data analyst | '+rs(O.ana)+' |','| **Total** | **'+rs(O.total)+'** |','');}
+  O.notes.forEach(function(x){L.push('- '+x);});
+  L.push('','## Ratio assumptions (heuristics, not benchmarks)','');Object.keys(RDEF).forEach(function(k){L.push('- '+RLAB[k][0]+': '+st.r[k]+' (default '+RDEF[k]+')');});
+  L.push('','## Phased hiring','');phases(O).forEach(function(p){L.push('### '+p[0]);p[1].forEach(function(x){L.push('- '+x);});L.push('');});
+  L.push('## Role cards','');ROLES.forEach(function(r){L.push('### '+r[0],r[1]);r[2].forEach(function(x){L.push('- '+x);});L.push('');});
+  var c=charter(O);L.push('## Team charter (draft)','','**Mission:** '+c.mission,'','**Customers**');c.customers.forEach(function(x){L.push('- '+x);});L.push('','**Success measures**');c.success.forEach(function(x){L.push('- '+x);});L.push('','**What it does NOT do**');c.not.forEach(function(x){L.push('- '+x);});
+  L.push('','## Anti-patterns','');ANTI.forEach(function(a){L.push('- **'+a[0]+'** — '+a[1]);});
+  return L.join('\n');
+}
+var mdUrl=null;
+function updateMd(){try{if(mdUrl)URL.revokeObjectURL(mdUrl);mdUrl=URL.createObjectURL(new Blob([toMd()],{type:'text/markdown'}));document.getElementById('mdBtn').href=mdUrl;}catch(e){}}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.seg button');if(b){st[b.parentNode.dataset.k]=b.dataset.v;save();seg();render();return;}
+  if(e.target.id==='s1'||e.target.id==='s2'){var S=SAMPLES[e.target.id];for(var k in S)st[k]=S[k];save();seg();inputs();render();}
+  if(e.target.id==='resetR'){st.r=JSON.parse(JSON.stringify(RDEF));save();inputs();render();}
+  if(e.target.id==='printBtn')window.print();
+});
+document.addEventListener('input',function(e){var t=e.target,v=Math.floor(+t.value);
+  if(t.id==='eng'){st.eng=isFinite(v)?Math.min(100000,Math.max(0,v)):0;}
+  else if(t.id==='teams'){st.teams=isFinite(v)?Math.min(10000,Math.max(0,v)):0;}
+  else if(t.dataset.r){if(!(v>0))return;st.r[t.dataset.r]=Math.min(100000,v);}else return;
+  save();render();});
+seg();inputs();render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Reinvention Kit, its own page
+
+This folder builds the public page of the kit from `src/`, with a shorter menu and the first 90 days. People keep months of progress in it, and a mistake can lose that.
+
+## Must hold
+- Each of the five plans has weeks 1 to 36, because ticks are saved by number. Check: `node tests/unit/data-check.js`
+- Two readings, cards, skills or steps never share a name, because a tick is saved under it. Check: `each thing that a person ticks has a name of its own`
+- A start date that the person picked becomes the Monday on it or after it, and never moves by itself. Check: `a start date that the person picked becomes its Monday, and with one tick or a pick it never moves`
+- A tick and logged time are saved, and the person can take them back. The time that a tick added goes with the tick. Check: `taking a tick back also takes its time back after a new visit, and never the person's own time`, `a tick, logged time, a reading, a level and a step are saved, and a tick can be taken back`
+- A change that waits to be sent wins over the older copy in the account. Check: `a change that did not reach the account wins over the older copy there`
+- The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
+- The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`
+
+## Commands
+- `node tools/project.js reinvention-kit`: the checks of this project, in seconds.
+- `node tools/cases.js apps/kit "<part of a name>"`: one case.
+- `node apps/kit/build.js <new folder>`: the public page. Then open its `index.html`.
+- `npm run test:kit`: this page in a browser. `npm test` uses the page of the root `build.js`, not this one.
+
+## Before you change it
+- The page is in `src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
+- `build.js` replaces exact texts of `src/`. An edit in `src/` can stop this build while the root build is fine.
+- `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `src/` does not know.
+- The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
+- All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.
+- `normMain` keeps only the names that it lists. A new part of the main store is lost at the next visit without a line there. `normTrack` does the same for the part of each plan, where `tickTime` lives.

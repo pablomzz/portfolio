@@ -1,0 +1,29 @@
+{
+ "page": "https://claude.ai/artifact/Mt9aw2yhbQBU1xAMvKUhJB",
+ "version": "1795207637-dae8",
+ "read": "2026-12-23",
+ "sha256": "cf43b1e5db003984c8a23c3c2d0ffb2ee657c49ce13eb85b90e89e752a633775",
+ "tools": {
+  "adoption-index": {"version": "1795144147-596d", "sha256": "333d70c0f7259418ada0fa471763e9a37be5f0ecda5cbd2033562bb4dd861fb7"},
+  "baseline-diff": {"version": "1798050416-a66a", "sha256": "9142e863040c0703959713e3b29f9a9b8a0a7d7b6c640cf08dea05cddbe89b60"},
+  "budget-case": {"version": "1798050417-7c7e", "sha256": "fe34d16be5ac31b0c09c754d00954e173feea71d511a8b6a26e1cbacffad42b7"},
+  "current-condition": {"version": "1795144099-f477", "sha256": "808aa62e2534c72f3834942b42e4c870598596ce21b9a20b258862d1c1484a14"},
+  "devex-radar": {"version": "1798050418-e0d7", "sha256": "1bc72363d3cdb106563fb6be4f6287d1eb8160784aa7da1ec269cadfab554fb9"},
+  "dot-vote": {"version": "1795144169-b8ec", "sha256": "049487fde19752d1cbec1ceac43e6e17ec0899b41abb5e2a242c76f585f46ffb"},
+  "first-90-days": {"version": "1795144170-ed7e", "sha256": "0792d5ec5e6035f06ce01721294da9318597f8e0b1c54ac2d756c984e2c50c8d"},
+  "focus-ledger": {"version": "1795144098-3420", "sha256": "956d45fff2b6288f009e2094a64b6efeb65322341b40513df614460710f68742"},
+  "friction-hunter": {"version": "1798050419-da0d", "sha256": "c9f7ff36aeb45fb73df1498b78352e2e217bce919731381bfd8a6b6dec408351"},
+  "future-retro": {"version": "1795144161-55b1", "sha256": "bfe8751ee9d43ad0fbf6263cdb16ffb4c3571de962c5702ad2eb1e7bf5b287ab"},
+  "guardrail-auditor": {"version": "1795144151-f3d5", "sha256": "e5c4c04f92cfe6f8b01a6542c9cc8ae5e85209a23c98399775106efeeb2df1bf"},
+  "jargon-decoder": {"version": "1795144097-b5e6", "sha256": "c2085be8fbe9ead087a18f90dba4db246bb605cfddc5b94a4fb6376f1a907a6c"},
+  "kata-board": {"version": "1795144168-9b04", "sha256": "0e480577bd21eb72bdd50e6b0413a76fe23bb477daebd3bd53f68ad640455c7f"},
+  "kata-copilot": {"version": "1795207639-5642", "sha256": "d113d3886f431b79b82f53d784a7dbd05d867ab1ddff84ffade8f3a88356d10e"},
+  "method": {"version": "1795207636-d7b9", "sha256": "c24cb96bf2f4ccc70da64824344c5c1876cba0ded6f3b5a53143eb4846ed090b"},
+  "metrics-catalog": {"version": "1795144166-966e", "sha256": "2eb9ef5e51c113b509746e1726266b5146113c1097a2b3f226fe09eea5a4b36d"},
+  "one-pager": {"version": "1795144150-7356", "sha256": "18c7c438dfa556e53c17a35224a3ea8506a4423e18b304abf5b1c91690bc97b9"},
+  "roi-readout": {"version": "1795144148-a8b4", "sha256": "7d691dc1c45121412d5d331a4b8f36b657b057eeee3a7ada765936915f444f2b"},
+  "skilling-planner": {"version": "1795144167-0021", "sha256": "312d088a6d5436294b97aba56739fadfe1972d35de709fe164c33fbcf3a913aa"},
+  "target-condition": {"version": "1798050420-a47b", "sha256": "98a0fb9a3652d5703d210a445f76dbe0cdd2ec35c629ba29656efbb6479edeec"},
+  "team-designer": {"version": "1795144099-ddd5", "sha256": "6812863bad1a296dc440452104fb4b630990c52f13fe68b70bde9aedea92c164"}
+ }
+}

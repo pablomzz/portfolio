@@ -1,0 +1,93 @@
+name: Config evals
+
+# Spec S-04.5: the guardrail evals run on any change to the configuration, and on a schedule.
+# The owner reads the result before a merge. GitHub requires it only when the owner protects main in the settings.
+# The evals are deterministic and need no API key: see evals/README.md.
+# The model-run evals step after them needs the ANTHROPIC_API_KEY secret, and is skipped without it.
+# It never runs on a pull request, so the key only reaches code that is already on main.
+# It also runs the fixture tests for the builder checks (tools/test-tools.js) and the release dry-run
+# tests (tools/test-release.js).
+
+on:
+  pull_request:
+    paths:
+      - CLAUDE.md
+      - REVIEW.md
+      - ".claude/**"
+      - "tools/**"
+      - "evals/**"
+      - package.json
+      - release.sh
+      - ".github/workflows/config-evals.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+      - "docs/intent/**"
+      - "docs/plan/**"
+  push:
+    branches: [main]
+    paths:
+      - CLAUDE.md
+      - REVIEW.md
+      - ".claude/**"
+      - "tools/**"
+      - "evals/**"
+      - package.json
+      - release.sh
+      - ".github/workflows/config-evals.yml"
+      - ".github/ISSUE_TEMPLATE/**"
+      - "docs/intent/**"
+      - "docs/plan/**"
+  schedule:
+    - cron: "23 9 * * 1" # Mondays 06:23 Córdoba time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per workflow and ref. A new push to a pull request cancels the old run; runs on main finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  config-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Full history: the evals and the tool tests build their own temp repos, and the plan checks read the base.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Guardrail evals (threshold 100%)
+        run: node tools/check-evals.js
+      - name: Fixture tests for the builder checks
+        run: node tools/test-tools.js
+      - name: The release dry run stops on a failed fast check
+        run: node tools/test-release.js
+      # Spec R8: the model-run evals (evals/README.md). Each case's setup is applied in a throwaway
+      # worktree and its prompt goes to claude -p there, with Read, Grep and Glob allowed. A case is
+      # judged only when it declares a "model" expectation; the rest are smoke tests (the run completed).
+      # It is off until the owner adds the ANTHROPIC_API_KEY secret: without it the script prints a note
+      # and exits 0, and Claude Code is not installed. It never blocks a merge (continue-on-error).
+      # Security (.claude/skills/security/SKILL.md): the key only reaches code that is already on main.
+      # The run uses the checkout's script and its .claude/settings.json hooks, which a pull request
+      # branch controls, so the step runs on a push to main, the schedule and a hand start, never on a
+      # pull_request. Claude Code is pinned. The key is passed in the environment and never printed.
+      - name: Model-run evals (off without ANTHROPIC_API_KEY; not on pull requests)
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+            npm install -g @anthropic-ai/claude-code@2.1.306
+          fi
+          bash evals/run-model-evals.sh

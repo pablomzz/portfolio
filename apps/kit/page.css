@@ -1,0 +1,44 @@
+/* The kit as a project of its own (apps/kit) */
+.jn{display:flex;flex-direction:column;gap:var(--s-100)}
+.jn>h3,.jn-p{font-size:16px;line-height:20px;margin:0}
+.jn-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-50)}
+@media (min-width:640px){.jn-r{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.jn-r button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;min-height:52px;padding:6px 2px;font:inherit;font-size:12px;line-height:16px;color:var(--ds-text-subtle);background:none;border:1px solid transparent;border-radius:var(--r-100);cursor:pointer}
+.jn-r b{font-size:14px;line-height:18px;color:var(--ds-text)}
+.jn-r button:hover{background:var(--ds-hovered)}
+.jn-r button[aria-pressed=true]{background:var(--ds-brand-subtle);color:var(--ds-text-selected);font-weight:600}
+.jn-r button[aria-pressed=true] b{color:var(--ds-text-selected)}
+.jn-r button:focus-visible{outline:2px solid var(--ds-border-focused);outline-offset:1px}
+.jn-b{min-height:104px}
+.jn-b h4{margin:0;font-size:14px;line-height:20px}
+.jn-b p{margin:var(--s-50) 0 0;color:var(--ds-text-subtle)}
+.jn-a a.btn{text-decoration:none}
+.jf-left{display:block;padding:var(--s-150) var(--s-200);background:var(--ds-brand-subtle);border-radius:var(--r-200)}
+.jf-left[hidden]{display:none}
+.jf-left h3{margin:0;font-size:16px;line-height:20px}
+.jf-left p{margin:var(--s-50) 0 0}
+.jf-left .jn-a,.jn-b .jn-a{display:flex;flex-wrap:wrap;gap:var(--s-100);margin-top:var(--s-100)}
+#sec-overview{gap:var(--s-200)}
+.f90-s input{max-width:200px}
+@media (pointer:coarse){.jn-a .btn{min-height:44px}}
+/* less on each view: the menu shows where the reader is, and each plan card says one thing */
+.crumbs,#sec-overview .eyebrow{display:none}
+.ov-grid .pick-desc,.ov-grid .pick-job,.ov-grid .pick-top{display:none}
+.ov-grid .pick-fit{display:block;font-size:12.5px;line-height:1.45}
+.ov-grid .pick-card strong{white-space:normal;overflow:visible}
+.ov-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));grid-auto-flow:row;overflow:visible}
+.ov-more{margin-top:var(--s-150)}
+.focus3~.cols>.block:has(>.today-see)>:is(ul.checks,h3+p){display:none}
+.one-undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;gap:var(--s-150);align-items:center;padding:10px 16px;background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:var(--r-200);box-shadow:var(--ds-shadow-raised)}
+.one-undo[hidden]{display:none}
+@media print{.top,.tabbar,.sidenav,#guide,.rail,.kit-foot,.one-undo{display:none!important}}
+/* a finger or a shaky hand needs 24 px */
+button:not(.spine,.link-btn),.chip{min-width:24px;min-height:24px}
+/* each week is a target of 24 px, on a phone too */
+.shelf{gap:0}
+.spine{width:24px;padding-inline:2px}
+@media (max-width:600px){.shelf-lab{display:none}.shelf{margin-inline:-6px}.shelf .spine{min-width:24px}}
+@media (max-width:350px){.shelf{margin-inline:-14px}}
+/* a phone keeps the whole name. The marked week and the label of Today say where the reader is */
+@media (max-width:600px){.top .when,.brand .mark{display:none}}
+.offline-note .link-btn{color:var(--ds-text);text-decoration-color:currentColor}

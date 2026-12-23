@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI ROI Readout Builder · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
+--fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.55;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 8px}
+.logo{display:inline-flex;align-items:baseline;font-family:var(--fd);font-weight:600;letter-spacing:-.02em;font-size:1.3rem;line-height:1;text-decoration:none;color:var(--text)}
+.logo .lp{color:var(--tc);font-style:italic}
+.eye{display:inline-block;width:.74em;height:.56em;margin:0 .02em;position:relative;border:.08em solid var(--text);border-radius:50%;overflow:hidden;background:#fff}
+.pupil{position:absolute;width:.32em;height:.32em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8a5a3c,#3b2418 70%);left:50%;top:50%;transform:translate(-50%,-50%)}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(2rem,7vw,3.1rem);line-height:1.08;margin:18px 0 8px;letter-spacing:-.02em}
+h1 em,h2 em{color:var(--tc);font-weight:500}
+h2{font-family:var(--fd);font-weight:600;font-size:1.4rem;margin-bottom:10px}
+h3{font-family:var(--fd);font-weight:600;font-size:1.08rem;margin:4px 0 8px}
+.lead{color:var(--muted);max-width:660px}
+.pill{display:inline-block;font-family:var(--fb);font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--muted);border:1px solid var(--line)}
+.pill.sample{background:var(--honey);color:#2A211C;border-color:#885E1D}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin:18px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{font:500 .92rem var(--fb);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--tc);border-color:var(--tc);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tc2);outline-offset:2px}
+table.in{width:100%;border-collapse:collapse;font-size:.9rem}
+table.in th{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:4px}
+table.in td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}
+table.in td:first-child{width:38%}
+table.in input,table.in select{width:100%;font:inherit;font-size:.88rem;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.grp{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tc);padding-top:14px!important}
+@media(max-width:600px){table.in td:first-child{width:auto}table.in input,table.in select{padding:6px 4px;font-size:.8rem;min-width:52px}table.in td{padding:3px 2px}.card{padding:16px 12px}}
+.unit{color:var(--muted);font-size:.78rem}
+.grid2{display:grid;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+/* readout */
+#readout{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:var(--sh);padding:24px;margin:18px 0}
+.ro-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--text);padding-bottom:8px;margin-bottom:12px}
+.ro-head h2{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.kpi{background:var(--alt);border-radius:16px;padding:10px 12px}
+.kpi b{display:block;font-family:var(--fd);font-size:1.35rem;font-weight:600}
+.kpi span{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cols{display:grid;gap:14px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.sec{overflow-x:auto;min-width:0;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sec.adopt{border-left:6px solid var(--plum)}
+.sec.impact{border-left:6px solid var(--sage)}
+table.d{width:100%;border-collapse:collapse;font-size:.84rem}
+table.d th{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:3px 4px}
+table.d td{padding:4px;border-top:1px solid var(--line)}
+.good{color:var(--sage);font-weight:700}.bad{color:var(--tc);font-weight:700}.flat{color:var(--muted)}
+.conf{font-family:var(--fb);font-size:.75rem;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.conf.High{background:var(--sage)}.conf.Medium{background:var(--honey);color:#2A211C}.conf.Low{background:var(--tc)}
+.range{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.range div{border-radius:14px;padding:8px 10px;text-align:center;background:var(--alt)}
+.range div.mid{background:var(--sage);color:#fff}
+.range b{display:block;font-family:var(--fd);font-size:1.2rem}
+.range small{font-family:var(--fb);font-size:.75rem;text-transform:uppercase}
+.formula{font-family:var(--fb);font-size:.75rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:6px;white-space:pre-wrap}
+ul.tight{padding-left:18px;font-size:.86rem}ul.tight li{margin:3px 0}
+ol.exp{padding-left:18px;font-size:.86rem}ol.exp li{margin:5px 0}
+.note{font-size:.78rem;color:var(--muted)}
+.warn{background:#FCEBD9;border:1px solid #D9A67A;border-radius:12px;padding:8px 12px;font-size:.84rem;margin-top:10px}
+.chip{display:inline-block;font-family:var(--fb);font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--tc);color:#fff;margin:4px 0}
+.gross{color:var(--muted)}
+.netline{font-family:var(--fb);font-size:.8rem;margin:6px 0}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.86rem;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-size:12px}
+  .noprint,header,footer{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #readout{box-shadow:none;border:none;padding:0;margin:0}
+  .cols{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .sec{break-inside:avoid;padding:7px 9px}
+  .formula{font-size:12px;padding:5px}
+  h2{font-size:15px}h3{font-size:12px;margin:2px 0 4px}
+  table.d{font-size:12px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>AI ROI <em>Readout</em> Builder</h1>
+ <p class="say">What AI gave back, with the doubts in view.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Turn before/after numbers into an honest one-page executive readout: adoption kept separate from impact, a discounted value range with formulas shown, and a confidence level on every claim.</p></details>
+</header>
+<main id="main">
+
+<section class="card noprint" aria-labelledby="inh">
+  <h2 id="inh">1 · Your numbers <span id="sampleTag" class="pill sample" hidden>sample data loaded</span></h2>
+  <p class="note">Enter a baseline ("Before") and a comparison window ("After"). Lower is better for lead time, cycle time, failure rate and rework. Pick the data source for each line; it drives confidence.</p>
+  <div class="btns">
+    <button class="btn" id="loadSample" type="button">Load sample (fictional)</button>
+    <button class="btn" id="clearAll" type="button">Clear</button>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div><table class="in" id="tblA"></table></div>
+    <div><table class="in" id="tblB"></table></div>
+  </div>
+  <div id="warns" class="warn" role="status" hidden></div>
+</section>
+
+<div class="btns noprint">
+  <button class="prints btn pri" id="printBtn" type="button">Print / save as PDF (1 page)</button>
+  <a class="btn" id="mdLink" download="ai-roi-readout.md" href="#">Download Markdown</a>
+</div>
+
+<article id="readout" aria-live="polite"></article>
+
+</main>
+<footer>
+  <p>An AugenLoop Lab prototype · by Pablín</p>
+  <p>Prototype — sample data, no data leaves your browser.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='augenloop.aiRoiReadout.v1';
+// [id,label,unit,group,hasBefore,lowerBetter,defaultSource]
+var FIELDS=[
+ ['seats','Licensed seats','#','Adoption',1,0,'system'],
+ ['wau','Weekly active users','#','Adoption',1,0,'system'],
+ ['aiPr','PRs AI-assisted','%','Adoption',1,0,'system'],
+ ['lead','Lead time for changes','days','Flow',1,1,'system'],
+ ['cycle','PR cycle time','hours','Flow',1,1,'system'],
+ ['deploys','Deploy frequency','per week','Flow',1,0,'system'],
+ ['cfr',' Change failure rate'.trim(),'%','Quality',1,1,'system'],
+ ['rework','Rework rate','% of PRs','Quality',1,1,'system'],
+ ['survey','DevEx survey score','1–5','Experience',1,0,'survey'],
+ ['saved','Time saved, self-reported','hrs/active dev/wk','Experience',0,0,'self'],
+ ['license','License cost','$/seat/month','Cost',0,0,'finance'],
+ ['headcount','Engineering headcount','#','Cost',0,0,'finance'],
+ ['rate','Loaded hourly cost','$/hour','Cost',0,0,'finance'],
+ ['enable','Enablement / program cost','$/year (training, coaching, admin)','Cost',0,0,'finance'],
+ ['workweeks','Working weeks per year','weeks','Cost',0,0,'finance'],
+ ['nResp','Survey respondents (n)','#','Sample',0,0,'survey'],
+ ['nPr','PRs in each window','#','Sample',0,0,'system'],
+ ['weeks','Window length','weeks','Sample',0,0,'system']
+];
+var SRC={system:'System telemetry',survey:'Survey',self:'Self-report',finance:'Finance record',estimate:'Estimate'};
+var SAMPLE={org:'Sample Org (fictional)',
+ seats:{a:200},wau:{b:0,a:128},aiPr:{b:0,a:41},lead:{b:6.2,a:5.1},cycle:{b:31,a:24},deploys:{b:14,a:17},
+ cfr:{b:12,a:13},rework:{b:8,a:10},survey:{b:3.4,a:3.7},saved:{a:3.5},license:{a:39},headcount:{a:220},rate:{a:95},enable:{a:60000},workweeks:{a:44},
+ nResp:{a:74},nPr:{a:1850},weeks:{a:8}};
+SAMPLE.seats.b=200;
+var state={org:'',sample:false,v:{}};
+
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(x){var n=parseFloat(x);return isFinite(n)?n:null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v)state=s}catch(e){}}
+
+function buildInputs(){
+  var half=Math.ceil(FIELDS.length/2),h='<tr><th>Metric</th><th>Before</th><th>After</th><th>Source</th></tr>';
+  var a=h,b=h,last='';
+  FIELDS.forEach(function(f,i){
+    var row='';
+    if(f[3]!==last){row+='<tr><td class="grp" colspan="4">'+f[3]+'</td></tr>';last=f[3]}
+    var sel='<select data-k="'+f[0]+'" data-p="s" aria-label="'+f[1]+' source">'+Object.keys(SRC).map(function(k){return'<option value="'+k+'">'+SRC[k]+'</option>'}).join('')+'</select>';
+    row+='<tr><td><label for="'+f[0]+'_a">'+f[1]+'</label><br><span class="unit">'+f[2]+'</span></td>'+
+      '<td>'+(f[4]?'<input type="number" step="any" inputmode="decimal" min="0" data-k="'+f[0]+'" data-p="b" aria-label="'+f[1]+' before">':'<span class="unit">—</span>')+'</td>'+
+      '<td><input id="'+f[0]+'_a" type="number" step="any" inputmode="decimal" min="0"'+(f[0]==='saved'?' max="168"':'')+' data-k="'+f[0]+'" data-p="a" aria-label="'+f[1]+' after"></td><td>'+sel+'</td></tr>';
+    if(i<half)a+=row;else b+=row;
+  });
+  el('tblA').innerHTML='<tr><td class="grp" colspan="4">Org / team</td></tr><tr><td><label for="org">Name</label></td><td colspan="3"><input id="org" type="text" maxlength="60"></td></tr>'+a;
+  el('tblB').innerHTML=b;
+  document.querySelectorAll('[data-k]').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var k=inp.dataset.k,p=inp.dataset.p;state.v[k]=state.v[k]||{};state.v[k][p]=p==='s'?inp.value:num(inp.value);
+      state.sample=false;render();save();
+    });
+  });
+  el('org').addEventListener('input',function(){state.org=this.value;state.sample=false;render();save()});
+}
+function fillInputs(){
+  el('org').value=state.org||'';
+  document.querySelectorAll('[data-k]').forEach(function(inp){
+    var k=inp.dataset.k,p=inp.dataset.p,f=FIELDS.filter(function(x){return x[0]===k})[0],v=(state.v[k]||{})[p];
+    if(p==='s')inp.value=v||f[6];else inp.value=(v===null||v===undefined)?'':v;
+  });
+}
+var WARN=[];
+function g(k,p){var o=state.v[k];var v=o&&o[p]!=null?o[p]:null;if(v==null)return null;
+  var f=FIELDS.filter(function(x){return x[0]===k})[0],lab=f?f[1]:k;
+  if(v<0){addW(lab+' is negative ('+v+') — ignored. Enter 0 or a positive number.');return null}
+  if(k==='saved'){if(v>168){addW('Time saved '+v+' h/week is impossible (a week has 168 h) — capped at 168. Check the input.');return 168}if(v>10)addW('Time saved '+v+' h/week is above 10 h — implausible for self-report; the value range is likely inflated.')}
+  if((k==='aiPr'||k==='cfr'||k==='rework')&&v>100){addW(lab+' is above 100% — capped at 100.');return 100}
+  if(k==='workweeks'&&v>52){addW('Working weeks capped at 52.');return 52}
+  return v}
+function addW(m){if(WARN.indexOf(m)<0)WARN.push(m)}
+function src(k){var o=state.v[k];if(o&&o.s)return o.s;return FIELDS.filter(function(x){return x[0]===k})[0][6]}
+function fmt(n,d){if(n==null)return'—';return Number(n).toLocaleString('en-US',{maximumFractionDigits:d==null?1:d})}
+function money(n){if(n==null)return'—';var s=n<0?'-':'';n=Math.abs(n);return s+'$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n))}
+
+// Confidence: start from source, adjust for sample size and window
+// the words that a person reads; the code compares the short names
+var SAY={High:' High'.trim(),Medium:' Medium'.trim(),Low:' Low'.trim()};
+function confidence(k){
+  var s=src(k),score={system:3,finance:3,survey:2,self:1,estimate:1}[s]||1;
+  var weeks=g('weeks','a'),nR=g('nResp','a'),nP=g('nPr','a'),why=[SRC[s]];
+  if(s==='survey'||s==='self'){if(nR==null||nR<20){score-=1;why.push('n<20')}else if(nR>=60){why.push('n='+nR)}else{score-=.5;why.push('n='+nR)}}
+  if(s==='system'&&['lead','cycle','cfr','rework','aiPr'].indexOf(k)>=0){if(nP==null||nP<100){score-=1;why.push('<100 PRs')}}
+  if(s!=='finance'){if(weeks==null||weeks<6){score-=1;why.push('window <6 wks')}}
+  var lvl=score>=2.5?'High':score>=1.5?'Medium':'Low';
+  return{lvl:lvl,say:SAY[lvl],why:why.join(', ')};
+}
+function delta(k){
+  var b=g(k,'b'),a=g(k,'a');if(b==null||a==null)return null;
+  var f=FIELDS.filter(function(x){return x[0]===k})[0],abs=a-b,rel=b!==0?abs/Math.abs(b):null;
+  var better=f[5]?abs<0:abs>0,thr=rel==null?0:Math.abs(rel);
+  return{b:b,a:a,abs:abs,rel:rel,cls:thr<0.03?'flat':(better?'good':'bad'),better:better&&thr>=0.03,worse:!better&&thr>=0.03};
+}
+function compute(){
+  var r={};
+  var seats=g('seats','a'),wau=g('wau','a'),hc=g('headcount','a'),lic=g('license','a'),rate=g('rate','a'),saved=g('saved','a');
+  r.activation=seats&&wau!=null?wau/seats:null;
+  r.reach=hc&&wau!=null?wau/hc:null;
+  r.licCost=seats!=null&&lic!=null?seats*lic*12:null;r.enable=g('enable','a');
+  r.cost=r.licCost!=null?r.licCost+(r.enable||0):null;
+  var D={};['lead','cycle','deploys','cfr','rework','survey','seats','wau','aiPr'].forEach(function(k){D[k]=delta(k)});r.D=D;
+  // quality guardrail: if CFR or rework got worse, haircut value
+  var qWorse=(D.cfr&&D.cfr.worse)||(D.rework&&D.rework.worse);
+  var flowBetter=(D.cycle&&D.cycle.better)||(D.lead&&D.lead.better);
+  r.qWorse=!!qWorse;r.flowBetter=!!flowBetter;
+  r.qf=qWorse?0.75:1; // guardrail factor
+  var W=g('workweeks','a')||44; // working weeks/yr (editable)
+  r.W=W;
+  var gross=(wau!=null&&saved!=null&&rate!=null)?wau*saved*W*rate:null;r.gross=gross;
+  // Discounts on self-reported time: conservative 20%, likely 40%, optimistic 60% of claimed. Conservative is zeroed if no telemetry flow improvement.
+  r.disc={c:0.2,l:0.4,o:0.6};
+  if(gross!=null){
+    r.val={c:flowBetter?gross*r.disc.c*r.qf:0,l:gross*r.disc.l*r.qf,o:gross*r.disc.o};
+    if(r.cost!=null){r.net={c:r.val.c-r.cost,l:r.val.l-r.cost,o:r.val.o-r.cost};r.roi={c:r.val.c/r.cost,l:r.val.l/r.cost,o:r.val.o/r.cost}}
+  }
+  return r;
+}
+function caveats(r){
+  var c=['Adoption is not impact: seat activation and % AI-assisted PRs show usage, never value on their own.',
+    'Self-reported time saved is discounted 40–80% because people overestimate, and saved time is not always redeployed to valuable work.',
+    'Do not set targets on % AI-assisted PRs or tool usage — teams will tag or ping to hit the number (Goodhart).',
+    'Before/after is not causal: reorgs, seasonality, hiring and other initiatives move the same metrics.'];
+  var D=r.D;
+  if(D.aiPr&&D.aiPr.abs>0&&D.rework&&D.rework.worse)c.unshift('Rework rose alongside AI-assisted PRs: faster output may be shifting cost downstream into fixes.');
+  if(D.deploys&&D.deploys.better&&D.cfr&&D.cfr.worse)c.unshift('Deploys went up but so did change failure rate: speed is being bought with stability.');
+  if(D.cycle&&D.cycle.better)c.push('Shorter PR cycle can come from smaller PRs or lighter review — check PR size and review depth before crediting AI.');
+  return c.slice(0,5);
+}
+function experiments(r){
+  var D=r.D,e=[];
+  if(r.qWorse)e.push(['Quality guardrail test','Pair AI-assisted PRs with a mandatory test-generation step for 4 weeks in 2 teams; success = rework and CFR back at or below baseline with cycle time held.']);
+  if(r.activation!=null&&r.activation<0.7)e.push(['Activation sprint','Run a 2-week enablement (pairing + prompt library) for inactive seat holders; success = weekly active / seats ≥ 70%, otherwise reclaim seats.']);
+  e.push(['Matched comparison','Compare 2–3 high-adoption teams against similar low-adoption teams on cycle time and rework over 6+ weeks; success = a gap that holds after controlling for PR size.']);
+  e.push(['Time-diary calibration','Ask 15–20 devs to log AI time savings daily for 2 weeks; success = a measured discount factor to replace the 40% default in this readout.']);
+  if(!(D.survey&&D.survey.better))e.push(['Friction interviews','Interview 8 developers on where AI helps vs slows them; success = top 3 friction points with an owner each.']);
+  e.push(['Use-case focus','Pick one high-volume task (tests, migrations, docs) and measure throughput before/after a targeted rollout; success = ≥15% faster with no quality drop.']);
+  return e.slice(0,3);
+}
+function rowHtml(k,label,unit){
+  var d=r_.D[k],c=confidence(k);
+  if(!d)return'<tr><td>'+label+'</td><td colspan="3" class="flat">needs before & after</td><td><span class="conf '+c.lvl+'" title="'+esc(c.why)+'">'+c.lvl+'</span></td></tr>';
+  var rel=d.rel==null?'':' ('+(d.rel>0?'+':'')+fmt(d.rel*100,0)+'%)';
+  return'<tr><td>'+label+' <span class="unit">'+unit+'</span></td><td>'+fmt(d.b)+'</td><td>'+fmt(d.a)+'</td><td class="'+d.cls+'">'+(d.abs>0?'+':'')+fmt(d.abs)+rel+'</td><td><span class="conf '+c.lvl+'" title="'+esc(c.why)+'">'+c.lvl+'</span></td></tr>';
+}
+var r_;
+function render(){
+  WARN=[];var r=r_=compute(),org=state.org||'Your org',now=new Date().toISOString().slice(0,10);
+  el('sampleTag').hidden=!state.sample;
+  var vc=confidence('saved');var valConf=r.gross==null?'—':r.flowBetter?(vc.lvl==='High'?'Medium':vc.lvl):'Low';
+  var sayConf=SAY[valConf]||valConf,confWhy=r.gross==null?'Not enough inputs to rate.':sayConf+': value rests on self-reported time saved ('+vc.why+')'+(r.flowBetter?'; telemetry shows a flow gain, which caps it at Medium':'; no telemetry flow gain backs it up')+(r.qWorse?'; quality regressed':'')+'.';
+  r.valConf=valConf;r.confWhy=confWhy;
+  var w=el('warns');w.hidden=!WARN.length;w.innerHTML=WARN.length?'<b>Check inputs:</b><ul class="tight">'+WARN.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'';
+  var th='<tr><th>Metric</th><th>Before</th><th>After</th><th>Δ</th><th>Conf.</th></tr>';
+  var h='';
+  h+='<div class="ro-head"><div><span class="pill">Executive readout</span>'+(state.sample?' <span class="pill sample">Sample data — fictional</span>':'')+'<h2>AI tooling ROI · '+esc(org)+'</h2></div><div class="note">'+now+' · window '+fmt(g('weeks','a'),0)+' wks · n='+fmt(g('nResp','a'),0)+' survey / '+fmt(g('nPr','a'),0)+' PRs</div></div>';
+  h+='<div class="kpis">'+
+   '<div class="kpi"><span>Seat activation</span><b>'+(r.activation==null?'—':fmt(r.activation*100,0)+'%')+'</b></div>'+
+   '<div class="kpi"><span>PRs AI-assisted</span><b>'+(g('aiPr','a')==null?'—':fmt(g('aiPr','a'),0)+'%')+'</b></div>'+
+   '<div class="kpi"><span>Total annual cost</span><b>'+money(r.cost)+'</b></div>'+
+   '<div class="kpi"><span>Likely net value / yr</span><b>'+(r.net?money(r.net.l):'—')+'</b></div>'+
+   '<div class="kpi"><span>Value confidence</span><b>'+valConf+'</b></div></div>'+
+   (r.net?'<p class="netline">Likely value '+money(r.val.l)+' − total cost '+money(r.cost)+' = <b>'+money(r.net.l)+' net</b>'+(r.qWorse?' (after −25% quality haircut)':'')+'</p>':'')+
+   (r.qWorse?'<span class="chip">Quality regressed — value at risk</span>':'')+
+   '<p class="note"><b>Why '+sayConf+':</b> '+esc(confWhy)+' Confidence here means data quality, not statistical significance — for significance use <a href="baseline-diff.html">Baseline Diff</a>.</p>';
+  h+='<div class="cols">';
+  h+='<div class="sec adopt"><h3>Adoption <span class="note">— usage, not value</span></h3><table class="d">'+th+rowHtml('seats','Licensed seats','')+rowHtml('wau','Weekly active','')+rowHtml('aiPr','PRs AI-assisted','%')+'</table>'+
+     '<p class="note" style="margin-top:6px">Reach: '+(r.reach==null?'—':fmt(r.reach*100,0)+'% of engineers active weekly')+'.</p></div>';
+  h+='<div class="sec impact" tabindex="0" role="region" aria-label="Impact"><h3>Impact <span class="note">— outcomes</span></h3><table class="d">'+th+rowHtml('lead','Lead time','d')+rowHtml('cycle','PR cycle','h')+rowHtml('deploys','Deploys','/wk')+rowHtml('cfr','Change fail','%')+rowHtml('rework','Rework','%')+rowHtml('survey','DevEx score','/5')+'</table></div>';
+  // value
+  h+='<div class="sec"><h3>Value range (annual)</h3>';
+  if(r.val){
+    h+='<div class="range"><div><small>Conservative</small><b>'+money(r.val.c)+'</b><small>'+(r.net?'net '+money(r.net.c):'')+'</small></div><div class="mid"><small>Likely</small><b>'+money(r.val.l)+'</b><small>'+(r.net?'net '+money(r.net.l):'')+'</small></div><div><small>Optimistic</small><b>'+money(r.val.o)+'</b><small>'+(r.net?'net '+money(r.net.o):'')+'</small></div></div>'+
+      '<p class="note">Boxes show value before cost (net below each). Optimistic assumes no quality haircut and full redeployment of saved time. <span class="gross">Gross self-reported (undiscounted, not a value claim): '+money(r.gross)+'</span></p>';
+    h+='<div class="formula">Gross claimed = weekly active ('+fmt(g('wau','a'),0)+') × self-reported hrs/wk ('+fmt(g('saved','a'))+') × '+r.W+' wks × $'+fmt(g('rate','a'),0)+'/h = '+money(r.gross)+
+      '\nConservative = gross × 20%'+(r.qf<1?' × 0.75 quality haircut':'')+(r.flowBetter?'':' → $0 (no telemetry flow gain)')+
+      '\nLikely = gross × 40%'+(r.qf<1?' × 0.75':'')+'   Optimistic = gross × 60%'+
+      '\nCost = seats × license × 12 ('+money(r.licCost)+') + enablement ('+money(r.enable||0)+') = '+money(r.cost)+
+      '\nNet = value − cost.  Baseline = pre-rollout window.</div>';
+  } else h+='<p class="note">Enter weekly active users, self-reported hours saved and loaded hourly cost to compute.</p>';
+  h+='</div>';
+  h+='<div class="sec"><h3>Anti-gaming caveats</h3><ul class="tight">'+caveats(r).map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  h+='</div>';
+  h+='<div class="sec" style="margin-top:14px"><h3>Recommended next experiments</h3><ol class="exp">'+experiments(r).map(function(x){return'<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>'}).join('')+'</ol></div>';
+  h+='<p class="note" style="margin-top:8px">Confidence: High = system telemetry, ≥100 PRs, ≥6-week window. Survey drops a level; self-report drops two. Small n or short windows lower it further. Confidence rates data quality, not significance. Generated with AugenLoop AI ROI Readout Builder (prototype).</p>';
+  el('readout').innerHTML=h;
+  el('mdLink').href='data:text/markdown;charset=utf-8,'+encodeURIComponent(toMd(r,org,now,valConf));
+}
+function mdRow(k,label){var d=r_.D[k],c=confidence(k);if(!d)return'| '+label+' | — | — | — | '+c.say+' |';return'| '+label+' | '+fmt(d.b)+' | '+fmt(d.a)+' | '+(d.abs>0?'+':'')+fmt(d.abs)+(d.rel==null?'':' ('+(d.rel>0?'+':'')+fmt(d.rel*100,0)+'%)')+' | '+c.say+' ('+c.why+') |'}
+function toMd(r,org,now,valConf){
+  var L=[];
+  L.push('# AI tooling ROI readout · '+org);
+  if(state.sample)L.push('\n> **Sample data — fictional. Not real results.**');
+  L.push('\n_'+now+' · window '+fmt(g('weeks','a'),0)+' weeks · n='+fmt(g('nResp','a'),0)+' survey respondents, '+fmt(g('nPr','a'),0)+' PRs_');
+  var th='| Metric | Before | After | Δ | Confidence |\n|---|---|---|---|---|';
+  L.push('\n## Adoption (usage, not value)\n'+th);
+  [['seats','Licensed seats'],['wau','Weekly active users'],['aiPr','PRs AI-assisted (%)']].forEach(function(x){L.push(mdRow(x[0],x[1]))});
+  L.push('\nSeat activation: '+(r.activation==null?'—':fmt(r.activation*100,0)+'%')+'. Reach: '+(r.reach==null?'—':fmt(r.reach*100,0)+'% of engineers')+'.');
+  L.push('\n## Impact (outcomes)\n'+th);
+  [['lead','Lead time (days)'],['cycle','PR cycle time (h)'],['deploys','Deploys / week'],['cfr','Change failure rate (%)'],['rework','Rework (%)'],['survey','DevEx score (1–5)']].forEach(function(x){L.push(mdRow(x[0],x[1]))});
+  L.push('\n## Value range (annual)');
+  if(r.val){
+    L.push('- Conservative: '+money(r.val.c)+(r.roi?' ('+fmt(r.roi.c,1)+'× cost)':''));
+    L.push('- Likely: '+money(r.val.l)+(r.roi?' ('+fmt(r.roi.l,1)+'× cost)':''));
+    L.push('- Optimistic: '+money(r.val.o)+(r.roi?' ('+fmt(r.roi.o,1)+'× cost)':''));
+    if(r.net)L.push('- **Likely value '+money(r.val.l)+' − total cost '+money(r.cost)+' = '+money(r.net.l)+' net**'+(r.qWorse?' (quality regressed — value at risk; −25% haircut applied)':''));
+    L.push('- Total annual cost: '+money(r.cost)+' (licences '+money(r.licCost)+' + enablement '+money(r.enable||0)+'). Value confidence: '+(SAY[valConf]||valConf)+' — '+r.confWhy);
+    L.push('- Gross self-reported (undiscounted, not a value claim): '+money(r.gross));
+    L.push('\nFormulas:\n```\nGross claimed = weekly active × self-reported hrs/wk × '+r.W+' wks × loaded $/h = '+money(r.gross)+'\nConservative = gross × 20%'+(r.qf<1?' × 0.75 quality haircut':'')+(r.flowBetter?'':' -> $0 (no telemetry flow gain)')+'\nLikely = gross × 40%'+(r.qf<1?' × 0.75':'')+'\nOptimistic = gross × 60%\nCost = seats × license/month × 12 + enablement/year\nNet = value − cost\n```');
+    L.push('\nInputs: working weeks/yr '+r.W+'; loaded rate $'+fmt(g('rate','a'),0)+'/h; enablement '+money(r.enable||0)+'/yr.');
+  } else L.push('Insufficient inputs.');
+  L.push('\n## Anti-gaming caveats');caveats(r).forEach(function(x){L.push('- '+x)});
+  L.push('\n## Recommended next experiments');experiments(r).forEach(function(x,i){L.push((i+1)+'. **'+x[0]+'.** '+x[1])});
+  L.push('\n---');L.push('_Generated with AugenLoop AI ROI Readout Builder (prototype). Confidence: High = system telemetry, ≥100 PRs, ≥6-week window; survey −1 level, self-report −2; small n / short windows lower further._');
+  return L.join('\n');
+}
+function loadSample(){
+  state={org:SAMPLE.org,sample:true,v:{}};
+  FIELDS.forEach(function(f){var s=SAMPLE[f[0]]||{};state.v[f[0]]={b:s.b!=null?s.b:null,a:s.a!=null?s.a:null,s:f[6]}});
+  fillInputs();render();save();
+}
+buildInputs();load();
+if(!state.v||!Object.keys(state.v).length)loadSample();else{fillInputs();render()}
+el('loadSample').addEventListener('click',loadSample);
+el('clearAll').addEventListener('click',function(){if((state.org||Object.keys(state.v||{}).length)&&!confirm('Clear all your numbers?'))return;state={org:'',sample:false,v:{}};fillInputs();render();save()});
+el('printBtn').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

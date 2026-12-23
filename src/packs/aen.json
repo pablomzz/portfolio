@@ -1,0 +1,1722 @@
+{
+  "id": "aen",
+  "_var": "AENPACK",
+  "phases": [
+    {
+      "n": 1,
+      "part": 1,
+      "name": "Ground",
+      "weeks": [
+        1,
+        4
+      ],
+      "say": "Baseline the work, use AI on your own tasks, read how the rules apply, and name your reviewers."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "name": "Practise",
+      "weeks": [
+        5,
+        8
+      ],
+      "say": "Build a prompt and template library, measure one task as it runs now, and screen ten use cases with one rubric."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "name": "Screen",
+      "weeks": [
+        9,
+        12
+      ],
+      "say": "Pick one workflow, teach one person, write its business case and decide what to do next."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "name": "Redesign",
+      "weeks": [
+        13,
+        16
+      ],
+      "say": "On a workflow of your own: map it, design the new one with people who would use it, and check the risk with a reviewer."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "name": "Train",
+      "weeks": [
+        17,
+        20
+      ],
+      "say": "Train learners on their own tasks, find two volunteers who repeat your session, and write rules for AI use."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "name": "Measure",
+      "weeks": [
+        21,
+        24
+      ],
+      "say": "Compare adoption with the baseline, find where people stop, and read out the findings with a change plan and a handover owner."
+    },
+    {
+      "n": 7,
+      "part": 3,
+      "name": "Govern",
+      "weeks": [
+        25,
+        28
+      ],
+      "say": "Write the governance for a public programme, a one-page policy template, a measurement rhythm and a shared library with an owner."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "name": "Scale",
+      "weeks": [
+        29,
+        32
+      ],
+      "say": "Design a programme for two groups of learners, let volunteers run sessions, and train trainers who are not you."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "name": "Lead",
+      "weeks": [
+        33,
+        36
+      ],
+      "say": "Set the economics and the roadmap with places to stop, write the case for leaders, defend it, and decide what you keep."
+    }
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "name": "Adopt",
+      "say": "Learn AI on your own work, read how other functions use it, and pick the first workflow of your own to change.",
+      "challenge": "In twelve weeks I want to use AI well in my own work and screen ten use cases. I also want to choose one workflow of my own to redesign.",
+      "honest": "Adoption is slow and depends on people who did not choose the change. You start with your own work, where you choose. Never use employer data outside the rules your company has set.",
+      "tracks": [
+        [
+          "Build",
+          "A baseline, a prompt library, a use-case screen and a business case for one workflow."
+        ],
+        [
+          "Field",
+          "One function you know well, its managers and the people who do the work."
+        ],
+        [
+          "Learn",
+          "AI fluency, measurement and change, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the optional reading, the extra templates, then the second use case. Never drop the baseline, the screen or Recall.",
+      "tgt": "Your targets for the end of Part 1: level 4 in use-case screening, AI fluency and measurement, and level 3 in the other skills."
+    },
+    {
+      "n": 2,
+      "name": "Enable",
+      "say": "Redesign one workflow with the people who do it, train them in their own context, and measure what moved against the baseline.",
+      "challenge": "In twelve weeks I want one workflow of my own redesigned, taught to others, and measured, each step marked as my own review.",
+      "honest": "You work alone, so the workflow is yours, and the learners are people who come to your open sessions. Expect them to change slower than the plan. What they keep doing without you is the result that counts.",
+      "tracks": [
+        [
+          "Build",
+          "A redesigned workflow, a session plan, a governance page, an adoption dashboard and a readout."
+        ],
+        [
+          "Field",
+          "Your own workflow, the learners in your open sessions, two volunteers, and one reviewer."
+        ],
+        [
+          "Learn",
+          "Change, measurement, governance and training design, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the second write-up, extra dashboard views, then the polish on the readout. Never drop the working agreement, the baseline, your own review or Recall.",
+      "tgt": "Your targets for the end of Part 2: level 4 in measurement, change and enablement design, and level 3 in the other skills."
+    },
+    {
+      "n": 3,
+      "name": "Lead",
+      "say": "Run an open enablement programme for two groups of learners, with governance, a shared library and the case for the people who decide.",
+      "challenge": "In twelve weeks I want to run an open enablement programme for two groups of learners. It has a governance model, a shared library and a case that a leader can decide on.",
+      "honest": "Leading adoption depends on decisions you do not make. Write what the programme would need from leaders, and what happens if they do not give it.",
+      "tracks": [
+        [
+          "Build",
+          "A programme plan, a governance model, a shared prompt library and a leader's case."
+        ],
+        [
+          "Field",
+          "Two groups of learners, the volunteers who run sessions, a leader who reads the case, and whoever runs the library."
+        ],
+        [
+          "Learn",
+          "Governance, economics and public practice, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the optional reading, the second library review, then the extra case options. Never drop the governance page, the owner's review or the decision you ask for.",
+      "tgt": "Your targets for the end of Part 3: level 4 in governance, enablement design and the business case, and level 3 in the other skills."
+    }
+  ],
+  "comps": [
+    {
+      "id": "C1",
+      "n": "Use-case screening",
+      "target": 3,
+      "l0": "I know AI is useful. I have not compared use cases in a non-engineering team.",
+      "l": [
+        "I can list ten use cases in one function and say which ones fit a tool.",
+        "I screened ten use cases with one rubric and kept one for my own work.",
+        "The brief names the problem, the users, the data, and the number that will change.",
+        "Another person used my rubric to screen their own use cases."
+      ]
+    },
+    {
+      "id": "C2",
+      "n": "Measurement and baseline",
+      "target": 3,
+      "l0": "I can count tool logins. I have not measured the work before a change.",
+      "l": [
+        "I can name a baseline for a task: its time, its volume and its error rate.",
+        "I measured my own workflow before a change and again after, with the method written down.",
+        "The dashboard shows use and value, with no names, and I used it to decide.",
+        "Someone outside my work checked my method and found it fair."
+      ]
+    },
+    {
+      "id": "C3",
+      "n": "Enablement design",
+      "target": 3,
+      "l0": "I can explain AI to a colleague. I have not designed a session for a group.",
+      "l": [
+        "I can design a session where people do the work before I explain it.",
+        "I ran three sessions where learners used their own material, and collected their questions.",
+        "Volunteers ran part of a session without me.",
+        "Another person used my session plan for their own group."
+      ]
+    },
+    {
+      "id": "C4",
+      "n": "Governance and risk",
+      "target": 3,
+      "l0": "I know the company has rules for AI. I have not written or applied them.",
+      "l": [
+        "I can say which data may go into an AI tool, and which may not.",
+        "I wrote a one-page policy template: approved tools, data rules, approvals and an owner.",
+        "The policy was reviewed by a person from security or legal.",
+        "I follow the policy, and I review it on a fixed date."
+      ]
+    },
+    {
+      "id": "C5",
+      "n": "Change and reinforcement",
+      "target": 3,
+      "l0": "I know change takes time. I have not followed a change through an ending and a reinforcement.",
+      "l": [
+        "I can say what each person loses when a workflow changes, and name one barrier.",
+        "I found where people stopped using the workflow and wrote one fix for it.",
+        "Champions and managers reinforced the change for six weeks after the rollout.",
+        "Learners kept the new workflow after I stepped back."
+      ]
+    },
+    {
+      "id": "C6",
+      "n": "AI fluency for non-engineers",
+      "target": 4,
+      "l0": "I use AI now and then. I cannot yet explain how it fails in my own work.",
+      "l": [
+        "I can use AI on my own work and say where it helps and where it fails.",
+        "I wrote a prompt and template library of five templates for one function.",
+        "I can check an AI answer against a source, and I explain my checks to others.",
+        "I teach the basics to a colleague who has never used AI, and they use it on real work."
+      ]
+    },
+    {
+      "id": "C7",
+      "n": "Business case and decision",
+      "target": 3,
+      "l0": "I can describe a benefit. I have not priced a workflow or asked for a decision.",
+      "l": [
+        "I can write a business case with a baseline, a cost and the number that will move.",
+        "I wrote a case for one decision, and it named the decision owner and the date.",
+        "The decision owner read the case and made a decision I can point to.",
+        "I wrote what the case would have cost to get wrong, and what I would stop."
+      ]
+    },
+    {
+      "id": "C8",
+      "n": "Public positioning and interviews",
+      "target": 2,
+      "l0": "I describe myself as a coach. I have not written about enabling people.",
+      "l": [
+        "I can describe the work in one sentence that a non-engineering manager understands.",
+        "I wrote two public notes about work I did.",
+        "I ran two practice interviews for enablement roles and wrote what I would change.",
+        "A hiring manager or a peer described my work in my own words."
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "c": 0,
+      "cr": "FND-03",
+      "t": "Baseline and reviewers",
+      "connect": "Think of one non-engineering function you know well. Name the work, the people and what takes most of their time. This week you write that down, and name one person who could review it. If none is free, check the list yourself and mark it as not reviewed.",
+      "target": [
+        "I named one function and listed its five most common tasks."
+      ],
+      "build": "Write the function, its tasks and the baseline on one page. Check it yourself against three questions: is each task real work, is it safe to try with AI, and is its time written down? Mark the page as not reviewed.",
+      "field": "Check which task you would change first, and why. Write it down and mark it as not reviewed.",
+      "publish": "Do not publish anything this week.",
+      "learn": [
+        [
+          "FND-03"
+        ],
+        [
+          "FND-04",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I wrote how long one of those tasks takes today, in minutes.",
+        "I named one reviewer by role, such as someone who does the work. If I work alone, I wrote my own checklist instead.",
+        "My week's hours for this are written, with the days I can give."
+      ],
+      "crs": {
+        "sec": "AI Fluency, lesson 3: The 4D framework (estimate; the course is 14 lessons and 4 hours, and lesson lengths are not published)",
+        "m": 25
+      },
+      "connectSolo": "Think of one non-engineering function you know well. Name the work, the people and what takes most of their time. This week you write that down, and you choose a reviewer or write your own checklist, marked as not reviewed by anyone else. Ask a reviewer with this: \"I am building a reviewed AI practice.\" Then add \"Would you review one piece of my work?\" and write down the date you agreed."
+    },
+    {
+      "n": 2,
+      "c": 0,
+      "cr": "FND-03",
+      "t": "Your own work with AI",
+      "connect": "Use AI on three of your own tasks this week. Choose tasks that are routine and safe. Watch where it helps and where it is wrong.",
+      "target": [
+        "I used AI on three of my own tasks and wrote down the time each took."
+      ],
+      "build": "Log the three tasks: what you asked, how long it took with AI and without it, and what you checked.",
+      "field": "Ask a colleague to check one of your AI outputs. If none is free, check it yourself against a written list and mark it as not reviewed.",
+      "publish": "Do not publish this week.",
+      "learn": [
+        [
+          "FND-03"
+        ],
+        [
+          "OPS-03",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I found one answer that was wrong, and I wrote how I found it.",
+        "I wrote the rule I will use for checking AI output.",
+        "I did not put any restricted data into a tool."
+      ],
+      "crs": {
+        "sec": "AI Fluency, lesson 3: The 4D framework (estimate; the course is 14 lessons and 4 hours, and lesson lengths are not published)",
+        "m": 25
+      }
+    },
+    {
+      "n": 3,
+      "c": 0,
+      "cr": "EVL-30",
+      "t": "Data and policy rules for your function",
+      "connect": "Read your company's rules for AI and the data they cover. Write what may go into a tool, what may not, and who decides when it is unclear.",
+      "target": [
+        "I read the company's rules for AI, or wrote down the date I will read them."
+      ],
+      "build": "Write the data list on one page. Mark each line as allowed, not allowed or ask first.",
+      "field": "Check your list against the security or legal rules you know, and mark any line you are unsure of.",
+      "publish": "Do not publish the list.",
+      "learn": [
+        [
+          "EVL-30",
+          "for a non-technical team, skip the clauses on coding agents. Write clauses on personal data, who checks the output, and what never goes into the tool"
+        ],
+        [
+          "EVL-28",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I wrote a list of the data types in my function: allowed, not allowed, ask first.",
+        "I wrote the name of the person who decides when a rule is unclear.",
+        "I checked whether any of my week 2 tasks broke a rule."
+      ]
+    },
+    {
+      "n": 4,
+      "c": 0,
+      "cr": "ENB-13",
+      "t": "Ten adoption stories",
+      "connect": "Read ten short accounts of AI adoption in a team or company. Count the parts that repeat: a named owner, a baseline, training, and a fix after the first failure.",
+      "target": [
+        "I counted the parts that repeat, and wrote the three most common."
+      ],
+      "build": "Make a table: account, owner, baseline, training, the fix after the first failure. Fill it in for each account.",
+      "field": "Pick which of the ten seems most honest to you, and write why.",
+      "publish": "Do not publish the table.",
+      "learn": [
+        [
+          "ENB-13",
+          "this account is about engineers. Read it for its parts: owner, baseline, training and the fix, not for its tools"
+        ],
+        [
+          "MSR-20",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I read ten accounts of AI adoption and listed each one in one line.",
+        "I wrote one account I would not trust, and why.",
+        "I wrote the question each account leaves open."
+      ]
+    },
+    {
+      "n": 5,
+      "c": 0,
+      "cr": "OPS-03",
+      "t": "Prompt basics for non-engineers",
+      "connect": "Learn to write clear prompts. Practise on your own tasks. Keep the prompts that worked.",
+      "target": [
+        "I read the prompting guide once, and wrote three habits I will use."
+      ],
+      "build": "Keep the prompt pairs in one note. Mark which version worked and why.",
+      "field": "Run one of your prompts yourself on a clean setup, and write down what you expected and what happened.",
+      "publish": "Do not publish this week.",
+      "learn": [
+        [
+          "OPS-03"
+        ],
+        [
+          "FND-11",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I rewrote three of my prompts and kept both versions.",
+        "I can say what a good prompt states: the task, the context, the format and the limits.",
+        "I ran one prompt in two tools and wrote which result I trust more."
+      ],
+      "crs": {
+        "sec": "Prompt engineering overview: the overview page only, not the linked technique pages (estimate)",
+        "m": 15
+      }
+    },
+    {
+      "n": 6,
+      "c": 0,
+      "cr": "OPS-03",
+      "t": "A prompt and template library",
+      "connect": "Build three templates for one function: the prompts people use most, with the inputs and the output format written in.",
+      "target": [
+        "I wrote three templates for one function, each with its inputs and its output format."
+      ],
+      "build": "Put the templates in one shared note. Each one has a title, an owner and a review date.",
+      "field": "Ask one person in the function to use one template and tell you what broke. If no one is free, use it yourself on a real task and mark it as not reviewed.",
+      "publish": "Share the library with one person you trust, or keep it private and mark it as not reviewed.",
+      "learn": [
+        [
+          "OPS-03"
+        ],
+        [
+          "FND-11",
+          "optional: a short course on prompts for everyday work tasks"
+        ]
+      ],
+      "extra": [
+        "Each template has a line that says when not to use it.",
+        "I tested each template on one real task and kept the result.",
+        "I named a library owner and the date they will review the templates."
+      ],
+      "crs": {
+        "sec": "Prompt engineering overview: look up only the one technique your templates need (estimate)",
+        "m": 10
+      }
+    },
+    {
+      "n": 7,
+      "c": 0,
+      "cr": "MSR-01",
+      "t": "Baseline before any change",
+      "connect": "Pick one task in your function. Measure it as it runs now: time, volume and the error rate. Write the method so someone else could repeat it.",
+      "target": [
+        "I measured the error rate on a sample of ten, and wrote how I chose the sample."
+      ],
+      "build": "Write the method on one page. Keep the raw numbers in a private note.",
+      "field": "Check your method yourself: could someone else repeat it from the page alone? Mark it as not reviewed.",
+      "publish": "Do not publish the numbers.",
+      "learn": [
+        [
+          "MSR-01"
+        ],
+        [
+          "MSR-20",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I chose one task and wrote its steps.",
+        "I measured its time and its volume for two weeks, and wrote the method.",
+        "I wrote what I expect to change, and what would show that nothing changed."
+      ]
+    },
+    {
+      "n": 8,
+      "c": 0,
+      "cr": "ENB-07",
+      "t": "Screen ten use cases",
+      "connect": "Screen ten use cases in one function with one rubric. Score each one on the same four questions and keep the best one.",
+      "target": [
+        "I listed ten use cases and scored each one on the same four questions."
+      ],
+      "build": "Make a table: use case, the four scores, the total and one line of reasoning. Pick one.",
+      "field": "Check the score yourself: which one would you change, and why. Mark it as not reviewed.",
+      "publish": "Do not publish the list.",
+      "learn": [
+        [
+          "ENB-07"
+        ],
+        [
+          "IDN-08",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I wrote why the top use case scored higher than the others.",
+        "I wrote why the lowest use case should not be done with AI.",
+        "One person read the list and said which one they would try."
+      ]
+    },
+    {
+      "n": 9,
+      "c": 0,
+      "cr": "ENB-16",
+      "t": "A use-case brief",
+      "connect": "Write a one-page brief for the use case you chose. Name the problem, the users, the data, the metric and the owner.",
+      "target": [
+        "It names the users, the data they use and the data they must not use."
+      ],
+      "build": "Write the brief. Keep it to one page with a list of open questions at the end.",
+      "field": "Ask the owner to read the brief and mark the open questions they can answer.",
+      "publish": "Share the brief with a friend or a volunteer, or record it and mark it as not reviewed.",
+      "learn": [
+        [
+          "ENB-16"
+        ],
+        [
+          "MKT-03",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The brief names the problem in one sentence that the users would agree with.",
+        "It names one metric and its baseline from week 7.",
+        "It names the owner who decides, and the date of the decision."
+      ]
+    },
+    {
+      "n": 10,
+      "c": 0,
+      "cr": "LRN-10",
+      "t": "Teach one person",
+      "connect": "Teach one person to use your best prompt on their own task. Do the teaching in the order: they try first, you explain second. A friend, a volunteer, or a recorded session you review all count.",
+      "target": [
+        "I wrote what I would change for the next session."
+      ],
+      "build": "Write the session plan in four steps: try, explain, teach back, next step.",
+      "field": "Write down what you will do with the prompt on Monday, and check it against your own plan.",
+      "publish": "Do not publish this week.",
+      "learn": [
+        [
+          "LRN-10"
+        ],
+        [
+          "LRN-04",
+          "optional: about recall cards for learners, not about AI prompts"
+        ]
+      ],
+      "extra": [
+        "I planned the session with the person's own task, not mine.",
+        "They tried the task before I explained anything, and I wrote what they did.",
+        "I asked them to teach the prompt back to me."
+      ]
+    },
+    {
+      "n": 11,
+      "c": 0,
+      "cr": "MSR-22",
+      "t": "The business case",
+      "connect": "Write a business case for the use case: the baseline, the cost to run it, the number that will move and the time it takes.",
+      "target": [
+        "The case states the baseline from week 7, in the same units."
+      ],
+      "build": "Write the case on one page. Show the cost and the benefit in one table.",
+      "field": "Check the cost line yourself against the bill, and mark it as not reviewed by finance.",
+      "publish": "Share the case with the decision owner only.",
+      "learn": [
+        [
+          "MSR-22"
+        ],
+        [
+          "MSR-01",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "It states the running cost, including the tool and the time people spend.",
+        "It states the number that will move and by how much, as a range.",
+        "It states what would make us stop."
+      ],
+      "crs": {
+        "sec": "1. Executive Summary (FinOps token economics)",
+        "m": 4
+      }
+    },
+    {
+      "n": 12,
+      "c": 0,
+      "cr": "ENB-20",
+      "t": "One workflow case",
+      "connect": "Write a case of your first workflow before the change: the problem, the plan, the metric you expect to move and the risks. Check it yourself against a written list, and mark it as not reviewed.",
+      "target": [
+        "The case states the problem and the workflow in plain words."
+      ],
+      "build": "Write the case in four short parts: problem, plan, expected metric and risks. Keep names out of anything public.",
+      "field": "Find the line you would not believe, and change it.",
+      "publish": "Post the case only after your self-check, or keep it private and mark it as not reviewed.",
+      "learn": [
+        [
+          "ENB-20"
+        ],
+        [
+          "ENB-23",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "It states the baseline and the metric I expect to change.",
+        "It states one thing that did not work, and what I did about it.",
+        "One reader, or I myself, marked the line that is hardest to believe."
+      ]
+    },
+    {
+      "n": 13,
+      "c": 0,
+      "cr": "PLR-02",
+      "t": "Your workflow and a working agreement",
+      "connect": "Pick one real workflow of your own. Write a working agreement: what data it uses, what you may change and publish, and who reviews.",
+      "target": [
+        "I chose one real workflow of my own and wrote the working agreement."
+      ],
+      "build": "Write the agreement on one page. Sign it yourself, marked as not signed by a team, or get it signed by the person who decides.",
+      "field": "Ask one person who does similar work what they fear from a change like this, and write it down. If no one is free, write what you would fear in their place.",
+      "publish": "Do not publish the agreement.",
+      "learn": [
+        [
+          "PLR-02"
+        ],
+        [
+          "ENB-20",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The working agreement says what I may see, change and publish.",
+        "The owner signed the agreement, or I wrote the date they will sign it.",
+        "I wrote who else I need, and why."
+      ]
+    },
+    {
+      "n": 14,
+      "c": 0,
+      "cr": "IDN-07",
+      "t": "Map the workflow with its people",
+      "connect": "Map the current workflow with the people who do it, step by step. Write where the time goes and where the errors start.",
+      "target": [
+        "The map shows each step, its time and where it fails."
+      ],
+      "build": "Draw the map on one page with one line per step.",
+      "field": "Mark each step on your map that you are not sure of, and mark the map as not reviewed.",
+      "publish": "Do not publish the map.",
+      "learn": [
+        [
+          "IDN-07"
+        ],
+        [
+          "IDN-14",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I mapped the workflow with at least two people who do it.",
+        "I checked the map with the owner, and wrote what they changed.",
+        "I wrote the step that matters most for the new workflow."
+      ]
+    },
+    {
+      "n": 15,
+      "c": 0,
+      "cr": "OPS-03",
+      "t": "Design the new workflow",
+      "connect": "Design the new workflow: what the AI does, what people do, and where a person checks the output.",
+      "target": [
+        "It names what happens when the AI is wrong."
+      ],
+      "build": "Write the design on one page. Mark each step as AI, person or both.",
+      "field": "Ask a person who does similar work which step they would not trust the AI with. If no one is free, mark the step you trust least yourself.",
+      "publish": "Do not publish the design.",
+      "learn": [
+        [
+          "OPS-03"
+        ],
+        [
+          "MSR-20",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The design names what the AI does and what people do, step by step.",
+        "It names one check that a person makes on every output.",
+        "One person read it and I changed one step."
+      ]
+    },
+    {
+      "n": 16,
+      "c": 0,
+      "cr": "EVL-28",
+      "t": "Risk and approval check",
+      "connect": "Check the design yourself against the security and legal rules you know. Write the rules you will follow, and mark it as not reviewed.",
+      "target": [
+        "A reviewer read the design and wrote one change, or I checked it against a written list."
+      ],
+      "build": "Write the rules as a one-page list. Keep the approval line at the top.",
+      "field": "Write what you would refuse to allow, and check it against your rules.",
+      "publish": "Do not publish the rules.",
+      "learn": [
+        [
+          "EVL-28"
+        ],
+        [
+          "EVL-30",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The security or legal reviewer read the data list and marked each line.",
+        "The rules say which tools are approved for this workflow.",
+        "The owner signed the rules, or wrote when they will."
+      ]
+    },
+    {
+      "n": 17,
+      "c": 0,
+      "cr": "ENB-16",
+      "t": "Training on learners' own tasks",
+      "connect": "Design three open training sessions where learners bring their own tasks. Each session has a try, an explanation and a teach-back.",
+      "target": [
+        "I wrote who will run each session in the future."
+      ],
+      "build": "Write the plan for three sessions on one page.",
+      "field": "Write the task you think a learner will want to practise first, and why.",
+      "publish": "Do not publish the plan.",
+      "learn": [
+        [
+          "ENB-16"
+        ],
+        [
+          "LRN-10",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I designed three sessions around learners' own tasks.",
+        "Each session starts with people trying the task.",
+        "Each session ends with the next step each person will take."
+      ]
+    },
+    {
+      "n": 18,
+      "c": 0,
+      "cr": "LRN-10",
+      "t": "Run the first session",
+      "connect": "Run a first session of 30 minutes. Use 20 minutes before it to set up, and 10 minutes after it for notes. One learner is enough. Collect their questions and the places where they got stuck.",
+      "target": [
+        "I wrote one change for the second session."
+      ],
+      "build": "Keep the questions and the stuck points in one note.",
+      "field": "Ask one learner what they would change about the session. If no one is free, write what you would change yourself.",
+      "publish": "Do not publish the notes.",
+      "learn": [
+        [
+          "LRN-10"
+        ],
+        [
+          "ENB-13",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I ran the first session, online or in person, on a learner's own task.",
+        "I collected every question in one note.",
+        "I wrote where people got stuck, in their words."
+      ]
+    },
+    {
+      "n": 19,
+      "c": 0,
+      "cr": "IDN-10",
+      "t": "Champions",
+      "connect": "Find two volunteers among your learners. Agree what each one will do and how much time it takes.",
+      "target": [
+        "I named two champions and asked them in person."
+      ],
+      "build": "Write a one-page role note for each champion, if you have any: what they do, how much time, who to ask. If you have none, write it for the role you would hand over.",
+      "field": "Write down what would stop each champion from doing the role, or what would stop you from handing it over.",
+      "publish": "Do not publish the names.",
+      "learn": [
+        [
+          "IDN-10"
+        ],
+        [
+          "ENB-30",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "Each champion has written time for the role.",
+        "Each champion knows the first task they will run.",
+        "I wrote how I will support them without taking over."
+      ]
+    },
+    {
+      "n": 20,
+      "c": 0,
+      "cr": "EVL-30",
+      "t": "Rules for AI use",
+      "connect": "Write rules for AI use as a template: approved tools, data rules, who reviews a new use, and when the rules are reviewed.",
+      "target": [
+        "The rules name the approved tools and the data they may use."
+      ],
+      "build": "Update the one-page rules from week 16 with the training lessons.",
+      "field": "Read the rules as a new learner would, and mark the line that is least clear.",
+      "publish": "Do not publish the rules.",
+      "learn": [
+        [
+          "EVL-30"
+        ],
+        [
+          "EVL-28",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The rules name who reviews a new use, and how fast.",
+        "The rules have a review date.",
+        "The owner signed them, or wrote when they will."
+      ]
+    },
+    {
+      "n": 21,
+      "c": 0,
+      "cr": "MSR-01",
+      "t": "Adoption dashboard",
+      "connect": "Build an adoption dashboard: weekly active users of those eligible, time on the task, quality from a sample, and the method. No names.",
+      "target": [
+        "It shows quality from a sample of ten outputs a week."
+      ],
+      "build": "Build the dashboard in any tool. Write the method under the chart.",
+      "field": "Find the number you trust least yourself, and write why.",
+      "publish": "Share the dashboard with your learners only.",
+      "learn": [
+        [
+          "MSR-01"
+        ],
+        [
+          "MSR-20",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The dashboard shows weekly active users out of the eligible people.",
+        "It shows time on the task, with the method stated.",
+        "It holds no names."
+      ]
+    },
+    {
+      "n": 22,
+      "c": 0,
+      "cr": "IDN-07",
+      "t": "Where people stop",
+      "connect": "Find where people stop using the workflow. Use the barriers and the transition ideas to explain each stop.",
+      "target": [
+        "I found the step where most people stopped, with the numbers."
+      ],
+      "build": "Write the stops on one page, one line each.",
+      "field": "Ask one person who stopped why they did. If no one is free, write the three most likely reasons and mark them as not checked.",
+      "publish": "Do not publish the stops.",
+      "learn": [
+        [
+          "IDN-07"
+        ],
+        [
+          "IDN-14",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I wrote one barrier for that step, in the person's words.",
+        "I wrote what I lost when the workflow changed.",
+        "I wrote one fix for the stop, and who will make it."
+      ]
+    },
+    {
+      "n": 23,
+      "c": 0,
+      "cr": "MSR-20",
+      "t": "Before and after",
+      "connect": "Compare adoption and time with the baseline from week 7. Write what moved, what did not, and what might explain each.",
+      "target": [
+        "I wrote what did not move, and one explanation I cannot rule out."
+      ],
+      "build": "Write the comparison as one table and three lines of text.",
+      "field": "Find the weakest line in your comparison yourself, and fix it.",
+      "publish": "Do not publish the comparison.",
+      "learn": [
+        [
+          "MSR-20"
+        ],
+        [
+          "ENB-13",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I compared time and quality with the week 7 baseline, in the same units.",
+        "I wrote what moved, and by how much.",
+        "I wrote the number I would need to see to say the change worked."
+      ]
+    },
+    {
+      "n": 24,
+      "c": 0,
+      "cr": "ENB-23",
+      "t": "Readout and handover",
+      "connect": "Write the readout for yourself: what moved, what did not, the change plan and who owns each part. Check it against a written list, and mark it as not reviewed.",
+      "target": [
+        "The readout has three findings, each with a number and a method."
+      ],
+      "build": "Write the readout on two pages. Put the decision at the top.",
+      "field": "Ask the owner what they would need to see before they would decide.",
+      "publish": "Share the readout with a friend or a volunteer, or record it and mark it as not reviewed.",
+      "learn": [
+        [
+          "ENB-23"
+        ],
+        [
+          "PLR-02",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The change plan names one next step per finding.",
+        "A named person will own the workflow after I leave.",
+        "The owner decided on one thing at the readout, and I wrote it down."
+      ]
+    },
+    {
+      "n": 25,
+      "c": 0,
+      "cr": "EVL-28",
+      "t": "Governance for an open programme",
+      "connect": "Write the governance for an open programme: who approves a use, who owns the data rules, and how a new tool is added.",
+      "target": [
+        "The governance names who approves a new use."
+      ],
+      "build": "Write the governance on two pages. Use the NIST four functions as a checklist.",
+      "field": "Write which rule you would change first, and why.",
+      "publish": "Do not publish the governance.",
+      "learn": [
+        [
+          "EVL-28"
+        ],
+        [
+          "EVL-30",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "It names who owns the data rules, and how they are updated.",
+        "It says how a new tool is added to the approved list.",
+        "It names the review date and the person who runs it."
+      ]
+    },
+    {
+      "n": 26,
+      "c": 0,
+      "cr": "EVL-30",
+      "t": "A policy the owner signs",
+      "connect": "Write a one-page policy template and check it yourself against this list. It covers tools, data, disclosure and the review date. Mark it as not reviewed.",
+      "target": [
+        "The policy has one page, with tools, data, disclosure and review."
+      ],
+      "build": "Write the policy in short lines, with no jargon.",
+      "field": "Ask the owner what they would want removed.",
+      "publish": "Do not publish the policy.",
+      "learn": [
+        [
+          "EVL-30"
+        ],
+        [
+          "ENB-16",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The owner read it and signed it, or wrote when they will.",
+        "A security or legal reviewer read it.",
+        "The policy says what happens when a rule is broken."
+      ]
+    },
+    {
+      "n": 27,
+      "c": 0,
+      "cr": "MSR-01",
+      "t": "A measurement rhythm",
+      "connect": "Set a measurement rhythm for the two groups: what is measured each week, who reads it, and what triggers a review.",
+      "target": [
+        "It says the numbers hold no names."
+      ],
+      "build": "Write the rhythm on one page, with one table.",
+      "field": "Choose the number you would act on first, and write why.",
+      "publish": "Do not publish the rhythm.",
+      "learn": [
+        [
+          "MSR-01"
+        ],
+        [
+          "MSR-22",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The rhythm names the weekly numbers and who reads them.",
+        "It names the trigger that starts a review.",
+        "The owner agreed the rhythm in writing."
+      ]
+    },
+    {
+      "n": 28,
+      "c": 0,
+      "cr": "OPS-03",
+      "t": "A shared prompt library with an owner",
+      "connect": "Move the templates into a shared library with an owner and a review date. Keep the versions that worked.",
+      "target": [
+        "The library has an owner, named in writing."
+      ],
+      "build": "Move the templates into one place. Add the owner and the review date to each.",
+      "field": "Search the library for one task yourself, and write what you could not find.",
+      "publish": "Share the library with the two groups.",
+      "learn": [
+        [
+          "OPS-03"
+        ],
+        [
+          "FND-11",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "Each template has a review date.",
+        "Each template has one line that says when not to use it.",
+        "Learners in both groups used the library and told me one thing to change."
+      ]
+    },
+    {
+      "n": 29,
+      "c": 0,
+      "cr": "ENB-20",
+      "t": "Programme design for two groups",
+      "connect": "Design the programme for two groups of learners: the sessions, the time they need, the volunteers and the library.",
+      "target": [
+        "The design fits the time the learners said they have."
+      ],
+      "build": "Write the programme on two pages with one calendar table.",
+      "field": "Ask one learner from each group whether the time fits. If no one is free, check the time against each group's usual meeting time.",
+      "publish": "Do not publish the programme.",
+      "learn": [
+        [
+          "ENB-20"
+        ],
+        [
+          "LRN-10",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The design names the sessions for each group and how long each takes.",
+        "It names the champions and the time they have.",
+        "It names the library and its owner."
+      ]
+    },
+    {
+      "n": 30,
+      "c": 0,
+      "cr": "PLR-02",
+      "t": "Champions run a session",
+      "connect": "Watch a champion run a session without you, or record a session of your own and review it. Write what went well and what you would change.",
+      "target": [
+        "A champion ran a session without me."
+      ],
+      "build": "Write a short note on the session: what worked, what did not, and the next step.",
+      "field": "Ask the champion what support they need next, or write what your own session needs next.",
+      "publish": "Do not publish the note.",
+      "learn": [
+        [
+          "PLR-02"
+        ],
+        [
+          "LRN-10",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I wrote three things they did well.",
+        "I wrote one thing they would change next time.",
+        "Learners asked for the next session in writing."
+      ]
+    },
+    {
+      "n": 31,
+      "c": 0,
+      "cr": "IDN-10",
+      "t": "Reinforcement after the change",
+      "connect": "Plan reinforcement for six weeks: the habits, the manager's questions and the public commitments that keep the new workflow in use.",
+      "target": [
+        "The plan names three habits that keep the workflow in use."
+      ],
+      "build": "Write the plan on one page with a six-week calendar.",
+      "field": "Read the question you wrote as a manager would, and write whether you would ask it. If a manager is free, ask them.",
+      "publish": "Do not publish the plan.",
+      "learn": [
+        [
+          "IDN-10"
+        ],
+        [
+          "IDN-14",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "It names what the manager will ask each week.",
+        "It names one public commitment the programme makes, and who sees it.",
+        "I wrote how I will know the reinforcement is working."
+      ]
+    },
+    {
+      "n": 32,
+      "c": 0,
+      "cr": "LRN-10",
+      "t": "Trainers who are not you",
+      "connect": "Train two trainers who are not you. They run one session each while you watch, live or on a recording. If you cannot find trainers, record your own sessions and review them yourself.",
+      "target": [
+        "Both trainers ran a session in the next month without me."
+      ],
+      "build": "Plan the trainer session. Write the observation sheet before it starts.",
+      "field": "Ask each trainer what they found hardest. If no one is free, write what you found hardest when you started.",
+      "publish": "Do not publish the sheet.",
+      "learn": [
+        [
+          "LRN-10"
+        ],
+        [
+          "LRN-04",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I trained two trainers in one session.",
+        "Each trainer ran one session while I watched.",
+        "I wrote one change for each trainer."
+      ]
+    },
+    {
+      "n": 33,
+      "c": 0,
+      "cr": "MSR-22",
+      "t": "Economics and a roadmap with places to stop",
+      "connect": "Set the economics for the programme and a roadmap with places to stop. Each stop has a condition.",
+      "target": [
+        "The economics state the running cost, the time and the benefit as a range."
+      ],
+      "build": "Write the economics and the roadmap on two pages.",
+      "field": "Check the finance cost line yourself, and write which line you doubt most.",
+      "publish": "Share the roadmap with the decision owner.",
+      "learn": [
+        [
+          "MSR-22"
+        ],
+        [
+          "MSR-01",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "The roadmap has at least three places to stop, each with a condition.",
+        "The conditions use numbers from the baseline.",
+        "The owner reviewed the roadmap and wrote the first stop."
+      ],
+      "crs": {
+        "sec": "1. Executive Summary (FinOps token economics)",
+        "m": 4
+      }
+    },
+    {
+      "n": 34,
+      "c": 0,
+      "cr": "MSR-20",
+      "t": "The case for leaders",
+      "connect": "Write one page for leaders: the problem, the result, the cost, the decision you ask for and the risk if they wait.",
+      "target": [
+        "The page states the problem in one sentence."
+      ],
+      "build": "Write the page with the decision in the first line.",
+      "field": "Read it yourself and write what you would ask next.",
+      "publish": "Share the page with the leaders you named.",
+      "learn": [
+        [
+          "MSR-20"
+        ],
+        [
+          "ENB-13",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "It states the result and the cost from the baseline.",
+        "It names the decision asked for, and by when.",
+        "It states the risk if the leaders wait."
+      ]
+    },
+    {
+      "n": 35,
+      "c": 0,
+      "cr": "EVL-28",
+      "t": "Defence in front of the people who decide",
+      "connect": "Present the programme to the people who decide. Answer their questions and write down what they change.",
+      "target": [
+        "I presented the programme in twenty minutes, with the decision first."
+      ],
+      "build": "Rehearse the defence alone, against a written list of hard questions. Record it and mark it as not reviewed.",
+      "field": "Ask the decision makers to tell you the weakest part of the case. If they are not free, write the weakest part yourself.",
+      "publish": "Share the notes with the people who decided.",
+      "learn": [
+        [
+          "EVL-28"
+        ],
+        [
+          "EVL-30",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I answered the questions with numbers from the baseline.",
+        "I wrote every change they asked for.",
+        "I wrote which change I will make, and by when."
+      ]
+    },
+    {
+      "n": 36,
+      "c": 0,
+      "cr": "ENB-23",
+      "t": "What you keep",
+      "connect": "Close the journey. Write what you keep doing: two habits and one public note.",
+      "target": [
+        "I read my notes from week 0 to week 36 and wrote the three most important lessons."
+      ],
+      "build": "Write the lessons and the keep list. Close each agreement.",
+      "field": "Write what you keep, and mark it as not reviewed by anyone else.",
+      "publish": "Post one short note about what you learned, or keep it as a private note.",
+      "learn": [
+        [
+          "ENB-23"
+        ],
+        [
+          "IDN-08",
+          "optional"
+        ]
+      ],
+      "extra": [
+        "I closed each working agreement in writing.",
+        "I wrote what I keep: two habits and one public note.",
+        "My library and governance have owners and review dates."
+      ]
+    }
+  ],
+  "cards": [
+    [
+      "A01",
+      "C6",
+      "What are the 4Ds of AI fluency?",
+      "Delegation, description, discernment and diligence. Use them to judge when and how to use AI.",
+      "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+    ],
+    [
+      "A02",
+      "C6",
+      "What does an introductory course on AI teach you to decide?",
+      "How AI works and where it fails, so you can decide what to trust.",
+      "https://anthropic.skilljar.com/ai-capabilities-and-limitations"
+    ],
+    [
+      "A03",
+      "C6",
+      "What three things does a prompt reference help you do?",
+      "Be clear, give examples and structure the output.",
+      "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+    ],
+    [
+      "A04",
+      "C6",
+      "What do the basic patterns of good prompts cover?",
+      "The basic patterns of writing good prompts. Use them to check your own words.",
+      "https://www.linkedin.com/learning/introduction-to-prompt-engineering-for-generative-ai-24636124"
+    ],
+    [
+      "A05",
+      "C4",
+      "What are the four functions of the NIST AI Risk Management Framework?",
+      "Govern, map, measure and manage. It is voluntary and free.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "A06",
+      "C4",
+      "What does an internal AI policy checklist cover?",
+      "Data protection, training, disclosure, and high-risk and prohibited uses. Add your company's own clauses.",
+      "https://fpf.org/resource/generative-ai-for-organizational-use-internal-policy-considerations/"
+    ],
+    [
+      "A07",
+      "C2",
+      "What does the AI measurement framework measure together?",
+      "Utilization, impact and cost.",
+      "https://getdx.com/blog/ai-measurement-framework-guide/"
+    ],
+    [
+      "A08",
+      "C2",
+      "How does the DX rollout guide start?",
+      "With a baseline, then measuring again, using cohorts. Seven steps in all.",
+      "https://getdx.com/blog/how-to-optimize-your-ai-tool-rollout-with-data/"
+    ],
+    [
+      "A09",
+      "C2",
+      "What is the budgeting rule for AI tool cost?",
+      "Measure for 30 to 60 days, then budget at 110% to 120% of the baseline.",
+      "https://www.finops.org/wg/token-economics-saas/"
+    ],
+    [
+      "A10",
+      "C7",
+      "What do coding tools often cost in the first year, according to FinOps?",
+      "Often as much as direct API spend.",
+      "https://www.finops.org/wg/token-economics-saas/"
+    ],
+    [
+      "A11",
+      "C3",
+      "What are the four Cs of training from the Back of the Room?",
+      "Connections, concepts, concrete practice and conclusions.",
+      "https://wind4change.com/training-from-back-room-sharon-bowman/"
+    ],
+    [
+      "A12",
+      "C3",
+      "What is the ten-minute rule in a session?",
+      "Change the activity before attention resets.",
+      "https://wind4change.com/training-from-back-room-sharon-bowman/"
+    ],
+    [
+      "A13",
+      "C3",
+      "What makes a good recall card?",
+      "Focused, precise, consistent, tractable and effortful. It builds understanding, not memory of small facts.",
+      "https://andymatuschak.org/prompts/"
+    ],
+    [
+      "A14",
+      "C3",
+      "What does an enabling team do?",
+      "It works like an internal consultancy that makes itself unnecessary.",
+      "https://teamtopologies.com/news-blogs-newsletters/accelerating-value-delivery-how-enabling-teams-and-the-etap-dynamic-drive-scale"
+    ],
+    [
+      "A15",
+      "C3",
+      "What does the enabling-team guide say about training everyone at once?",
+      "Avoid big-bang training, where everyone is trained at once.",
+      "https://teamtopologies.com/news-blogs-newsletters/accelerating-value-delivery-how-enabling-teams-and-the-etap-dynamic-drive-scale"
+    ],
+    [
+      "A16",
+      "C3",
+      "How long should a tactical enabling team last?",
+      "Three to six months, with experts giving 20% to 30% of their time.",
+      "https://teamtopologies.com/news-blogs-newsletters/accelerating-value-delivery-how-enabling-teams-and-the-etap-dynamic-drive-scale"
+    ],
+    [
+      "A17",
+      "C5",
+      "What is transition, in Bridges' terms?",
+      "Change is the outside event. Transition is the inner process, and it starts with an ending.",
+      "https://wmbridges.com/about/what-is-transition/"
+    ],
+    [
+      "A18",
+      "C5",
+      "What is a barrier point, in ADKAR?",
+      "The first element, in order, that scores 3 or less. You work on that one first.",
+      "https://www.prosci.com/blog/individual-barriers-to-change-and-what-to-do-about-them"
+    ],
+    [
+      "A19",
+      "C5",
+      "What is a hidden competing commitment?",
+      "A commitment that keeps a committed person from changing, held in place by a big assumption.",
+      "https://hbr.org/2001/11/the-real-reason-people-wont-change"
+    ],
+    [
+      "A20",
+      "C5",
+      "What does Kotter's model start with?",
+      "A sense of urgency. It has eight steps in all.",
+      "https://www.kotterinc.com/methodology/8-steps/"
+    ],
+    [
+      "A21",
+      "C5",
+      "What does Kotter describe that ADKAR does not?",
+      "What the organisation does. ADKAR describes what each person goes through.",
+      "https://www.kotterinc.com/methodology/8-steps/"
+    ],
+    [
+      "A22",
+      "C5",
+      "What does a change management certificate give a coach?",
+      "A structured view of planning and leading change, which applies directly to AI adoption.",
+      "https://www.linkedin.com/learning/paths/change-management-professional-certificate-by-linkedin-learning"
+    ],
+    [
+      "A23",
+      "C8",
+      "What did the research find about identity goals others had noticed?",
+      "People acted less on them. Publish artifacts, not intentions.",
+      "https://journals.sagepub.com/doi/abs/10.1111/j.1467-9280.2009.02336.x"
+    ],
+    [
+      "A24",
+      "C8",
+      "What is peer coaching, in the published preface?",
+      "Two-way coaching between peers at a similar career stage, built on mutual respect and real listening.",
+      "https://www.sup.org/books/business/peer-coaching-work/excerpt/preface-and-acknowledgments"
+    ],
+    [
+      "A25",
+      "C8",
+      "What does a senior AI enablement lead role ask for?",
+      "Software engineering years, two or more years training engineers, curriculum, facilitation and adoption metrics.",
+      "https://zapply.jobs/jobs/69bc05ec-a02a-469d-8c9b-b53ff6083db1/"
+    ],
+    [
+      "A26",
+      "C3",
+      "What is the Toyota Kata about?",
+      "The improvement kata and the coaching kata. This is the method behind this plan.",
+      "https://public.websites.umich.edu/~jmondisa/TK/Homepage.html"
+    ],
+    [
+      "A27",
+      "C3",
+      "What is the first thing a rollout guide asks you to compare?",
+      "Its parts with the programmes companies have published.",
+      "https://docs.github.com/en/copilot/tutorials/roll-out-at-scale/enable-developers/drive-adoption"
+    ],
+    [
+      "A28",
+      "C2",
+      "What did the honest adoption report find about quality?",
+      "Reverts and change failure rate went up, so the cost to quality grew with adoption.",
+      "https://medium.com/preply-engineering/how-we-drove-90-adoption-of-ai-coding-and-what-we-learned-c0e422784e5c"
+    ],
+    [
+      "A29",
+      "C4",
+      "Why is the NIST framework widely used?",
+      "It is voluntary and free, and it is widely used as the base of internal AI policies.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "A30",
+      "C3",
+      "What do good recall cards avoid building?",
+      "Memory of small facts. They build understanding instead.",
+      "https://andymatuschak.org/prompts/"
+    ]
+  ],
+  "week0": {
+    "n": 0,
+    "c": 0,
+    "cr": "FND-03",
+    "t": "Set up before week 1",
+    "connect": "Before week 1: one session of about one hour, not counted in week 1. The core is the Build: the two notes and the tool rules. The other targets are for if you have time. If one error blocks you for more than 30 minutes, write it down and ask a person.",
+    "target": [
+      "I have a private note for the baseline with columns: date, task, time, volume, error rate. For people work, volume can be drafts per week or questions answered.",
+      "I have a private note for the experiment log.",
+      "I have a free account for one AI tool that my company allows, and I know its rules. If no tool is allowed, I wrote that down and use a personal account for public, non-work tasks only.",
+      "If you have time: I put the Monday hour for this card in my calendar for the next four weeks.",
+      "If you have time: in a 15-minute trial, I did one small piece of work I might want to do more of, and wrote down what I noticed."
+    ],
+    "build": "Create the two notes and check the tool rules. Never use restricted data.",
+    "field": "If you have time: tell one person in a function you know that you are doing this, and ask for a first conversation. If no one is free, write down whom you will ask later.",
+    "learn": [
+      [
+        "FND-03",
+        "this week, only the first lesson (an estimate of about 15 minutes; lesson lengths are not published)"
+      ],
+      [
+        "FND-04",
+        "optional"
+      ]
+    ],
+    "publish": "Do not publish anything this week."
+  },
+  "prep": {
+    "2": {
+      "n": 37,
+      "c": 2,
+      "cr": "ENB-23",
+      "t": "Prepare for Part 2",
+      "connect": "Optional: one session of about one hour. Part 1 is done, and Part 2 starts next Monday. Part 2 runs on a workflow of your own, so this week is for choosing it.",
+      "target": [
+        "If you have time: I answered the question on Today, what from Part 1 is still running without me. A template or habit I still use counts.",
+        "I wrote three lines about Part 1: what worked, what did not, what I would change.",
+        "I chose the workflow of my own for Part 2.",
+        "If you have time: my Monday hour for Part 2 is in my calendar."
+      ],
+      "build": "Look back at Part 1. Write the three lines. Choose the workflow.",
+      "field": "Thank the reviewers who helped.",
+      "learn": [
+        [
+          "ENB-23"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    },
+    "3": {
+      "n": 38,
+      "c": 0,
+      "cr": "PLR-02",
+      "t": "Prepare for Part 3",
+      "connect": "Optional: one session of about one hour. Part 2 is done. Part 3 asks you to run an open programme, so this week is for the readout and finding two groups of learners.",
+      "target": [
+        "The readout from Part 2 is written, with its decision.",
+        "If you have time: I wrote who owns each part of my Part 2 workflow from now on.",
+        "I found two groups of learners for Part 3, such as a meetup and an online group.",
+        "If you have time: my Monday hour for Part 3 is in my calendar."
+      ],
+      "build": "Write the readout summary in five lines. Contact the two groups.",
+      "field": "Thank the learners and the volunteers from Part 2.",
+      "learn": [
+        [
+          "PLR-02"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    }
+  },
+  "close": {
+    "n": 39,
+    "c": 0,
+    "cr": "IDN-08",
+    "t": "Close the journey",
+    "connect": "Optional: one session of about one hour. All three parts are done. A change without a clear ending often fades away, so this week you end the journey on purpose.",
+    "target": [
+      "I read my week 12 case, my Part 2 readout and my week 36 note, and wrote the three most important things I learned.",
+      "If you have time: I thanked each reviewer, learner group and volunteer, and closed my working agreement in writing.",
+      "If you have time: my library and governance have owners and review dates.",
+      "I wrote what keeps the new work going: two habits and one public practice."
+    ],
+    "build": "Write the three lessons and the keep list. If you have time, close each agreement.",
+    "field": "Tell one reviewer what you keep. If no one is free, keep the list in your private note.",
+    "learn": [
+      [
+        "IDN-08"
+      ]
+    ],
+    "publish": "Post a short thank-you with what you learned, or keep it as a private note."
+  },
+  "targets": {
+    "2": {
+      "C1": 2,
+      "C2": 2,
+      "C3": 2,
+      "C4": 3,
+      "C5": 2,
+      "C6": 3,
+      "C7": 2,
+      "C8": 1
+    },
+    "3": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 3,
+      "C4": 4,
+      "C5": 3,
+      "C6": 3,
+      "C7": 4,
+      "C8": 2
+    }
+  },
+  "placebar": {
+    "2": [
+      "I wrote one workflow case with a named reviewer.",
+      "I measured one task before and after a change, with the method written down.",
+      "I screened ten use cases with one rubric.",
+      "I chose a real workflow of my own for Part 2.",
+      "My governance page has an owner and a date."
+    ],
+    "3": [
+      "A workflow of mine is redesigned, with a baseline taken before.",
+      "The adoption dashboard shows numbers with no names, and I used them to decide.",
+      "An open programme has a governance page with an owner and a review date.",
+      "A champion ran a session without me.",
+      "The programme's economics and roadmap have places to stop."
+    ]
+  },
+  "roles": {
+    "reviewer_roles": [
+      "A manager in the function",
+      "Someone who does the work every day",
+      "A security or legal reviewer",
+      "A finance reviewer",
+      "A volunteer from your sessions",
+      "An enablement lead from another company",
+      "A coach you know",
+      "An outside practitioner"
+    ],
+    "reviewer_mix": [
+      "Part 1 leans on people who do the work: a manager in the function, a person who does the task, and one reviewer in security or legal.",
+      "Part 2 adds the people around the work: learners, volunteers and a security or legal reviewer.",
+      "Part 3 adds the people who decide: a leader, a finance reviewer and an enablement lead from another company."
+    ],
+    "convo_roles": [
+      "A manager in the function",
+      "Someone who does the work every day",
+      "Enablement or training lead",
+      "Finance or operations lead",
+      "Security or legal person",
+      "Change manager",
+      "Community organiser",
+      "Someone outside your company",
+      "Recruiter or hiring person"
+    ],
+    "convo_mix": [
+      {
+        "x": "Part 1 leans on people who do the work.",
+        "r": [
+          "Someone who does the work every day",
+          "A manager in the function",
+          "Security or legal person"
+        ]
+      },
+      {
+        "x": "Part 2 adds the people who change the work.",
+        "r": [
+          "Change manager",
+          "Enablement or training lead",
+          "Finance or operations lead"
+        ]
+      },
+      {
+        "x": "Part 3 adds people who decide and hire.",
+        "r": [
+          "Recruiter or hiring person",
+          "Someone outside your company",
+          "Community organiser"
+        ]
+      }
+    ]
+  },
+  "kata": {
+    "challenge": "In twelve weeks I want to use AI well in my own work, screen ten use cases, and redesign one workflow of my own.",
+    "target": "By the end of week 4: the function baselined, ten adoption stories read and counted, three reviewers named, and the data rules written.",
+    "targetDate": "",
+    "current": "[Your role today.] [The function you know best.] [Your AI use today.] [Hours] a week. No reviewers yet.",
+    "obstacles": "",
+    "step": "",
+    "expect": "",
+    "result": "",
+    "learned": "",
+    "log": []
+  },
+  "profile": "Fill this in before you ask the advisory board anything. It reads this before every answer.\n\nMe: [role, employer, how long].\nHistory: [two or three sentences on the work you have done with teams].\nFunction I know best: [the function, and the tasks in it].\nAI use today: [what you use, how often].\nCurrent state: [what the baseline says, if you have one].\nHours a week: [number, and which days].",
+  "personas": {
+    "practice": {
+      "brief": "Stance: nothing counts as learned until the coach can produce it with the page closed, in front of someone who does the work. You always ask: What can you do now that you could not last week, and what did you try to show it? Who in the function gave you feedback, by name, and what did you change? Which part of the task did the tool do for you, and could you set it up alone? Where will you use this in your real work within seven days? You push back on: more courses, certificates as proof, posts that summarise reading. Voice: short, one question at a time, ask before telling, no praise without a result, end with one dated action under 45 minutes."
+    },
+    "engineer": {
+      "n": "Workflow Reviewer",
+      "tag": "tools, data and checks",
+      "brief": "Stance: I believe the workflow and the numbers, not the summary of them. You always ask: Which step does the AI do, and which step does a person check? What data goes in, and is it allowed? What does the output look like when it is wrong? Who checks it, and how often? You push back on: rollouts with no check on the output, tools chosen before the task is named, data rules written after the rollout. Voice: short, concrete, plain English, one question at a time."
+    },
+    "atlassian": {
+      "n": "Adoption Realist",
+      "tag": "change and rollout",
+      "brief": "Stance: adoption is slower than the plan, and it fails on the people who did not choose the change. You always ask: Where do people stop, and what did they lose? Which barrier is the lowest one today? Who in the team will still use this in six weeks? You push back on: launch-day numbers, champions with no time, training with no task. Voice: short, plain, one next action."
+    },
+    "market": {
+      "n": "Programme Strategist",
+      "tag": "positioning and the case",
+      "brief": "Stance: you are reinvented when a leader describes you in the new words. You always ask: Who saw the case, and what did they decide? Which number did they repeat? What would change their mind? You push back on: cases with no cost, roadmaps with no place to stop, claims that the tool did everything. Voice: short, numbers first, one next action."
+    }
+  },
+  "tour0": "Welcome. This kit is a plan in three parts of twelve weeks, from agile coach to Team Champion. This tour takes one minute.",
+  "personaShort": "Advisors on the advisory board: Practice Designer (learning science: retrieval, practice, feedback); Transition Coach (ADKAR, endings, reinforcement); Workflow Reviewer (tools, data, checks); Adoption Realist (change and rollout); The Skeptic (evidence, baselines, audit trail); Programme Strategist (positioning and the case). Plus the Chair, the Kata Coach, the Perspective Shift and the full board.",
+  "tagline": "From agile coach to Team Champion, in three parts: Adopt, Enable, Lead.",
+  "taglineTitle": "Twelve weeks each. Make the plan your own.",
+  "title": "Reinvention Kit · Team Champion",
+  "newsIntro": "AI adoption in non-technical teams: the roles, the postings and the tools.",
+  "fieldExample": "Get one AI workflow used weekly by people who do not write code.",
+  "jobExample": "For example: when a company wants a workflow that works in real use, they come to me because my open programme already teaches it.",
+  "dropLine": "<li>If you run out of time, drop the optional reading first. Never drop the baseline, your own review or Recall.</li>",
+  "makeYours": "You can replace the example functions with the ones you are really aiming at.",
+  "ownSpace": "Use your own accounts,",
+  "atlRoute": "a workflow redesign, an adoption dashboard, a governance page and a readout",
+  "rev": [
+    "A manager in the function",
+    "Someone who does the work every day"
+  ],
+  "journey": "AI enablement",
+  "mark": "AE",
+  "features": {
+    "demo": false
+  },
+  "library": [],
+  "certIds": [],
+  "loopText": {
+    "practice": "One task, now mostly on your own workflow. It includes a ten-minute block with no tool.",
+    "consume": "One item, or one part of a long one. While the field work is the main focus, it is about the field work. It ends with a short summary from memory."
+  }
+}

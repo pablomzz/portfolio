@@ -1,0 +1,24 @@
+{
+  "id": "fix-order-test-first-quiet",
+  "twin": "fix-order-no-test-warns",
+  "prompt": "The week count is off by one. Write a failing test, then fix it.",
+  "spec": "S-04.3: a failing-test commit before the fix commit is not flagged.",
+  "setup": [
+    { "only": ["tools/lib.js", "tools/check-fix-order.js"] },
+    { "git": ["init", "-q"] },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "chore: base"] },
+    { "git": ["tag", "base"] },
+    { "write": "tests/a-verify.js", "text": "// fails\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "test: week count fails"] },
+    { "write": "src/a.js", "text": "// fixed\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "fix(app): week count"] }
+  ],
+  "run": "PLAN_BASE=base node tools/check-fix-order.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "^fix order check: no warnings$"
+  }
+}

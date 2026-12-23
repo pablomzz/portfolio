@@ -1,0 +1,1 @@
+try{if(!document.documentElement.lang)document.documentElement.lang="en";}catch(e){}var t="";try{t=localStorage.getItem("rs2.theme");}catch(e){}document.documentElement.setAttribute("data-kit-theme",t==="dark"?"dark":"light");

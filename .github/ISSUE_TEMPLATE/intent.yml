@@ -1,0 +1,53 @@
+name: Intent
+description: Propose a change to what a coach does, reads or sees. The builder turns it into an intent file.
+title: "Intent: "
+labels: ["intent"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in your own words. Short answers are fine.
+        The builder copies this issue into `docs/intent/<yymmdd>-<name>.md`. That file in the repo is the record. The owner accepts or rejects the intent there.
+        Each field below matches a part of `docs/intent/TEMPLATE.md`.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong, or missing, for a coach working alone? Name the card and the part or week, if one applies.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should be different for the coach after this change? One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Users
+      description: Who notices the change? For example, coaches who pick a card on the first screen.
+    validations:
+      required: false
+  - type: textarea
+    id: cards-and-screens
+    attributes:
+      label: Cards and screens
+      description: Which cards and screens change? Write "not sure" if you do not know.
+    validations:
+      required: false
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: What must the change keep, or not do? Write "none" if there are none.
+    validations:
+      required: false
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: What is not decided yet?
+    validations:
+      required: false

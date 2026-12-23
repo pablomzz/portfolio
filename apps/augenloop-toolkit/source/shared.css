@@ -1,0 +1,33 @@
+/* What each page of the toolkit shares: the pill of the five stages, the opening, and the end. build.js links it after the styles of the page.
+   A page brings its own names for paper, ink and lines (--bg, --text, --muted, --line, --panel, --alt). */
+:root{--acc:light-dark(#A84928,#F0A07C);--on:light-dark(#fff,#1A120E)}
+:where(a){color:var(--acc)}:where(small){font-size:max(12px,.83em)}:where(button,input,select,textarea){font-family:inherit}
+header.top{position:fixed!important;inset:0 0 auto;z-index:9;border:0!important;background:none!important}header.top .in{display:none!important}
+.home-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 12px 0;font:500 14px/1.2 'DM Sans',system-ui,sans-serif}
+.home-bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--text);text-decoration:none;white-space:nowrap}
+.home-bar>a{border:1px solid var(--line);background:color-mix(in oklab,var(--bg) 72%,transparent)}
+.stages{display:flex;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--bg) 72%,transparent)}
+.stages a[aria-current]{background:var(--acc);color:var(--on)}
+.home-bar a:hover{text-decoration:underline;text-underline-offset:4px}
+/* A phone has room for the drawings of the stages. The label above the title says the name of the current one. */
+@media(max-width:699px){.stages a{width:44px;padding:0;justify-content:center;font-size:0;gap:0}.home-bar>a{padding:0 12px}}
+header.open{display:block;margin:0!important;padding:34px 0 24px!important}
+header.open h1{font-size:clamp(34px,7vw,58px)!important;line-height:1.08!important;margin:10px 0 12px!important;max-width:18ch;text-wrap:balance}
+header.open p.say{margin:0;max-width:44ch;color:var(--muted);font-size:clamp(18px,2.4vw,21px)}
+.stage-label{margin:0;font-size:12px;color:var(--muted)}
+:is(h1,h2,h3)[tabindex="-1"]:focus-visible{outline:none}
+svg[role=img]{overflow:visible}
+.about{margin-top:10px;max-width:66ch;color:var(--muted);font-size:15px}
+.about summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--text);font-weight:500;list-style:none;border-bottom:1px solid var(--line)}
+.about summary::-webkit-details-marker{display:none}.about summary::after{content:"+";margin-left:8px;color:var(--acc)}.about[open] summary::after{content:"–"}
+.about p{font-size:15px!important;color:var(--muted);margin:12px 0 0!important}.about ol{margin:12px 0 0;padding-left:20px}
+.first{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}.first>*{margin:0!important}.first .bar{flex-wrap:wrap!important}
+.stage-close{margin:0 auto 18px!important;text-align:center;font-size:19px;color:var(--muted)}
+.why-off{font-size:14px;color:var(--muted);margin:8px 0 0}.why-off:empty{display:none}
+/* The one-pager is a sheet of paper in both themes. */
+#out.slide{color-scheme:light;background:#fff;color:var(--text)}
+[aria-invalid=true]{border-color:var(--acc)!important;outline:1px solid var(--acc)}
+.ask{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--panel);color:var(--text);font:16px/1.5 'DM Sans',system-ui,sans-serif}.ask::backdrop{background:rgba(42,33,28,.45)}.ask p{margin:0 0 16px;white-space:pre-line}.ask div{display:flex;gap:8px;flex-wrap:wrap}
+.ask button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:600 15px 'DM Sans',system-ui,sans-serif;cursor:pointer}.ask button.ask-main{background:var(--acc);color:var(--on)}
+.framed .prints{display:none!important}
+@media print{:root{color-scheme:light!important}.home-bar,.stage-close{display:none!important}}

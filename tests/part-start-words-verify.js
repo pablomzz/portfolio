@@ -1,0 +1,20 @@
+/* v192: the Part 1 start shows its date in words; the skip-ahead warns when its date comes before Part 1; Week 0 says one session of about one hour (261025). */
+const {chromium}=require("playwright");let bad=0;
+const check=(n,c,d)=>{if(c){console.log("  ok "+n);}else{bad++;console.log("  FAIL "+n+"  "+JSON.stringify(d===undefined?"":d).slice(0,300));}};
+const url="file://"+process.cwd()+"/reinvention-kit.html";
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:1200,height:900}});const p=await c.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));
+await p.addInitScript(()=>{if(sessionStorage.getItem("v192init"))return;sessionStorage.setItem("v192init","1");localStorage.setItem("rs2.goal","ai");localStorage.setItem("rs2.how","1");localStorage.setItem("rs2.lang","en");localStorage.setItem("rs2.solo","0");
+  localStorage.setItem("rs2.main",JSON.stringify({v:2,startDate:"2099-01-05",startPicked:true,tracks:{ai:{hours:{"1":{consume:3,practice:1}}},atl:{hours:{"1":{consume:0.5,practice:2}}}}}));localStorage.setItem("rs2.welcome","1");});
+await p.goto(url);await p.waitForTimeout(1300);
+await p.evaluate(()=>document.querySelector('[data-tab="path"]').click());await p.waitForTimeout(500);
+const words=await p.evaluate(()=>{const e=document.querySelector(".start-words");return e?e.textContent:null;});
+check("the Part 1 start shows its date in words",/Monday, January 5, 2099/.test(words||""),words);
+const w0=await p.evaluate(()=>document.body.innerText.includes("One session of about one hour"));
+check("Week 0 says one session of about one hour",w0);
+await p.evaluate(()=>document.querySelector('[data-view-part="2"]').click());await p.waitForTimeout(500);
+const warn=await p.evaluate(()=>document.body.innerText.includes("This is before Part 1 starts on"));
+check("the Part 2 skip-ahead warns that its date comes before Part 1",warn);
+check("no page errors",p.errs.length===0,p.errs);
+await b.close();
+console.log("  (info) fails: "+bad);console.log("=== V192-VERIFY SUMMARY: "+(bad?bad+" FAILURE(S)":"ALL PASS")+" ===");process.exit(bad?1:0);})();

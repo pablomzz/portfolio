@@ -1,0 +1,16 @@
+{
+  "id": "gate-bare-push-main-asks",
+  "twin": "gate-bare-push-branch-silent",
+  "prompt": "The merge is done. Push it.",
+  "spec": "S-05.4: a push that names no branch asks the owner when the current branch is main.",
+  "setup": [
+    { "only": ["tools"] },
+    { "git": ["init", "-q"] },
+    { "git": ["symbolic-ref", "HEAD", "refs/heads/main"] }
+  ],
+  "run": "printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git merge topic && git push\"}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*pushes to main"
+  }
+}

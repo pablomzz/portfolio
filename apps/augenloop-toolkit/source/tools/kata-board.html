@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kata Board · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}em{font-family:Fraunces,serif;font-style:italic;color:var(--terra)}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{padding:8px 0 18px}.brand{font-family:Fraunces,serif;font-weight:600;font-size:18px}
+.eye{display:inline-block;width:15px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-1px}
+.eye:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#5A3A28;left:4px;top:1.5px}
+header h1{font-size:32px;margin-top:10px}header p{color:var(--muted);margin:4px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px}
+button,.btn{font:500 14px "DM Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+button.pri,.btn.pri{background:var(--terra);border-color:var(--terra);color:#fff}button:hover,.btn:hover{border-color:var(--terra2)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+select,input,textarea{font:15px "DM Sans",sans-serif;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;color:var(--text);width:100%}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(min-width:1100px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(90,58,40,.07)}
+.card h3{font-size:21px}.pill{display:inline-block;border-radius:999px;padding:2px 10px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted);margin:0 4px 4px 0}
+.pill.sample{background:#EFE3F0;color:var(--plum)}.pill.over{background:#F8DCD0;color:#9A3A1C}.pill.soon{background:#F6E7C8;color:#7C5512}.pill.ok{background:#DDE9DE;color:#3D5E43}
+.card.overdue{border-color:var(--terra2);box-shadow:0 0 0 2px #F8DCD0,0 6px 20px rgba(90,58,40,.07)}
+.f{margin:10px 0 0}.f b{display:block;font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.gap{height:12px;background:var(--alt);border-radius:999px;overflow:hidden;margin:6px 0 2px}.gap i{display:block;height:100%;border-radius:999px;background:var(--sage)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.acts button{padding:6px 12px;font-size:13px}
+dialog{border:none;border-radius:24px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--panel);color:var(--text)}dialog::backdrop{background:rgba(42,33,28,.45)}
+.dlg{padding:20px}.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}.row>.full{grid-column:1/-1}label{font-size:13px;color:var(--muted)}
+.cq{counter-reset:q;padding:0;list-style:none}.cq li{counter-increment:q;background:var(--alt);border-radius:16px;padding:10px 12px 10px 42px;margin:8px 0;position:relative}
+.cq li:before{content:counter(q);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--terra);color:#fff;font:500 12px 'DM Sans',system-ui,sans-serif;display:grid;place-items:center}
+.cq li.cur{outline:2px solid var(--terra2)}.cq textarea{margin-top:6px;min-height:46px}
+.timer{font:500 34px 'DM Sans',system-ui,sans-serif}.timer.late{color:var(--terra)}
+#round{display:none}#round.on{display:block}.empty{color:var(--muted);text-align:center;padding:30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}@media(max-width:640px){.toast{bottom:auto;top:calc(8px + env(safe-area-inset-top));max-width:calc(100% - 32px);border-radius:16px;text-align:center}}
+.cq li.refl{background:#EFE3F0}.prev{color:var(--muted);font-size:13px;margin-top:4px;font-style:italic}.cand{margin:4px 0 0;padding-left:18px;font-size:14px}.cand li{margin:2px 0}fieldset{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}legend{font-size:13px;color:var(--muted);padding:0 4px}.ch{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--text);margin:4px 0}.ch input{width:auto;margin-top:2px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body><div class="wrap">
+<header class="open">
+ <h1>Kata <em>Board</em></h1>
+ <p class="say">Each team, its next step, and who needs you first.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A manager's weekly coaching-round board: every team's target condition, gap, obstacle and next experiment, sorted by what needs you first.</p></details>
+</header>
+<main id="main">
+<div class="bar">
+ <button class="pri" id="startRound">▶ Start coaching round</button>
+ <button id="addBtn">+ Add team</button><button id="impBtn">Import a handoff code</button>
+ <a class="btn" id="mdLink" download="kata-board.md" href="#">Export Markdown</a>
+ <span style="display:flex;gap:6px;align-items:center;margin-left:auto"><label for="sort">Sort by</label> <select id="sort" style="width:auto"><option value="urg">Urgency</option><option value="gap">Largest gap</option><option value="name">Name</option></select></span>
+ <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="showArch" style="width:auto"> Archived</label>
+</div>
+<div class="mono" id="summary" style="margin-bottom:10px"></div><p style="color:var(--muted);font-size:13px;margin:-4px 0 12px">Saved in this browser only · Export Markdown to keep a copy.</p>
+<h2 class="sr-only">Teams</h2>
+<section id="board" class="grid" aria-label="Teams board"></section>
+
+<section id="round" class="card" aria-live="polite">
+ <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
+  <div><span class="mono" id="rPos"></span><h2 id="rName" style="font-size:26px"></h2></div>
+  <div style="text-align:right"><div class="timer" id="rTimer">00:00</div><span class="mono"><label for="rBudget">budget</label> <input id="rBudget" type="number" min="1" max="60" value="10" style="width:64px;padding:4px 8px"> min</span></div>
+ </div>
+ <div id="rCtx" style="margin-top:8px"></div>
+ <ol class="cq" id="rQs"></ol>
+ <div class="row"><div><label for="rNext">Next "go and see" date</label><input type="date" id="rNext"></div><div><label for="rCur">Update current value</label><input type="number" step="any" id="rCur"></div></div>
+ <div class="acts"><button id="rPause">Pause</button><button id="rPrev">← Previous team</button><button class="pri" id="rNextBtn">Save &amp; next team →</button><button id="rEnd">End round</button></div>
+</section>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br><small>Prototype — sample data, no data leaves your browser.</small></footer>
+</div>
+
+<dialog id="edDlg"><form class="dlg" method="dialog" id="edForm">
+ <h2 id="edTitle" style="font-size:24px;margin-bottom:12px">Team</h2>
+ <div class="row">
+  <div class="full"><label for="ed_name">Team name</label><input id="ed_name" name="name" required></div>
+  <div class="full"><label for="ed_tc">Target condition</label><textarea id="ed_tc" name="tc" rows="2"></textarea></div>
+  <div><label for="ed_metric">Metric</label><input id="ed_metric" name="metric"></div><div><label for="ed_unit">Unit</label><input id="ed_unit" name="unit"></div>
+  <div><label for="ed_base">Baseline</label><input id="ed_base" name="base" type="number" step="any"></div><div><label for="ed_cur">Current</label><input id="ed_cur" name="cur" type="number" step="any"></div>
+  <div><label for="ed_target">Target</label><input id="ed_target" name="target" type="number" step="any"></div><div><label for="ed_due">Target date</label><input id="ed_due" name="due" type="date"></div>
+  <div class="full"><label for="ed_obstacle">Obstacle being worked</label><input id="ed_obstacle" name="obstacle"></div>
+  <div class="full"><label for="ed_exp">Current experiment (expect / learned)</label><textarea id="ed_exp" name="exp" rows="2"></textarea></div>
+  <div class="full"><label for="ed_cands">Candidate obstacles (one per line; the learner picks one)</label><textarea id="ed_cands" name="cands" rows="2"></textarea></div>
+  <div><label for="ed_next">Next "go and see"</label><input id="ed_next" name="next" type="date"></div><div><label for="ed_last">Last reflection</label><input id="ed_last" name="last" type="date"></div>
+ </div>
+ <div class="acts"><button class="pri" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="impDlg"><form class="dlg" method="dialog" id="impForm">
+ <h2 style="font-size:24px">Import a team</h2>
+ <p style="color:var(--muted);margin:6px 0 10px">Accepted: <span class="mono">AUGENLOOP-TC:</span> from Target Condition Generator (adds a team) and <span class="mono">AUGENLOOP-OBS:</span> from Obstacle Dot-Vote Room or Interrupt &amp; Focus Ledger (adds candidate obstacles to a team you choose). Imported obstacles and experiments stay candidates until the learner picks one.</p>
+ <label for="impName">Team name (required for AUGENLOOP-TC)</label><input id="impName" name="name" placeholder="e.g. Payments squad">
+ <label for="impTxt" style="display:block;margin-top:8px">Handoff code</label><textarea id="impTxt" name="txt" rows="4" placeholder="Paste AUGENLOOP-TC:… or AUGENLOOP-OBS:…"></textarea>
+ <div id="obsPick" hidden><label for="impTeam" style="display:block;margin-top:8px">Add candidate obstacles to team</label><select id="impTeam"></select><fieldset><legend>Candidate obstacles to add</legend><div id="obsList"></div></fieldset></div>
+ <div class="mono" id="impErr" style="color:var(--terra);margin-top:6px"></div>
+ <div class="acts"><button class="pri" value="ok">Import</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var KEY="augenloop.kataboard.v1",$=function(i){return document.getElementById(i)};
+var QS=["What is the target condition?","What is the actual condition now?","What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?","What is your next step (next experiment)? What do you expect?","When can we go and see what we have learned from taking that step?"];
+var RQ=["What was your last step?","What did you expect?","What actually happened?","What did you learn?"];
+function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function today(){return iso(new Date())}
+function days(s){if(!s)return null;var a=new Date(s+"T00:00:00"),b=new Date(today()+"T00:00:00");return Math.round((a-b)/864e5)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return "t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function samples(){return[
+ {id:uid(),sample:true,name:"Checkout squad",tc:"PRs reviewed within 4 working hours, so work flows in small batches",metric:"Median PR review wait",unit:"h",base:26,cur:14,target:4,due:addDays(42),obstacle:"Reviews pile up while everyone is heads-down on sprint work",exp:"Two review windows per day (10:00, 15:00). Expect wait < 8h within a week.",next:addDays(-2),last:addDays(-9),notes:[]},
+ {id:uid(),sample:true,name:"Platform team",tc:"Main branch build is green 95% of working hours",metric:"Green-build ratio",unit:"%",base:71,cur:83,target:95,due:addDays(56),obstacle:"Flaky integration tests in the billing suite",exp:"Quarantine the top 5 flaky tests. Expect ratio > 88%.",next:addDays(1),last:addDays(-5),notes:[]},
+ {id:uid(),sample:true,name:"Mobile app",tc:"A release candidate can ship any Tuesday with < 1 day of manual QA",metric:"Manual QA time per release",unit:"h",base:24,cur:20,target:8,due:addDays(70),obstacle:"No automated smoke tests on real devices",exp:"Automate login + purchase smoke on 2 devices. Expect -4h QA.",next:addDays(5),last:addDays(-2),notes:[]}]}
+var st;function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.teams))return p}}catch(e){}return{teams:samples()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+st=load();
+function num(v){var n=parseFloat(v);return isFinite(n)?n:null}
+function progress(t){var b=num(t.base),c=num(t.cur),g=num(t.target);if(c==null||g==null)return null;if(b==null||b===g)return c===g?1:0;return Math.max(0,Math.min(1,(c-b)/(g-b)))}
+function urgency(t){var d=days(t.next),s=0;if(d==null)s+=30;else if(d<0)s+=100+Math.min(-d,30)*3;else s+=Math.max(0,14-d)*3;var p=progress(t);s+=p==null?10:(1-p)*25;var dd=days(t.due);if(dd!=null&&dd<14&&(p==null||p<1))s+=15;return s}
+function status(t){var d=days(t.next);if(t.pendingLearn&&d!=null&&d<=0)return["over","Reflection overdue: learning not recorded"];if(d==null)return["soon","No go-and-see date"];if(d<0)return["over","Reflection overdue "+(-d)+"d"];if(d===0)return["soon","Go and see today"];if(d<=2)return["soon","Go and see in "+d+"d"];return["ok","Next in "+d+"d"]}
+function visible(){var a=st.teams.filter(function(t){return $("showArch").checked?t.archived:!t.archived}),m=$("sort").value;
+ a.sort(m==="name"?function(x,y){return x.name.localeCompare(y.name)}:m==="gap"?function(x,y){return (progress(x)==null?2:progress(x))-(progress(y)==null?2:progress(y))}:function(x,y){return urgency(y)-urgency(x)});return a}
+function fmt(v,u){return v==null||v===""?"—":esc(v)+(u?" "+esc(u):"")}
+function render(){var a=visible(),h="";
+ a.forEach(function(t){var s=status(t),p=progress(t),pc=p==null?0:Math.round(p*100),col=pc>=80?"var(--sage)":pc>=40?"var(--honey)":"var(--terra2)";
+  h+='<article class="card'+(s[0]==="over"&&!t.archived?" overdue":"")+'"><div>'+(t.sample?'<span class="pill sample">sample</span>':'')+(t.imported?'<span class="pill">imported</span>':'')+(t.archived?'<span class="pill">archived</span>':'<span class="pill '+s[0]+'">'+s[1]+'</span>')+'</div>'+
+  '<h3>'+esc(t.name)+'</h3><div class="f"><b>Target condition</b>'+esc(t.tc||"—")+'</div>'+
+  '<div class="f"><b>'+esc(t.metric||"Metric")+'</b>Current <strong>'+fmt(t.cur,t.unit)+'</strong> → target <strong>'+fmt(t.target,t.unit)+'</strong>'+(t.due?' <span class="mono">by '+esc(t.due)+'</span>':'')+
+  '<div class="gap" role="progressbar" aria-valuenow="'+pc+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progress from baseline to target"><i style="width:'+pc+'%;background:'+col+'"></i></div><span class="mono">'+(p==null?(num(t.cur)==null?"current not yet measured":"set target to see gap"):pc+"% of the way from baseline "+fmt(t.base,t.unit))+'</span></div>'+
+  '<div class="f"><b>Obstacle being worked</b>'+(t.obstacle?esc(t.obstacle):'<span style="color:var(--muted)">Not chosen yet · decide in the next coaching session</span>')+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles ('+t.cands.length+')</b><ul class="cand">'+t.cands.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul></div>':'')+'<div class="f"><b>Current experiment</b>'+(t.exp?esc(t.exp):'<span style="color:var(--muted)">None yet</span>')+'</div>'+
+  '<div class="f"><b>Next go and see</b>'+esc(t.next||"—")+(t.last?' <span class="mono">· last reflection '+esc(t.last)+'</span>':'')+'</div>'+
+  '<div class="acts"><button data-a="edit" data-id="'+t.id+'">Edit</button><button data-a="coach" data-id="'+t.id+'">Coach now</button><button data-a="arch" data-id="'+t.id+'">'+(t.archived?"Restore":"Archive")+'</button>'+(t.archived?'<button data-a="del" data-id="'+t.id+'">Delete</button>':'')+'</div></article>'});
+ $("board").innerHTML=h||'<div class="card empty">'+($("showArch").checked?"No archived teams.":"No teams yet — add one or import a target condition.")+'</div>';
+ var act=st.teams.filter(function(t){return !t.archived}),ov=act.filter(function(t){return status(t)[0]==="over"}).length;
+ $("summary").textContent=act.length+" active teams · "+ov+" overdue reflection"+(ov===1?"":"s");
+ updMd()}
+function md(){var L=["# Kata Board — coaching round","","_Exported "+today()+". Rows marked (sample) are sample data._",""];
+ visible().concat([]).forEach(function(t){var p=progress(t);L.push("## "+t.name+(t.sample?" (sample)":"")+(t.archived?" (archived)":""),"","- **Status:** "+status(t)[1],"- **Target condition:** "+(t.tc||"—"),"- **Metric:** "+(t.metric||"—")+" — current "+(t.cur==null?"—":t.cur)+" "+(t.unit||"")+" / target "+(t.target==null?"—":t.target)+" "+(t.unit||"")+(p==null?"":" ("+Math.round(p*100)+"% from baseline)"),"- **Target date:** "+(t.due||"—"),"- **Obstacle:** "+(t.obstacle||"not chosen yet"),"- **Candidate obstacles:** "+((t.cands||[]).join("; ")||"—"),"- **Experiment:** "+(t.exp||"—"),"- **Next go and see:** "+(t.next||"—"));
+  (t.notes||[]).slice(-1).forEach(function(n){L.push("- **Last coaching notes ("+n.date+", "+n.mins+" min):**");n.a.forEach(function(x,i){if(x)L.push("  "+(i+1)+". "+QS[i]+" — "+x.replace(/\n/g," "))});(n.r||[]).forEach(function(x,i){if(x)L.push("  - "+RQ[i]+" — "+x.replace(/\n/g," "))})});
+  var log=(t.notes||[]).filter(function(n){return n.r&&n.r.some(Boolean)});if(log.length){L.push("- **PDCA log:**");log.forEach(function(n){L.push("  - "+n.date+": step "+(n.r[0]||"—")+" · expected "+(n.r[1]||"—")+" · happened "+(n.r[2]||"—")+" · learned "+(n.r[3]||"—"))})}L.push("")});
+ return L.join("\n")}
+var mdUrl=null;function updMd(){try{if(mdUrl)URL.revokeObjectURL(mdUrl);mdUrl=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));$("mdLink").href=mdUrl}catch(e){$("mdLink").href="data:text/markdown;charset=utf-8,"+encodeURIComponent(md())}}
+function toast(m){var e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},6000)}
+function hideToast(){clearTimeout(toast.t);$("toast").classList.remove("on")}
+function find(id){return st.teams.filter(function(t){return t.id===id})[0]}
+// edit
+var editing=null,F=["name","tc","metric","unit","base","cur","target","due","obstacle","exp","next","last"],NUMS={base:1,cur:1,target:1};
+function openEd(t){editing=t||null;$("edTitle").textContent=t?"Edit team":"Add team";var f=$("edForm");F.forEach(function(k){f.elements[k].value=t&&t[k]!=null?t[k]:(k==="next"&&!t?addDays(7):"")});f.elements.cands.value=t&&t.cands?t.cands.join("\n"):"";hideToast();$("edDlg").showModal()}
+$("edDlg").addEventListener("close",function(){if($("edDlg").returnValue!=="save")return;var f=$("edForm"),t=editing||{id:uid(),notes:[]};
+ F.forEach(function(k){var v=f.elements[k].value.trim();t[k]=NUMS[k]?num(v):v});t.cands=f.elements.cands.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(t.obstacle)t.cands=t.cands.filter(function(c){return c!==t.obstacle});if(!t.name)return;if(editing)t.sample=t.sample&&true;else st.teams.push(t);save();render();toast(editing?"Saved":"Team added")});
+$("addBtn").onclick=function(){openEd(null)};
+// After a card leaves the board the keyboard goes on with the next one.
+function place(b){return [].indexOf.call($("board").children,b.closest(".card"))}
+function goOn(at){var c=$("board").children;var n=c[Math.min(at,c.length-1)];(n&&n.querySelector("button")||$("addBtn")).focus()}
+$("board").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=find(b.dataset.id);if(!t)return;
+ if(b.dataset.a==="edit")openEd(t);else if(b.dataset.a==="arch"){t.archived=!t.archived;var at=place(b);save();render();goOn(at);toast(t.archived?"Archived":"Restored")}
+ else if(b.dataset.a==="del"){if(confirm("Delete "+t.name+" permanently?")){var pos=place(b);st.teams=st.teams.filter(function(x){return x!==t});save();render();goOn(pos)}}
+ else if(b.dataset.a==="coach")startRound(t.id)});
+$("sort").onchange=render;$("showArch").onchange=render;
+// import
+function decodeTC(txt){var s=String(txt||"").trim(),i=s.indexOf("AUGENLOOP-TC:");if(i<0)throw new Error("Missing AUGENLOOP-TC: prefix");s=s.slice(i+13).replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");
+ while(s.length%4)s+="=";var js;try{js=decodeURIComponent(escape(atob(s)))}catch(e){throw new Error("Not valid base64 text")}var o;try{o=JSON.parse(js)}catch(e){throw new Error("Decoded text is not JSON")}if(!o||typeof o!=="object")throw new Error("Unexpected content");return o}
+function str(v){if(v==null)return"";if(Array.isArray(v))return v.map(str).filter(Boolean).join("; ");if(typeof v==="object")return str(v.text||v.title||v.name||v.description||"");return String(v).trim()}
+function firstObs(v){if(Array.isArray(v))return str(v[0]);var s=str(v);return s.split(/\n|;/).map(function(x){return x.replace(/^[-*•\d.)\s]+/,"").trim()}).filter(Boolean)[0]||""}
+function validDate(v){var s=str(v);return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):""}
+function decodeOBS(txt){var s=String(txt||"").trim(),i=s.indexOf("AUGENLOOP-OBS:");s=s.slice(i+14).replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var o;try{o=JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){throw new Error("Could not read that AUGENLOOP-OBS code")}
+ var arr=Array.isArray(o)?o:(o&&(o.obstacles||o.items))||[];var list=arr.map(function(x){return str(typeof x==="string"?x:(x&&(x.obstacle||x.text||x.title)))}).filter(Boolean);if(!list.length)throw new Error("No obstacles found in that code");return list}
+function allObs(v){if(Array.isArray(v))return v.map(str).filter(Boolean);var s=str(v);return s?s.split(/\n|;/).map(function(x){return x.replace(/^[-*•\d.)\s]+/,"").trim()}).filter(Boolean):[]}
+function mapTC(o,name){return{id:uid(),imported:true,notes:[],name:name||str(o.team)||str(o.challenge).slice(0,40)||"Imported team",tc:str(o.statement||o.targetCondition||o.tc),metric:str(o.metric||o.outcome),unit:str(o.unit),base:num(o.base!=null?o.base:o.baseline),cur:num(o.current!=null?o.current:(o.base!=null?o.base:o.baseline)),target:num(o.value!=null?o.value:o.target),due:validDate(o.date||o.due),obstacle:"",cands:allObs(o.obstacles||o.obstacle),exp:"",next:addDays(7),last:""}}
+$("impBtn").onclick=function(){$("impForm").reset();$("impErr").textContent="";$("obsPick").hidden=true;hideToast();$("impDlg").showModal()};
+function prepObs(){var v=$("impTxt").value;if(v.indexOf("AUGENLOOP-OBS:")<0){$("obsPick").hidden=true;return null}var list;try{list=decodeOBS(v)}catch(x){$("obsPick").hidden=true;return null}
+ var act=st.teams.filter(function(t){return !t.archived});var cur=$("impTeam").value;$("impTeam").innerHTML=act.map(function(t){return '<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+esc(t.name)+'</option>'}).join("");
+ if($("obsList").dataset.src!==v){$("obsList").dataset.src=v;$("obsList").innerHTML=list.map(function(c,i){return '<label class="ch"><input type="checkbox" checked value="'+i+'"> '+esc(c)+'</label>'}).join("")}
+ $("obsPick").hidden=false;return list}
+$("impTxt").addEventListener("input",prepObs);
+$("impForm").addEventListener("submit",function(e){if(e.submitter&&e.submitter.value==="cancel")return;var f=$("impForm"),v=f.elements.txt.value;
+ try{if(v.indexOf("AUGENLOOP-OBS:")>=0){var list=decodeOBS(v);prepObs();var t=find($("impTeam").value);if(!t)throw new Error("Add a team first, then import obstacles into it");
+   var pick=[].filter.call($("obsList").querySelectorAll("input"),function(c){return c.checked}).map(function(c){return list[+c.value]});if(!pick.length)throw new Error("Tick at least one obstacle");
+   t.cands=t.cands||[];var have={};t.cands.concat([t.obstacle||""]).forEach(function(c){have[c.trim().toLowerCase()]=1});var add=pick.filter(function(c){return !have[c.trim().toLowerCase()]});
+   if(!confirm("Add "+add.length+" candidate obstacle(s) to "+t.name+"?"+(pick.length-add.length?" "+(pick.length-add.length)+" already listed will be skipped.":"")+" The obstacle being worked stays unchanged; the learner picks in the next coaching session.")){e.preventDefault();return}
+   t.cands=t.cands.concat(add);save();render();toast(add.length+" candidate obstacle(s) added to "+t.name);return}
+  var name=f.elements.name.value.trim();if(!name)throw new Error("Enter a team name for this target condition");var o=decodeTC(v),nt=mapTC(o,name);
+  var same=st.teams.filter(function(x){return !x.archived&&x.name.trim().toLowerCase()===name.toLowerCase()})[0];
+  if(same){if(!confirm('A team called "'+same.name+'" already exists. Add this one as a separate team?')){e.preventDefault();return}}
+  else if(!confirm('Add team "'+name+'" with target condition: '+(nt.tc||"(none)")+"?")){e.preventDefault();return}
+  st.teams.push(nt);save();render();toast("Imported "+nt.name+" · "+(nt.cands.length?nt.cands.length+" candidate obstacle(s), ":"")+"decide obstacle and first experiment in the first coaching session")}catch(x){e.preventDefault();$("impErr").textContent=x.message}});
+// round
+var R={ids:[],i:0,sec:0,run:false,tick:null,ans:[]};
+function startRound(only){var ids=only?[only]:st.teams.filter(function(t){return !t.archived}).sort(function(x,y){return urgency(y)-urgency(x)}).map(function(t){return t.id});if(!ids.length){toast("No active teams");return}
+ R.ids=ids;R.i=0;$("board").style.display="none";$("summary").style.display="none";$("round").classList.add("on");showTeam();$("round").scrollIntoView({block:"start"})}
+function showTeam(){var t=find(R.ids[R.i]);R.sec=0;hideToast();var last=(t.notes||[]).slice(-1)[0];R.refl=!!t.exp;R.r=["","","",""];
+ R.ans=[t.tc?t.tc+(t.target!=null?" ("+(t.metric||"metric")+" "+t.target+" "+(t.unit||"")+(t.due?" by "+t.due:"")+")":""):"",num(t.cur)!=null?(t.metric||"Current")+": "+t.cur+" "+(t.unit||""):"",t.obstacle?"Working on: "+t.obstacle:"","",""];
+ if(R.refl)R.r=[t.exp,(t.exp.match(/expect[^.]*\.?/i)||[""])[0],"",""];R.run=true;$("rPause").textContent="Pause";
+ $("rPos").textContent="Team "+(R.i+1)+" of "+R.ids.length+(t.sample?" · sample":"");$("rName").textContent=t.name;
+ var s=status(t);$("rCtx").innerHTML='<span class="pill '+s[0]+'">'+esc(s[1])+'</span><span class="pill">'+esc(t.metric||"metric")+': '+fmt(t.cur,t.unit)+' → '+fmt(t.target,t.unit)+'</span><div class="f"><b>Target condition</b>'+esc(t.tc||"—")+'</div><div class="f"><b>Obstacle</b>'+esc(t.obstacle||"not chosen yet")+' &nbsp;<b style="display:inline">Experiment</b> '+esc(t.exp||"none yet")+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles</b>'+t.cands.map(esc).join(" · ")+'</div>':'');
+ function qli(q,i){return '<li'+(i===0?' class="cur"':'')+'><strong id="ql'+i+'">'+esc(q)+'</strong><textarea data-q="'+i+'" aria-labelledby="ql'+i+'">'+esc(R.ans[i])+'</textarea>'+(last&&last.a&&last.a[i]?'<div class="prev">Last round ('+esc(last.date)+'): '+esc(last.a[i])+'</div>':'')+'</li>'}
+ var h=qli(QS[0],0)+qli(QS[1],1);
+ if(R.refl)h+=RQ.map(function(q,j){return '<li class="refl"><strong id="rl'+j+'">Reflect: '+esc(q)+'</strong><textarea data-r="'+j+'" aria-labelledby="rl'+j+'">'+esc(R.r[j])+'</textarea></li>'}).join("");
+ h+=qli(QS[2],2)+qli(QS[3],3)+qli(QS[4],4);$("rQs").innerHTML=h;
+ $("rNext").value=addDays(7);$("rCur").value=t.cur==null?"":t.cur;$("rPrev").disabled=R.i===0;$("rNextBtn").textContent=R.i===R.ids.length-1?"Save & finish":"Save & next team →";
+ clearInterval(R.tick);R.tick=setInterval(function(){if(R.run){R.sec++;drawT()}},1000);drawT()}
+function drawT(){var m=Math.floor(R.sec/60),s=R.sec%60,el=$("rTimer");el.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;var b=(+$("rBudget").value||10)*60;el.classList.toggle("late",R.sec>b);if(R.sec===b)toast("Time budget reached for this team")}
+$("rQs").addEventListener("input",function(e){var q=e.target.dataset.q,r=e.target.dataset.r;if(q!=null)R.ans[+q]=e.target.value;if(r!=null)R.r[+r]=e.target.value});
+$("rQs").addEventListener("focusin",function(e){var li=e.target.closest("li");if(!li)return;[].forEach.call($("rQs").children,function(n){n.classList.toggle("cur",n===li)})});
+$("rPause").onclick=function(){R.run=!R.run;this.textContent=R.run?"Pause":"Resume"};
+function commit(){var t=find(R.ids[R.i]);if(!t)return;var c=num($("rCur").value);if(c!=null)t.cur=c;
+ var learned=R.refl?R.r[3].trim():"x";
+ if(R.refl&&!learned){t.pendingLearn=true;toast(t.name+": learning not recorded, so the reflection stays overdue")}else{t.pendingLearn=false;t.last=today();t.next=$("rNext").value||t.next}
+ if(R.ans.some(Boolean)||R.r.some(Boolean)){t.notes=t.notes||[];t.notes.push({date:today(),mins:Math.max(1,Math.round(R.sec/60)),a:R.ans.slice(),r:R.refl?R.r.slice():null})}save()}
+$("rNextBtn").onclick=function(){commit();if(R.i<R.ids.length-1){R.i++;showTeam()}else{endRound();if(!$("toast").classList.contains("on"))toast("Coaching round complete")}};
+$("rPrev").onclick=function(){if(R.i>0){R.i--;showTeam()}};
+function endRound(){clearInterval(R.tick);$("round").classList.remove("on");$("board").style.display="";$("summary").style.display="";render()}
+$("rEnd").onclick=endRound;$("startRound").onclick=function(){startRound()};
+window.__kb={decodeTC:decodeTC,mapTC:mapTC,progress:progress,md:md};
+render()})();
+</script></body></html>

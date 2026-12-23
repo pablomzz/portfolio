@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First 90 Days · Head of DevEx / AI Enablement · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;margin:0 0 .4em;line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:.62em;height:.78em;background:#fff;border:2px solid var(--text);border-radius:50%;position:relative;vertical-align:-.06em;margin:0 .02em}
+.eye::after{content:"";position:absolute;width:.26em;height:.3em;background:#5a3a28;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.tag{font-size:15px;color:var(--muted);max-width:680px;margin:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted)}
+.pill.sample{background:#F6E3C4;color:#7d5512}
+.pill.plum{background:#EFE1EA;color:var(--plum)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin-bottom:16px}
+button{font:500 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+button.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button:hover{border-color:var(--terra2)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+a.btn{font:500 14px 'DM Sans',sans-serif;border-radius:999px;padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 13px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.grp{margin-bottom:14px}
+.grp>.mono{display:block;margin-bottom:6px}
+.chk{display:flex;flex-wrap:wrap;gap:6px}
+.chk label{display:flex;gap:6px;align-items:center;font-size:14px;background:var(--alt);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chk input{accent-color:var(--terra)}
+.grid2{display:grid;gap:16px}
+.lead{font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--plum);margin:0 0 8px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:10px 0 4px}
+.tl button{padding:0;height:46px;border-radius:10px;font:500 12px 'DM Sans',system-ui,sans-serif;border:none;color:#fff;position:relative;overflow:hidden}
+.tl button .fill{position:absolute;left:0;bottom:0;width:100%;background:rgba(255,255,255,.35);transition:height .3s}
+.tl button span{position:relative}
+.p1{background:var(--honey);color:#2A211C}.tl button.p1{color:#2A211C}.p2{background:var(--terra)}.p3{background:var(--sage)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.miles{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;font:500 12px 'DM Sans',system-ui,sans-serif;color:var(--muted)}
+.miles div{text-align:center}
+.prog{height:10px;background:var(--alt);border-radius:999px;overflow:hidden;margin:8px 0}
+.prog div{height:100%;background:linear-gradient(90deg,var(--terra),var(--terra2));transition:width .3s}
+/* weeks */
+.phase h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.week{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:10px 0;background:#fff}
+.week h3{font-size:17px;margin:0 0 2px}
+.week .focus{color:var(--muted);font-size:14px;margin:0 0 8px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line);font-size:15px}
+.task:first-of-type{border-top:none}
+.task input{margin-top:4px;width:18px;height:18px;accent-color:var(--sage);flex:none}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.tagk{font:500 12px 'DM Sans',system-ui,sans-serif;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.k-people{background:#EFE1EA;color:var(--plum)}.k-metrics{background:#F6E3C4;color:#7d5512}.k-kata{background:#F8E4D9;color:var(--terra)}.k-skill{background:#E2ECE2;color:var(--sage)}.k-comms{background:var(--alt);color:var(--muted)}
+.crit{list-style:none;padding:0;margin:0}
+.crit li{padding:8px 12px;border-radius:14px;background:var(--alt);margin-bottom:6px;font-size:14px}
+.day{font-family:'Fraunces',serif;font-size:28px;color:var(--terra);margin:0}
+.risk{display:grid;gap:4px;padding:10px 12px;border-left:4px solid var(--honey);background:#FDF6EA;border-radius:12px;margin-bottom:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted)}
+.lll{display:grid;gap:10px}
+.lll div{padding:12px;border-radius:16px;background:var(--alt)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:20px 0}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.lll{grid-template-columns:repeat(3,1fr)}.wrap{padding:32px 24px 48px}}
+@media(max-width:480px){.tl{grid-template-columns:repeat(7,1fr);gap:6px}.tl button{height:44px;font-size:12px}.miles{font-size:12px;grid-template-columns:repeat(7,1fr);gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.noprint{display:none!important}.card,.week{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>First <em>90 Days</em> as Head of DevEx / AI Enablement</h1>
+ <p class="say">Listen first, then aim, then grow.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A plan for the first 90 days as Head of DevEx (developer experience: how easy and satisfying it is for engineers to ship good work) / AI Enablement: a 13-week, Toyota Kata-style plan (a coaching routine of small, measured experiments toward one target). Listen first, set one target condition, run experiments, then scale the improvement loop.</p></details>
+</header>
+<main id="main">
+
+<section class="card noprint" aria-labelledby="cfgH">
+  <h2 id="cfgH" style="font-size:20px">Your <em>context</em></h2>
+  <div class="grid2">
+    <div>
+      <div class="grp"><span class="mono">Org size (engineers)</span><div class="seg" data-k="size"></div></div>
+      <div class="grp"><span class="mono">AI maturity <small style="text-transform:none">(same 5-level scale as the AI Adoption Index)</small></span><div class="seg" data-k="maturity"></div></div>
+      <div class="grp"><span class="mono">Main mandate</span><div class="seg" data-k="mandate"></div></div>
+    </div>
+    <div>
+      <div class="grp"><span class="mono">Constraints</span><div class="chk" id="cons"></div></div>
+      <div class="bar" style="margin-top:12px">
+        <button class="prints" id="printBtn">Print view</button>
+        <a class="btn" id="mdBtn" href="#" download="first-90-days.md">Export Markdown</a>
+        <button id="resetBtn">Clear checkmarks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="tlH">
+  <h2 id="tlH" style="font-size:20px">Timeline <em>at a glance</em></h2>
+  <p id="summary" class="lead"></p>
+  <div class="legend"><span><i class="p1"></i>Listen &amp; baseline</span><span><i class="p2"></i>First target &amp; experiments</span><span><i class="p3"></i>Scale the loop</span></div>
+  <div class="tl" id="tl" role="group" aria-label="Weeks timeline"></div>
+  <div class="miles" id="miles"></div>
+  <div class="prog" aria-hidden="true"><div id="progBar" style="width:0"></div></div>
+  <div class="mono" id="progTxt" aria-live="polite"></div>
+</section>
+
+<div id="plan"></div>
+
+<section class="card" id="successCard"></section>
+<section class="grid2">
+  <div class="card" id="metricsCard"></div>
+  <div class="card" id="risksCard"></div>
+</section>
+<section class="card" id="skillCard"></section>
+<section class="card" id="commsCard"></section>
+
+</main>
+<footer>An AugenLoop Lab prototype · by Pablín<br><small>Prototype — sample data, no data leaves your browser. Plan content is a generated template based on public frameworks, not client results.<br>Maturity uses the canonical AugenLoop scale: Curious · Assisted · Fluent · Building · Native.</small></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var OPTS={
+  size:[['30','Under 50'],['50','50–99'],['150','100–300'],['500','300–1,000'],['2000','1,000+']],
+  maturity:[['curious','Curious'],['assisted','Assisted'],['fluent','Fluent'],['building','Building'],['native','Native']],
+  mandate:[['speed',' Speed'.trim()],['quality',' Quality'.trim()],['ai','AI adoption'],['retention','Retention']]
+};
+var CONS=[['budget','No new budget'],['regulated','Regulated / compliance'],['security','Restricted AI tools'],['remote','Fully distributed'],['buyin','Skeptical leadership'],['freeze','Hiring freeze']];
+var KEY='augenloop.first90.v1';
+var st={size:'150',maturity:'assisted',mandate:'speed',cons:{},done:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in st){if(s[k]!==undefined)st[k]=s[k];}}}catch(e){}
+/* old 4-level labels -> canonical 5-level scale */
+var OLDM={experimenting:'assisted',adopting:'fluent'};if(OLDM[st.maturity])st.maturity=OLDM[st.maturity];
+['size','maturity','mandate'].forEach(function(k){if(!OPTS[k].some(function(o){return o[0]===st[k];}))st[k]=OPTS[k][1][0];});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function hash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36);}
+
+function build(){
+  var n=+st.size, m=st.maturity, md=st.mandate, c=st.cons;
+  var mi=['curious','assisted','fluent','building','native'].indexOf(m);
+  var interviews=n<50?8:n<=50?12:n<=150?20:n<=500?30:45;
+  var teams=Math.max(1,Math.round(n/8));
+  var pilotTeams=n<=50?1:n<=150?2:n<=500?3:5;
+  /* first cohort ~10% of engineers (min 6, max 30); larger orgs continue in waves of the same size */
+  var cohort=Math.max(6,Math.min(30,Math.round(n*0.1)));
+  var waves=Math.ceil(n/cohort);
+  var cohortTxt=cohort+' engineers'+(waves>2?'; the rest follow in waves of ~'+cohort:'');
+  var scaleTeams=Math.min(teams,pilotTeams*(n>=500?4:3));
+  /* one variable drives every cadence mention */
+  var upd=n>=500?'every two weeks':'every week';
+  var cadence='1-page written update '+upd+' + monthly exec review';
+  var mandTxt={speed:'delivery flow (lead time, PR cycle time)',quality:'change failure rate and rework',ai:'meaningful AI usage in daily work',retention:'developer experience and friction (DevEx survey score, top friction points)'}[md];
+  var lead={speed:'PR pickup time, review wait, WIP per engineer',quality:'change failure rate, escaped defects, rework share',ai:'weekly active AI use on real tasks, depth of use, rework on AI-assisted PRs',retention:'DevEx survey score, top-2 friction counts, focus hours per week'}[md];
+  var tc={
+    speed:'Within 6 weeks, pilot teams reduce median PR cycle time from [baseline] to [baseline − 25%] without raising change failure rate.',
+    quality:'Within 6 weeks, pilot teams lower change failure rate from [baseline] to [target] and escaped defects from [baseline] to [target], while keeping deploy frequency stable.',
+    ai:'Within 6 weeks, '+(mi<2?'60%':'80%')+' of pilot-team engineers use an approved AI assistant weekly for a real task, with self-reported time saved and no rise in rework.',
+    retention:'Within 6 weeks, pilot teams remove their top-2 friction points and raise their DevEx survey score from [baseline] to [baseline + 10 points].'
+  }[md];
+  var aiTool=c.security?'an approved/sandboxed AI tool (security sign-off first)':'the team\'s chosen AI coding assistant';
+  var W=[];
+  function wk(i,title,focus,tasks){W.push({w:i,title:title,focus:focus,tasks:tasks});}
+  // Phase 1
+  wk(1,'Arrive and listen','Map the system; make no promises yet.',[
+    ['people','Meet your manager: agree on mandate ('+label('mandate',md)+'), decision rights and what "good" looks like at day 90'],
+    ['people','Schedule '+interviews+' stakeholder interviews: eng managers, staff engineers, product, platform/SRE, security'+(c.regulated?', compliance':'')+', HR/L&D'],
+    ['comms','Publish a short "who I am, how I work, what I am listening for" note'],
+    ['metrics','Inventory existing data sources: CI/CD, VCS, incident tool, surveys, AI tool admin consoles']]);
+  wk(2,'Interview sweep','Ask the same 5 questions everywhere so answers are comparable.',[
+    ['people','Run first half of interviews: "What slows you down? Where does AI help or hurt? What would you stop doing?"'],
+    ['people','Shadow '+Math.min(pilotTeams+1,4)+' teams for a day (standup, review, deploy) — go to the gemba (where the work actually happens)'],
+    ['metrics','Draft baseline metric set (see Baseline panel); agree definitions before pulling numbers'],
+    ['skill','Map current AI maturity per team: '+label('maturity',m)+' overall, but expect wide variation']]);
+  wk(3,'Baseline the current condition','Numbers plus narratives, never one without the other.',[
+    ['people','Finish interviews; cluster themes into a friction map (top 5)'],
+    ['metrics','Pull DORA four keys (the standard delivery metrics) for the last 90 days (deploy freq, lead time, change failure rate, time to restore)'],
+    ['metrics','Run a short developer experience survey (aligned to SPACE and DX Core 4, two published productivity frameworks; ≤12 questions'+(n<=50?', expect near-full response':', target ≥60% response')+')'],
+    ['metrics','Capture AI measurement baseline: adoption (weekly active), depth of use, perceived time saved, quality guardrails']]);
+  wk(4,'Share what you heard','Mirror back before proposing. Earn the right to change things.',[
+    ['comms','"What I heard" readout to leadership and all engineers: themes, baseline, open questions'],
+    ['kata','Draft the direction/challenge with your manager: '+mandTxt],
+    ['kata','Choose '+pilotTeams+' pilot team'+(pilotTeams>1?'s':'')+' (volunteers, mix of contexts, a respected skeptic included)'],
+    ['comms','Set leadership update cadence: '+cadence]]);
+  // Phase 2
+  wk(5,'First target condition','One measurable target for the pilot, a short horizon, owned by the teams.',[
+    ['kata','Co-write the first target condition with pilot teams: '+tc],
+    ['kata','Identify obstacles (the "obstacle parking lot"); pick the first one to work on'],
+    ['skill','Launch skilling cohort #1 ('+cohortTxt+') using Learn → Lab → Lead (workshop, applied practice, then teach a peer)'],
+    ['comms','Agree a coaching slot 2–3 times a week (15 min, the 5 Coaching Kata questions)']]);
+  wk(6,'Experiment 1','Small, fast, falsifiable. Write the expected result before running it.',[
+    ['kata','Run experiment 1 against the first obstacle; record expected vs actual'],
+    ['skill','Cohort: Learn — hands-on workshop with '+aiTool+' on real backlog work'],
+    ['metrics','Add 2-3 leading indicators the pilot teams can see weekly: '+lead],
+    ['people','1:1 check-ins with pilot team leads; adjust support']]);
+  wk(7,'Experiment 2 & coaching rhythm','Coach the learner, not the solution.',[
+    ['kata','Run experiment 2; update the storyboard (target, current, obstacles, PDCA log)'],
+    ['skill','Cohort: Lab — pairs apply AI to one painful workflow (tests, migrations, reviews, docs)'],
+    ['kata','Train '+Math.max(2,pilotTeams)+' second coaches (EMs or staff engineers) to run Coaching Kata'],
+    ['comms','Leadership update ('+upd+'): early signals, no victory laps']]);
+  wk(8,'Mid-point reflection','Is the target still the right one?',[
+    ['metrics','Compare pilot leading indicators vs baseline; check guardrail metrics (quality, burnout)'],
+    ['kata','Run experiment 3; retire obstacles that are resolved, promote the next one'],
+    ['skill','Cohort: Lead — each participant shares one reusable pattern/prompt/workflow'],
+    ['people','Pulse survey for pilot teams (3 questions: useful? sustainable? what to stop?)']]);
+  wk(9,'Close the first target','Review honestly: met, partially met, or learned why not.',[
+    ['kata','Target condition review with pilot teams; document what worked and what did not'],
+    ['comms','Day-60 readout: baseline → current, experiments run, learnings, ask for next phase'],
+    ['skill','Collect cohort #1 artifacts into a shared playbook; recruit cohort #2 champions'],
+    ['metrics','Decide which metrics become the standing scorecard (keep it to ≤6)']]);
+  // Phase 3
+  wk(10,'Scale the loop','Spread the routine, not just the results.',[
+    ['kata','Expand to ~'+scaleTeams+' teams; each sets its own target condition aligned to the challenge'],
+    ['skill','Launch cohort #2 ('+cohort+' engineers) led partly by cohort #1 graduates'],
+    ['kata','Set up a coaching community of practice (every two weeks, rotating host)'],
+    ['metrics','Automate the scorecard pulls; publish a lightweight team-visible dashboard']]);
+  wk(11,'Make it the operating rhythm','Embed into planning, not on top of it.',[
+    ['kata','Add "target condition + next experiment" to team planning / retro templates'],
+    ['comms','Integrate DevEx & AI signals into the existing engineering ops review'],
+    ['people','Second round of interviews with 8-10 original interviewees: what changed?'],
+    ['skill','Define AI-native skill levels and a self-assessment for all engineers']]);
+  wk(12,'Strategy for the next 2 quarters','From pilot to program.',[
+    ['kata','Draft the 6-month DevEx/AI enablement strategy: challenge, next targets, investments'],
+    ['metrics','Re-run DX survey (or short version) and compare to week-3 baseline'],
+    ['people','Align with HR/L&D on career framework touch points for AI-native skills'],
+    ['comms','Pre-wire the strategy with 3-5 key leaders before the day-90 review']]);
+  wk(13,'Day-90 review','Show the loop working, then ask for what it needs.',[
+    ['comms','Day-90 review: baseline vs now, the loop in action, learnings, decisions needed'],
+    ['kata','Retro on your own 90 days with your manager; set your personal next target condition'],
+    ['comms','Publish the plan for the next quarter to all engineers'],
+    ['people','Thank and recognise pilot teams and cohort leads publicly']]);
+  // constraint adjustments
+  if(c.budget)W[3].tasks.push(['kata','No budget: prefer experiments that remove work (meetings, waits, approvals) before buying tools']);
+  if(c.regulated){W[1].tasks.push(['people','Regulated: AI data-handling policy review with security and compliance (what code/data may reach AI tools)']);W[2].tasks.push(['metrics','Regulated: agree with compliance which metrics/data may be collected and how AI output is reviewed']);}
+  if(c.security)W[1].tasks.push(['people','Restricted AI tools: meet security early; co-write an AI usage policy and approved-tools list']);
+  if(c.remote)W[1].tasks.push(['people','Distributed: replace shadowing with recorded walkthroughs and async interview notes; mind time zones']);
+  if(c.buyin)W[3].tasks.push(['comms','Skeptical leadership: tie every proposal to one business outcome and keep the pilot small and cheap']);
+  if(c.freeze)W[9].tasks.push(['people','Hiring freeze: scale via internal champions (10-20% time) rather than new hires']);
+  if(mi<=1)W[4].tasks.push(['skill','Low maturity: start the cohort with a "safe sandbox" week and clear do/don\'t guidelines']);
+  if(mi>=3)W[6].tasks.push(['skill','Building/Native: add evals and guardrails for AI features and agents (test sets, review gates, cost limits)']);
+  if(mi>=2)W[6].tasks.push(['metrics','Higher maturity: measure AI impact on outcomes (cycle time, rework), not just usage']);
+  if(n>=500)W[0].tasks.push(['people','At this scale: find your counterparts in each org/division and form a small DevEx council']);
+  W.forEach(function(x){x.tasks=x.tasks.map(function(t){return{k:t[0],t:t[1],id:hash(x.w+'|'+t[1])};});});
+
+  var success={
+    30:['Completed '+interviews+' interviews and shared a "what I heard" readout','Baseline captured: DORA four keys, DX survey, AI usage — with agreed definitions','Leadership agrees on the challenge and '+pilotTeams+' pilot team'+(pilotTeams>1?'s':''),'Update cadence running: '+cadence],
+    60:['Pilot target condition defined, owned by teams, and reviewed','At least 3 documented experiments (expected vs actual)','Cohort #1 ('+cohort+' engineers) completed Learn → Lab → Lead','Guardrail metrics stable (no quality or burnout regression)'],
+    90:['~'+scaleTeams+' teams running their own improvement loop','Coaching Kata run by '+Math.max(2,pilotTeams)+'+ internal coaches, not just you','Scorecard of ≤6 metrics automated and visible','6-month strategy approved with clear asks'+(c.budget?' (low/no-cost path included)':'')]
+  };
+  var risks=[
+    ['Metrics weaponised','Teams fear surveillance and game the numbers.','Measure teams not individuals; publish definitions; teams own their targets.'],
+    ['Pilot too big','Changing too much at once hides cause and effect.','One target, '+pilotTeams+' team'+(pilotTeams>1?'s':'')+', small experiments.'],
+    ['AI hype vs reality','Usage rises but outcomes do not.','Pair adoption metrics with flow and quality guardrails.'],
+    ['Lost in the org','DevEx seen as a side project.','Fixed leadership cadence; tie to the '+label('mandate',md).toLowerCase()+' mandate.']
+  ];
+  if(c.buyin)risks.push(['Leadership patience','Sponsors expect quick ROI.','Share leading indicators every update; promise learning, not miracles.']);
+  if(c.security||c.regulated)risks.push(['Compliance block','AI or data use stalls in review.','Engage security/compliance in week 1-2; co-own policy.']);
+  if(c.remote)risks.push(['Async drift','Coaching cycles slip across time zones.','Short written coaching cards; rotate meeting times.']);
+  if(c.freeze)risks.push(['Champion burnout','Volunteers overloaded.','Explicit 10-20% time agreed with their managers.']);
+  return {W:W,success:success,risks:risks,interviews:interviews,pilotTeams:pilotTeams,cohort:cohort,waves:waves,cohortTxt:cohortTxt,lead:lead,scaleTeams:scaleTeams,cadence:cadence,tc:tc,mi:mi,aiTool:aiTool};
+}
+function label(k,v){var o=OPTS[k];for(var i=0;i<o.length;i++)if(o[i][0]===v)return o[i][1];return v;}
+var PH=[{n:1,cls:'p1',name:'Listen & baseline',w:[1,4]},{n:2,cls:'p2',name:'First target & experiments',w:[5,9]},{n:3,cls:'p3',name:'Scale the loop',w:[10,13]}];
+var KL={people:' people'.trim(),metrics:' metrics'.trim(),kata:'kata',skill:'skilling',comms:' comms'.trim()};
+var P;
+
+function renderCfg(){
+  document.querySelectorAll('.seg').forEach(function(el){
+    var k=el.dataset.k;el.innerHTML=OPTS[k].map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="'+(st[k]===o[0])+'">'+o[1]+'</button>';}).join('');
+  });
+  document.getElementById('cons').innerHTML=CONS.map(function(c){return '<label><input type="checkbox" data-c="'+c[0]+'"'+(st.cons[c[0]]?' checked':'')+'>'+c[1]+'</label>';}).join('');
+}
+var WK='Week 4'.charAt(0);   // W in English and S in Spanish, as in the spoken name
+function render(){
+  P=build();
+  var all=[],done=0;P.W.forEach(function(w){w.tasks.forEach(function(t){all.push(t);if(st.done[t.id])done++;});});
+  document.getElementById('summary').textContent=label('size',st.size)+' engineers · '+label('maturity',st.maturity)+' AI maturity · mandate: '+label('mandate',st.mandate)+' · '+P.interviews+' interviews, '+P.pilotTeams+' pilot team'+(P.pilotTeams>1?'s':'')+', cohort of '+P.cohort;
+  document.getElementById('tl').innerHTML=P.W.map(function(w){
+    var ph=w.w<=4?'p1':w.w<=9?'p2':'p3';var d=w.tasks.filter(function(t){return st.done[t.id];}).length;var pct=Math.round(d/w.tasks.length*100);
+    return '<button type="button" class="'+ph+'" data-go="'+w.w+'" aria-label="W'+w.w+' (week '+w.w+'): '+esc(w.title)+', '+pct+'% done" title="'+WK+w.w+' · '+esc(w.title)+'"><span class="fill" style="height:'+pct+'%"></span><span>'+WK+w.w+'</span></button>';
+  }).join('');
+  document.getElementById('miles').innerHTML=P.W.map(function(w){return '<div>'+(w.w===4?'D30':w.w===9?'D60':w.w===13?'D90':'')+'</div>';}).join('');
+  var pc=all.length?Math.round(done/all.length*100):0;
+  document.getElementById('progBar').style.width=pc+'%';
+  document.getElementById('progTxt').textContent=done+' / '+all.length+' tasks done ('+pc+'%)';
+  document.getElementById('plan').innerHTML=PH.map(function(ph){
+    return '<section class="card phase"><h2 style="font-size:22px"><span class="pill" style="background:var(--alt)">Phase '+ph.n+' · weeks '+ph.w[0]+'–'+ph.w[1]+'</span> <em>'+ph.name+'</em></h2>'+
+      P.W.filter(function(w){return w.w>=ph.w[0]&&w.w<=ph.w[1];}).map(function(w){
+        return '<div class="week" id="wk'+w.w+'"><h3>Week '+w.w+' · '+esc(w.title)+'</h3><p class="focus">'+esc(w.focus)+'</p>'+
+          w.tasks.map(function(t){var dn=!!st.done[t.id];return '<label class="task'+(dn?' done':'')+'"><input type="checkbox" data-t="'+t.id+'"'+(dn?' checked':'')+'><span>'+esc(t.t)+'<span class="tagk k-'+t.k+'">'+KL[t.k]+'</span></span></label>';}).join('')+'</div>';
+      }).join('')+'</section>';
+  }).join('');
+  document.getElementById('successCard').innerHTML='<h2 style="font-size:20px">What success looks like at <em>day 30 / 60 / 90</em></h2><div class="lll">'+
+    [30,60,90].map(function(d){return '<div style="background:var(--panel);border:1px solid var(--line)"><p class="day">Day '+d+'</p><ul class="crit">'+P.success[d].map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div>';
+  var met=[['DORA (delivery)','Deploy frequency, lead time for changes, change failure rate, time to restore'],['SPACE (5 dimensions)','Satisfaction, Performance, Activity, Communication, Efficiency — pick 1 per dimension, never Activity alone'],['DX Core 4 (4 outcomes)','Speed, Effectiveness (developer experience), Quality, Impact'],['AI measurement','Utilization (weekly active, depth), Impact (time saved, cycle time), Cost/guardrails (rework, defects, security findings)']];
+  document.getElementById('metricsCard').innerHTML='<h2 style="font-size:20px">Baseline <em>metrics</em></h2><p class="focus" style="color:var(--muted);font-size:14px">Concept set for weeks 2-3. Mandate focus: <b>'+label('mandate',st.mandate)+'</b>.'+(P.mi>=2?' At your maturity, emphasise AI impact over usage.':' At your maturity, start with usage + perceived value.')+'</p><table><tr><th>Framework</th><th>What to capture</th></tr>'+met.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
+  document.getElementById('risksCard').innerHTML='<h2 style="font-size:20px">Risks <em>&amp; counters</em></h2>'+P.risks.map(function(r){return '<div class="risk"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><span style="color:var(--sage)">→ '+esc(r[2])+'</span></div>';}).join('');
+  document.getElementById('skillCard').innerHTML='<h2 style="font-size:20px">Skilling cohort · <em>Learn → Lab → Lead</em></h2><p class="focus" style="color:var(--muted);font-size:14px">Cohort #1: '+esc(P.cohortTxt)+', weeks 5-9; cohort #2 from week 10, co-led by graduates. Tool: '+esc(P.aiTool)+'.</p><div class="lll"><div><b>Learn</b><br>Hands-on fundamentals on real work: prompting, context, review of AI output, limits.</div><div><b>Lab</b><br>Pairs apply AI to one painful workflow; measure before/after with the pilot indicators.</div><div><b>Lead</b><br>Share a reusable pattern, coach the next cohort, contribute to the playbook.</div></div>';
+  document.getElementById('commsCard').innerHTML='<h2 style="font-size:20px">Leadership <em>update cadence</em></h2><table><tr><th>When</th><th>What</th></tr><tr><td>Ongoing</td><td>'+esc(P.cadence)+': current vs target condition, experiments, obstacles, asks</td></tr><tr><td>Week 4</td><td>"What I heard" readout + challenge + pilot teams</td></tr><tr><td>Week 9</td><td>Day-60 readout: first target condition review</td></tr><tr><td>Week 13</td><td>Day-90 review + 6-month strategy</td></tr></table><p class="focus" style="color:var(--muted);font-size:14px;margin-top:10px">First target condition (template): <i>'+esc(P.tc)+'</i></p>';
+  updateMd();
+}
+function toMd(){
+  var L=['# First 90 Days as Head of DevEx / AI Enablement','','_AugenLoop Lab prototype (generated template, not client results)_','','**Context:** '+document.getElementById('summary').textContent,'**Constraints:** '+(CONS.filter(function(c){return st.cons[c[0]];}).map(function(c){return c[1];}).join(', ')||'none given'),'','**First target condition:** '+P.tc,''];
+  PH.forEach(function(ph){L.push('## Phase '+ph.n+' — '+ph.name+' (weeks '+ph.w[0]+'–'+ph.w[1]+')','');
+    P.W.filter(function(w){return w.w>=ph.w[0]&&w.w<=ph.w[1];}).forEach(function(w){L.push('### Week '+w.w+' · '+w.title,'_'+w.focus+'_','');w.tasks.forEach(function(t){L.push('- ['+(st.done[t.id]?'x':' ')+'] '+t.t+' `'+KL[t.k]+'`');});L.push('');});});
+  L.push('## Success criteria','');[30,60,90].forEach(function(d){L.push('**Day '+d+'**');P.success[d].forEach(function(s){L.push('- '+s);});L.push('');});
+  L.push('## Risks','');P.risks.forEach(function(r){L.push('- **'+r[0]+'** — '+r[1]+' → '+r[2]);});
+  L.push('','## Leadership cadence','',P.cadence);
+  return L.join('\n');
+}
+var mdUrl=null;
+function updateMd(){try{if(mdUrl)URL.revokeObjectURL(mdUrl);mdUrl=URL.createObjectURL(new Blob([toMd()],{type:'text/markdown'}));document.getElementById('mdBtn').href=mdUrl;}catch(e){}}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.seg button');
+  if(b){st[b.parentNode.dataset.k]=b.dataset.v;save();renderCfg();render();return;}
+  var g=e.target.closest('[data-go]');
+  if(g){var el=document.getElementById('wk'+g.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.dataset.c){st.cons[t.dataset.c]=t.checked;save();render();}
+  else if(t.dataset.t){if(t.checked)st.done[t.dataset.t]=1;else delete st.done[t.dataset.t];save();render();}
+});
+document.getElementById('printBtn').onclick=function(){window.print();};
+document.getElementById('resetBtn').onclick=function(){if(confirm('Clear all checkmarks?')){st.done={};save();render();}};
+renderCfg();render();
+})();
+</script>
+</body>
+</html>

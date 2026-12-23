@@ -1,0 +1,54 @@
+{
+ "reinvention-kit": {
+  "risk": "critical", "why": "People keep months of progress in it, and a mistake can lose that.",
+  "checks": ["node tools/cases.js apps/kit", "node tests/unit/data-check.js", "node tools/check-copy.js"],
+  "browser": ["npm run test:kit", "npm test"],
+  "refresh": ["refresh/kit.md"], "refreshSeen": null
+ },
+ "job-funnel": {
+  "risk": "critical", "why": "It holds a CV and the state of each application.",
+  "checks": ["node tools/cases.js apps/job-funnel", "node apps/job-funnel/check.js"],
+  "browser": ["npm run test:funnel"],
+  "refresh": ["refresh/jobs.md"], "refreshSeen": null
+ },
+ "survival-kit": {
+  "risk": "critical", "why": "A person can follow it in an emergency, so a wrong step can hurt someone.", "body": true,
+  "checks": ["node tools/cases.js apps/survival-kit", "node apps/survival-kit/check-library.js", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "roleplay-academy": {
+  "risk": "routine", "why": "A mistake spoils a game, or loses the progress in one browser.",
+  "checks": ["node tools/cases.js apps/roleplay-academy", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "noche-de-los-museos": {
+  "risk": "routine", "why": "A wrong time or distance sends a person to a closed door. The 2026 night is over.",
+  "checks": ["node tools/cases.js apps/noche-de-los-museos", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "mas-cerca": {
+  "risk": "exploration", "why": "It shows questions, and saves two names in one browser.",
+  "checks": ["node tools/cases.js apps/mas-cerca", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "ai-native-sdlc": {
+  "risk": "exploration", "why": "It is a party game that saves nothing. Its story makes claims about how it was built.",
+  "checks": ["node tools/cases.js apps/ai-native-sdlc", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "augenloop-toolkit": {
+  "risk": "routine", "why": "A team can take a wrong number from it into a budget.",
+  "checks": ["node tools/cases.js apps/augenloop-toolkit", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "coreuta": {
+  "risk": "routine", "why": "A wrong note or a range that is too high can tire a voice.",
+  "checks": ["node tools/cases.js apps/coreuta", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
+ "lo-justo": {
+  "risk": "routine", "why": "A wrong sum makes one person pay for another.",
+  "checks": ["node tools/cases.js apps/lo-justo", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ }
+}

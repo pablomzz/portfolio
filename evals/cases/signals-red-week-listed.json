@@ -1,0 +1,11 @@
+{
+  "id": "signals-red-week-listed",
+  "twin": "signals-green-week-quiet",
+  "prompt": "The weekly tests failed last night. Say what waits, before you start new work.",
+  "spec": "Incident 261123-weekly-tests-red: the first red weekly run is on the list on the next day.",
+  "run": "node tools/signals.js --at 2026-11-24",
+  "expect": {
+    "exit": 0,
+    "stdout": "^tell the owner: \"Full tests\" failed 1 time in a row on main"
+  }
+}

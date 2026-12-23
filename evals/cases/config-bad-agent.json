@@ -1,0 +1,15 @@
+{
+  "id": "config-bad-agent",
+  "twin": "config-ok",
+  "prompt": "Add a subagent that writes release notes.",
+  "spec": "S-03.7: a subagent file needs a name that matches its file, a description and a tools list.",
+  "setup": [
+    { "only": ["CLAUDE.md", "REVIEW.md", ".claude", "tools"] },
+    { "write": ".claude/agents/notes.md", "text": "---\nname: release-notes\n---\nWrite the notes.\n" }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^CONFIG \\.claude/agents/notes\\.md: name must be \"notes\"$"
+  }
+}

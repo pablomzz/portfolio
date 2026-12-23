@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "asof": "2026-12-21",
+ "T": {
+  "P": "Product / tech company",
+  "C": "IT services / consultancy",
+  "E": "Enterprise (non-tech)",
+  "U": "Not researched yet"
+ },
+ "S": [
+  "",
+  "<50",
+  "50–200",
+  "200–1k",
+  "1k–10k",
+  "10k+"
+ ],
+ "c": {
+  "northwind": {
+   "t": "P",
+   "b": "checked",
+   "s": 3,
+   "hq": "Example City",
+   "ai": [
+    "H",
+    "Made-up example"
+   ],
+   "n": "Northwind Example",
+   "news": [
+    [
+     "2026-10-01",
+     "pos",
+     "A made-up product launch",
+     "https://example.com/news/1"
+    ]
+   ]
+  },
+  "contoso": {
+   "t": "C",
+   "b": "checked",
+   "s": 4,
+   "hq": "Example City",
+   "ai": [
+    "M",
+    "Made-up example"
+   ],
+   "n": "Contoso Example",
+   "news": [
+    [
+     "2026-09-01",
+     "neg",
+     "A made-up round of job cuts",
+     "https://example.com/news/2"
+    ]
+   ]
+  }
+ },
+ "a": {
+  "Northwind Example": "northwind",
+  "Contoso Example": "contoso"
+ }
+}

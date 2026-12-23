@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guía comunitaria para prepararnos en Córdoba ante el colapso ecológico: con calma, paso a paso y en vecindad.">
+<meta name="theme-color" content="#2f6b52">
+<title>Guía Comunitaria de Preparación · Córdoba</title>
+<meta name="claude:search" content="Guía comunitaria e interactiva en castellano para preparar a familias y barrios de Córdoba, Argentina, ante crisis y colapso ecológico. Tiene calendario de riesgos, plan de 12 meses, calculadora de agua y comida, listas, planes por escenario, nuevas economías (banco de tiempo, trueque, compras comunitarias), trama de la vecindad, inventario de la vecindad y una biblioteca buscable de 600 fichas paso a paso. Estilo calmo y profesional, con un paisaje fluido de luz en verdes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>{{styles.css}}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#home" id="skipL">Saltar al contenido</a>
+<div id="hdrbg" aria-hidden="true"></div>
+<div class="abar" id="abar" role="banner">
+ <span class="homeG glass" id="homeG"><a class="brand home-b" id="homeB" href="#inicio" aria-label="Inicio de la guía"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Inicio</span></a><button type="button" class="treeB" id="treeB" aria-expanded="false" aria-controls="menu" aria-label="Abrir el índice de la guía" title="Abrir el índice de la guía"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></span>
+ <nav class="gnav glass" id="gnav" aria-label="Partes de la guía"></nav>
+ <span class="sp"></span>
+ <span class="glass libB homeG" id="libB"><a id="libA" href="#biblioteca" aria-label="Biblioteca: 600 fichas" title="Biblioteca: 600 fichas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>Biblioteca</span></a><button type="button" id="srchB" aria-label="Buscar en toda la guía" title="Buscar en toda la guía" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></span>
+</div>
+<nav class="snav glass" id="snav" aria-label="En esta parte" hidden></nav>
+<dialog class="about" id="atajos" aria-labelledby="atajosT">
+ <div class="aboutIn">
+  <div class="dhead"><h2 id="atajosT">Atajos de teclado</h2><button id="atajosX" type="button">Cerrar</button></div>
+  <p>Toda la guía se puede recorrer con el teclado. Usá <kbd>Tab</kbd> para avanzar entre enlaces y botones, <kbd>Mayús</kbd> + <kbd>Tab</kbd> para volver, y <kbd>Enter</kbd> o <kbd>Espacio</kbd> para abrir.</p>
+  <dl class="kbdl">
+   <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Sección anterior o siguiente</dd>
+   <dt><kbd>1</kbd> a <kbd>3</kbd></dt><dd>Ir a una parte: Orientarnos, Organizarnos, Prepararnos</dd>
+   <dt><kbd>I</kbd></dt><dd>Volver al inicio</dd>
+   <dt><kbd>/</kbd></dt><dd>Buscar en la biblioteca</dd>
+   <dt><kbd>M</kbd></dt><dd>Abrir o cerrar el índice (botón Inicio)</dd>
+   <dt><kbd>P</kbd></dt><dd>Una pausa (respiración y teléfonos de ayuda)</dd>
+   <dt><kbd>?</kbd></dt><dd>Ver estos atajos</dd>
+   <dt><kbd>Esc</kbd></dt><dd>Cerrar menús y paneles</dd>
+   <dt><kbd>←</kbd> <kbd>→</kbd> en pestañas</dt><dd>Moverse entre pestañas; <kbd>Inicio</kbd> y <kbd>Fin</kbd> van a la primera y la última</dd>
+  </dl>
+  <p class="note">Los atajos no se activan mientras escribís en un campo.</p>
+ </div>
+</dialog>
+<dialog class="about" id="calma" aria-labelledby="calmaT">
+ <div class="aboutIn">
+  <div class="dhead"><h2 id="calmaT">Una pausa</h2><button id="calmaX" type="button">Cerrar</button></div>
+  <p>Sentir miedo, tristeza o enojo frente a la crisis climática es una reacción razonable: habla de cuánto te importa el mundo, no de una falla tuya. Esta guía no te pide leer todo ni hacer todo. Va a seguir acá cuando quieras volver.</p>
+  <h3>Un minuto para el cuerpo</h3>
+  <div class="resp" aria-hidden="true"><span></span></div>
+  <p>Inhalá contando hasta 4 mientras el círculo crece y exhalá contando hasta 6 mientras se achica. Hacelo cinco veces. Después apoyá los pies en el piso y nombrá tres cosas que ves, dos que escuchás y una que tocás.</p>
+  <h3>Lo que suele ayudar</h3>
+  <ul>
+   <li><b>Un paso chico por vez.</b> Elegí solo el paso de este mes del <a href="#semanas" data-cclose>Plan 12 meses</a> y dejá el resto para después.</li>
+   <li><b>Hablarlo con alguien.</b> El miedo pesa menos cuando se comparte: una charla de vereda, una ronda de escucha o la Ronda de la espiral que está en <a href="#colapso" data-cclose>Miradas</a>.</li>
+   <li><b>Dosificar las noticias.</b> Elegí un momento del día y una o dos fuentes confiables, y evitá leer sobre el clima antes de dormir.</li>
+   <li><b>Descansar también es cuidar.</b> Una vecindad organizada se sostiene con personas descansadas. Tomarse un tiempo no es abandonar.</li>
+   <li><b>Mirar lo que ya se hace.</b> En <a href="#plata" data-cclose>Nuevas economías</a> están las señales de futuro en Córdoba: gente que ya está respondiendo.</li>
+  </ul>
+  <h3>Si la angustia no afloja</h3>
+  <ul class="calmTel">
+   <li><b><a href="tel:08008885555">0800 888 5555</a></b> Línea de salud mental de la Municipalidad de Córdoba. Atiende las 24 horas, todos los días del año.</li>
+   <li><b><a href="tel:08009990091">0800 999 0091</a></b> Línea nacional de crisis en salud mental: gratuita, confidencial, las 24 horas.</li>
+   <li><b><a href="tel:107">107</a> · <a href="tel:911">911</a></b> si hay riesgo de vida.</li>
+  </ul>
+  <p class="note">Fuentes: <a href="https://cordoba.gob.ar/tiempos-de-balances-personales/">Municipalidad de Córdoba (27/12/2025)</a>; <a href="https://www.argentina.gob.ar/dispositivo-0800">Ministerio de Salud de la Nación, Dispositivo 0800</a>.</p>
+ </div>
+</dialog>
+<dialog class="about" id="sobre" aria-labelledby="sobreT">
+ <div class="aboutIn">
+  <div class="dhead"><h2 id="sobreT">Sobre esta guía</h2><button id="sobreX" type="button">Cerrar</button></div>
+  <p>Esta es una guía comunitaria y gratuita para que familias, vecindades y organizaciones de Córdoba se preparen ante crisis que ya están en curso: olas de calor, incendios, sequías, cortes de luz y agua, crisis económicas. Parte de las miradas de doce voces (Flavia Broffoni, Maristella Svampa, Yayo Herrero, Moira Millán, Joanna Macy, Amaia Pérez Orozco, Vandana Shiva, Ailton Krenak, Pablo Servigne, Kohei Saito, Rebecca Solnit y Hannah Ritchie). Para la mayoría, el colapso no es una película que va a empezar algún día, y lo que nos sostiene es la organización y el cuidado de la vida. Otras ponen el acento en las soluciones que ya existen y en que nunca es demasiado tarde para actuar.</p>
+  <p>Por eso, además de saberes prácticos (agua, comida, salud, energía, huerta), la guía pone en el centro la conversación y la organización barrial, y piensa la economía desde las nuevas economías que propone PINE junto a la Facultad de Ciencias Económicas de la UNC, no desde el dinero guardado.</p>
+  <h3>Cómo se hizo</h3>
+  <p>La creó <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener">Pablo</a> en diciembre de 2026, en conversación con Claude, el asistente de inteligencia artificial de Anthropic. Las fichas reúnen saberes prácticos de oficios, autosuficiencia y cuidado comunitario, adaptados a Córdoba, con fuentes públicas que se citan al final de cada capítulo (SINAGIR, OPS, INTA, FAO, Liberating Structures, Sociocracy For All, entre otras). Los textos usan lenguaje inclusivo indirecto. La guía nace en Córdoba, tierra ancestral de los pueblos comechingón (camiare), sanavirón y ranquel.</p>
+  <h3>Lo que conviene saber</h3>
+  <ul>
+   <li>No reemplaza a profesionales de la salud, a Defensa Civil ni a los servicios de emergencia. Si hay riesgo de vida: 911, 107, 100 o 103.</li>
+   <li>Puede tener errores. Los precios son aproximados y conviene confirmar horarios y direcciones antes de ir.</li>
+   <li>Algunos temas peligrosos (armas, explosivos, cirugía, medicación, electricidad de 220 V hecha en casa) quedaron afuera a propósito.</li>
+   <li>Lo que anotás en la guía (plan familiar, fichas guardadas) queda solo en tu dispositivo.</li>
+  </ul>
+  <h3>Contacto y mejoras</h3>
+  <p>Si tenés contexto local, una corrección, una organización para sumar o una idea para mejorarla, escribile a Pablo por <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener">LinkedIn</a>. Toda devolución ayuda a que la guía sirva a más personas.</p>
+ </div>
+</dialog>
+<div class="drawer" id="menu" hidden>
+ <button class="scrim" id="menuScrim" aria-label="Cerrar menú" tabindex="-1"></button>
+ <nav aria-label="Toda la guía"><div class="dhead"><b>Toda la guía</b><button id="menuX">Cerrar</button></div><button type="button" class="sosGo" data-sos aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Estoy en una emergencia ahora</span></button><div id="menuL"></div></nav>
+</div>
+<div class="libM" id="libM" role="dialog" aria-modal="true" aria-labelledby="libMt" hidden>
+ <div class="libMscrim" id="libMscrim"></div>
+ <div class="libMpanel">
+  <div class="libMbar"><button type="button" id="libMx" class="libMback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Biblioteca</span></button><b id="libMt"></b><button type="button" class="sosGo" data-sos aria-haspopup="dialog" aria-label="Estoy en una emergencia ahora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Emergencia</span></button><button type="button" id="libMc" class="libMclose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="libMbody" id="libMbody"><article class="reader" id="libR" tabindex="-1"></article></div>
+ </div>
+</div>
+<div class="gsrch" id="srch" role="dialog" aria-modal="true" aria-label="Buscar en toda la guía" hidden>
+ <div class="srchScrim" id="srchScrim"></div>
+ <div class="srchPanel">
+  <div class="srchBar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><label for="srchQ" class="sr">Buscar en toda la guía</label><input type="search" id="srchQ" placeholder="Buscar en toda la guía: agua, calor, ronda…" autocomplete="off" enterkeyhint="search"><button type="button" id="srchX" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="srchBody" id="srchR" aria-live="polite"><p class="srchHint">Escribí al menos 3 letras. Busca en todas las secciones y en las 600 fichas de la biblioteca.</p></div>
+ </div>
+</div>
+<div id="bloom" aria-hidden="true"></div>
+<section class="home" id="home" aria-labelledby="htitle">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="hwrap">
+  <p class="eyebrow">Córdoba · Argentina</p>
+  <h1 class="htitle" id="htitle">Guía Comunitaria <span class="hl2">de Preparación</span></h1>
+  <p class="hline">Aprender a cuidarnos en comunidad. Con calma, paso a paso.</p>
+  <div class="hrow">
+  <p class="hstart"><a href="#colapso">Conocer las miradas de fondo <span aria-hidden="true">→</span></a></p>
+  <button type="button" class="sosGo glass" id="sosBtn" data-sos aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Estoy en una emergencia ahora</span></button>
+  </div>
+ </div>
+ <nav class="ixw" aria-label="Rincones de la guía"><ol class="ix" id="seeds"></ol></nav>
+ <div class="hfoot"><div class="hleft"><div class="progw"><button type="button" id="progI" class="progI" aria-expanded="false" aria-controls="progP" aria-label="Ver qué rincones ya visitaste y cuáles faltan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><span id="prog">Mové el mouse o el dedo: la luz te sigue</span><div class="progP" id="progP" role="region" aria-label="Tu recorrido" hidden></div></div><p class="hcalma"><a href="#calma" data-calma>Si necesitás una pausa, aquí hay una herramienta</a></p></div><figure class="frase" id="frase" aria-live="off"><blockquote id="fraseT"></blockquote><figcaption id="fraseA"></figcaption></figure></div>
+</section>
+<div class="vhead" id="vhead" role="region" aria-labelledby="vtitle" hidden>
+ <canvas id="skyS" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <p class="crumb"><a href="#inicio">Inicio</a> · <span id="vgrp"></span></p>
+  <h1 class="vtitle" id="vtitle" tabindex="-1"></h1>
+  <p class="vsub" id="vsub"></p>
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+
+
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <div class="sign"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f2b705"/><g stroke="#f2b705" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></svg>Guía comunitaria de preparación · Córdoba</div>
+   <h1>Nadie se salva en soledad: preparémonos en comunidad en Córdoba</h1>
+   <p>Esta guía camina con doce voces (Flavia Broffoni, Maristella Svampa, Yayo Herrero, Moira Millán, Joanna Macy, Amaia Pérez Orozco, Vandana Shiva, Ailton Krenak, Pablo Servigne, Kohei Saito, Rebecca Solnit y Hannah Ritchie). La mayoría plantea que el colapso ecológico y civilizatorio no es una película futura: ya empezó, y la respuesta es la organización y el cuidado de la vida. Otras, como Hannah Ritchie, ponen el acento en las soluciones que ya existen. Todas invitan a actuar en lugar de paralizarse. Esta guía junta lo urgente (tormentas, apagones, dengue, incendios, la fragilidad de la economía) con lo de fondo: saberes para vivir con menos energía y más comunidad, adaptados a Córdoba. Si no compartís esta mirada, también es para vos: lo práctico sirve igual, y podés tomar solo lo que te resulte útil.</p>
+  </div>
+  <div>
+  <div class="nums" aria-label="Cifras clave">
+   <div class="num"><b>72 h</b><span>mínimo de autonomía; meta: 14 días</span></div>
+   <div class="num"><b>3 L</b><span>de agua por persona por día, como mínimo</span></div>
+   <div class="num"><b>Ya</b><span>tormentas, apagones y dengue no esperan a que coincidamos en el diagnóstico</span></div>
+  </div>
+  </div>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<circle cx="1010" cy="70" r="40" fill="#ffd23f"/><line x1="1062.0" y1="70.0" x2="1084.0" y2="70.0" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1055.0333209967907" y1="96.0" x2="1074.0858798800484" y2="107.0" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1036.0" y1="115.0333209967908" x2="1047.0" y2="134.08587988004845" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1010.0" y1="122.0" x2="1010.0" y2="144.0" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="984.0" y1="115.03332099679082" x2="973.0" y2="134.08587988004848" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="964.9666790032092" y1="96.0" x2="945.9141201199516" y2="107.0" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="958.0" y1="70.0" x2="936.0" y2="70.00000000000001" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="964.9666790032092" y1="44.000000000000014" x2="945.9141201199516" y2="33.00000000000002" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="984.0" y1="24.966679003209208" x2="973.0" y2="5.914120119951562" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1010.0" y1="18.0" x2="1010.0" y2="-4.0" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1036.0" y1="24.966679003209194" x2="1047.0" y2="5.914120119951548" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/><line x1="1055.0333209967907" y1="43.99999999999998" x2="1074.0858798800484" y2="32.999999999999964" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+<path d="M0 150 C120 90 220 110 330 80 C430 55 520 105 640 85 C760 65 860 110 980 92 C1080 78 1150 100 1200 95 L1200 220 L0 220Z" fill="#6fbf8e" opacity=".55"/>
+<path d="M0 175 C140 130 260 150 380 128 C520 104 640 150 780 132 C900 117 1040 150 1200 135 L1200 220 L0 220Z" fill="#3f9e63"/>
+<path d="M0 205 C200 185 420 196 640 188 C860 180 1020 195 1200 186 L1200 220 L0 220Z" fill="#256f42"/>
+<g transform="translate(860 190)"><rect x="-2.5" y="-110" width="5" height="110" fill="#e9f3ec"/><g transform="translate(0 -110)" fill="#ffffff"><path d="M0 0 L-4 -46 L4 -46Z"/><path d="M0 0 L-4 -46 L4 -46Z" transform="rotate(120)"/><path d="M0 0 L-4 -46 L4 -46Z" transform="rotate(240)"/><circle r="5" fill="#cfe3d6"/></g></g>
+<g transform="translate(150 196)"><rect x="0" y="-46" width="70" height="46" fill="#f4e3c3"/><polygon points="-5.6000000000000005,-46 35.0,-77.5 75.60000000000001,-46" fill="#7a4a2a"/><polygon points="38.5,-50.2 68.6,-47.4 43.4,-71.2 35.0,-74.0" fill="#1d3557"/><line x1="39.2" y1="-60.0" x2="56.0" y2="-58.6" stroke="#7fb3e0" stroke-width="1.2"/><rect x="12.6" y="-25.3" width="15.4" height="11.5" fill="#ffe8a3"/><rect x="42.0" y="-27.599999999999998" width="14.0" height="27.599999999999998" fill="#5b3a1e"/></g><g transform="translate(260 198)"><rect x="0" y="-38" width="56" height="38" fill="#e8d2b0"/><polygon points="-4.48,-38 28.0,-63.2 60.480000000000004,-38" fill="#7a4a2a"/><polygon points="30.800000000000004,-41.36 54.879999999999995,-39.12 34.72,-58.16 28.0,-60.400000000000006" fill="#1d3557"/><line x1="31.360000000000003" y1="-49.2" x2="44.800000000000004" y2="-48.08" stroke="#7fb3e0" stroke-width="1.2"/><rect x="10.08" y="-20.900000000000002" width="12.32" height="9.5" fill="#ffe8a3"/><rect x="33.6" y="-22.8" width="11.200000000000001" height="22.8" fill="#5b3a1e"/></g><g transform="translate(380 194)"><rect x="0" y="-50" width="78" height="50" fill="#f1dcc0"/><polygon points="-6.24,-50 39.0,-85.1 84.24000000000001,-50" fill="#7a4a2a"/><polygon points="42.900000000000006,-54.68 76.44,-51.56 48.36,-78.08 39.0,-81.2" fill="#1d3557"/><line x1="43.68000000000001" y1="-65.6" x2="62.400000000000006" y2="-64.03999999999999" stroke="#7fb3e0" stroke-width="1.2"/><rect x="14.04" y="-27.500000000000004" width="17.16" height="12.5" fill="#ffe8a3"/><rect x="46.8" y="-30.0" width="15.600000000000001" height="30.0" fill="#5b3a1e"/></g><g transform="translate(1040 196)"><rect x="0" y="-42" width="64" height="42" fill="#f4e3c3"/><polygon points="-5.12,-42 32.0,-70.8 69.12,-42" fill="#7a4a2a"/><polygon points="35.2,-45.84 62.72,-43.28 39.68,-65.03999999999999 32.0,-67.6" fill="#1d3557"/><line x1="35.84" y1="-54.8" x2="51.2" y2="-53.519999999999996" stroke="#7fb3e0" stroke-width="1.2"/><rect x="11.52" y="-23.1" width="14.08" height="10.5" fill="#ffe8a3"/><rect x="38.4" y="-25.2" width="12.8" height="25.2" fill="#5b3a1e"/></g>
+<g transform="translate(90 200) scale(1.0)"><rect x="-4" y="-34" width="8" height="34" fill="#5b3a1e"/><ellipse cx="0" cy="-44" rx="30" ry="16" fill="#2f8f4e"/><ellipse cx="-14" cy="-50" rx="18" ry="11" fill="#3fa560"/><ellipse cx="12" cy="-53" rx="16" ry="10" fill="#4fb56f"/></g><g transform="translate(500 198) scale(1.25)"><rect x="-4" y="-34" width="8" height="34" fill="#5b3a1e"/><ellipse cx="0" cy="-44" rx="30" ry="16" fill="#2f8f4e"/><ellipse cx="-14" cy="-50" rx="18" ry="11" fill="#3fa560"/><ellipse cx="12" cy="-53" rx="16" ry="10" fill="#4fb56f"/></g><g transform="translate(720 196) scale(0.9)"><rect x="-4" y="-34" width="8" height="34" fill="#5b3a1e"/><ellipse cx="0" cy="-44" rx="30" ry="16" fill="#2f8f4e"/><ellipse cx="-14" cy="-50" rx="18" ry="11" fill="#3fa560"/><ellipse cx="12" cy="-53" rx="16" ry="10" fill="#4fb56f"/></g><g transform="translate(960 200) scale(1.1)"><rect x="-4" y="-34" width="8" height="34" fill="#5b3a1e"/><ellipse cx="0" cy="-44" rx="30" ry="16" fill="#2f8f4e"/><ellipse cx="-14" cy="-50" rx="18" ry="11" fill="#3fa560"/><ellipse cx="12" cy="-53" rx="16" ry="10" fill="#4fb56f"/></g><g transform="translate(1150 198) scale(0.95)"><rect x="-4" y="-34" width="8" height="34" fill="#5b3a1e"/><ellipse cx="0" cy="-44" rx="30" ry="16" fill="#2f8f4e"/><ellipse cx="-14" cy="-50" rx="18" ry="11" fill="#3fa560"/><ellipse cx="12" cy="-53" rx="16" ry="10" fill="#4fb56f"/></g>
+<ellipse cx="600" cy="200" rx="10" ry="6" fill="#58c27a"/><ellipse cx="626" cy="203" rx="10" ry="6" fill="#58c27a"/><ellipse cx="652" cy="200" rx="10" ry="6" fill="#58c27a"/><ellipse cx="678" cy="203" rx="10" ry="6" fill="#58c27a"/><ellipse cx="704" cy="200" rx="10" ry="6" fill="#58c27a"/><ellipse cx="730" cy="203" rx="10" ry="6" fill="#58c27a"/><ellipse cx="756" cy="200" rx="10" ry="6" fill="#58c27a"/><ellipse cx="782" cy="203" rx="10" ry="6" fill="#58c27a"/><ellipse cx="808" cy="200" rx="10" ry="6" fill="#58c27a"/><ellipse cx="834" cy="203" rx="10" ry="6" fill="#58c27a"/>
+</svg>
+</header>
+
+<section class="band sosP" id="sos" hidden>
+ <div class="wrap">
+  <p class="sosR" id="sosR" tabindex="-1"><b>Si hay riesgo de vida, llamá primero:</b></p>
+  <ul class="sosT">
+   <li><a href="tel:911"><b>911</b> Policía</a></li>
+   <li><a href="tel:107"><b>107</b> Emergencia médica</a></li>
+   <li><a href="tel:100"><b>100</b> Bomberos</a></li>
+   <li><a href="tel:103"><b>103</b> Defensa Civil</a></li>
+  </ul>
+  <h2 id="sosH">¿Qué está pasando?</h2>
+  <div class="tabs" id="sosTabs" role="tablist" aria-labelledby="sosH"></div>
+  <div id="sosP" role="tabpanel"><ol class="sosL" id="sosL"></ol></div>
+ </div>
+</section>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#colapso">Miradas</a><a href="#calendario">Calendario</a><a href="#semanas">Plan 12 meses</a><a href="#calculadora">Cuánto y qué guardar</a><a href="#escenarios">Escenarios</a><a href="#plata">Nuevas economías</a><a href="#semaforo">Entramado</a><a href="#saber">Lo básico</a><a href="#noticias">Buenas noticias</a><a href="#biblioteca">Biblioteca</a><a href="#conversar">Conversar y decidir</a><a href="#especiales">Cuidados especiales</a><a href="#plan">Plan familiar</a>
+</nav>
+
+<section class="band" id="empezar">
+ <div class="wrap">
+  <h2>Tu primer paso</h2>
+  <p class="note vdef">Llamamos <b>vecindad</b> al grupo de casas cercanas con el que te organizás: una cuadra, un edificio, un complejo habitacional, una manzana o un barrio.</p>
+  <p>Tres preguntas cortas y te armamos un camino tranquilo, paso a paso. No hace falta hacerlo todo: alcanza con empezar. Las respuestas quedan solo en este dispositivo.</p>
+  <figure class="vcita"><blockquote><p>“La esperanza se asienta en la premisa de que no sabemos qué va a pasar, y de que en la amplitud de la incertidumbre hay lugar para actuar.”</p></blockquote><figcaption>Rebecca Solnit, <a href="https://quelibroleo.com/esperanza-en-la-oscuridad-la-historia-jamas-contada-del-poder-de-la-gente"><i>Esperanza en la oscuridad</i></a> (traducción propia de la edición en inglés)</figcaption></figure>
+  <form id="ppF" class="pp" onsubmit="return false">
+   <fieldset><legend>¿Dónde vivís?</legend>
+    <label class="chk"><input type="radio" name="ppZ" value="cap"> Córdoba capital o Gran Córdoba</label>
+    <label class="chk"><input type="radio" name="ppZ" value="sie"> Sierras (Punilla, Sierras Chicas, Calamuchita, Traslasierra)</label>
+    <label class="chk"><input type="radio" name="ppZ" value="lla"> Llanura del sur o del este</label>
+   </fieldset>
+   <fieldset><legend>¿En qué vivienda?</legend>
+    <label class="chk"><input type="radio" name="ppV" value="casa"> Casa</label>
+    <label class="chk"><input type="radio" name="ppV" value="depto"> Departamento o edificio</label>
+   </fieldset>
+   <fieldset><legend>¿Quiénes viven con vos? Marcá todo lo que corresponda</legend>
+    <label class="chk"><input type="checkbox" name="ppQ" value="chicos"> Bebés o niñas y niños</label>
+    <label class="chk"><input type="checkbox" name="ppQ" value="mayores"> Personas mayores</label>
+    <label class="chk"><input type="checkbox" name="ppQ" value="med"> Alguien con medicación diaria o que depende de un aparato eléctrico</label>
+    <label class="chk"><input type="checkbox" name="ppQ" value="masc"> Mascotas</label>
+    <label class="chk"><input type="checkbox" name="ppQ" value="solo"> Vivo sin compañía</label>
+   </fieldset>
+  </form>
+  <div id="ppOut" aria-live="polite"></div>
+  <h3 style="margin-top:26px">Inventario de la vecindad</h3>
+  <p>Anotá qué sabe y qué tiene cada persona de tu vecindad que se suma. Es el primer paso para que el grupo funcione cuando haga falta. Se guarda solo en este navegador; copialo para compartirlo en el grupo.</p>
+  <div class="scroll"><table class="t stack" id="invT"></table></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="invAdd">Agregar persona</button><button class="pri" id="invCopy">Copiar inventario</button><span class="note" id="invMsg" role="status"></span></div>
+ </div>
+</section>
+
+<section class="band alt" id="colapso">
+ <div class="wrap">
+  <h2>Miradas: el colapso ya empezó y la respuesta es en comunidad</h2>
+  <p class="resumen"><b>En pocas palabras:</b> Doce voces leen la crisis ecológica como algo que ya empezó, y coinciden en que la respuesta se arma en comunidad. Cada voz aparece en una línea; tocá “Leer más” para profundizar. Si hoy te pesa leer sobre esto, podés <a href="#calma" data-calma>hacer una pausa</a> o ir directo a <a href="#semanas">lo práctico</a>.</p>
+  <p>Esta guía se apoya en doce voces que piensan la crisis ecológica desde lugares distintos: la política y la organización, la sociología del extractivismo, el ecofeminismo, la cosmovisión mapuche, la ecología profunda, la economía feminista, la soberanía alimentaria, el pensamiento indígena de Brasil, la colapsología, el decrecimiento, la historia de cómo responde la gente en los desastres y la ciencia de datos. Nueve son mujeres; los otros tres son varones de Brasil, Francia y Japón. No dicen lo mismo, y eso es una riqueza. La mayoría sostiene que el colapso ya está en marcha y golpea primero a los cuerpos y territorios más frágiles; Hannah Ritchie discute esa palabra desde los datos. En algo coinciden: las crisis no se atraviesan en soledad, y siempre hay algo para hacer.</p>
+  <aside class="dudas" id="dudas" aria-labelledby="dudasT">
+   <h3 id="dudasT">¿Y si no creés en el colapso?</h3>
+   <p>Esta guía también es para vos. No hace falta coincidir con su mirada para usarla, y tampoco hace falta tener miedo.</p>
+   <ul>
+    <li><b>Lo práctico sirve igual.</b> Las tormentas, los cortes de luz y agua, el dengue y los incendios pasan todos los años en Córdoba, se llamen o no colapso. El <a href="#calendario">calendario de riesgos</a>, el <a href="#plan">plan familiar</a> y los <a href="#escenarios">Escenarios</a> te cuidan pase lo que pase.</li>
+    <li><b>Tomá lo que te sirva.</b> Podés quedarte con la huerta, la despensa o la charla con la vecina de al lado y dejar el resto. Ningún paso pide adherir a una idea.</li>
+    <li><b>Tu saber también hace falta.</b> Quienes trabajan en el campo, la industria, la técnica o la salud leen estos datos de otra manera, y la vecindad necesita esa mirada y esas manos.</li>
+    <li><b>Se puede conversar sin convencer.</b> Si en tu casa no piensan igual, el <a href="#cap-00">capítulo inicial</a> tiene una ficha para hablarlo sin pelear.</li>
+   </ul>
+  </aside>
+  <details class="soft" id="discusion"><summary>Lo que se mide, lo que se interpreta y lo que se discute</summary>
+   <ul>
+    <li><b>Lo que se mide en Córdoba:</b> los incendios de 2020 y 2024, la sequía de 2022–23 que bajó el San Roque, el dengue récord de 2024, el apagón de 2025 y que solo el 5,5 % de las Sierras conserva bosque nativo. Son datos con fuente, y la guía los usa para prepararse.</li>
+    <li><b>Lo que se interpreta:</b> que esos hechos forman parte de un colapso ecológico y civilizatorio ya en marcha. Es la lectura de la mayoría de las voces de esta guía y la que la guía comparte, pero es una interpretación, no una medición.</li>
+    <li><b>Lo que se discute:</b> hay personas serias que no hablan de colapso. Señalan que en el largo plazo la pobreza extrema bajó y la expectativa de vida subió en el mundo, y que la energía solar y eólica se abarataron mucho. Una de las doce voces de esta guía, la científica de datos Hannah Ritchie, lo plantea en <i>El mundo no se acaba</i> (Anagrama, 2025). Leer las dos miradas ayuda a pensar mejor.</li>
+    <li><b>En lo que casi todas las miradas coinciden:</b> el clima de Córdoba ya trae extremos que conviene esperar preparados, y una vecindad que se conoce responde mejor a cualquier crisis.</li>
+   </ul>
+  </details>
+  <p class="note">Esta guía nace en Córdoba, tierra ancestral de los pueblos comechingón (camiare), sanavirón y ranquel, cuyas comunidades siguen vivas en la provincia y cuidan saberes sobre el monte, el agua y la vida en común que esta guía apenas empieza a aprender.</p>
+  <div class="voces">
+   <article class="panel"><h3>Flavia Broffoni</h3><p class="meta">Politóloga argentina, especialista en política ambiental · cofundadora de Rebelión o Extinción Argentina · <i>Extinción</i> (2020) y <i>Colapso. ¿Cómo transitar el umbral de los mundos por venir?</i> (Sudamericana, 2024)</p><p>El colapso no es una distopía lejana: ya empezó. Las grandes ciudades, que dependen de energía, agua y comida de lejos, no son resilientes. "El único búnker es la organización."</p><p class="en"><b>En la guía:</b> la charla de vereda, la red de cuidados y la asamblea están en el centro (capítulos <a href="#cap-23">23</a> y <a href="#cap-28">28</a>).</p></article>
+   <article class="panel"><h3>Maristella Svampa</h3><p class="meta">Socióloga argentina, investigadora del CONICET y profesora de la UNLP · Premio Nacional de Sociología (2018) · <i>Maldesarrollo</i> (2014) y <i>El colapso ecológico ya llegó</i> (2020), ambos con Enrique Viale</p><p>El modelo de "maldesarrollo" basado en el agronegocio, el fracking y la megaminería nos trajo hasta acá. En 2020 impulsó, con otras voces de América Latina, el Pacto Ecosocial del Sur: sistemas de cuidados como derecho, soberanía alimentaria con producción agroecológica, salir de las economías extractivas hacia energías renovables y autonomía local.</p><p class="en"><b>En la guía:</b> energía apropiada, reparar en vez de extraer (capítulos <a href="#cap-11">11</a>, <a href="#cap-14">14</a> y <a href="#cap-27">27</a>).</p></article>
+   <article class="panel"><h3>Yayo Herrero</h3><p class="meta">Antropóloga, ingeniera técnica agrícola y ecofeminista (Madrid, 1965) · excoordinadora de Ecologistas en Acción · <i>La gran encrucijada</i> (2016) y <i>Metamorfosis</i> (2025)</p><p>Somos seres ecodependientes e interdependientes: nadie cubre en soledad sus necesidades. Una cultura que quiere dominar aquello de lo que depende se destruye. "El apoyo mutuo, la colaboración, es un rasgo inherente a toda vida."</p><p class="en"><b>En la guía:</b> herramientas compartidas, trabajos cotidianos que sostienen la vida (capítulos <a href="#cap-01">01</a>, <a href="#cap-09">09</a> y <a href="#cap-16">16</a>).</p></article>
+   <article class="panel"><h3>Moira Millán</h3><p class="meta">Weychafe mapuche y escritora · Lof Pillañ Mahuiza, Chubut · impulsora del Movimiento de Mujeres y Diversidades Indígenas por el Buen Vivir · <i>Terricidio. Sabiduría ancestral para un mundo alternativo</i> (Penguin Random House)</p><p>Llama terricidio a la destrucción de toda forma de vida: aguas, montes y pueblos. El buen vivir se construye "con la tierra y desde la tierra", con autonomía y vida colectiva, y la transición se camina en comunidad.</p><p class="en"><b>En la guía:</b> agua, fauna nativa, leer el territorio (capítulos <a href="#cap-04">04</a>, <a href="#cap-13">13</a> y <a href="#cap-26">26</a>).</p></article>
+   <article class="panel" data-lead="Creó el Trabajo que Reconecta: el dolor por el mundo, compartido en grupo, se vuelve esperanza activa."><h3>Joanna Macy</h3><p class="meta">Ecofilósofa estadounidense (1929–2025), estudiosa del budismo y la teoría de sistemas · creadora del Trabajo que Reconecta · <i>Esperanza activa</i> (con Chris Johnstone)</p><p>Acompañó durante cinco décadas el duelo por el mundo. Propuso una espiral: agradecer, honrar el dolor, ampliar la mirada y emprender la acción. Escribió que el dolor por el mundo es una medida de cuánto nos importa. La esperanza activa no espera que todo salga bien: hace.</p><p class="en"><b>En la guía:</b> angustia, arte, música y juego compartidos (capítulos <a href="#cap-18">18</a>, <a href="#cap-19">19</a> y <a href="#cap-20">20</a>).</p></article>
+   <article class="panel" data-lead="Poner la vida en el centro: los cuidados sostienen cada crisis y casi nunca se ven."><h3>Amaia Pérez Orozco</h3><p class="meta">Economista feminista española · <i>Subversión feminista de la economía. Aportes para un debate sobre el conflicto capital-vida</i> (Traficantes de Sueños, 2014)</p><p>Hay un conflicto entre la acumulación de capital y la sostenibilidad de la vida. Los cuidados, casi siempre a cargo de mujeres y sin paga, son la parte oculta del iceberg que amortigua cada crisis. Propone poner la vida en el centro.</p><p class="en"><b>En la guía:</b> salud comunitaria y cuidados repartidos (capítulos <a href="#cap-02">02</a> y <a href="#cap-24">24</a>), y la sección <a href="#plata">Nuevas economías</a>.</p></article>
+   <article class="panel" data-lead="Las semillas se multiplican: guardarlas y compartirlas es la base de la soberanía alimentaria."><h3>Vandana Shiva</h3><p class="meta">Física de formación y ecofeminista india · fundó Navdanya ("nueve semillas", 1987), una red de bancos comunitarios de semillas · Premio al Sustento Bien Ganado (1993) · <i>¿Quién alimenta realmente al mundo?</i></p><p>"Las pequeñas granjas producen más que las grandes granjas", que dependen de químicos y máquinas. Los químicos no se multiplican, las semillas sí: guardarlas y compartirlas es la base de la soberanía alimentaria. Su premio reconoció que puso a las mujeres y la ecología en el centro del debate sobre el desarrollo.</p><p class="en"><b>En la guía:</b> huerta, semillas y conservas (capítulos <a href="#cap-03">03</a>, <a href="#cap-05">05</a> y <a href="#cap-25">25</a>).</p></article>
+   <article class="panel"><h3>Ailton Krenak</h3><p class="meta">Pensador, escritor y líder indígena del pueblo krenak (Minas Gerais, Brasil, 1953) · participó en la redacción de la Constitución brasileña de 1988 · primer indígena electo a la Academia Brasileira de Letras (2023) · <i>Ideias para adiar o fim do mundo</i> (2019)</p><p>"Para evitar el fin del mundo es necesario reafirmar el sentido de vivir en sociedad." Postergar el fin, escribió, es "poder contar siempre una historia más" (traducción propia). Advierte que "homogeneizar la humanidad es una forma de despojarnos de nuestra alegría": la diversidad de pueblos y formas de vida es lo que nos sostiene.</p><p class="en"><b>En la guía:</b> avisarnos, contar y guardar la memoria del barrio (capítulos <a href="#cap-17">17</a> y <a href="#cap-23">23</a>).</p></article>
+   <article class="panel"><h3>Pablo Servigne</h3><p class="meta">Ingeniero agrónomo y doctor en biología · con Raphaël Stevens difundió la palabra "colapsología" (<i>Colapsología</i>, 2015; Arpa, 2020) · con Gauthier Chapelle, <i>L'Entraide, l'autre loi de la jungle</i> (2017), sobre la ayuda mutua</p><p>"La única manera de atravesar los desastres de este siglo es unirnos." Propone no tenerle miedo al miedo y "cultivar los vínculos, el sentido y la alegría" (traducción propia). Habla de "SUPERvivencia": lo contrario del supervivencialismo que se encierra con sus latas.</p><p class="en"><b>En la guía:</b> resiliencia barrial y conversación (capítulos <a href="#cap-28">28</a> y <a href="#cap-00">00</a>).</p></article>
+   <article class="panel" data-lead="Decrecimiento: dejar de perseguir el crecimiento económico y hacer crecer la sociedad."><h3>Kohei Saito</h3><p class="meta">Filósofo japonés (1987), profesor en la Universidad de Tokio · Premio Deutscher Memorial (2018) · <i>Slow Down: cómo el decrecimiento puede salvar el planeta</i> (Ediciones B, 2025)</p><p>Propone el decrecimiento: "Es necesario desplazar el objetivo del crecimiento económico hacia el crecimiento de la sociedad." Advierte que "el exceso de confianza en la tecnología nos impide ver que nuestro modo de vida no es sostenible", y recuerda que "lo que da sentido a nuestra vida no es el trabajo, sino el tiempo libre".</p><p class="en"><b>En la guía:</b> escala barrial, energía apropiada y la sección <a href="#plata">Nuevas economías</a> (capítulos <a href="#cap-14">14</a> y <a href="#cap-27">27</a>).</p></article>
+   <article class="panel" data-lead="Frente al desastre, la gente suele responder con ayuda mutua, no con pánico."><h3>Rebecca Solnit</h3><p class="meta">Ensayista estadounidense (1961) · Premio National Book Critics Circle (2004) · <i>Un paraíso en el infierno. Las extraordinarias comunidades que surgen en el desastre</i> (Capitán Swing, 2020) y <i>Esperanza en la oscuridad</i> (Capitán Swing, 2017)</p><p>Estudió terremotos, explosiones e inundaciones, del terremoto de San Francisco de 1906 al de la Ciudad de México de 1985 y al huracán Katrina. Su hallazgo: frente al desastre, la gente suele responder con altruismo y ayuda mutua, no con pánico. "Las constelaciones de la solidaridad, el altruismo y la improvisación las llevamos integradas en nuestro interior." Quienes más temen el caos suelen estar arriba: lo llama, con otras investigaciones, "pánico de élite".</p><p>Prefiere la esperanza al optimismo: "La esperanza, para mí, es simplemente reconocer que el futuro se decide, en cierta medida, en el presente".</p><p class="en"><b>En la guía:</b> qué pasa de verdad en un desastre, la trama de la vecindad, sumarse y el <a href="#cap-23">capítulo de sociedad</a> (<a href="#escenarios">Escenarios</a>, <a href="#semaforo">Entramado</a>, capítulos <a href="#cap-15">15</a> y <a href="#cap-23">23</a>).</p></article>
+   <article class="panel" data-lead="Los datos le devolvieron la esperanza: nunca es demasiado tarde para actuar."><h3>Hannah Ritchie</h3><p class="meta">Científica de datos escocesa (1993) · investigadora en Our World in Data y en la Oxford Martin School, Universidad de Oxford · <i>El mundo no se acaba. Cómo convertirnos en la primera generación capaz de construir un planeta sostenible</i> (Anagrama, 2025)</p><p>"Solía estar convencida de que no había un futuro para el cual vivir." Los datos le cambiaron la mirada: "La sensación de que 'es demasiado tarde' sólo conduce a la inacción y la parálisis", y "la ciencia es muy clara en cuanto a que nunca es demasiado tarde". Propone un optimismo urgente, que no espera sentado: "Entre más acción tomemos, más limitaremos el daño climático".</p><p class="en"><b>En la guía:</b> la voz de los datos, para quien desconfía de la palabra colapso; qué comemos importa más que la distancia, y el humo de leña dentro de casa (capítulos <a href="#cap-01">01</a> y <a href="#cap-05">05</a>, y <a href="#discusion">Lo que se mide y lo que se discute</a>).</p></article>
+  </div>
+  <p class="note">Son lecturas propias de sus planteos, no textos de estas personas. Mencionarlas no implica que respalden esta guía. Las fuentes están en el pie de página, en “Fuentes”, y al final de cada capítulo.</p>
+  <h3 class="hzsep">Tres horizontes de preparación</h3>
+  <div class="hz" aria-label="Tres horizontes de preparación">
+   <div><span class="hzt">Días</span><b>Emergencias</b><p>Tormenta, apagón, corte de agua, incendio. Se resuelven con lo que tenés en casa: agua, despensa, luz, botiquín, plan.</p></div>
+   <div><span class="hzt">Meses y años</span><b>Crisis económica</b><p>Precios que suben, empleo e ingresos que faltan, cadenas de abastecimiento que se cortan. Se atraviesa con economías de cercanía: intercambio, compras comunitarias y cuidado mutuo.</p></div>
+   <div><span class="hzt">Décadas, ya en marcha</span><b>Colapso ecológico</b><p>Clima más extremo, menos agua, energía más cara, cadenas de suministro frágiles. Solo se atraviesa en comunidad y cuidando el territorio.</p></div>
+  </div>
+<details class="soft fold"><summary>Qué significa para Córdoba y qué hacer</summary>
+  <div class="grid2" style="margin-top:22px">
+   <div>
+    <h3>Qué significa para Córdoba</h3>
+    <ul>
+     <li><b>Las Sierras son la cuna del agua de la ciudad.</b> El agua que tomás en la capital nace en las cuencas serranas, y solo el 5,5% de las Sierras conserva bosque nativo (estudio de la UNC y el IMBIV-CONICET). Cada incendio y cada desmonte reduce el agua que llega al San Roque y al Los Molinos.</li>
+     <li><b>La ciudad depende de afuera.</b> Gran Córdoba come, se mueve y se ilumina con recursos que llegan por ruta y por red. Cuanto más cerca se produce lo esencial, más resiste.</li>
+     <li><b>Los extremos ya están acá:</b> los incendios de 2020 y 2024, la sequía de 2022–23 que bajó el San Roque, el dengue récord de 2024 y el apagón de 2025. Cada uno tiene causas propias (el apagón, por ejemplo, también habla del estado de la red eléctrica), pero juntos muestran lo frágil que es lo cotidiano. Para las voces de esta guía, son señales de un mismo proceso.</li>
+     <li><b>No hay refugio lejano.</b> Mudarse a las Sierras no te aísla: ahí el fuego y el agua son más críticos. Lo que protege es el lugar organizado, donde sea que vivas.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Qué hacer, de lo individual a lo colectivo</h3>
+    <ul>
+     <li><b>Conocer a las vecinas y los vecinos</b> y armar un grupo de la vecindad (la cuadra, el edificio o el complejo): quién vive sin compañía, quién sabe primeros auxilios, quién tiene herramientas.</li>
+     <li><b>Participar del centro vecinal</b>, de una asamblea ambiental o de una brigada de prevención de incendios en las Sierras.</li>
+     <li><b>Comprar en conjunto y cerca:</b> nodos de compra comunitaria, la Feria Agroecológica, productoras y productores del cinturón verde.</li>
+     <li><b>Huertas y bancos de semillas</b> comunitarios: guardá y compartí semillas criollas y nativas, que son libres y ya están adaptadas a Córdoba; plantar árboles nativos (algarrobo, tala, espinillo, molle, chañar) en veredas y plazas.</li>
+     <li><b>Cosechar agua de lluvia</b> para riego y baños, y bajar el consumo de energía antes de que lo imponga el precio.</li>
+     <li><b>Defender el territorio:</b> bosque nativo, cuencas y humedales. Son el tejido vivo que nos sostiene, no un paisaje de fondo.</li>
+    </ul>
+   </div>
+  </div>
+</details>
+  <details class="soft" id="luchas"><summary>Córdoba ya sabe organizarse: luchas que nos enseñan</summary>
+  <p>Las voces de esta guía coinciden en que las respuestas al colapso no vienen de arriba: nacen en los territorios, muchas veces de la mano de mujeres. Córdoba tiene ejemplos propios.</p>
+  <ul>
+   <li><b>Madres de Barrio Ituzaingó Anexo.</b> Desde 2001, un grupo de madres empezó a registrar casa por casa las enfermedades del barrio, rodeado de campos fumigados. En 2012, en el primer juicio de ese tipo en el país, la Justicia de Córdoba condenó a un productor y a un aeroaplicador por fumigar con agroquímicos cerca de las casas.</li>
+   <li><b>Asamblea Malvinas Lucha por la Vida.</b> En Malvinas Argentinas, vecinas y vecinos (alrededor del 70 % de la asamblea eran mujeres) bloquearon desde septiembre de 2013 la construcción de una planta de semillas de Monsanto. El bloqueo duró más de tres años y terminó en octubre de 2016, cuando la empresa ya había vendido el predio.</li>
+   <li><b>Defensa del bosque nativo.</b> Organizaciones como la Coordinadora en Defensa del Bosque Nativo (CoDeBoNa) marchan desde hace años para que se cumpla y no se debilite la ley provincial de bosques: el monte es la esponja que guarda el agua de las Sierras.</li>
+  </ul>
+  <p>Lo que enseñan: registrar lo que pasa, juntarse aunque al principio sean pocas personas, sostener en el tiempo y cuidarse en el camino. Son, en palabras de Broffoni, organización; en las de Millán, defensa de la vida contra el terricidio; en las de Svampa, salir del maldesarrollo.</p>
+  <p class="note">Fuentes: <a href="https://en.wikipedia.org/wiki/Madres_de_Ituzaing%C3%B3">Madres de Ituzaingó (Wikipedia)</a>; <a href="https://www.pagina12.com.ar/imprimir/diario/sociedad/3-209077-2012-12-03.html">Página/12, 2012</a>; <a href="https://chequeado.com/investigacion/malvinas-argentinas-el-pueblo-cordobes-que-vencio-a-monsanto/">Chequeado: Malvinas Argentinas</a>; <a href="https://hoydia.com.ar/sociedad/72778-la-codebona-reclamo-porque-se-cumpla-la-ley-provincial-de-bosques">Hoy Día Córdoba: CoDeBoNa</a>.</p>
+  </details>
+  <details class="soft"><summary>Lo que estas miradas cambian en esta guía</summary>
+<ul>
+<li><b>El colapso ya empezó</b> (Broffoni, Svampa). Por eso la guía arranca por los riesgos de este año, mes a mes, y no por un escenario de película.</li>
+<li><b>No hay búnker aislado</b> (Broffoni, Herrero). La charla de vereda, el inventario de la vecindad y la red de cuidados están en el centro, no en un apéndice.</li>
+<li><b>La vida en el centro</b> (Pérez Orozco, Herrero). Los cuidados no son un tema "de mujeres": son trabajo que sostiene a todo el barrio y se reparte.</li>
+<li><b>Defender el territorio</b> (Millán, Svampa). Bosque nativo, cuencas y humedales son la trama viva que nos sostiene, no paisaje ni recurso para extraer.</li>
+<li><b>Comer cerca y con semillas libres</b> (Shiva). Huertas, bancos de semillas y compras al cinturón verde.</li>
+<li><b>Sentir para actuar</b> (Macy). La angustia y el duelo se atraviesan en grupo y se transforman en acción.</li>
+<li><b>No delegar la esperanza</b> (Broffoni, Macy). La guía invita a las instituciones a sumarse, pero la decisión queda en el barrio.</li>
+<li><b>Confiar en la gente</b> (Solnit). En los desastres lo más común es la ayuda mutua, no el pánico: la guía prepara para salir a la vereda a ayudar, no para encerrarse.</li>
+<li><b>Mirar los datos y no rendirse</b> (Ritchie). Nunca es demasiado tarde: cada paso limita el daño, y conviene empezar por lo que más pesa.</li>
+<li><b>Desconfiar de las respuestas cerradas.</b> Ninguna de estas autoras ofrece una receta: la guía propone practicar, equivocarse en un simulacro y decidir en grupo.</li>
+</ul>
+</details>
+<details class="soft"><summary>Sentir el colapso: angustia, duelo y energía para actuar</summary>
+<p>Sentir angustia, tristeza o enojo frente a esto es razonable. Según Broffoni, mucha de esa ansiedad nace del choque entre lo que dicen los datos y los mensajes que prometen soluciones tecnológicas. Joanna Macy proponía no esquivar ese dolor sino honrarlo en grupo, porque nace del amor por el mundo, y convertirlo en esperanza activa: hacer lo que está a nuestro alcance, con otras personas.</p>
+<ul>
+<li><b>Hablarlo en grupo:</b> una ronda de escucha en el club, la familia o la vecindad (<a href="#cap-23">capítulo 23</a>).</li>
+<li><b>Volver al cuerpo:</b> respirar, caminar, el ejercicio de los cinco sentidos (<a href="#cap-20">capítulo 20</a>).</li>
+<li><b>Hacer algo chico y concreto:</b> cada paso de "Tu primer paso" convierte la preocupación en cuidado.</li>
+<li><b>Ronda de la espiral</b> (inspirada en el Trabajo que Reconecta de Joanna Macy), en grupo y en cuatro vueltas, con objeto de palabra: 1) <i>Agradecer:</i> "algo de este lugar que amo es…"; 2) <i>Honrar el dolor:</i> "lo que me duele de lo que está pasando es…", sin que nadie intente arreglarlo; 3) <i>Ampliar la mirada:</i> "si las generaciones que vienen nos miraran, ¿qué nos dirían?"; 4) <i>Emprender la acción:</i> "un paso que voy a dar esta semana es…". Una hora alcanza.</li>
+<li><b>Pedir ayuda:</b><wbr> si la angustia no te deja dormir, comer o trabajar, llamá a la línea de salud mental de la Municipalidad de Córdoba, <a href="tel:08008885555">0800 888 5555</a>, o a la línea nacional de crisis, <a href="tel:08009990091">0800 999 0091</a> (24 h). Si hay riesgo de vida, 107 o 911.</li>
+</ul>
+</details>
+<details class="soft fold"><summary>Hoja de ruta a cinco años</summary>
+
+  <div class="scroll"><table class="t stack">
+   <thead><tr><th>Cuándo</th><th>En casa</th><th>En la vecindad y el barrio</th><th>Economía de la red</th></tr></thead>
+   <tbody>
+    <tr><td><b>Verano 2026–27</b></td><td>Agua, despensa de 14 días, luz, botiquín, mosquitos</td><td>Grupo de vecinas y vecinos, inventario de la vecindad</td><td>Lista de lo que cada casa puede ofrecer; primera feria de canje</td></tr>
+    <tr><td><b>2027</b></td><td>Filtro, anafe, respaldo de energía; en las Sierras, perímetro limpio antes de julio</td><td>Curso de RCP; centro vecinal o brigada</td><td>Banco de tiempo o compra comunitaria funcionando</td></tr>
+    <tr><td><b>2028</b></td><td>Cosecha de agua de lluvia, huerta, aislación térmica</td><td>Compras comunitarias, banco de semillas, árboles nativos</td><td>Un oficio útil para la red (reparar, cuidar, cultivar, cocinar)</td></tr>
+    <tr><td><b>2029–2031</b></td><td>Solar con batería, menos dependencia del gas y la nafta</td><td>Huerta comunitaria, red de cuidados, defensa de cuencas y bosque</td><td>Cooperativa o emprendimiento asociado que cubra necesidades básicas (comida, salud, energía, reparaciones)</td></tr>
+   </tbody></table></div>
+
+</details>
+  <p class="note">Fuentes: <a href="https://www.eldiarioar.com/sociedad/medio-ambiente/flavia-broffoni-no-hay-lugar-salvarse-soledad-unico-bunker-organizacion_1_11694192.html">Flavia Broffoni en elDiarioAR (2024)</a>; <a href="https://www.marcialpons.es/libros/el-colapso-ecologico-ya-llego/9789878010274/">Svampa y Viale, <i>El colapso ecológico ya llegó</i> (Siglo XXI, 2020)</a>; <a href="https://www.elsaltodiario.com/ecologia/ecologismo-yayo-herrero-apoyo-mutuo-colaboracion-rasgo-inherente-vida">Yayo Herrero en El Salto (2025)</a>; <a href="https://agenciapresentes.org/en/2025/08/01/moira-millan-con-la-tierra-y-desde-ella-es-posible-crear-el-buen-vivir/">Moira Millán en Agencia Presentes (2025)</a>; <a href="https://www.elsaltodiario.com/saltamontes/joanna-macy-espiral-no-termina">Joanna Macy en El Salto (2025)</a>; <a href="https://gipuzkoa.eus/documents/2556071/7612684/Amaia+P%C3%A9rez+Orozco/987862d4-37c4-4fe1-477e-110c9e0fda92">Amaia Pérez Orozco, Diputación de Gipuzkoa</a>; <a href="https://www.elsaltodiario.com/soberania-alimentaria/vandana-shiva-sistema-destruido-planeta-ecofeminismo-soberania-alimentaria">Vandana Shiva en El Salto (2018)</a>; <a href="https://www.latin-american.cam.ac.uk/simon-bolivar-professor-2022-maristella-svampa">Maristella Svampa, Universidad de Cambridge (2022)</a>; <a href="https://www.clacso.org/en/pacto-ecosocial-del-sur/">Pacto Ecosocial del Sur, CLACSO (2020)</a>; <a href="https://en.wikipedia.org/wiki/Yayo_Herrero">Yayo Herrero (Wikipedia)</a>; <a href="https://www.elsaltodiario.com/saltamontes/yayo-herrero-nuevo-libro-metamorfosis">Herrero, <i>Metamorfosis</i>, El Salto (2025)</a>; <a href="https://www.tiempoar.com.ar/ta_article/ser-mapuche/">Moira Millán en Tiempo Argentino (2024)</a>; <a href="https://news.mongabay.com/2025/12/joanna-macy-author-and-teacher-who-turned-despair-into-connection-and-agency/">Joanna Macy en Mongabay (2025)</a>; <a href="https://www.fuhem.es/media/cdv/file/biblioteca/Boletin_ECOS/30/Subversion_feminista_economia_introduccion.pdf">Pérez Orozco, <i>Subversión feminista de la economía</i>, introducción (FUHEM)</a>; <a href="https://rightlivelihood.org/the-change-makers/find-a-laureate/vandana-shiva/">Vandana Shiva, Right Livelihood</a>; <a href="https://navdanya.org/our-history">historia de Navdanya</a>; <a href="https://www.goethe.de/prj/hum/es/dos/zug/21806968.html">Ailton Krenak, Goethe-Institut (2020)</a>; <a href="https://ihu.unisinos.br/604805-a-unica-maneira-de-atravessar-os-desastres-deste-seculo-e-se-unir-entrevista-com-pablo-servigne">Pablo Servigne, entrevista en ABC (2020), vía IHU Unisinos</a>; <a href="https://www.elsaltodiario.com/green-european-journal/kohei-saito-decrecimiento-debe-aprender-comunismo">Kohei Saito en El Salto (2023)</a>; <a href="https://es.ara.cat/cultura/leer/da-sentido-vida-no-trabajo-tiempo-libre_128_5561234.html">Kohei Saito en Ara (2025)</a>; <a href="https://www.publico.es/culturas/poder-comun-viene-abajo.html">Rebecca Solnit en Público (2020)</a>; <a href="https://www.desmog.com/es/2023/02/21/rebecca-solnit-interview-climate-crisis-activism-hope/">Rebecca Solnit en DeSmog (2023)</a>; <a href="https://www.marcialpons.es/libros/un-paraiso-en-el-infierno/9788412232493/"><i>Un paraíso en el infierno</i>, Capitán Swing</a>; <a href="https://observador.cr/la-sensacion-de-que-es-demasiado-tarde-solo-conduce-a-la-inaccion-la-cientifica-de-oxford-optimista-ante-la-crisis-climatica/">Hannah Ritchie en BBC Mundo (2024), vía El Observador</a>; bosque nativo: <a href="https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/solo-el-55-de-las-sierras-de-cordoba-estan-cubiertas-por-bosques-nativos">La Voz</a>; <a href="https://www.marcialpons.es/libros/el-mundo-no-se-acaba/9788433929242/">Hannah Ritchie, <i>El mundo no se acaba</i> (Anagrama)</a>. Las acciones locales son una adaptación de esas ideas a Córdoba.</p>
+ </div>
+</section>
+
+
+<section class="band" id="calendario">
+ <div class="wrap hero">
+  <div>
+   <h2>El verano trae tormentas y dengue; el invierno, frío e incendios</h2>
+  <p class="note">El calendario sirve para prepararse una vez por temporada, no para vivir en alerta todo el año: miralo al empezar cada estación y después volvé a lo tuyo.</p>
+   <div class="zona" role="radiogroup" aria-label="Dónde vivís" id="zona"></div>
+   <p class="note">Intensidad esperada de cada riesgo por mes, de diciembre de 2026 a noviembre de 2027, según dónde vivís. El mes actual tiene borde.</p>
+   <div class="cal"><table id="calT"></table>
+    <div class="legend"><span><i class="lv1"></i>Bajo</span><span><i class="lv2"></i>Medio</span><span><i class="lv3"></i>Alto</span></div>
+   </div>
+   <div class="callout" id="zonaTxt"></div>
+   <p class="note">Base: pronóstico del SMN para dic–feb (más lluvia, tormentas más intensas por El Niño), temporadas de incendio 2024–2026 (IDECOR), historia de dengue 2023–2026. Los niveles por mes y por zona son una estimación de esta guía para planificar, no un pronóstico oficial.</p>
+  <aside class="dudas"><h3>La memoria del lugar</h3>
+   <p>Los datos oficiales no lo saben todo. Las personas mayores del barrio recuerdan por dónde bajó el agua en la última crecida, qué calle se cortó, qué monte frenó el fuego o qué verano faltó el agua. Como enseñan Moira Millán y Ailton Krenak, escuchar al territorio y a sus historias también es prepararse.</p>
+   <p>Proponé una ronda de mate con dos o tres de esas personas, preguntá qué recuerdan de cada estación y anotalo junto al calendario de la vecindad.</p>
+  </aside>
+  </div>
+  <aside class="meter" aria-label="Tu nivel de preparación">
+   <h3>Tu preparación</h3>
+   <div class="ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringArc" cx="21" cy="21" r="17" fill="none" stroke="#17773f" stroke-width="5" stroke-dasharray="0 107" stroke-linecap="round"/></svg><b id="ringPct">0%</b></div>
+   <div class="bars" id="bars"></div>
+   <p class="note">Se completa a medida que tildás las listas. Queda guardado en este navegador.</p>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt" id="semanas">
+ <div class="wrap">
+  <h2>Doce meses para preparar la casa, paso a paso</h2>
+  <p class="resumen"><b>En pocas palabras:</b> Un paso por mes, ordenado por los riesgos del año. El paso de este mes se ve completo; el detalle de los demás se abre cuando lo necesites. Si te atrasás, no pasa nada: seguí desde donde estés.</p>
+  <p class="callout">Preparar la casa no es encerrarse. Lo que guardás también es para compartir: una despensa sirve más cuando la vecindad sabe que existe y hay acuerdos para usarla. Hacé cada paso en compañía de otra casa y el plan rinde el doble.</p>
+  <p>Un paso por mes, ordenado según los riesgos del año: primero lo que pide el verano, y lo del invierno antes de que llegue el frío. Cada paso lleva una o dos tardes y el gasto se reparte en el año, sin apuro. Si un mes no llegás, seguí con el próximo: nada se pierde. El costo es orientativo para un hogar de 4 personas, a precios de diciembre 2026. El mes actual está marcado.</p>
+  <figure class="vcita"><blockquote><p>“Contar con buena información sobre cómo se comporta la gente es equipamiento fundamental.”</p></blockquote><figcaption>Rebecca Solnit, <a href="https://truthout.org/articles/rebecca-solnit-on-how-disasters-can-move-us-from-a-sense-of-self-interest-to-a-sense-of-community">Truthout (2013)</a> (traducción propia). Además del agua y la linterna, sabé que en una emergencia la mayoría de las personas ayuda.</figcaption></figure>
+  <aside class="dudas"><h3>Legumbres: donde los datos y la soberanía se encuentran</h3>
+   <p>Hannah Ritchie muestra que, para el clima, importa más qué comemos que de dónde viene. Vandana Shiva recuerda que la semilla guardada es soberanía. Las legumbres reúnen las dos cosas: lentejas, porotos y garbanzos secos duran meses sin heladera, alimentan bien y algunas se pueden sembrar en la huerta.</p>
+   <ul>
+    <li>Sumá legumbres secas a la despensa de 14 días y compralas en conjunto con otras casas.</li>
+    <li>Guardá un puñado de cada una para sembrar en primavera.</li>
+    <li>Una olla compartida por semana en la vecindad ahorra gas, tiempo y trabajo de cocina, y deja más tiempo libre.</li>
+   </ul>
+  </aside>
+  <div class="wk" id="wk"></div>
+  <button class="wkAll" id="wkAll" aria-expanded="false" onclick="const w=document.getElementById('wk'),on=w.classList.toggle('all');this.setAttribute('aria-expanded',on);this.textContent=on?'Ver solo el paso de este mes en detalle':'Ver el detalle de todos los meses'">Ver el detalle de todos los meses</button>
+  <p class="note" id="wkTot"></p>
+<details class="soft fold"><summary>Tres niveles de equipamiento y costos</summary>
+
+  <div class="scroll"><table class="t stack">
+   <thead><tr><th>Nivel</th><th>Qué incluye</th><th style="text-align:right">Costo aprox.</th><th>Para quién</th></tr></thead>
+   <tbody>
+    <tr><td><b>Básico</b></td><td>Agua para 3–7 días, despensa de 14 días, linternas, power banks, radio, botiquín, repelente, efectivo, documentos</td><td class="n">$550.000–900.000</td><td>Cualquier hogar. Cubre la mayoría de los cortes y tormentas</td></tr>
+    <tr><td><b>Intermedio</b></td><td>Lo anterior + filtro de agua (~$37.500), anafe con cartuchos, generador a nafta 2,5 kVA (~$630.000) o estación de energía chica</td><td class="n">$1.200.000–2.000.000</td><td>Casas con heladera llena, niñas y niños, personas mayores, edificios con bomba</td></tr>
+    <tr><td><b>Avanzado</b></td><td>Estación de energía grande (EcoFlow Delta 3 ~$3.000.000), paneles solares con batería, tanque de reserva, huerta</td><td class="n">más de $3.500.000</td><td>Electrodependientes, trabajo desde casa, Sierras</td></tr>
+   </tbody></table></div>
+  <p class="note">Relevado en oct–dic 2026: la despensa de 14 días para 4 personas (~$450.000, ver la calculadora), una linterna recargable (~$9.000, Easy), el filtro, el generador y la estación de energía (Tiendamia, Sodimac). Power banks, radio y botiquín son estimaciones, igual que el rango de cada nivel. Muchos equipos se pueden comprar en conjunto con otras casas, o compartir entre vecinas y vecinos.</p>
+</details>
+ </div>
+</section>
+
+<section class="band" id="calculadora">
+ <div class="wrap">
+  <h2>Cuánto guardar y qué tener en casa</h2>
+   <p class="resumen"><b>En pocas palabras:</b> Primero calculá cuánta agua y comida necesita tu hogar según cuántas personas y cuántos días. Después, más abajo, tildá área por área lo que ya tenés y copiá lo que te falta. Las dos partes van de la mano: la cuenta te dice cuánto, la lista te dice qué.</p>
+   <h3>1 · Cuánto: agua y comida para tu hogar</h3>
+  <div class="grid2">
+   <div class="panel">
+    <div class="row">
+     <div><label for="cPer">Personas</label><input id="cPer" type="number" min="1" max="20" value="4" aria-describedby="cPerN"><p class="cLim" id="cPerN" role="status"></p></div>
+     <div><label for="cDias">Días a cubrir</label><select id="cDias"><option value="3">3 días (mínimo)</option><option value="7">7 días</option><option value="14" selected>14 días (meta)</option><option value="30">30 días</option></select></div>
+     <div><label for="cMas">Mascotas</label><input id="cMas" type="number" min="0" max="10" value="1" aria-describedby="cMasN"><p class="cLim" id="cMasN" role="status"></p></div>
+    </div>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="cTorre"><span>Vivo en un edificio con bomba (sin luz no sube el agua)</span></label>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="cHig" checked><span>Incluir agua para higiene básica (+1 L por persona por día)</span></label>
+    <div class="res" id="cRes" role="status"></div>
+    <p class="note">Agua: 3 L/persona/día para beber y cocinar (Suecia, EE. UU.), +1 L para higiene; 1 L/día por mascota mediana. Comida: lista alemana del BBK por persona (granos 350 g/día, legumbres y verduras 400 g, fruta 250 g, lácteos larga vida 260 g, carne o pescado en lata 150 g, aceite 36 g), adaptada a lo que se come acá.</p>
+   </div>
+   <div class="panel">
+    <h3>Lista de compras sugerida</h3>
+    <div class="scroll"><table class="t" id="cTab"></table></div>
+    <p class="note">Precios relevados en oct–dic 2026 (Córdoba y online). Arroz $4.500/kg, fideos $3.220 cada 500 g, aceite $8.100 cada 1,5 L, yerba $7.900/kg. Legumbres ~$3.500/kg (lentejas $2.600 a $5.000/kg en Córdoba; garbanzos en lata ~$5.000/kg). Verduras en lata ~$3.500/kg (puré de tomate ~$2.100/kg, tomate en lata ~$3.300 a $4.300/kg, choclo ~$6.000/kg). Leche larga vida ~$1.850/L. Pescado en lata ~$19.000/kg (atún ~$23.500/kg, caballa ~$14.200/kg). La fruta (≈) es una estimación sin relevamiento. Chequealo en el súper o en Precios Claros: con ~2% de inflación mensual, estos precios quedan ~12% atrasados a mitad de 2027.</p>
+   </div>
+  </div>
+ <div class="listas" id="listas">
+  <h3>2 · Qué tener: listas para tildar, por área</h3>
+  <p>Marcá lo que ya tenés o hiciste. El avance se suma al medidor de tu preparación. Empezá por agua, salud y documentos: son lo que más protege con menos gasto.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <ul class="lst" id="lst"></ul>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="btnReset">Borrar todas las marcas</button><button id="btnCopyList">Copiar lo que me falta</button><span class="note" id="copyMsg" role="status"></span></div>
+   </div>
+  </div>
+</section>
+
+
+
+<section class="band" id="escenarios">
+ <div class="wrap">
+  <h2>Escenarios: antes, durante y después</h2>
+  <p class="resumen"><b>En pocas palabras:</b> Elegí el escenario que te preocupa y abrilo: cada uno dice qué hacer antes, durante y después. No hace falta leer los ocho: con el que te sirve hoy alcanza.</p>
+   <div class="telbox" id="telefonos">
+  <h3>Teléfonos de emergencia en Córdoba</h3>
+  <div class="tel">
+   <div><a href="tel:911"><b>911</b>Policía</a></div>
+   <div><a href="tel:107"><b>107</b>Emergencia médica</a></div>
+   <div><a href="tel:100"><b>100</b>Bomberos</a></div>
+   <div><a href="tel:103"><b>103</b>Defensa Civil</a></div>
+   <div><a href="tel:144"><b>144</b>Violencia de género</a></div>
+   <div><a href="tel:08003330160"><b>0800 333 0160</b>Intoxicaciones (Centro Nacional)</a></div>
+   <div><a href="tel:08008885555"><b>0800 888 5555</b>Salud mental, Municipalidad de Córdoba (24 h)</a></div>
+   <div><a href="tel:08009990091"><b>0800 999 0091</b>Crisis en salud mental, línea nacional (24 h)</a></div>
+  </div>
+  <p class="note">911, 107, 100, 103 y 144: guía oficial de Turismo de la Municipalidad de Córdoba (2026). Fuera de la ciudad, confirmá que el 103 funcione en tu localidad. Salud mental: Municipalidad de Córdoba (27/12/2025) y Ministerio de Salud de la Nación (Dispositivo 0800). El número de reclamos de EPEC y de Aguas Cordobesas está en tu factura: anotalo en el plan familiar.</p>
+   </div>
+  <p>Ocho escenarios que ya pasaron en Córdoba y pueden repetirse en los próximos 12 meses.</p>
+  <details class="soft" id="desastre"><summary>Lo que pasa de verdad en un desastre</summary>
+   <p>Las películas muestran saqueos y pánico. La historia muestra otra cosa. Rebecca Solnit reunió en <i>Un paraíso en el infierno</i> lo ocurrido en el terremoto de San Francisco de 1906, la explosión de Halifax de 1917, el terremoto de la Ciudad de México de 1985, el 11 de septiembre y el huracán Katrina. En todos encontró lo mismo: frente al desastre, la mayoría de la gente responde con altruismo, solidaridad y ayuda mutua.</p>
+   <ul>
+    <li><b>La gente ayuda.</b> “Lo más sorprendente sobre los desastres no es que tanta gente esté a la altura de las circunstancias”, escribe; lo sorprendente es que muchas personas lo viven con alegría, porque ayudar les devuelve sentido.</li>
+    <li><b>El miedo al caos también hace daño.</b> Investigaciones que Solnit retoma llaman “pánico de élite” a la reacción de quienes, desde arriba, temen más el desorden que el sufrimiento y demoran la ayuda. Por eso conviene que la vecindad ya esté organizada y se comunique con Defensa Civil.</li>
+    <li><b>Qué hacer con esto:</b> después de cuidar tu casa, salí a la vereda. Preguntá quién vive sin compañía, quién necesita medicación o luz para un aparato, y ofrecé lo que tengas. Seguí siempre las indicaciones oficiales y, si hay riesgo de vida, llamá al 911.</li>
+    <li><b>La semana después.</b> Las redes que nacen en un desastre se deshacen rápido si nadie las cuida. Dentro de los siete días, junten a quienes ayudaron: agradezcan, vean qué funcionó y decidan qué queda (una reunión fija, una lista, una tarea). La ficha “Qué pasó, ¿y qué?, ¿y ahora qué?” del <a href="#cap-00">capítulo inicial</a> sirve para eso. Y que el descanso de quienes más hicieron también sea parte del plan.</li>
+   </ul>
+   <p class="note">Fuentes: <a href="https://www.marcialpons.es/libros/un-paraiso-en-el-infierno/9788412232493/">Solnit, <i>Un paraíso en el infierno</i> (Capitán Swing, 2020)</a>; <a href="https://www.publico.es/culturas/poder-comun-viene-abajo.html">Público (2020)</a>; <a href="https://truthout.org/articles/rebecca-solnit-on-how-disasters-can-move-us-from-a-sense-of-self-interest-to-a-sense-of-community">Truthout (2013)</a>.</p>
+  </details>
+  <div class="scen" id="scen"></div>
+ </div>
+</section>
+
+<section class="band alt" id="plata">
+ <div class="wrap">
+  <h2>Nuevas economías: organizar cómo sostenemos la vida</h2>
+  <p class="resumen"><b>En pocas palabras:</b> Economía es cómo sostenemos la vida, no solo la plata. Mirá de dónde cubrís hoy cada necesidad y elegí una práctica para empezar con tu vecindad.</p>
+  <p>El colapso no es una fecha que haya que esperar: ya está en curso. Economía no es lo mismo que dinero: es la forma en que una comunidad produce, distribuye, intercambia y cuida lo que necesita para vivir, en relación con la naturaleza. El dinero es una herramienta dentro de eso, no el objetivo. Por eso lo que más sostiene a una casa es poder cubrir lo básico por varios caminos: lo que producimos, lo que intercambiamos con o sin moneda, lo que compartimos y lo que compramos, mejor si es cerca.</p>
+<details class="soft fold"><summary>De dónde vienen estas ideas: PINE y su cosecha</summary>
+  <p>Esta sección se inspira en <b>PINE, Plataforma de Introducción a Nuevas Economías</b> (<a href="https://nuevaseconomias.org/" target="_blank" rel="noopener">nuevaseconomias.org</a>). Nació en Córdoba en 2019, creada por Melisa Díaz Acuña y Victor Mochkofsky, con el nombre de Programa de Introducción a las Nuevas Economías. Desde fines de 2021 trabaja con la Secretaría de Extensión de la Facultad de Ciencias Económicas de la UNC, que coordina y certifica su Diplomatura Universitaria en Nuevas Economías. Según PINE, en cinco ediciones (de 2019 a 2025) se formaron 565 personas de 23 países, y hubo 92 becas para docentes de universidades de nueve países de América Latina.</p>
+  <p>Su recorrido reúne doce enfoques: el contexto global, la economía de la dona, el decrecimiento, la economía circular, local, regenerativa, feminista, social, solidaria y popular, del bien común, las empresas B, los saberes ancestrales y el buen vivir, y la banca ética. PINE también cuenta que, desde 2022, destina el 5 % del valor de la diplomatura a restaurar cuencas de ríos cordobeses; en 2025 lo donó a Acción Serrana.</p>
+  <p>En marzo de 2025 (del 13 al 15), PINE organizó con la Facultad de Ciencias Económicas de la UNC y Global Shapers Córdoba el encuentro <b>Futuros Posibles: Nuevas Economías y Estrategias de Transición</b>, en el Pabellón Argentina de Ciudad Universitaria. Participaron más de 800 personas en forma presencial y 46 organizaciones de Córdoba, y el último día se dedicó a visitar experiencias locales.</p>
+  <p>Dos ideas de su cosecha guían esta sección. La primera: muchas de estas economías no son nuevas, sino que recuperan en formatos actuales prácticas que en muchos casos son ancestrales, como la minga, el trueque o la reciprocidad. La segunda: que la conversación exista no significa que la vida material ya esté cambiando, así que lo que cuenta es pasar al hacer, de a poco y en el lugar donde vivís.</p>
+  <p><b>Para seguir aprendiendo, sin costo:</b></p>
+  <ul>
+   <li>Las clases introductorias de la diplomatura, abiertas en YouTube, en el canal de la Secretaría de Extensión de la FCE-UNC (<a href="https://www.youtube.com/playlist?list=PLf4KZ--q_wh971IiY_SJySh3Q5QqeH4nb" target="_blank" rel="noopener">lista de 12 clases</a>).</li>
+   <li>Las revistas <i>Cosecha</i>, que reúnen los trabajos de cada cohorte, y la edición especial <i>La Cosecha de Futuros Posibles</i> (<a href="https://nuevaseconomias.org/conocimiento-abierto/" target="_blank" rel="noopener">Conocimiento abierto de PINE</a>).</li>
+   <li>El podcast de Futuros Posibles: conversaciones de unos 20 minutos grabadas en el encuentro, sobre transición, buen vivir y otros temas (en la misma página).</li>
+  </ul>
+  <p class="note">Fuentes: sitio de PINE (formación, encuentros y conocimiento abierto, consultado en diciembre de 2026); La Voz y Cba24n (5/3/2025); Hoy Día Córdoba (12/11/2021) y La Voz (11/11/2021). Las cifras de participantes y becas son las que informa PINE.</p>
+</details>
+
+  <details class="soft"><summary>Palabras claras sobre dinero y economía</summary>
+  <ul class="glo">
+   <li><b>Economía:</b> la forma en que una comunidad produce, distribuye, intercambia y cuida lo que necesita para vivir. Su sentido original es "administrar la casa". Es mucho más que el dinero.</li>
+   <li><b>Dinero:</b> herramienta acordada socialmente que sirve como medio de intercambio, unidad de cuenta y reserva de valor. "Plata" es la forma coloquial.</li>
+   <li><b>Moneda:</b> la forma concreta del dinero, emitida por el Estado (el peso) o por una comunidad (moneda social).</li>
+   <li><b>Moneda social o complementaria:</b> la crea una comunidad, circula solo dentro de ella y complementa al peso, no lo reemplaza. En Córdoba, por ejemplo, existe Moneda Par, en Traslasierra.</li>
+   <li><b>Criptomoneda:</b> dinero digital registrado en una red de computadoras (blockchain), sin un banco central. Su precio puede variar mucho y depende de electricidad e internet, así que no reemplaza a las redes de intercambio del barrio. Como se dijo en Futuros Posibles, dar acceso no siempre significa incluir.</li>
+   <li><b>Trueque:</b> intercambio directo de bienes o servicios, sin moneda de por medio.</li>
+   <li><b>Banco de tiempo:</b> intercambio que usa la hora como unidad de cuenta; no usa pesos ni genera intereses.</li>
+   <li><b>Precio y valor:</b> el precio es lo que se paga en dinero; el valor es la importancia que algo tiene para la vida. El agua limpia o el cuidado pueden valer muchísimo y tener precio bajo o ninguno.</li>
+   <li><b>Sostenibilidad de la vida:</b> mirada de la economía feminista (Amaia Pérez Orozco) que pone en el centro lo que hace falta para vivir bien, en lugar del dinero o el crecimiento. Debajo de la economía visible hay un iceberg de cuidados sin paga, casi siempre a cargo de mujeres, que sostiene todo lo demás.</li>
+   <li><b>Trabajo y empleo:</b> trabajo es toda actividad que sostiene la vida, pagada o no; empleo es el trabajo con salario. Cuidar es trabajo aunque no sea empleo.</li>
+   <li><b>Ingreso y riqueza:</b> el ingreso es lo que entra en un período; la riqueza es lo que se tiene, incluidos los bienes comunes.</li>
+   <li><b>Bienes comunes:</b> lo que una comunidad usa y cuida en conjunto: agua, monte, semillas, plazas, saberes.</li>
+   <li><b>Reciprocidad:</b> dar y recibir dentro de una comunidad sin llevar la cuenta exacta en dinero; quien hoy recibe, mañana da. Es la base de la minga y del Buen Vivir.</li>
+   <li><b>Minga:</b> trabajo colectivo y voluntario para una obra común o para una familia (una cosecha, un techo, una huerta), que después se devuelve con trabajo y se celebra compartiendo comida.</li>
+   <li><b>Economía popular:</b> el trabajo que las personas se inventan para vivir fuera del empleo formal: changas, ferias, cuidados, reciclado, cooperativas de trabajo. Sostiene a una parte enorme de los hogares y también aporta al bien común.</li>
+   <li><b>Gasto e inversión:</b> comprar provisiones es un gasto; invertir es destinar recursos a algo que va a producir más adelante, como una huerta o una cisterna.</li>
+  </ul>
+  <p class="note">Basado en José Luis Coraggio (economía social y solidaria, economía centrada en el trabajo y la vida), Ricardo Orzi (monedas sociales y el trueque argentino), la economía del bien común de Christian Felber y la revista <i>Cosecha</i> de PINE (2022).</p>
+  </details>
+  <details class="soft" id="senales"><summary>Señales de futuro en Córdoba</summary>
+  <p>Una <b>señal de futuro</b> es una iniciativa donde el futuro que deseamos ya brota en el presente. No son casos perfectos, pero vale la pena mirarlos, cuidarlos y copiarlos. En marzo de 2025, el encuentro <b>Futuros Posibles</b> reunió en el Pabellón Argentina de la UNC a más de 800 personas y 46 organizaciones, y relevó 52 señales en Córdoba y la región, con cuatro ejes: ciudades, empresas, educación y dinero. Estas son algunas que sirven para tu casa y tu vecindad:</p>
+  <ul>
+   <li><b>Comida cerca:</b> la Feria Agroecológica de Alberdi (miércoles de 16:30 a 20, Pasaje Aguaducho, Av. Colón 1700); los bolsones agroecológicos de la Cooperativa de Trabajo San Carlos, en el cinturón verde (Av. O'Higgins km 10,5); los Paseos Populares de economía social, que se arman cada fin de semana en distintos barrios; y el Parque Agroecológico de Estación Juárez Celman, con capacitaciones abiertas. La ciudad tiene además una ordenanza de promoción de la agroecología (N.º 13.472, de 2024).</li>
+   <li><b>Dinero que se queda en el territorio:</b> Moneda Par, la moneda social de la Mutual del Bien Común en Traslasierra; la Tarjeta Activa de la Municipalidad, para comprar en comercios de capitales cordobeses, que suma un aporte de los comercios adheridos a un fondo solidario para proyectos de organizaciones de la ciudad; y SEF Economía Fraterna, que conecta con comercios y proveedores comunitarios en lugar de grandes cadenas.</li>
+   <li><b>Reparar y no tirar:</b> los Clubes de Reparadores y los cursos, muchos gratuitos, de la Universidad Libre del Ambiente (ULA); el Mercado de Materiales de la Escuela Municipal de Economía Circular, en Camino a la Carbonada; y Punto Lombriz, en Villa Allende, que recibe residuos orgánicos de vecinas y vecinos para compostar.</li>
+   <li><b>Agua y monte:</b> Acción Serrana planta tabaquillos en la Pampa de Achala para cuidar las cuencas que dan agua a la ciudad y suma personas voluntarias. Amigos de la Reserva San Martín cuida la única reserva natural dentro del ejido urbano.</li>
+   <li><b>Redes de apoyo:</b> la Red Federal Pro Bono, que da asesoría legal gratuita; las Universidades Populares; el Instituto de Culturas Aborígenes, con su pedagogía de la reciprocidad; y Las Omas, una organización cordobesa donde mujeres de barrios populares aprenden oficios y trabajan en conjunto. La Municipalidad tiene además una Subsecretaría de Nuevas Economías.</li>
+  </ul>
+  <p>La pregunta para tu vecindad es la misma que dejó el encuentro: ¿cuál de estas prácticas podemos empezar o apoyar este mes, con la gente que ya tenemos cerca?</p>
+  <p class="note">Fuente: PINE, <i>Cosecha de Futuros Posibles. Córdoba, 2025</i> (<a href="https://nuevaseconomias.org/">nuevaseconomias.org</a>), con datos de marzo de 2025. Confirmá horarios y direcciones antes de ir. Mencionar una organización no implica un aval de esta guía.</p>
+  </details>
+  <h3 style="margin-top:22px">¿De dónde viene lo que necesitás?</h3>
+  <p class="note">Para cada necesidad, marcá de dónde la cubrís hoy. Una casa resiliente no depende de una sola fuente: si faltan los ingresos en pesos o se corta la cadena de abastecimiento, siguen las otras. Queda guardado solo en este dispositivo.</p>
+  <div class="grid2">
+   <div class="panel"><div id="ecoF"></div></div>
+   <div class="panel"><h3>Cómo se reparten tus fuentes</h3><div class="bars" id="ecoBars"></div><div id="ecoTips"></div></div>
+  </div>
+
+  <h3 style="margin-top:26px">Doce enfoques, en criollo</h3>
+  <div class="eco" id="ecoL"></div>
+
+  <h3 style="margin-top:26px">Prácticas para empezar en el barrio</h3>
+  <div id="ecoP"></div>
+  <p class="note">Fuentes: PINE, Plataforma de Introducción a Nuevas Economías (<a href="https://nuevaseconomias.org/">nuevaseconomias.org</a>), con la Secretaría de Extensión de la Facultad de Ciencias Económicas, UNC (<a href="https://hoydia.com.ar/sociedad/la-unc-lanza-un-ciclo-de-charlas-sobre-nuevas-economias-en-latinoamerica/">Hoy Día Córdoba, 2021</a>) y sus revistas <i>Cosecha</i> 2022 y <i>Cosecha de Futuros Posibles</i> 2025 (<a href="https://nuevaseconomias.org/">nuevaseconomias.org</a>). Sobre economía social y solidaria: <a href="https://dhls.hegoa.ehu.eus/uploads/resources/5448/resource_files/Coraggio_ESS_Trabajo_antes_que_capital.pdf">J. L. Coraggio, <i>Economía social y solidaria: el trabajo antes que el capital</i></a>. Sobre moneda social y trueque: <a href="https://www.aacademica.org/ricardo.orzi/4.pdf">R. Orzi</a>. Las descripciones y prácticas son una adaptación propia para esta guía, no un texto de PINE. No es asesoramiento financiero.</p>
+ </div>
+</section>
+
+<section class="band" id="semaforo">
+ <div class="wrap">
+  <h2>Entramado: tejer la vecindad y sumarse a lo que ya existe</h2>
+  <p class="resumen"><b>En pocas palabras:</b> primero, mirar qué tan tejida está tu vecindad y qué hilo falta; después, elegir desde dónde sumarte, del centro vecinal a las instituciones. Una trama fuerte adentro y conectada afuera es la que mejor sostiene.</p>
+  <h3 id="trama">1 · ¿Qué tan tejida está tu vecindad?</h3>
+  <p class="note vdef">Llamamos <b>vecindad</b> al grupo de casas cercanas con el que te organizás: una cuadra, un edificio, un complejo habitacional, una manzana o un barrio.</p>
+  <p>En lugar de mirar el dólar, mirá lo que te sostiene. Cada número de abajo es un <b>hilo</b> de la trama. Cambiá los valores de ejemplo por los de tu vecindad: el punto de cada hilo se pone verde (fuerte), amarillo (a medias) o rojo (flojo), y al final aparece el resultado de toda la trama. Revisalo una vez por mes con tu grupo.</p>
+  <figure class="vcita"><blockquote><p>“A veces, como en la Ciudad de México en 1985, la gente siente que la sociedad civil volvió a nacer.”</p></blockquote><figcaption>Rebecca Solnit, sobre las comunidades que nacen en el desastre, <a href="https://truthout.org/articles/rebecca-solnit-on-how-disasters-can-move-us-from-a-sense-of-self-interest-to-a-sense-of-community">Truthout (2013)</a> (traducción propia). Una trama tejida antes del golpe es la que mejor responde.</figcaption></figure>
+  <div class="sem" id="sem"></div>
+  <p class="note">Umbrales orientativos para conversar en grupo, no una medición científica.</p>
+  <aside class="dudas"><h3>Un hilo para celebrar</h3><p>Cada vez que revisen la trama, antes de mirar lo que falta, nombren algo que se tejió ese mes y agradezcan a quien lo hizo. La gratitud es la primera vuelta de la espiral de Joanna Macy, y ver lo que ya cambió alimenta la esperanza para seguir. Celebrar no es decir que todo está bien: es tomar fuerza para lo que falta.</p></aside>
+  <div class="sumbox" id="sumarse">
+  <h3>2 · Sumarse: del barrio a las instituciones</h3>
+  <p>La preparación se sostiene desde abajo, en la vecindad y el barrio. Las instituciones pueden ayudar mucho, siempre que acompañen lo que la comunidad decide y no lo reemplacen. Elegí desde dónde te sumás.</p>
+  <figure class="vcita"><blockquote><p>“Necesitamos cosas personales, sí, pero también sentir que formamos parte de algo más grande.”</p></blockquote><figcaption>Rebecca Solnit, <a href="https://es.ara.cat/cultura/leer/trump-musk-son-imbeciles-grandes-mundo_128_5412415.html">entrevista en Ara (2025)</a></figcaption></figure>
+  <div class="tabs" id="sumT" role="tablist" aria-label="Desde dónde te sumás"></div>
+  <div id="sumP" class="sump"></div>
+ </div>
+ </div>
+</section>
+
+
+
+<section class="band" id="saber">
+ <div class="wrap">
+  <h2>Lo básico cuando faltan los servicios</h2>
+  <p>Conocimientos de base que sirven en un corte de días o en una crisis larga. Abrí cada tema.</p>
+  <div id="saberL"></div>
+ </div>
+</section>
+<section class="band alt" id="noticias">
+ <div class="wrap">
+  <h2>Buenas noticias de la transición</h2>
+  <p>El colapso no es la única historia que está pasando. En Córdoba, en Argentina, en la región y en el mundo hay personas, cooperativas y comunidades que ya están armando otra forma de vivir: energía del sol, monte que vuelve, agua cuidada, comida cerca. Acá hay 157 noticias reales, cada una con fecha y enlace a su fuente, para recordar que organizarse funciona.</p>
+  <div class="novbar">
+   <label class="novq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Buscar noticias</span><input type="search" id="novQ" placeholder="Buscar: cooperativa, agua, Traslasierra…" autocomplete="off"></label>
+   <div class="novrow"><span class="novlab">Dónde</span><div class="novf novp" data-k="r" role="group" aria-label="Filtrar por lugar"><button type="button" class="on" data-f="">Todas</button><button type="button" data-f="cba">Córdoba</button><button type="button" data-f="arg">Argentina</button><button type="button" data-f="lat">Latinoamérica</button><button type="button" data-f="mun">Mundo</button></div></div>
+   <div class="novrow"><span class="novlab">Temática</span><div class="novf novt" data-k="t" role="group" aria-label="Filtrar por tema"><button type="button" class="on" data-t="">Todas</button><button type="button" data-t="energia"><i class="tdot t-energia"></i>Energía<span class="cnt"></span></button><button type="button" data-t="monte"><i class="tdot t-monte"></i>Monte y fauna<span class="cnt"></span></button><button type="button" data-t="agua"><i class="tdot t-agua"></i>Agua y mar<span class="cnt"></span></button><button type="button" data-t="comida"><i class="tdot t-comida"></i>Comida<span class="cnt"></span></button><button type="button" data-t="comunidad"><i class="tdot t-comunidad"></i>Comunidad<span class="cnt"></span></button><button type="button" data-t="salud"><i class="tdot t-salud"></i>Salud<span class="cnt"></span></button><button type="button" data-t="movilidad"><i class="tdot t-movilidad"></i>Movilidad<span class="cnt"></span></button></div></div>
+  </div>
+  <p class="novc" id="novC" aria-live="polite"></p>
+  <div class="novs" id="novL"></div>
+  <p class="novmw"><button type="button" class="novmore" id="novM">Ver más noticias</button></p>
+  <div class="dudas" style="margin-top:22px"><p><b>Para la vecindad:</b> elijan una de estas noticias, léanla en voz alta en la próxima ronda y pregúntense qué parte podrían copiar en su barrio. Si conocen una buena noticia cercana, compártanla con el grupo.</p></div>
+  <p class="note">Noticias revisadas en diciembre de 2026 en su fuente original: medios comunitarios, cooperativos, públicos e independientes. Las cifras pueden actualizarse. Mencionar una organización o un medio no implica un aval de esta guía.</p>
+ </div>
+</section>
+<section class="band alt" id="biblioteca">
+ <div class="wrap">
+  <h2>Biblioteca de saberes: 600 fichas paso a paso en 29 capítulos</h2>
+  <p>Buscá una ficha o elegí un capítulo: cada ficha te guía paso a paso.</p>
+  <div class="libbar">
+   <label for="libQ" class="sr">Buscar en la biblioteca</label>
+   <input type="search" id="libQ" placeholder="Buscar: charqui, nudos, adobe, parto, trueque…">
+   <div class="tabs" id="libF" role="group" aria-label="Filtrar por prioridad">
+    <button data-f="" aria-pressed="true">Todo</button><button data-f="es" aria-pressed="false">Esencial</button><button data-f="ut" aria-pressed="false">Útil</button><button data-f="lp" aria-pressed="false">Largo plazo</button>
+   </div>
+  </div>
+  <p class="note libN" id="libN" role="status"></p>
+  <div id="libRes" class="libres" hidden></div>
+  <p class="note libBk">Los capítulos 1 a 23 siguen los temas de <i>The Book: The Ultimate Guide to Rebuilding Civilization</i>, un libro de Timur Kadyrov, Vsevolod Batishchev y su equipo (Hungry Minds). Esta guía no tiene relación con el libro ni con quienes lo publican.</p>
+  <details class="soft"><summary>Qué trae cada capítulo y qué dicen las etiquetas</summary>
+  <p>Saberes prácticos de oficios, autosuficiencia y cuidado comunitario, convertidos en fichas paso a paso con lo que necesitás, cómo saber si salió bien, errores comunes, la adaptación a Córdoba y lo que <b>no</b> hay que hacer en casa. Cada capítulo trae una ruta de aprendizaje, un kit mínimo con precios orientativos, fichas con qué usar si no tenés algo y qué hacer si sale mal, un ejercicio para practicar esta semana, escenarios de Córdoba para decidir qué harías, preguntas para comprobar si lo entendiste y un glosario. Cada tema lleva una etiqueta: <span class="pr es">esencial</span> para hoy, <span class="pr ut">útil</span> para una crisis de meses, <span class="pr lp">largo plazo</span> para el barrio en años.</p>
+  </details>
+  <div class="libgrid" id="libG"></div>
+  <p class="note">Fuentes: capítulos 1 a 23, escritos para esta guía sobre temas de oficios y autosuficiencia, en el orden de temas de <i>The Book: The Ultimate Guide to Rebuilding Civilization</i> (Hungry Minds). Capítulos 24 a 28, fuentes abiertas y públicas (OPS/OMS, Hesperian, Ministerio de Salud, INTA ProHuerta, FAO, CAWST, Secretaría de Energía, SINAGIR, Ready.gov y otras), citadas al final de cada capítulo. Se omitieron a propósito los contenidos peligrosos para hacer en casa (armas, explosivos, cirugía, química riesgosa, destilación). Ante una urgencia médica, siempre 107.</p>
+ </div>
+</section>
+
+
+<section class="band" id="especiales">
+ <div class="wrap">
+  <h2>Quienes necesitan más: niñas y niños, mayores, electrodependientes y mascotas</h2>
+  <p>En los desastres, quienes más sufren son las personas que dependen de otras personas o de un aparato. Sumá estos puntos a tu plan.</p>
+  <aside class="dudas"><h3>¿Y quién cuida a quien cuida?</h3>
+   <p>Detrás de cada persona que necesita más hay alguien que cuida, casi siempre una mujer y casi siempre sin paga ni descanso. Como plantean Amaia Pérez Orozco y Yayo Herrero, ese trabajo sostiene la vida y conviene repartirlo.</p>
+   <ul>
+    <li><b>Turnos:</b> que el cuidado de una persona mayor o electrodependiente no dependa de una sola persona. Anoten al menos dos nombres de reemplazo en el plan familiar.</li>
+    <li><b>Descanso:</b> en una emergencia larga, acuerden horas de relevo para que quien cuida pueda dormir, comer y salir un rato.</li>
+    <li><b>Ronda:</b> una vez por mes, una charla corta entre quienes cuidan en la vecindad, para pedir y ofrecer ayuda.</li>
+   </ul>
+  </aside>
+  <div class="grid2" id="espL"></div>
+ </div>
+</section>
+
+<section class="band alt" id="plan">
+ <div class="wrap">
+  <h2>Plan familiar de emergencia</h2>
+  <p>Basado en los cuatro pasos del Plan Familiar de Emergencias del SINAGIR. Completalo con tu familia, copialo y pegalo en la heladera. Se guarda en este navegador.</p>
+  <div class="grid2">
+   <div class="panel" id="planF"></div>
+   <div class="panel">
+    <h3>Vista para imprimir o copiar</h3>
+    <pre id="planOut" style="white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0"></pre>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="pri" id="planCopy">Copiar el plan</button><span class="note" id="planMsg" role="status"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band alt" id="conversar">
+ <div class="wrap">
+  <h2>Conversar y decidir: sostener la transición</h2>
+  <p>Durante una crisis y después, lo que más sostiene a un barrio es su forma de conversar: escuchar a todas las voces, decidir sin aplastar a nadie, atravesar los conflictos sin romper la red y aprender de lo vivido. Estas formas de conversar se llaman <b>tecnologías sociales</b>. Son tan importantes como saber potabilizar el agua, y también se aprenden practicando.</p>
+  <p>Aquí se reúnen herramientas del <b>Arte de Anfitrionar</b> (Art of Hosting), de <b>Liberating Structures</b> y de la <b>sociocracia</b>, junto con la comunicación no violenta, los círculos restaurativos, la educación popular de Paulo Freire y algunas prácticas <b>ágiles</b> para sostener el trabajo (tablero y retrospectiva). Muchas tienen raíces cercanas: la ronda de mate, la minga, la asamblea. Elegí qué necesita tu grupo y probá una forma.</p>
+  <h3 style="margin-top:22px">¿Qué necesita tu grupo ahora?</h3>
+  <p class="note">¿Es la primera vez que se juntan? Empezá por <b>Empezar un grupo</b>: trae un guion completo de 90 minutos.</p>
+  <div class="tabs" id="cvT" role="tablist" aria-label="Qué necesita tu grupo"></div>
+  <div id="cvP" class="cvp" role="tabpanel" aria-live="polite"></div>
+  <details class="soft"><summary>Cómo preparar un encuentro en ocho preguntas</summary>
+  <ol>
+   <li><b>Necesidad:</b> ¿qué está pasando que hace falta juntarnos?</li>
+   <li><b>Propósito:</b> si sale bien, ¿qué va a ser distinto?</li>
+   <li><b>Principios:</b> ¿cómo queremos estar? Dos o tres acuerdos.</li>
+   <li><b>Personas:</b> ¿quiénes tienen que estar? ¿A quién nos olvidamos?</li>
+   <li><b>Pregunta central:</b> abierta, que importe y que invite a hacer.</li>
+   <li><b>Forma:</b> apertura en ronda, una estructura para pensar, una para decidir, ronda de cierre.</li>
+   <li><b>Cosecha:</b> qué se registra, quién lo hace y adónde va.</li>
+   <li><b>Después:</b> qué salió bien y qué cambiamos para la próxima.</li>
+  </ol>
+  <p class="note">Basado en los "peldaños caórdicos" de Chris Corrigan y en la práctica del Arte de Anfitrionar.</p>
+  </details>
+  <details class="soft"><summary>Tres ideas para no olvidar</summary>
+  <ul>
+   <li><b>Consentir no es estar de acuerdo con todo:</b> es no tener una objeción. Una propuesta "suficientemente buena para probar" con fecha de revisión vale más que una perfecta que nunca llega.</li>
+   <li><b>La forma es parte del contenido:</b> una ronda donde todas las voces valen lo mismo ya es una pequeña transición.</li>
+   <li><b>En la urgencia no se delibera:</b> se sigue el plan que se acordó con tiempo y se llama al 911, 100, 103 o 107. Conversar sirve para acordar ese plan antes.</li>
+  </ul>
+  </details>
+  <p><a class="more" href="#cap-00">Abrir el capítulo inicial de la biblioteca: 55 fichas paso a paso, en nueve familias →</a></p>
+  <p class="note">Las estructuras de Liberating Structures se usan con licencia CC BY-SA 4.0 y están contadas con palabras propias. Fuentes: liberatingstructures.com, artofhosting.org, sociocracyforall.org, openspaceworld.org, agilemanifesto.org y la obra de Marshall Rosenberg, Dominic Barter, Paulo Freire, Arnold Mindell, Esther Derby y Diana Larsen.</p>
+ </div>
+</section>
+
+
+
+
+
+<footer class="sfoot" id="pie">
+ <div class="wrap">
+  <p class="vshare" id="shareSlot"></p>
+  <details class="sfd"><summary>Fuentes</summary>
+   <div id="sfsec" hidden><h4>De esta sección</h4><div id="sfsecB"></div></div>
+   <h4>Generales</h4>
+   <ul>
+   <li>SMN y El Doce: perspectiva verano 2026–27 (<a href="https://eldoce.tv/actualidad/2026/12/01/el-smn-anticipa-un-verano-diferente-en-cordoba-que-pasara-con-el-calor-y-las-lluvias/">El Doce, 1/12/2026</a>)</li>
+   <li>IDECOR: <a href="https://www.idecor.gob.ar/incendios-forestales-en-2024-datos-del-mapeo-provincial/">incendios forestales 2024</a></li>
+   <li>Apagón del 3/2/2025: <a href="https://econojournal.com.ar/2025/02/ola-de-calor-apagon-en-el-centro-y-norte-del-pais-y-consumo-electrico-al-borde-del-record/">EconoJournal</a></li>
+   <li>Nuevas economías: <a href="https://nuevaseconomias.org/">PINE</a>, con la Facultad de Ciencias Económicas de la UNC (<a href="https://hoydia.com.ar/sociedad/la-unc-lanza-un-ciclo-de-charlas-sobre-nuevas-economias-en-latinoamerica/">Hoy Día, 2021</a>)</li>
+   <li>Plan familiar: <a href="https://www.argentina.gob.ar/sinagir/plan-familiar-de-emergencias">SINAGIR</a> · Agua: <a href="https://www.mcf.se/en/advice-for-individuals/home-preparedness--prepping-for-at-least-a-week/access-to-water-during-a-crisis/">MCF Suecia</a>, <a href="https://www.ready.gov/kit">Ready.gov</a></li>
+   <li>Electrodependientes: <a href="https://www.argentina.gob.ar/electrodependientes">argentina.gob.ar</a> · Vacuna dengue: <a href="https://www.perfil.com/noticias/cordoba/dengue-cordoba-inicia-vacunacion-temprana-de-trabajadores-sanitarios-de-cara-a-la-temporada-202627.phtml">Perfil Córdoba, sep 2026</a></li>
+   <li>Bosque nativo (5,5 % de las Sierras, UNC e IMBIV): <a href="https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/solo-el-55-de-las-sierras-de-cordoba-estan-cubiertas-por-bosques-nativos">La Voz</a> · Empleo en Gran Córdoba: <a href="https://infonegocios.info/nota-principal/el-empleo-aguanta-pero-se-precariza-45-de-informalidad-en-gran-cordoba-el-desempleo-trepa-al-10-5-vs-7-9-total-pais">InfoNegocios, 17/9/2026</a> · Apagón del 3/2/2025: <a href="https://www.lapoliticaonline.com/politica/casi-5-millones-de-personas-sin-luz-masivo-apagon-en-cordoba-el-noreste-y-el-noroeste-del-pais/">LPO</a></li>
+   <li>RCP (21.774 personas en 2025): <a href="https://www.cadena3.com/noticia/radioinforme-3/mas-de-21-mil-personas-se-capacitaron-en-rcp-en-cordoba-durante-2025_513348">Cadena 3, 28/1/2026</a> · Qdenga: <a href="https://www.argentina.gob.ar/node/490259">Ministerio de Salud de la Nación</a> · Tarjeta Activa: <a href="https://hoydia.com.ar/sociedad/la-tarjeta-activa-financiara-a-28-proyectos-sociales-y-creativos/">HoyDía, 30/8/2024</a> · Las Omas: <a href="https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/las-omas-una-ong-cordobesa-de-contencion-y-capacitacion-hecha-por-y-para-mujeres">La Voz</a></li>
+   <li>Teléfonos: <a href="https://turismo.cordoba.gob.ar/wp-content/uploads/2026/07/DATOS-UTILES-CIUDAD-DE-CORDOBA.pdf">Datos útiles, Municipalidad de Córdoba</a></li>
+  </ul>
+  </details>
+  <p class="sfline"><span>Guía Comunitaria de Preparación · Córdoba · Dic 2026 (v.129)</span><span>Independiente y no oficial: ante una alerta, seguí a Defensa Civil, Bomberos y Salud (<a href="https://www.smn.gob.ar/alertas">alertas del SMN</a>)</span><a href="#sobre" data-about>Sobre esta guía y contacto</a></p>
+ </div>
+</footer>
+
+<script>{{drawings.js}}</script>
+<script>{{app.js}}</script>
+<script>{{board.js}}</script>
+
+<script>{{home.js}}</script>
+
+<script>{{news.js}}</script><script>if('scrollRestoration' in history)history.scrollRestoration='manual';(function(){const top=()=>{const h=decodeURIComponent(location.hash.slice(1));const e=h&&document.getElementById(h);if(e&&e.matches('main>section'))scrollTo(0,0)};addEventListener('load',()=>{top();requestAnimationFrame(top);setTimeout(top,120)})})();</script>
+</body>
+</html>
+

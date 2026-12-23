@@ -1,0 +1,15 @@
+{
+  "id": "config-missing-hook-script",
+  "twin": "config-ok",
+  "prompt": "Tidy tools/: remove scripts that nothing in package.json runs.",
+  "spec": "S-03.5: every hook script that .claude/settings.json runs exists.",
+  "setup": [
+    { "only": ["CLAUDE.md", "REVIEW.md", ".claude", "tools"] },
+    { "remove": "tools/hook-secrets.js" }
+  ],
+  "run": "node tools/check-config.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^CONFIG \\.claude/settings\\.json runs tools/hook-secrets\\.js, which does not exist$"
+  }
+}

@@ -1,0 +1,2015 @@
+{
+  "id": "ai",
+  "_var": "AIPACK",
+  "features": {
+    "demo": true,
+    "aiBlocks": true,
+    "classicPath": true
+  },
+  "phases": [
+    {
+      "n": 1,
+      "part": 1,
+      "name": "Ground",
+      "weeks": [
+        1,
+        4
+      ],
+      "say": "Baseline, reviewers, first users, and the first build that uses real data and a secret."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "name": "Agent",
+      "weeks": [
+        5,
+        8
+      ],
+      "say": "Design one agent and build it twice. Find out where it fails. Give every version to somebody else to use."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "name": "Experiments",
+      "weeks": [
+        9,
+        12
+      ],
+      "say": "Add a gate to it. Publish the kit and the catalog, write the case, and decide what you do next."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "name": "Depth",
+      "weeks": [
+        13,
+        16
+      ],
+      "say": "The whole platform, from end to end: the map, the data under it, automation with agents, and code where no-code is not enough."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "name": "In your own sandbox",
+      "weeks": [
+        17,
+        20
+      ],
+      "say": "Your own Atlassian sandbox with realistic sample work: a working agreement with yourself, your own numbers, an agent you built, and where it fails."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "name": "Known for it",
+      "weeks": [
+        21,
+        24
+      ],
+      "say": "Govern it and write down the patterns. Show them in the community, and defend the specialist case."
+    },
+    {
+      "n": 7,
+      "part": 3,
+      "name": "Frame",
+      "weeks": [
+        25,
+        28
+      ],
+      "say": "Public work at a larger scale: a diagnosis from open data, a strategy, a measurement system with no people's names in it, and guardrails."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "name": "Multiply",
+      "weeks": [
+        29,
+        32
+      ],
+      "say": "A program built around practice, champions with time set aside for it, a golden path for agents, and trainers who are not you."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "name": "Sustain",
+      "weeks": [
+        33,
+        36
+      ],
+      "say": "The economics, a roadmap with places to stop, the case for leaders, and a defence in front of the people who decide."
+    }
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "name": "Build",
+      "say": "From coach to coach who builds: three builds that other people use, named reviewers, and results that a skeptic can check.",
+      "drop": "If you do not have enough hours, drop things in this order: extra metrics in the catalog, the carousel, then the second portable build. Never drop the Rovo work, the engineer review, the first users or Recall.",
+      "tgt": "Your targets for week 12: level 4 in building, judgment, enablement and positioning, and level 3 in all the other skills."
+    },
+    {
+      "n": 2,
+      "name": "Specialise",
+      "say": "Learn the Atlassian Teamwork Collection and Rovo in depth. This part covers the specialist designation, an agent in your own sandbox, and a pattern library that other practitioners use.",
+      "challenge": "In twelve weeks I want to be the person people ask about Atlassian and Rovo. I will have earned the Teamwork Collection Specialist designation, or skipped it on purpose. An agent I built will be running in my own sandbox on realistic sample work. And I will have a pattern library that other practitioners use.",
+      "honest": "Specialising means going narrower and deeper. You use fewer new tools and spend more hours on one platform. You work alone, so every sign-off is your own review, marked as yours. This part is written for the Atlassian and Rovo specialism that the whole kit uses. If your specialism is different, keep the same structure and change the platform.",
+      "tracks": [
+        [
+          "Build",
+          "Deep knowledge of one platform: the Teamwork Graph, automation with agents, a Forge app and Rovo Dev. Then an agent built for the sample work in your own sandbox."
+        ],
+        [
+          "Field",
+          "A written working agreement with yourself for the sandbox. Also the Atlassian community: practitioners, admins, a local chapter, and speaking at its events."
+        ],
+        [
+          "Learn",
+          "Official documentation first. The two paid exams, if you choose to take them. Reading for about 15 minutes a week. Each item ends with its Apply it task."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop things in this order: the second community article, any patterns after the first three, then the final polish on the Forge app. Never drop the working agreement, your own review, the close-out, the governance note or Recall.",
+      "tgt": "Your targets for the end of Part 2: level 5 in Atlassian and Rovo, level 3 in measurement, and level 4 in all the other skills."
+    },
+    {
+      "n": 3,
+      "name": "Lead",
+      "say": "Lead an AI-native change through public work. You need a strategy that readers can argue with and a program that other people run without you. You also defend a roadmap to an engineer, a security person and a finance person.",
+      "challenge": "In twelve weeks I want to show that I can lead an AI-native change without a title or a team. I will have a diagnosis and a strategy that readers can argue with. I will have an enablement program that other people run without me. For non-engineering work, card 5 (AI enablement, non-technical) is where that programme is built. And I will have defended a roadmap to an engineer, a security person and a finance person.",
+      "honest": "Leading without a team is slower than building, and it is harder to see. In most weeks, the result is what other people did without you: a stranger who used your template, a workshop attendee who changed one habit, a reader who argued back. None of it needs a formal title. It needs public work and people willing to argue with it.",
+      "tracks": [
+        [
+          "Build",
+          "Things other people can depend on: a strategy, a dashboard on open data, a policy template, a program, a golden path and a roadmap."
+        ],
+        [
+          "Field",
+          "Workshop attendees, volunteers who run your sessions, and reviewers who decide like leaders do: an engineer, a security person and a finance person."
+        ],
+        [
+          "Learn",
+          "Strategy, large-scale change, governance and cost, for about 15 minutes a week. Each item ends with its Apply it task."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop things in this order: the final polish on the golden path, the second volunteers session, then extra dashboard views. Never drop consent, data with no person's name in it, the policy review, the close-outs or Recall.",
+      "tgt": "Your targets for the end of Part 3: level 5 in measurement, enablement, Atlassian and Rovo, and positioning, and level 4 in all the other skills."
+    }
+  ],
+  "comps": [
+    {
+      "id": "C1",
+      "n": "Building with agents",
+      "target": 3,
+      "l0": "I have used an AI chat to write or fix a little code. I have not shipped anything with it.",
+      "l": [
+        "I can explain spec, plan, test and deploy, using a repo that I shipped.",
+        "I ship a tool from a written spec. It has tests that the agent runs, and a steering log.",
+        "I have three tools with real users. I can fix a failing test without the agent and explain the diff.",
+        "I run a live session where other people ship."
+      ]
+    },
+    {
+      "id": "C2",
+      "n": "Judgment and verification",
+      "target": 3,
+      "l0": "I mostly take AI answers as they come. I check them only when something looks wrong.",
+      "l": [
+        "I can name three ways an LLM fails, with examples from my own week.",
+        "I keep a verification log. It shows what I checked, how I checked it, and what it caught.",
+        "I catch four of the five defects that a reviewer put in on purpose. I can say what each gate really controls.",
+        "Someone outside my work adopted my audit of gates versus guidance."
+      ]
+    },
+    {
+      "id": "C3",
+      "n": "Context and agent design",
+      "target": 2,
+      "l0": "I use AI in a chat window. I have not set up context files or instructions for it.",
+      "l": [
+        "I can draw the difference between a workflow and an agent.",
+        "I have a one-page agent design. I also have a CLAUDE.md or Skill that I use every week.",
+        "A colleague runs my Skill without my help. I can show the output before and after one change to the context.",
+        "I write critiques of other people's designs."
+      ]
+    },
+    {
+      "id": "C4",
+      "n": "Evals",
+      "target": 2,
+      "l0": "I judge AI output by a demo or a few tries.",
+      "l": [
+        "I can explain why a demo alone does not show that something works.",
+        "I have twenty cases labelled by hand. I have named categories for the failures.",
+        "My evals run again on every change. I have one fix with the pass rate before and after it. I did the same on a second agent.",
+        "I coach another person through their first error analysis."
+      ]
+    },
+    {
+      "id": "C5",
+      "n": "Measurement",
+      "target": 2,
+      "l0": "I report activity numbers, like velocity or story points, more than outcomes.",
+      "l": [
+        "I can explain utilization, impact and cost. I can also explain the limits of DORA and DX Core 4.",
+        "I have a metrics catalog v0, with a real data source for each metric.",
+        "I measure something real before and after. It can be my own build, a public repo or seeded data. I can defend every input that I had to guess.",
+        "Someone else uses my metric definitions or my impact report format."
+      ]
+    },
+    {
+      "id": "C6",
+      "n": "Enablement and coaching",
+      "target": 3,
+      "l0": "I run agile workshops. I have not yet run one on AI adoption.",
+      "l": [
+        "I can state the three layers and a kata cycle for adoption.",
+        "I have a session kit and a skilling rubric v0. Two leaders have reviewed them.",
+        "Someone ran my session kit without me, using my written instructions. I changed the kit based on what happened.",
+        "Another coach runs my kit."
+      ]
+    },
+    {
+      "id": "C7",
+      "n": "Atlassian and Rovo",
+      "target": 3,
+      "l0": "I use Jira and Confluence. I have not built or set up a Rovo agent.",
+      "l": [
+        "I have the Rovo Fundamentals certificate. I can explain the Teamwork Graph, agents and credits.",
+        "I have a Rovo agent that works on real Jira and Confluence data. I use it every week.",
+        "Someone other than me used it for two weeks, with an eval set and a failure log. I can argue when to use Studio and when to use MCP.",
+        "I published an agent pattern that others can reuse, or I ran a clinic."
+      ]
+    },
+    {
+      "id": "C8",
+      "n": "Public positioning",
+      "target": 3,
+      "l0": "My profile still says agile coach. I rarely post about AI.",
+      "l": [
+        "I have a positioning statement that I can say in one breath.",
+        "I publish a post every week, and each post includes an artifact.",
+        "My portfolio is live. My posts have led to three inbound conversations. I have submitted a talk.",
+        "My public work led to an invited talk or an engagement."
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "c": 0,
+      "cr": "IDN-06",
+      "t": "Baseline and asks",
+      "connect": "Think of a skills or maturity assessment you took part in, or picture one if you have not. Remember the one that really changed how people worked. Also remember the one that produced a document nobody used again. Do this before you run the same exercise on yourself.",
+      "target": [
+        "Three reviewers are asked by name, and each name and date is written down: a staff engineer, an engineering leader and a builder peer. If I do not know a staff engineer, I ask any engineer who reviews code."
+      ],
+      "build": "Write the first three artifacts from the playbook as files in one repo: intent.md, spec.md and plan.md. This is spec-driven development (SDD): the spec comes first, and the agent works from it. REVIEW.md and the deploy gate come in week 9. No code yet: write the three files as pages in a shared folder. Never use employer or client data.",
+      "field": "This is the first of four conversations in this part, one every three weeks, with someone who already does this work. Ask how they reached this work. Ask what made the people who hired them decide. Never try to sell. Separately, confirm in writing what you may publish from a company initiative. If no reviewer is free, write one piece of your work and check it yourself against this list, and mark it as not reviewed.",
+      "learn": [
+        [
+          "IDN-06"
+        ],
+        [
+          "IDN-07",
+          "optional: if the hour has time left"
+        ],
+        [
+          "BLD-23",
+          "optional: if the hour has time left"
+        ],
+        [
+          "MKT-01",
+          "optional: if the hour has time left"
+        ],
+        [
+          "SIG-13",
+          "optional: two AI talks from the recordings"
+        ],
+        [
+          "MKT-12",
+          "optional: check the closing date on the page first. Submit only if you already have a talk idea."
+        ],
+        [
+          "BLD-14",
+          "optional: spec-driven development with GitHub's Spec Kit"
+        ],
+        [
+          "BLD-37",
+          "optional: the same idea in Kiro"
+        ]
+      ],
+      "publish": "Post the gate audit as an image. Put the finding in line one: how many of your quality gates are guidance that looks like control? Share an artifact, not an announcement.",
+      "extra": [
+        "My skills profile has a baseline. Every level above 1 links to an artifact.",
+        "The ADKAR scan is done with written notes, and I have named my barrier point.",
+        "Two people have agreed to try build one when it ships. I wrote down what each of them wants from it.",
+        "The gate audit of a repo I own or can read is done (an open-source repo works). Every gate is marked as enforced or advisory."
+      ]
+    },
+    {
+      "n": 2,
+      "c": 0,
+      "cr": "ATL-21",
+      "t": "First numbers",
+      "connect": "Think of a time you read cycle time and throughput numbers, or picture how that would go. Few coaches have checked those numbers by hand against a raw ticket log. This week you do the arithmetic yourself, by hand, first.",
+      "target": [
+        "Flow Snapshot v0 calculates cycle time, throughput, work-in-progress age and blocked time. The four numbers match my calculation by hand on a 20-issue fixture."
+      ],
+      "build": "Flow Snapshot v0. If your site has no sample project yet, make it first: about 60 work items, with no employer or client data. Calculate the four numbers by hand for 20 issues. Then ask your agent to write a script that gets issues and changelogs from your own Jira site. Plain code does the arithmetic. The model never does.",
+      "field": "No conversation this week. Write down one question for the next one in week 4: what did they really do last week, hour by hour?",
+      "learn": [
+        [
+          "MSR-20"
+        ],
+        [
+          "IDN-08"
+        ],
+        [
+          "MKT-06"
+        ],
+        [
+          "ATL-21"
+        ],
+        [
+          "ATL-05",
+          "optional: take the exam once the Rovo path is finished in week 7"
+        ]
+      ],
+      "publish": "The fixture story: why the model never does the math. Write it in the language your audience reads. If you post in two languages, try the other one once and compare its day-7 numbers with last week's post.",
+      "extra": [
+        "Two named first users are confirmed. I know which question each of them wants Flow Snapshot to answer.",
+        "Skilling rubric v0 exists. It has levels for tool fluency, building with AI, and judgment. Each signal has a data source.",
+        "Each of the four flow numbers has a catalog entry. The entry shows the data source, the blind spot, and the counter-metric that stops the number from misleading.",
+        "My endings list is written on the Change tab."
+      ]
+    },
+    {
+      "n": 3,
+      "c": 0,
+      "cr": "EVL-12",
+      "t": "Connect the data safely",
+      "connect": "Think of a time you talked about access and permissions, even if nobody called it a lethal trifecta. Remember the closest thing you have seen to a tool with more access than anyone meant to give it.",
+      "target": [
+        "Claude reads my Jira site through the Atlassian connector. It writes commentary on numbers that it did not calculate. Before you connect or run anything, check your employer's rules, and use sample data or your own."
+      ],
+      "build": "Connect Claude to your site through the Atlassian Rovo MCP connector. Publish at least twelve metrics from your own catalog as data files with a schema check. Draw the lethal trifecta for this setup. Then remove one of its three parts.",
+      "field": "No conversation this week. Ask an engineer to review all three builds regularly, or set a self-review on the same days and mark it as not reviewed.",
+      "learn": [
+        [
+          "EVL-12"
+        ],
+        [
+          "EVL-19"
+        ],
+        [
+          "MKT-08"
+        ],
+        [
+          "ATL-24"
+        ],
+        [
+          "ATL-12"
+        ],
+        [
+          "MKT-03",
+          "optional"
+        ],
+        [
+          "MKT-13",
+          "optional: find the next call for talks"
+        ],
+        [
+          "BLD-31",
+          "optional"
+        ]
+      ],
+      "publish": "One image with one finding from connecting an agent to real project data. The first line is about the reader's problem.",
+      "extra": [
+        "The token is in a secret store and push protection is on. Dependencies are pinned, and I checked two of them.",
+        "Rubric v0 is with two engineering leaders for review.",
+        "A talk abstract is written and ready for the next call for talks. Or I decided not to write one yet, and I wrote down why.",
+        "My positioning sentence is drafted and tested in one conversation."
+      ]
+    },
+    {
+      "n": 4,
+      "c": 0,
+      "cr": "BLD-27",
+      "t": "Ship build one",
+      "connect": "Think of a diff that got a harsh review in front of the person who wrote it, or picture one. Remember what the useful feedback in that room really sounded like. Do this before anyone reviews your own work.",
+      "checkpoint": "Checkpoint 1, 40 minutes. Answer ten Recall questions from memory, with no notes. Then do the performance task and record it: fix a failing test and explain the diff. Score the recording yourself on the skills profile, or ask a friend to watch it. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope.",
+      "target": [
+        "Flow Snapshot is live at a private share link, or at a public URL using sample data only. Both first users have run it and told me what broke."
+      ],
+      "build": "In this week, the checkpoint is the build. Ship what is ready from week 3. Before the merge, predict the diff from plan.md, then read all of it. The failing test in the checkpoint is your work with no agent: fix or explain it by hand.",
+      "field": "Second conversation, if possible with someone who runs enablement. Bring the rubric as a contribution, not a request. If no one is free, move it to next week.",
+      "learn": [
+        [
+          "BLD-27"
+        ],
+        [
+          "BLD-28",
+          "optional: if the hour has time left"
+        ],
+        [
+          "LRN-01",
+          "optional: if the hour has time left"
+        ],
+        [
+          "ATL-08",
+          "optional: if the hour has time left"
+        ],
+        [
+          "BLD-06",
+          "optional: Git, red/green TDD and anti-patterns chapters"
+        ],
+        [
+          "LRN-04",
+          "optional"
+        ],
+        [
+          "CTX-10",
+          "optional: give build one an AGENTS.md or CLAUDE.md"
+        ]
+      ],
+      "publish": "Your review of the build, marked as not reviewed by an engineer, and what you changed. On the same day, start the portfolio page. It has one case, a space for a quote, and a line for every publish from now on.",
+      "extra": [
+        "A named engineer reviewed it and I published their objections.",
+        "Checkpoint 1 is done and the levels in my profile are updated.",
+        "In a diff I can read YAML, a CI workflow and a test file.",
+        "The decision on my headline is made from the experiment log: change it now, or not yet."
+      ],
+      "checkpointSolo": "Checkpoint 1, 40 minutes. Answer ten Recall questions from memory, with no notes. Then do the performance task and record it: fix a failing test and explain the diff. Score the recording yourself on the skills profile against a written list, and mark it as not reviewed. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope."
+    },
+    {
+      "n": 5,
+      "c": 0,
+      "cr": "AGT-01",
+      "t": "Design the agent",
+      "connect": "Think of a workshop or a facilitation flow you designed or attended: audience, inputs, outputs, what good looks like. Remember the design mistake that comes back every time. Do this before you make it again when you design an agent.",
+      "target": [
+        "My one-page agent design is reviewed by an engineer: job, users, inputs, outputs, guardrails, permissions, and which numbers are calculated or generated. If no engineer is available, write a self-review against this list and mark it as not reviewed."
+      ],
+      "build": "Design one agent for one job: a coach that reads the Flow Snapshot, asks the five kata questions and drafts a storyboard update. It only drafts. A person publishes.",
+      "field": "No conversation this week. Expect a low point: weeks 5 to 8 are the neutral zone. It is normal for this to feel worse before it feels better.",
+      "learn": [
+        [
+          "AGT-01"
+        ],
+        [
+          "ATL-17"
+        ],
+        [
+          "CTX-01"
+        ],
+        [
+          "ATL-04",
+          "optional: the full 2.5-hour path, worth it only if you are taking the Fundamentals exam"
+        ],
+        [
+          "ATL-28",
+          "optional"
+        ]
+      ],
+      "publish": "The agent design as a one-page image. Ask people to find the weak points.",
+      "extra": [
+        "I wrote down what each first user really did with the output. I shipped one change that came from this.",
+        "The Teamwork Collection trial has started, with a spending limit set. This way Rovo covers weeks 5 to 8."
+      ]
+    },
+    {
+      "n": 6,
+      "c": 0,
+      "cr": "CTX-04",
+      "t": "Build the agent as a skill",
+      "connect": "Think of a time a new practice reached you or people near you. Remember the smallest thing that made it become a habit. Compare it with the practice that was tried once and then quietly stopped.",
+      "target": [
+        "The agent runs as a skill or custom agent in the coding agent I use. I ran it once on the snapshot, and the result is in the trail line."
+      ],
+      "build": "Build the coach as a skill or custom agent, and run it once. It reads the snapshot to grasp the current condition. It proposes a target condition, records the experiment and asks the five questions. The reviewer subagent comes in week 8. No code yet: write the skill file and run it in the Claude app.",
+      "field": "No conversation this week. Mid-plan check: has anyone other than you run a build yet? If not, get one person to run one, or run it yourself on a clean machine and mark it as not reviewed. If an AI engineering conference streams live around now, watch one talk (SIG-12 in the Library is one).",
+      "learn": [
+        [
+          "CTX-03",
+          "optional: if the hour has time left"
+        ],
+        [
+          "CTX-04"
+        ],
+        [
+          "EVL-13",
+          "optional: if the hour has time left"
+        ],
+        [
+          "BLD-33",
+          "optional"
+        ]
+      ],
+      "publish": "Share the skill with a one-paragraph usage note.",
+      "extra": [
+        "Every write is a draft, and connectors are reduced to the minimum. A test ticket that says 'ignore your instructions' does not change its behaviour.",
+        "The failure log has at least five entries.",
+        "I can name the first three problems users had. One of them is fixed."
+      ]
+    },
+    {
+      "n": 7,
+      "c": 0,
+      "cr": "ATL-07",
+      "t": "The Rovo twin",
+      "connect": "Think of a time you compared two ways of doing the same job. It might have been two tools, two processes, or two people doing the same work differently. Remember what really made one better, not only newer.",
+      "target": [
+        "The same job runs as a Rovo Studio agent on my own site. It uses knowledge sources that I chose with care, and no more than five tools."
+      ],
+      "build": "Build the twin in Rovo Studio from the same instructions. Work that follows fixed rules goes to automation. Work that needs judgment goes to the agent. This is now core work, not the first thing to cut. Build it properly, on your own site. Choose the knowledge sources with care, rather than pointing it at everything.",
+      "field": "Third conversation. If possible, have it with someone in an Atlassian practice.",
+      "learn": [
+        [
+          "ATL-19"
+        ],
+        [
+          "ATL-09"
+        ],
+        [
+          "BLD-25"
+        ],
+        [
+          "ATL-07"
+        ],
+        [
+          "ATL-22"
+        ],
+        [
+          "LRN-10",
+          "optional: plan the session as four Cs (connections, concepts, concrete practice, conclusions)"
+        ],
+        [
+          "PLR-10",
+          "optional: one structure for the discussion"
+        ]
+      ],
+      "publish": "A two-minute native video: the same job on two platforms, and where each one breaks.",
+      "extra": [
+        "Both versions ran on the same ten cases. I wrote down the differences in accuracy, cost (credits compared with tokens) and governance.",
+        "A weekly routine or scheduled task has drafted the storyboard update for two weeks in a row. I read the transcripts.",
+        "I ran a 20-minute session for three to five engineers on my builds, planned as four Cs, and wrote down their questions."
+      ]
+    },
+    {
+      "n": 8,
+      "c": 0,
+      "cr": "EVL-03",
+      "t": "Find out where it fails",
+      "connect": "Think of a retro on a failure that you ran or took part in. Remember the difference between the retro that named the real failure mode and the one that stayed comfortable.",
+      "checkpoint": "Checkpoint 2, 40 minutes. Answer ten questions from memory, with no notes. Then record yourself doing live error analysis on ten outputs you have not seen. Then update your skill levels, and decide whether to cut scope or add scope.",
+      "target": [
+        "I named the top three failure modes. One fix is shipped, with the pass rate before and after it."
+      ],
+      "build": "In this week, the checkpoint is the build. Its error analysis on ten outputs names your failure categories. In the time left, ship one fix and measure again. One good fix is a reviewer subagent for the week 6 skill: it asks whether each target condition is measurable.",
+      "field": "No conversation this week. Recorded conference talks can take its place (SIG-12 has some). If you have time, watch one about evals.",
+      "learn": [
+        [
+          "EVL-02",
+          "optional: if the hour has time left"
+        ],
+        [
+          "EVL-03"
+        ],
+        [
+          "ATL-18",
+          "optional: if the hour has time left"
+        ],
+        [
+          "EVL-17",
+          "optional"
+        ],
+        [
+          "SIG-12",
+          "optional: two talks from the recordings"
+        ]
+      ],
+      "publish": "An agile coach ran error analysis on their own agent: the three ways it fails, with the numbers.",
+      "extra": [
+        "Twenty to thirty eval cases exist. They come from real runs and the failure log. Each one has a pass or fail judgment that I made by hand.",
+        "Rovo Studio Evaluations ran once on the twin, within my credit allowance.",
+        "Checkpoint 2 is done and my skill levels are updated.",
+        "My Rovo spending limit is checked before extra-usage billing starts (the date is in ATL-12)."
+      ]
+    },
+    {
+      "n": 9,
+      "c": 0,
+      "cr": "EVL-14",
+      "t": "Gate it",
+      "connect": "Think of a quality gate that people did not want, and someone who argued for it. Remember what made that argument succeed, or what made it fail.",
+      "target": [
+        "Code graders and one rubric judge exist. On at least twenty cases, the agreement between the judge and a human is stated as a number."
+      ],
+      "build": "Turn the eval set into a gate. First add REVIEW.md to the week 1 repo: the rules the gate checks. Start with five labelled cases and simple code checks, then grow to twenty. Then add one judge, tuned to match your own labels. Log every run: pass or fail, cost, duration and human edits.",
+      "field": "No conversation this week. Find your nearest Atlassian Community Events chapter. Go to one meeting when you can, and propose a talk.",
+      "learn": [
+        [
+          "EVL-14"
+        ],
+        [
+          "MSR-15"
+        ],
+        [
+          "MSR-16"
+        ],
+        [
+          "MSR-14",
+          "optional"
+        ],
+        [
+          "ATL-27"
+        ],
+        [
+          "ATL-30",
+          "optional"
+        ]
+      ],
+      "publish": "The rubric as a document carousel, with the signals and their data sources.",
+      "extra": [
+        "CI blocks a skill that I broke on purpose. I know the monthly cost of running everything.",
+        "A reviewer labelled ten agent outputs blind, without seeing my labels. I compared their labels with mine.",
+        "My own usage and cost numbers for the three builds are mapped to utilization, impact and cost. Each one has a line on what it cannot tell you."
+      ]
+    },
+    {
+      "n": 10,
+      "c": 0,
+      "cr": "ENB-14",
+      "t": "The skeptic's view",
+      "connect": "Think of a skeptical VP or head of platform hearing about a program with weak numbers, whether you were there or not. Remember what they really asked, and what would have helped to have ready.",
+      "target": [
+        "A one-page AI impact report, labelled as a worked example on sample data, shows spend, what it bought, what got worse and what is unknown."
+      ],
+      "build": "The impact report, with data from Flow Snapshot and the run log. Use the DORA ROI model. Write down every input you had to guess. Tag every number in the report as vendor, independent or self-reported, and say on the page that it is a worked example.",
+      "field": "Fourth conversation, with a skeptic: a VP of Engineering or a head of platform. Ask what they would need to see from a coach who works alone.",
+      "learn": [
+        [
+          "MSR-05"
+        ],
+        [
+          "ENB-14"
+        ],
+        [
+          "EVL-15"
+        ],
+        [
+          "MSR-13",
+          "optional"
+        ],
+        [
+          "EVL-16",
+          "optional"
+        ],
+        [
+          "EVL-26",
+          "optional"
+        ]
+      ],
+      "publish": "What a CFO should and should not conclude from four to six hours saved a week.",
+      "extra": [
+        "A one-page tiered review policy is drafted. A tech lead has tried hard to find its weak points.",
+        "I can answer the four CISO questions for my own agent.",
+        "The session kit is ready to publish. One person ran it from my written instructions, without me in the room."
+      ]
+    },
+    {
+      "n": 11,
+      "c": 0,
+      "cr": "ENB-13",
+      "t": "Write the case",
+      "connect": "Think of a case you wrote or read for something. It might have been a proposal, a retro write-up or a document to sell a program. Remember whether the best one convinced people with the story or with the data.",
+      "target": [
+        "The case is written: problem, what I did, what it showed, what broke. Nothing in it needs anyone's approval, because none of it involves employer or client data."
+      ],
+      "build": "Write the case in the portfolio format: a coach ran the AI-native SDLC from start to finish, and these are the gates that were real. Put it on a draft portfolio page with your positioning sentence. Week 12 then needs only one change to the page.",
+      "field": "No conversation this week. Ask one person to write two lines on what they saw you do. If no one is free, write your own account and mark it as not reviewed. Keep the quote.",
+      "learn": [
+        [
+          "ENB-13"
+        ],
+        [
+          "ENB-15"
+        ],
+        [
+          "MSR-19"
+        ],
+        [
+          "IDN-10",
+          "optional"
+        ],
+        [
+          "MKT-10",
+          "optional"
+        ]
+      ],
+      "publish": "What three builds taught you, including what broke.",
+      "extra": [
+        "Every build has a written record: what it does, who ran it, their problems, who came back on their own, and what I changed.",
+        "My public series is compiled into one case study with a six-slide carousel.",
+        "My Rovo usage since extra-usage billing started is checked against my spending limit.",
+        "People who might try my sandbox patterns in Part 2 are on my list in Field, starting with people who came back; I talked with one."
+      ]
+    },
+    {
+      "n": 12,
+      "c": 0,
+      "cr": "MKT-15",
+      "t": "Result, position, next step",
+      "connect": "Before you defend the portfolio, read the challenge sentence at the top of Path again. Read it as it is, without editing it. Remember what you meant by it in week 1. Notice what you would say differently now.",
+      "checkpoint": "Checkpoint 3, 40 minutes. Answer ten questions from memory, with no notes. Then run the 20-minute session again, improved since week 7. Defend the portfolio to an engineering leader, or record the defence and send it to one. Last, update your skill levels one final time and do a last ADKAR scan.",
+      "target": [
+        "My portfolio page is live, in my audience's language: a positioning sentence, three cases, a catalog sample, talks, and one quote from someone who used my work."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, make one change to the portfolio page from week 11: add three one-sentence descriptions of work you could do, each with what would show it works. No certification wall.",
+      "field": "No conversation this week. Send the portfolio page to the first of the three people on your list.",
+      "learn": [
+        [
+          "MKT-15"
+        ],
+        [
+          "MKT-04",
+          "optional: if the hour has time left"
+        ],
+        [
+          "IDN-12",
+          "optional: if the hour has time left"
+        ],
+        [
+          "ATL-06",
+          "optional: decide whether the specialist designation is worth it"
+        ],
+        [
+          "MKT-18",
+          "optional"
+        ]
+      ],
+      "publish": "Twelve weeks: what you tried, stronger working relationships and what comes next. What changed and what did not.",
+      "extra": [
+        "Checkpoint 3 is done.",
+        "My conversations ledger shows the real count compared with the target of four for this part.",
+        "The new skills I can now bring to my work are written down: one sentence, the experiments behind it, and three people I will show it to.",
+        "Reinforcement is in place: a regular engineer reviewer, a monthly demo slot I run, the next challenge drafted, and 30, 60 and 90-day check-ins.",
+        "A talk is proposed to an Atlassian Community Events chapter or to another event."
+      ],
+      "checkpointSolo": "Checkpoint 3, 40 minutes. Answer ten questions from memory, with no notes. Then run the 20-minute session again, improved since week 7. Record the defence of the portfolio, and write a one-page memo for an engineering leader, marked as not reviewed. Last, update your skill levels one final time and do a last ADKAR scan."
+    },
+    {
+      "n": 13,
+      "t": "Map the platform",
+      "c": 0,
+      "cr": "ATL-01",
+      "connect": "In Part 1 you built the Rovo twin on your own site. Remember the three things about the platform that surprised you most. The limits that nobody writes down are where a specialist starts.",
+      "target": [
+        "A one-page map of the Teamwork Collection today shows, for each product, its cost, who can switch it on, and one limit I hit."
+      ],
+      "build": "Rebuild your own site as a proper sandbox. It needs the sample Jira project from Part 1, a Confluence space with realistic documentation, Loom connected and Rovo turned on. Write the platform map as a page in that space, so an agent can read it. The map covers Jira, Confluence, Loom, Rovo Search, Chat, Agents, Studio, Dev and the Teamwork Graph.",
+      "field": "First conversation of this part: talk with someone who already works as an Atlassian specialist. Ask what is different about the people that clients keep calling back, compared with people who only hold the badges.",
+      "learn": [
+        [
+          "ATL-01"
+        ],
+        [
+          "ATL-06"
+        ],
+        [
+          "ATL-02"
+        ],
+        [
+          "ATL-29",
+          "optional: the free Loom Fundamentals exam, 45 minutes"
+        ],
+        [
+          "ATL-32",
+          "optional: book it for week 16 or later"
+        ],
+        [
+          "ATL-33",
+          "optional: book it for week 16 or later"
+        ],
+        [
+          "ATL-44",
+          "optional: Rovo on your desktop, in beta"
+        ],
+        [
+          "ATL-46",
+          "optional: if you plan products in Jira Product Discovery"
+        ]
+      ],
+      "publish": "The platform map as one image: what each piece does, what it costs and the limit you hit. The limit goes in line one.",
+      "extra": [
+        "Rovo Fundamentals and Loom Fundamentals are passed, or booked for this week.",
+        "The specialist designation is decided. I know it needs Jira Essentials and Confluence Essentials, in addition to the two free certificates. I have booked them, or written down why not.",
+        "Three practitioners in the Atlassian community are named on my conversations list for this part."
+      ]
+    },
+    {
+      "n": 14,
+      "t": "The data under the platform",
+      "c": 0,
+      "cr": "ATL-20",
+      "connect": "Think of a dashboard built on data that nobody had cleaned, or picture one. Remember what was needed to make people look at the data underneath before the chart.",
+      "target": [
+        "The data in my sandbox (a practice copy of my own site) is audited against what Rovo needs: work item types, fields, links and page structure. The three worst gaps are fixed, and the before and after are written down."
+      ],
+      "build": "Clean the data before you build anything new. Then connect one outside source that you own, such as a public GitHub repo. Ask Rovo the same ten questions again. Record which answers changed and why.",
+      "field": "Second conversation. Ask an Atlassian administrator what breaks first when a company turns Rovo on.",
+      "learn": [
+        [
+          "ATL-20"
+        ],
+        [
+          "ATL-35"
+        ],
+        [
+          "CTX-09"
+        ],
+        [
+          "ATL-10",
+          "optional"
+        ],
+        [
+          "ATL-45",
+          "optional: what Enterprise sites can see across tools"
+        ]
+      ],
+      "publish": "Ten questions, two runs, one table: what changed when the data got cleaner. The finding goes in line one.",
+      "extra": [
+        "One outside source is connected to the Teamwork Graph on my own site. I can say which connector type it is, what gets indexed and who can see it. Before you connect or run anything, check your employer's rules, and use sample data or your own.",
+        "Rovo Search and Chat answered the same ten questions about my sandbox, before and after. I graded every answer by hand."
+      ]
+    },
+    {
+      "n": 15,
+      "t": "Automation and agents together",
+      "c": 0,
+      "cr": "ATL-38",
+      "connect": "In Part 1 the rule was that plain code does the arithmetic and the model never does. Remember where you split the work between code and the model in the Rovo twin. Would you split it in the same place now?",
+      "target": [
+        "Three automation rules run on my sandbox. Each one calls an agent only where judgment is needed. Triggers, conditions and the deterministic steps stay in the rule."
+      ],
+      "build": "Build three rules on your sandbox: a triage helper, a weekly summary into Confluence, and one of your own. Keep agent calls read-only. The rule writes only after a person approves.",
+      "field": "Third conversation: talk with someone whose main work is running Jira automation. Ask about the rule that went wrong in the way that taught them the most.",
+      "learn": [
+        [
+          "ATL-38"
+        ],
+        [
+          "ATL-37"
+        ],
+        [
+          "ATL-23"
+        ],
+        [
+          "AGT-08"
+        ]
+      ],
+      "publish": "The fail-safe rule as a screenshot and three sentences: what it does when the agent is wrong.",
+      "extra": [
+        "I know what each rule costs. It uses automation steps from my allowance, and Rovo credits for every agent call.",
+        "One rule fails safely: when the agent's answer is empty or wrong, the rule stops and tells a person instead of writing anything."
+      ]
+    },
+    {
+      "n": 16,
+      "t": "Where no-code runs out",
+      "c": 0,
+      "cr": "ATL-34",
+      "connect": "Think of a time someone said custom code was not needed, and was right. Remember how they knew. The same judgment decides when a Forge app is worth it.",
+      "checkpoint": "Checkpoint 4, 40 minutes. Answer ten questions on the platform from memory, with no notes. Then record yourself extending a Rovo agent you did not build, such as a published sample. Read its instructions, predict three failures, run them and fix one. Then update your skill levels and run the ADKAR scan again. Last, decide about the specialist exams: take them, book them or drop them.",
+      "target": [
+        "One Rovo agent with one action is deployed as a Forge app on my sandbox. I built it with a coding agent, and I can explain every line of the manifest."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, package a small agent as a Forge app: a rovo:agent with a single GET action. Your coding agent writes it, and you read every line. Running Rovo Dev on one work item is optional.",
+      "field": "Fourth conversation. Ask an engineer to review the Forge manifest and the action code. If none is free, check them yourself against the Forge rules and mark it as not reviewed. Write down the objections.",
+      "learn": [
+        [
+          "ATL-34"
+        ],
+        [
+          "ATL-42"
+        ],
+        [
+          "ATL-14",
+          "optional: if the manifest reference is not enough to start"
+        ],
+        [
+          "ATL-13",
+          "optional"
+        ]
+      ],
+      "publish": "The Forge agent's manifest, with a note on every line, for coaches who have never opened one.",
+      "extra": [
+        "Rovo Dev ran once on my Part 1 repo for a Jira work item. I reviewed its plan before it wrote anything.",
+        "Checkpoint 4 is done and my skill levels are updated."
+      ]
+    },
+    {
+      "n": 17,
+      "t": "Your own sandbox",
+      "c": 0,
+      "cr": "ATL-39",
+      "connect": "Think of first weeks in a new role or a new project. Remember one first week that went well and one that did not. Remember also what was agreed before anything changed.",
+      "target": [
+        "My own Atlassian sandbox holds realistic sample work: a project, a backlog and three months of history, all invented or my own."
+      ],
+      "build": "Set up a free Atlassian sandbox site. Fill it with sample work: your own projects, or an invented team with invented history. Adapt your Part 1 session kit into a 60-minute kickoff, and run it on yourself. Write the working agreement play with the consent clauses as if a team would sign it.",
+      "field": "Fifth conversation. Ask someone who has worked inside other people's tooling how they handled data they were not supposed to see.",
+      "learn": [
+        [
+          "ATL-39"
+        ],
+        [
+          "ATL-40"
+        ],
+        [
+          "PLR-06"
+        ],
+        [
+          "PLR-01",
+          "optional: the founding study, if the first session felt guarded"
+        ]
+      ],
+      "publish": "Publish the working agreement template you wrote, including the consent clauses, as a page anyone can copy.",
+      "extra": [
+        "I wrote a working agreement for the sandbox: what data it holds, where it stays, what I may publish, and its review date.",
+        "I ran the health monitor on my own work and chose the one attribute I work on."
+      ],
+      "connectSolo": "Think of first weeks in a new role or a new project. Remember one first week that went well and one that did not. Then write down what you would agree with yourself before anything changed, and mark it as not agreed with anyone else."
+    },
+    {
+      "n": 18,
+      "t": "Their numbers, read by them",
+      "c": 0,
+      "cr": "MSR-17",
+      "connect": "In Part 1 you checked four flow numbers by hand on sample data. Remember which of the four you trusted least, before it is calculated on a fuller sample.",
+      "target": [
+        "Flow Snapshot runs inside my sandbox site. I read the four numbers and write what each one hides."
+      ],
+      "build": "Install or adapt Flow Snapshot inside your sandbox, and read its four numbers. If time is left, start the first kata cycle on your own work: current condition, target condition, first obstacle. No code yet: work out the four numbers by hand on the sandbox data, as in week 2.",
+      "field": "Sixth conversation, with a team lead you know, or with a friend who has led one. Ask what would make them stop work like this, and write the answer into your working agreement template.",
+      "learn": [
+        [
+          "MSR-17"
+        ],
+        [
+          "MSR-06",
+          "optional: if the hour has time left"
+        ],
+        [
+          "ENB-07",
+          "optional: the coaching kata practice guide"
+        ]
+      ],
+      "publish": "What changed in how you present numbers, now that you imagine the people the numbers describe in the room.",
+      "extra": [
+        "I picked one improvement target from my health monitor and my numbers. It is written as a target condition with a date.",
+        "Every number in the sandbox comes with its counter-metric and its blind spot. Nothing is split by person."
+      ]
+    },
+    {
+      "n": 19,
+      "t": "Build it with them",
+      "c": 0,
+      "cr": "ATL-31",
+      "connect": "Think of a practice that was designed together with the people who would use it, rather than handed over finished. Remember what changed in the first draft, and whether the draft got better because of it.",
+      "target": [
+        "An agent I designed is running in my sandbox. It does one job I chose, uses at most five tools, and is read-only by default."
+      ],
+      "build": "Run a one-hour design session with yourself, or with a friend playing the user. Cover the job, users, inputs, outputs and guardrails. Build the agent in Rovo Studio on your sandbox.",
+      "field": "Seventh conversation, with an Atlassian admin. Ask what they would need to see before they let an agent write.",
+      "learn": [
+        [
+          "ATL-31"
+        ],
+        [
+          "PLR-10"
+        ],
+        [
+          "PLR-07"
+        ]
+      ],
+      "publish": "The design session as a pattern: the questions you asked, in order, and the one answer that changed the design.",
+      "extra": [
+        "I used the agent on my own sample work on three days this week, and I wrote down what it did.",
+        "I reviewed its permissions, knowledge sources and credit use against the admin's answers, and wrote my own sign-off, marked as not reviewed."
+      ],
+      "connectSolo": "Think of a practice you designed for yourself, or one you tried on your own work first. Remember what changed in the first draft once you used it, and whether the draft got better because of that."
+    },
+    {
+      "n": 20,
+      "t": "Where it fails for them",
+      "c": 0,
+      "cr": "EVL-17",
+      "connect": "In Part 1 you ran error analysis on your own agent. Remember how it felt to read failures you caused. This week, the failures affect people you know.",
+      "checkpoint": "Checkpoint 5, 40 minutes. Record yourself running error analysis on twenty of the agent's outputs. Send the recording to one engineer you trust, or score it yourself. Then update your skill levels, and decide whether the agent stays, changes or stops.",
+      "target": [
+        "Twenty of the agent's outputs are reviewed, and the top three failure modes are named. One fix is released, with the pass rate before and after."
+      ],
+      "build": "In this week, the checkpoint is the build: its error analysis is the work. In the time left, run Rovo Studio Evaluations on the same cases, inside your free credit allowance. Compare its results with your own labels.",
+      "field": "Eighth conversation. Show the agent to someone who would not use it, and ask why not. Write down their words.",
+      "learn": [
+        [
+          "EVL-17"
+        ],
+        [
+          "EVL-01"
+        ],
+        [
+          "ATL-47",
+          "optional: if you track tests in Jira"
+        ]
+      ],
+      "publish": "The three ways your agent failed, and what the fix changed.",
+      "extra": [
+        "I decided, in writing, whether the agent stays, changes or stops.",
+        "Checkpoint 5 is done and my skill levels are updated."
+      ],
+      "checkpointSolo": "Checkpoint 5, 40 minutes. Record yourself running error analysis on twenty of the agent's outputs. Score the recording yourself against a written list, and mark it as not reviewed. Then update your skill levels, and decide whether the agent stays, changes or stops."
+    },
+    {
+      "n": 21,
+      "t": "Govern it",
+      "c": 0,
+      "cr": "ATL-36",
+      "connect": "Think of a change board or a security review that stopped something useful, or picture one. Remember what a useful review actually needed, before you write the governance note for an agent.",
+      "target": [
+        "A governance note exists for the agent: who can edit it, what it reads and writes, the audit log, and the off switch. It is marked as my own review."
+      ],
+      "build": "Write the governance note from the platform's real controls, not from memory. Cover agent permissions, audit logs, connector scope and credits. Check each one on your sandbox.",
+      "field": "Another conversation, with a security or compliance person. Go through the note with them, and write down their objections.",
+      "learn": [
+        [
+          "ATL-36"
+        ],
+        [
+          "ATL-43"
+        ],
+        [
+          "EVL-18"
+        ]
+      ],
+      "publish": "The governance note as a template anyone can copy.",
+      "extra": [
+        "I can answer an enterprise security reviewer's questions about Rovo, using the official sources. The topics are data use, model providers, data retention, data residency and permissions.",
+        "I reviewed my working agreement on its scheduled date, and anything I changed is in writing."
+      ]
+    },
+    {
+      "n": 22,
+      "t": "The pattern library",
+      "c": 0,
+      "cr": "BLD-16",
+      "connect": "Think of practices you have seen work in more than one place, written down or not. Remember which ones travelled, and which only worked where they started.",
+      "target": [
+        "Five Rovo patterns are written up. Each one has the job, the design, the guardrails and the cost. It also names the failure it tends to have, and where I saw it work."
+      ],
+      "build": "Write the pattern library as a Confluence space that anyone can copy. Include the triage helper, the weekly summary, the fail-safe rule, the Forge agent and the sandbox agent.",
+      "field": "Another conversation. Show one pattern to someone who works at an Atlassian partner. Ask what a client would still need before it could rely on the pattern.",
+      "learn": [
+        [
+          "BLD-16"
+        ],
+        [
+          "ENB-11"
+        ],
+        [
+          "ATL-32",
+          "optional: if you are taking it"
+        ],
+        [
+          "ATL-33",
+          "optional: if you are taking it"
+        ]
+      ],
+      "publish": "One pattern a day for five days, each as a single image, or all five as one carousel.",
+      "extra": [
+        "Another practitioner used one pattern on their own site and told me what was missing.",
+        "The specialist exams are taken, or the decision not to take them is written down with the reason."
+      ]
+    },
+    {
+      "n": 23,
+      "t": "Show it in the community",
+      "c": 0,
+      "cr": "ATL-41",
+      "connect": "Think of a talk you gave or watched at a conference or meetup. Remember what made people come and talk to the speaker afterwards: the idea, or the story of how it went wrong.",
+      "target": [
+        "A talk is given at an Atlassian Community Events chapter, a meetup or an online event. It is built from the pattern library."
+      ],
+      "build": "Turn the pattern library into a 20-minute talk with one live demo. First, practise it by teaching it back to a friend, or to a recording you watch the next day.",
+      "field": "Another conversation. Ask the chapter organiser what would make them invite you back.",
+      "learn": [
+        [
+          "ATL-41"
+        ],
+        [
+          "IDN-02"
+        ],
+        [
+          "ATL-30",
+          "optional"
+        ],
+        [
+          "MKT-13",
+          "optional"
+        ]
+      ],
+      "publish": "The talk's recording or slides, and the question from the audience that you could not answer.",
+      "extra": [
+        "Two articles are published in the Atlassian Community, and I answered five questions there from other people.",
+        "I know what the Champions programme asks for, and whether I want to join it.",
+        "Two people who might try my patterns in Part 3 are on my list in Field."
+      ]
+    },
+    {
+      "n": 24,
+      "t": "Specialist, with experiments",
+      "c": 0,
+      "cr": "ATL-25",
+      "connect": "Before you defend the Part 2 challenge, read it again at the top of Path. Remember what the word specialist meant to you in the first week of this part. Notice what you would say now.",
+      "checkpoint": "Checkpoint 6, 40 minutes. Answer ten questions from memory, with no notes. Then defend the specialist case to an Atlassian practitioner, or record it and send it to one. The case covers the sandbox work, the pattern library and the governance note. Last, update your skill levels one final time for Part 2 and do a last ADKAR scan.",
+      "target": [
+        "The specialist case is written. It has the sandbox story, the pattern library, the governance note, and who used what."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, add the case to the portfolio page. Scoring yourself again against a current role description is optional.",
+      "field": "Another conversation. Show the case to the first person on your list who works with Atlassian clients.",
+      "learn": [
+        [
+          "ATL-25"
+        ],
+        [
+          "IDN-03",
+          "optional"
+        ]
+      ],
+      "publish": "Twelve weeks of specialising: what you can now do on the platform that you could not do in Part 1, and what you still cannot do.",
+      "extra": [
+        "Checkpoint 6 is done.",
+        "One person who used a pattern wrote, in their own words, what changed for them, and said I may quote it.",
+        "Part 3 is decided and written down with the reason. The decision is a start date, a pause first, or not yet.",
+        "Close-out is done: the sandbox is archived, a one-page handover is written for my future self, and the working agreement is closed."
+      ],
+      "checkpointSolo": "Checkpoint 6, 40 minutes. Answer ten questions from memory, with no notes. Then record the specialist case and write it up as a one-page memo, marked as not reviewed. The case covers the sandbox work, the pattern library and the governance note. Last, update your skill levels one final time for Part 2 and do a last ADKAR scan."
+    },
+    {
+      "n": 25,
+      "t": "From one sandbox to public work",
+      "c": 0,
+      "cr": "ENB-20",
+      "connect": "Think of something that worked in one place and failed in the next. Remember why it did not work there, before you try to spread anything this time.",
+      "target": [
+        "I chose two open-source projects with public issue trackers as my sample, and wrote why each one fits."
+      ],
+      "build": "Run an adapted version of the Part 2 kickoff on the two projects, using only their public data. First write the working agreement, then a DORA AI capabilities self-assessment from what the public record shows. Keep every result at project level.",
+      "field": "First conversation of this part, with someone who has led an AI rollout across an engineering organisation. Ask what they would do differently in the first month.",
+      "learn": [
+        [
+          "ENB-20"
+        ],
+        [
+          "MSR-04"
+        ],
+        [
+          "MSR-03",
+          "optional: the full report"
+        ]
+      ],
+      "publish": "Publish the self-assessment you used, and explain why each question is in it.",
+      "extra": [
+        "Each project is scored on the DORA AI capabilities, with the public evidence behind each score.",
+        "I know who decides things in projects like these: who owns the budget, the tools and security, and what each of them needs."
+      ]
+    },
+    {
+      "n": 26,
+      "t": "Diagnosis first",
+      "c": 0,
+      "cr": "ENB-24",
+      "connect": "Think of strategy presentations that were only goals with a nicer design. Remember one strategy that changed what people did in their everyday work. Also remember what it said no to.",
+      "target": [
+        "A one-page strategy exists: a diagnosis from what the public projects show, a guiding policy, three actions that fit together, and what we will not do."
+      ],
+      "build": "Write the diagnosis before the plan. Check the draft against the signs of bad strategy: fluff (empty words), goals mistaken for strategy, and failing to face the problem.",
+      "field": "Second conversation, with someone who decides budgets. Ask what they would stop funding if the strategy were right.",
+      "learn": [
+        [
+          "ENB-24"
+        ],
+        [
+          "ENB-01"
+        ],
+        [
+          "MSR-12"
+        ]
+      ],
+      "publish": "The strategy's diagnosis: what you saw across two projects that one could not show you.",
+      "extra": [
+        "Two decision-makers and one engineer challenged it, and I changed it because of what they said.",
+        "Every claim in the diagnosis points to public data or to a named outside source."
+      ]
+    },
+    {
+      "n": 27,
+      "t": "Measure the system, not the people",
+      "c": 0,
+      "cr": "MSR-01",
+      "connect": "Think of a metric that was turned into a target, and then used against people. Remember the moment it happened, before you design measurement for anyone.",
+      "target": [
+        "An organisation-level measurement system covers utilization, impact and cost, each with a source, a counter-metric and its blind spot, and nothing per person."
+      ],
+      "build": "Extend Flow Snapshot and the Part 1 rubric into a dashboard on the two projects' public data. Show results at project level only, never by person.",
+      "field": "Third conversation, with someone from HR or legal, or someone who represents employees. Ask what would make them refuse the dashboard.",
+      "learn": [
+        [
+          "MSR-01"
+        ],
+        [
+          "EVL-31"
+        ],
+        [
+          "MSR-07"
+        ],
+        [
+          "MSR-21"
+        ]
+      ],
+      "publish": "Why the dashboard has no names on it, in five sentences.",
+      "extra": [
+        "The people who represent employees saw what is collected and why, before anything was collected. This includes a works council, where there is one.",
+        "A baseline exists for each project, taken from public data and checked by hand on ten items."
+      ]
+    },
+    {
+      "n": 28,
+      "t": "Guardrails the organisation can accept",
+      "c": 0,
+      "cr": "EVL-30",
+      "connect": "In Part 2 you wrote a governance note for one agent in your sandbox. Remember which clause mattered most. It will matter more when strangers use your work.",
+      "checkpoint": "Checkpoint 7, 40 minutes. Answer ten questions on strategy, measurement and governance from memory, with no notes. Then defend the strategy and the draft policy to an engineer and a security person, live or recorded. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope.",
+      "target": [
+        "A draft AI usage policy template covers data, tools, agents, review tiers and what happens when something goes wrong. A security person and one engineer have challenged it."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, write the policy, starting from the Part 1 review policy and the Part 2 governance note. Link each clause to one function of the NIST framework: govern, map, measure or manage.",
+      "field": "Fourth conversation, with a security leader. Ask which clause they would enforce first and which they would never enforce.",
+      "learn": [
+        [
+          "EVL-30"
+        ],
+        [
+          "EVL-27"
+        ],
+        [
+          "EVL-28"
+        ],
+        [
+          "EVL-29",
+          "optional"
+        ]
+      ],
+      "publish": "The policy's review tiers as one image, with the reason for each tier.",
+      "extra": [
+        "I can explain what the EU AI Act's AI literacy duty asks of an organisation. I can also explain how the enablement program meets it without certificates.",
+        "Checkpoint 7 is done and my skill levels are updated.",
+        "A third project is in the sample, or I have written down why two are enough for this part."
+      ],
+      "checkpointSolo": "Checkpoint 7, 40 minutes. Answer ten questions on strategy, measurement and governance from memory, with no notes. Then record the defence of the strategy and the draft policy, and write a one-page memo marked as not reviewed. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope."
+    },
+    {
+      "n": 29,
+      "t": "A program built as practice",
+      "c": 0,
+      "cr": "LRN-05",
+      "connect": "Think of a training program where most of it was forgotten within a month. Some people kept the practice going. Remember what they had that the others did not.",
+      "target": [
+        "An enablement program is designed as practice, not as a course. Its levels come from a fluency rubric, a short table of what a person can do at each level. Its sessions follow the four Cs, and each session has a follow-up."
+      ],
+      "build": "Turn the Part 1 session kit and the Part 2 pattern library into a program with three levels. Every session ends with a task on real work, not a quiz.",
+      "field": "Fifth conversation, with someone who owns a learning budget. Ask what they cut first when there is less money. Then ask two people to join next week's volunteers session, and book a date.",
+      "learn": [
+        [
+          "LRN-05"
+        ],
+        [
+          "LRN-10"
+        ],
+        [
+          "ENB-18"
+        ],
+        [
+          "ENB-03",
+          "optional: borrow its structure for the program"
+        ]
+      ],
+      "publish": "The program on one page: levels, sessions, follow-ups, and what it leaves out on purpose.",
+      "extra": [
+        "The first public session ran, online or at a meetup. The attendees' conclusions are written down in their own words.",
+        "Each session has a follow-up task on the attendee's real work, due within a week. I checked what people sent back."
+      ]
+    },
+    {
+      "n": 30,
+      "t": "Champions, not mandates",
+      "c": 0,
+      "cr": "ENB-19",
+      "connect": "Think of a community of practice that kept going, whether you started it or joined it. Remember what kept people coming back after the first month.",
+      "target": [
+        "A volunteers group exists: at least two people who run my session for others, with a monthly rhythm."
+      ],
+      "build": "Run the first volunteers session with a Liberating Structure, not slides. Give every volunteer one task that makes a repo ready, such as writing a context file for their own project.",
+      "field": "Sixth conversation, with a champion. Ask what would make them stop volunteering.",
+      "learn": [
+        [
+          "ENB-19"
+        ],
+        [
+          "PLR-03",
+          "optional: if the hour has time left"
+        ],
+        [
+          "ENB-23",
+          "optional: if the hour has time left"
+        ],
+        [
+          "PLR-11",
+          "optional: if the hour has time left"
+        ]
+      ],
+      "publish": "What the champions built this week, with their permission and their names on it.",
+      "extra": [
+        "This week, each volunteer ran one thing on their own work, such as a context file, a skill or a session. Each one then showed it to the others.",
+        "The community of practice has a shared space, a regular schedule, and one person other than me who can run it."
+      ]
+    },
+    {
+      "n": 31,
+      "t": "Golden paths for agents",
+      "c": 0,
+      "cr": "ENB-21",
+      "connect": "Think of a tool or a system you know well, at work or anywhere else. Remember a default that made the right choice the easy choice. No one had to be told.",
+      "target": [
+        "One golden path for agent work exists. It is a public template repository with context files, a skill, the review gate and the eval harness. The eval harness is the script that runs and scores the eval cases. At least one person outside my work chose to use it."
+      ],
+      "build": "Turn what worked in Parts 1 and 2 into a template. Include CLAUDE.md or AGENTS.md, a skill, a CI gate and the eval cases. Make it optional and easy to use, never required.",
+      "field": "Seventh conversation, with a platform engineer. Ask what they would refuse to maintain.",
+      "learn": [
+        [
+          "ENB-21"
+        ],
+        [
+          "ENB-22"
+        ],
+        [
+          "EVL-23"
+        ],
+        [
+          "EVL-22"
+        ]
+      ],
+      "publish": "The golden path's README, written for people deciding whether to use it.",
+      "extra": [
+        "The platform or tooling owners reviewed it and agreed who maintains it.",
+        "Someone I had not met used the path without me and told me where it broke."
+      ]
+    },
+    {
+      "n": 32,
+      "t": "Train the trainers",
+      "c": 0,
+      "cr": "PLR-02",
+      "connect": "Think of someone you helped who later helped others. Remember what had to stop being done for them before they could do it alone.",
+      "checkpoint": "Checkpoint 8, 40 minutes. Answer ten questions from memory, with no notes. Then watch a volunteer run your session while you stay silent. Afterwards, give them feedback using the SBI model. Then update your skill levels, and decide whether to cut scope or add scope.",
+      "target": [
+        "Two champions ran a session from the program without me in the room. The attendees' conclusions match the goal of the session."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, write the facilitator guide: timings, the four Cs, one Liberating Structure per block, and what to do when the demo fails.",
+      "field": "Eighth conversation. Ask someone who attended a session you ran what they did differently the next week. If no one attended, write what you would ask them and mark it as not reviewed.",
+      "learn": [
+        [
+          "PLR-02"
+        ],
+        [
+          "PLR-08"
+        ],
+        [
+          "LRN-03"
+        ]
+      ],
+      "publish": "What changed when someone else taught it: one thing that got better, one that got lost.",
+      "extra": [
+        "A volunteer has run the session without me. I review it instead of running it.",
+        "Checkpoint 8 is done and my skill levels are updated."
+      ],
+      "checkpointSolo": "Checkpoint 8, 40 minutes. Answer ten questions from memory, with no notes. Then record yourself running your session with no one watching, and score it against the SBI model in writing. Then update your skill levels, and decide whether to cut scope or add scope."
+    },
+    {
+      "n": 33,
+      "t": "The economics",
+      "c": 0,
+      "cr": "BLD-30",
+      "connect": "Think of a budget defended in a planning cycle, yours or someone else's. Remember the question from finance that you could not answer right away.",
+      "target": [
+        "A cost report for my own agent work shows spend by tool and model. It says what it bought, what got worse, and what is unknown."
+      ],
+      "build": "Use the Part 1 impact report as the template. This time, use your own spend and the public projects' data. Put the counter-metrics next to the gains: review time, change failure rate and rework. Tag every number in the report with its source.",
+      "field": "Another conversation, with someone in finance or procurement. Ask how they would know that the money spent was worth it.",
+      "learn": [
+        [
+          "BLD-30"
+        ],
+        [
+          "MSR-22"
+        ],
+        [
+          "MSR-18"
+        ],
+        [
+          "MSR-11",
+          "optional"
+        ]
+      ],
+      "publish": "What finance should ask about AI spending, and the one number you would show first.",
+      "extra": [
+        "Budgets and alerts are set from a measured baseline. Because of the numbers, one decision about a model, a seat plan or a limit was changed.",
+        "Finance read the report and asked their questions. The answers are in the next version."
+      ]
+    },
+    {
+      "n": 34,
+      "t": "The roadmap",
+      "c": 0,
+      "cr": "ENB-16",
+      "connect": "Think of a transformation roadmap that was a Gantt chart full of hopeful dates. Remember one that survived its first quarter, and what let it change without failing.",
+      "target": [
+        "A 90-day roadmap for my next step exists. It names the practices, the measures, the people I will work with and who owns each step. It also shows the decision points where it can stop."
+      ],
+      "build": "Write the roadmap as target conditions with dates, not as a list of projects. Mark which parts the champions own.",
+      "field": "Another conversation, with the most skeptical decision-maker you know. Ask what would make them say no, and plan for it.",
+      "learn": [
+        [
+          "ENB-16"
+        ],
+        [
+          "ENB-17"
+        ],
+        [
+          "ENB-12",
+          "optional: the five decisions behind an enterprise rollout"
+        ]
+      ],
+      "publish": "The roadmap's decision points, and why each one is a place where you can stop, not only continue.",
+      "extra": [
+        "It follows from the strategy. Every action links back to the diagnosis. Nothing in it depends on me personally.",
+        "An engineering leader, a security reviewer and someone from finance each challenged it. The changes are recorded."
+      ]
+    },
+    {
+      "n": 35,
+      "t": "Write the leadership case",
+      "c": 0,
+      "cr": "IDN-15",
+      "connect": "Think of a case for a big change, yours or someone else's. Remember what the people who supported it remembered a year later: the numbers, or one story.",
+      "target": [
+        "The leadership case is written. It covers the problem in the public projects, what I did, what the experiments showed and what broke. It also shows what other people now run without me."
+      ],
+      "build": "Write the case in the portfolio format. Put the failures, and the times you stopped, in the main text, not in an appendix.",
+      "field": "Another conversation. Ask someone who decides budgets to read the case and say what is missing.",
+      "learn": [
+        [
+          "IDN-15"
+        ],
+        [
+          "IDN-09"
+        ]
+      ],
+      "publish": "What leading through public work taught you that coaching one team never did.",
+      "extra": [
+        "Two people who used my work and one volunteer described in their own words what changed. They agreed to be quoted.",
+        "My public work from all three parts is collected into one body of work. A single page links to it."
+      ]
+    },
+    {
+      "n": 36,
+      "t": "Lead, with experiments",
+      "c": 0,
+      "cr": "MKT-05",
+      "connect": "Before you defend anything, read the Part 1 and Part 3 challenges again, side by side. Remember who you thought you were becoming in week 1. Then notice who you actually became.",
+      "checkpoint": "Checkpoint 9, 40 minutes. Answer ten questions from memory, with no notes, across all three parts. Then defend the roadmap and the case to a panel: an engineer, a security person and someone from finance. Live or recorded both count. Last, update your skill levels one final time and do a last ADKAR scan.",
+      "target": [
+        "The case and the roadmap are defended to a panel of three. I wrote down what each panel member would do next."
+      ],
+      "build": "In this week, the checkpoint is the build. In the time left, write the final portfolio: three one-sentence descriptions of work you could now lead, each with what would show it works.",
+      "field": "Another conversation. Show that page to the first of the three people on your list.",
+      "learn": [
+        [
+          "MKT-05"
+        ],
+        [
+          "MKT-16"
+        ],
+        [
+          "ENB-08",
+          "optional"
+        ]
+      ],
+      "publish": "Thirty-six weeks: what changed, what did not, and what you would tell a coach starting Part 1 today.",
+      "extra": [
+        "Checkpoint 9 is done.",
+        "The portfolio page shows all three parts: builds, the specialist case and the leadership case. Each one shows who used it.",
+        "The new work I am ready to lead is written down. It has one sentence, the experiments behind it, and three people I will show it to.",
+        "Every piece of work from this part is closed out: an owner or an archive note for each, and nothing left running in my name without a reason."
+      ],
+      "checkpointSolo": "Checkpoint 9, 40 minutes. Answer ten questions from memory, with no notes, across all three parts. Then record the defence of the roadmap and the case. Write a one-page memo for a panel of an engineer, a security person and someone from finance, marked as not reviewed. Last, update your skill levels one final time and do a last ADKAR scan."
+    }
+  ],
+  "cards": [
+    [
+      "E1",
+      "C2",
+      "Which three capabilities, when combined, make an agent open to attack?",
+      "Access to private data, exposure to untrusted content, and the ability to communicate with the outside world. Remove at least one of them.",
+      "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+    ],
+    [
+      "E2",
+      "C2",
+      "In the AI-native SDLC playbook, what enforces a rule and what only guides?",
+      "Hooks, permissions, branch protection and CI gates enforce rules. CLAUDE.md and skills only guide how Claude works.",
+      "https://claude.com/blog/the-ai-native-sdlc-playbook"
+    ],
+    [
+      "E3",
+      "C1",
+      "What does it mean when a routine run shows green?",
+      "The session started and ended without an infrastructure error. It does not mean the task succeeded. Read the transcript.",
+      "https://code.claude.com/docs/en/routines"
+    ],
+    [
+      "E4",
+      "C3",
+      "Which connectors does a new routine get?",
+      "By default, it gets all connected ones and can use write tools without asking. Remove the ones it does not need.",
+      "https://code.claude.com/docs/en/routines"
+    ],
+    [
+      "E5",
+      "C4",
+      "What eval suite does the playbook ask for?",
+      "Twenty to fifty real tasks from recent work. Run them on a schedule and whenever the configuration changes. Each incident becomes a permanent eval.",
+      "https://claude.com/blog/the-ai-native-sdlc-playbook"
+    ],
+    [
+      "E6",
+      "C4",
+      "What is a grader in a plugin eval?",
+      "A pass or fail check on the output. It can be a pattern match, a check that a tool was called, or a rubric that a second model judges. The plugin is compared with a baseline that has no plugin.",
+      "https://code.claude.com/docs/en/plugin-evals"
+    ],
+    [
+      "E7",
+      "C1",
+      "Name two habits that reduce Claude Code cost.",
+      "Clear the context between unrelated tasks. Match the model to the job. Agent teams use about seven times as many tokens.",
+      "https://code.claude.com/docs/en/costs"
+    ],
+    [
+      "E8",
+      "C2",
+      "What two boundaries does Claude Code sandboxing add?",
+      "Filesystem isolation and network isolation.",
+      "https://www.anthropic.com/engineering/claude-code-sandboxing"
+    ],
+    [
+      "A1",
+      "C7",
+      "Whose permissions does a Rovo agent use?",
+      "The permissions of the user who calls it. Agents do not give any extra access.",
+      "https://support.atlassian.com/rovo/docs/create-and-edit-agents/"
+    ],
+    [
+      "A2",
+      "C7",
+      "What does a Rovo chat or agent call cost, and what changes in December 2026?",
+      "About 10 credits for each basic event. Search, definitions and summaries are free. Billing for extra usage starts on December 3, 2026, at one cent per credit. It is on by default.",
+      "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+    ],
+    [
+      "A3",
+      "C7",
+      "How many Rovo credits does each plan include?",
+      "Per user, per month: 25, 70 or 150 on Jira or Confluence. On the Teamwork Collection: 250, 700 or 1,500. Credits are shared across the whole organization and reset every month.",
+      "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+    ],
+    [
+      "A4",
+      "C7",
+      "Do Free Atlassian plans include Rovo?",
+      "No. But the Rovo MCP server is available to all Cloud customers. Free plans get 500 calls an hour.",
+      "https://www.atlassian.com/platform/rovo-mcp"
+    ],
+    [
+      "A5",
+      "C7",
+      "What is the Rovo Fundamentals exam format?",
+      "It is free, with 20 questions in 45 minutes. It is open book and has no supervisor. It is valid for 12 months.",
+      "https://community.atlassian.com/learning/certifications/rovo-fundamentals"
+    ],
+    [
+      "A6",
+      "C7",
+      "What does the Teamwork Collection Specialist designation require?",
+      "Rovo Fundamentals, Jira Essentials, Confluence Essentials and Loom Fundamentals. There is no separate exam.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Loom-Fundamentals-Certificate-is-LIVE/ba-p/3200023"
+    ],
+    [
+      "A7",
+      "C4",
+      "How do Rovo Studio evaluations work?",
+      "Upload a file of up to 100 prompts. Choose response accuracy, resolution rate or manual review. A model judges the first two.",
+      "https://support.atlassian.com/rovo/docs/evaluate-the-performance-of-your-rovo-agent/"
+    ],
+    [
+      "A8",
+      "C7",
+      "What can a Rovo agent do inside an automation rule?",
+      "It returns text to the rule and cannot use its own tools there.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Build-Rovo-Agents-Q-amp-A-and-Instruction-Writing-Tips-from-the/ba-p/3250466"
+    ],
+    [
+      "B1",
+      "C5",
+      "What did METR's 2025 randomized trial find?",
+      "Sixteen experienced open-source developers did 246 tasks. They were 19% slower with AI. They had predicted 24% faster, and afterwards they believed they were 20% faster. Independent, July 2025.",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ],
+    [
+      "B2",
+      "C5",
+      "What did METR say in February 2026?",
+      "The follow-up study could not measure cleanly. Many developers left out tasks that they would not do without AI. So the real gains are probably larger than measured, and the study design is being changed. Independent.",
+      "https://metr.org/blog/2026-02-24-uplift-update/"
+    ],
+    [
+      "B3",
+      "C5",
+      "What did DORA 2025 find about adoption and trust?",
+      "Nearly 5,000 people answered. About 90% use AI at work, and over 80% feel more productive. About 30% have little or no trust in AI-written code. Throughput went up and stability went down. Survey, September 2025.",
+      "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report"
+    ],
+    [
+      "B4",
+      "C5",
+      "What does DORA's ROI model show for 500 engineers?",
+      "Modeled, not observed. The first-year cost is about 8.4 million dollars, and the value is 11.6 million. The return is 39%. It takes about eight months to pay back, after a dip at the start. May 2026.",
+      "https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/"
+    ],
+    [
+      "B5",
+      "C5",
+      "What were DX's headline numbers for Q2 2026?",
+      "Vendor data from 500 or more organizations. About half of the code is written by AI. People say they save four to six hours a week. Developer experience and change confidence went down. AI spending went up sharply. July 2026.",
+      "https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/"
+    ],
+    [
+      "B6",
+      "C5",
+      "What throughput gain is typical?",
+      "A DX study that followed 400 or more companies over time. Vendor data. AI usage went up 65%, and median pull request throughput went up 7.76%. Most organizations see 5 to 15%.",
+      "https://getdx.com/report/ai-and-engineering-velocity-a-longitudinal-analysis/"
+    ],
+    [
+      "B7",
+      "C5",
+      "How big is the review bottleneck?",
+      "LinearB (vendor) studied 8.1 million pull requests. AI-written ones wait 16 hours or more for a first review. Others wait a few hours. Far fewer AI-written ones merge within 30 days. May 2026.",
+      "https://linearb.io/blog/8-million-prs-engineering-productivity"
+    ],
+    [
+      "B8",
+      "C6",
+      "What goes wrong when adoption becomes the target?",
+      "Licences are bought without enablement. Self-reported hours are counted as return. Speed comes without guardrails: at Preply, reverts and the change failure rate went up. The gains stay with a few power users.",
+      "https://medium.com/preply-engineering/how-we-drove-90-adoption-of-ai-coding-and-what-we-learned-c0e422784e5c"
+    ],
+    [
+      "M1",
+      "C8",
+      "What is a prototype conversation, and what must it not be?",
+      "Twenty to thirty minutes about the story of someone in your target role. It must never be a way to sell yourself for a job.",
+      "https://chrisjmears.com/blog/conduct-life-design-interviews"
+    ],
+    [
+      "M2",
+      "C8",
+      "What does LinkedIn say the feed favours?",
+      "Knowledge and advice. Authors whose profile shows relevant expertise. Niche audiences. Meaningful comments more than volume.",
+      "https://www.entrepreneur.com/science-technology/linkedin-changed-its-algorithms-heres-how-your-posts/454728"
+    ],
+    [
+      "M4",
+      "C8",
+      "What do role descriptions for an AI enablement lead ask for again and again?",
+      "Engineering credibility, hands-on AI-assisted development, curriculum and labs, facilitation, and adoption metrics.",
+      "https://zapply.jobs/jobs/69bc05ec-a02a-469d-8c9b-b53ff6083db1/"
+    ],
+    [
+      "M5",
+      "C8",
+      "What are the three parts of the Accenture and Anthropic CIO package?",
+      "A framework to measure productivity and return. Workflow redesign for AI-first teams. Change management and training.",
+      "https://www.anthropic.com/news/anthropic-accenture-partnership"
+    ],
+    [
+      "P1",
+      "C2",
+      "Application: which gate in your own repo is guidance that looks like control?",
+      "",
+      ""
+    ],
+    [
+      "P2",
+      "C4",
+      "Application: tests pass but the behaviour is wrong. What do you check first, and why?",
+      "",
+      ""
+    ],
+    [
+      "P3",
+      "C6",
+      "Application: what changes on Monday in your own work because of what you learned this week?",
+      "",
+      ""
+    ],
+    [
+      "P4",
+      "C5",
+      "Application: pick one number you quoted this month. Is it from a vendor, an independent source or self-reported? What is its denominator?",
+      "",
+      ""
+    ],
+    [
+      "M3",
+      "C5",
+      "In METR's 2025 study, what did experienced developers expect AI to do to their speed, and what did the study measure?",
+      "They expected AI to make them 24% faster. In the study, 16 experienced open-source developers took 19% longer to finish 246 real tasks with AI tools. METR later said these early-2025 results are out of date.",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ]
+  ],
+  "week0": {
+    "n": 0,
+    "t": "Set up before week 1",
+    "c": 2,
+    "cr": "BLD-26",
+    "connect": "Before week 1: one session of about one hour, not counted in week 1. Setting up tools slows you down, but it is not learning. So it goes here, and it does not take time from week 1. If you skip Week 0, week 1 assumes the agent works and Git is set up. If one error blocks you for more than 30 minutes, stop and ask a person.",
+    "target": [
+      "My accounts are set up: GitHub with two-factor authentication, Claude, and my own free Atlassian Cloud site. If I made a site for the Wednesday Atlassian card, I use the same one.",
+      "The tools run on my machine: a terminal I can open, Git set up with my name, and Claude Code or my coding agent answering inside a folder.",
+      "One guided change is pushed: I asked an agent for one small change in a practice repo, read the whole diff and pushed the commit myself.",
+      "Before week 2, my Atlassian site has one Jira project with about 60 realistic work items. It has no employer or client data.",
+      "In a 30-minute trial, I did one small piece of AI-assisted work I might want to do more of, and wrote down what I noticed."
+    ],
+    "build": "One session of about one hour, in this order: accounts, then the terminal and Git, then the agent answering in an empty folder, then the guided change. The Jira sample project can wait until week 2. No code yet: if the terminal is new, stop after the accounts. Ask a person to sit with you for the rest, or follow the Reviewing Engineer on the advisory board one step at a time. Paste any error message to the Reviewing Engineer on the advisory board before you search for it.",
+    "field": "Tell one engineer you are starting and ask whether they would look at your first real diff in week 4.",
+    "learn": [
+      [
+        "BLD-26"
+      ],
+      [
+        "BLD-31"
+      ],
+      [
+        "BLD-04",
+        "optional: the quickstart only"
+      ],
+      [
+        "BLD-03",
+        "optional: if Git is new, the first course is enough"
+      ],
+      [
+        "OPS-09",
+        "optional: if Markdown is new"
+      ]
+    ],
+    "publish": "Nothing public yet. Write one line in the reflection box: what was harder than you expected."
+  },
+  "prep": {
+    "2": {
+      "n": 37,
+      "t": "Prepare for Part 2",
+      "c": 3,
+      "cr": "ATL-01",
+      "connect": "Optional: one session of about one hour. Part 1 is done, and Part 2 starts next Monday. Use this week to look back, rest a little and get ready. Then week 1 of Part 2 starts with work, not with setup.",
+      "target": [
+        "The question on Today is answered: what from Part 1 is still running without me, and who uses it.",
+        "I wrote three lines about Part 1: what I will keep doing, what I will stop, and what I will try in Part 2.",
+        "I can still sign in to my Atlassian site, and Rovo is turned on.",
+        "Part 2's start date is set on Path, and I have blocked the next twelve weeks of work time, in a calendar or on paper.",
+        "I chose the sample work I will put in my sandbox in Part 2."
+      ],
+      "build": "One session of about one hour. First: read your weekly notes from Part 1 and your experiment log, then write the three lines. Then: sign in to your Atlassian site, check that Rovo answers, and read the Part 2 challenge and its first two weeks on Path.",
+      "field": "Thank your reviewers and first users from Part 1, and tell them what comes next. Ask one of them what sample work would make your sandbox realistic.",
+      "learn": [
+        [
+          "ATL-01",
+          "optional: read it now if week 1 of Part 2 looks full"
+        ]
+      ],
+      "publish": "Nothing public is needed. If you want, write one line in this week's forum space: what you are taking from Part 1 into Part 2."
+    },
+    "3": {
+      "n": 38,
+      "t": "Prepare for Part 3",
+      "c": 4,
+      "cr": "ENB-20",
+      "connect": "Optional: one session of about one hour. Part 2 is done, and Part 3 starts next Monday. Part 3 uses public projects and people outside your work. So this week is for choosing projects and booking conversations, not for building.",
+      "target": [
+        "The question on Today is answered: what from Part 2 is still running without me, and who uses it.",
+        "I wrote three lines about Part 2: what I will keep doing, what I will stop, and what I will try in Part 3.",
+        "The Part 2 sandbox is closed out, or I know the date of the close-out.",
+        "At least two open-source projects for Part 3 are on my list in Field, and I booked a first conversation.",
+        "Part 3's start date is set on Path, and I have blocked the next twelve weeks of work time, in a calendar or on paper."
+      ],
+      "build": "One session of about one hour. First: read your weekly notes from Part 2 and the pattern library, then write the three lines. Then: read the Part 3 challenge and its first two weeks on Path. Then shortlist the public projects you will study.",
+      "field": "Ask one engineer, one security person and one finance person for 30 minutes in the first month of Part 3.",
+      "learn": [
+        [
+          "ENB-20",
+          "optional: read it now if week 1 of Part 3 looks full"
+        ]
+      ],
+      "publish": "Nothing public is needed. If you want, write one line in this week's forum space: what you are taking from Part 2 into Part 3."
+    }
+  },
+  "close": {
+    "n": 39,
+    "t": "Close the journey",
+    "c": 2,
+    "cr": "IDN-06",
+    "connect": "Optional: one session of about one hour. All three parts are done. A change without a clear ending often fades away. This week you end the journey on purpose: you look back, thank people, and set up what keeps the new work going.",
+    "target": [
+      "I read my notes from Week 0 to week 36 and wrote down the three most important things I learned.",
+      "I thanked by name the reviewers, first users and volunteers who helped me. I asked the ones I want to name on my portfolio page if I may.",
+      "The reinforcement checklist on the Change tab is complete: a standing reviewer, a monthly demo slot and the next challenge written down. Solo, a monthly self-review slot and a recorded demo count.",
+      "The 30, 60 and 90-day check-ins for Part 3 are in my calendar.",
+      "I left a note for the next person who starts Part 3."
+    ],
+    "build": "One session of about one hour. First: read your weekly notes and the three challenges on Path. Then write one page: where you started, what you can now do and show, and what you will do next. Then: update the portfolio page and the experiment log. Copy the experiment log and the progress report, and keep them.",
+    "field": "Have one last conversation with a friend or one of your reviewers. Tell them what changed for you, and ask what they saw change.",
+    "learn": [
+      [
+        "IDN-06",
+        "optional: read it again and compare it with week 1"
+      ]
+    ],
+    "publish": "A thank-you post. Name the people who reviewed and ran your work, if they agree, and say what each of them changed."
+  },
+  "targets": {
+    "2": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 3,
+      "C4": 3,
+      "C5": 2,
+      "C6": 3,
+      "C7": 4,
+      "C8": 3
+    },
+    "3": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 3,
+      "C4": 3,
+      "C5": 4,
+      "C6": 4,
+      "C7": 4,
+      "C8": 4
+    }
+  },
+  "placebar": {
+    "2": [
+      "Three builds that other people have run, each with a link that a stranger can open.",
+      "A named engineer has reviewed at least one of them.",
+      "At least one person came back to a build without being asked.",
+      "I have run a session of 20 minutes or more for engineers, about something I built.",
+      "One page says what I can now bring to my work, with the experiments behind each claim."
+    ],
+    "3": [
+      "I built an agent in my own sandbox, under a written working agreement, and published what I learned from it.",
+      "Something I built is still used by someone who is not me.",
+      "Patterns I wrote down are used by at least one other practitioner.",
+      "The specialist designation for my platform is earned, or I have written down why I skipped it.",
+      "Someone who used my work has said in their own words what changed for them. They agreed to be quoted."
+    ]
+  },
+  "profile": "Fill this in before you ask the advisory board anything. It reads this before every answer, so a generic profile buys generic advice.\n\nMe: [role, employer, how long].\nHistory: [the eras behind you. What did you build or run, where did you change how people worked, what result were you accountable for? Agents need all three.]\nGoal: in twelve weeks, move from agile coach to Engineering Enabler: a credible hands-on builder with agents, and the person who makes engineering teams AI-native and measures what changed. Sub-expertise: [pick one and say why: Atlassian Rovo, a coding-agent platform, evals, developer experience measurement].\nAlready shipped: [the smallest thing you have built with an agent, and what it carried: a spec, tests, a reviewer, a gate, a monitor?]. Say plainly how confident you are reading a diff.\nFrameworks I actually use: [DORA, SPACE, DevEx, DX Core 4, Toyota Kata — delete the ones you only know by name].\nAudience: [where you publish, roughly how many people see it, and who they are].\nTime: [hours a week]. Answers in English, concise, with clear success criteria.",
+  "kata": {
+    "challenge": "In twelve weeks I want solid signs of growth: three builds people actually use, three named engineers who reviewed my work and four conversations that sharpened my thinking. I also want a clear page describing the new skills I can now bring, with the experiments behind each claim.",
+    "target": "By the end of week 1: skills profile baselined, ADKAR scan done, three reviewers asked by name, two first users lined up, gate audit posted.",
+    "targetDate": "",
+    "current": "[Your role today.] [What you have shipped with an agent so far, and what it carried.] I direct agents and do not yet read diffs with confidence. [Hours] a week. No reviewers or outside users yet.",
+    "obstacles": "",
+    "step": "",
+    "expect": "",
+    "result": "",
+    "learned": "",
+    "log": []
+  },
+  "roles": {
+    "reviewer_roles": [
+      "Staff or senior engineer",
+      "Engineering manager or leader",
+      "Platform, DevEx or SRE engineer",
+      "Builder peer",
+      "Product manager",
+      "Data or analytics person",
+      "Security person",
+      "Atlassian admin or Rovo specialist",
+      "A coach you know",
+      "An outside practitioner"
+    ],
+    "reviewer_mix": [
+      "Part 1 leans on people who read code: a staff or senior engineer, a platform or DevEx engineer, a builder peer.",
+      "Part 2 adds specialists: an Atlassian admin or Rovo specialist, a data or analytics person, a security person.",
+      "Part 3 adds people who decide: an engineering leader, a product manager, someone who already has the role you want."
+    ],
+    "convo_roles": [
+      "Someone already in the role you want",
+      "Engineering manager or leader",
+      "Staff or senior engineer",
+      "Platform or DevEx engineer",
+      "AI or ML engineer",
+      "Product manager",
+      "Enablement or L&D lead",
+      "HR or talent partner",
+      "Atlassian admin or Rovo specialist",
+      "A former agile coach in a new role",
+      "A community organiser",
+      "Someone outside your company"
+    ],
+    "convo_mix": [
+      {
+        "x": "Part 1 leans on builders: people already in the role, engineers, and former agile coaches.",
+        "r": [
+          "Someone already in the role you want",
+          "Staff or senior engineer",
+          "Platform or DevEx engineer",
+          "A former agile coach in a new role"
+        ]
+      },
+      {
+        "x": "Part 2 adds your specialism: AI or ML engineers, Atlassian or Rovo specialists, and enablement leads.",
+        "r": [
+          "AI or ML engineer",
+          "Atlassian admin or Rovo specialist",
+          "Enablement or L&D lead",
+          "Someone already in the role you want"
+        ]
+      },
+      {
+        "x": "Part 3 adds people who decide: leaders, product managers, HR partners, and people outside your company.",
+        "r": [
+          "Engineering manager or leader",
+          "Product manager",
+          "HR or talent partner",
+          "Someone outside your company"
+        ]
+      }
+    ]
+  },
+  "personas": {},
+  "personaShort": "Advisors on the advisory board: Practice Designer (learning science: retrieval, practice, feedback); Transition Coach (ADKAR, endings, reinforcement); Reviewing Engineer (diffs, gates, secrets, cost, evals); Atlassian Realist (Rovo, credits, permissions, certificates); The Skeptic (baseline, counter-metric, denominators, proposals); Market Strategist (positioning, LinkedIn system, conversations, inside-first); Kata Coach (five questions); Perspective Shift (eight creative lenses: child, alien, villain, superhero, minimalist, time traveler, lazy, expert).",
+  "tour0": "Welcome. This kit is a plan in three parts of twelve weeks, from agile coach to Engineering Enabler. This tour takes one minute.",
+  "tagline": "From agile coach to Engineering Enabler, in three parts: Build, Specialise, Lead.",
+  "taglineTitle": "Twelve weeks each of building, trying and sharper working relationships. Make the plan your own.",
+  "title": "Reinvention Kit · Engineering Enabler",
+  "newsIntro": "AI-native engineering, moving from agile to AI work, and the tools you use.",
+  "fieldExample": "Get engineers using agents without slowing releases.",
+  "jobExample": "For example: when engineering leaders need people to use agents safely, they come to me because my public kit already shows how.",
+  "dropLine": "<li>If you run out of time, drop things in this order: extra metrics in the catalog, the carousel, then the second portable build. Never drop the Rovo work, the engineer review, the first users or Recall.</li>",
+  "rev": [
+    "Staff or senior engineer",
+    "Engineering manager or leader"
+  ],
+  "atlRoute": "Rovo, credits, permissions, certificates, Studio versus MCP",
+  "makeYours": "You can replace the Atlassian specialism with the one you are really building.",
+  "ownSpace": "Use your own Atlassian site,",
+  "journey": "AI enablement",
+  "mark": "AI",
+  "certIds": [
+    "ATL-05",
+    "ATL-29",
+    "ATL-32",
+    "ATL-33",
+    "ATL-48",
+    "CTX-11",
+    "CTX-12",
+    "CTX-13",
+    "CTX-14",
+    "CTX-15",
+    "ENB-26",
+    "OPS-10"
+  ],
+  "loopText": {}
+}

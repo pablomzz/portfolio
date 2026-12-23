@@ -1,0 +1,12 @@
+/* Rule 1, the light. A screen opens under a sky in the project's own colour. Below the sky are soft hills, and the hills end before the work begins.
+   No text sits on the edge of a hill. A band is the opening of a page that a person reads down. */
+.st-band,.st-ground{--st-sky:color-mix(in oklab,var(--st-own) var(--st-air,9%),var(--st-paper));--st-hill:color-mix(in oklab,var(--st-own) 46%,var(--st-paper));--st-sun:color-mix(in oklab,#ffd98a var(--st-warm,22%),transparent)}
+.st-band{position:relative;isolation:isolate;padding-bottom:var(--st-clear,84px)}
+.st-band::before,.st-band::after{content:"";position:absolute;z-index:-1;pointer-events:none;display:block;top:calc(var(--st-up,0px)*-1);bottom:0;left:calc(var(--st-out,0px)*-1);right:calc(var(--st-out,0px)*-1)}
+.st-band::before{background:linear-gradient(var(--st-sky),transparent)}
+.st-band::after{top:auto;height:calc(var(--st-clear,84px) + 14px);background:var(--st-hill);opacity:var(--st-hills,.5);-webkit-mask:var(--hz) center/max(100%,900px) 100%;mask:var(--hz) center/max(100%,900px) 100%}
+/* A project whose screen is one card, one question or one board stands in the landscape: the hills are its ground. */
+.st-ground::before,.st-ground::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;display:block}
+.st-ground::before{background:radial-gradient(60% 60% at 76% 8%,var(--st-sun),transparent),linear-gradient(var(--st-sky),color-mix(in oklab,var(--st-own) 15%,var(--st-paper)))}
+.st-ground::after{background:var(--st-hill);opacity:var(--st-hills,.3);-webkit-mask:var(--h1) center bottom/max(100%,1200px) var(--st-high,100%) no-repeat,var(--h2) center bottom/max(100%,1200px) var(--st-high,100%) no-repeat;mask:var(--h1) center bottom/max(100%,1200px) var(--st-high,100%) no-repeat,var(--h2) center bottom/max(100%,1200px) var(--st-high,100%) no-repeat}
+@media print{.st-band::before,.st-band::after,.st-ground::before,.st-ground::after{display:none}}

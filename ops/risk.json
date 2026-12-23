@@ -1,0 +1,47 @@
+{
+ "about": "The risk level of a change, from the paths that it touches. The highest level wins, and a path that no line names is routine. tools/risk.js reads this file. A line that ends in \"removes\" counts only when the change takes lines out of the file. The owner changes this file, because it says how closely a person looks.",
+ "mode": "warn",
+ "modes": "warn: the check says what is missing, and passes. on: a critical change with no review record fails.",
+ "levels": {
+  "critical": {
+   "why": "A mistake here can hurt a person, leak data, lose saved work, or switch a guardrail off.",
+   "needs": "a plan file, a review by a reader with a fresh context (a record in docs/reviews/), and the owner reads the diff",
+   "paths": [
+    ["apps/survival-kit/source/**", "safety texts"],
+    ["apps/languages/texts/survival-kit*", "safety texts"],
+    [".claude/settings.json", "what an agent may do"],
+    [".claude/agents/**", "what an agent may do"],
+    ["tools/hook-*.js", "a guardrail"],
+    ["tools/check-{hook-gate,settings,secrets,config,evals,private}.js", "tests a guardrail"],
+    ["evals/cases/**", "tests a guardrail"],
+    ["tests/**", "takes something out of a test", "removes"],
+    [".github/**", "what runs with a token"],
+    ["ops/*.json", "the limits that the owner set"],
+    ["ops/bands.yaml", "the limits that the owner set"],
+    ["tools/{risk,release-ready}.js", "tests a guardrail"],
+    ["build.js", "makes the page that people open"],
+    ["release.sh", "makes the page that people open"],
+    ["src/app/01-stores.js", "saved work"],
+    ["src/app/20f-files.js", "saved work"],
+    ["apps/one-page/move*", "saved work"],
+    ["apps/one-page/public-data.js", "keeps job data private"],
+    ["package-lock.json", "code from other people"]
+   ]
+  },
+  "exploration": {
+   "why": "Nobody outside this work reads it, and nothing runs it.",
+   "needs": "green checks",
+   "paths": [
+    ["docs/**", "notes and plans"],
+    ["README.md", "notes and plans"],
+    ["CONTRIBUTING.md", "notes and plans"],
+    ["evals/reviews/**", "a record"]
+   ]
+  },
+  "routine": {
+   "why": "It can break a page, and a test or a rollback finds that in minutes.",
+   "needs": "a plan, green checks, and the owner looks at the result",
+   "paths": []
+  }
+ }
+}

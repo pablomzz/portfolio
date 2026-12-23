@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AugenLoop Method — a field guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tcd:#C4552F;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--honeyt:#885E1D;--plum:#7A4E6B;--fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 10px 30px -14px rgba(74,45,25,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:var(--tc)}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--fd);font-weight:600;font-size:1.35rem;text-decoration:none;color:var(--text);white-space:nowrap}
+.logo .lp{color:var(--tc);font-style:italic}
+.logo .eye{display:inline-block;width:.74em;height:.56em;margin:0 .02em;position:relative;top:.02em;border:.08em solid var(--text);border-radius:50%;overflow:hidden;background:#fff}
+.logo .pupil{position:absolute;width:.32em;height:.32em;border-radius:50%;background:radial-gradient(circle at 40% 40%,#8a5a3c,#3b2418 70%);left:50%;top:50%;transform:translate(-50%,-50%)}
+.top .pn{font-family:var(--fb);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.top .back{margin-left:auto;font-size:.85rem;text-decoration:none;border:1.5px solid var(--text);color:var(--text);padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+.progress{height:3px;background:var(--tcd);width:0;transition:width .1s}
+.hero{max-width:860px;margin:auto;padding:64px 22px 30px}
+.pill{display:inline-block;font-family:var(--fb);font-size:.75rem;background:var(--alt);border:1px solid var(--line);padding:4px 12px;border-radius:999px;color:var(--muted)}
+h1{font-family:var(--fd);font-weight:400;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.05;margin:18px 0 14px}
+h1 em{color:var(--tc)}
+.dek{font-size:1.2rem;color:var(--muted);max-width:640px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-family:var(--fb);font-size:.8rem;color:var(--muted)}
+.layout{max-width:1180px;margin:auto;padding:10px 20px 60px;display:grid;grid-template-columns:1fr;gap:40px}
+@media(min-width:1000px){.layout{grid-template-columns:250px minmax(0,1fr)}}
+nav.toc{font-size:.9rem}
+@media(min-width:1000px){nav.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}}
+nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:var(--sh)}
+nav.toc summary{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);cursor:pointer}
+nav.toc ol{list-style:none;padding:0;margin:10px 0 0;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:block;padding:8px 8px;min-height:24px;border-radius:10px;color:var(--text);text-decoration:none;border-left:2px solid transparent}
+nav.toc a::before{content:counter(t,decimal-leading-zero)" ";font-family:var(--fb);font-size:.75rem;color:var(--muted)}
+nav.toc a.on{background:var(--alt);border-left-color:var(--tc)}
+article{max-width:720px;min-width:0}
+section{padding-top:20px;margin-bottom:46px;scroll-margin-top:80px}
+h2{font-family:var(--fd);font-weight:400;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 16px}
+h2 .n{display:block;font-family:var(--fb);font-size:.75rem;color:var(--tc);letter-spacing:.1em;margin-bottom:6px}
+h3{font-family:var(--fd);font-weight:600;font-size:1.25rem;margin:28px 0 8px}
+p{margin:0 0 16px}
+.lead::first-letter{font-family:var(--fd);float:left;font-size:3.6em;line-height:.85;padding:6px 10px 0 0;color:var(--tc)}
+blockquote{margin:24px 0;padding:6px 0 6px 20px;border-left:3px solid var(--tc);font-family:var(--fd);font-style:italic;font-size:1.25rem;color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--sh);margin:20px 0}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+.grid .card{margin:0}
+.card h3,.card h4{margin:0 0 6px;font-family:var(--fd);font-size:1.1rem;font-weight:600}
+.card p:last-child{margin:0}
+.lbl{font-family:var(--fb);font-size:.75rem;color:var(--muted)}
+.tag{display:inline-block;font-family:var(--fb);font-size:.75rem;padding:2px 9px;border-radius:999px;color:#fff;margin-right:6px}
+.t-tc{background:var(--tc)}.t-h{background:var(--honeyt)}.t-s{background:var(--sage)}.t-p{background:var(--plum)}
+figure{margin:26px 0}figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:8px}
+svg{max-width:100%;height:auto;display:block;margin:auto}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--fb);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--alt)}
+tr:last-child td{border-bottom:0}
+.ladder{display:grid;gap:8px;margin:20px 0}
+.rung{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.rung b{font-family:var(--fd);font-size:1.05rem}
+.rung span{font-size:.92rem;color:var(--muted)}
+.illus{background:var(--alt);border:1.5px dashed var(--honey);border-radius:22px;padding:20px 22px;margin:20px 0}
+.week{border-left:2px solid var(--line);padding:0 0 14px 18px;position:relative}
+.week::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tc)}
+.week h3{margin:0;font-family:var(--fd);font-size:1.05rem}
+.week p{margin:4px 0 0;font-size:.95rem}
+.anti .card h3{color:var(--tc)}
+.try{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.try{grid-template-columns:1fr 1fr}}
+.try a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.try a:hover,.try a:focus-visible{transform:translateY(-3px);border-color:var(--tc)}
+.try a b{font-family:var(--fd);font-size:1.15rem;display:block;margin:4px 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.try a span.go{color:var(--tc);font-size:.88rem;font-weight:600}
+sup a{font-family:var(--fb);font-size:.75rem;text-decoration:none;display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}
+.fn a.bk{display:inline-block;min-width:24px;min-height:24px;text-align:center;text-decoration:none}
+.fn{font-size:.88rem;color:var(--muted)}
+.fn li{margin-bottom:8px}.fn li:target{background:#fff3df;border-radius:8px}
+a:focus-visible,summary:focus-visible,.tbl:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--tc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:#fff;padding:10px 16px;border-radius:999px;z-index:50}.skip:focus{top:10px}
+.reflect{background:#fff3df;border:1.5px solid var(--honey);border-radius:16px;padding:12px 16px;margin:12px 0 0}
+.ik{display:grid;gap:10px;grid-template-columns:1fr;margin:20px 0;padding:0;list-style:none;counter-reset:ik}
+@media(min-width:640px){.ik{grid-template-columns:repeat(4,1fr)}}
+.ik li{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tcd);border-radius:16px;padding:12px 14px;font-size:.92rem;counter-increment:ik}
+.ik li b{display:block;font-family:var(--fd);font-size:1.02rem}
+.ik li b::before{content:counter(ik)" · ";font-family:var(--fb);font-size:.75rem;color:var(--muted)}
+.try h3{grid-column:1/-1;margin:10px 0 0;font-size:1.1rem}
+@media(max-height:500px){.top{position:static}}
+footer{border-top:1px solid var(--line);background:var(--alt);padding:30px 22px;text-align:center;font-size:.88rem;color:var(--muted)}
+footer b{color:var(--text)}
+@media(max-width:480px){.rung{grid-template-columns:1fr;gap:2px}.top .pn{display:none}body{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="in">
+  <span class="pn">The Method · field guide</span>
+ </div>
+ <div class="progress" id="prog"></div>
+</header>
+
+<main id="main">
+<div class="hero">
+ <p class="stage-label">Field guide</p>
+ <h1>The AugenLoop Method — <em>a field guide</em></h1>
+ <p class="dek">How engineering teams turn AI adoption into measurable impact: see clearly, measure honestly, set a target condition, experiment in small steps, and learn out loud. This is the thinking behind the 20 AugenLoop tools.</p>
+ <div class="meta"><span>By Pablín</span><span id="rt">~ min read</span><span>For VPs of Engineering, EMs and agile/Kata coaches</span></div>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Table of contents"><details id="tocd" open><summary>Contents</summary><ol>
+ <li><a href="#problem">The problem</a></li>
+ <li><a href="#loop">The loop</a></li>
+ <li><a href="#principles">Measurement principles</a></li>
+ <li><a href="#frameworks">What frameworks are (and aren't)</a></li>
+ <li><a href="#ladder">The AI‑native ladder</a></li>
+ <li><a href="#lll">The L‑L‑L skilling model</a></li>
+ <li><a href="#kata">Toyota Kata in engineering</a></li>
+ <li><a href="#example">A worked example</a></li>
+ <li><a href="#anti">Anti‑patterns</a></li>
+ <li><a href="#try">Try it</a></li>
+ <li><a href="#notes">Notes</a></li>
+</ol></details></nav>
+
+<article id="art">
+
+<section id="problem">
+<h2><span class="n">01 — THE PROBLEM</span>AI adoption is not AI impact</h2>
+<p class="lead">Most organizations can now tell you how many engineers have an AI assistant license, how many prompts were sent last week, and what share of suggestions were accepted. Far fewer can tell you whether customers got better software sooner, whether incidents went down, or whether their engineers are less exhausted. The first set of numbers describes <em>adoption</em>. The second describes <em>impact</em>. They are related, but they are not the same thing.</p>
+<p>The gap matters because adoption numbers are easy to move and easy to celebrate. Push licenses, run a lunch‑and‑learn, and the dashboard turns green. Meanwhile the real constraint — a slow review queue, a flaky test suite, unclear requirements — sits exactly where it was. AI can even make it worse: more code generated faster means more code to review, test and maintain.</p>
+<blockquote>The question is never "are we using AI?" It is "what got better, for whom, and how do we know?"</blockquote>
+<p>AugenLoop exists to close that gap with a simple, repeatable discipline borrowed from continuous improvement: look at the system, pick one thing to improve, change it deliberately, and learn from what happens. Then do it again.</p>
+</section>
+
+<section id="loop">
+<h2><span class="n">02 — THE LOOP</span>See → Measure → Target → Experiment → Learn</h2>
+<p>The method is a loop, not a program. Each turn should be short — typically one to six weeks — and owned by the team doing the work.</p>
+<figure>
+<svg viewBox="40 15 440 430" style="max-height:520px" role="img" aria-labelledby="lt ld">
+<title id="lt">The AugenLoop</title><desc id="ld">Five stages in a cycle: See, Measure, Target, Experiment, Learn, returning to See.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C4552F"/></marker></defs>
+<circle cx="260" cy="225" r="150" fill="none" stroke="#E6D8C3" stroke-width="2" stroke-dasharray="4 6"/>
+<g fill="none" stroke="#C4552F" stroke-width="2.5" marker-end="url(#ar)"><path d="M308.8 83.2 A150 150 0 0 1 379.8 134.7"/><path d="M410.0 227.6 A150 150 0 0 1 382.9 311.0"/><path d="M303.9 368.4 A150 150 0 0 1 216.1 368.4"/><path d="M137.1 311.0 A150 150 0 0 1 110.0 227.6"/><path d="M140.2 134.7 A150 150 0 0 1 211.2 83.2"/></g>
+<g font-family="DM Sans,sans-serif" text-anchor="middle">
+<g transform="translate(260.0,75.0)"><circle r="44" fill="#C4552F"/><text y="-2" fill="#fff" font-size="17" font-weight="700">See</text><text y="16" fill="#fff" font-size="10.5">the system</text></g>
+<g transform="translate(402.7,178.6)"><circle r="44" fill="#C98B2B"/><text y="-2" fill="#fff" font-size="17" font-weight="700">Measure</text><text y="16" fill="#fff" font-size="10.5">a baseline</text></g>
+<g transform="translate(348.2,346.4)"><circle r="44" fill="#506D55"/><text y="-2" fill="#fff" font-size="17" font-weight="700">Target</text><text y="16" fill="#fff" font-size="10.5">a condition</text></g>
+<g transform="translate(171.8,346.4)"><circle r="44" fill="#7A4E6B"/><text y="-2" fill="#fff" font-size="13.5" font-weight="700">Experiment</text><text y="16" fill="#fff" font-size="10.5">small steps</text></g>
+<g transform="translate(117.3,178.6)"><circle r="44" fill="#E07A4F"/><text y="-2" fill="#fff" font-size="17" font-weight="700">Learn</text><text y="16" fill="#fff" font-size="10.5">out loud</text></g>
+<text x="260" y="218" font-family="Fraunces,serif" font-size="22" fill="#2A211C">one team,</text>
+<text x="260" y="244" font-family="Fraunces,serif" font-style="italic" font-size="22" fill="#C4552F">one obstacle</text>
+</g>
+</svg>
+<figcaption>Figure 1. The loop. Each pass narrows to one obstacle at a time.</figcaption>
+</figure>
+<div class="grid two">
+ <div class="card"><span class="tag t-tc">See</span><h3>Look at the work, not the dashboard</h3><p>Walk the flow of a change from idea to production. Where does it wait? Where do people get frustrated? Where is AI already helping, and where is it ignored?</p></div>
+ <div class="card"><span class="tag t-h">Measure</span><h3>Establish a baseline</h3><p>Pick a small set of indicators — one primary, one or two guardrails — and record where they are today before changing anything.</p></div>
+ <div class="card"><span class="tag t-s">Target</span><h3>Describe a target condition</h3><p>Not a vague goal but a concrete description of how the work should look by a date: measurable, near enough to reach, far enough to stretch.</p></div>
+ <div class="card"><span class="tag t-p">Experiment</span><h3>Run small, falsifiable steps</h3><p>Each experiment states what you expect to happen. If you can't be surprised, it isn't an experiment.</p></div>
+ <div class="card"><span class="tag t-tc">Learn</span><h3>Reflect and share</h3><p>What actually happened? What did we learn? Write it down where other teams can find it, then go round again.</p></div>
+</div>
+</section>
+
+<section id="principles">
+<h2><span class="n">03 — MEASUREMENT PRINCIPLES</span>Five rules for honest numbers</h2>
+<h3>1. Separate adoption from impact</h3>
+<p>Adoption metrics (active users, acceptance rate, usage frequency) tell you whether a capability is being used. Impact metrics (lead time, change failure rate, developer‑reported friction, customer outcomes) tell you whether it mattered. Track both, label them clearly, and never report the first as if it were the second.</p>
+<h3>2. Pair leading with lagging indicators</h3>
+<p>Lagging indicators — delivery throughput, incident rates — are what you ultimately care about, but they move slowly. Leading indicators — review wait time, share of PRs under a size threshold, weekly friction reports — move within days and let you learn inside one loop. A good scorecard has both.</p>
+<h3>3. Measure teams, not individuals</h3>
+<p>Software is a team sport. Individual productivity metrics are noisy, easy to game and corrosive to trust; the research behind SPACE explicitly cautions against using them for individual performance evaluation.<sup><a href="#fn2" id="r2" aria-label="Footnote 2">2</a></sup> AugenLoop tools aggregate at team level and are designed for the team's own improvement, not for ranking people.</p>
+<h3>4. Every metric gets a guardrail</h3>
+<p>If you push on one number, something else gives. So every primary metric is paired with a counter‑metric that would reveal harm:</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Metric guardrails table"><table><thead><tr><th>If you push on…</th><th>Watch this guardrail</th><th>Because</th></tr></thead><tbody>
+<tr><td>Deployment frequency</td><td>Change failure rate</td><td>Speed without stability just ships incidents faster</td></tr>
+<tr><td>AI suggestion acceptance</td><td>Rework / reverted changes</td><td>Accepted code that gets rewritten isn't saved time</td></tr>
+<tr><td>PR throughput</td><td>Review depth, time‑to‑first‑review</td><td>More PRs can mean rubber‑stamp reviews</td></tr>
+<tr><td>Cycle time</td><td>Developer well‑being / on‑call load</td><td>Faster by burning people out is not faster</td></tr>
+</tbody></table></div>
+<h3>5. Respect Goodhart</h3>
+<p>The popular phrasing of Goodhart's law — "when a measure becomes a target, it ceases to be a good measure"<sup><a href="#fn1" id="r1" aria-label="Footnote 1">1</a></sup> — is the reason AugenLoop separates <em>target conditions</em> (descriptions of how work should flow) from <em>indicators</em> (evidence that it does). Indicators inform the conversation; they never replace it.</p>
+</section>
+
+<section id="frameworks">
+<h2><span class="n">04 — FRAMEWORKS</span>What frameworks are — and what they aren't</h2>
+<p>Frameworks are lenses. They give you vocabulary, a defensible set of dimensions, and some research behind them. They are <em>not</em> a target to hit, a ranking system, or a substitute for looking at your own work. AugenLoop borrows from several:</p>
+<div class="grid">
+ <div class="card"><span class="lbl">DORA</span><h3>Software delivery performance</h3><p>From the DevOps Research and Assessment program and the book <em>Accelerate</em>.<sup><a href="#fn3" id="r3" aria-label="Footnote 3">3</a></sup> Best known for four key metrics: deployment frequency, lead time for changes, change failure rate and time to restore service. <b>Is:</b> a well‑researched view of delivery throughput and stability. <b>Isn't:</b> a measure of developer experience or business value on its own.</p></div>
+ <div class="card"><span class="lbl">SPACE</span><h3>Productivity is multidimensional</h3><p>A 2021 framework<sup><a href="#fn2" aria-label="Footnote 2">2</a></sup> arguing productivity can't be captured by one metric, organized as Satisfaction &amp; well‑being, Performance, Activity, Communication &amp; collaboration, and Efficiency &amp; flow. <b>Is:</b> a checklist for balance. <b>Isn't:</b> a prescribed metric set.</p></div>
+ <div class="card"><span class="lbl">DevEx</span><h3>The developer's lived experience</h3><p>A 2023 framework<sup><a href="#fn4" id="r4" aria-label="Footnote 4">4</a></sup> centered on three dimensions: feedback loops, cognitive load and flow state, measured through both perceptions and workflow data. <b>Is:</b> the clearest lens on friction. <b>Isn't:</b> a delivery‑outcome measure.</p></div>
+ <div class="card"><span class="lbl">DX Core 4</span><h3>A consolidated scorecard</h3><p>Published by the company DX, it consolidates ideas from DORA, SPACE and DevEx into four dimensions: speed, effectiveness, quality and business impact.<sup><a href="#fn5" id="r5" aria-label="Footnote 5">5</a></sup> <b>Is:</b> a pragmatic executive summary. <b>Isn't:</b> neutral — it's one vendor's synthesis.</p></div>
+ <div class="card"><span class="lbl">AI measurement frameworks</span><h3>Emerging, not settled</h3><p>Several vendors and research groups have proposed ways to measure AI in engineering, commonly spanning <em>utilization</em> (is it used?), <em>impact</em> (did outcomes change?) and <em>cost</em> (was it worth it?).<sup><a href="#fn6" id="r6" aria-label="Footnote 6">6</a></sup> <b>Is:</b> a useful reminder to go beyond usage. <b>Isn't:</b> a mature standard — treat claimed AI productivity numbers with care and test them in your own context.</p></div>
+</div>
+</section>
+
+<section id="ladder">
+<h2><span class="n">05 — THE AI‑NATIVE LADDER</span>Five rungs, three layers</h2>
+<p>"AI‑native" is not a binary. AugenLoop describes it as a ladder of five rungs, assessed separately across three layers — because an engineer can be fluent with tools while still early in judgment, or vice versa.</p>
+<div class="ladder">
+ <div class="rung"><b>1 · Curious</b><span>Has tried AI tools; uses them occasionally and inconsistently.</span></div>
+ <div class="rung"><b>2 · Assisted</b><span>Uses AI regularly for well‑understood tasks: completion, explanation, boilerplate.</span></div>
+ <div class="rung"><b>3 · Fluent</b><span>Chooses the right tool and technique for the task; prompts, reviews and iterates deliberately.</span></div>
+ <div class="rung"><b>4 · Building</b><span>Builds AI into workflows and products: agents, evaluations, retrieval, automation.</span></div>
+ <div class="rung"><b>5 · Native</b><span>Designs work and systems assuming AI; teaches others and shapes team practice.</span></div>
+</div>
+<div class="tbl" tabindex="0" role="region" aria-label="AI-native ladder layers table"><table><thead><tr><th>Layer</th><th>What it covers</th><th>Evidence of progress</th></tr></thead><tbody>
+<tr><td><span class="tag t-tc">1</span>Tool fluency</td><td>Using assistants, agents and AI features effectively in daily engineering work</td><td>Consistent use on the right tasks; knows when not to use AI</td></tr>
+<tr><td><span class="tag t-h">2</span>Building AI‑native products</td><td>Designing, shipping and operating features that use models</td><td>Evaluations in CI, cost and latency awareness, safe fallbacks</td></tr>
+<tr><td><span class="tag t-p">3</span>Mindset &amp; judgment</td><td>Critical review, risk awareness, ethics, deciding where AI belongs</td><td>Catches wrong output, explains trade‑offs, protects users and data</td></tr>
+</tbody></table></div>
+<p>The ladder is a coaching tool for teams, never a performance grade. A team's profile — not individuals' scores — tells you where skilling effort will pay off.</p>
+</section>
+
+<section id="lll">
+<h2><span class="n">06 — THE L‑L‑L MODEL</span>How skills actually grow</h2>
+<p>Courses alone don't create capability. AugenLoop organizes skilling into three complementary channels, each feeding the others:</p>
+<div class="grid">
+ <div class="card"><span class="tag t-tc">L1</span><h3>Learning Paths &amp; Certifications</h3><p>Structured, sequenced content mapped to ladder rungs. Gives a shared baseline and a common vocabulary. Necessary, not sufficient.</p></div>
+ <div class="card"><span class="tag t-h">L2</span><h3>Labs &amp; Experiments</h3><p>Hands‑on time on real team problems — the experiments in the loop. This is where knowledge becomes skill, and where you get evidence of impact.</p></div>
+ <div class="card"><span class="tag t-s">L3</span><h3>Learning Communities &amp; Knowledge Sharing</h3><p>Guilds, demos, write‑ups and pairing. They spread what one team learned to many, so the organization improves faster than any single team.</p></div>
+</div>
+</section>
+
+<section id="kata">
+<h2><span class="n">07 — TOYOTA KATA</span>Continuous improvement, adapted for software</h2>
+<p>Toyota Kata, described by Mike Rother,<sup><a href="#fn7" id="r7" aria-label="Footnote 7">7</a></sup> is a practice routine for scientific thinking: understand the direction, grasp the current condition, establish the next target condition, and experiment toward it. Two routines make it work — the <em>Improvement Kata</em> for the learner, and the <em>Coaching Kata</em> for the person helping them.</p>
+<h3>The Improvement Kata pattern</h3>
+<ol class="ik" aria-label="Improvement Kata: four steps">
+<li><b>Understand the direction</b>The challenge: a long-range goal, usually set by leadership.</li>
+<li><b>Grasp the current condition</b>Go and see how the work actually runs today, with measured facts.</li>
+<li><b>Establish the next target condition</b>A dated description of the next step toward the challenge.</li>
+<li><b>Experiment toward it</b>Rapid PDCA cycles, one obstacle and one change at a time.</li>
+</ol>
+<p>In AugenLoop terms, <em>See</em> and <em>Measure</em> are "grasp the current condition", <em>Target</em> is the next target condition, and <em>Experiment</em> and <em>Learn</em> are the PDCA cycles; the challenge sits above the loop and points it. Beginners practice with <em>Starter Kata</em> — small routines repeated until the pattern is habit. Roles: the <b>learner</b> runs the improvement, the <b>coach</b> asks the questions daily, and a <b>second coach</b> occasionally observes to coach the coach.</p>
+<h3>Target condition</h3>
+<p>A target condition describes how a process should operate at a future date — specific enough to verify, near enough to reach in weeks, with no fixed path to get there. The obstacles between here and there are discovered, not assumed.</p>
+<h3>The five coaching questions</h3>
+<div class="card"><ol style="margin:0;padding-left:20px">
+<li>What is the target condition?</li>
+<li>What is the actual condition now?
+<div class="reflect"><b>Reflect on the last step taken</b> (asked here, because you can't know the actual condition until you've seen the result):
+<ul style="margin:6px 0 0;padding-left:18px"><li>What was your last step?</li><li>What did you expect?</li><li>What actually happened?</li><li>What did you learn?</li></ul></div></li>
+<li>What obstacles do you think are preventing you from reaching the target condition? Which one are you addressing now?</li>
+<li>What is your next step (next experiment)? What do you expect?</li>
+<li>When can we go and see what we have learned from taking that step?</li>
+</ol>
+<p class="fn" style="margin:12px 0 0">The coaching card has two sides: the five questions on the front, the reflection block on the back.</p></div>
+<h3>PDCA — one step at a time</h3>
+<p>Each experiment is a small <b>Plan‑Do‑Check‑Act</b> cycle: state the expected result, run the step, compare actual to expected, and adjust. Change one thing per experiment, so you can tell what caused the result. One PDCA cycle is usually hours to a few days — many fit inside a sprint. A feature flag or a small process tweak makes a good step. The point is the habit of predicting, checking and being honest about the gap, and staying on the current obstacle until it's cleared or you learn it isn't the real one.</p>
+</section>
+
+<section id="example">
+<h2><span class="n">08 — A WORKED EXAMPLE</span>Six weeks round the loop</h2>
+<div class="illus">
+<p class="lbl" style="margin-bottom:8px">⚠ Illustrative · fictional team · sample numbers</p>
+<p style="margin-bottom:18px">"Team Kestrel" is invented to show how the method fits together. None of these numbers are client results.</p>
+<div class="week"><h3>Week 1 — See</h3><p>The team maps a typical change. Most licenses are active and AI is used heavily to write code, but PRs wait a long time for first review. Friction notes mention "huge AI‑generated PRs nobody wants to review."</p></div>
+<div class="week"><h3>Week 1 — Measure</h3><p>Baseline (sample): median time‑to‑first‑review 26 h; median PR size 640 lines changed. Guardrails: change failure rate and a weekly 1–5 "review load" pulse.</p></div>
+<div class="week"><h3>Week 2 — Target</h3><p>Target condition by end of week 6: "Most PRs are under 300 lines and get a first review within 8 working hours, without change failure rate rising."</p></div>
+<div class="week"><h3>Weeks 2–3 — Experiment 1 (in 2–3‑day steps)</h3><p>Obstacle: oversized PRs. One change: ask the assistant to split work into stacked PRs. Prediction: median size halves. Steps every 2–3 days, each with a quick go‑and‑see. Result (sample): size drops to ~350 lines, but review time barely moves. Learning: size wasn't the only obstacle — no one owned reviews. Size is "good enough", so the team switches obstacle based on evidence, not impatience.</p></div>
+<div class="week"><h3>Week 4 — Experiment 2a</h3><p>Obstacle: nobody owns first review. One change: a rotating daily "review captain". Prediction: first review under 16 h. Result (sample): ~14 h.</p></div>
+<div class="week"><h3>Week 5 — Experiment 2b</h3><p>Same obstacle, next single change: AI‑drafted PR summaries for the captain. Prediction: first review under 12 h. Result (sample): ~10 h; review‑load pulse improves; change failure rate flat.</p></div>
+<div class="week" style="padding-bottom:0"><h3>Week 6 — Learn</h3><p>Target condition date reached, partly met (review time met; some PRs still over 300 lines). The team grasps the new current condition and sets the next target condition. Flaky tests, noticed along the way, go to the obstacle parking lot rather than becoming a mid-cycle detour. They write a one‑page learning note for the engineering guild (L3) and add a "small‑PR prompting" lab to the learning path (L1/L2).</p></div>
+</div>
+<p>Notice what happened: adoption barely changed, but the team discovered that AI had <em>created</em> the bottleneck — and then used AI deliberately to relieve it. That is the difference between adoption and impact.</p>
+</section>
+
+<section id="anti">
+<h2><span class="n">09 — ANTI‑PATTERNS</span>How this goes wrong</h2>
+<div class="grid two anti">
+ <div class="card"><h3>License‑count victory laps</h3><p>Reporting seats or prompts as success. Adoption is an input, not an outcome.</p></div>
+ <div class="card"><h3>Leaderboards of individuals</h3><p>Ranking engineers by AI usage or lines generated. It destroys trust and invites gaming.</p></div>
+ <div class="card"><h3>Metric without guardrail</h3><p>Optimizing one number until something unmeasured breaks.</p></div>
+ <div class="card"><h3>Framework cosplay</h3><p>Adopting every DORA/SPACE metric at once with no question you're trying to answer.</p></div>
+ <div class="card"><h3>Big‑bang transformations</h3><p>Year‑long programs instead of weekly experiments. You learn once a year instead of once a week.</p></div>
+ <div class="card"><h3>Training without practice</h3><p>Courses with no lab time on real work. Certificates go up; capability doesn't.</p></div>
+ <div class="card"><h3>Vendor numbers as your numbers</h3><p>Quoting someone else's productivity claims instead of measuring your own baseline.</p></div>
+ <div class="card"><h3>Experiments with no prediction</h3><p>"Let's try it and see" can't surprise you, so it can't teach you.</p></div>
+</div>
+</section>
+
+<section id="try">
+<h2><span class="n">10 — TRY IT</span>Put the method to work</h2>
+<p>Each card opens an AugenLoop tool. They're prototypes with sample data; nothing you type leaves your browser.</p>
+<div class="try">
+<h3>Kata path</h3>
+ <a href="current-condition.html"><span class="lbl">See · Measure</span><b>Current Condition Walk</b>Go and see: record a measured current condition and observations, then export an AUGENLOOP-CC code.<br><span class="go">Open tool →</span></a>
+ <a href="target-condition.html"><span class="lbl">Target</span><b>Target Condition Generator</b>Draft a concrete, dated, verifiable target condition.<br><span class="go">Open tool →</span></a>
+ <a href="dot-vote.html"><span class="lbl">Target</span><b>Obstacle Dot-Vote Room</b>List obstacles as a team and pick the one to work on now.<br><span class="go">Open tool →</span></a>
+ <a href="kata-copilot.html"><span class="lbl">Experiment · Learn</span><b>Kata Copilot</b>Walk through the five coaching questions and the reflection block.<br><span class="go">Open tool →</span></a>
+ <a href="kata-board.html"><span class="lbl">Experiment · Learn</span><b>Kata Board</b>Track target condition, obstacles and PDCA experiments on one storyboard.<br><span class="go">Open tool →</span></a>
+<h3>See and measure</h3>
+ <a href="friction-hunter.html"><span class="lbl">See</span><b>Friction Hunter</b>Surface where work waits and what frustrates developers.<br><span class="go">Open tool →</span></a>
+ <a href="adoption-index.html"><span class="lbl">See · Measure</span><b>AI Adoption Index</b>Place your team on the AI‑native ladder across three layers.<br><span class="go">Open tool →</span></a>
+ <a href="metrics-catalog.html"><span class="lbl">Measure</span><b>Metrics Catalog</b>Browse adoption, impact, leading and lagging indicators.<br><span class="go">Open tool →</span></a>
+ <a href="guardrail-auditor.html"><span class="lbl">Measure</span><b>Guardrail Auditor</b>Check every metric has a counter‑metric that would reveal harm.<br><span class="go">Open tool →</span></a>
+ <a href="future-retro.html"><span class="lbl">Target · Learn</span><b>Future Retro</b>Imagine the target reached and work back to the obstacles in the way.<br><span class="go">Open tool →</span></a>
+ <a href="jargon-decoder.html"><span class="lbl">Start here</span><b>DevEx Jargon Decoder</b>Plain-language meanings for DORA, SPACE, DevEx, Kata, PDCA and more.<br><span class="go">Open tool →</span></a>
+</div>
+<p style="margin-top:20px">See all 20 tools in the <a href="../index.html">toolkit menu →</a>.</p>
+</section>
+
+<section id="notes">
+<h2><span class="n">NOTES</span>Footnotes</h2>
+<ol class="fn">
+<li id="fn1">Named after economist Charles Goodhart; the widely quoted generalised wording is usually attributed to anthropologist Marilyn Strathern. <a class="bk" href="#r1" aria-label="Back to reference 1">↩</a></li>
+<li id="fn2">Forsgren, Storey, Maddila, Zimmermann, Houck &amp; Butler, "The SPACE of Developer Productivity," <em>ACM Queue</em>, 2021. <a class="bk" href="#r2" aria-label="Back to reference 2">↩</a></li>
+<li id="fn3">Forsgren, Humble &amp; Kim, <em>Accelerate</em> (IT Revolution, 2018), and the annual DORA <em>State of DevOps</em> reports. DORA's terminology has evolved over time. <a class="bk" href="#r3" aria-label="Back to reference 3">↩</a></li>
+<li id="fn4">Noda, Storey, Forsgren &amp; Greiler, "DevEx: What Actually Drives Productivity," <em>ACM Queue</em>, 2023. <a class="bk" href="#r4" aria-label="Back to reference 4">↩</a></li>
+<li id="fn5">DX Core 4, published by DX (getdx.com). Described here only at the level of its public framing. <a class="bk" href="#r5" aria-label="Back to reference 5">↩</a></li>
+<li id="fn6">This is a general characterization of a fast‑moving area, not a summary of any single framework. <a class="bk" href="#r6" aria-label="Back to reference 6">↩</a></li>
+<li id="fn7">Mike Rother, <em>Toyota Kata</em> (McGraw‑Hill, 2009), and <em>The Toyota Kata Practice Guide</em> (McGraw‑Hill, 2017). Coaching questions and reflection block as commonly published in Rother's Kata materials. <a class="bk" href="#r7" aria-label="Back to reference 7">↩</a></li>
+</ol>
+<p class="fn">The AI‑native ladder, three layers, L‑L‑L model and the loop are AugenLoop's own framing. The worked example is fictional.</p>
+</section>
+</article>
+</div>
+</main>
+
+<footer>
+<p><b>An AugenLoop guide · by Pablín</b></p>
+<p>Nothing leaves your browser.</p>
+</footer>
+
+<script>
+(function(){
+var art=document.getElementById('art');
+var words=(art.innerText||'').trim().split(/\s+/).length;
+document.getElementById('rt').textContent=Math.max(1,Math.round(words/230))+' min read · '+words.toLocaleString()+' words';
+var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+var prog=document.getElementById('prog');
+function onScroll(){
+ var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+ var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)cur=i;});
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+ try{localStorage.setItem('al-method-pos',String(h.scrollTop));}catch(e){}
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+var d=document.getElementById('tocd');
+if(window.matchMedia('(max-width:999px)').matches){d.open=false;links.forEach(function(a){a.addEventListener('click',function(){d.open=false;});});}
+})();
+</script>
+</body>
+</html>

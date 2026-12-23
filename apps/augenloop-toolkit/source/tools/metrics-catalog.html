@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevProd Metrics Catalog · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--t:#A84928;--t2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;margin:0}em{font-family:Fraunces,serif;font-style:italic;color:var(--t)}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 10px}.logo{font-family:Fraunces,serif;font-weight:600;font-size:20px;display:inline-flex;align-items:center}
+.eye{display:inline-block;width:.74em;height:.56em;margin:0 .03em;border:.08em solid var(--text);border-radius:50%;background:#fff;position:relative;overflow:hidden}
+.eye i{position:absolute;width:.3em;height:.3em;border-radius:50%;background:#4a2e20;left:50%;top:50%;transform:translate(-50%,-50%)}
+header h1{font-size:clamp(28px,6vw,44px);margin-top:14px}header p{color:var(--muted);margin:6px 0 0;max-width:720px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;border:1px solid var(--line);background:var(--alt);margin:2px 4px 2px 0;white-space:nowrap}
+.fw-DORA{background:#F7DDD2;border-color:#ECBBA6}.fw-SPACE{background:#E3ECE3;border-color:#BFD1C1}.fw-DevEx{background:#F5E6C9;border-color:#E3C68D}.fw-DXCore4{background:#EBDDE6;border-color:#D2B6C8}.fw-AIMeasurementFramework{background:#DCE4EE;border-color:#B6C5D8}.fw-Generalpractice{background:#fff;color:var(--muted)}
+.lead{color:var(--sage);border-color:var(--sage);background:#fff}.lag{color:var(--plum);border-color:var(--plum);background:#fff}
+.layout>*{min-width:0}.layout{display:grid;gap:16px;grid-template-columns:1fr;padding-bottom:30px}
+@media(max-width:979px){aside.basket{order:-1}.layout>aside.side:first-child{max-height:260px;overflow:auto}}
+@media(min-width:980px){.layout{grid-template-columns:260px 1fr 300px}.side{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+.side{padding:16px}.side h3{font-size:16px;margin:12px 0 6px}.side h3:first-child{margin-top:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:2px 0;cursor:pointer}.chk span.n{margin-left:auto;color:var(--muted);font-family:'DM Sans',system-ui,sans-serif;font-size:12px}
+input[type=search],select{width:100%;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;color:var(--text)}
+button{font:inherit;cursor:pointer}.btn{border:1.5px solid var(--t);background:var(--t);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--t)}.btn.sm{padding:5px 12px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.toolbar input{flex:1 1 220px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}.seg button{border:0;background:none;padding:8px 14px}.seg button[aria-pressed=true]{background:var(--text);color:#fff}
+.count{color:var(--muted)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.m{padding:16px 16px 12px;display:flex;flex-direction:column;gap:6px}.m h3{font-size:18px;line-height:1.2}
+.m p{margin:0;font-size:13.5px;color:var(--muted)}.m dl{margin:4px 0 0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.m dt{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted);padding-top:2px}.m dd{margin:0}
+.m details{font-size:13px}.m summary{cursor:pointer;color:var(--t);font-weight:600}
+.m .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.in{background:var(--sage)!important;border-color:var(--sage)!important;color:#fff!important}
+.risk-High{color:var(--t);font-weight:700}.risk-Medium{color:#885E1D;font-weight:700}.risk-Low{color:var(--sage);font-weight:700}
+.tbl{overflow:auto;padding:0}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted);background:var(--alt);position:sticky;top:0;cursor:pointer;white-space:nowrap}
+.basket{padding:16px}.basket ol{padding-left:18px;margin:8px 0;font-size:14px}.basket li{margin:4px 0}.basket li>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.basket li button{border:0;background:none;color:var(--muted);margin-left:auto}
+.bal{display:flex;gap:6px;margin:6px 0}.bal div{flex:1;background:var(--alt);border-radius:12px;padding:6px;text-align:center}.bal b{display:block;font-family:Fraunces,serif;font-size:20px}
+.pill.misuse{background:#FBF0DA;border-color:var(--honey);color:#2A211C}
+.chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}.chips .pill{white-space:normal}
+.why{font-size:12.5px;color:var(--muted);background:var(--alt);border-radius:14px;padding:8px 10px;margin-top:8px}
+.note{font-size:12.5px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1 1 200px;background:var(--alt);border-radius:14px;padding:8px 12px;font-size:13.5px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--t);color:#fff;font:600 12px 'DM Sans',system-ui,sans-serif;margin-right:6px}
+.side>details>summary{font-family:Fraunces,serif;font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.side>details>summary::after{content:"＋";color:var(--t)}.side>details[open]>summary::after{content:"－"}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn{min-height:40px}.chk{min-height:32px}
+.brief{position:fixed;inset:0;background:rgba(42,33,28,.35);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.brief.open{display:flex}
+.brief .card{width:min(640px,100%);max-height:88vh;overflow:auto;padding:20px;border-radius:22px 22px 0 0}
+@media(min-width:700px){.brief{align-items:center}.brief .card{border-radius:22px}}
+.brief li{margin:8px 0}.brief .pair{font-size:12.5px;color:var(--muted)}
+@media(max-width:979px){.layout>aside.side:first-child{max-height:none}}
+@media(prefers-reduced-motion:no-preference){.m{transition:transform .2s,box-shadow .2s}.m:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(42,33,28,.1)}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="wrap">
+<header class="open">
+ <h1>DevProd Metrics <em>Catalog</em></h1>
+ <p class="say">Choose a few measures that keep each other honest.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">A searchable list of <b id="total"></b> ways to measure how well engineering teams deliver, drawn from the best-known public frameworks (DORA, SPACE, DevEx, DX Core 4 and the DX AI Measurement Framework). Pick what you need to prove and get a balanced starter set: every speed metric comes paired with a quality guardrail and the developers' own voice.</p><ol class="steps"><li>Pick your goal → get 7 balanced metrics.</li><li>Open the <b>Exec brief</b>: why each one, what it can be gamed by.</li><li>Copy it to your leadership doc, or export CSV.</li></ol></details>
+</header>
+<div class="layout">
+ <aside class="card side" aria-label="Filters"><h2 class="sr-only">Filters</h2><details id="fdet"><summary>Filter the catalog</summary>
+  <h3 style="margin-top:12px">Framework</h3><div id="f-fw"></div>
+  <h3>Signal type</h3><div id="f-ll"></div>
+  <h3>Category</h3><div id="f-cat"></div>
+  <h3>Gaming risk</h3><div id="f-g"></div>
+  <h3>Adoption</h3><div id="f-a"></div>
+  <h3>Misuse risk</h3><div id="f-ind"></div>
+  <p><button class="btn ghost sm" id="clear">Clear filters</button></p>
+  <p class="note">Framework tags show where a metric is named or given as an example by that framework. "General practice" = widely used, not formally part of the five frameworks.</p>
+ </details></aside>
+ <main>
+  <div class="toolbar">
+   <input type="search" id="q" placeholder="Search metrics, practices, data sources…" aria-label="Search">
+   <div class="seg" role="group" aria-label="View"><button id="vCards" aria-pressed="true">Cards</button><button id="vTable" aria-pressed="false">Table</button></div>
+   <span class="count mono" id="count" aria-live="polite"></span>
+  </div>
+  <h2 class="sr-only">Metrics</h2>
+  <div id="out"></div>
+ </main>
+ <aside class="card basket side" aria-label="Starter set basket">
+  <h3>Build my <em>starter set</em></h3>
+  <label class="note" for="goal">Pick a goal</label>
+  <select id="goal"><option value="">What must you prove this quarter?</option><option value="S">Ship faster (speed &amp; flow)</option><option value="Q">Improve quality &amp; stability</option><option value="X">Better developer experience</option><option value="B">Prove business impact</option><option value="A">Measure AI adoption &amp; ROI</option><option value="*">Balanced baseline (Core 4 style)</option></select>
+  <p><button class="btn sm" id="rec">Recommend 7 metrics</button> <button class="btn sm ghost" id="briefBtn" disabled>Exec brief</button></p>
+  <div id="why"></div>
+  <div class="bal"><div><b id="nLead">0</b><span class="mono">leading</span></div><div><b id="nLag">0</b><span class="mono">lagging</span></div><div><b id="nRisk">0</b><span class="mono">high-gaming</span></div></div>
+  <ol id="bl"></ol>
+  <p id="bEmpty" class="note"><b>No metrics yet.</b> Fastest path: pick a goal above — we'll pre-fill a balanced set you can edit. Or tap “+ Basket” on any card.</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="csv">Export CSV</button><button class="btn sm ghost" id="md">Export Markdown</button><button class="btn sm ghost" id="clr">Empty</button></div>
+  <p class="note">Tip: aim for 6-8 metrics, mixing leading signals you can act on weekly with lagging outcomes, and pair any high-gaming metric with a counter-metric. Measure teams, never individuals.</p>
+ </aside>
+</div>
+</div>
+<div class="brief" id="brief" role="dialog" aria-modal="true" aria-labelledby="brh"><div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="brh" style="font-size:22px">Exec <em>brief</em></h2><button class="btn sm ghost" id="brClose">Close</button></div>
+ <div id="brBody"></div>
+ <p style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="brCopy">Copy as text</button></p><p class="note" id="brMsg" role="status"></p>
+</div></div>
+<footer>An AugenLoop Lab prototype · by Pablín<br>Prototype — sample data, no data leaves your browser. Definitions are summaries of public framework material (DORA, SPACE, DevEx, DX Core 4, DX AI Measurement Framework); adoption/impact ratings are editorial sample estimates.</footer>
+<script>
+// [name, frameworks, category, definition, calculation, Leading/Lagging, adoption, impact, practices, source, gaming, goals]
+// goals: S=speed Q=quality X=devex B=business A=ai
+const RAW=[
+["Deployment Frequency",["DORA","DX Core 4"],"Delivery","How often a team successfully deploys to production. DORA software delivery throughput key; in DX Core 4 under Speed.","Count of successful production deployments ÷ time period (per service or team). Report median per week.","Lagging","High","High","Trunk-based development; CI/CD; small batches; feature flags","CI/CD pipeline, deployment tool logs","Medium — split deploys into trivial ones","SQ"],
+["Lead Time for Changes",["DORA","DX Core 4"],"Delivery","Time from code committed to running in production. DORA throughput key; DX Core 4 Speed.","Median(deploy timestamp − first commit timestamp) across changes in period.","Lagging","High","High","Small PRs; automated testing; continuous delivery","VCS + CI/CD events","Medium — commit late, squash history","S"],
+["Change Failure Rate",["DORA","DX Core 4"],"Quality","Share of deployments that cause a failure in production needing remediation (hotfix, rollback, patch). DORA stability key; DX Core 4 Quality.","Failed deployments ÷ total deployments × 100.","Lagging","High","High","Automated testing; progressive delivery; code review","Incident tracker linked to deploys","High — under-report incidents, reclassify failures","Q"],
+["Failed Deployment Recovery Time",["DORA","DX Core 4"],"Quality","Time to restore service after a deployment causes failure (DORA renamed from MTTR / time to restore in 2023).","Median(time restored − time failure detected) for deployment-caused failures.","Lagging","High","High","Rollbacks; feature flags; observability; on-call runbooks","Incident management tool, monitoring","Medium — close incidents early","Q"],
+["Deployment Rework Rate",["DORA"],"Quality","Share of deployments that were unplanned, made to fix a user-facing bug (added as a fifth DORA metric in the 2024 report).","Unplanned remediation deployments ÷ total deployments × 100.","Lagging","Medium","Medium","Root-cause analysis; testing; small batches","Deploy logs tagged by intent","Medium — mislabel fixes as planned","Q"],
+["Reliability (Operational Performance)",["DORA"],"Operations","DORA's fifth measure: degree to which a team meets its reliability targets (availability, latency, performance) — typically SLO attainment.","% of SLOs met in period, or error-budget remaining.","Lagging","Medium","High","SRE; SLOs and error budgets; observability","Monitoring/observability platform","Medium — set loose SLOs","Q"],
+["Diffs (PRs) per Engineer",["DX Core 4","SPACE"],"Delivery","Merged pull requests/diffs per engineer — DX Core 4 key Speed metric (measured at team/org level, never individual). SPACE Activity example.","Merged PRs in period ÷ number of engineers (team aggregate).","Lagging","Medium","Medium","Small PRs; trunk-based development","VCS (GitHub/GitLab)","High — split PRs artificially","SA"],
+["Perceived Rate of Delivery",["DX Core 4"],"Delivery","Developers' self-reported view of how quickly their team ships. Core 4 Speed secondary metric.","Survey item (e.g. 1-5) aggregated as % favorable.","Leading","Medium","Medium","Developer surveys; retros","Developer experience survey","Low — anonymous aggregates","SX"],
+["Developer Experience Index (DXI)",["DX Core 4","DevEx"],"Experience","DX's composite index of key DevEx drivers; Core 4 key Effectiveness metric.","Weighted composite of ~14 survey drivers (DX proprietary). Alternative: your own composite of DevEx items.","Leading","Medium","High","Platform engineering; DevEx surveys; friction removal","DX platform / survey tool","Low","XB"],
+["Time to 10th PR",["DX Core 4"],"Onboarding","Days for a new hire to merge their 10th PR — Core 4 Effectiveness onboarding metric.","Median(date of 10th merged PR − start date) for cohort.","Leading","Medium","Medium","Onboarding buddy; golden paths; docs","HRIS start date + VCS","Medium — trivial starter PRs","X"],
+["Ease of Delivery",["DX Core 4"],"Experience","Perceived ease of delivering software. Core 4 Effectiveness secondary metric.","Survey item aggregated as % favorable.","Leading","Medium","Medium","Platform engineering; CI/CD improvements","Developer survey","Low","XS"],
+["Regretted Attrition",["DX Core 4"],"People","Rate of losing engineers you wanted to keep. Core 4 Effectiveness secondary.","Regretted departures ÷ avg headcount × 100 (annualized).","Lagging","Medium","High","Career growth; manager 1:1s; DevEx investment","HRIS","Low","XB"],
+["Perceived Software Quality",["DX Core 4"],"Quality","Developers' view of the quality of the code and systems they work with. Core 4 Quality secondary.","Survey item aggregated as % favorable.","Leading","Medium","Medium","Code review; refactoring time; tech-debt budget","Developer survey","Low","Q"],
+["Operational Health & Security Metrics",["DX Core 4"],"Operations","Core 4 Quality secondary: org-specific operational and security health indicators (incidents, vulnerabilities, SLOs).","Composite or set of tracked indicators vs targets.","Lagging","Medium","High","SRE; DevSecOps","Monitoring, security scanners","Medium","Q"],
+["% Time on New Capabilities",["DX Core 4"],"Business","Share of engineering time spent building new features vs maintenance/KTLO. Core 4 key Impact metric.","Survey estimate or allocation tagging: new-capability time ÷ total time.","Lagging","Medium","High","Investment allocation; tech-debt management","Survey, Jira allocation","Medium — relabel work","B"],
+["Initiative Progress & ROI",["DX Core 4"],"Business","Progress and returns on strategic engineering initiatives. Core 4 Impact secondary.","Milestones achieved vs plan; benefit ÷ cost per initiative.","Lagging","Low","High","OKRs; portfolio management","Roadmap/portfolio tools, finance","Medium","B"],
+["Revenue per Engineer",["DX Core 4"],"Business","Company revenue divided by engineering headcount. Core 4 Impact secondary.","Annual revenue ÷ engineering FTEs.","Lagging","Medium","Medium","Value-stream management","Finance + HRIS","Low","B"],
+["R&D as % of Revenue",["DX Core 4"],"Business","Engineering/R&D spend relative to revenue. Core 4 Impact secondary.","R&D spend ÷ revenue × 100.","Lagging","Medium","Medium","Capitalization tracking; portfolio management","Finance","Low","B"],
+["Developer Satisfaction",["SPACE"],"Experience","How fulfilled developers feel with their work, team, tools and culture (SPACE: Satisfaction & well-being).","Survey (e.g. eNPS or 1-5 satisfaction) aggregated.","Leading","High","High","Retros; DevEx surveys; manager 1:1s","Developer survey","Low","X"],
+["Burnout / Well-being Index",["SPACE"],"People","Signals of exhaustion and sustainable pace (SPACE: Satisfaction & well-being).","Validated survey items (e.g. exhaustion frequency) % unfavorable; after-hours commit share as proxy.","Leading","Medium","High","Sustainable pace; WIP limits; on-call hygiene","Survey, VCS timestamps","Low","X"],
+["Code Review Turnaround Time",["SPACE","DevEx"],"Flow","Time from PR ready-for-review to first review (SPACE Communication & collaboration; DevEx feedback-loop example).","Median(first review time − review requested time).","Leading","High","High","Review SLAs; small PRs; CODEOWNERS","VCS","Medium — rubber-stamp reviews","SX"],
+["PR Cycle Time",["General practice"],"Flow","Time from PR opened to merged.","Median(merged_at − opened_at) for merged PRs.","Leading","High","High","Small PRs; review SLAs; automation","VCS","Medium — open PRs late","S"],
+["PR Size",["General practice"],"Flow","Lines changed per PR; smaller PRs correlate with faster, safer reviews.","Median(additions + deletions) per merged PR.","Leading","High","Medium","Small batches; stacked PRs; feature flags","VCS","Medium","SQ"],
+["Build / CI Time",["DevEx","SPACE"],"Feedback loops","Duration of CI pipeline runs — a core DevEx feedback loop; SPACE Efficiency & flow example.","p50/p90 CI pipeline duration on main and PR branches.","Leading","High","High","Build caching; test parallelization; platform engineering","CI system","Low","SX"],
+["Local Build / Test Feedback Time",["DevEx"],"Feedback loops","Time a developer waits for local builds/tests (DevEx feedback loops).","p50 duration from build tool telemetry, or survey.","Leading","Medium","Medium","Incremental builds; dev containers","Build tool telemetry","Low","X"],
+["Flaky Test Rate",["General practice"],"Quality","Share of tests that pass and fail without code change.","Tests with nondeterministic results ÷ total tests run (window).","Leading","Medium","Medium","Test quarantine; test ownership","CI test reports","Medium — delete tests","QX"],
+["Cognitive Load (perceived)",["DevEx"],"Experience","Mental effort required to do work — codebase complexity, unclear docs, tooling (DevEx dimension).","Survey items (e.g. ease of understanding code) % favorable.","Leading","Medium","High","Docs; team topologies; platform golden paths","Developer survey","Low","X"],
+["Flow State / Deep Work Time",["DevEx","SPACE"],"Flow","Ability to get uninterrupted focus time (DevEx flow state; SPACE Efficiency & flow).","Survey of focus-time sufficiency; or calendar: hours/week in ≥2h meeting-free blocks.","Leading","Medium","High","Meeting-free days; async communication","Survey, calendar data","Low","X"],
+["Meeting Load",["General practice"],"Flow","Hours per week developers spend in meetings.","Sum of meeting hours ÷ engineers ÷ weeks.","Leading","Medium","Medium","Async-first; meeting hygiene","Calendar","Low","X"],
+["Interruptions / Context Switches",["DevEx","SPACE"],"Flow","Frequency of interruptions that break focus (SPACE Efficiency & flow; DevEx flow).","Survey or count of unplanned work items / pages per week.","Leading","Low","Medium","Interrupt rotation; WIP limits","Survey, ticket tracker","Low","X"],
+["Documentation Quality (perceived)",["DevEx"],"Experience","Ease of finding accurate docs — DevEx cognitive-load driver.","Survey item % favorable.","Leading","Medium","Medium","Docs-as-code; ownership","Developer survey","Low","X"],
+["Onboarding Time (Time to First Commit)",["General practice"],"Onboarding","Days until a new hire merges their first change.","Median(first merged PR date − start date).","Leading","Medium","Medium","Dev environment automation; buddies","HRIS + VCS","Medium","X"],
+["Work in Progress (WIP)",["General practice"],"Flow","Number of items in progress concurrently per team (Lean/Kanban).","Average count of in-progress items per day ÷ team size.","Leading","Medium","Medium","WIP limits; Kanban; swarming","Issue tracker","Medium","S"],
+["Flow Efficiency",["General practice"],"Flow","Share of elapsed time work is actively worked vs waiting (Lean / Flow Framework).","Active time ÷ total cycle time × 100.","Leading","Low","High","Value stream mapping; reduce handoffs","Issue tracker status history","Medium","S"],
+["Cycle Time (Issue)",["General practice"],"Flow","Time from work started to done for an issue/story.","Median(done − in progress) per item type.","Lagging","High","High","Kanban; slicing stories","Issue tracker","Medium — split/close early","S"],
+["Throughput (Items Completed)",["SPACE"],"Delivery","Completed work items per period (SPACE Activity / Performance examples).","Count of items moved to Done per week (team).","Lagging","High","Medium","Kanban; flow metrics","Issue tracker","High — slice tickets thinner","S"],
+["Sprint Predictability (Say/Do)",["General practice"],"Planning","Share of committed work actually delivered in an iteration.","Completed committed points ÷ committed points × 100.","Lagging","High","Low","Scrum; capacity planning","Issue tracker","High — sandbag commitments","B"],
+["Unplanned Work Ratio",["General practice"],"Planning","Share of effort spent on unplanned work (bugs, incidents, interrupts).","Unplanned items (or time) ÷ total completed × 100.","Leading","Medium","Medium","Incident reduction; tech-debt budget","Issue tracker labels","Medium","QX"],
+["Escaped Defects",["General practice"],"Quality","Bugs found in production rather than before release.","Count of production bugs per period (or per 1k deploys).","Lagging","High","High","Shift-left testing; code review","Bug tracker","High — reclassify bugs","Q"],
+["Defect Density",["General practice"],"Quality","Defects relative to code size or change volume.","Defects ÷ KLOC (or per change).","Lagging","Medium","Low","Testing; static analysis","Bug tracker + VCS","Medium","Q"],
+["Mean Time to Detect (MTTD)",["General practice"],"Operations","Time from failure start to detection.","Median(detected_at − started_at) across incidents.","Leading","Medium","High","Observability; alerting; SLOs","Incident tool, monitoring","Medium","Q"],
+["Incident Count by Severity",["General practice"],"Operations","Production incidents per period, segmented by severity.","Count of incidents per severity per month.","Lagging","High","Medium","SRE; postmortems","Incident management tool","High — downgrade severities","Q"],
+["Postmortem Action Completion",["General practice"],"Operations","Share of postmortem actions closed on time — learning-loop health.","Closed-on-time action items ÷ total × 100.","Leading","Low","Medium","Blameless postmortems; Toyota Kata-style improvement","Issue tracker","Medium","Q"],
+["Code Coverage",["General practice"],"Quality","Share of code executed by automated tests.","Covered lines (or branches) ÷ total × 100.","Leading","High","Low","TDD; testing strategy","CI coverage reports","High — assertion-free tests","Q"],
+["Technical Debt Ratio",["General practice"],"Quality","Estimated remediation effort relative to development effort.","Remediation cost ÷ development cost (static analysis), or % time on debt.","Leading","Medium","Medium","Refactoring budget; architecture review","Static analysis (e.g. Sonar)","Medium","QB"],
+["Vulnerability Remediation Time",["General practice"],"Security","Time to fix known security vulnerabilities by severity.","Median(fixed_at − detected_at) by severity; % within SLA.","Lagging","Medium","High","DevSecOps; dependency automation","Security scanners (SCA/SAST)","Medium","Q"],
+["Dependency Freshness",["General practice"],"Security","How current third-party dependencies are.","Avg libyears behind latest, or % deps within N versions.","Leading","Low","Medium","Automated dependency updates","SCA tool, package manifests","Low","Q"],
+["Collaboration Network / Knowledge Spread",["SPACE"],"Collaboration","Breadth of who reviews and contributes across a codebase (SPACE Communication & collaboration).","Distinct reviewers per repo; bus factor (min authors covering 50% of code).","Leading","Low","Medium","Pairing; rotating reviews; inner source","VCS","Low","XQ"],
+["Customer Satisfaction (CSAT/NPS) for Features",["SPACE"],"Business","Customer-perceived value of shipped work (SPACE Performance outcome example).","CSAT/NPS by feature or release.","Lagging","Medium","High","Product discovery; feedback loops","Product analytics, surveys","Low","B"],
+["Feature Adoption Rate",["General practice"],"Business","Share of target users who use a shipped feature.","Active users of feature ÷ eligible users × 100 (in window).","Lagging","Medium","High","Experimentation; outcome-based roadmaps","Product analytics","Medium","B"],
+["Experiment Velocity",["General practice"],"Business","Number of A/B experiments concluded per period.","Concluded experiments per month (team/org).","Leading","Low","Medium","Feature flags; experimentation platform","Experimentation platform","Medium","BS"],
+["AI Tool Weekly Active Users",["AI Measurement Framework"],"AI","Share of developers using AI coding tools weekly (DX AI Measurement Framework: Utilization).","Developers with ≥1 AI tool use in week ÷ total developers × 100 (also DAU).","Leading","High","Medium","AI enablement; training; champions","AI tool admin telemetry","Low — but usage ≠ value","A"],
+["% PRs AI-Assisted",["AI Measurement Framework"],"AI","Share of pull requests created with AI assistance (Utilization).","AI-assisted PRs ÷ total PRs × 100 (tagging or telemetry).","Leading","Medium","Medium","AI pairing practices; PR templates","VCS labels + AI telemetry","Medium — self-tagging","A"],
+["% Committed Code AI-Generated",["AI Measurement Framework"],"AI","Share of committed code originating from AI suggestions (Utilization).","AI-authored lines committed ÷ total lines committed.","Leading","Medium","Low","Code review standards for AI code","AI tool telemetry","High — accept-then-rewrite","A"],
+["Tasks Assigned to Agents",["AI Measurement Framework"],"AI","Volume of work delegated to autonomous coding agents (Utilization).","Agent-run tasks/PRs per period; % merged.","Leading","Low","Medium","Agent workflows; task specs","Agent platform logs, VCS","Medium","A"],
+["AI-Driven Time Savings",["AI Measurement Framework"],"AI","Self-reported hours saved per developer per week with AI (Impact).","Survey estimate, median hours/week/dev.","Lagging","Medium","High","Prompt libraries; use-case sharing","Developer survey","Medium — optimism bias","AB"],
+["Developer Satisfaction with AI Tools",["AI Measurement Framework"],"AI","CSAT for AI tooling (Impact).","Survey item % favorable or CSAT score.","Leading","Medium","Medium","Tool selection; enablement","Developer survey","Low","AX"],
+["AI Spend per Developer",["AI Measurement Framework"],"AI","Total AI tooling/licensing/usage cost per developer (Cost).","AI spend in period ÷ developers.","Lagging","Medium","Medium","License management; FinOps","Finance, vendor billing","Low","AB"],
+["AI Net Time Gain / ROI",["AI Measurement Framework"],"AI","Value of time saved vs cost of AI tools (Cost / ROI).","(Hours saved × loaded hourly cost − AI spend) ÷ AI spend.","Lagging","Low","High","Value tracking; use-case prioritization","Survey + finance","Medium","AB"],
+["AI Suggestion Acceptance Rate",["General practice"],"AI","Share of AI code completions accepted (tool vendor metric; weak value proxy).","Accepted suggestions ÷ shown suggestions × 100.","Leading","High","Low","Tool tuning; enablement","AI tool telemetry","High — accept then delete","A"],
+["Change Failure Rate on AI-Assisted Changes",["General practice"],"AI","Quality guardrail comparing failures for AI-assisted vs other changes (AIMF recommends tracking Core 4 quality alongside AI).","CFR computed separately for AI-tagged deploys/PRs.","Lagging","Low","High","AI code review; testing gates","Deploy + incident + AI tags","Medium","AQ"],
+["Environment Provisioning Time",["General practice"],"Feedback loops","Time to get a working dev/test environment.","Median request-to-ready time.","Leading","Low","Medium","Platform engineering; IaC; ephemeral envs","Platform/IaC logs","Low","XS"],
+["Release Rollback Rate",["General practice"],"Quality","Share of releases rolled back.","Rollbacks ÷ releases × 100.","Lagging","Medium","Medium","Canary releases; feature flags","Deploy tool","Medium — fix-forward hiding","Q"]
+];
+
+const GOALN={S:"Ship faster",Q:"Quality & stability",X:"Developer experience",B:"Business impact",A:"AI adoption & ROI","*":"Balanced baseline"};
+const M=RAW.map((r,i)=>({id:i,name:r[0],fw:r[1],cat:r[2],def:r[3],calc:r[4],ll:r[5],ad:r[6],im:r[7],pr:r[8],src:r[9],gm:r[10],gr:/^(High|Alto)/.test(r[10])?"High":/^(Medium|Medio)/.test(r[10])?"Medium":"Low",goals:r[11]}));
+// Metrics that turn harmful when reported per person (activity counts, estimates, per-dev AI usage)
+const IND=new Set(["Diffs (PRs) per Engineer","Code Review Turnaround Time","PR Cycle Time","PR Size","Cycle Time (Issue)","Throughput (Items Completed)","Sprint Predictability (Say/Do)","Escaped Defects","Defect Density","Code Coverage","% PRs AI-Assisted","% Committed Code AI-Generated","Tasks Assigned to Agents","AI Suggestion Acceptance Rate","AI-Driven Time Savings","Flow State / Deep Work Time"]);
+M.forEach(m=>{m.ind=IND.has(m.name)?"Misuse if individualized":"Team-level safe"});
+// Quality guardrails that must accompany speed in any non-quality goal
+const GUARD=["Change Failure Rate","Deployment Rework Rate"],GUARD_AI="Change Failure Rate on AI-Assisted Changes";
+const st={q:"",f:{fw:new Set(),ll:new Set(),cat:new Set(),gr:new Set(),ad:new Set(),ind:new Set()},view:"cards",sort:"name",dir:1,basket:[]};
+const LS="augenloop.metricsCatalog.v1";
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s){st.basket=(s.basket||[]).filter(id=>M[id]);st.view=s.view||"cards";st.goal=s.goal||""}}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify({basket:st.basket,view:st.view,goal:document.getElementById('goal').value}))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls=f=>"fw-"+f.replace(/\s/g,"");
+const $=id=>document.getElementById(id);
+function facet(key,el,getter){const vals={};M.forEach(m=>[].concat(getter(m)).forEach(v=>vals[v]=(vals[v]||0)+1));
+ $(el).innerHTML=Object.keys(vals).sort().map(v=>`<label class="chk"><input type="checkbox" data-k="${key}" value="${esc(v)}"> ${esc(v)}<span class="n">${vals[v]}</span></label>`).join("")}
+facet("fw","f-fw",m=>m.fw);facet("ll","f-ll",m=>m.ll);facet("cat","f-cat",m=>m.cat);facet("gr","f-g",m=>m.gr);facet("ad","f-a",m=>m.ad);facet("ind","f-ind",m=>m.ind);
+document.querySelectorAll('aside input[type=checkbox]').forEach(c=>c.onchange=()=>{const s=st.f[c.dataset.k];c.checked?s.add(c.value):s.delete(c.value);render()});
+function match(m){const q=st.q.toLowerCase();if(q&&![m.name,m.def,m.pr,m.src,m.cat,m.fw.join(" ")].join(" ").toLowerCase().includes(q))return false;
+ for(const k in st.f){const s=st.f[k];if(!s.size)continue;const v=k==="fw"?m.fw:[m[k]];if(!v.some(x=>s.has(x)))return false}return true}
+const rank={High:3,Medium:2,Low:1};
+function render(){let list=M.filter(match);
+ const k=st.sort;list.sort((a,b)=>{let x=a[k],y=b[k];if(k==="fw"){x=a.fw[0];y=b.fw[0]}if(rank[x])return(rank[x]-rank[y])*st.dir;return String(x).localeCompare(String(y))*st.dir});
+ $('count').textContent=list.length+" of "+M.length+" metrics";
+ $('vCards').setAttribute('aria-pressed',st.view==="cards");$('vTable').setAttribute('aria-pressed',st.view==="table");
+ if(!list.length){const nf=Object.values(st.f).reduce((a,s)=>a+s.size,0);$('out').innerHTML=`<div class="card empty"><h3 style="font-size:18px">No metrics match${st.q?` “${esc(st.q)}”`:""}</h3><p>${nf?nf+" filter(s) active. ":""}Try a broader word like <i>review</i>, <i>AI</i> or <i>incident</i>.</p><button class="btn sm" id="emptyClear">Clear search &amp; filters</button></div>`;$('emptyClear').onclick=()=>$('clear').click();return}
+ const inB=id=>st.basket.includes(id);
+ const add=m=>`<button class="btn sm ghost ${inB(m.id)?"in":""}" data-add="${m.id}" aria-pressed="${inB(m.id)}">${inB(m.id)?"✓ In basket":"+ Basket"}</button>`;
+ if(st.view==="cards"){$('out').innerHTML='<div class="grid">'+list.map(m=>`<article class="card m"><div>${m.fw.map(f=>`<span class="pill ${cls(f)}">${esc(f)}</span>`).join("")}</div>
+ <h3>${esc(m.name)}</h3><div><span class="pill ${m.ll==="Leading"?"lead":"lag"}">${m.ll}</span><span class="pill">${esc(m.cat)}</span>${m.ind[0]==="M"?'<span class="pill misuse" title="Fine as a team signal; harmful when used to rate or rank individuals">⚠ Misuse if individualized</span>':""}</div><p>${esc(m.def)}</p>
+ <dl><dt>ADOPTION</dt><dd>${m.ad}</dd><dt>IMPACT</dt><dd>${m.im}</dd><dt>GAMING</dt><dd><span class="risk-${m.gr}">${esc(m.gm)}</span></dd></dl>
+ <details><summary>How to calculate &amp; more</summary><dl><dt>CALC</dt><dd>${esc(m.calc)}</dd><dt>SOURCE</dt><dd>${esc(m.src)}</dd><dt>PRACTICES</dt><dd>${esc(m.pr)}</dd></dl></details>
+ <div class="foot"><span class="mono" style="color:var(--muted)">#${m.id+1}</span>${add(m)}</div></article>`).join("")+'</div>'}
+ else{const cols=[["name","Metric"],["fw","Framework"],["ll","Type"],["cat","Category"],["ad","Adoption"],["im","Impact"],["gr","Gaming"],["src","Data source"],["calc","Calculation"]];
+ $('out').innerHTML='<div class="card tbl"><table><thead><tr>'+cols.map(c=>`<th data-s="${c[0]}" scope="col">${c[1]}${st.sort===c[0]?(st.dir>0?" ▲":" ▼"):""}</th>`).join("")+'<th></th></tr></thead><tbody>'+
+ list.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.ind[0]==="M"?'<br><span class="pill misuse">⚠ Misuse if individualized</span>':""}</td><td>${m.fw.map(f=>`<span class="pill ${cls(f)}">${esc(f)}</span>`).join("")}</td><td><span class="pill ${m.ll==="Leading"?"lead":"lag"}">${m.ll}</span></td><td>${esc(m.cat)}</td><td>${m.ad}</td><td>${m.im}</td><td class="risk-${m.gr}">${m.gr}</td><td>${esc(m.src)}</td><td style="min-width:220px">${esc(m.calc)}</td><td>${add(m)}</td></tr>`).join("")+'</tbody></table></div>';
+ document.querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{const s=th.dataset.s;st.dir=st.sort===s?-st.dir:1;st.sort=s;render()})}
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>toggle(+b.dataset.add));}
+function toggle(id){const i=st.basket.indexOf(id),was=document.activeElement,out=was&&was.dataset.rm;i<0?st.basket.push(id):st.basket.splice(i,1);renderB();render();save();
+ const rest=document.querySelectorAll('#bl [data-rm]'),next=out?rest[Math.min(i,rest.length-1)]:document.querySelector(`[data-add="${id}"]`);if(next)next.focus({preventScroll:true})}
+function renderB(){const b=st.basket.map(i=>M[i]);$('bl').innerHTML=b.map(m=>`<li><div>${esc(m.name)} <span class="pill ${m.ll==="Leading"?"lead":"lag"}">${m.ll}</span><button aria-label="Remove ${esc(m.name)}" data-rm="${m.id}">✕</button></div></li>`).join("");
+ $('bEmpty').style.display=b.length?"none":"block";$('nLead').textContent=b.filter(m=>m.ll==="Leading").length;$('nLag').textContent=b.filter(m=>m.ll==="Lagging").length;$('nRisk').textContent=b.filter(m=>m.gr==="High").length;
+ ['csv','md','clr','briefBtn'].forEach(k=>$(k).disabled=!b.length);
+ document.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>toggle(+x.dataset.rm))}
+// Recommender: score by goal fit + impact + adoption − gaming; enforce >=3 leading, >=2 lagging, >=1 survey/perception, >=1 quality guardrail, <=1 high-gaming, <=2 per category
+function recommend(g){const isSurvey=m=>/survey|encuesta/i.test(m.src);const isQ=m=>m.goals.includes("Q");
+ const score=m=>(g==="*"?(m.fw.includes("DX Core 4")?4:m.fw.includes("DORA")?2:0):(m.goals.includes(g)?5:0))+rank[m.im]*1.2+rank[m.ad]*.8-(m.gr==="High"?2:m.gr==="Medium"?.5:0)+(m.fw[0]!=="General practice"?.5:0);
+ const pool=M.slice().sort((a,b)=>score(b)-score(a));const pick=[],cat={};let hi=0;
+ const ok=m=>!pick.includes(m)&&(cat[m.cat]||0)<(g==="A"&&m.cat==="AI"?4:2)&&!(m.gr==="High"&&hi>=1);
+ const take=m=>{pick.push(m);cat[m.cat]=(cat[m.cat]||0)+1;if(m.gr==="High")hi++};
+ const need=(pred,n)=>{for(const m of pool){if(pick.filter(pred).length>=n)break;if(pred(m)&&ok(m))take(m)}};
+ need(m=>m.ll==="Leading"&&(g==="*"||m.goals.includes(g)),3);need(m=>m.ll==="Lagging"&&(g==="*"||m.goals.includes(g)),2);
+ need(m=>m.ll==="Lagging",2);need(isSurvey,1);
+ // Hard guardrail: any goal other than pure quality must carry CFR or Rework Rate (AI goal: CFR on AI-assisted changes), bypassing category caps
+ if(g!=="Q"){const names=g==="A"?[GUARD_AI,...GUARD]:GUARD;if(!pick.some(m=>names.includes(m.name))){const gm=M.find(m=>m.name===names[0]);if(gm)take(gm)}}
+ if(!pick.some(isSurvey)){const sv=pool.find(m=>isSurvey(m)&&!pick.includes(m));if(sv)take(sv)}
+ for(const m of pool){if(pick.length>=7)break;if(ok(m))take(m)}
+ return pick}
+$('rec').onclick=()=>{const g=$('goal').value;if(!g){$('goal').focus();$('why').innerHTML='<div class="why">Pick a goal first.</div>';return}
+ const p=recommend(g);st.basket=p.map(m=>m.id);renderB();render();save();
+ const guards=p.filter(m=>GUARD.includes(m.name)||m.name===GUARD_AI||(g==="Q"&&m.cat==="Quality")),voice=p.filter(isSurveyM);
+ const chip=(m,lbl)=>`<span class="pill">${lbl}: ${esc(m.name)}</span>`;
+ $('why').innerHTML=`<div class="why"><b>${GOALN[g]}</b>: ${p.length} metrics chosen by goal fit, impact and adoption, with balance rules — ≥3 leading, ≥2 lagging, always a quality guardrail (Change Failure Rate or Rework Rate) and ≥1 developer survey, max 1 high-gaming metric, max 2 per category (4 AI metrics for the AI goal).<div class="chips" aria-label="Paired with">${guards.slice(0,2).map(m=>chip(m,"Guardrail")).join("")}${voice.slice(0,1).map(m=>chip(m,"Devs' voice")).join("")}</div></div>`}
+function isSurveyM(m){return /survey|encuesta/i.test(m.src)}
+function rows(){return st.basket.map(i=>M[i])}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const H=["Metric","Frameworks","Type","Category","Definition","Calculation"," Adoption".trim(),"Impact","Connected practices","Data source","Gaming risk"];
+// The words that the page also uses as names, as a person reads them in a file.
+const SAY={High:" High",Medium:" Medium",Low:" Low",Leading:" Leading",Lagging:" Lagging",Delivery:" Delivery",Flow:" Flow",Quality:" Quality",AI:" AI",Business:" Business",Planning:" Planning","General practice":" General practice"},say=w=>(SAY[w]||w).trim();
+const vals=m=>[m.name,m.fw.map(say).join("; "),say(m.ll),say(m.cat),m.def,m.calc,say(m.ad),say(m.im),m.pr,m.src,m.gm];
+$('csv').onclick=()=>{if(!st.basket.length)return;const q=v=>'"'+String(v).replace(/"/g,'""')+'"';dl("starter-metrics.csv",[H.map(q).join(","),...rows().map(m=>vals(m).map(q).join(","))].join("\r\n"),"text/csv")};
+$('md').onclick=()=>{if(!st.basket.length)return;const g=$('goal').value;const c=v=>String(v).replace(/\|/g,"\\|");
+ const t=`# Starter metric set${g?" — "+GOALN[g]:""}\n\n_Generated with AugenLoop DevProd Metrics Catalog (prototype)._\n\n| ${H.join(" | ")} |\n|${H.map(()=>"---").join("|")}|\n`+rows().map(m=>"| "+vals(m).map(c).join(" | ")+" |").join("\n")+"\n";dl("starter-metrics.md",t,"text/markdown")};
+$('clr').onclick=()=>{st.basket=[];renderB();render();save()};
+$('clear').onclick=()=>{for(const k in st.f)st.f[k].clear();document.querySelectorAll('aside input[type=checkbox]').forEach(c=>c.checked=false);$('q').value="";st.q="";render()};
+$('q').oninput=e=>{st.q=e.target.value;render()};
+$('vCards').onclick=()=>{st.view="cards";render();save()};$('vTable').onclick=()=>{st.view="table";render();save()};
+$('goal').onchange=()=>{save();if($('goal').value)$('rec').click()};
+const PAIR={Delivery:"Change Failure Rate",Flow:"Escaped Defects",Quality:"Lead Time for Changes",AI:"Change Failure Rate on AI-Assisted Changes",Business:"Developer Satisfaction",Planning:"Escaped Defects"};
+function briefData(){const b=rows(),g=$('goal').value;const names=new Set(b.map(m=>m.name));
+ return {g:g?GOALN[g]:"Custom set",b,lead:b.filter(m=>m.ll==="Leading").length,lag:b.filter(m=>m.ll==="Lagging").length,survey:b.filter(m=>/survey|encuesta/i.test(m.src)).length,
+  items:b.map(m=>({m,pair:(m.gr!=="Low"&&PAIR[m.cat]&&!names.has(PAIR[m.cat])&&PAIR[m.cat]!==m.name)?PAIR[m.cat]:null}))}}
+function openBrief(){const d=briefData();if(!d.b.length)return;
+ $('brBody').innerHTML=`<p class="note">Goal: <b>${esc(d.g)}</b> · ${d.b.length} metrics · ${d.lead} leading / ${d.lag} lagging · ${d.survey} from developer surveys. Team-level only — never used to rate individuals.</p><ol>`+
+ d.items.map(x=>`<li><b>${esc(x.m.name)}</b> <span class="pill ${x.m.ll==="Leading"?"lead":"lag"}">${x.m.ll}</span><br><span class="note">${esc(x.m.def)}</span><div class="pair">Data: ${esc(x.m.src)} · Gaming risk: <span class="risk-${x.m.gr}">${esc(x.m.gr)}</span>${x.pair?` → watch alongside <b>${esc(x.pair)}</b>`:""}</div></li>`).join("")+
+ `</ol><p class="note">Ratings are editorial sample estimates, not benchmarks.</p>`;
+ $('brMsg').textContent="";$('brief').classList.add('open');$('brClose').focus()}
+function briefText(){const d=briefData();return `Engineering metrics proposal — ${d.g}\n${d.b.length} metrics (${d.lead} leading, ${d.lag} lagging), team-level only.\n`+d.items.map((x,i)=>`${i+1}. ${x.m.name} [${say(x.m.ll)}] — ${x.m.def}${x.pair?` Guardrail: ${x.pair}.`:""}`).join("\n")}
+$('briefBtn').onclick=openBrief;$('brClose').onclick=()=>$('brief').classList.remove('open');
+$('brief').onclick=e=>{if(e.target.id==="brief")$('brief').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==="Escape")$('brief').classList.remove('open')});
+$('brCopy').onclick=()=>{const t=briefText();try{navigator.clipboard.writeText(t).then(()=>$('brMsg').textContent="Copied.",()=>$('brMsg').textContent="Copy blocked — select the text above.")}catch(e){$('brMsg').textContent="Copy blocked — select the text above."}};
+if(matchMedia('(min-width:980px)').matches)$('fdet').open=true;if(st.goal)$('goal').value=st.goal;
+$('total').textContent=M.length;renderB();render();
+</script></body></html>

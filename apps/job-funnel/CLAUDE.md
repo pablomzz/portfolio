@@ -1,0 +1,32 @@
+# Job Funnel
+
+A board that ranks open roles against a CV and tracks each application. A mistake loses the state of a job search, shows private data, or sends a person to a bad link.
+
+## Must hold
+- No data file, email address or phone number is in `site/`. Check: `node apps/job-funnel/check.js`. No check finds the name of a person or a company, so the reviewer looks.
+- A posting opens only a web address, and its words never become code. Check: `a link that is not a web address never opens`, `words of a posting or a note never become code in the page`
+- While the page is open, a change here and one from another device both stay. The first load joins the board of this browser with the one of the account, and what a person removed stays removed. Check: `a change on another device and a change here both stay`, `the first load keeps the moves of this browser and the ones of the account`, `the first load takes the newest move of a role with its own dates, keeps the day of the application, and joins two notes`, `what the person removed stays removed at the next visit, on this device and on the other one`, `the first load joins the board of a browser that was never signed in with the one of the account`, `the last star or stage that the person removed with no connection stays removed`, `a save that did not arrive does not count as one, so the next visit still joins the two boards`
+- What a person types in the open panel, and a note that arrives at that moment, both stay. Check: `a note from another device stays when the open panel closes, and does not overwrite what the person types`
+- A year of birth or an age is no year of work, and nothing else is taken for one. Check: `a date of birth or an age is no year of work, in each usual form, and the years of work still count`, `years of work after the word tengo, a city of birth or a year on the next line still count`
+- Broken data from the account never removes a stage, a star or a note. Check: `broken data from the account removes no stage, star or note`, `a broken board in the account, or one that this browser lost, removes nothing at the first load`
+- An application keeps its day when the role moves on. Check: `the day of an application stays through an interview and a rejection, and the week counts it`
+- The advice never says to apply for a weak match, or for a role that cannot hire the person. Check: `the advice goes with the match, and says when a role cannot hire the person, or may not`
+- A backup file holds each saved part that the views have today. Check: `a backup file brings back each saved part, takes the newer copy, and refuses a damaged file`
+
+## Commands
+- `node tools/project.js job-funnel`: the checks of this project, in seconds.
+- `node tools/cases.js apps/job-funnel "<part of a name>"`: one case.
+- `node apps/job-funnel/build.js <new folder>`, then `python3 -m http.server -d <that folder> 8000`: the page with made-up jobs.
+- `npm run test:funnel`: each view in a browser.
+
+## Before you change it
+- The first word of `elig` decides if a role shows (`okElig`). `refresh/jobs/rules.py` writes these words, so change both together.
+- `matchOf` keeps its answers in `MT`. Clear it after a change of the CV, the profile or a job.
+- `boardTake` joins two boards, at the first load (`syncBoard`) and later. It compares both with `boardBase`, the last board that both sides had. A browser with no saved base cannot know what was removed, so a role, a note or a star of one side stays.
+- The panel saves each letter, and closing it saves nothing. After each join `dlgFresh` puts the new note and date in the open panel.
+- `jf-board-at` gets the time of a copy only after the copy was saved. The same time on both sides means the same board.
+- `jf-board-base` is that base. It is no part of the backup file, because it belongs to one browser.
+- The coach, the Compass and Grow still keep only the newer copy of the whole part. The CV sets the other one aside when it had edits.
+- A new saved name needs a line in `KEYS` or `DOCS` of `site/move.js`, and in the case for the backup file.
+- `apps/one-page/build.js` replaces exact texts of `site/index.html`, for example `const ORIGINAL=true;`. Its build stops when a text is gone.
+- The cases use stand-ins from `before` in `cases.json`. A function that waits, such as `syncBoard`, runs there without its waiting.

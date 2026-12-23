@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Future Retro · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(74,48,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:500;margin:0}
+em{font-family:Fraunces,serif;font-style:italic;color:var(--terra)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.wm{display:flex;align-items:center;gap:2px;font-family:Fraunces,serif;font-weight:700;font-size:18px}
+.eye{display:inline-block;width:15px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 .5px;vertical-align:middle}
+.eye::after{content:"";position:absolute;width:5px;height:5px;background:#5A3A26;border-radius:50%;left:5px;top:2px}
+header h1{font-size:clamp(30px,7vw,46px);line-height:1.1}
+.lede{color:var(--muted);max-width:680px;margin:0}
+.mono{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--alt);border:1px solid var(--line);font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.pill.warn{background:#F7E3D6;color:var(--terra);border-color:#EBC3AE}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.grid{display:grid;gap:16px}
+@media(min-width:960px){.grid{grid-template-columns:340px 1fr}}
+.sl{margin:12px 0}
+.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+.sl output{font-family:'DM Sans',system-ui,sans-serif;color:var(--terra)}
+.sl small{color:var(--muted);font-size:12px;display:block}
+input[type=range]{width:100%;accent-color:var(--terra)}
+.iv{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:16px;margin:8px 0;cursor:pointer;background:var(--bg)}
+.iv:has(input:checked){background:#EEF3EC;border-color:var(--sage)}
+.iv input{margin-top:4px;accent-color:var(--sage)}
+.iv b{font-size:14px}.iv span{font-size:12px;color:var(--muted);display:block}
+.charts{display:grid;gap:12px}
+@media(min-width:700px){.charts{grid-template-columns:repeat(3,1fr)}}
+.chart h3{font-size:17px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--terra);vertical-align:middle;margin-right:5px}
+.legend i.d{border-top:3px dashed var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;font-weight:400;color:var(--muted);text-transform:uppercase}
+.up{color:var(--sage)}.dn{color:var(--terra)}
+.tabs{display:inline-flex;background:var(--alt);border-radius:999px;padding:4px;gap:4px}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:500 14px "DM Sans";color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--panel);color:var(--text);box-shadow:var(--sh)}
+.board{display:grid;gap:12px;margin-top:14px}
+@media(min-width:700px){.board{grid-template-columns:repeat(4,1fr)}}
+.col{background:var(--alt);border-radius:20px;padding:12px;min-height:120px}
+.col h3{font-size:17px;margin-bottom:8px}
+.note{padding:10px 12px;border-radius:6px 14px 14px 14px;margin:8px 0;font-size:13.5px;box-shadow:0 3px 8px rgba(74,48,30,.1);transform:rotate(var(--r,0deg))}
+.n-good{background:#E3EDE1}.n-bad{background:#F8DDD0}.n-puz{background:#F6E7C4}.n-act{background:#EBDCE6}
+.note small{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted);margin-top:4px}
+details{margin-top:16px}
+summary{cursor:pointer;font-family:Fraunces,serif;font-size:20px}
+pre{background:var(--alt);border-radius:16px;padding:14px;overflow:auto;font:12.5px/1.6 "DM Mono",monospace;white-space:pre-wrap}
+.frame{border-left:4px solid var(--honey);background:#FBF0DA;padding:10px 14px;border-radius:0 16px 16px 0;font-size:14px;margin:0 0 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a.btnl{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}button.btnl{min-height:44px}
+button.ghost,a.ghost{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font:500 13px "DM Sans";cursor:pointer;color:var(--text)}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+@media(prefers-reduced-motion:no-preference){.note{transition:transform .2s}.note:hover{transform:rotate(0) scale(1.02)}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>Future <em>Retro</em></h1>
+ <p class="say">Hold the retro of next quarter today.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Run next quarter's retrospective before it happens: set today's signals, watch a simple model play out 13 weeks, and read the retro board it would likely produce.</p></details>
+</header>
+
+<section aria-label="About this model" style="display:contents"><p class="frame"><b>A thinking tool, not a prediction.</b> The model is deliberately simple and every coefficient is a made-up, <b>sample</b> assumption you can inspect below. Use it to argue about cause and effect with your team, not to forecast numbers.</p></section>
+
+<div class="grid">
+<aside class="card">
+  <div class="row"><h2 style="font-size:22px">Today's signals</h2><button class="ghost" id="reset">Reset</button></div>
+  <label class="mono" for="scen" style="display:block;margin-top:10px">Start from a sample scenario</label>
+  <select id="scen" style="width:100%;margin-top:4px;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font:500 14px 'DM Sans'"></select>
+  <p id="scenNote" style="font-size:12.5px;color:var(--muted);margin:6px 0 0"></p>
+  <div id="sliders"></div>
+  <h2 style="font-size:22px;margin-top:18px">Interventions</h2>
+  <p class="mono" style="margin:4px 0">Try experiments, compare to baseline</p>
+  <div id="ivs"></div>
+</aside>
+
+<main class="grid" style="grid-template-columns:1fr">
+  <section class="card">
+    <div class="row"><h2 style="font-size:22px">13-week projection</h2><span class="pill" id="ivcount" aria-live="polite">baseline only</span></div>
+    <div class="legend"><span><i></i>with interventions</span><span><i class="d"></i>baseline (no change)</span></div>
+    <div class="charts" id="charts"></div>
+    <table style="margin-top:14px" id="cmp"></table>
+    <h3 style="font-size:17px;margin-top:16px">What drives this result? <span class="pill">one-at-a-time sensitivity</span></h3>
+    <p style="font-size:13px;color:var(--muted);margin:4px 0">Each signal nudged by ±10% of its slider range, everything else fixed (baseline). Sorted by combined effect (% change in items shipped + morale points), biggest first. Bigger bar = the conclusion leans more on that assumption — check it against real data first.</p>
+    <div id="sens"></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 style="font-size:22px">The retro you'd hold in week 13</h2>
+      <div class="tabs" role="group" aria-label="Scenario"><button id="tBase" aria-pressed="false">Baseline</button><button id="tInt" aria-pressed="true">With interventions</button></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="row" style="margin-top:14px;justify-content:flex-start">
+      <a class="ghost btnl" id="dlMd" download="future-retro-board.md" href="#">Download retro board (.md)</a>
+      <button class="ghost btnl" id="copyObs">Copy as obstacles (AUGENLOOP-OBS)</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">The obstacles code carries the “Didn't go well” and “Puzzles” notes. Paste it into <a href="kata-copilot.html">Kata Copilot →</a> (Import → paste). Model output: treat each as a hypothesis to go and see.</p>
+    <div id="obsOut" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>How it works</summary>
+      <p>Each week <code>t = 1..13</code> the model updates three outputs from your signals. Interventions only change inputs or add the terms marked. All numbers are illustrative.</p>
+      <pre id="formulas"></pre>
+    </details>
+  </section>
+</main>
+</div>
+<footer>An AugenLoop tool · by Pablín · sample data, nothing leaves your browser</footer>
+</div>
+
+<script>
+const SIG=[
+ {k:'wip',l:'WIP per person',min:1,max:6,step:0.5,v:3,u:' items',h:'Items in progress per engineer'},
+ {k:'review',l:'Review wait',min:2,max:72,step:1,v:16,u:' h',h:'Median hours a PR waits for review'},
+ {k:'oncall',l:'On-call / interrupt load',min:0,max:50,step:1,v:15,u:'%',h:'Share of time lost to incidents & interrupts'},
+ {k:'ai',l:'AI tool adoption',min:0,max:100,step:5,v:40,u:'%',h:'Engineers using AI assistants weekly. Boosts throughput, but costs quality when WIP is high (see "How it works")'},
+ {k:'flaky',l:'Test flakiness',min:0,max:30,step:1,v:6,u:'%',h:'CI runs failing for non-code reasons'},
+ {k:'meet',l:'Meeting load',min:2,max:25,step:1,v:10,u:' h/wk',h:'Hours per person per week'},
+ {k:'team',l:'Team size change',min:-3,max:3,step:1,v:1,u:' people',h:'Joiners (+) or leavers (−) at week 1, base team of 6'},
+ {k:'dl',l:'Deadline pressure',min:0,max:10,step:1,v:5,u:'/10',h:'How hard the quarter’s date is'},
+ {k:'debt',l:'Tech debt',min:0,max:10,step:1,v:4,u:'/10',h:'Starting debt level'}
+];
+const IVS=[
+ {k:'wipl',l:'WIP limit of 2',d:'wip → min(wip, 2)'},
+ {k:'aipair',l:'Pairing with AI',d:'ai +30 pts, review wait ×0.7, AI quality penalty halved'},
+ {k:'debts',l:'Debt sprint (weeks 1–2)',d:'throughput ×0.5 in wks 1–2, debt −3'},
+ {k:'mdiet',l:'Meeting diet',d:'meetings ×0.6'},
+ {k:'flakyfix',l:'Flaky-test squad',d:'flakiness ×0.3 from week 3'},
+ {k:'sla',l:'Review SLA (8h)',d:'review wait → min(wait, 8)'},
+ {k:'scope',l:'Negotiate scope',d:'deadline pressure −3'},
+ {k:'shield',l:'Protected on-call rotation / interrupt shield',d:'one person per week absorbs interrupts: on-call load ×0.4 for everyone else, −0.5 FTE capacity'}
+];
+const KEY='augenloop.futureRetro.v2';
+let S={sig:Object.fromEntries(SIG.map(s=>[s.k,s.v])),iv:{},view:'int'};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.sig)S={...S,...x,sig:{...S.sig,...x.sig}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+function simulate(sig,iv){
+  let p={...sig};
+  if(iv.wipl)p.wip=Math.min(p.wip,2);
+  if(iv.aipair){p.ai=Math.min(100,p.ai+30);p.review*=0.7}
+  if(iv.mdiet)p.meet*=0.6;
+  if(iv.sla)p.review=Math.min(p.review,8);
+  if(iv.scope)p.dl=Math.max(0,p.dl-3);
+  if(iv.shield)p.oncall*=0.4;
+  let D=p.debt-(iv.debts?3:0);D=clamp(D,0,10);
+  let M=70;const out=[];
+  const base=6;
+  for(let t=1;t<=13;t++){
+    const flaky=(iv.flakyfix&&t>=3)?p.flaky*0.3:p.flaky;
+    // people: joiners ramp 50%→100% over 6 weeks and cost seniors 10% each while ramping
+    let ppl;
+    if(p.team>=0){const r=Math.min(1,0.5+0.5*(t-1)/6);ppl=base+p.team*r-(t<=6?0.1*p.team:0)}
+    else ppl=base+p.team;
+    if(iv.shield)ppl-=0.5;
+    const focus=clamp(1-p.meet/40-p.oncall/100*0.6,0.2,1);
+    const flow=1/(1+0.15*(p.wip-2))*1/(1+p.review/48);
+    const aiBoost=1+0.25*(p.ai/100)*(1-D/15);
+    const ciDrag=1-flaky/100;
+    let T=1.6*ppl*focus*flow*aiBoost*ciDrag*(0.6+0.4*M/100)*(1+0.04*p.dl)*(1-0.03*D);
+    if(iv.debts&&t<=2)T*=0.5;
+    const aiPen=0.1*p.ai*(p.wip/6)*(iv.aipair?0.5:1);
+    const Q=clamp(100-1.5*flaky-3*D-2.5*p.dl-aiPen,0,100);
+    const target=95-0.6*p.meet-0.5*p.oncall-3*p.dl-2*D-0.5*flaky+10*(Q-70)/30+(p.team<0?-4:0);
+    M=clamp(M+0.15*(target-M),0,100);
+    D=clamp(D+0.025*p.dl+0.02*p.ai/100*(p.wip/3)-(iv.debts?0.05:0),0,10);
+    out.push({t,T,Q,M,D,focus,flow,flaky,p});
+  }
+  return out;
+}
+
+function sliders(){
+  const el=document.getElementById('sliders');
+  el.innerHTML=SIG.map(s=>`<div class="sl"><label for="s_${s.k}">${s.l}<output id="o_${s.k}"></output></label><input type="range" id="s_${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${S.sig[s.k]}"><small>${s.h}</small></div>`).join('');
+  SIG.forEach(s=>{const i=document.getElementById('s_'+s.k);i.oninput=()=>{S.sig[s.k]=+i.value;render()}});
+  document.getElementById('ivs').innerHTML=IVS.map(v=>`<label class="iv"><input type="checkbox" id="i_${v.k}" ${S.iv[v.k]?'checked':''}><div><b>${v.l}</b><span>${v.d}</span></div></label>`).join('');
+  IVS.forEach(v=>{const i=document.getElementById('i_'+v.k);i.onchange=()=>{S.iv[v.k]=i.checked;render()}});
+}
+
+function chart(title,key,a,b,max,color){
+  const W=300,H=150,pl=30,pr=8,pt=10,pb=22;
+  const all=a.concat(b).map(d=>d[key]);const raw=max||Math.max(1,Math.max(...all)*1.15);
+  const step=niceStep(raw/4);const mx=max||Math.ceil(raw/step)*step;const nT=Math.round(mx/step);
+  const x=i=>pl+(W-pl-pr)*i/12,y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const path=arr=>arr.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[key]).toFixed(1)).join(' ');
+  let g='';for(let k=0;k<=nT;k++){const v=step*k;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E6D8C3"/><text x="${pl-4}" y="${y(v)+3}" font-size="11" text-anchor="end" fill="#6E5F55" font-family="DM Mono">${Math.round(v)}</text>`}
+  [1,4,7,10,13].forEach(w=>g+=`<text x="${x(w-1)}" y="${H-6}" font-size="11" text-anchor="middle" fill="#6E5F55" font-family="DM Mono">w${w}</text>`);
+  const last=b[12];
+  return `<div class="chart"><h3>${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} over 13 weeks: week 13 is ${Math.round(b[12][key])} with interventions vs ${Math.round(a[12][key])} baseline">${g}<path d="${path(a)}" fill="none" stroke="#6E5F55" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(b)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/><circle cx="${x(12)}" cy="${y(last[key])}" r="4" fill="${color}"/></svg></div>`;
+}
+
+function niceStep(r){const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
+const avg=(a,k)=>a.reduce((s,d)=>s+d[k],0)/a.length;
+const sum=(a,k)=>a.reduce((s,d)=>s+d[k],0);
+
+function notes(r,base,isInt,iv){
+  const L=r[12],F=r[0],p=F.p;const N={good:[],bad:[],puz:[],act:[]};
+  const tot=sum(r,'T'),btot=sum(base,'T');
+  const add=(c,txt,why)=>N[c].push({txt,why});
+  if(isInt&&tot>btot*1.03)add('good',`We shipped ~${Math.round(tot-btot)} more items than our "do nothing" path.`,`total ${tot.toFixed(0)} vs ${btot.toFixed(0)}`);
+  if(L.T>F.T*1.05)add('good','Throughput kept climbing through the quarter.',`w1 ${F.T.toFixed(1)} → w13 ${L.T.toFixed(1)}/wk`);
+  if(L.T<F.T*0.95)add('bad','We slowed down as the quarter went on.',`w1 ${F.T.toFixed(1)} → w13 ${L.T.toFixed(1)}/wk`);
+  if(L.Q>=75)add('good','Quality held — few surprises in prod.',`quality at w13: ${L.Q.toFixed(0)}`);
+  if(L.Q<60)add('bad','Bugs and rework ate into the end of the quarter.',`quality at w13: ${L.Q.toFixed(0)}`);
+  if(L.M>=65)add('good','People felt energised; the pace felt sustainable.',`morale at w13: ${L.M.toFixed(0)}`);
+  if(L.M<50)add('bad','The team is tired. Several people said "this felt like a crunch".',`morale at w13: ${L.M.toFixed(0)}`);
+  if(L.D>F.D+0.5)add('bad','Tech debt quietly grew under deadline pressure.',`debt ${(F.D).toFixed(1)} → ${L.D.toFixed(1)}`);
+  if(L.D<F.D-0.2||iv.debts&&isInt)add('good','The codebase is easier to work in than at the start.',`debt now ${L.D.toFixed(1)}/10`);
+  if(p.review>24)add('bad','PRs sat waiting for review for over a day.',`review wait ${p.review.toFixed(0)}h`);
+  if(F.flaky>10)add('bad','Flaky CI made us re-run pipelines and distrust red builds.',`flakiness ${F.flaky.toFixed(0)}%`);
+  if(isInt&&iv.flakyfix)add('good','Green builds started meaning something again after week 3.',`flakiness → ${L.flaky.toFixed(1)}%`);
+  if(F.focus<0.6)add('bad','Hardly any long focus blocks — meetings and interrupts fragmented the week.',`focus factor ${F.focus.toFixed(2)}`);
+  if(p.team>0)add('puz',`Why didn't the ${p.team} new ${p.team>1?'people':'person'} speed us up in the first weeks?`,'onboarding ramp + mentoring cost');
+  if(p.team<0)add('puz','Did we adjust scope enough after losing people?',`team ${6+p.team}`);
+  if(p.ai>=50&&L.Q<70)add('puz','AI helped us write more code — did it also create more to review and fix?',`AI ${p.ai.toFixed(0)}%, WIP ${p.wip}, quality at w13: ${L.Q.toFixed(0)}`);
+  if(p.ai<30)add('puz','Are we leaving AI leverage on the table, or is it not a fit for our work?',`AI ${p.ai.toFixed(0)}%`);
+  if(p.dl>=7&&L.M<60)add('puz','Was the deadline worth what it cost the team?',`pressure ${p.dl}/10`);
+  if(p.wip>3)add('puz','We started lots of things — how many did we actually finish?',`WIP ${p.wip}/person`);
+  // actions: suggest untried interventions with biggest isolated gain
+  const tried=isInt?iv:{};
+  const gains=IVS.filter(v=>!tried[v.k]).map(v=>{const o={...tried,[v.k]:true};const s=simulate(S.sig,o);return{v,g:sum(s,'T')-tot,m:s[12].M-L.M,q:s[12].Q-L.Q}})
+    .map(x=>({...x,score:x.g/Math.max(1,tot)*100+x.m*0.5+x.q*0.5})).sort((a,b)=>b.score-a.score).filter(x=>x.score>0.5).slice(0,3);
+  gains.forEach(x=>add('act',`If we try “${x.v.l}”, we expect ${x.g>=0?'about '+x.g.toFixed(0)+' more':'about '+(-x.g).toFixed(0)+' fewer'} items and morale ${x.m>=0?'+':''}${x.m.toFixed(0)} by week 13.`,`model prediction · quality ${x.q>=0?'+':''}${x.q.toFixed(0)} · test it, then compare`));
+  add('act','If our biggest assumption is wrong, this board changes. Check one against real data first.','this board is model output, not evidence');
+  if(!N.good.length)add('good','We kept the lights on.','no strong positives in this scenario');
+  if(!N.puz.length)add('puz','What would have to be true for this to go differently?','open question');
+  return N;
+}
+
+function render(){
+  save();scenUI();sens();
+  SIG.forEach(s=>document.getElementById('o_'+s.k).textContent=(s.k==='team'&&S.sig.team>0?'+':'')+S.sig[s.k]+s.u);
+  const base=simulate(S.sig,{}),run=simulate(S.sig,S.iv);
+  const n=Object.values(S.iv).filter(Boolean).length;
+  document.getElementById('ivcount').textContent=n?`${n} intervention${n>1?'s':''} on`:'baseline only';
+  document.getElementById('charts').innerHTML=chart('Throughput (items/wk)','T',base,run,0,'#A84928')+chart('Quality (0–100)','Q',base,run,100,'#506D55')+chart('Morale (0–100)','M',base,run,100,'#7A4E6B');
+  const rows=[['Items shipped (13 wks)',sum(base,'T'),sum(run,'T'),0],['Avg quality (wks 1–13)',avg(base,'Q'),avg(run,'Q'),0],['Quality at week 13',base[12].Q,run[12].Q,0],['Morale at week 13',base[12].M,run[12].M,0],['Tech debt at week 13',base[12].D,run[12].D,1]];
+  document.getElementById('cmp').innerHTML='<tr><th>End of quarter</th><th>Baseline</th><th>With interventions</th><th>Δ</th></tr>'+rows.map(([l,a,b,inv])=>{const d=b-a;const good=inv?d<0:d>0;const cls=Math.abs(d)<0.05?'':good?'up':'dn';const f=v=>v.toFixed(inv?1:0);return `<tr><td>${l}</td><td>${f(a)}</td><td>${f(b)}</td><td class="${cls}">${d>=0?'+':''}${f(d)}</td></tr>`}).join('');
+  const isInt=S.view==='int';
+  document.getElementById('tBase').setAttribute('aria-pressed',!isInt);document.getElementById('tInt').setAttribute('aria-pressed',isInt);
+  const N=notes(isInt?run:base,base,isInt,S.iv);
+  const cols=[['good','Went well'],['bad',"Didn't go well"],['puz','Puzzles'],['act','Hypotheses to test']];
+  LAST={N,base,run,isInt};exportUI();
+  document.getElementById('board').innerHTML=cols.map(([k,t])=>`<div class="col"><h3>${t}</h3>${N[k].map((x,i)=>`<div class="note n-${k}" style="--r:${(i%2?1:-1)*(0.6+(i%3)*0.4)}deg">${x.txt}<small>${x.why}</small></div>`).join('')}</div>`).join('');
+}
+
+document.getElementById('formulas').textContent=
+`people   = 6 + Δteam                      (leavers: immediate)
+           joiners ramp 50%→100% over 6 wks, and cost 0.1 FTE each while ramping
+focus    = clamp(1 − meetings/40 − 0.6·oncall%, 0.2, 1)
+flow     = 1/(1 + 0.15·(WIP − 2)) · 1/(1 + reviewWait/48)
+aiBoost  = 1 + 0.25·AI% · (1 − debt/15)
+ciDrag   = 1 − flaky%
+
+Throughput_t = 1.6 · people · focus · flow · aiBoost · ciDrag
+               · (0.6 + 0.4·morale/100) · (1 + 0.04·deadline) · (1 − 0.03·debt)
+Quality_t    = 100 − 1.5·flaky − 3·debt − 2.5·deadline − 0.1·AI·(WIP/6)
+Morale_t     = morale + 0.15·(target − morale),  start 70
+  target     = 95 − 0.6·meetings − 0.5·oncall − 3·deadline − 2·debt
+               − 0.5·flaky + 10·(quality − 70)/30  (−4 if team shrank)
+Debt_t+1     = debt + 0.025·deadline + 0.02·AI%·(WIP/3)
+
+Retro notes are if-then rules over the results (e.g. morale < 50 → "The team is tired").
+Hypotheses = untried interventions ranked by their simulated gain, phrased as predictions.
+Interrupt shield: on-call load ×0.4 for the team, people −0.5 FTE (the shield).
+
+Calibration: coefficients are hand-picked so the “Typical” sample lands mid-range
+(morale ≈ 50s). They are NOT fitted to any real team data.`;
+
+
+const SCEN={typical:{l:'Typical quarter (sample)',n:'Middle-of-the-road team: some friction, nothing on fire. Default.',v:{wip:3,review:16,oncall:15,ai:40,flaky:6,meet:10,team:1,dl:5,debt:4}},
+ healthy:{l:'Healthy flow (sample)',n:'Low WIP, fast reviews, sane deadline — what “good” can look like.',v:{wip:2,review:6,oncall:8,ai:60,flaky:3,meet:7,team:0,dl:3,debt:3}},
+ scale:{l:'Scaling up: +3 hires (sample)',n:'Growth quarter — watch the onboarding dip and review load.',v:{wip:3,review:20,oncall:15,ai:50,flaky:6,meet:12,team:3,dl:6,debt:5}},
+ crunch:{l:'Crunch quarter (sample)',n:'Stress test: hard date, flaky CI, a leaver. Expect a grim board.',v:{wip:4.5,review:36,oncall:30,ai:40,flaky:14,meet:14,team:-1,dl:9,debt:7}}};
+function scenUI(){const el=document.getElementById('scen');el.innerHTML=Object.entries(SCEN).map(([k,x])=>`<option value="${k}">${x.l}</option>`).join('')+'<option value="custom">Custom (your sliders)</option>';
+ const m=Object.keys(SCEN).find(k=>SIG.every(s=>SCEN[k].v[s.k]===S.sig[s.k]));el.value=m||'custom';document.getElementById('scenNote').textContent=m?SCEN[m].n:'You have moved the sliders away from any sample scenario.';}
+document.getElementById('scen').onchange=e=>{const k=e.target.value;if(SCEN[k]){S.sig={...SCEN[k].v};sliders();render()}};
+function sens(){const b=simulate(S.sig,{}),T0=sum(b,'T'),M0=b[12].M;
+ const rows=SIG.map(s=>{const d=(s.max-s.min)*0.1;const lo={...S.sig,[s.k]:clamp(S.sig[s.k]-d,s.min,s.max)},hi={...S.sig,[s.k]:clamp(S.sig[s.k]+d,s.min,s.max)};
+  const a=simulate(lo,{}),c=simulate(hi,{});return{s,dT:Math.abs(sum(c,'T')-sum(a,'T')),dM:Math.abs(c[12].M-a[12].M)}}).map(r=>({...r,v:r.dT/Math.max(1,T0)*100+r.dM})).sort((x,y)=>y.v-x.v||x.s.l.localeCompare(y.s.l));
+ const mx=Math.max(...rows.map(r=>r.v))||1;
+ document.getElementById('sens').innerHTML=rows.map((r,i)=>{const v=r.v;return `<div style="display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:8px;align-items:center;font-size:13px;margin:5px 0"><span>${i+1}. ${r.s.l}</span><span style="display:flex;align-items:center;gap:6px"><span style="height:10px;border-radius:6px;background:var(--honey);width:${Math.max(3,v/mx*70)}%"></span><span class="mono" style="text-transform:none">effect ${v.toFixed(1)} · ±${r.dT.toFixed(0)} items · ±${r.dM.toFixed(0)} morale</span></span></div>`}).join('');}
+let LAST=null,mdURL=null;
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function obsList(){return LAST?LAST.N.bad.concat(LAST.N.puz).map(x=>x.txt):[]}
+function mdText(){const {N,base,run,isInt}=LAST;const on=IVS.filter(v=>S.iv[v.k]);const L=['# Future Retro board (SAMPLE model output)','','- Date: '+new Date().toISOString().slice(0,10),'- View: '+(isInt?'with interventions':'baseline'),'- A thinking tool, not a prediction: coefficients are made-up sample assumptions.','','## Signals',''];
+ SIG.forEach(s=>L.push(`- ${s.l}: ${S.sig[s.k]}${s.u}`));
+ L.push('','## Interventions','');if(on.length)on.forEach(v=>L.push(`- ${v.l} (${v.d})`));else L.push('- none (baseline)');
+ L.push('','## End of quarter','','| Measure | Baseline | With interventions |','|---|---|---|',`| Items shipped (13 wks) | ${sum(base,'T').toFixed(0)} | ${sum(run,'T').toFixed(0)} |`,`| Avg quality (wks 1–13) | ${avg(base,'Q').toFixed(0)} | ${avg(run,'Q').toFixed(0)} |`,`| Quality at week 13 | ${base[12].Q.toFixed(0)} | ${run[12].Q.toFixed(0)} |`,`| Morale at week 13 | ${base[12].M.toFixed(0)} | ${run[12].M.toFixed(0)} |`,`| Tech debt at week 13 | ${base[12].D.toFixed(1)} | ${run[12].D.toFixed(1)} |`);
+ [['good','Went well'],['bad',"Didn't go well"],['puz','Puzzles'],['act','Hypotheses to test']].forEach(([k,t])=>{L.push('','## '+t,'');N[k].forEach(x=>L.push(`- ${x.txt} _(${x.why})_`))});
+ return L.join('\n')+'\n'}
+function exportUI(){const a=document.getElementById('dlMd');if(mdURL)URL.revokeObjectURL(mdURL);mdURL=URL.createObjectURL(new Blob([mdText()],{type:'text/markdown'}));a.href=mdURL;document.getElementById('obsOut').innerHTML=''}
+document.getElementById('copyObs').onclick=()=>{const list=obsList();const txt='AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'future-retro',sample:true,date:new Date().toISOString().slice(0,10),obstacles:list.map((t,i)=>({rank:i+1,obstacle:t,hypothesis:true}))}));
+ const box=document.getElementById('obsOut');box.innerHTML='<label class="mono" for="obsTxt" style="display:block;margin-top:10px">Obstacles code ('+list.length+' items)</label><textarea id="obsTxt" readonly rows="3" style="width:100%;font:12px \'DM Mono\',monospace;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)"></textarea><p class="mono" id="obsSt" style="text-transform:none"></p>';
+ const ta=document.getElementById('obsTxt');ta.value=txt;const st=document.getElementById('obsSt');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>st.textContent='Copied. In Kata Copilot tap Import, then paste.',()=>{ta.focus();ta.select();st.textContent='Clipboard blocked: copy the selected text above.'})};
+document.getElementById('tBase').onclick=()=>{S.view='base';render()};
+document.getElementById('tInt').onclick=()=>{S.view='int';render()};
+document.getElementById('reset').onclick=()=>{if(!confirm('Put every signal back to its first value?'))return;S={sig:Object.fromEntries(SIG.map(s=>[s.k,s.v])),iv:{},view:'int'};sliders();render()};
+sliders();render();
+</script>
+</body>
+</html>

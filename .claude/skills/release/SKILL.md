@@ -1,0 +1,48 @@
+---
+name: release
+description: Use when making a version of the kit, publishing it to the artifact, or rolling it back. Lists the release and publish steps in order, each with the check that shows it worked.
+---
+
+# Release and publish
+
+These steps come from `README.md` ("Release steps" and "Rollback") and `CLAUDE.md` (the publish, dummy build and baseline rules). Where they differ, the newest commit in `docs/project/` is the record. Do each step in order. Do not start the next step until its check passes.
+
+The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below, `<n>` is the new version number and `<n-1>` the live one.
+
+## Steps
+
+1. **Dry run.** Run `./release.sh --dry-run <n> <yymmdd> "<Version history line>"`.
+   Check: it prints `(5 packs checked)`, the generator tag `Reinvention Kit <yymmdd>.<n>`, and `dry run ok`. `git status --porcelain` is the same before and after.
+2. **Start the release.** Run `./release.sh <n> <yymmdd> "<Version history line>"`. The owner approves this call (`tools/hook-gate.js`).
+   Check: it prints `suites started`. If a fast check fails, it stops before the page is copied.
+3. **Wait for the suites.** Run `./release.sh --wait <n>`. Call it again while it says `STILL RUNNING`.
+   Check: it ends with `DONE bad=0`, or with a list of failures.
+4. **Read every failure.** Open `tests/logs-<name>.txt` for each failed suite. The guard may fail on views you changed on purpose.
+   Check: each failure is fixed, or it is explained as an intended change.
+5. **Read the checks on GitHub.** Commit the version, push its branch, and wait for the checks of the pull request. Run `node tools/release-ready.js`, and then back up the live page. Read the artifact by its `url`. Keep the saved file as `live-v<n-1>.html` in the scratchpad.
+   Check: it prints `ready`, and the saved file holds the generator tag of `<n-1>`.
+6. **Rehearse the rollback.** Run `tools/rehearse-rollback.sh <commit of n-1> <tag of n-1>`.
+   Check: it prints `rehearsal ok`.
+7. **Publish.** Publish `out<n>.html` to the artifact with `url` and `file_path` only. Never pass `capabilities`, unless the full declaration is restated.
+   Check: the publish result names the same `url`.
+8. **Read it back.** Read the artifact by its `url`, and find the generator tag.
+   Check: the tag is `Reinvention Kit <yymmdd>.<n>`. If it is not, roll back (below).
+9. **Record the guard baseline.** Run `./release.sh --after <n>`.
+   Check: it prints `Baseline recorded here`.
+10. **Version log.** Add the release to `docs/project/version-log.md`.
+    Check: the line names `<n>`, the date and the tag that was read back.
+11. **Loop entry.** Run `npm run measures -- --since <last release date>`. Paste the summary into a new entry in `docs/project/loop-learnings.md`.
+    Check: `npm run check:loop` passes.
+
+## Rollback
+
+1. Publish the backup `live-v<n-1>.html` to the same `url` with `file_path` only, as in step 7.
+2. Read the `url` and check that the generator tag is the one of `<n-1>`.
+3. Record the rollback in `docs/project/version-log.md` and in the loop entry. Write an incident file from `docs/incidents/TEMPLATE.md`.
+4. The guard baseline for `<n>` no longer matches the live page. Record it again after the next publish.
+
+## Do not
+
+- Do not edit `out*.html`, `reinvention-kit.html` or `tests/reinvention-kit.html` by hand. They are build outputs.
+- Do not add a Version history line except through `./release.sh`.
+- Do not push to `main` without the owner. The hook asks first.

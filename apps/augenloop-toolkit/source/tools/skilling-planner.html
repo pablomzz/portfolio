@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Native Skilling Planner · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--r:22px;--sh:0 6px 24px rgba(42,33,28,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.2;margin:0 0 .4em}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+.mono,label.l{font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+header{padding:12px 0 8px}
+.wm{font-family:Fraunces,serif;font-weight:700;font-size:20px;display:inline-flex;align-items:center;gap:1px}
+.eye{display:inline-block;width:.62em;height:.74em;background:#fff;border:2px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-.05em}
+.eye::after{content:"";position:absolute;width:42%;height:42%;background:#5A3A28;border-radius:50%;left:30%;top:34%}
+.lede{color:var(--muted);margin:.2em 0 0;max-width:62ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin:16px 0}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font:500 12px 'DM Sans',system-ui,sans-serif;background:var(--alt);color:var(--muted)}
+.p-L{background:#F6E1D8;color:#8E3A1E}.p-B{background:#E3ECE4;color:#3E5C43}.p-C{background:#EEE1EA;color:#5E3852}.p-K{background:#F6EAD2;color:#7E5714}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:500 14px "DM Sans",sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 16px;cursor:pointer}
+button.pri{background:var(--terra);border-color:var(--terra);color:#fff}
+button.on{background:var(--text);color:#fff;border-color:var(--text)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+input,select{width:100%;font:15px "DM Sans",sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text)}
+input[type=range]{padding:0;accent-color:var(--terra)}
+.lvl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.lvl b{color:var(--text)}
+.week{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:18px 0}
+.week.ck{border-color:#885E1D}
+.week h3{font-size:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.items{display:grid;gap:10px}
+@media(min-width:760px){.items{grid-template-columns:repeat(3,1fr)}}
+.it{background:var(--bg);border-radius:16px;padding:12px;font-size:14px}
+.it .pill{margin-bottom:6px}
+.it small{display:block;color:var(--muted);margin-top:4px}
+.ckbox{background:#FBF0DC;border-radius:16px;padding:12px;margin-top:10px;font-size:14px}
+.ckbox ul{margin:6px 0 0;padding-left:18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--alt);border-radius:16px;padding:10px 14px;min-width:120px}
+.stat b{font:700 22px Fraunces,serif;display:block}
+table{border-collapse:separate;border-spacing:4px;width:100%;font-size:14px}
+th{font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted);text-align:left}
+td.h{border-radius:10px;text-align:center;font-weight:700;padding:10px 4px;min-width:54px}
+.tscroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:1.2fr 1fr repeat(3,.7fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+.row input,.row select{padding:7px 8px;font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr 1fr auto}.row>:nth-child(1),.row>:nth-child(2){grid-column:span 2}.row{margin-bottom:12px}}
+.note{font-size:13px;color:var(--muted)}
+.row .cl{display:none;font:500 12px 'DM Sans',system-ui,sans-serif;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.row label{display:block;min-width:0}
+@media(max-width:600px){.row.hdr{display:none}.row .cl{display:block}.row{background:var(--bg);border-radius:14px;padding:10px;align-items:end}}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
+.consent input{width:auto;margin-top:2px}
+.cfo-a{font-size:13px}.cfo-a td{padding:3px 6px;border-bottom:1px solid var(--line)}
+a.btn{display:inline-block;text-decoration:none}
+a.btn.pri{background:var(--terra);border-color:var(--terra);color:#fff}
+textarea.code{width:100%;font:12px "DM Mono",monospace;padding:8px;border:1px solid var(--line);border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .2s}.card:hover{box-shadow:0 10px 30px rgba(42,33,28,.1)}}
+abbr.j{text-decoration:underline dotted var(--terra);text-underline-offset:3px;cursor:help}
+.banner{background:#F6EAD2;color:#7E5714;border:1px solid #E9D3A8;border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+.banner.ok{background:#E3ECE4;color:#3E5C43;border-color:#C8D9CB}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}.kpi b{font-family:Fraunces,serif;font-size:24px;display:block}
+@media print{body.cfoprint .wrap>*:not(#team){display:none!important}body.cfoprint #team>*:not(#cfoBox){display:none!important}
+body{background:#fff}.noprint{display:none!important}.card{box-shadow:none;break-inside:auto}.week{break-inside:avoid}.wrap{max-width:none}}
+
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>AI-Native <em>Skilling Planner</em></h1>
+ <p class="say">Learn, try, and share what works.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Designs a personalized 8–12 week learning path for an engineer or a team, organized in the L-L-L model (Learning Paths &amp; Certifications · Labs &amp; Experiments · Learning Communities), with labs, community rituals and evidence-of-skill checkpoints.</p></details>
+</header>
+<main id="main">
+
+<div class="card noprint">
+  <div class="tabs" role="tablist">
+    <button id="tInd" class="on" role="tab">Individual plan</button>
+    <button id="tTeam" role="tab">Team heatmap</button>
+  </div>
+</div>
+
+<section id="ind">
+<div class="card noprint">
+  <div id="prefill"></div>
+  <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:500">Import from AI Adoption Index</summary>
+   <p class="note">In the Index result, click "Build a skilling plan from this", then paste the copied code here.</p>
+   <textarea id="impTxt" rows="2" placeholder="AUGENLOOP-IDX:…" style="width:100%;font:12px 'DM Mono',monospace;padding:8px;border:1px solid var(--line);border-radius:12px"></textarea>
+   <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button class="pri" id="impBtn">Apply levels</button><span class="note" id="impMsg" role="status"></span></div></details>
+  <h2>Who is this plan for?</h2>
+  <p class="note" id="privNote"><b>Your self-rating stays in this browser.</b> It's for planning your learning, not for performance reviews. <button id="wipe" type="button" style="padding:4px 12px;margin-left:4px">Clear all local data</button> <span id="wipeMsg" role="status"></span></p>
+  <div class="grid g2">
+    <div><label class="l" for="name">Name (optional)</label><input id="name" placeholder="e.g. Ana"></div>
+    <div><label class="l" for="role">Role</label><select id="role"></select></div>
+  </div>
+  <h3 style="margin-top:18px;font-size:17px">Current level per layer <span class="note">(0 none: hasn't tried · 1 aware: has tried it · 2 practicing: uses it some weeks · 3 fluent: uses it well daily · 4 coaching: teaches others)</span></h3>
+  <div class="grid g3" id="levels"></div>
+  <div class="grid g3" style="margin-top:14px">
+    <div><label class="l" for="hours">Weekly hours</label><input id="hours" type="number" min="1" max="20" value="4"></div>
+    <div><label class="l" for="weeks">Plan length (weeks)</label><select id="weeks"><option>8</option><option selected>10</option><option>12</option></select></div>
+    <div><label class="l" for="goal">Goal</label><select id="goal"></select></div>
+  </div>
+</div>
+<div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="prints pri" id="print">Printable view</button>
+  <button id="md">Export Markdown</button>
+  <span class="note" style="align-self:center">Plan updates live as you edit.</span>
+</div>
+<div class="card" id="plan"></div>
+</section>
+
+<section id="team" class="hide">
+<div class="card noprint">
+  <h2>Team <em>skills heatmap</em></h2>
+  <div class="banner"><b>Self-reported, shared voluntarily, never used for performance ratings.</b> Levels are each person's own estimate, for planning group learning only.</div>
+  <p class="note">Add engineers and their current level (0–4) per layer. The heatmap shows gaps; the planner suggests a shared focus and peer pairings. The name field is optional — an alias works.</p>
+  <label class="consent"><input type="checkbox" id="showNames"><span><b>Show names in the heatmap and exports.</b> Only switch this on if every person listed has agreed to be named. Off = rows show as "Engineer A, B, C…", and the CFO summary always uses team totals only.</span></label>
+  <div id="rows"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button id="add">+ Add engineer</button>
+    <button id="sample">Load sample team</button>
+    <button id="clear">Clear</button>
+    <button id="tmd">Export team Markdown</button>
+    <button class="prints" id="tprint">Printable view</button>
+    <button class="pri" id="cfoT">CFO summary (1 page)</button>
+  </div>
+</div>
+<div class="card" id="heat"></div>
+<div class="card hide" id="cfoBox">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end" class="noprint"><button class="prints" id="cfoPrint">Print / save PDF</button><button id="cfoX">Close</button></div>
+  <span class="pill" id="cfoTag">CFO summary</span>
+  <h2 style="margin-top:8px">Team AI upskilling: <em>cost, gap and expected return</em></h2>
+  <div id="cfoBody"></div>
+  <div class="grid g3 noprint">
+    <div><label class="l" for="cCur">Currency</label><select id="cCur"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="ARS">ARS $</option><option value="MXN">MXN $</option><option value="COP">COP $</option><option value="BRL">BRL R$</option></select></div>
+    <div><label class="l" for="cHrs">Training hours / person / week</label><input id="cHrs" type="number" min="0" step="0.5" value="3"></div>
+    <div><label class="l" for="cWk">Training weeks</label><input id="cWk" type="number" min="1" max="52" value="10"></div>
+    <div><label class="l" for="cRate">Loaded cost / hour (<span id="cCurL">EUR</span>)</label><input id="cRate" type="number" min="0" value="55"></div>
+    <div><label class="l" for="cScale">People to roll out to</label><input id="cScale" type="number" min="1" value="200"></div>
+    <div><label class="l" for="cSave">Hours saved / adopter / week at full ramp (assumption)</label><input id="cSave" type="number" min="0" step="0.5" value="2"></div>
+    <div><label class="l" for="cAdopt">Adoption rate % (assumption)</label><input id="cAdopt" type="number" min="0" max="100" value="65"></div>
+    <div><label class="l" for="cReal">Realisation factor % (assumption)</label><input id="cReal" type="number" min="0" max="100" value="70"></div>
+    <div><label class="l" for="cRamp">Ramp-up weeks after training</label><input id="cRamp" type="number" min="0" max="52" value="12"></div>
+  </div>
+  <p class="note">Value figures are assumptions to validate with before/after data, not measured results. This box is a quick estimate (time cost only, no licences). For the full model with licences, sensitivity and editable constants, use the <a href="budget-case.html">AI Upskilling Budget Case</a>.</p>
+  <div class="noprint" style="margin-top:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="toBC" class="pri" type="button">Open detailed model in Budget Case</button></div>
+   <div id="bcBox" class="hide" style="margin-top:8px"><label class="l" for="bcCode">Handoff code — paste it in the Budget Case ("Prefill from another AugenLoop tool")</label><textarea id="bcCode" class="code" rows="2" readonly></textarea><span class="note" id="bcMsg" role="status"></span> <a class="btn" href="budget-case.html">Open the Budget Case →</a></div></div>
+</div>
+</section>
+
+</main>
+<footer>
+  <div>An AugenLoop Lab prototype · by Pablín</div>
+  <div>Prototype — sample data, no data leaves your browser.</div>
+</footer>
+</div>
+
+<script>
+const ROLES={backend:"Backend",frontend:"Frontend",qa:"QA",sre:"SRE",em:"Engineering Manager",pm:"Product Manager",data:"Data"};
+const LAYERS=[{k:"tool",n:"Tool fluency",d:"Uses AI assistants (Claude Code, Copilot) in everyday work"},{k:"build",n:"Building AI-native features",d:"Builds products that use AI, tested for quality and safety"},{k:"mind",n:"Mindset & judgment",d:"Knows when to trust, check or not use AI"}];
+const LVL=["None","Aware","Practicing","Fluent","Coaching"];
+const GOALS={prod:{n:"Daily productivity with AI tools",w:{tool:1.6,build:.7,mind:1}},ship:{n:"Ship an AI-native feature",w:{tool:.9,build:1.7,mind:1}},judg:{n:"Quality & safe judgment",w:{tool:.8,build:.8,mind:1.7}},lead:{n:"Lead adoption in my team",w:{tool:1,build:.8,mind:1.4}}};
+const TARGET={prod:{tool:4,build:2,mind:3},ship:{tool:3,build:4,mind:3},judg:{tool:3,build:3,mind:4},lead:{tool:4,build:3,mind:4}};
+
+// Role-specific lab exercises per layer, ordered roughly by difficulty
+const LABS={
+tool:{
+ backend:["Refactor one service module with an agent (Claude Code or similar); review the diff for changed public contracts, missing error paths and silent behavior changes","Have an agent write characterization tests for a legacy endpoint before you touch it; check each test actually fails when you mutate the code","Write a project instructions file (conventions, commands, no-go zones) and compare agent output quality before/after on the same task","Run a multi-step agent task (migration + tests + docs) in a branch; log every point where you had to intervene"],
+ frontend:["Ask an agent to convert one component to the design-system primitives; review the diff for accessibility regressions (labels, focus order, contrast)","Generate component tests with an assistant; delete any test that only snapshots and rewrite it to assert behavior","Write repo instructions for styling and state conventions; measure how many review comments drop on the next 3 agent PRs","Pair-prompt a full feature slice (UI + API mock + tests) and record where the agent hallucinated props or APIs"],
+ qa:["Use an assistant to draft test cases from a user story; mark which ones are redundant, missing edge cases or untestable","Have an agent convert a flaky UI test to a stable one; verify the root cause, not just the added waits","Generate exploratory-testing charters with AI, run two, and compare bug yield against your usual charters","Build a reusable prompt kit for bug reports (repro steps, environment, expected vs actual) and trial it for a week"],
+ sre:["Ask an agent to explain an unfamiliar runbook and produce a dry-run checklist; verify every command against docs before trusting it","Have an assistant draft an alert-tuning change; review the diff for blast radius and paging impact","Use an agent to summarize a past incident timeline from logs; compare with the human postmortem for omissions","Script a toil task with an agent, add guard rails (dry-run flag, confirmation) and peer review the result"],
+ em:["Use an assistant to synthesize one sprint's PR descriptions into a change summary; check it against what actually shipped","Try an agent on a real small ticket end-to-end so you understand the workflow your team is adopting","Draft a team working agreement for AI-assisted PRs (disclosure, review depth) with AI help, then edit it with the team","Analyze your own calendar/notes with an assistant to find delegation opportunities; validate with one direct report"],
+ pm:["Turn raw customer interview notes into themes with an assistant; trace every theme back to a quote and drop untraceable ones","Generate a first-draft spec with AI, then mark each assumption it invented that needs validation","Prototype a clickable flow with an AI coding tool to test an idea with users before engineering time","Build a prompt template for release notes and compare readability with the previous three releases"],
+ data:["Have an agent write a data-cleaning pipeline step; review the diff for silent row drops and type coercions","Ask an assistant to generate SQL for a known question; verify results against a hand-written query","Use an agent to add data-quality checks to an existing pipeline and inject bad data to see them fire","Document a dataset with AI help (columns, caveats, lineage) and have its owner correct it"]},
+build:{
+ backend:["Call an LLM API behind a feature flag for one internal endpoint; add timeouts, retries and a non-AI fallback","Build a tiny retrieval prototype over internal docs; write 20 golden questions and score answers","Add structured output (JSON schema) validation and log every rejection for a week","Write an eval harness that runs in CI and fails the build when quality drops below a threshold"],
+ frontend:["Build a streaming AI response UI with loading, partial, error and cancel states","Design UI affordances for uncertainty: citations, edit-before-send, undo","Add user feedback capture (thumbs + reason) wired to an eval dataset","Prototype an inline assistant in an existing screen and run a 5-user hallway test"],
+ qa:["Write an evaluation rubric for an AI feature (correctness, tone, safety) and grade 30 outputs","Build a regression set of prompts, including adversarial/prompt-injection cases","Automate a nondeterministic-output check using assertions on structure and key facts, not exact strings","Run a red-team session on an AI feature and file findings with severity"],
+ sre:["Add observability to an LLM call: latency, token cost, error rate, fallback rate dashboards","Design rate limiting and cost budgets for an AI endpoint; simulate a traffic spike","Write a runbook for AI-provider outages including graceful degradation","Set up SLOs for an AI feature that include a quality signal, not only availability"],
+ em:["Run a design review of an AI feature using a checklist: evals, fallback, cost, privacy, human-in-the-loop","Define success metrics for an AI feature before build starts (quality, adoption, cost)","Sponsor a 2-day team spike on an AI-native idea and run the demo + retro","Map your team's roadmap for features where AI changes the solution shape"],
+ pm:["Write a spec for an AI feature including failure modes and what 'good enough' means with examples","Build a small eval set with engineering: 25 real inputs and expected qualities","Define pricing/cost guardrails for an AI feature with token-cost estimates","Plan a staged rollout with quality gates and user feedback loops"],
+ data:["Build a retrieval prototype and measure retrieval precision separately from answer quality","Create an embedding-based search over a dataset and compare with keyword search on 20 queries","Set up an offline eval pipeline that tracks model output quality over time","Use an LLM for classification at scale; measure agreement with a human-labeled sample"]},
+mind:{
+ all:["Keep a 'trust log' for a week: every AI suggestion accepted, edited or rejected, and why","Review an AI-generated PR from a teammate using a checklist: correctness, security, tests, maintainability","Write a one-page decision note: which tasks in your role you delegate to AI, which you verify, which you never delegate","Find and document one case where the AI was confidently wrong; present what signal would have caught it earlier","Assess a data-privacy scenario: what code, data or secrets must never go into an AI tool, and why","Teach-back: explain to a peer how you decide when to stop prompting and write it yourself"]}};
+const LEARN={
+ tool:["Official tool documentation and quickstart guides for your assistant (e.g. Claude Code, Copilot)","Short video walkthrough of agentic coding workflows","Vendor or internal certification / badge on AI-assisted development","Internal playbook or curated prompt library for your codebase"],
+ build:["Provider API documentation and cookbook-style examples","Self-paced course on LLM application patterns (RAG, tool use, evals)","Engineering blog posts / case studies on production LLM systems","Certification track on building with generative AI (cloud or vendor)"],
+ mind:["Reading on responsible AI, model limitations and hallucination","Internal guidelines on AI usage, data handling and IP","Talk or paper on human-AI collaboration and automation bias","Case studies of AI failures and their postmortems"]};
+const COMM={
+ tool:["Weekly 30-min 'prompt clinic': bring one prompt that failed","Share a before/after diff in the team channel with what you learned","Pair-programming session with someone a level above you"],
+ build:["Demo your prototype at a show-and-tell / guild meeting","Join an AI-builders guild channel and answer one question","Write a short internal post on an eval you built"],
+ mind:["Run a 20-min 'AI fails' storytelling round in retro","Contribute one rule to the team's AI working agreement","Facilitate a discussion on review standards for AI-generated code"]};
+const EVID={
+ tool:["A merged PR produced mainly with an agent, with your review notes showing what you corrected","Measured before/after on one recurring task (time or review comments)","A shared instructions/prompt file adopted by at least one teammate"],
+ build:["A working prototype behind a flag, with fallback and timeouts","An eval set (20+ cases) with a baseline score recorded","Dashboard or log showing cost, latency and failure rate"],
+ mind:["Trust log with at least 15 entries and a written pattern summary","A review on someone else's AI-assisted PR that caught a real issue","A one-page delegation note reviewed by your lead or a peer"]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("al-skill-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("al-skill-"+k,JSON.stringify(v))}catch(e){}}};
+
+// ---- Individual inputs
+$("#role").innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#goal").innerHTML=Object.entries(GOALS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+$("#levels").innerHTML=LAYERS.map(L=>`<div><label class="l" for="lv-${L.k}">${L.n}</label><input type="range" id="lv-${L.k}" min="0" max="4" step="1" value="1"><div class="lvl"><span class="note">${L.d}</span><b id="lvt-${L.k}">Aware</b></div></div>`).join("");
+
+const st=store.get("ind",null);
+if(st){$("#name").value=st.name||"";$("#role").value=st.role||"backend";$("#hours").value=st.hours||4;$("#weeks").value=st.weeks||10;$("#goal").value=st.goal||"prod";LAYERS.forEach(L=>{if(st.lv&&st.lv[L.k]!=null)$("#lv-"+L.k).value=st.lv[L.k]})}
+
+function showPrefill(pf){$("#prefill").innerHTML=`<div class="banner ${pf.sample?"":"ok"}">Levels prefilled from the AI Adoption Index (overall ${+pf.score}/100)${pf.sample?" — <b>SAMPLE answers, not a real person</b>":""}. Adjust the sliders if they don't fit. <button id="pfx" style="padding:2px 10px;margin-left:6px">Dismiss</button></div>`;
+  $("#pfx").onclick=()=>{try{localStorage.removeItem("al-skill-prefill")}catch(e){}$("#prefill").innerHTML=""}}
+$("#impBtn").onclick=()=>{const t=$("#impTxt").value.trim(),m=t.match(/AUGENLOOP-IDX:([A-Za-z0-9+/=]+)/);
+  try{if(!m)throw 0;const d=JSON.parse(atob(m[1]));if(!d.lv)throw 0;
+    LAYERS.forEach(L=>{const v=+d.lv[L.k];if(v>=0&&v<=4)$("#lv-"+L.k).value=v});
+    const pf={score:+d.score||0,sample:!!d.sample};store.set("prefill",pf);showPrefill(pf);renderPlan();$("#impMsg").textContent="Levels applied.";$("#impTxt").value=""}
+  catch(e){$("#impMsg").textContent="That doesn't look like an Index code. It should start with AUGENLOOP-IDX:"}};
+(function(){const pf=store.get("prefill",null);if(!pf)return;
+  if(location.hash==="#from=index"){LAYERS.forEach(L=>{const v=(store.get("ind",{}).lv||{})[L.k];if(v!=null)$("#lv-"+L.k).value=v})}
+  showPrefill(pf)})();
+function readInd(){const lv={};LAYERS.forEach(L=>lv[L.k]=+$("#lv-"+L.k).value);let h=Math.max(1,Math.min(20,+$("#hours").value||4));return{name:$("#name").value.trim(),role:$("#role").value,hours:h,weeks:+$("#weeks").value,goal:$("#goal").value,lv}}
+
+function pick(arr,i){return arr[((i%arr.length)+arr.length)%arr.length]}
+
+function buildPlan(p){
+  const tgt=TARGET[p.goal],w=GOALS[p.goal].w;
+  const gap={},score={};
+  LAYERS.forEach(L=>{gap[L.k]=Math.max(0,tgt[L.k]-p.lv[L.k]);score[L.k]=(gap[L.k]+0.5)*w[L.k]});
+  const tot=Object.values(score).reduce((a,b)=>a+b,0);
+  // allocate weeks to layers proportional to score (largest remainder), min 1 each
+  const alloc={};let used=0;const rem=[];
+  LAYERS.forEach(L=>{const x=score[L.k]/tot*p.weeks;alloc[L.k]=Math.max(1,Math.floor(x));used+=alloc[L.k];rem.push([L.k,x-Math.floor(x)])});
+  rem.sort((a,b)=>b[1]-a[1]);let i=0;while(used<p.weeks){alloc[rem[i%3][0]]++;used++;i++}
+  while(used>p.weeks){const k=Object.keys(alloc).sort((a,b)=>alloc[b]-alloc[a])[0];alloc[k]--;used--}
+  // sequence: tool basics first (enables others), then build, mind interleaved, mind for reflection
+  const seq=[];const left={...alloc};const order=["tool","build","mind"];
+  while(seq.length<p.weeks){for(const k of order){if(left[k]>0&&seq.length<p.weeks){seq.push(k);left[k]--}}}
+  // stable grouping: sort into blocks but keep mind interleaved: simply group tool then alternate build/mind
+  const blocks=[];const t=seq.filter(k=>k==="tool"),b=seq.filter(k=>k==="build"),m=seq.filter(k=>k==="mind");
+  const firstTool=Math.ceil(t.length/2);for(let j=0;j<firstTool;j++)blocks.push("tool");
+  const rest=[...t.slice(firstTool)];let bi=0,mi=0;
+  while(blocks.length<p.weeks){if(bi<b.length)blocks.push(b[bi++]);if(mi<m.length&&blocks.length<p.weeks)blocks.push(m[mi++]);if(bi>=b.length&&mi>=m.length)while(rest.length&&blocks.length<p.weeks)blocks.push(rest.shift())}
+  const ckWeeks=new Set([Math.round(p.weeks/3),Math.round(2*p.weeks/3),p.weeks]);
+  // hours split L-L-L: labs get most, more learning if level is low
+  const cnt={tool:0,build:0,mind:0};
+  const weeks=blocks.map((k,idx)=>{
+    const n=cnt[k]++;const lvl=p.lv[k]+Math.min(n,2);
+    const lf=lvl<=1?.35:lvl===2?.25:.15, cf=.2, bf=1-lf-cf;
+    const labs=k==="mind"?LABS.mind.all:LABS[k][p.role];
+    const lab=pick(labs,Math.min(labs.length-1,Math.max(0,p.lv[k]-1))+n);
+    const wk={n:idx+1,layer:k,learn:{t:pick(LEARN[k],p.lv[k]+n),h:+(p.hours*lf).toFixed(1)},lab:{t:lab,h:+(p.hours*bf).toFixed(1)},comm:{t:pick(COMM[k],n+idx),h:+(p.hours*cf).toFixed(1)}};
+    if(ckWeeks.has(idx+1)){const covered=[...new Set(blocks.slice(0,idx+1))];const fin=idx+1===p.weeks;
+      wk.ck={title:fin?"Final checkpoint — demonstrate the skill":`Checkpoint ${[...ckWeeks].indexOf(idx+1)+1} — show evidence`,ev:covered.map(c=>({layer:c,e:EVID[c][fin?2:Math.min(2,[...ckWeeks].indexOf(idx+1))]})),
+        target:Object.fromEntries(covered.map(c=>[c,Math.min(4,p.lv[c]+(fin?Math.min(gap[c],2)||1:1))]))}}
+    return wk});
+  return{weeks,alloc,gap,tgt};
+}
+
+const LN=k=>LAYERS.find(L=>L.k===k).n;
+const PC={tool:"p-L",build:"p-B",mind:"p-C"};
+function renderPlan(){
+  const p=readInd();store.set("ind",p);
+  LAYERS.forEach(L=>$("#lvt-"+L.k).textContent=p.lv[L.k]+" · "+LVL[p.lv[L.k]]);
+  const P=buildPlan(p);
+  const who=p.name?esc(p.name)+" · ":"";
+  let h=`<h2>${who}${ROLES[p.role]} — <em>${p.weeks}-week plan</em></h2><p class="note">Goal: ${GOALS[p.goal].n} · ${p.hours} h/week · ${(p.hours*p.weeks).toFixed(0)} h total</p>
+  <div class="stats">${LAYERS.map(L=>`<div class="stat"><span class="mono">${L.n}</span><b>${p.lv[L.k]} → ${P.tgt[L.k]}</b><span class="note">${P.alloc[L.k]} focus week${P.alloc[L.k]>1?"s":""}</span></div>`).join("")}</div>
+  <p class="note" style="margin-top:10px">Each week mixes the <abbr class="j" tabindex="0" title="Three ways adults learn: Learn (courses), Lab (practice), Link (peers). Roughly 20/60/20 of the time.">L-L-L model</abbr>: <span class="pill p-L" title="Structured courses, docs and certifications">Learning Paths & Certifications</span> <span class="pill p-B" title="Hands-on practice on real work">Labs & Experiments</span> <span class="pill p-C" title="Learning with peers: demos, clinics, pairing">Learning Communities & Knowledge Sharing</span>. Resources are described by type — pick the specific source your org uses.</p>`;
+  P.weeks.forEach(w=>{
+    h+=`<div class="week${w.ck?" ck":""}"><h3>Week ${w.n} <span class="pill">${LN(w.layer)}</span></h3><div class="items">
+    <div class="it"><span class="pill p-L">Learning path</span><div>${esc(w.learn.t)}</div><small>${w.learn.h} h</small></div>
+    <div class="it"><span class="pill p-B">Lab</span><div>${esc(w.lab.t)}</div><small>${w.lab.h} h · keep notes in your trust/learning log</small></div>
+    <div class="it"><span class="pill p-C">Community</span><div>${esc(w.comm.t)}</div><small>${w.comm.h} h</small></div></div>`;
+    if(w.ck)h+=`<div class="ckbox"><span class="pill p-K">${esc(w.ck.title)}</span><ul>${w.ck.ev.map(e=>`<li><b>${LN(e.layer)}</b> (target level ${w.ck.target[e.layer]}): ${esc(e.e)}</li>`).join("")}</ul><div class="note">Success = evidence reviewed by a peer or lead, not self-reported hours.</div></div>`;
+    h+=`</div>`});
+  $("#plan").innerHTML=h;return{p,P};
+}
+
+function planMD(){
+  const{p,P}=renderPlanData();
+  let m=`# AI-Native Skilling Plan${p.name?" — "+p.name:""}\n\n- Role: ${ROLES[p.role]}\n- Goal: ${GOALS[p.goal].n}\n- Time: ${p.hours} h/week × ${p.weeks} weeks\n\n| Layer | Current | Target | Focus weeks |\n|---|---|---|---|\n`;
+  LAYERS.forEach(L=>m+=`| ${L.n} | ${p.lv[L.k]} (${LVL[p.lv[L.k]]}) | ${P.tgt[L.k]} | ${P.alloc[L.k]} |\n`);
+  P.weeks.forEach(w=>{m+=`\n## Week ${w.n} — ${LN(w.layer)}\n\n- **Learning Paths & Certifications** (${w.learn.h} h): ${w.learn.t}\n- **Labs & Experiments** (${w.lab.h} h): ${w.lab.t}\n- **Learning Communities & Knowledge Sharing** (${w.comm.h} h): ${w.comm.t}\n`;
+    if(w.ck){m+=`\n> **${w.ck.title}**\n`;w.ck.ev.forEach(e=>m+=`> - [ ] ${LN(e.layer)} (target ${w.ck.target[e.layer]}): ${e.e}\n`)}});
+  return m+`\n---\n_Generated by AugenLoop AI-Native Skilling Planner (prototype). Resource types only; choose specific sources from your org's catalog._\n`;
+}
+function renderPlanData(){const p=readInd();return{p,P:buildPlan(p)}}
+function dl(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/markdown"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+["#name","#role","#hours","#weeks","#goal",...LAYERS.map(L=>"#lv-"+L.k)].forEach(s=>$(s).addEventListener("input",renderPlan));
+$("#print").onclick=()=>window.print();
+$("#md").onclick=()=>{const p=readInd();dl(`skilling-plan-${(p.name||p.role).toLowerCase().replace(/\W+/g,"-")}.md`,planMD())};
+
+// ---- Team mode
+let team=store.get("team",[]);
+const SAMPLE=[["Sample · Ana","backend",3,1,2],["Sample · Ben","frontend",2,2,1],["Sample · Chen","qa",1,0,3],["Sample · Dana","sre",2,1,2],["Sample · Eli","data",3,3,2],["Sample · Fran","em",1,1,3]].map(r=>({name:r[0],role:r[1],tool:r[2],build:r[3],mind:r[4]}));
+function heatColor(v){const c=[["#F3D3C6","#8E3A1E"],["#F7E2CF","#8E3A1E"],["#F6EAD2","#7E5714"],["#DDE8DF","#3E5C43"],["#B9D0BD","#2F4733"]];return c[Math.max(0,Math.min(4,Math.round(v)))]}
+let showNames=!!store.get("names",false);
+const ABC=i=>{let s="";i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const disp=(r,i)=>showNames&&r.name?r.name:(/^(Sample|Ejemplo)/.test(r.name)?"Sample · ":"")+"Engineer "+ABC(i);
+const SHORT={tool:"Tool",build:"Build",mind:"Mindset"};
+function renderRows(){
+  $("#rows").innerHTML=team.length?`<div class="row mono hdr" aria-hidden="true"><span class="nm">Name or alias</span><span>Role</span><span>Tool</span><span>Build</span><span>Mindset</span><span></span></div>`+team.map((r,i)=>`<div class="row"><label><span class="cl">Name or alias</span><input class="nm" data-i="${i}" data-f="name" value="${esc(r.name)}" aria-label="Name or alias, row ${i+1}"></label><label><span class="cl">Role</span><select data-i="${i}" data-f="role" aria-label="Role, row ${i+1}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}"${k===r.role?" selected":""}>${v}</option>`).join("")}</select></label>${LAYERS.map(L=>`<label><span class="cl">${SHORT[L.k]}</span><input type="number" min="0" max="4" data-i="${i}" data-f="${L.k}" value="${r[L.k]}" aria-label="${L.n} level 0–4, row ${i+1}"></label>`).join("")}<button data-del="${i}" aria-label="Remove row ${i+1}">✕</button></div>`).join(""):`<p class="note">No engineers yet. Add one or load the sample team.</p>`;
+}
+function renderHeat(){
+  store.set("team",team);
+  if(!team.length){$("#heat").innerHTML=`<h2>Heatmap</h2><p class="note">Nothing to show yet.</p>`;return}
+  const avg={};LAYERS.forEach(L=>avg[L.k]=team.reduce((a,r)=>a+r[L.k],0)/team.length);
+  const weakest=[...LAYERS].sort((a,b)=>avg[a.k]-avg[b.k])[0];
+  const isS=team.some(r=>/^(Sample|Ejemplo)/.test(r.name));
+  let h=(isS?`<div class="banner"><b>Sample team.</b> Made-up demo data, not real people. Do not present these numbers as results.</div>`:"")+`<h2>Team <em>heatmap</em></h2><div class="tscroll"><table><thead><tr><th>Engineer</th><th>Role</th>${LAYERS.map(L=>`<th>${L.n}</th>`).join("")}<th>Avg</th></tr></thead><tbody>`;
+  team.forEach((r,i)=>{const a=LAYERS.reduce((s,L)=>s+r[L.k],0)/3;h+=`<tr><td>${esc(disp(r,i))}</td><td class="note">${ROLES[r.role]}</td>${LAYERS.map(L=>{const[bg,fg]=heatColor(r[L.k]);return`<td class="h" style="background:${bg};color:${fg}">${r[L.k]}</td>`}).join("")}<td class="h" style="background:var(--alt)">${a.toFixed(1)}</td></tr>`});
+  h+=`<tr><td><b>Team avg</b></td><td></td>${LAYERS.map(L=>{const[bg,fg]=heatColor(avg[L.k]);return`<td class="h" style="background:${bg};color:${fg}">${avg[L.k].toFixed(1)}</td>`}).join("")}<td></td></tr></tbody></table></div>
+  <p class="note">Scale: 0 none · 1 aware · 2 practicing · 3 fluent · 4 coaching. Self-reported; ${showNames?"names shown with consent":"anonymous rows (names hidden)"}.</p>`;
+  // pairings: for each layer, highest (>=3) coaches lowest (<=1)
+  const tm=team.map((r,i)=>({...r,name:disp(r,i)}));const pairs=[];LAYERS.forEach(L=>{const s=[...tm].sort((a,b)=>b[L.k]-a[L.k]);const coaches=s.filter(r=>r[L.k]>=3),learners=s.filter(r=>r[L.k]<=1).reverse();learners.forEach((l,i)=>{if(coaches.length)pairs.push({L:L.n,c:coaches[i%coaches.length].name,l:l.name})})});
+  const rc={};team.forEach(r=>rc[r.role]=(rc[r.role]||0)+1);const topRole=Object.keys(rc).sort((a,b)=>rc[b]-rc[a])[0];
+  const lowCount=LAYERS.map(L=>({L,n:team.filter(r=>r[L.k]<=1).length}));
+  h+=`<h3 style="margin-top:16px">Recommended team focus</h3><div class="items">
+  <div class="it"><span class="pill p-L">Shared learning path</span><div>Prioritize <b>${weakest.n}</b> (avg ${avg[weakest.k].toFixed(1)}): ${esc(LEARN[weakest.k][0])}.</div></div>
+  <div class="it"><span class="pill p-B">Team lab</span><div>${esc(weakest.k==="mind"?LABS.mind.all[1]:LABS[weakest.k][topRole][0])}</div><small>Run as a timeboxed mob session, then each person repeats on their own code.</small></div>
+  <div class="it"><span class="pill p-C">Community ritual</span><div>${esc(COMM[weakest.k][0])}</div></div></div>
+  <h3 style="margin-top:16px">Peer pairings</h3>${pairs.length?`<ul>${pairs.map(p=>`<li><b>${esc(p.c)}</b> coaches <b>${esc(p.l)}</b> on ${p.L}</li>`).join("")}</ul>`:`<p class="note">No clear coach/learner pairs (needs someone at ≥3 and someone at ≤1 in a layer).</p>`}
+  <p class="note">People at level ≤1: ${lowCount.map(x=>`${x.L.n} ${x.n}`).join(" · ")}. Use the Individual tab to generate a plan for each person.</p>`;
+  $("#heat").innerHTML=h;
+  if(!$("#cfoBox").classList.contains("hide"))cfoT();
+}
+function teamMD(){
+  let m=`# Team AI-Native Skills Heatmap\n\n| Engineer | Role | ${LAYERS.map(L=>L.n).join(" | ")} |\n|---|---|---|---|---|\n`;
+  team.forEach((r,i)=>m+=`| ${disp(r,i)} | ${ROLES[r.role]} | ${LAYERS.map(L=>r[L.k]).join(" | ")} |\n`);
+  if(team.length){m+=`| **Avg** | | ${LAYERS.map(L=>(team.reduce((a,r)=>a+r[L.k],0)/team.length).toFixed(1)).join(" | ")} |\n`}
+  return m+`\nScale: 0 none · 1 aware · 2 practicing · 3 fluent · 4 coaching.\n\n_Self-reported, shared voluntarily, never used for performance ratings.${showNames?" Names shown with each person's consent.":" Names hidden."}_\n`;
+}
+$("#rows").addEventListener("input",e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;team[i][f]=f==="name"||f==="role"?e.target.value:Math.max(0,Math.min(4,+e.target.value||0));renderHeat()});
+$("#rows").addEventListener("click",e=>{const d=e.target.dataset.del;if(d!=null){team.splice(+d,1);renderRows();renderHeat()}});
+$("#add").onclick=()=>{team.push({name:"Engineer "+(team.length+1),role:"backend",tool:1,build:1,mind:1});renderRows();renderHeat()};
+$("#sample").onclick=()=>{team=SAMPLE.map(r=>({...r}));renderRows();renderHeat()};
+$("#clear").onclick=()=>{if(team.length&&!confirm("Clear the whole team?"))return;team=[];renderRows();renderHeat()};
+$("#tmd").onclick=()=>dl("team-skills-heatmap.md",teamMD());
+$("#tprint").onclick=()=>window.print();
+
+const CURL={EUR:"de-DE",USD:"en-US",ARS:"es-AR",MXN:"es-MX",COP:"es-CO",BRL:"pt-BR"};
+function cur(){return $("#cCur").value||"EUR"}
+function eur(v){try{return new Intl.NumberFormat(CURL[cur()],{style:"currency",currency:cur(),maximumFractionDigits:0}).format(Math.round(v))}catch(e){return cur()+" "+Math.round(v)}}
+const WKS=44;
+function cfoCalc(){const g=(i,mx)=>Math.min(mx==null?1e9:mx,Math.max(0,+$("#"+i).value||0));
+  const c={hr:g("cHrs"),wk:Math.max(1,g("cWk",52)),rate:g("cRate"),P:Math.max(1,g("cScale")),sv:g("cSave"),ad:g("cAdopt",100),re:g("cReal",100),rp:g("cRamp",52)};
+  // working-week simulation over one year (WKS weeks): no time saved during training weeks, linear ramp after
+  let cum=0,pay=null;const cost=c.P*c.hr*c.wk*c.rate;
+  for(let w=1;w<=WKS;w++){let f=0;if(w>c.wk){const k=w-c.wk;f=c.rp>0?Math.min(1,k/c.rp):1}
+    cum+=c.P*(c.ad/100)*c.sv*(c.re/100)*f*c.rate;if(pay===null&&cost>0&&cum>=cost)pay=w}
+  c.cost=cost;c.val=cum;c.full=c.P*(c.ad/100)*c.sv*(c.re/100)*c.rate*WKS;c.pay=pay;c.benefitWks=Math.max(0,WKS-c.wk);return c}
+function cfoT(){const c=cfoCalc();$("#cCurL").textContent=cur();
+  const n=team.length;if(!n){$("#cfoBody").innerHTML=`<p class="note">Add people (or load the sample team) first.</p>`;return}
+  const isS=team.some(r=>/^(Sample|Ejemplo)/.test(r.name));
+  const avg={};LAYERS.forEach(L=>avg[L.k]=team.reduce((a,r)=>a+r[L.k],0)/n);const weak=[...LAYERS].sort((a,b)=>avg[a.k]-avg[b.k])[0];
+  const low=team.filter(r=>LAYERS.some(L=>r[L.k]<=1)).length, coach=team.filter(r=>LAYERS.some(L=>r[L.k]>=3)).length;
+  const pilot=n*c.hr*c.wk*c.rate;
+  $("#cfoTag").textContent=isS?"CFO summary · SAMPLE DATA":"CFO summary";
+  $("#cfoBody").innerHTML=(isS?`<div class="banner"><b>Sample data</b>: illustrative only.</div>`:"")+
+  `<p><b>Where the team is (totals only, no individual scores):</b> ${n} people; ${low} have at least one skill area at "tried it" or below; ${coach} could coach others. Weakest area: <b>${weak.n}</b> (avg ${avg[weak.k].toFixed(1)} of 4).</p>
+  <div class="kpis"><div class="kpi"><span class="note">Pilot cost (this team)</span><b>${eur(pilot)}</b><span class="note">${n} × ${c.hr} h × ${c.wk} wks of time</span></div>
+  <div class="kpi"><span class="note">Roll-out cost (${c.P} people)</span><b>${eur(c.cost)}</b><span class="note">time only, excl. licences</span></div>
+  <div class="kpi"><span class="note">Assumed value, year 1</span><b>${eur(c.val)}</b><span class="note">${c.benefitWks} benefit weeks after training, ramped</span></div>
+  <div class="kpi"><span class="note">Payback (assumed)</span><b>${c.pay?"week "+c.pay:"not in year 1"}</b><span class="note">full-ramp run-rate ${eur(c.full)}/yr</span></div></div>
+  <p><b>The ask:</b> run a ${c.wk}-week pilot with this team, internal coaches pairing with learners, then decide on roll-out using measured results.</p>
+  <p class="note"><b>Success criteria:</b> every person +1 level in ${weak.n.replace(/^[A-ZÁ-Ú](?![A-ZÁ-Ú])/,c=>c.toLowerCase())} (peer-reviewed evidence, not hours logged); measured time saved ≥ ${(c.sv/2).toFixed(1)} h/week before scaling.</p>
+  <h3 style="font-size:16px;margin-top:10px">Assumptions used</h3>
+  <table class="cfo-a"><tbody>
+  <tr><td>Working weeks / year</td><td>${WKS}</td></tr>
+  <tr><td>Time saved during training weeks</td><td>none (weeks 1–${c.wk})</td></tr>
+  <tr><td>Ramp to full benefit</td><td>linear over ${c.rp} weeks after training</td></tr>
+  <tr><td>Hours saved / adopter / week at full ramp</td><td>${c.sv} h (assumption)</td></tr>
+  <tr><td>Adoption rate</td><td>${c.ad}% (assumption)</td></tr>
+  <tr><td>Realisation factor (freed time that becomes useful work)</td><td>${c.re}% (assumption)</td></tr>
+  <tr><td>Loaded cost / hour</td><td>${eur(c.rate)}</td></tr>
+  <tr><td>Formula</td><td>value / week = people × adoption × hours saved × realisation × ramp × cost/hour</td></tr></tbody></table>`}
+$("#cfoT").onclick=()=>{cfoT();$("#cfoBox").classList.remove("hide");$("#cfoBox").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+$("#cfoX").onclick=()=>$("#cfoBox").classList.add("hide");
+$("#cfoPrint").onclick=()=>{document.body.classList.add("cfoprint");window.print();setTimeout(()=>document.body.classList.remove("cfoprint"),500)};
+["cHrs","cWk","cRate","cScale","cSave","cAdopt","cReal","cRamp","cCur"].forEach(i=>$("#"+i).addEventListener("input",()=>{cfoT();store.set("cfo",Object.fromEntries(["cHrs","cWk","cRate","cScale","cSave","cAdopt","cReal","cRamp","cCur"].map(k=>[k,$("#"+k).value])))}));
+(function(){const c=store.get("cfo",null);if(c)Object.entries(c).forEach(([k,v])=>{if($("#"+k)&&v!=null)$("#"+k).value=v})})();
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+$("#toBC").onclick=()=>{const c=cfoCalc(),n=team.length||1;const avg={};LAYERS.forEach(L=>avg[L.k]=team.length?team.reduce((a,r)=>a+r[L.k],0)/n:1);
+  const lv={};LAYERS.forEach(L=>lv[L.k]=Math.max(0,Math.min(4,Math.round(avg[L.k]))));
+  const code="AUGENLOOP-IDX:"+enc({v:1,src:"planner",lv,score:Math.round((avg.tool+avg.build+avg.mind)/3*25),head:c.P,hours:c.hr*c.wk,rate:c.rate,cur:cur(),adopt:c.ad,real:c.re,sample:team.some(r=>/^(Sample|Ejemplo)/.test(r.name))});
+  $("#bcCode").value=code;$("#bcBox").classList.remove("hide");
+  const ok=()=>{$("#bcMsg").textContent="Copied. In the Budget Case, open \"Prefill from another AugenLoop tool\" and paste."};
+  const fb=()=>{$("#bcCode").focus();$("#bcCode").select();$("#bcMsg").textContent="Copy this code, then paste it in the Budget Case."};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(ok,fb);else fb()};
+$("#showNames").checked=showNames;
+$("#showNames").addEventListener("change",e=>{showNames=e.target.checked;store.set("names",showNames);renderHeat()});
+$("#wipe").onclick=()=>{if(!confirm("Clear everything that this tool saved in this browser?"))return;try{Object.keys(localStorage).filter(k=>k.indexOf("al-skill-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  team=[];showNames=false;$("#showNames").checked=false;$("#name").value="";LAYERS.forEach(L=>$("#lv-"+L.k).value=1);$("#prefill").innerHTML="";renderPlan();renderRows();renderHeat();
+  try{Object.keys(localStorage).filter(k=>k.indexOf("al-skill-")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  $("#wipeMsg").textContent="Cleared everything this tool saved in your browser."};
+function tab(t){$("#ind").classList.toggle("hide",t!=="ind");$("#team").classList.toggle("hide",t!=="team");$("#tInd").classList.toggle("on",t==="ind");$("#tTeam").classList.toggle("on",t==="team");store.set("tab",t)}
+$("#tInd").onclick=()=>tab("ind");$("#tTeam").onclick=()=>tab("team");
+renderPlan();renderRows();renderHeat();tab(store.get("tab","ind"));
+</script>
+</body>
+</html>

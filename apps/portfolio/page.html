@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live portfolio</title>
+<meta name="claude:search" content="A project picker by Pablo Mazzeo. Visitors choose one of his projects from a list, see a large picture of it with what it does and who it is for, and use it on the same page, with a bar to switch to another one. Calm serif headings, a strong colour for each project. Also called a portfolio, a showcase or a project gallery.">
+<meta name="description" content="Projects by Pablo Mazzeo. Choose one, and open it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--soft:light-dark(#44546f,#a9abaf);--line:light-dark(#dfe1e6,#3d3f43);
+--hover:light-dark(#f1f2f4,#2b2c2f);--link:light-dark(#0c66e4,#85b8ff);--focus:light-dark(#0c66e4,#85b8ff);
+--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,p,dl,dd{margin:0}
+h1{font:300 clamp(38px,4.2vw,52px)/1.05 var(--serif);letter-spacing:-.025em}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
+main{display:grid;min-height:100svh}
+.side{display:flex;flex-direction:column;gap:24px;padding:clamp(12px,3vw,40px) max(16px,4vw)}
+.by{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.tongue{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--link);font-size:15px;cursor:pointer;white-space:nowrap}
+.by .tongue{margin-right:-12px}
+#bar .tongue{font-size:14px;margin-left:auto}
+.tongue:hover,footer a:hover{text-decoration:underline}
+.tongue:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:3px}
+footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:inline-block;padding:10px 0}
+.top .label{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:20px}
+.top h1{margin-top:10px}
+.top .say{font:italic 400 20px/1.4 var(--serif);color:var(--soft);margin-top:12px;max-width:30ch}
+.item{border-top:1px solid var(--line);scroll-margin-top:8px}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item h2{font:inherit}
+.item h2 button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr) 44px;column-gap:4px;align-items:center;width:100%;padding:16px 0;cursor:pointer}
+.item h2 b,.item h2 span{grid-column:2}
+.n{grid-row:1;font:400 13px var(--sans);letter-spacing:.06em;color:var(--soft);font-variant-numeric:tabular-nums}
+.d{grid-column:3;grid-row:1/3;justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklab,var(--own) 12%,var(--ground));transition:background .2s}
+.d::before{content:"";width:22px;height:22px;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff));-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat}
+[aria-expanded=true]>.d{background:var(--own)}[aria-expanded=true]>.d::before{background:#fff}
+.item h2 button:hover b{color:var(--link)}
+.item h2 button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+.item b{display:block;font:400 25px/1.2 var(--serif);letter-spacing:-.01em}
+.item h2 span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.more{padding:0 0 28px 40px}
+.more dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin-top:14px;font-size:15px}
+.more dt{color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;align-items:center}
+.act a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);text-decoration:none}
+.act a:hover{filter:brightness(.9)}
+.stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vw,56px) 16px}
+.stage a{display:block}
+.stage img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;box-shadow:0 12px 40px #00000033}
+.item .stage{margin:0 0 16px;border-radius:8px;padding:12px}
+.item .stage img{border-radius:4px;box-shadow:none}
+.act a::after{content:"";flex:none;width:7px;height:7px;margin-left:11px;border:solid;border-width:2px 2px 0 0;rotate:45deg}
+footer{color:var(--soft);margin-top:auto;padding-top:20px}
+footer span{display:block;font:italic 400 19px/1.4 var(--serif)}
+.sorry a{display:inline-flex}
+@media(min-width:900px){
+ .item{scroll-margin-top:100svh}
+ main{grid-template-columns:minmax(340px,5fr) minmax(0,8fr)}
+ .side{padding-left:max(32px,4vw);padding-right:clamp(28px,3vw,48px)}
+ .stage.light{position:sticky}
+ .stage{top:0;height:100svh;padding-left:clamp(28px,4vw,72px);padding-right:0}
+ .stage img{border-radius:8px 0 0 8px;object-fit:cover;object-position:left top;height:min(76svh,100%);aspect-ratio:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
+   It is behind the picture of a project, and on the screen while a project opens. */
+.light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
+isolation:isolate;position:relative;background:radial-gradient(circle at var(--x,72%) var(--y,24%),var(--glow),transparent 46%),linear-gradient(var(--sky),var(--deep))}
+.light::before,.light::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.light::before{background:color-mix(in oklab,var(--own) 62%,light-dark(#fff,#0b0d10));-webkit-mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;opacity:.5}
+.light::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M309 136Q331 146 353 157Q375 168 396 180Q417 191 438 202Q459 214 479 225M23 482Q52 479 82 476Q111 475 141 474Q171 473 201 474Q231 475 261 477Q291 480 320 483Q349 486 378 490Q407 495 436 500M604 819Q634 819 664 819Q694 820 724 821Q754 821 784 823Q814 824 844 825Q874 826 904 827Q934 828 964 829M-17 390Q13 388 43 387Q72 387 102 388Q132 389 162 391Q192 394 221 397M214 496Q244 497 274 498Q304 501 333 503Q363 507 392 510Q421 515 450 519M883 111Q898 125 913 138Q929 151 946 164Q962 177 980 189Q997 202 1016 214Q1035 226 1054 238Q1074 250 1095 261M659 525Q686 532 713 539Q740 546 767 553Q794 560 822 566Q849 573 876 579M598 357Q621 367 644 378Q666 388 690 398Q713 408 736 418Q760 428 784 438Q808 447 832 457Q857 466 882 475M-7 773Q17 763 42 754Q67 745 93 737Q120 730 147 723Q175 717 203 712Q232 707 261 703Q291 700 320 697Q350 695 380 694M418 487Q446 492 474 498Q502 503 530 509Q558 516 585 522Q613 529 640 535Q668 542 695 549Q722 555 750 562Q777 569 804 575M579 614Q608 618 637 622Q665 627 694 631Q723 636 752 641Q781 645 809 650M603 575Q631 580 660 586Q688 591 716 597Q744 603 772 608Q801 614 829 619Q857 624 886 630Q914 635 943 639Q972 644 1001 648M51 641Q79 634 107 629Q135 624 164 619Q193 616 223 613Q253 611 283 609M646 447Q671 456 696 464Q721 473 746 482Q772 490 798 499Q823 507 849 515Q876 523 902 530Q929 537 956 545Q983 551 1011 558Q1039 564 1067 570Q1095 575 1123 580M826 419Q850 429 873 439Q898 448 922 457Q947 466 973 475Q998 483 1024 491Q1051 499 1078 506Q1105 513 1133 519Q1160 525 1189 531Q1217 536 1246 540Q1275 544 1304 548M352 224Q375 234 398 244Q421 254 444 265Q466 276 488 286Q510 297 532 308Q554 318 577 329Q599 340 621 351M737 220Q754 232 772 245Q790 257 808 270Q827 282 846 294Q866 306 886 318Q906 329 927 340Q949 352 971 362Q993 373 1016 383M539 788Q569 787 599 788Q629 788 659 789Q689 790 719 791Q748 793 778 794Q808 796 838 797Q868 799 898 800Q928 802 958 803Q987 804 1017 805Q1047 806 1077 807M268 882Q296 876 325 871Q354 867 383 863Q412 859 441 856Q471 854 501 852M524 148Q541 161 559 174Q577 186 594 199Q612 211 630 224Q648 236 667 249Q685 261 704 273Q723 285 743 297Q762 309 782 321M113 440Q143 440 173 441Q203 442 233 445Q262 447 292 451Q321 455 350 459M1037 70Q1053 83 1071 95Q1088 108 1106 120Q1125 133 1144 145Q1164 156 1185 168Q1206 179 1227 190Q1250 201 1273 211Q1296 221 1320 231M328 315Q354 323 379 332Q405 340 430 349Q455 358 480 367Q505 376 529 385Q554 394 578 403Q603 413 627 422Q652 431 676 441Q701 450 726 459Q751 468 776 477M601 411Q625 420 650 429Q674 438 699 448Q724 457 749 466Q774 475 799 483M1017 427Q1042 436 1067 444Q1093 453 1119 461Q1145 468 1172 475Q1200 482 1228 488M9 631Q36 624 64 618Q92 612 120 607Q149 603 178 599Q208 596 238 594Q268 593 298 593Q328 593 358 593Q388 595 417 597Q447 599 477 602Q506 605 535 608M264 347Q292 353 320 360Q347 367 374 374Q400 381 427 389Q453 397 479 405Q505 413 530 422Q556 430 581 439Q607 447 632 456M-34 416Q-5 413 25 410Q55 409 85 409Q115 409 145 410Q175 412 204 414Q234 417 263 421Q292 425 321 429M636 444Q662 453 687 462Q712 471 737 479Q763 488 788 496Q814 504 840 512Q866 520 893 528Q919 535 946 543M816 116Q831 130 846 143Q861 156 877 169Q893 182 910 195Q927 208 945 220Q963 233 982 245Q1001 257 1021 269M394 825Q423 822 453 820Q483 818 513 817Q542 816 572 815Q602 815 632 815Q662 816 692 816Q722 817 752 818Q782 819 812 820Q842 821 872 823Q902 824 932 825M32 404Q62 403 92 403Q122 404 152 405Q181 407 211 410Q240 413 270 417Q298 421 327 426Q355 431 384 437Q411 443 439 449M947 737Q977 740 1006 742Q1036 744 1066 746Q1096 747 1126 748Q1156 749 1186 750Q1216 750 1246 750Q1276 749 1306 749Q1336 747 1366 746M745 888Q775 888 805 888Q835 889 865 889Q895 889 925 889Q955 890 985 890Q1015 889 1045 889Q1075 889 1105 888Q1135 887 1165 886Q1195 884 1225 882Q1255 880 1284 878M1032 136Q1049 148 1067 161Q1086 173 1105 185Q1125 197 1145 209Q1166 220 1188 231Q1210 242 1233 252Q1257 262 1281 271M112 593Q142 589 171 585Q201 583 230 581Q260 580 290 579Q320 580 350 581M493 530Q521 535 549 541Q578 547 606 552Q633 558 661 564Q689 571 717 577Q745 583 773 589Q800 595 828 601Q856 606 885 612M261 131Q285 141 308 151Q330 162 352 173Q374 183 396 194Q417 206 439 217Q460 228 481 239Q502 251 522 262Q543 273 564 285M635 287Q655 298 676 310Q696 322 717 333Q738 344 759 355Q781 367 802 377Q825 388 847 399Q870 409 894 419M727 464Q752 473 777 481Q803 490 828 498Q854 507 880 515Q907 522 933 530M461 784Q490 783 520 782Q550 782 580 782Q610 782 640 783Q670 784 700 785Q730 787 760 788Q790 790 820 791Q850 793 879 795Q909 796 939 798Q969 799 999 800M394 355Q420 363 445 371Q471 380 496 389Q521 397 546 406Q571 415 596 424Q621 433 645 442Q670 451 695 460Q720 469 746 478Q771 486 797 495Q822 503 848 511M663 56Q677 69 691 83Q706 96 720 110Q735 123 750 136Q765 150 780 163M1063 397Q1087 406 1112 415Q1137 423 1163 431Q1190 439 1217 446Q1244 453 1272 459M328 47Q348 59 368 71Q387 83 406 95Q425 107 444 119Q462 131 481 144M586 483Q613 490 639 498Q666 506 692 513Q719 521 745 528Q772 536 799 543Q826 550 853 557Q880 564 907 570Q935 577 963 583' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;opacity:.8}
+{{shapes}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .light::after{opacity:.2}}:root[data-theme=dark] .light::after{opacity:.2}
+/* An open project fills the page under one bar. */
+.open{overflow:hidden}
+.open main{display:none}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--ground)}
+#bar{display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--own),var(--line) 70%) 1;font-size:14px;font-weight:500}
+#bar a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);text-decoration:none;white-space:nowrap;border-block:3px solid transparent}
+#bar a:hover{color:var(--ink);background:var(--hover)}
+#bar a:focus-visible,#bar select:focus-visible{outline-offset:-3px}
+#bar .back{color:var(--ink)}
+#bar .back::before{content:"";flex:none;width:7px;height:7px;margin-right:9px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+#bar a[aria-current]{color:var(--ink);border-bottom-color:var(--own)}
+#bar select{flex:1;min-width:0;height:44px;padding:0 8px;border:0;background:var(--ground);color:var(--ink);font:500 16px var(--sans);text-align-last:right;text-overflow:ellipsis}
+@media(max-width:480px){#bar{padding:0 4px;gap:0}#bar a{padding:0 8px}#bar select{padding:0 0 0 4px}}
+@media(max-width:340px){#bar{padding:0 2px}#bar a{padding:0 4px}#bar select{padding:0}}
+#frames{position:relative}
+#frames p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 max(24px,8vw) 12vh;color:var(--soft)}
+#frames p:empty{display:none}
+#frames b{font:300 clamp(44px,7vw,84px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+#frames i{font:italic 300 clamp(19px,2.2vw,26px)/1.35 var(--serif)}
+#frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
+#note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+/* On a phone the list opens with its own sky. On a wide screen the picture has it. */
+@media(min-width:900px){.top.light{background:none}.top.light::before,.top.light::after{display:none}}
+@media(max-width:899px){.top.light{margin:calc(-1*clamp(12px,3vw,40px)) calc(-1*max(16px,4vw)) 0;padding:clamp(12px,3vw,40px) max(16px,4vw) 104px}.top.light::before,.top.light::after{top:auto;height:92px}.top .say,.top .label{color:var(--ink)}.more{padding-left:0}}
+#frames iframe.coming{opacity:0}
+@media(max-width:1479px){#bar .to{display:none}}
+@media(min-width:1480px){#bar select{display:none}}
+@media print{.stage{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="side">
+ <header class="top light" style="--own:{{colour}}">
+  <p class="by">Pablo Mazzeo <button type="button" class="tongue" lang="es">Español</button></p>
+  <p class="label" data-es="Proyectos">Projects</p>
+  <h1 data-es="Elegí un proyecto">Choose a project</h1>
+  <p class="say" data-es="Cada uno funciona acá mismo.">Each one works right here.</p>
+ </header>
+ <div id="list">
+{{items}}
+ </div>
+ <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a></footer>
+</div>
+<div class="stage light" id="stage" style="--own:{{colour}}">
+ <a id="look" href="#{{first}}" tabindex="-1" aria-hidden="true"><img id="shot" src="{{picture}}" alt="" width="1440" height="900"></a>
+</div>
+</main>
+<div id="app" hidden>
+ <nav id="bar" aria-label="Projects">
+  <a class="back" href="#projects" data-es="Proyectos">Projects</a>
+{{links}}
+  <select id="pick" aria-label="Open another project">
+{{options}}
+  </select>
+  <button type="button" class="tongue" lang="es">Español</button>
+ </nav>
+ <div id="frames" class="light"><p role="status" id="note"></p></div>
+</div>
+<script>
+{
+const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
+const items=[...document.querySelectorAll('.item')],stage=$('#stage'),shot=$('#shot'),app=$('#app'),frames=$('#frames'),pick=$('#pick');
+const narrow=matchMedia('(max-width:899px)'),byId=id=>items.find(i=>i.id===id),running=new Map(),sounds=new Map();
+let now=null,open=null,part='',lang='en';
+
+/* ---- the language: the browser's one, or the one that the person chose here ---- */
+const LANG='portfolio/lang';
+function speak(l){
+ lang=l;root.lang=l==='es'?'es-AR':'en';
+ for(const el of document.querySelectorAll('[data-es]')){el.dataset.en??=el.textContent;el.textContent=el.dataset[l]}
+ for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
+ title();
+ picture(now||items[0]);
+ $('#bar').setAttribute('aria-label',l==='es'?'Proyectos':'Projects');pick.setAttribute('aria-label',l==='es'?'Abrir otro proyecto':'Open another project');
+}
+function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';document.title=open?`${nameOf(open)} · ${page}`:page}
+const nameOf=item=>$('h2 b',item).textContent;
+// A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
+const change=()=>{
+ speak(lang==='es'?'en':'es');
+ try{localStorage.setItem(LANG,lang)}catch(e){}
+ for(const i of items)own(i,true);
+ if(open)turn(open,running.get(open.id));
+};
+for(const t of document.querySelectorAll('.tongue'))t.addEventListener('click',change);
+// The page of a project: its source has one language, and the other one is a folder in it.
+const pageOf=item=>`projects/${item.id}/${lang===item.dataset.language?'':lang+'/'}index.html`;
+// A project that keeps its own choice of language gets the one of this page: at the first start, and when it changes here.
+function own(item,again){
+ if(item.dataset.keeps)try{for(const[k,v]of Object.entries(JSON.parse(item.dataset.keeps)))if(again||localStorage.getItem(item.id+'/'+k)===null)localStorage.setItem(item.id+'/'+k,v[lang])}catch(e){}
+}
+function turn(item,f){
+ if(!f||f.dataset.lang===lang)return;
+ let at='';try{at=f.contentWindow.location.hash}catch(e){}
+ f.dataset.lang=lang;f.title=nameOf(item);
+ f.contentWindow.location.replace(pageOf(item)+at);
+}
+{let l=null;try{l=localStorage.getItem(LANG)}catch(e){}speak(l==='es'||l==='en'?l:/^es\b/i.test(navigator.language)?'es':'en')}
+
+/* ---- the list ---- */
+// The list starts closed, so all projects show at once. On a phone the picture sits inside the chosen project. On a wide screen it fills the right side.
+const place=()=>{stage.hidden=narrow.matches&&!now;const home=narrow.matches&&now?$('.more',now):$('main');if(stage.parentElement!==home){if(narrow.matches)home.prepend(stage);else home.append(stage)}};
+function picture(item){shot.src=`pictures/${item.id}.${lang}.jpg`}
+function show(item){
+ if(item===now)return;
+ now=item;
+ for(const i of items){const on=i===item;$('h2 button',i).setAttribute('aria-expanded',on);$('.more',i).hidden=!on}
+ if(item){stage.style.setProperty('--own',item.dataset.colour);picture(item);$('#look').href='#'+item.id}
+ place();
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('h2 button');if(b){const item=b.closest('.item');show(item===now?null:item);if(now&&narrow.matches)now.scrollIntoView()}});
+narrow.addEventListener('change',place);
+
+/* ---- an open project. It stays open behind the others, so a switch loses nothing ---- */
+function start(item){
+ const f=document.createElement('iframe');
+ f.title=nameOf(item);f.dataset.lang=lang;own(item);
+ f.allow='microphone; autoplay; clipboard-write; fullscreen';
+ f.src=pageOf(item)+(part?'#'+part:'');
+ // It comes in softly when it is ready, or after two seconds when something in it is slow. A page that is not a project (a lost connection, a missing file) stays hidden, and the note says so.
+ const real=()=>{try{return Boolean(f.contentDocument.querySelector('script[data-project]'))}catch(e){return false}};
+ const done=()=>{try{return f.contentDocument.readyState==='complete'&&f.contentWindow.location.href!=='about:blank'}catch(e){return true}};   // not one that a change of language just stopped
+ const come=()=>{if(!real())return false;f.classList.remove('coming');if(open===item)$('#note').replaceChildren();return true};
+ f.className='coming';f.addEventListener('load',()=>{if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
+ running.set(item.id,f);frames.append(f);
+ return f;
+}
+const say=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+function sorry(item,f){
+ f.remove();running.delete(item.id);
+ if(open!==item)return;
+ const again=say('button',lang==='es'?'Probar otra vez':'Try again');again.type='button';again.onclick=()=>enter(item);
+ $('#note').replaceChildren(say('span',lang==='es'?'No se pudo abrir':'Could not open'),say('b',nameOf(item)),say('i',lang==='es'?'Puede ser la conexión. Lo que guardaste sigue en su lugar.':'It may be the connection. What you saved is still there.'),again);
+ again.focus();
+}
+function enter(item){
+ quiet(item);
+ let f=running.get(item.id);
+ // While a project opens, its name is on the light of its colour.
+ if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('h2 span',item).textContent));f=start(item)}
+ else if(f.dataset.lang!==lang)turn(item,f);
+ else if(part){f.contentWindow.location.hash=part;f.contentWindow.location.reload()}
+ part='';open=item;show(item);
+ root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
+ for(const[id,x]of running)x.hidden=id!==item.id;
+ for(const a of document.querySelectorAll('#bar .to'))a.hash===`#${item.id}`?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ pick.value=item.id;title();
+ f.focus();
+}
+function leave(){
+ if(!open)return;
+ quiet(null);
+ const item=open;open=null;
+ root.classList.remove('open');app.hidden=true;title();
+ item.scrollIntoView({block:'nearest'});$('.act a',item).focus({preventScroll:true});
+}
+// A project that goes to the back stops speaking and listening.
+function quiet(next){
+ if(!open||open===next)return;
+ for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
+}
+const go=()=>{const item=byId(location.hash.slice(1));if(!item)leave();else if(item!==open||part)enter(item)};
+addEventListener('hashchange',go);
+// The glow follows the pointer, as in the survival kit.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
+// With the arrow keys a person walks along the closed list, and Enter opens the choice. With a pointer the choice opens at once.
+let walk=false;
+pick.addEventListener('keydown',e=>{if(e.key==='Enter'&&open&&pick.value!==open.id){e.preventDefault();walk=false;location.hash=pick.value}else walk=/^(Arrow|Home|End|Page)|^.$/.test(e.key)&&!e.altKey&&e.key!==' '});
+pick.addEventListener('pointerdown',()=>{walk=false});
+pick.addEventListener('change',()=>{if(!walk)location.hash=pick.value;walk=false});
+pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
+
+/* What inside.js, in each page of a project, needs from this page. */
+window.PORTFOLIO={
+ sounds,
+ byAddress:url=>items.find(i=>i.dataset.url===url)?.id||null,
+ open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';if(location.hash==='#'+id)go();else location.hash=id},
+};
+place();
+go();
+}
+</script>
+</body>
+</html>

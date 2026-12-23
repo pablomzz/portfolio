@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevEx One-Pager · AugenLoop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style id="pageStyle">@page{size:A4 landscape;margin:0}
+/* a11y: WCAG 2.2 AA helpers */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+main#main{display:contents}
+:focus-visible{outline:3px solid #A84928;outline-offset:2px}
+input[type=checkbox],input[type=radio]{min-width:24px!important;min-height:24px!important}
+input[type=range]{min-height:24px}
+@media (max-width:640px),(pointer:coarse){a.logo{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:640px),(pointer:coarse){button,select,summary,input[type=text],input[type=number],input[type=search],input[type=date],input[type=email],a.btn,[role=button]{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style></style>
+<style>
+:root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--coral:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:2px;font-family:Fraunces,serif;font-weight:700;font-size:20px}
+.eye{display:inline-block;width:14px;height:11px;background:#fff;border:1.5px solid var(--text);border-radius:50%;position:relative;margin:0 1px;vertical-align:-1px}
+.eye::after{content:"";position:absolute;width:5px;height:5px;background:#5A3A28;border-radius:50%;left:4px;top:2px}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:30px;margin:0;line-height:1.15}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--terra)}
+h2{font-family:Fraunces,serif;font-size:20px;margin:0 0 10px}
+.prod p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:980px){.grid{grid-template-columns:380px 1fr;align-items:start}.formcard{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 24px rgba(90,58,40,.07)}
+.pill{display:inline-block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--muted)}
+.pill.sample{background:#F7E3D6;color:var(--terra)}
+label{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:12px;color:var(--muted);margin:10px 0 3px}
+input,textarea,select{width:100%;font:inherit;font-size:14px;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:1px dashed var(--line);border-radius:16px;padding:6px 12px 12px;margin:12px 0 0}
+legend{font-family:Fraunces,serif;font-weight:700;padding:0 6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row3 .full{grid-column:1/-1}
+.hint,.err,.msg,.chk,.helper{font-family:"DM Sans",system-ui,sans-serif}
+.helper{font-size:13px;color:var(--muted);margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.helper button{font-size:13px;padding:4px 12px}
+.chk{display:flex;align-items:center;gap:6px;text-transform:none;font-family:"DM Sans";font-size:13px;color:var(--text)}
+.chk input{width:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:var(--terra);border-color:var(--terra);color:#fff}
+button[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.stage{margin-top:14px;background:var(--alt);border-radius:20px;padding:12px;display:flex;justify-content:center}
+#out svg{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 30px rgba(90,58,40,.12);background:#FFFDF9}
+#out.a4{max-width:640px;width:100%}
+#out.slide{width:100%}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.msg{font-size:13px;color:var(--sage);min-height:1em}
+.err{color:var(--terra);font-size:12px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+footer b{font-family:Fraunces,serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ body{background:#fff}
+ .wrap{padding:0;max-width:none}
+ header,.formcard,.toolbar,.hint,.msg,footer,.no-print{display:none!important}
+ .grid{display:block}.card{border:0;box-shadow:none;padding:0;background:none}
+ .stage{background:none;padding:0;margin:0}
+ #out,#out.a4{max-width:none;width:100%}
+ #out svg{box-shadow:none;border-radius:0;width:100vw;height:100vh}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="open">
+ <h1>DevEx <em>One-Pager</em></h1>
+ <p class="say">The whole story on one page.</p>
+ <details class="about"><summary>About this tool</summary><p class="lead">Turn your developer-experience numbers into a board-ready slide or A4 page: health, 7 surfaces, trends, one risk, one ask.</p></details>
+</header>
+<main id="main">
+
+<div class="grid">
+<section class="card formcard" aria-labelledby="fh">
+  <div class="toolbar" style="justify-content:space-between"><h2 id="fh">Your <em>inputs</em></h2><span class="pill sample" id="sampleBadge">SAMPLE · fictional</span></div>
+  <div class="toolbar"><button id="loadSample">Load sample</button><button id="clearAll">Start blank</button></div>
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <div class="row"><div><label for="org">Org / team</label><input id="org"></div><div><label for="period">Period</label><input id="period"></div></div>
+    <label for="health">Overall DevEx health (0–100)</label><input id="health" type="number" min="0" max="100" aria-describedby="meanHint">
+    <p class="helper" id="meanHint"><span id="meanTxt">Tip: health can be the plain mean of the 7 surfaces.</span><button type="button" id="useMean">Use mean of 7</button></p>
+    <fieldset><legend>7 surfaces (0–100)</legend><div class="row" id="surfIn"></div></fieldset>
+    <fieldset><legend>3 trends</legend><div id="trendIn"></div><p class="hint" style="margin-top:4px">Tick "higher is better" per metric; colour follows whether the move is good.</p></fieldset>
+    <fieldset><legend>Risk &amp; ask</legend>
+      <label for="risk">Top risk</label><textarea id="risk"></textarea>
+      <label for="ask">Ask / decision needed</label><textarea id="ask"></textarea>
+    </fieldset>
+    <label for="methods">Methods note</label><textarea id="methods"></textarea>
+    <label class="chk"><input type="checkbox" id="isSample"> This is sample data (shows "SAMPLE DATA" watermark)</label>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</section>
+
+<section class="card" aria-labelledby="ph">
+  <div class="toolbar" style="justify-content:space-between">
+    <h2 id="ph">Preview</h2>
+    <div class="toolbar" role="group" aria-label="Format"><button id="mSlide" aria-pressed="true">Slide 16:9</button><button id="mA4" aria-pressed="false">A4 page</button></div>
+  </div>
+  <div class="toolbar no-print" style="margin-top:8px">
+    <button class="prints primary" id="printBtn">Print / Save PDF</button>
+    <a class="btn" id="svgDl" download="devex-one-pager.svg" href="#">Download SVG</a>
+    <a class="btn" id="mdDl" download="devex-one-pager.md" href="#">Download Markdown</a>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="stage"><div id="out" class="slide" aria-live="polite"></div></div>
+  <p class="hint">Print uses the current format (landscape for slide, portrait for A4). Saved in this browser only.</p>
+</section>
+</div>
+
+</main>
+<footer><p>An <b>AugenLoop</b> Lab prototype · by Pablín</p><p>Prototype — sample data, no data leaves your browser.</p></footer>
+</div>
+
+<script>
+var SURF=["Flow & Delivery","Quality & Reliability","Developer Experience","Collaboration","AI Adoption","AI Impact","Business Outcomes"];
+var SHORT=["Flow","Quality","DevEx","Collab","AI adopt","AI impact","Business"];
+var C={bg:"#FBF5EC",alt:"#F4EADB",panel:"#FFFDF9",line:"#E6D8C3",text:"#2A211C",muted:"#6E5F55",terra:"#A84928",coral:"#E07A4F",honey:"#C98B2B",sage:"#506D55",plum:"#7A4E6B"};
+var KEY="augenloop.devexOnePager.v1";
+function sample(){return{org:"Northwind Platform Group",period:"Q3 2026",health:64,surf:[72,61,58,74,66,52,63],
+ trends:[{m:"PR lead time (hours)",b:41,a:26,up:false},{m:"Change failure rate (%)",b:14,a:17,up:false},{m:"Weekly AI-assisted PRs (%)",b:22,a:39,up:true}],
+ risk:"Change failure rate is creeping up as AI-assisted throughput grows; review depth is not keeping pace.",
+ ask:"Approve 2 engineers for 1 quarter to build automated review guardrails and test-impact analysis.",
+ methods:"Health = simple mean of the 7 surface scores (0–100), equal weights, no normalisation. Telemetry from VCS + CI; survey n=48 (71% response).",
+ sample:true,mode:"slide"};}
+function blank(){return{org:"",period:"",health:"",surf:["","","","","","",""],trends:[{m:"",b:"",a:"",up:true},{m:"",b:"",a:"",up:true},{m:"",b:"",a:"",up:true}],risk:"",ask:"",methods:"",sample:false,mode:st?st.mode:"slide"};}
+var st=null;
+try{st=JSON.parse(localStorage.getItem(KEY));}catch(e){st=null;}
+if(!st||!st.surf||st.surf.length!==7||!st.trends)st=sample();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){if(v===""||v==null)return null;var n=Number(v);return isFinite(n)?n:null;}
+function clamp(n){return Math.max(0,Math.min(100,n));}
+
+// build form
+(function(){var h="";SURF.forEach(function(s,i){h+='<div><label for="s'+i+'">'+esc(s)+'</label><input id="s'+i+'" type="number" min="0" max="100" data-s="'+i+'"></div>';});$("surfIn").innerHTML=h;
+ h="";for(var i=0;i<3;i++){h+='<div class="row3"><div class="full"><label for="tm'+i+'">Metric '+(i+1)+'</label><input id="tm'+i+'"></div><div><label for="tb'+i+'">Before</label><input id="tb'+i+'" type="number" step="any"></div><div><label for="ta'+i+'">After</label><input id="ta'+i+'" type="number" step="any"></div></div><label class="chk"><input type="checkbox" id="tu'+i+'"> higher is better</label>';}
+ $("trendIn").innerHTML=h;})();
+var FIELDS=["org","period","health","risk","ask","methods"];
+function toForm(){FIELDS.forEach(function(k){$(k).value=st[k]==null?"":st[k];});
+ st.surf.forEach(function(v,i){$("s"+i).value=v==null?"":v;});
+ st.trends.forEach(function(t,i){$("tm"+i).value=t.m;$("tb"+i).value=t.b;$("ta"+i).value=t.a;$("tu"+i).checked=!!t.up;});
+ $("isSample").checked=!!st.sample;}
+function fromForm(){FIELDS.forEach(function(k){st[k]=$(k).value;});
+ for(var i=0;i<7;i++)st.surf[i]=$("s"+i).value;
+ for(i=0;i<3;i++)st.trends[i]={m:$("tm"+i).value,b:$("tb"+i).value,a:$("ta"+i).value,up:$("tu"+i).checked};
+ st.sample=$("isSample").checked;}
+
+// helpers
+function wrap(text,maxCh,maxLines){var w=String(text||"").split(/\s+/).filter(Boolean),lines=[],cur="";
+ w.forEach(function(x){if((cur+" "+x).trim().length>maxCh&&cur){lines.push(cur);cur=x;}else cur=(cur+" "+x).trim();});if(cur)lines.push(cur);
+ if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,"")+"…";}return lines;}
+function tspans(lines,x,y,lh){return lines.map(function(l,i){return'<tspan x="'+x+'" y="'+(y+i*lh)+'">'+esc(l)+(i<lines.length-1?" ":"")+'</tspan>';}).join("");}
+function band(v){return v==null?{c:C.muted,t:"no data"}:v>=75?{c:C.sage,t:"healthy"}:v>=55?{c:C.honey,t:"watch"}:{c:C.terra,t:"at risk"};}
+function trendInfo(t){var b=num(t.b),a=num(t.a);if(b==null||a==null)return null;var d=a-b,pct=b!==0?d/Math.abs(b)*100:null,good=d===0?null:((d>0)===!!t.up);
+ return{b:b,a:a,d:d,pct:pct,good:good,col:good===null?C.muted:good?C.sage:C.terra,arrow:d>0?"▲":d<0?"▼":"■"};}
+function fmt(n){return Math.abs(n)>=100?Math.round(n).toString():(Math.round(n*10)/10).toString();}
+function ff(f){return f==="h"?"Fraunces, Georgia, serif":f==="m"?"'DM Mono', ui-monospace, monospace":"'DM Sans', system-ui, sans-serif";}
+function T(x,y,txt,o){o=o||{};return'<text x="'+x+'" y="'+y+'" font-family="'+ff(o.f)+'" font-size="'+(o.s||14)+'" fill="'+(o.c||C.text)+'"'+(o.w?' font-weight="'+o.w+'"':"")+(o.i?' font-style="italic"':"")+(o.a?' text-anchor="'+o.a+'"':"")+(o.ls?' letter-spacing="'+o.ls+'"':"")+'>'+(o.raw?txt:esc(txt))+'</text>';}
+
+function radar(cx,cy,R,sc){var h="",N=7,i,pts=function(f){var p=[];for(var k=0;k<N;k++){var a=-Math.PI/2+k*2*Math.PI/N,v=f(k);p.push((cx+R*v*Math.cos(a)).toFixed(1)+","+(cy+R*v*Math.sin(a)).toFixed(1));}return p.join(" ");};
+ [0.25,0.5,0.75,1].forEach(function(r){h+='<polygon points="'+pts(function(){return r;})+'" fill="'+(r===1?C.alt:"none")+'" stroke="'+C.line+'" stroke-width="1"/>';});
+ for(i=0;i<N;i++){var a=-Math.PI/2+i*2*Math.PI/N;h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="'+C.line+'"/>';
+  var lx=cx+(R+16*sc)*Math.cos(a),ly=cy+(R+16*sc)*Math.sin(a)+4*sc,anc=Math.abs(Math.cos(a))<.2?"middle":Math.cos(a)>0?"start":"end",v=num(st.surf[i]);
+  h+=T(lx.toFixed(1),ly.toFixed(1),SHORT[i]+(v==null?"":" "+Math.round(clamp(v))),{f:"m",s:11*sc,c:v!=null&&v<55?C.terra:C.muted,a:anc});}
+ var any=st.surf.some(function(v){return num(v)!=null;});
+ if(any){h+='<polygon points="'+pts(function(k){var v=num(st.surf[k]);return v==null?0:clamp(v)/100;})+'" fill="'+C.coral+'" fill-opacity=".28" stroke="'+C.terra+'" stroke-width="2" stroke-linejoin="round"/>';
+  for(i=0;i<N;i++){var v=num(st.surf[i]);if(v==null)continue;var a2=-Math.PI/2+i*2*Math.PI/N;h+='<circle cx="'+(cx+R*clamp(v)/100*Math.cos(a2)).toFixed(1)+'" cy="'+(cy+R*clamp(v)/100*Math.sin(a2)).toFixed(1)+'" r="'+3*sc+'" fill="'+C.terra+'"/>';}}
+ return h;}
+
+function chip(x,y,w,h,t,sc){var ti=trendInfo(t),o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+18*sc+'" fill="'+C.panel+'" stroke="'+C.line+'"/>',p=16*sc;
+ var lb0=ti?(ti.arrow+" "+(ti.pct==null?fmt(ti.d):(ti.d>0?"+":"")+fmt(ti.pct)+"%")):"",pw0=ti?(lb0.length*7.2+18)*sc:0;
+ o+=T(x+p,y+24*sc,wrap(t.m||"Metric",Math.max(6,Math.floor((w-2*p-pw0-8*sc)/(7.3*sc))),1)[0],{f:"m",s:12*sc,c:C.muted});
+ if(!ti){return o+T(x+p,y+60*sc,"Add before & after",{s:14*sc,c:C.muted});}
+ o+=T(x+p,y+62*sc,fmt(ti.a),{f:"h",s:30*sc,w:700});
+ o+=T(x+p,y+86*sc,"from "+fmt(ti.b),{s:12*sc,c:C.muted});
+ var lbl=ti.arrow+" "+(ti.pct==null?fmt(ti.d):(ti.d>0?"+":"")+fmt(ti.pct)+"%"),pw=(lbl.length*7.2+18)*sc;
+ o+='<rect x="'+(x+w-p-pw)+'" y="'+(y+10*sc)+'" width="'+pw+'" height="'+22*sc+'" rx="'+11*sc+'" fill="'+ti.col+'" fill-opacity=".14"/>';
+ o+=T(x+w-p-pw/2,y+25*sc,lbl,{f:"m",s:12*sc,c:ti.col,a:"middle",w:500});
+ // sparkline: eased path before->after
+ var sx=x+w-p-110*sc,sw=110*sc,sy0=y+44*sc,sh=34*sc,mn=Math.min(ti.b,ti.a),mx=Math.max(ti.b,ti.a),rg=mx-mn||1,pts=[];
+ for(var k=0;k<=6;k++){var f=k/6,e=f*f*(3-2*f),v=ti.b+(ti.a-ti.b)*e;pts.push((sx+sw*f).toFixed(1)+","+(sy0+sh-(v-mn)/rg*sh).toFixed(1));}
+ o+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+ti.col+'" stroke-width="'+2.5*sc+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ var last=pts[6].split(",");o+='<circle cx="'+last[0]+'" cy="'+last[1]+'" r="'+4*sc+'" fill="'+ti.col+'"/>';
+ o+=T(x+w-p,y+h-12*sc,ti.good===null?"no change":ti.good?"good direction":"wrong direction",{f:"m",s:Math.max(9,10*sc),c:ti.col,a:"end"});
+ return o;}
+
+function callout(x,y,w,h,title,body,col,sc,ch){var o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+18*sc+'" fill="'+col+'" fill-opacity=".08" stroke="'+col+'" stroke-opacity=".45"/>';
+ o+='<rect x="'+x+'" y="'+(y+14*sc)+'" width="'+5*sc+'" height="'+(h-28*sc)+'" rx="'+2.5*sc+'" fill="'+col+'"/>';
+ o+=T(x+22*sc,y+28*sc,title,{f:"m",s:12*sc,c:col,w:500,ls:1});
+ o+='<text font-family="'+ff()+'" font-size="'+16*sc+'" fill="'+C.text+'">'+tspans(wrap(body||"—",ch,Math.max(1,Math.floor((h-48*sc)/(22*sc)))),x+22*sc,y+54*sc,22*sc)+'</text>';return o;}
+
+function healthDial(cx,cy,r,sc){var v=num(st.health),b=band(v==null?null:clamp(v)),o='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+C.alt+'" stroke-width="'+12*sc+'"/>';
+ if(v!=null){var L=2*Math.PI*r,f=clamp(v)/100;o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+b.c+'" stroke-width="'+12*sc+'" stroke-linecap="round" stroke-dasharray="'+(L*f).toFixed(1)+" "+L.toFixed(1)+'" transform="rotate(-90 '+cx+" "+cy+')"/>';}
+ o+=T(cx,cy+12*sc,v==null?"–":Math.round(clamp(v)),{f:"h",s:40*sc,w:700,a:"middle"});
+ o+=T(cx,cy+r+30*sc,"DEVEX HEALTH · "+b.t.toUpperCase(),{f:"m",s:11*sc,c:b.c,a:"middle",ls:1});return o;}
+
+function meanSurf(){var v=st.surf.map(num);if(v.some(function(x){return x==null;}))return null;return v.reduce(function(a,b){return a+clamp(b);},0)/7;}
+function weakest(){var w=null;st.surf.forEach(function(v,i){v=num(v);if(v!=null&&(w==null||v<w.v))w={i:i,v:v};});return w;}
+function headline(){var w=weakest(),h=num(st.health);if(h==null&&!w)return"Fill in your scores to generate the headline.";
+ return(h!=null?"DevEx health "+Math.round(clamp(h))+"/100 ("+band(clamp(h)).t+")":"DevEx snapshot")+(w?"; weakest surface: "+SURF[w.i]+" ("+Math.round(clamp(w.v))+")":"")+".";}
+
+function wm(W,H){return st.sample?'<text x="'+W/2+'" y="'+H/2+'" font-family="'+ff("h")+'" font-weight="700" font-size="'+W/11+'" fill="'+C.terra+'" fill-opacity=".07" text-anchor="middle" transform="rotate(-18 '+W/2+" "+H/2+')">SAMPLE DATA</text>':"";}
+function brand(x,y,sc){var o=T(x,y,"AugenL",{f:"h",s:15*sc,w:700,c:C.muted}),ex=x+54*sc;
+ for(var k=0;k<2;k++){var cx=ex+k*12*sc;o+='<ellipse cx="'+cx+'" cy="'+(y-5*sc)+'" rx="'+5.5*sc+'" ry="'+4.5*sc+'" fill="#fff" stroke="'+C.muted+'" stroke-width="1.2"/><circle cx="'+(cx+.8*sc)+'" cy="'+(y-4.6*sc)+'" r="'+2*sc+'" fill="#5A3A28"/>';}
+ return o+T(ex+18*sc,y,"p",{f:"h",s:15*sc,w:700,c:C.muted});}
+
+function render(){var slide=st.mode==="slide",W=slide?1600:794,H=slide?900:1123,o="";
+ o+='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="DevEx one-pager: '+esc(headline())+'">';
+ o+='<rect width="'+W+'" height="'+H+'" fill="'+C.bg+'"/>';
+ if(slide){var M=64;
+  o+=brand(M,58,1)+T(W-M,58,(st.org||"Your org")+(st.period?" · "+st.period:""),{f:"m",s:14,c:C.muted,a:"end"});
+  o+=T(M,118,'Developer Experience <tspan font-style="italic" font-weight="500" fill="'+C.terra+'">one-pager</tspan>',{f:"h",s:44,w:700,raw:1});
+  o+='<text font-family="'+ff()+'" font-size="22" fill="'+C.muted+'">'+tspans(wrap(headline(),110,1),M,158,28)+'</text>';
+  o+='<rect x="'+M+'" y="190" width="440" height="560" rx="24" fill="'+C.panel+'" stroke="'+C.line+'"/>';
+  o+=healthDial(M+220,300,70,1);
+  o+=radar(M+220,580,120,1);
+  var cx0=M+470,cw=(W-M-cx0-2*20)/3;
+  o+=T(cx0,212,"TRENDS THIS PERIOD",{f:"m",s:12,c:C.muted,ls:1});
+  st.trends.forEach(function(t,i){o+=chip(cx0+i*(cw+20),228,cw,140,t,1);});
+  o+=callout(cx0,392,(W-M-cx0-20)/2,200,"⚠ RISK",st.risk,C.terra,1,44);
+  o+=callout(cx0+(W-M-cx0-20)/2+20,392,(W-M-cx0-20)/2,200,"✦ ASK / DECISION",st.ask,C.plum,1,44);
+  o+='<rect x="'+cx0+'" y="616" width="'+(W-M-cx0)+'" height="134" rx="20" fill="'+C.alt+'"/>';
+  o+=T(cx0+22,646,"METHODS",{f:"m",s:12,c:C.muted,ls:1});
+  o+='<text font-family="'+ff()+'" font-size="15" fill="'+C.muted+'">'+tspans(wrap(st.methods||"—",118,4),cx0+22,672,21)+'</text>';
+  o+=T(M,H-60,(st.sample?"Sample data — fictional, for illustration only. ":"")+"Scores 0–100; ≥75 healthy · 55–74 watch · <55 at risk.",{f:"m",s:12,c:C.muted});
+  o+=T(W-M,H-60,"Made with AugenLoop DevEx One-Pager",{f:"m",s:12,c:C.muted,a:"end"});
+ }else{var M2=48,sc=.62;
+  o+=brand(M2,54,1)+T(W-M2,54,st.period||"",{f:"m",s:12,c:C.muted,a:"end"});
+  o+=T(M2,104,"Developer Experience",{f:"h",s:32,w:700})+T(M2,140,"one-pager",{f:"h",s:32,i:1,c:C.terra});
+  o+=T(M2,170,st.org||"Your org",{f:"m",s:13,c:C.muted});
+  o+='<text font-family="'+ff()+'" font-size="16" fill="'+C.text+'">'+tspans(wrap(headline(),80,2),M2,204,22)+'</text>';
+  o+='<rect x="'+M2+'" y="240" width="'+(W-2*M2)+'" height="300" rx="22" fill="'+C.panel+'" stroke="'+C.line+'"/>';
+  o+=healthDial(M2+140,370,72,.85);
+  o+=radar(M2+480,390,105,.9);
+  o+=T(M2,580,"TRENDS THIS PERIOD",{f:"m",s:11,c:C.muted,ls:1});
+  var cw2=(W-2*M2-2*14)/3;st.trends.forEach(function(t,i){o+=chip(M2+i*(cw2+14),594,cw2,128,t,.78);});
+  o+=callout(M2,744,W-2*M2,120,"⚠ RISK",st.risk,C.terra,.9,72);
+  o+=callout(M2,880,W-2*M2,120,"✦ ASK / DECISION",st.ask,C.plum,.9,72);
+  o+=T(M2,1030,"METHODS",{f:"m",s:10,c:C.muted,ls:1});
+  o+='<text font-family="'+ff()+'" font-size="11" fill="'+C.muted+'">'+tspans(wrap(st.methods||"—",120,3),M2,1046,15)+'</text>';
+  o+=T(M2,H-24,(st.sample?"Sample data — fictional. ":"")+"Scores 0–100; ≥75 healthy · 55–74 watch · <55 at risk.",{f:"m",s:9,c:C.muted});
+  o+=T(W-M2,H-24,"AugenLoop DevEx One-Pager",{f:"m",s:9,c:C.muted,a:"end"});
+ }
+ o+=wm(W,H)+'</svg>';
+ $("out").innerHTML=o;$("out").className=slide?"slide":"a4";
+ $("pageStyle").textContent="@page{size:"+(slide?"A4 landscape":"A4 portrait")+";margin:0}";
+ $("mSlide").setAttribute("aria-pressed",slide);$("mA4").setAttribute("aria-pressed",!slide);
+ $("sampleBadge").style.display=st.sample?"":"none";
+ // validation
+ var bad=[];if(num(st.health)!=null&&(num(st.health)<0||num(st.health)>100))bad.push("Health");
+ st.surf.forEach(function(v,i){v=num(v);if(v!=null&&(v<0||v>100))bad.push(SURF[i]);});
+ $("err").textContent=bad.length?"Out of 0–100 (clamped): "+bad.join(", "):"";
+ var mv=meanSurf();$("meanTxt").textContent=mv==null?"Tip: health can be the plain mean of the 7 surfaces.":"Mean of your 7 surfaces: "+Math.round(mv)+(num(st.health)!=null&&Math.abs(num(st.health)-mv)>=1?" (your health score differs — say how it was derived in the methods note)":"");$("useMean").disabled=mv==null;
+ setLinks(o);}
+
+var urls=[];
+function setLinks(svg){urls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});urls=[];
+ var u1=URL.createObjectURL(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+svg],{type:"image/svg+xml"})),u2=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));
+ urls.push(u1,u2);$("svgDl").href=u1;$("mdDl").href=u2;
+ var slug=(st.org||"devex").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"devex";
+ $("svgDl").download=slug+"-one-pager-"+st.mode+".svg";$("mdDl").download=slug+"-one-pager.md";}
+
+function md(){var L=[];L.push("# Developer Experience one-pager — "+(st.org||"Your org")+(st.period?" ("+st.period+")":""));
+ if(st.sample)L.push("","> **SAMPLE DATA** — fictional, for illustration only.");
+ L.push("","**"+headline()+"**","","## Surface scores (0–100)","","| Surface | Score | Status |","|---|---:|---|");
+ SURF.forEach(function(s,i){var v=num(st.surf[i]);L.push("| "+s+" | "+(v==null?"–":Math.round(clamp(v)))+" | "+band(v==null?null:clamp(v)).t+" |");});
+ L.push("","## Trends","","| Metric | Before | After | Change | Direction |","|---|---:|---:|---:|---|");
+ st.trends.forEach(function(t){var ti=trendInfo(t);if(!t.m&&!ti)return;L.push("| "+(t.m||"–")+" | "+(ti?fmt(ti.b):"–")+" | "+(ti?fmt(ti.a):"–")+" | "+(ti?(ti.pct==null?fmt(ti.d):(ti.d>0?"+":"")+fmt(ti.pct)+"%"):"–")+" | "+(ti?(ti.good===null?"no change":ti.good?"good direction":"wrong way"):"–")+" |");});
+ L.push("","## Risk","",st.risk||"—","","## Ask / decision needed","",st.ask||"—","","---","","*Methods:* "+(st.methods||"—"),"","*Scores 0–100: ≥75 healthy · 55–74 watch · <55 at risk. Generated with AugenLoop DevEx One-Pager (prototype).*");
+ return L.join("\n")+"\n";}
+
+$("f").addEventListener("input",function(){fromForm();save();render();});
+$("loadSample").onclick=function(){var m=st.mode;st=sample();st.mode=m;toForm();save();render();$("msg").textContent="Sample loaded (fictional data).";};
+$("clearAll").onclick=function(){if(!confirm("Clear all your inputs?"))return;st=blank();toForm();save();render();$("msg").textContent="Cleared. Enter your own numbers.";};
+$("mSlide").onclick=function(){st.mode="slide";save();render();};
+$("mA4").onclick=function(){st.mode="a4";save();render();};
+$("printBtn").onclick=function(){window.print();};
+$("useMean").onclick=function(){var mv=meanSurf();if(mv==null)return;st.health=String(Math.round(mv));$("health").value=st.health;save();render();$("msg").textContent="Health set to the mean of the 7 surfaces ("+st.health+").";};
+toForm();render();
+</script>
+</body>
+</html>

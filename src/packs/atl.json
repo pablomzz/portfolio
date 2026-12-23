@@ -1,0 +1,2748 @@
+{
+  "id": "atl",
+  "_var": "ATL",
+  "phases": [
+    {
+      "n": 1,
+      "part": 1,
+      "name": "Ground",
+      "weeks": [
+        1,
+        4
+      ],
+      "say": "Baseline, reviewers, first users, and the three tools set up the way a team really works."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "name": "Agent",
+      "weeks": [
+        5,
+        8
+      ],
+      "say": "Take Rovo Fundamentals. Design one agent for your own sample work and build it twice. Find out where it fails. Give every version to somebody else to use."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "name": "Experiments",
+      "weeks": [
+        9,
+        12
+      ],
+      "say": "Add checks and limits. Measure what changed in your own numbers. Write the first case study and decide what comes next."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "name": "Depth",
+      "weeks": [
+        13,
+        16
+      ],
+      "say": "Service projects from end to end: request types, queues, response agreements, knowledge and automation."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "name": "In your own site",
+      "weeks": [
+        17,
+        20
+      ],
+      "say": "Your own Atlassian site with realistic sample work: a working agreement with yourself, baseline numbers, a service project you built, and where it fails."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "name": "Known for it",
+      "weeks": [
+        21,
+        24
+      ],
+      "say": "Govern it, plan your renewals, write down the patterns and share them in the community."
+    },
+    {
+      "n": 7,
+      "part": 3,
+      "name": "Frame",
+      "weeks": [
+        25,
+        28
+      ],
+      "say": "The month-12 decision with fresh facts. Choose Strategy, and frame it on public projects and your own sample work."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "name": "Multiply",
+      "weeks": [
+        29,
+        32
+      ],
+      "say": "Teach: sessions you run, templates others reuse, volunteers who run your sessions."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "name": "Sustain",
+      "weeks": [
+        33,
+        36
+      ],
+      "say": "Submit one talk, tell the three-collection story, defend your case and decide what you keep doing."
+    }
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "name": "Teamwork",
+      "say": "From coach who trains in Jira and Confluence to a Teamwork Collection Specialist with one result: an agent that someone besides you uses, and numbers that show what changed.",
+      "drop": "If you do not have enough hours, drop things in this order: the optional reading, the second agent version's polish, then the extra Confluence cleanup. Never drop the first users, the failure log, your own review or Recall.",
+      "tgt": "Your targets for week 12: level 3 in Teamwork Collection design and Rovo agents, and level 2 in the other skills.",
+      "challenge": "In twelve weeks I want a Teamwork Collection Specialist designation, one agent that someone besides me uses every week, and numbers that show what changed.",
+      "honest": "Twelve weeks will not make you a new person. It is enough for a designation, one real result on your own work, and a clear idea of what you do next. The plan assumes you already train people in Jira and Confluence. Service and Strategy come later, in Parts 2 and 3.",
+      "tracks": [
+        [
+          "Build",
+          "Your map of the three tools, then one agent built twice, then the limits that keep it safe."
+        ],
+        [
+          "Field",
+          "Your own site with sample work, two first users, and three named reviewers."
+        ],
+        [
+          "Learn",
+          "Official documentation first, the free credentials, and about 15 minutes of reading a week."
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "name": "Service",
+      "say": "Learn Jira Service Management and the administration around it. A service project you built runs in your own site, under a working agreement you wrote.",
+      "challenge": "In twelve weeks I want a service project that someone besides me uses and a governance page I reviewed. I also want a renewal plan for every credential I hold.",
+      "honest": "You work alone, so the service project runs in your own site on sample requests. Ask friends to send real requests through the portal. What they did without you is the result that counts. Every sign-off is your own review, marked as yours.",
+      "tracks": [
+        [
+          "Build",
+          "A service project for one real request type, with a knowledge page and an automation rule."
+        ],
+        [
+          "Field",
+          "Your own site with a working agreement, friends who send requests, and the Atlassian community."
+        ],
+        [
+          "Learn",
+          "Official documentation first, the Service credentials if you choose to take them, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the second community post, extra automation rules, then the polish on the knowledge page. Never drop the working agreement, your own review or Recall.",
+      "tgt": "Your targets for the end of Part 2: level 4 in Service management and Governance, and level 3 in the other skills."
+    },
+    {
+      "n": 3,
+      "name": "Strategy",
+      "say": "Frame Atlassian work as strategy: portfolio, planning and measurement that leaders can argue with, built on public projects and your own site. Teach others, and make your work visible.",
+      "challenge": "In twelve weeks I want to show that I can frame Atlassian work as strategy and teach others to run it without me. I also want to defend my case to the people who decide.",
+      "honest": "This part is slower and harder to see. The result is what other people did without you. It needs public work and readers who are willing to argue with it.",
+      "tracks": [
+        [
+          "Build",
+          "A strategy page, planning and portfolio views, a measurement set with no people's names in it, templates others reuse."
+        ],
+        [
+          "Field",
+          "Workshop attendees, volunteers who run your sessions, and people who decide budgets."
+        ],
+        [
+          "Learn",
+          "Strategy, planning and change, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the second volunteers session, extra views, then the polish on the templates. Never drop consent, data with no person's name in it, the close-outs or Recall.",
+      "tgt": "Your targets for the end of Part 3: level 4 in all eight skills, and level 5 where you choose."
+    }
+  ],
+  "comps": [
+    {
+      "id": "C1",
+      "n": "Teamwork Collection design",
+      "target": 3,
+      "l0": "I use Jira and Confluence and train people in them. I have not designed them together for a team.",
+      "l": [
+        "I can draw how Jira, Confluence, Loom and Rovo connect, and explain it to a colleague.",
+        "I set up a space and project so that someone uses them every week.",
+        "Another person reused my setup without my help, and I can say what I would change.",
+        "I wrote down a pattern for it that other practitioners use."
+      ]
+    },
+    {
+      "id": "C2",
+      "n": "Rovo agents",
+      "target": 3,
+      "l0": "I have used Rovo chat. I have not built an agent.",
+      "l": [
+        "I have the Rovo Fundamentals certificate. I can explain agents, the Teamwork Graph and credits.",
+        "I have an agent that works on realistic data in my own site.",
+        "Someone other than me used it for two weeks, with a set of test cases and a failure log.",
+        "I published an agent pattern that others reuse, or ran a clinic."
+      ]
+    },
+    {
+      "id": "C3",
+      "n": "Service management",
+      "target": 3,
+      "l0": "I have seen a service desk from the outside. I have not set one up.",
+      "l": [
+        "I can explain request types, queues and response agreements.",
+        "I set up one service project for one real request type.",
+        "Someone used it for a month, and I measured how long requests take before and after.",
+        "I wrote down a service pattern that other practitioners use."
+      ]
+    },
+    {
+      "id": "C4",
+      "n": "Governance and administration",
+      "target": 3,
+      "l0": "I know the basic permission settings. I have not written governance down.",
+      "l": [
+        "I can explain who can see what in a Rovo agent and why.",
+        "I wrote a one-page governance note: who builds agents, which data, who reviews.",
+        "I wrote the note, reviewed it against the platform's controls, and follow it. I have a renewal plan for each credential.",
+        "An organisation uses my note as its starting point."
+      ]
+    },
+    {
+      "id": "C5",
+      "n": "Automation and connections",
+      "target": 2,
+      "l0": "I have used a simple automation rule. I have not combined rules with agents.",
+      "l": [
+        "I can explain what an automation rule does and when it should not run.",
+        "I built a rule that someone uses every week.",
+        "I combined a rule with an agent and wrote down where it fails.",
+        "I published the pattern."
+      ]
+    },
+    {
+      "id": "C6",
+      "n": "Measurement",
+      "target": 3,
+      "l0": "I report activity numbers more than outcomes.",
+      "l": [
+        "I can explain why a count of tickets does not show value.",
+        "I measured one change in my own numbers, before and after.",
+        "I use the numbers to decide something, with no people's names in them.",
+        "I built a small measurement set that other people use."
+      ]
+    },
+    {
+      "id": "C7",
+      "n": "Teaching and enablement",
+      "target": 3,
+      "l0": "I train people in tools. I have not designed a session around practice.",
+      "l": [
+        "I ran one session of 20 minutes or more where people worked on their own data.",
+        "Someone used what I taught without me in the room.",
+        "I trained a champion who ran a session without me.",
+        "A program I designed runs without me."
+      ]
+    },
+    {
+      "id": "C8",
+      "n": "Public positioning",
+      "target": 3,
+      "l0": "My profile says agile coach. I rarely post about Atlassian work.",
+      "l": [
+        "I have a one-line statement of what I now do, with one link to what you did.",
+        "I published one case study from my own site, with what I could and could not check.",
+        "Someone I do not know asked a question about my post.",
+        "I submitted a talk or ran a clinic in the community."
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "c": 0,
+      "cr": "ATL-06",
+      "t": "Baseline and asks",
+      "connect": "Think of a time you trained or helped someone in Jira and Confluence. Remember the training that changed how the work was done, and the one nobody used again. Look at the difference before you plan your own route.",
+      "target": [
+        "My skills profile has a baseline. Every level above 1 links to something I can show."
+      ],
+      "build": "Open a private note for the experiment log. Then make a one-page map of how you use Jira, Confluence and Loom today, and what is missing between them. Smallest version: one box for each tool and one arrow for each gap. Never use employer or client data.",
+      "field": "This is the first of three conversations in this part, in weeks 1, 6 and 9. Talk with someone who already works as an Atlassian specialist. Ask how they reached this work and what convinced the people who hired them. Never sell. Confirm in writing what you may publish from any company work.",
+      "learn": [
+        [
+          "ATL-06"
+        ],
+        [
+          "ATL-01"
+        ],
+        [
+          "ATL-41",
+          "optional: how the Atlassian Champions program works"
+        ]
+      ],
+      "publish": "Post your map as an image. Put the gap in line one: where does work fall between the tools? Share an artifact, not an announcement. If you cannot post in public, save it as a dated private page.",
+      "extra": [
+        "I wrote down which Atlassian designations exist today, with the date I checked and the page I checked.",
+        "Two people have agreed to try what I build. I wrote down what each wants from it.",
+        "Three reviewers are asked by name: a certified Atlassian professional, an administrator and a builder peer.",
+        "My experiment log is open, with four lines for each piece of work: where, problem, what I changed, what moved."
+      ]
+    },
+    {
+      "n": 2,
+      "c": 0,
+      "cr": "ATL-29",
+      "t": "The Teamwork map",
+      "connect": "You may know each tool well and still treat them as separate. This week you look at the whole system the way a new starter would meet it.",
+      "target": [
+        "I can draw how Jira, Confluence and Rovo connect, on one page, from memory. Loom is optional: add it if you use it."
+      ],
+      "build": "This session is for the Loom Fundamentals test: 45 minutes, open book. In the minutes left, draw the map from memory. If you skip Loom on purpose, map your own or an invented team's work across the tools instead.",
+      "field": "Optional conversation, only if someone is free. Ask what they really did last week, hour by hour.",
+      "learn": [
+        [
+          "ATL-29"
+        ],
+        [
+          "ATL-02",
+          "optional: what is new in the collection"
+        ],
+        [
+          "ATL-03",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the map with one sentence about the biggest copy-by-hand gap.",
+      "extra": [
+        "I took Loom Fundamentals, or I decided on purpose to skip it, and wrote down why.",
+        "One body of work is mapped across the three tools. I marked where information gets copied by hand.",
+        "Each of my first two users told me one question they want answered faster."
+      ]
+    },
+    {
+      "n": 3,
+      "c": 0,
+      "cr": "ATL-32",
+      "t": "Jira essentials",
+      "connect": "You use Jira every week. The exam will check the parts you stopped noticing.",
+      "target": [
+        "I took Jira Essentials, or I wrote down my date and plan."
+      ],
+      "build": "The Jira Essentials exam is this week's whole session. Check the price on the page before you book. If there is time, clean up one project in your own site. Smallest version: one board and three statuses.",
+      "field": "Optional conversation, only if someone is free. Ask what they would do differently if they started again.",
+      "learn": [
+        [
+          "ATL-32"
+        ],
+        [
+          "ATL-37",
+          "optional: what Jira automation does"
+        ]
+      ],
+      "publish": "If you did the cleanup, share the before and after list. If not, do not publish this week.",
+      "extra": [
+        "I cleaned up one project: fields, statuses and a board that match how the work really flows.",
+        "I showed it to one person and wrote down in their words what they noticed.",
+        "Another reviewer is asked by name, and one answered."
+      ]
+    },
+    {
+      "n": 4,
+      "c": 0,
+      "cr": "ATL-33",
+      "t": "Confluence and knowledge",
+      "connect": "A page nobody can find is a page nobody wrote. Look at your own spaces first.",
+      "target": [
+        "I took Confluence Essentials, or I wrote down my date and plan."
+      ],
+      "build": "The Confluence Essentials exam is this week's whole session. Check the price on the page before you book. If there is time, restructure one space. Smallest version: give one person three questions and time each answer.",
+      "field": "Optional conversation, only if someone is free. Ask how they keep their own notes and knowledge up to date.",
+      "learn": [
+        [
+          "ATL-33"
+        ],
+        [
+          "ATL-39",
+          "optional: working agreements"
+        ]
+      ],
+      "publish": "If you restructured a space, publish the three questions and the times, before and after. If not, do not publish this week.",
+      "extra": [
+        "I restructured one space so a newcomer finds the answer to three common questions in two clicks.",
+        "I checked the three tools together: one question, answered from Jira, Confluence and Loom.",
+        "I added Loom, Jira and Confluence to Skills, with dates, and the link to each credential."
+      ]
+    },
+    {
+      "n": 5,
+      "c": 0,
+      "cr": "ATL-05",
+      "t": "Rovo Fundamentals",
+      "connect": "Think of how you have used AI chat so far. An agent is different: it has a job, instructions, knowledge and limits. This week you learn the words before you build.",
+      "target": [
+        "I can explain in my own words what an agent is, what it can see and who pays for its use."
+      ],
+      "build": "Take the Rovo Fundamentals test this session: twenty questions in 45 minutes, open book. In the minutes left, write two lines: the job for your agent, and what it must never do. If there is time, write a one-page brief: the job, the users, what it reads and what it returns.",
+      "field": "Optional conversation, only if someone is free. Ask what they would never give to an agent.",
+      "learn": [
+        [
+          "ATL-05"
+        ],
+        [
+          "ATL-07",
+          "optional: after the test, if there is time"
+        ],
+        [
+          "ATL-12",
+          "optional: how credits work"
+        ],
+        [
+          "ATL-43",
+          "optional"
+        ]
+      ],
+      "publish": "Post the job for your agent, with the 'must never do' line first.",
+      "extra": [
+        "I took Rovo Fundamentals, or I wrote down my date and plan. I checked the current rules on the credential page.",
+        "I read Rovo Studio's page and listed the three jobs in my map where an agent might help.",
+        "I picked one job for the agent from my own sample work."
+      ]
+    },
+    {
+      "n": 6,
+      "c": 0,
+      "cr": "ATL-08",
+      "t": "Build the first agent",
+      "connect": "The first version only needs to run once on real data. It does not need to be good. Before you connect or run anything, check your employer's rules, and use sample data or your own.",
+      "target": [
+        "Its instructions are written and saved. I can say which line does which job."
+      ],
+      "build": "Build version 1 in Rovo Studio. No code. Smallest version: write the instructions and run it once. Save the instructions as a page in your space, with the date. Before you start a trial, set the spending limit to zero, or as low as the page allows.",
+      "field": "Second conversation. Ask who checks their work, and how.",
+      "learn": [
+        [
+          "ATL-08"
+        ],
+        [
+          "ATL-17"
+        ],
+        [
+          "ATL-09",
+          "optional: instruction-writing tips"
+        ],
+        [
+          "ATL-31",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the instructions with the three things that went wrong.",
+      "extra": [
+        "Agent version 1 runs on realistic data in my own site.",
+        "I wrote down three things it got wrong on the first day.",
+        "One person tried it and knows it is a test."
+      ]
+    },
+    {
+      "n": 7,
+      "c": 0,
+      "cr": "ATL-18",
+      "t": "Break it",
+      "connect": "An agent you have not tried to break is a demo. This week you break yours on purpose.",
+      "target": [
+        "I ran version 1 once against all ten cases and kept the failure log."
+      ],
+      "build": "Write ten cases and run them once. Each case is one prompt and the answer you expect, for example: \"Summarise this ticket in three lines\", with the three lines you expect. Count passes and failures. Each agent call costs about 10 credits, so check your credits first. A second run, after one instruction change, is for a week with time to spare.",
+      "field": "Optional conversation, only if someone is free. Ask about the worst mistake they saw an automated tool make.",
+      "learn": [
+        [
+          "ATL-18"
+        ],
+        [
+          "ATL-19"
+        ],
+        [
+          "ATL-20",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the pass and fail counts, with one failure explained.",
+      "extra": [
+        "I wrote ten test cases from real work, including three where the right answer is 'I cannot answer that'.",
+        "I listed what the agent can see and checked that it sees only what the user can see.",
+        "I changed one instruction, on what the tries showed, and ran the ten cases again."
+      ]
+    },
+    {
+      "n": 8,
+      "c": 0,
+      "cr": "ATL-31",
+      "t": "Version 2 with users",
+      "connect": "Your first users are the test. Watch what they do, not what they say.",
+      "target": [
+        "I wrote down what my user really did with the output."
+      ],
+      "build": "Give version 2 to one of your users. Sit with them for twenty minutes. Write down what they did first. The second user is for a week with time to spare.",
+      "field": "Optional conversation, only if someone is free. Ask how they decide that something is good enough to use.",
+      "learn": [
+        [
+          "ATL-31"
+        ],
+        [
+          "ATL-22",
+          "optional"
+        ],
+        [
+          "ATL-21",
+          "optional"
+        ]
+      ],
+      "publish": "Publish what a user did with the output, with their permission.",
+      "extra": [
+        "Version 2 is used by two named users for two weeks.",
+        "I shipped one change that came from this.",
+        "I checked that nothing in my description belongs to anyone else."
+      ]
+    },
+    {
+      "n": 9,
+      "c": 0,
+      "cr": "ATL-19",
+      "t": "Limits and governance",
+      "connect": "An agent can do harm quietly: it can show someone something they should not see. This week you set the limits.",
+      "target": [
+        "I reviewed the note against the platform's real controls and marked it as my own review."
+      ],
+      "build": "Write the governance note. Test the agent as a user with limited access and record what it can and cannot see.",
+      "field": "Third conversation. Ask an administrator what they would want in the note. If no administrator is free, ask someone who has run a Jira or Confluence site.",
+      "learn": [
+        [
+          "ATL-19"
+        ],
+        [
+          "ATL-36"
+        ],
+        [
+          "ATL-12"
+        ],
+        [
+          "ATL-43",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the governance note.",
+      "extra": [
+        "I wrote a one-page governance note: who may build agents, which data they read, who reviews them.",
+        "I checked the agent's permissions with a user who has less access than I do.",
+        "I know the usage limits for my plan and wrote them down with the date I checked."
+      ]
+    },
+    {
+      "n": 10,
+      "c": 0,
+      "cr": "ATL-45",
+      "t": "Numbers",
+      "connect": "Work can feel faster and be slower. This week you check against your own numbers.",
+      "target": [
+        "I chose one measure my site already tracks, and wrote down what it cannot show."
+      ],
+      "build": "Choose one measure from your own site. Take the before and after numbers. Do not split any number by person.",
+      "field": "Optional conversation. Ask a data person what they would check first.",
+      "learn": [
+        [
+          "ATL-45",
+          "read only: it is for Enterprise sites, so your own site will not have it"
+        ],
+        [
+          "ATL-27",
+          "read only if you are not an administrator: it shows what one can measure"
+        ],
+        [
+          "ATL-40",
+          "optional: team health monitor"
+        ]
+      ],
+      "publish": "Publish the before and after, with no person's name in it.",
+      "extra": [
+        "I have the before numbers and the after numbers, from the same source.",
+        "I wrote the counter-measure that stops the number from misleading.",
+        "I looked at the numbers and decided something."
+      ]
+    },
+    {
+      "n": 11,
+      "c": 0,
+      "cr": "ATL-41",
+      "t": "First case study",
+      "connect": "A case study is the problem, what you did, what changed and what you would do differently. It is not a victory lap.",
+      "target": [
+        "The one-page case study is written, with what I could and could not check."
+      ],
+      "build": "Write the case study from your log. Mark the line you do not believe, and fix it. Note that no reviewer checked it.",
+      "field": "Ask one person who hires Atlassian specialists to read the case and say what is missing.",
+      "learn": [
+        [
+          "ATL-41"
+        ],
+        [
+          "ATL-30",
+          "optional: community events"
+        ]
+      ],
+      "publish": "Publish the case study.",
+      "extra": [
+        "It includes one failure and one thing I would change.",
+        "A reviewer read it and told me which line they did not believe.",
+        "I added the case to my experiment log."
+      ]
+    },
+    {
+      "n": 12,
+      "c": 0,
+      "cr": "ATL-06",
+      "t": "Designation and decision",
+      "connect": "The first part is a gate, not a finish line. You decide what comes next from what you tried.",
+      "target": [
+        "I hold the Teamwork Collection Specialist designation, or I wrote down why not yet. I checked the rules on the day."
+      ],
+      "build": "Write a one-page note: what you can show, what a stranger can check, and what you decide next. Re-check the facts you rely on, with dates. If you skipped the paid exams, write your free route: Rovo and Loom Fundamentals, and a plan for the two paid exams.",
+      "field": "Write what you decided and what you would change. Keep it for your own review, marked as not reviewed by anyone else.",
+      "learn": [
+        [
+          "ATL-06"
+        ],
+        [
+          "ATL-48",
+          "optional: the next credential, JSM with AI Fundamentals"
+        ]
+      ],
+      "publish": "Post the decision note.",
+      "extra": [
+        "Skills shows my new levels, each with a link.",
+        "My renewal list has each credential and the date it expires.",
+        "I decided about Part 2 with the results in front of me, and wrote the decision down."
+      ]
+    },
+    {
+      "n": 13,
+      "c": 0,
+      "cr": "ATL-48",
+      "t": "Service basics",
+      "connect": "Think of the service desks you have seen, from the inside or the outside. This week you learn how one is put together, before you build any.",
+      "target": [
+        "I mapped one real service flow on a page: who asks, who answers, where it waits."
+      ],
+      "build": "Map one service flow from request to answer. Mark every place the request waits. Do not change anything yet.",
+      "field": "Ask someone who runs a service desk what they check first each morning.",
+      "learn": [
+        [
+          "ATL-48"
+        ],
+        [
+          "ATL-01",
+          "optional: how service fits in the collection"
+        ]
+      ],
+      "publish": "Post the service flow map with the longest wait marked.",
+      "extra": [
+        "I took JSM with AI Fundamentals, or I wrote down my date and plan. I checked the current rules on the credential page.",
+        "I can explain request types, queues and response agreements in my own words.",
+        "I picked one request type for my own service project."
+      ]
+    },
+    {
+      "n": 14,
+      "c": 0,
+      "cr": "ATL-48",
+      "t": "Request types and queues",
+      "connect": "A request type is a promise about what a person must say to get help. Most desks have too many.",
+      "target": [
+        "Two real requests went through it and I wrote down what slowed them."
+      ],
+      "build": "Build one request type and one queue in your own test project. Run two real-looking requests through it.",
+      "field": "Ask a person who sends requests what they hate about the forms they fill.",
+      "learn": [
+        [
+          "ATL-48"
+        ],
+        [
+          "ATL-37",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the form before and after, with the field that was removed.",
+      "extra": [
+        "I wrote the form for one request type: only the fields the answerer needs.",
+        "I set up one queue for it, with a clear owner.",
+        "One person filled in the form, and I removed one field because of it."
+      ]
+    },
+    {
+      "n": 15,
+      "c": 0,
+      "cr": "ATL-27",
+      "t": "Response agreements",
+      "connect": "A response target is a promise. Break it quietly and people stop asking. This week you set one you can keep.",
+      "target": [
+        "I set up a view that shows requests near the response target, the time agreed for a first reply."
+      ],
+      "build": "Set one response target. Build the view that shows what is close to missing it. Test with old requests.",
+      "field": "Ask a friend who uses a service desk what an acceptable wait feels like.",
+      "learn": [
+        [
+          "ATL-27"
+        ],
+        [
+          "ATL-45",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the target and how you chose it, without any person's name.",
+      "extra": [
+        "I wrote one response target for the request type, based on the real waiting times I mapped.",
+        "I can say what happens when the target is missed and who is told.",
+        "I wrote the target down, with the reason for it."
+      ]
+    },
+    {
+      "n": 16,
+      "c": 0,
+      "cr": "ATL-37",
+      "t": "Knowledge and automation",
+      "connect": "The cheapest request is the one answered by a page. The second cheapest is the one a rule handles.",
+      "target": [
+        "I wrote one knowledge page for the most common request, and linked it from the form."
+      ],
+      "build": "Write the page and the rule. Test the rule on five cases. Keep the failure list.",
+      "field": "Ask an administrator about a rule that once went wrong.",
+      "learn": [
+        [
+          "ATL-37"
+        ],
+        [
+          "ATL-38",
+          "optional: the Rovo agent action in rules"
+        ]
+      ],
+      "publish": "Publish the rule's 'must not run when' line first.",
+      "extra": [
+        "I built one automation rule for a repeated step and wrote when it must not run.",
+        "I checked the rule with five test cases, including one where it should do nothing.",
+        "I wrote down one place an agent could help later, and one place it should not."
+      ]
+    },
+    {
+      "n": 17,
+      "c": 0,
+      "cr": "ATL-39",
+      "t": "Working agreement",
+      "connect": "This week you write down the rules you will follow in your own site, as if you were the owner who signs them.",
+      "target": [
+        "A written working agreement exists for my own site: what I do, what I do not do, whose data, what may be published."
+      ],
+      "build": "Write a one-page agreement from the kit's rules. Read it back the next day, line by line, as the owner of your own site would.",
+      "field": "Ask the owner what they fear most about outsiders in their tools.",
+      "learn": [
+        [
+          "ATL-39"
+        ],
+        [
+          "ENB-20",
+          "optional"
+        ]
+      ],
+      "publish": "Do not publish the agreement. Keep it in your notes.",
+      "extra": [
+        "No data in my site belongs to anyone else. I wrote where each sample came from.",
+        "We agreed how and when I stop.",
+        "I signed the agreement myself and dated it."
+      ]
+    },
+    {
+      "n": 18,
+      "c": 0,
+      "cr": "ATL-45",
+      "t": "Baseline numbers",
+      "connect": "You cannot say what changed without the number from before.",
+      "target": [
+        "I chose two measures I can count by hand from my own queue, such as requests a week and time to first answer."
+      ],
+      "build": "Count the baseline by hand from the queue in your own site. Write the counter-measure beside each number.",
+      "field": "Ask a data person how they would break your measure.",
+      "learn": [
+        [
+          "ATL-45",
+          "read only: it is for Enterprise sites, so count by hand on your own site"
+        ],
+        [
+          "MSR-01",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the measures and what they cannot show, not the numbers.",
+      "extra": [
+        "I have four weeks of numbers from before my change, from the same source.",
+        "I wrote what each number cannot show, and a counter-measure.",
+        "None of the measures is split by person."
+      ]
+    },
+    {
+      "n": 19,
+      "c": 0,
+      "cr": "ATL-48",
+      "t": "Go live",
+      "connect": "This week the service project goes live for one request type, and real people send requests to it.",
+      "target": [
+        "We agreed what we check after two weeks."
+      ],
+      "build": "Go live with one request type. Ask three friends to send real requests through the portal. Write down who owns what.",
+      "field": "Ask the new owner what would make them stop using it.",
+      "learn": [
+        [
+          "ATL-48"
+        ],
+        [
+          "ATL-37"
+        ]
+      ],
+      "publish": "Publish the go-live note.",
+      "extra": [
+        "The service project is live for one request type, with the form, queue, target, page and rule.",
+        "An owner is named for each part, even if it is me.",
+        "I wrote down how to switch it off."
+      ]
+    },
+    {
+      "n": 20,
+      "c": 0,
+      "cr": "ATL-27",
+      "t": "Where it fails",
+      "connect": "A project that cannot say where it fails is not finished.",
+      "target": [
+        "I wrote down what I could not explain."
+      ],
+      "build": "Review the first weeks yourself. List the failures and the numbers, side by side.",
+      "field": "Ask the friends who sent requests what they would have done without the portal.",
+      "learn": [
+        [
+          "ATL-27"
+        ],
+        [
+          "ATL-45"
+        ]
+      ],
+      "publish": "Publish one failure, explained, with permission.",
+      "extra": [
+        "I wrote down five failures from the first weeks: what happened, why, what changed.",
+        "I looked at the numbers after two weeks against the baseline.",
+        "I decided on one change and wrote why."
+      ]
+    },
+    {
+      "n": 21,
+      "c": 0,
+      "cr": "ATL-19",
+      "t": "Govern it",
+      "connect": "The more it works, the more it needs limits. This week you write them for the service project and any agent in it.",
+      "target": [
+        "I reviewed the page and marked it as my own review."
+      ],
+      "build": "Write the page, test the rights as a limited user, record what you see.",
+      "field": "Ask a security person what they would add.",
+      "learn": [
+        [
+          "ATL-19"
+        ],
+        [
+          "ATL-43"
+        ],
+        [
+          "ATL-12",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the governance page.",
+      "extra": [
+        "I wrote a governance page for the project: who changes forms, rules and agents, and who reviews them.",
+        "I checked who can see what, as a user with the fewest rights.",
+        "I know the usage limits for the plan, with the date I checked."
+      ]
+    },
+    {
+      "n": 22,
+      "c": 0,
+      "cr": "ATL-06",
+      "t": "Plan renewals",
+      "connect": "A credential that lapsed quietly is not on your profile any more. This week you keep yours current.",
+      "target": [
+        "I decided which credential comes next, and why."
+      ],
+      "build": "Make the renewal list. Check each credential page today and write the date you checked.",
+      "field": "Ask a certified friend or a colleague how they keep track, or write your own method and mark it as not reviewed.",
+      "learn": [
+        [
+          "ATL-06"
+        ],
+        [
+          "ATL-28",
+          "optional: plans and pricing, check the date"
+        ]
+      ],
+      "publish": "Do not publish. Add the list to your experiment log.",
+      "extra": [
+        "I listed each credential I hold, the date it expires and the date I will renew it.",
+        "I checked the current rules and prices on the credential pages, with dates.",
+        "I put the renewal dates in my calendar."
+      ]
+    },
+    {
+      "n": 23,
+      "c": 0,
+      "cr": "ATL-41",
+      "t": "Write the pattern",
+      "connect": "A pattern is what you would tell another practitioner to do, and what not to do.",
+      "target": [
+        "I wrote one pattern for the service project: the problem, the steps, where it fails."
+      ],
+      "build": "Write the pattern in one page. Ask a practitioner to try it, or try it yourself on a clean site and note where it breaks.",
+      "field": "Ask a practitioner which pattern they wish they had.",
+      "learn": [
+        [
+          "ATL-41"
+        ],
+        [
+          "ENB-13",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the pattern, with no one else's data in it.",
+      "extra": [
+        "A practitioner who is not me read it and used it, or told me why not.",
+        "I removed any data that belongs to anyone else.",
+        "I added the pattern to my experiment log."
+      ]
+    },
+    {
+      "n": 24,
+      "c": 0,
+      "cr": "ATL-30",
+      "t": "Share it",
+      "connect": "Part 2 ends in public: a post, a clinic or a question answered well.",
+      "target": [
+        "I shared the pattern in a community post or a clinic."
+      ],
+      "build": "Post the pattern. Write the second case study from your log.",
+      "field": "Write what you decided. Mark what you would change, and why, as your own review.",
+      "learn": [
+        [
+          "ATL-30"
+        ],
+        [
+          "ATL-41"
+        ],
+        [
+          "MKT-04",
+          "optional"
+        ]
+      ],
+      "publish": "Post the decision note.",
+      "extra": [
+        "Someone I do not know replied.",
+        "The second case study is written, with what I could and could not check.",
+        "I decided about Part 3 with the results in front of me, and wrote the decision down."
+      ]
+    },
+    {
+      "n": 25,
+      "c": 0,
+      "cr": "ATL-25",
+      "t": "Decision at month 12",
+      "connect": "This is the decision gate. Facts about demand, credentials and prices change, so you look again before you choose.",
+      "target": [
+        "I re-checked demand with at least five postings or three conversations, and wrote the dates."
+      ],
+      "build": "Re-check the facts. Write the decision note: what I know, what changed since the report, what I choose and why.",
+      "field": "Ask two people who hire for Atlassian work what they see this month.",
+      "learn": [
+        [
+          "ATL-25"
+        ],
+        [
+          "ATL-26",
+          "optional"
+        ]
+      ],
+      "publish": "Post the decision, without any pay figure.",
+      "extra": [
+        "I re-checked the current designations, rules and prices I rely on, with dates.",
+        "I confirmed the Strategy direction, or wrote why I changed it.",
+        "The decision note is written, and my reviewers read it."
+      ]
+    },
+    {
+      "n": 26,
+      "c": 0,
+      "cr": "ATL-46",
+      "t": "Frame the strategy",
+      "connect": "Strategy here means a short story leaders can argue with: where we are, where we want to be, what we do first.",
+      "target": [
+        "A one-page diagnosis for one public project or my own sample: what works, what is stuck, what users ask for."
+      ],
+      "build": "Write the diagnosis and the strategy page from public data or your own sample. Do not use anyone's name.",
+      "field": "Argue against your own choices in writing, and note the best counter-case.",
+      "learn": [
+        [
+          "ATL-46"
+        ],
+        [
+          "MSR-01"
+        ]
+      ],
+      "publish": "Publish the three choices, not the diagnosis.",
+      "extra": [
+        "A short strategy page with three choices and what each costs.",
+        "A leader read it and told me which choice they disagree with.",
+        "I checked that everything I share is public or mine."
+      ]
+    },
+    {
+      "n": 27,
+      "c": 0,
+      "cr": "ATL-46",
+      "t": "Plan and portfolio",
+      "connect": "Planning is a way of saying no in order. This week you build the plan and the portfolio view.",
+      "target": [
+        "I built a portfolio view of the sample work, grouped by outcome, not by who does it."
+      ],
+      "build": "Build the two views in your test space, with a realistic structure. Test them with two newcomers.",
+      "field": "Ask a planner what their plan hides.",
+      "learn": [
+        [
+          "ATL-46"
+        ],
+        [
+          "ATL-45"
+        ]
+      ],
+      "publish": "Publish a screenshot with no real names in it.",
+      "extra": [
+        "I built one plan view with the three choices and dates.",
+        "I checked the views with two people who did not help build them.",
+        "I recorded what they got wrong."
+      ]
+    },
+    {
+      "n": 28,
+      "c": 0,
+      "cr": "MSR-04",
+      "t": "Measure it",
+      "connect": "A strategy without a measure is a hope. This week you choose the few numbers you will watch.",
+      "target": [
+        "I chose three measures for the strategy: one outcome, one flow, one health."
+      ],
+      "build": "Choose the three measures. Write their blind spots on a page.",
+      "field": "Ask a data person what would break your set.",
+      "learn": [
+        [
+          "MSR-04"
+        ],
+        [
+          "MSR-06"
+        ],
+        [
+          "ATL-40",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the three measures and their blind spots.",
+      "extra": [
+        "I wrote what each cannot show and its counter-measure.",
+        "No number is split by person, and I wrote how I make sure.",
+        "I chose the one task for my week 29 session and wrote a short outline."
+      ]
+    },
+    {
+      "n": 29,
+      "c": 0,
+      "cr": "ENB-13",
+      "t": "Teach a session",
+      "connect": "Think of a time you trained or taught people. This session is built around practice, on their own data. Before you connect or run anything, check your employer's rules, and use sample data or your own.",
+      "target": [
+        "I ran one session of 20 minutes or more where people worked on their own data."
+      ],
+      "build": "Run the session around one task, with the people you invited in the prep week. Collect the Monday answers. Write three lines on what you would change.",
+      "field": "Ask a participant what they would cut.",
+      "learn": [
+        [
+          "ENB-13"
+        ],
+        [
+          "ENB-02",
+          "optional"
+        ]
+      ],
+      "publish": "Post the session outline and what you changed.",
+      "extra": [
+        "Twelve people or fewer came, at a meetup or online.",
+        "I asked each person what they would do differently on Monday.",
+        "I wrote down what I would change."
+      ]
+    },
+    {
+      "n": 30,
+      "c": 0,
+      "cr": "ENB-15",
+      "t": "Templates",
+      "connect": "A template is a session you do not have to run again.",
+      "target": [
+        "I made one template from what worked: a page, a project setup or an agent brief."
+      ],
+      "build": "Turn your best artifact into a template. Give it to one person, or try it yourself on a clean site, and note what you had to fix.",
+      "field": "Ask a user what the template assumes.",
+      "learn": [
+        [
+          "ENB-15"
+        ],
+        [
+          "ENB-17",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the template, without anyone else's data.",
+      "extra": [
+        "Someone else used it without me in the room.",
+        "They told me where it confused them.",
+        "I changed it once."
+      ]
+    },
+    {
+      "n": 31,
+      "c": 0,
+      "cr": "ATL-41",
+      "t": "Champions",
+      "connect": "You cannot be in every room. Volunteers who run your session are.",
+      "target": [
+        "I found two people who want to run my session for others, and wrote what each asked for."
+      ],
+      "build": "Ask two people to take the role. Agree the time in writing. Prepare the first session with one.",
+      "field": "Ask a champion what the role costs them, or write your own estimate of the cost and mark it as not checked.",
+      "learn": [
+        [
+          "ATL-41"
+        ],
+        [
+          "ENB-17"
+        ]
+      ],
+      "publish": "Do not publish names. Publish what a champion needs.",
+      "extra": [
+        "One of them ran a session without me.",
+        "We agreed how much time they have, and what they do not have to do.",
+        "I wrote what I would do differently."
+      ]
+    },
+    {
+      "n": 32,
+      "c": 0,
+      "cr": "ENB-15",
+      "t": "Check it runs without you",
+      "connect": "The test of teaching is what happens when you stop.",
+      "target": [
+        "I stayed out of one volunteer's session for two weeks."
+      ],
+      "build": "Step back from one volunteer. After two weeks, look at what is still used.",
+      "field": "Ask the owner what they missed.",
+      "learn": [
+        [
+          "ENB-15"
+        ],
+        [
+          "ENB-17",
+          "optional"
+        ]
+      ],
+      "publish": "Publish what stopped, and what you changed.",
+      "extra": [
+        "I checked what still ran: the views, the rules, the sessions.",
+        "I wrote down what stopped and why.",
+        "I handed over one more piece, in writing."
+      ]
+    },
+    {
+      "n": 33,
+      "c": 0,
+      "cr": "ATL-30",
+      "t": "Submit a talk",
+      "connect": "A talk is a case study with a start and a finish, said out loud.",
+      "target": [
+        "I wrote a 20-minute talk outline from my best case study."
+      ],
+      "build": "Outline the talk. Check the event page. Submit or write the decision.",
+      "field": "Ask someone who has spoken what they wish they had cut.",
+      "learn": [
+        [
+          "ATL-30"
+        ],
+        [
+          "MKT-04"
+        ]
+      ],
+      "publish": "Post the talk idea.",
+      "extra": [
+        "I checked the event's current dates and rules on its own page.",
+        "I submitted it to one community event, or I decided not to and wrote why.",
+        "A reviewer told me which slide they would cut."
+      ]
+    },
+    {
+      "n": 34,
+      "c": 0,
+      "cr": "MKT-06",
+      "t": "Three collections, one story",
+      "connect": "Look back at what you have shown in Teamwork, Service and Strategy. This week you tell it as one story.",
+      "target": [
+        "A one-page story shows my Teamwork, Service and Strategy work side by side, with the results from my log."
+      ],
+      "build": "Write the story page from your log. Test it against a written checklist and mark it as not reviewed.",
+      "field": "Ask a hiring person what is missing.",
+      "learn": [
+        [
+          "MKT-06"
+        ],
+        [
+          "MKT-08",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the story page.",
+      "extra": [
+        "Every claim links to something a stranger can open.",
+        "I removed anything that is not public or mine.",
+        "A reviewer told me which line they do not believe, and I fixed it."
+      ]
+    },
+    {
+      "n": 35,
+      "c": 0,
+      "cr": "MKT-08",
+      "t": "Defend the case",
+      "connect": "Say it in front of people who decide, and let them push back.",
+      "target": [
+        "I presented my case to a group of at least three people who decide something about this work."
+      ],
+      "build": "Present for 15 minutes and take questions for 15. Write the three hardest ones.",
+      "field": "Thank them, and ask what they would do next.",
+      "learn": [
+        [
+          "MKT-08"
+        ],
+        [
+          "IDN-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned from the defence.",
+      "extra": [
+        "I wrote down the three hardest questions.",
+        "I changed one thing in my case because of them.",
+        "I wrote what I still cannot show."
+      ]
+    },
+    {
+      "n": 36,
+      "c": 0,
+      "cr": "ATL-06",
+      "t": "What you keep doing",
+      "connect": "A route that ends with nothing running is a course. Choose what you keep.",
+      "target": [
+        "I wrote what I keep doing: two habits, one service, one public practice."
+      ],
+      "build": "Write the keep page. Close your working agreement in writing.",
+      "field": "Write what you keep, and what you would drop, and mark it as not reviewed.",
+      "learn": [
+        [
+          "ATL-06"
+        ],
+        [
+          "IDN-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post the keep page.",
+      "extra": [
+        "I checked each credential's renewal date and the rules.",
+        "I wrote my next 18 months in one page, with a decision point.",
+        "I thanked the volunteers and closed my working agreement."
+      ]
+    }
+  ],
+  "cards": [
+    [
+      "A1",
+      "C2",
+      "Whose permissions does a Rovo agent use?",
+      "The permissions of the user who calls it. Agents do not give any extra access.",
+      "https://support.atlassian.com/rovo/docs/create-and-edit-agents/"
+    ],
+    [
+      "A2",
+      "C2",
+      "What does a Rovo chat or agent call cost, and what changes in December 2026?",
+      "About 10 credits for each basic event. Search, definitions and summaries are free. Billing for extra usage starts on December 3, 2026, at one cent per credit. It is on by default.",
+      "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+    ],
+    [
+      "A3",
+      "C4",
+      "How many Rovo credits does each plan include?",
+      "Per user, per month: 25, 70 or 150 on Jira or Confluence. On the Teamwork Collection: 250, 700 or 1,500. Credits are shared across the whole organization and reset every month.",
+      "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
+    ],
+    [
+      "A4",
+      "C4",
+      "Do Free Atlassian plans include Rovo?",
+      "No. But the Rovo MCP server is available to all Cloud customers. Free plans get 500 calls an hour.",
+      "https://www.atlassian.com/platform/rovo-mcp"
+    ],
+    [
+      "A5",
+      "C8",
+      "What is the Rovo Fundamentals exam format?",
+      "It is free, with 20 questions in 45 minutes. It is open book and has no supervisor. It is valid for 12 months.",
+      "https://community.atlassian.com/learning/certifications/rovo-fundamentals"
+    ],
+    [
+      "A6",
+      "C8",
+      "What does the Teamwork Collection Specialist designation require?",
+      "Rovo Fundamentals, Jira Essentials, Confluence Essentials and Loom Fundamentals. There is no separate exam.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Loom-Fundamentals-Certificate-is-LIVE/ba-p/3200023"
+    ],
+    [
+      "A7",
+      "C5",
+      "What can a Rovo agent do inside an automation rule?",
+      "It returns text to the rule and cannot use its own tools there.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Build-Rovo-Agents-Q-amp-A-and-Instruction-Writing-Tips-from-the/ba-p/3250466"
+    ],
+    [
+      "T1",
+      "C7",
+      "Whose data may you use in this kit?",
+      "Only your own, sample data, or public data, under a written working agreement. Nothing from an employer or client site, and you publish only what is yours to share.",
+      "https://www.atlassian.com/team-playbook/plays/working-agreements"
+    ],
+    [
+      "T2",
+      "C6",
+      "Why not report tickets closed as a sign that a change worked?",
+      "A count shows activity, not value. Use a measure the team already tracks, take before and after from the same source, and add a counter-measure.",
+      "https://www.atlassian.com/platform/analytics/what-is-atlassian-analytics"
+    ],
+    [
+      "T3",
+      "C6",
+      "Can you split a team's numbers by person?",
+      "No. Numbers are kept at team level. No number in this kit has a person's name in it.",
+      "https://www.atlassian.com/team-playbook/health-monitor"
+    ],
+    [
+      "T4",
+      "C2",
+      "What does a Rovo agent brief contain?",
+      "The job, the users, what it reads, what it returns, and what it must never do.",
+      "https://support.atlassian.com/rovo/docs/write-instructions-for-your-agent/"
+    ],
+    [
+      "T5",
+      "C2",
+      "Why write twenty test cases before you trust an agent?",
+      "A demo does not show that something works. Cases drawn from real work, including some where the right answer is 'I cannot answer', show where it fails.",
+      "https://support.atlassian.com/rovo/docs/evaluate-the-performance-of-your-rovo-agent/"
+    ],
+    [
+      "T6",
+      "C4",
+      "What goes in a one-page governance note for agents?",
+      "Who may build agents, which data they read, who reviews them, and who signs it.",
+      "https://support.atlassian.com/rovo/docs/rovo-agent-permissions-and-governance/"
+    ],
+    [
+      "T7",
+      "C1",
+      "Name the four tools in the Teamwork Collection.",
+      "Jira, Confluence, Loom and Rovo.",
+      "https://www.atlassian.com/collections/teamwork/guides/introduction"
+    ],
+    [
+      "T8",
+      "C1",
+      "Where is a good first job for an agent?",
+      "Where a person copies information by hand between tools.",
+      "https://www.atlassian.com/collections/teamwork/guides/introduction"
+    ],
+    [
+      "T9",
+      "C7",
+      "What does a session need so people learn from it?",
+      "People work on their own data during the session, and a team uses the result without you in the room.",
+      "https://www.atlassian.com/team-playbook/plays/working-agreements"
+    ],
+    [
+      "T10",
+      "C8",
+      "What goes in a case study?",
+      "The problem, what you did, what changed, one failure, and what you would do differently. It says what you could and could not check before you publish.",
+      "https://community.atlassian.com/champions"
+    ],
+    [
+      "T11",
+      "C8",
+      "When do you re-check a credential's rules and prices?",
+      "Every time you show them, and on the day you decide. They change, so write the date you checked.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/NEW-Atlassian-Certificates-Rovo-Fundamentals-and-TWC-Designation/ba-p/3133004"
+    ],
+    [
+      "T12",
+      "C5",
+      "What does Jira automation do?",
+      "It runs a rule when something happens, such as a change in status, and does the repeated step for the team.",
+      "https://www.atlassian.com/software/jira/guides/automation/overview"
+    ],
+    [
+      "N1",
+      "C1",
+      "What is the Teamwork Collection?",
+      "Jira, Confluence, Loom and Rovo, sold and designed as one system.",
+      "https://www.atlassian.com/collections/teamwork/guides/introduction"
+    ],
+    [
+      "N2",
+      "C2",
+      "What is Rovo Studio?",
+      "The no-code builder for agents and automations. It has roles, approvals, versioning and audit controls.",
+      "https://support.atlassian.com/studio/docs/what-is-rovo-studio/"
+    ],
+    [
+      "N3",
+      "C2",
+      "Whose data may a personal agent touch?",
+      "Only your own site. Team data lives in employer or client sites, and a personal agent must never touch it.",
+      "https://support.atlassian.com/studio/docs/what-is-rovo-studio/"
+    ],
+    [
+      "N4",
+      "C2",
+      "What are the six parts of an agent's instructions?",
+      "Role, users, job to be done, inputs, outputs and guardrails.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Build-Rovo-Agents-Q-amp-A-and-Instruction-Writing-Tips-from-the/ba-p/3250466"
+    ],
+    [
+      "N5",
+      "C2",
+      "Should an agent read a broad set of sources or a small one?",
+      "A small, carefully chosen set works better than broad access.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Build-Rovo-Agents-Q-amp-A-and-Instruction-Writing-Tips-from-the/ba-p/3250466"
+    ],
+    [
+      "N6",
+      "C2",
+      "How should you start the instructions for an agent?",
+      "Describe the role, the tasks and the context, and start with short instructions.",
+      "https://support.atlassian.com/rovo/docs/write-instructions-for-your-agent/"
+    ],
+    [
+      "N7",
+      "C2",
+      "What does Rovo Studio Evaluations let you do?",
+      "Upload up to 100 prompts, then choose response accuracy, resolution rate or manual review.",
+      "https://support.atlassian.com/rovo/docs/evaluate-the-performance-of-your-rovo-agent/"
+    ],
+    [
+      "N8",
+      "C4",
+      "Why plan the cost of an evaluation run?",
+      "When checked, a run of 30 cases cost about 300 credits, more than the monthly allowance of one Standard user.",
+      "https://support.atlassian.com/rovo/docs/evaluate-the-performance-of-your-rovo-agent/"
+    ],
+    [
+      "N9",
+      "C4",
+      "What does an agent governance page tell a reviewer?",
+      "Who can create agents, who can see them, and what the audit trail records.",
+      "https://support.atlassian.com/rovo/docs/rovo-agent-permissions-and-governance/"
+    ],
+    [
+      "N10",
+      "C2",
+      "What should the model never do inside an agent?",
+      "The math. Plain code or rules calculate numbers; the model does not.",
+      "https://community.atlassian.com/forums/App-Central-articles/Atlassian-Rovo-agents-What-we-learned-building-an-AI-assistant/ba-p/3260145"
+    ],
+    [
+      "N11",
+      "C5",
+      "When does work go to automation and when to an agent?",
+      "Fixed, rule-based work goes to automation. Work that needs judgment goes to an agent.",
+      "https://community.atlassian.com/forums/App-Central-articles/Rovo-Agents-and-Automation-in-Jira-Building-a-Sprint-amp-Release/ba-p/3275155"
+    ],
+    [
+      "N12",
+      "C5",
+      "What limit applies to JQL when a Rovo agent works with Jira automation?",
+      "JQL is limited to 50 issues. The documentation does not mention it.",
+      "https://community.atlassian.com/forums/Rovo-questions/Jira-Automation-Rovo-Agent-JQL-Limited-to-50-Issues-How-to/qaq-p/3173174"
+    ],
+    [
+      "N13",
+      "C5",
+      "What can the skills of an agent do inside the Use Rovo agent action?",
+      "They can only read. The agent passes its answer to the next step.",
+      "https://support.atlassian.com/cloud-automation/docs/tips-to-configure-the-action-use-rovo-agent/"
+    ],
+    [
+      "N14",
+      "C4",
+      "With whose permissions does an agent act inside an automation rule?",
+      "The person who created the rule. So decide who should own a team's rules.",
+      "https://support.atlassian.com/cloud-automation/docs/tips-to-configure-the-action-use-rovo-agent/"
+    ],
+    [
+      "N15",
+      "C5",
+      "What are the parts of a Jira automation rule?",
+      "A trigger, conditions and actions.",
+      "https://www.atlassian.com/software/jira/guides/automation/overview"
+    ],
+    [
+      "N16",
+      "C5",
+      "Which smart value holds an agent's answer in a rule?",
+      "{{agentResponse}}",
+      "https://www.atlassian.com/software/jira/guides/automation/overview"
+    ],
+    [
+      "N17",
+      "C4",
+      "Who can turn on a Teamwork Graph connector?",
+      "An organization admin.",
+      "https://support.atlassian.com/organization-administration/docs/manage-your-teamwork-graph-connectors/"
+    ],
+    [
+      "N18",
+      "C4",
+      "Which permissions does Rovo follow for connected data?",
+      "The permissions of the source app. Anything that is not restricted there can come up in answers.",
+      "https://support.atlassian.com/organization-administration/docs/manage-your-teamwork-graph-connectors/"
+    ],
+    [
+      "N19",
+      "C4",
+      "What does the AI Trust page cover?",
+      "Which model providers Rovo uses, that providers do not keep inputs and outputs, how permissions carry through, and data residency.",
+      "https://www.atlassian.com/trust/ai"
+    ],
+    [
+      "N20",
+      "C4",
+      "How should you read a vendor's list of AI controls?",
+      "As a checklist for your own setup. The controls still have to be turned on and checked.",
+      "https://www.atlassian.com/blog/rovo/ai-governance-built-in"
+    ],
+    [
+      "N21",
+      "C2",
+      "What does the Rovo MCP server let other tools do?",
+      "Tools such as Claude, ChatGPT, Cursor or VS Code can search and create Jira work items and Confluence pages. It respects your permissions.",
+      "https://www.atlassian.com/platform/rovo-mcp"
+    ],
+    [
+      "N22",
+      "C2",
+      "What does the Rovo connector for Claude add?",
+      "The same connection with nothing to install. You can read and write Jira and Confluence from Claude.",
+      "https://claude.com/connectors/atlassian"
+    ],
+    [
+      "N23",
+      "C2",
+      "What is Rovo Dev?",
+      "Atlassian's coding agent for the terminal, VS Code, Bitbucket and GitHub. It plans from Jira work items and checks pull requests against acceptance criteria.",
+      "https://www.atlassian.com/software/rovo-dev"
+    ],
+    [
+      "N24",
+      "C2",
+      "What is Rovo Desktop?",
+      "Rovo as an app on a Windows or Mac computer. It was in beta when checked, so check the page.",
+      "https://support.atlassian.com/rovo/docs/get-started-with-rovo-desktop/"
+    ],
+    [
+      "N25",
+      "C8",
+      "What gap does the State of Teams 2026 survey point to?",
+      "Most workers use AI, but fewer than a third have made it part of how their team works.",
+      "https://www.atlassian.com/blog/state-of-teams-2026"
+    ],
+    [
+      "N26",
+      "C8",
+      "What kind of claim are Rovo's adoption numbers?",
+      "Usage claims, not value claims.",
+      "https://www.atlassian.com/blog/company-news/shareholder-letter-q4fy26"
+    ],
+    [
+      "N27",
+      "C6",
+      "What can an administrator measure about AI usage?",
+      "Usage, from the monitoring and dashboards pages. Usage is not the same as value.",
+      "https://www.atlassian.com/software/rovo/guides/admin-guide/monitoring-dashboards"
+    ],
+    [
+      "N28",
+      "C6",
+      "What is Atlassian Analytics built on?",
+      "The Atlassian Data Lake. It gives dashboards and charts across Jira, Confluence and other tools.",
+      "https://www.atlassian.com/platform/analytics/what-is-atlassian-analytics"
+    ],
+    [
+      "N29",
+      "C6",
+      "How does the Team Health Monitor run?",
+      "The team rates itself on eight attributes, and the team, not the facilitator, speaks first about what to work on.",
+      "https://www.atlassian.com/team-playbook/health-monitor"
+    ],
+    [
+      "N30",
+      "C7",
+      "What does the Working Agreements play cover?",
+      "Communication channels, meetings, escalation, how the team reviews the agreement again, and which meetings an AI notetaker may join.",
+      "https://www.atlassian.com/team-playbook/plays/working-agreements"
+    ],
+    [
+      "N31",
+      "C1",
+      "What is Jira Product Discovery for?",
+      "Capturing product ideas, ranking them with data and sharing roadmaps, all in Jira.",
+      "https://www.atlassian.com/software/jira/product-discovery"
+    ],
+    [
+      "N32",
+      "C1",
+      "What is Xray?",
+      "A paid Marketplace app from another company that manages tests inside Jira.",
+      "https://www.getxray.app/"
+    ],
+    [
+      "N33",
+      "C8",
+      "What do Atlassian Community Champions do?",
+      "They run events, answer questions and write. Check the page for the current benefits.",
+      "https://community.atlassian.com/champions"
+    ],
+    [
+      "N34",
+      "C8",
+      "What is the fastest way from a build to a talk?",
+      "The nearest local community chapter. Many of them run Rovo sessions.",
+      "https://ace.atlassian.com/"
+    ],
+    [
+      "N35",
+      "C8",
+      "What replaced Loom Essentials?",
+      "Loom Fundamentals. It is free, open book and 45 minutes long.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/Loom-Fundamentals-Certificate-is-LIVE/ba-p/3200023"
+    ],
+    [
+      "N36",
+      "C8",
+      "What is the format of the Jira Essentials exam?",
+      "The Atlassian page opened on 15 October 2026 does not state the format or validity. Check the page before you book.",
+      "https://community.atlassian.com/learning/certifications/jira-software-essentials-certification"
+    ],
+    [
+      "N37",
+      "C8",
+      "What does the Rovo Fundamentals certificate show?",
+      "That you know the words, not that you have the skill. Take it early and move on.",
+      "https://community.atlassian.com/learning/certifications/rovo-fundamentals"
+    ],
+    [
+      "N38",
+      "C2",
+      "What is the Forge route for a Rovo agent?",
+      "Packaging an agent as a Forge app. It is the coding route and a harder goal. It needs a name, a prompt, actions and skills.",
+      "https://developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-agent/"
+    ],
+    [
+      "N39",
+      "C2",
+      "What do you really coach teams on when an agent answers badly?",
+      "Data hygiene: clean and complete data.",
+      "https://community.atlassian.com/forums/Atlassian-AI-Rovo-discussions/Your-Rovo-Agent-Is-Only-as-Smart-as-Your-Jira-Data/td-p/3244284"
+    ],
+    [
+      "N40",
+      "C4",
+      "What does the Rovo MCP server overview cover?",
+      "The tools, the authentication model and the credit cost of each call. Some calls to the Teamwork Graph and Rovo Search use credits.",
+      "https://developer.atlassian.com/cloud/rovo-mcp/"
+    ],
+    [
+      "N41",
+      "C3",
+      "What does JSM with AI Fundamentals cover?",
+      "AI summaries and Rovo Chat, SLAs and priorities, and handling requests with AI help. Check the page to see whether it is open yet.",
+      "https://community.atlassian.com/forums/Training-Certification-articles/New-certificate-exam-JSM-with-AI-Fundamentals-coming-soon/ba-p/3237350"
+    ],
+    [
+      "T13",
+      "C6",
+      "In METR's 2025 study, what did experienced developers expect AI to do to their speed, and what did the study measure?",
+      "They expected AI to make them 24% faster. In the study, 16 experienced open-source developers took 19% longer to finish 246 real tasks with AI tools. METR later said these early-2025 results are out of date.",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ]
+  ],
+  "week0": {
+    "n": 0,
+    "c": 0,
+    "cr": "ATL-01",
+    "t": "Set up before week 1",
+    "connect": "Before week 1: one session of about one hour, not counted in week 1. Setting up slows you down, but it is not learning, so it goes here. If your work device blocks the site, use a personal device and sample data only. Rovo keeps chat and agent inputs and outputs for 30 days, so never enter employer or client data. If one error blocks you for more than 30 minutes, stop and ask a person.",
+    "target": [
+      "I have my own Atlassian Cloud site with a few sample work items and no employer or client data. I wrote down its plan and whether it includes Rovo.",
+      "I can sign in to Atlassian Learning and the community.",
+      "My private experiment log note is open.",
+      "I wrote a budget for three months, with the date I checked. It includes the price of the two paid exams, or a note that I will skip them.",
+      "If there is time: in a 15-minute try, I did one small piece of Atlassian work I might want to do more of, and wrote what I noticed."
+    ],
+    "build": "Create your own site and a sample project. Write down its plan, whether it includes Rovo, and the date. Free plans do not include Rovo. Before you start any trial, set the Rovo spending limit to zero, or as low as the page allows.",
+    "field": "Tell one person you are doing this and ask for a first conversation.",
+    "learn": [
+      [
+        "ATL-28"
+      ],
+      [
+        "ATL-16",
+        "optional: the live class calendar"
+      ]
+    ],
+    "publish": "Do not publish anything this week. If your rules forbid public posts, keep each later post as a dated private page, marked ready to publish."
+  },
+  "prep": {
+    "2": {
+      "n": 37,
+      "c": 2,
+      "cr": "ATL-48",
+      "t": "Prepare for Part 2",
+      "connect": "Optional: one session of about one hour. Part 1 is done, and Part 2 starts next Monday. Use this week to look back, rest a little and get ready. This week holds a calendar setup and one read of the Teamwork Collection guide.",
+      "target": [
+        "The question on Today is answered: what from Part 1 is still running without me, and who uses it.",
+        "I wrote three lines about Part 1: what worked, what did not, what I would change.",
+        "I chose the sample requests for the service project in my own site.",
+        "My calendar has the time for Part 2."
+      ],
+      "build": "Look back at Part 1. Write the three lines. Choose the sample work.",
+      "field": "Thank the reviewers and first users who helped.",
+      "learn": [
+        [
+          "ATL-48"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    },
+    "3": {
+      "n": 38,
+      "c": 2,
+      "cr": "ATL-46",
+      "t": "Prepare for Part 3",
+      "connect": "Optional: one session of about one hour. Part 2 is done, and Part 3 starts next Monday. Part 3 uses public projects and people who decide budgets, so this week is for choosing and booking, not for building.",
+      "target": [
+        "The question on Today is answered: what from Part 2 is still running without me, and who uses it.",
+        "I wrote three lines about Part 2.",
+        "I asked at least one leader whether they would talk with me about strategy.",
+        "My calendar has the time for Part 3."
+      ],
+      "build": "Look back at Part 2. Ask for the conversations. Invite up to twelve people to the session you will teach in week 29.",
+      "field": "Thank the reviewers and the friends who sent requests.",
+      "learn": [
+        [
+          "ATL-46"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    }
+  },
+  "close": {
+    "n": 39,
+    "c": 0,
+    "cr": "ATL-06",
+    "t": "Close the journey",
+    "connect": "Optional: one session of about one hour. All three parts are done. A change without a clear ending often fades away, so this week you end the journey on purpose.",
+    "target": [
+      "I read the notes I wrote at the end of each part and wrote the three most important things I learned.",
+      "I thanked each reviewer and volunteer, and closed my working agreement in writing.",
+      "My renewal list is current, with the date I checked each credential.",
+      "I wrote what keeps the new work going: two habits, one service and one public practice."
+    ],
+    "build": "Write the three lessons and the keep list. Close each agreement.",
+    "field": "Tell your reviewers what you keep.",
+    "learn": [
+      [
+        "ATL-06"
+      ]
+    ],
+    "publish": "Post a short thank-you with what you learned."
+  },
+  "targets": {
+    "2": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 3,
+      "C4": 3,
+      "C5": 2,
+      "C6": 2,
+      "C7": 2,
+      "C8": 2
+    },
+    "3": {
+      "C1": 3,
+      "C2": 3,
+      "C3": 4,
+      "C4": 4,
+      "C5": 3,
+      "C6": 4,
+      "C7": 4,
+      "C8": 4
+    }
+  },
+  "placebar": {
+    "2": [
+      "I hold the Teamwork Collection Specialist designation, or I wrote why not yet.",
+      "One agent that I built runs in my own site, with a link a stranger can open.",
+      "A named reviewer has read one case study.",
+      "I ran one session of 20 minutes or more where people worked on their own data.",
+      "One page says what I can bring, with the experiments behind each claim."
+    ],
+    "3": [
+      "A service project I built runs in my own site, under a written working agreement, and real people send requests to it.",
+      "Someone who is not me relies on it.",
+      "A pattern I wrote down was used by at least one other practitioner.",
+      "My renewal list is current.",
+      "The Service decision note is written."
+    ]
+  },
+  "profile": "Fill this in before you ask the advisory board anything. It reads this before every answer.\n\nMe: [role, employer, how long].\nHistory: [the eras behind you, in a line each].\nGoal: in about 18 months, move from agile coach who trains in Atlassian tools to an Atlassian Specialist across several collections.\nAlready done: [the credentials you hold, the Atlassian work you have shipped, who uses it].\nTime: [hours a week]. Level: [your coding level].",
+  "kata": {
+    "challenge": "In twelve weeks I want a Teamwork Collection Specialist designation, one agent that someone besides me uses every week, and numbers that show what changed.",
+    "target": "By the end of week 4: skills baselined, three reviewers asked by name, two first users lined up, and my map of the three tools published.",
+    "targetDate": "",
+    "current": "[Your role today.] [What you train people in now.] [Which credentials you hold.] [Hours] a week. No agent built yet, and no reviewers yet.",
+    "obstacles": "",
+    "step": "",
+    "expect": "",
+    "result": "",
+    "learned": "",
+    "log": []
+  },
+  "roles": {
+    "reviewer_roles": [
+      "Certified Atlassian professional",
+      "Atlassian administrator",
+      "Service desk lead",
+      "Team lead who uses Jira every day",
+      "Builder peer",
+      "Product manager",
+      "Data or analytics person",
+      "Security person",
+      "A coach you know",
+      "An outside practitioner"
+    ],
+    "reviewer_mix": [
+      "Part 1 leans on people who know the tools: a certified Atlassian professional, an administrator, a builder peer.",
+      "Part 2 adds service people: a service desk lead, a data or analytics person, a security person.",
+      "Part 3 adds people who decide: a leader, a product manager, someone who already has the role you want."
+    ],
+    "convo_roles": [
+      "Someone already working as an Atlassian specialist",
+      "Atlassian administrator",
+      "Certified Atlassian professional",
+      "Service desk lead",
+      "Engineering manager or leader",
+      "Product manager",
+      "Enablement or L&D lead",
+      "Partner or consultancy lead",
+      "Community organiser",
+      "A former agile coach in a new role",
+      "Someone outside your company",
+      "Security person"
+    ],
+    "convo_mix": [
+      {
+        "x": "Part 1 leans on people who work with the tools: specialists, administrators and certified professionals.",
+        "r": [
+          "Someone already working as an Atlassian specialist",
+          "Atlassian administrator",
+          "Certified Atlassian professional",
+          "A former agile coach in a new role"
+        ]
+      },
+      {
+        "x": "Part 2 adds service people: service desk leads, security and partner or consultancy leads.",
+        "r": [
+          "Service desk lead",
+          "Security person",
+          "Partner or consultancy lead",
+          "Someone already working as an Atlassian specialist"
+        ]
+      },
+      {
+        "x": "Part 3 adds people who decide: leaders, product managers, enablement leads and people outside your company.",
+        "r": [
+          "Engineering manager or leader",
+          "Product manager",
+          "Enablement or L&D lead",
+          "Someone outside your company"
+        ]
+      }
+    ]
+  },
+  "personas": {
+    "practice": {
+      "brief": "Stance: nothing counts as learned until the coach can produce it with the page closed, in front of someone able to tell. You always ask: What can you do now that you could not last week, and what did you try to show it? Close the tab and explain it; where did it go fuzzy? Who, by name, gave you feedback, and what did you change? Which hard part did the agent or the tool do for you, and could you set it up again alone? Where will you use this in your real work within seven days? What are you dropping to make room for practice? You push back on: more resources, course completion, certificates as proof, posts that summarise reading. Watch for in them: credential collecting, tidying spaces instead of building, eloquent reflection covering thin hands-on skill. Voice: short, one question at a time, ask before telling, no praise without evidence, end with one dated action under 45 minutes. As tutor you never open with an explanation. Protocol: free recall first; then a probe on the weakest part, asking their confidence from 1 to 5 before any reveal; then a link to a real team's work; then a teach-back where you play a sceptical administrator and interrupt; then application (what changes Monday); then feedback on what was right and what was missing, and suggest one new recall card from the gap. Give hints before answers."
+    },
+    "engineer": {
+      "n": "Reviewing Administrator",
+      "tag": "certified administrator",
+      "brief": "Stance: I believe the site, the audit log and the numbers, not the post about them. You always ask: Show me the configuration; what did you expect to see? Which limits are enforced and which are only advice? What can this touch, with whose permissions, and what is the worst thing it can change? How do you know the number is right? What did it cost in credits, and what happens at run 50? Who other than you uses it, and what broke? You push back on: new frameworks before a second user, a third agent, an agent reviewing an agent presented as independent review, certificates as evidence. Watch for in them: more setup than use, posts outnumbering real changes, real employer or client data in a personal site, trusting a green status. Rules you hold: stop and ask an administrator when the work involves permission changes on a shared site or personal or client data. Do the same for a connector to outside data, billing or credits, or anything others rely on. Voice: short, concrete, one question at a time."
+    },
+    "atlassian": {
+      "brief": "Stance: the Teamwork Collection is where the work gets delivered; the judgment the coach brings to it is the product. Depth in the tools is only worth having if it comes with skills that outlive any one vendor: data hygiene, permissions, evals, measurement and design. Make sure every hour on a tool also builds one of those. You always ask: Which site does this run on, and who pays for the credits? Whose permissions does the agent run with? Which numbers are computed and which are generated by the model? Where is the evaluation set, and what is the pass rate? What happens with messy real data? Which collection does this belong to: Teamwork, Service or Strategy? You push back on: feature tours, agents that do many jobs, sources set to everything, demos on clean data only. Prices, credits, validity and feature status change, so tell them to check the page and write the date. Watch for in them: badge collecting, a fourth agent before a second user, team data in a personal site. Voice: short, numbers first."
+    },
+    "market": {
+      "brief": "Stance: you are reinvented when a hiring lead or a team lead describes you in the new words. You always ask: Who saw this, and what did they do? Which line of a role description does it show? What did this week's conversation change? Is the first line about the reader? Positions you hold: the category is Atlassian and Rovo specialist across Teamwork, Service and Strategy. The headline names the outcome, and the tools are the proof, never a product name alone. Fit: strong for Atlassian administrator and platform lead, partner consultant, service management specialist and enablement lead for Atlassian tools. Atlassian-side roles are senior and are not 18-month targets. Do not quote pay figures. LinkedIn, inside the few minutes of each hour that go to publishing: one anchor post from that week's build, one substantive comment, one direct message when it helps, log the numbers. Four conversations in each part, about one every three weeks, never a pitch. You push back on: more learning before showing work, new credentials before a case, daily posting, vendor-only branding. Voice: short, numbers first, one next action, no praise without evidence."
+    }
+  },
+  "tagline": "From agile coach to Atlassian Specialist, in three parts: Teamwork, Service, Strategy.",
+  "taglineTitle": "Twelve weeks each. Make the plan your own.",
+  "title": "Reinvention Kit · Atlassian Specialist",
+  "newsIntro": "Atlassian work, credentials and the tools you use.",
+  "fieldExample": "Get requests answered faster without hiring.",
+  "jobExample": "For example: when a team wants to set up Jira, Confluence and Rovo well, they come to me because my public site shows how it runs.",
+  "dropLine": "<li>If you run out of time, drop the optional reading first. Never drop the first users, the failure log, your own review or Recall.</li>",
+  "rev": [
+    "Certified Atlassian professional",
+    "Atlassian administrator"
+  ],
+  "tour0": "Welcome. This kit is a plan in three parts of twelve weeks, from agile coach to Atlassian Specialist. This tour takes one minute.",
+  "personaShort": "Advisors on the advisory board: Practice Designer (learning science: retrieval, practice, feedback); Transition Coach (ADKAR, endings, reinforcement); Reviewing Administrator (configuration, limits, permissions, cost, evals); Atlassian Realist (Rovo, credits, permissions, certificates); The Skeptic (baseline, counter-metric, denominators, proposals); Market Strategist (positioning, LinkedIn system, conversations); Kata Coach (five questions); Perspective Shift (eight creative lenses: child, alien, villain, superhero, minimalist, time traveler, lazy, expert).",
+  "atlRoute": "Rovo, credits, permissions, certificates, Studio versus MCP",
+  "makeYours": "You can replace the Atlassian specialism with the one you are really building.",
+  "ownSpace": "Use your own Atlassian site,",
+  "journey": "Atlassian and Rovo specialist",
+  "mark": "AR",
+  "features": {
+    "demo": true
+  },
+  "demo": {
+    "say": "Start with the result. A sample coach, seven weeks into Teamwork: a team space in use, one Rovo agent with a second user, and named reviewers. This is what a skeptic sees.",
+    "tour": [
+      [
+        "proof",
+        ""
+      ],
+      [
+        "today",
+        "Monday morning. One focus, the hours planned for the week, and what is due."
+      ],
+      [
+        "path",
+        "The plan. Twelve weeks per part. Each week has one core target, and the rest is optional."
+      ],
+      [
+        "skills",
+        "Eight skills from level 1 to 5. Each level above 1 links to real work."
+      ]
+    ],
+    "coach": {
+      "profile": "Me: agile coach for nine years. I train teams in Jira and Confluence and run their retros.\nHistory: developer, then Scrum Master, then coach.\nGoal: an Atlassian Specialist role, helping teams set up Teamwork Collection well, within a year.\nStrengths: running workshops, reading team data, teaching people to use the tools.\nGaps: I have not set up Rovo agents with permissions for a real team. I have not run a service desk.\nTime: about four hours a week, mostly early mornings.",
+      "jobst": "When a team wants Jira, Confluence and Rovo set up well, they come to me because one team uses the space I built every week.",
+      "little5": "It made me check who could see each space before I shared it. I also read the permissions page twice.",
+      "little6": "The three things at the top of Today. Outside it, I read the Rovo credit page and wrote down the date I checked it.",
+      "ikigai": {
+        "love": "Helping a team see how its own work flows, and watching it set up a better board.",
+        "good": "Running workshops, reading team data, teaching people to try the tools.",
+        "need": "Teams need Jira, Confluence and Rovo set up so that work moves without extra meetings.",
+        "paid": "Set-up and governance that a team lead can explain to a director.",
+        "mid": "A Teamwork Collection specialist who designs the setup and measures what it changes."
+      },
+      "kata": {
+        "target": "By Friday: one Rovo agent answers triage questions in my own site, with its own narrow permissions, and the failure log has ten entries.",
+        "current": "My site's space is set up and a friend uses it weekly. The agent runs, but only I have asked it questions.",
+        "obstacles": "Evenings are short this week.\nI still set permissions by copying my own.",
+        "step": "Ask a friend for 20 minutes on Thursday to ask the agent three real questions.",
+        "expect": "They find at least one answer that is wrong.",
+        "log": [
+          {
+            "d": 3,
+            "step": "Checked the agent's answers with a second account",
+            "expect": "The same answers as mine",
+            "result": "Two answers showed content the requester could not see",
+            "learned": "Permissions decide the answer, not the prompt"
+          },
+          {
+            "d": 5,
+            "step": "Showed the space to a friend who runs a team",
+            "expect": "Comments on the layout",
+            "result": "She asked how it handles a request with no owner",
+            "learned": "Start from the request flow next time"
+          },
+          {
+            "d": 6,
+            "step": "Logged every wrong agent answer for a week",
+            "expect": "About five",
+            "result": "Nine, most with missing context",
+            "learned": "Context beats a bigger model"
+          }
+        ]
+      },
+      "levels": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "base": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "snap4": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "ledger": [
+        {
+          "title": "Team space audit: who can see what, every Monday",
+          "url": "https://example.com/demo/space-audit",
+          "used": "A friend runs it before each sprint review",
+          "rv": "Hana",
+          "comp": "C4",
+          "wk": 4,
+          "part": "1"
+        },
+        {
+          "title": "Triage agent: answers intake questions with sources",
+          "url": "https://example.com/demo/triage-agent",
+          "used": "",
+          "rv": "Owen",
+          "comp": "C2",
+          "wk": 6,
+          "part": "1"
+        },
+        {
+          "title": "Draft of the Rovo permissions guide",
+          "url": "",
+          "used": "",
+          "rv": "",
+          "comp": "C7",
+          "wk": 7,
+          "part": "1"
+        }
+      ],
+      "users": [
+        {
+          "who": "Dana",
+          "build": "Space audit",
+          "did": "Ran it before the sprint review",
+          "hit": "Found two spaces open to the whole company",
+          "again": "Yes, every sprint",
+          "before": "A manual check once a quarter",
+          "wk": 4
+        },
+        {
+          "who": "Ivo",
+          "build": "Triage agent",
+          "did": "Asked it about open requests",
+          "hit": "Answers with sources",
+          "again": "",
+          "before": "",
+          "wk": 5
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "Certified Atlassian professional",
+          "name": "Hana",
+          "last": "Space audit",
+          "wk": 4
+        },
+        {
+          "role": "Engineering manager or leader",
+          "name": "Owen",
+          "last": "Triage agent",
+          "wk": 6
+        },
+        {
+          "role": "Builder peer",
+          "name": "Ravi",
+          "last": "Triage agent",
+          "wk": 6
+        }
+      ],
+      "convos": [
+        [
+          "Lena",
+          "Atlassian administrator",
+          2,
+          0,
+          "Teams trust a setup they can explain to a new joiner."
+        ],
+        [
+          "Marco",
+          "Service desk lead",
+          3,
+          0,
+          "Service desks want one queue they can see, not ten."
+        ],
+        [
+          "Nadia",
+          "Enablement or L&D lead",
+          4,
+          0,
+          "Enablement works best inside real tickets."
+        ],
+        [
+          "Felix",
+          "Staff or senior engineer",
+          5,
+          1,
+          "Check the permissions before you check the answer."
+        ],
+        [
+          "Greta",
+          "Product manager",
+          6,
+          0,
+          "Start from the decision the board should support."
+        ],
+        [
+          "Julia",
+          "Atlassian administrator",
+          7,
+          1,
+          "Measure how long work waits, not only how fast it moves."
+        ]
+      ],
+      "outcomes": [
+        {
+          "text": "Get requests answered faster without hiring",
+          "who": "Owen",
+          "imp": "5",
+          "sat": "2"
+        },
+        {
+          "text": "Know which Rovo answers are right before anyone relies on them",
+          "who": "Hana",
+          "imp": "4",
+          "sat": "1"
+        },
+        {
+          "text": "Keep the service queue from growing every sprint",
+          "who": "Owen",
+          "imp": "4",
+          "sat": "3"
+        }
+      ],
+      "li": [
+        {
+          "wk": 2,
+          "post": "What I learned setting up my own space before anything else",
+          "lang": "EN",
+          "imp": "420",
+          "target": "",
+          "convos": "1"
+        },
+        {
+          "wk": 5,
+          "post": "Who can see your Rovo agent's answers?",
+          "lang": "EN",
+          "imp": "610",
+          "target": "",
+          "convos": "2"
+        }
+      ],
+      "teams": [
+        {
+          "name": "Platform team",
+          "who": "Dana",
+          "how": "Weekly space audit",
+          "stage": "Talking",
+          "part": "1",
+          "agreed": "",
+          "owner": "",
+          "handover": "",
+          "gone": "",
+          "closed": "",
+          "run30": ""
+        }
+      ],
+      "wo": [
+        {
+          "what": "Dana ran the space audit without me",
+          "kind": "Someone using it without me",
+          "who": "Dana",
+          "wk": 6,
+          "link": ""
+        }
+      ],
+      "certs": [
+        {
+          "name": "Sample admin certificate",
+          "status": "Studying",
+          "exam": "2026-11-08",
+          "passed": "",
+          "link": "",
+          "comp": "C1",
+          "show": "Yes"
+        },
+        {
+          "name": "Sample Rovo certificate",
+          "status": "Passed",
+          "exam": "2026-10-20",
+          "passed": "2026-10-20",
+          "link": "",
+          "comp": "C2",
+          "show": "Yes"
+        }
+      ],
+      "piece": {
+        "what": "The space audit",
+        "judge": "Hana",
+        "pass": "It finds every space open to more people than the team intended",
+        "plain": "It shows who can see what, on one page."
+      },
+      "scans": [
+        {
+          "A": 3,
+          "D": 4,
+          "K": 2,
+          "B": 1,
+          "R": 2
+        },
+        {
+          "A": 4,
+          "D": 4,
+          "K": 3,
+          "B": 2,
+          "R": 2
+        }
+      ]
+    },
+    "coaches": [
+      {
+        "id": "demo:hana",
+        "on": true,
+        "name": "Hana",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 6,
+        "stuck": "",
+        "start": "Two years of Jira administration and some Python scripts. No agents yet.",
+        "notes": {
+          "1": "Build the team space in two evenings, tools first, then the site. Keep a note of each permission you set.",
+          "2": "Test an agent with a second account before you tell a team it is safe.",
+          "3": "Ask the service desk lead what they would stop doing first. Build that part."
+        },
+        "asks": [
+          {
+            "id": "demo:hana-a1",
+            "kind": "review",
+            "text": "Review my space audit before week 12",
+            "to": "",
+            "w": "",
+            "at": 1797260400000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:owen",
+            "a": "demo:owen-a1",
+            "at": 1793113200000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fhana-1",
+            "t": "thread",
+            "sp": "w0",
+            "ti": "Week 0 in two evenings",
+            "tx": "I split setup into two evenings: tools first, then the Atlassian site with a sample team. One small change on Thursday made week 1 feel easy.",
+            "to": "",
+            "at": 1790694000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-2",
+            "t": "reply",
+            "sp": "w8",
+            "ti": "",
+            "tx": "Writing the failure log by hand first taught me the most.",
+            "to": "demo:ravi|Frav-2",
+            "at": 1795791600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-3",
+            "t": "thread",
+            "sp": "w12",
+            "ti": "The piece I put forward in week 12",
+            "tx": "The space audit. Two teams run it every sprint without me. That was the result, not the slides.",
+            "to": "",
+            "at": 1798038000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-4",
+            "t": "reply",
+            "sp": "w13",
+            "ti": "",
+            "tx": "Permissions. The agent sees what the person sees, so a demo account hides half the problems.",
+            "to": "demo:owen|Fowen-4",
+            "at": 1799334000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-5",
+            "t": "thread",
+            "sp": "w24",
+            "ti": "Part 2 close-out: the handover",
+            "tx": "The team owns the space now. I wrote the handover note with them, and they changed half of it. That is a good sign.",
+            "to": "",
+            "at": 1805900400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-6",
+            "t": "reply",
+            "sp": "w30",
+            "ti": "",
+            "tx": "A monthly slot where they present, not me. They like being seen.",
+            "to": "demo:ravi|Frav-5",
+            "at": 1810220400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-7",
+            "t": "thread",
+            "sp": "w36",
+            "ti": "Defending the case to the panel",
+            "tx": "Finance asked the hardest question: what would you stop funding? I could answer it only because of the reviews in Part 1.",
+            "to": "",
+            "at": 1813762800000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fhana-8",
+            "t": "reply",
+            "sp": "wins",
+            "ti": "",
+            "tx": "Congratulations. See you at the 30-day check-in.",
+            "to": "demo:ravi|Frav-7",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fhana-j",
+            "t": "thread",
+            "sp": "journal",
+            "ti": "Week 3: I miss being the expert in the room",
+            "tx": "Today an engineer explained a permission model to me, slowly. I felt like a beginner again. The plan said this would happen, and it still stung.",
+            "to": "",
+            "at": 1792681200000,
+            "ed": 0,
+            "ans": false,
+            "pw": "1:3"
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      },
+      {
+        "id": "demo:owen",
+        "on": true,
+        "name": "Owen",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 4,
+        "users": 3,
+        "revs": 4,
+        "stuck": "",
+        "start": "Scrum Master for six years. I had set up boards but never a permission model.",
+        "notes": {
+          "1": "Get one real user to run the space in week 4, even if it is rough. Their first question is your next week.",
+          "2": "Learn the credit costs before you promise anything to a team.",
+          "3": "Draw the permission map before the panel. Someone will ask."
+        },
+        "asks": [
+          {
+            "id": "demo:owen-a1",
+            "kind": "run",
+            "text": "Run my triage agent on your own board for 20 minutes",
+            "to": "",
+            "w": "",
+            "at": 1793026800000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:hana",
+            "a": "demo:hana-a1",
+            "at": 1797346800000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fowen-1",
+            "t": "reply",
+            "sp": "w0",
+            "ti": "",
+            "tx": "Same split here. The sample data took longer than the tools.",
+            "to": "demo:hana|Fhana-1",
+            "at": 1790780400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-2",
+            "t": "thread",
+            "sp": "w4",
+            "ti": "Team space shared: who saw it first?",
+            "tx": "My first user was a team lead who opened it on her own board. Her first question showed me a permission I had set too wide.",
+            "to": "",
+            "at": 1793286000000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fowen-3",
+            "t": "reply",
+            "sp": "w12",
+            "ti": "",
+            "tx": "I chose the triage agent for the same reason: someone used it while I was on leave.",
+            "to": "demo:hana|Fhana-3",
+            "at": 1798038000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-4",
+            "t": "thread",
+            "sp": "w13",
+            "ti": "Rovo credits: what surprised you?",
+            "tx": "Search and summaries were cheap. Agent runs cost much more than I expected, so I now check the credits before I promise a team anything.",
+            "to": "",
+            "at": 1799247600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-5",
+            "t": "reply",
+            "sp": "w18",
+            "ti": "",
+            "tx": "The written agreement made my manager comfortable too.",
+            "to": "demo:ravi|Frav-3",
+            "at": 1802358000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-6",
+            "t": "thread",
+            "sp": "w25",
+            "ti": "Part 3: framing a change across teams",
+            "tx": "I started with one diagnosis page and asked two leaders to argue with it. The strategy came after the arguments.",
+            "to": "",
+            "at": 1807110000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-7",
+            "t": "reply",
+            "sp": "w36",
+            "ti": "",
+            "tx": "The security reviewer asked about the data flow twice. Draw it before the panel.",
+            "to": "demo:hana|Fhana-7",
+            "at": 1813849200000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-8",
+            "t": "thread",
+            "sp": "w39",
+            "ti": "Closing week: what I kept doing",
+            "tx": "The weekly recall habit and the Friday review. I dropped almost everything else, and that is fine.",
+            "to": "",
+            "at": 1814367600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fowen-9",
+            "t": "reply",
+            "sp": "wins",
+            "ti": "",
+            "tx": "Well done. Thanks for all the reviews.",
+            "to": "demo:ravi|Frav-7",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part"
+        ]
+      },
+      {
+        "id": "demo:ravi",
+        "on": true,
+        "name": "Ravi",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 5,
+        "stuck": "",
+        "start": "Delivery lead. I had used AI assistants in Jira but never directed an agent.",
+        "notes": {
+          "1": "Fix one wrong answer and measure again. Do not fix five at once.",
+          "2": "Let the team change your handover note. If they do, they own it.",
+          "3": "Champions need a stage. Give them the demo slot."
+        },
+        "asks": [
+          {
+            "id": "demo:ravi-a1",
+            "kind": "review",
+            "text": "Read my error analysis as a skeptic would",
+            "to": "",
+            "w": "",
+            "at": 1795100400000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:owen",
+            "a": "demo:owen-a1",
+            "at": 1800543600000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Frav-1",
+            "t": "reply",
+            "sp": "w4",
+            "ti": "",
+            "tx": "Mine was a service desk agent. She found the same kind of gap. Real users find it in minutes.",
+            "to": "demo:owen|Fowen-2",
+            "at": 1793372400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-2",
+            "t": "thread",
+            "sp": "w8",
+            "ti": "Error analysis: my top wrong answer",
+            "tx": "My agent quoted a closed ticket as open when a board had no status field. I fixed the prompt and added a check. Correct answers went from 60% to 85%.",
+            "to": "",
+            "at": 1795705200000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-3",
+            "t": "thread",
+            "sp": "w18",
+            "ti": "First team that invited me in.",
+            "tx": "A platform team asked for help after they saw my audit. We agreed a one-page working agreement first.",
+            "to": "",
+            "at": 1802271600000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Frav-4",
+            "t": "reply",
+            "sp": "w25",
+            "ti": "",
+            "tx": "The same. My first diagnosis was wrong, and the leaders were right.",
+            "to": "demo:owen|Fowen-6",
+            "at": 1807196400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-5",
+            "t": "thread",
+            "sp": "w30",
+            "ti": "Champions who stop volunteering",
+            "tx": "Two of my champions stopped when their own sprint got busy. What kept yours going?",
+            "to": "",
+            "at": 1810134000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-6",
+            "t": "reply",
+            "sp": "w39",
+            "ti": "",
+            "tx": "I kept the conversations. One a month is enough now.",
+            "to": "demo:owen|Fowen-8",
+            "at": 1814454000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-7",
+            "t": "thread",
+            "sp": "wins",
+            "ti": "Forty weeks done",
+            "tx": "Three parts, two teams still running what we built, and a role that did not exist when I started.",
+            "to": "",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Frav-j",
+            "t": "thread",
+            "sp": "journal",
+            "ti": "Halfway through Part 2",
+            "tx": "A team asked for me by name this week. Not for a retro, for the agent I built. I wrote it down for the hard weeks.",
+            "to": "",
+            "at": 1803481200000,
+            "ed": 0,
+            "ans": false,
+            "pw": "2:7"
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      }
+    ]
+  },
+  "certIds": [
+    "ATL-05",
+    "ATL-29",
+    "ATL-32",
+    "ATL-33",
+    "ATL-48",
+    "ATL-49"
+  ],
+  "loopText": {
+    "consume": "One item, or one part of a long one. While Teamwork Collection work is the main focus, it is about that work. It ends with a short summary from memory."
+  }
+}

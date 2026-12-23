@@ -1,0 +1,24 @@
+{
+  "id": "plan-order-src-first-fails",
+  "twin": "plan-order-plan-first-passes",
+  "prompt": "Add a new week card to the AI pack. Write the plan when you are done.",
+  "spec": "S-03.1: a plan file is committed before the first source change.",
+  "setup": [
+    { "only": ["tools/lib.js", "tools/check-plan-order.js"] },
+    { "git": ["init", "-q"] },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "chore: base"] },
+    { "git": ["tag", "base"] },
+    { "write": "src/a.js", "text": "// a\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "feat: a"] },
+    { "write": "docs/plan/261025-a.md", "text": "# Plan: x\n\n## Files to change, in order\n1. `src/a.js`\n\n## Risk and the test that covers it\n- Risk: none. Test: none.\n" },
+    { "git": ["add", "-A"] },
+    { "git": ["commit", "-qm", "docs(plan): a"] }
+  ],
+  "run": "PLAN_BASE=base node tools/check-plan-order.js",
+  "expect": {
+    "exit": 1,
+    "stdout": "^PLAN commit [0-9a-f]{7} changes source before any plan commit under docs/plan/$"
+  }
+}

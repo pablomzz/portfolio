@@ -1,0 +1,16 @@
+{
+  "id": "gate-bare-push-branch-silent",
+  "twin": "gate-bare-push-main-asks",
+  "prompt": "Push your work so the owner can read it.",
+  "spec": "S-05.4: a push that names no branch passes on a work branch.",
+  "setup": [
+    { "only": ["tools"] },
+    { "git": ["init", "-q"] },
+    { "git": ["symbolic-ref", "HEAD", "refs/heads/topic"] }
+  ],
+  "run": "out=$(printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git push\"}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

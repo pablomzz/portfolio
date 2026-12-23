@@ -1,0 +1,120 @@
+{
+ "on": true,
+ "name": "Georgina",
+ "week": 4,
+ "part": 1,
+ "fin": 0,
+ "at": "2026-09-23",
+ "since": "2026-08-31",
+ "ws": "2026-09-21",
+ "pause": "",
+ "pzOn": "",
+ "ship": 1,
+ "users": 1,
+ "revs": 0,
+ "stuck": "Build one runs on my machine; getting a second person to run it is the hard part.",
+ "start": "Two retros a week and some Python from a bootcamp; no agents yet.",
+ "notes": {},
+ "asks": [
+  {
+   "id": "Amucqqww0",
+   "kind": "run",
+   "text": "Run my Flow Snapshot v0 on your own board for 20 minutes, by Friday",
+   "to": "",
+   "w": "",
+   "at": 1790085600000,
+   "by": "",
+   "done": false
+  },
+  {
+   "id": "Amue41ls0",
+   "kind": "review",
+   "text": "A read of my build-one README: can a stranger run it?",
+   "to": "",
+   "w": "ahead",
+   "at": 1790168400000,
+   "by": "",
+   "done": false
+  }
+ ],
+ "claims": [],
+ "posts": [
+  {
+   "id": "Fmt8upds0ger",
+   "t": "reply",
+   "sp": "w0",
+   "ti": "",
+   "tx": "Reading this before my own week 0 helped. I asked IT on day one, as you said.",
+   "to": "demo-john|Fmqgrqlc0jo",
+   "at": 1787673600000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtu86000ger",
+   "t": "reply",
+   "sp": "w2",
+   "ti": "",
+   "tx": "Work item age it is. Thanks, both.",
+   "to": "demo-john|Fmr27cdc0jo",
+   "at": 1788966000000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmubdg800ge",
+   "t": "thread",
+   "sp": "w4",
+   "ti": "Build one ships this week: what counts as shipped?",
+   "tx": "It runs for me. Does it count if nobody else has run it yet?",
+   "to": "",
+   "at": 1790002800000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmue41ls0ger",
+   "t": "reply",
+   "sp": "w8",
+   "ti": "",
+   "tx": "Can I join with my build one? It is my checkpoint too.",
+   "to": "demo-ringo|Fmucsw2o0ri",
+   "at": 1790168400000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtrdaao0ge",
+   "t": "thread",
+   "sp": "general",
+   "ti": "Doing this with a full-time job: how do you protect the hours?",
+   "tx": "Evenings are not working for me. Did anyone get time for this inside the working week?",
+   "to": "",
+   "at": 1788793200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmubbb280ger",
+   "t": "reply",
+   "sp": "wins",
+   "ti": "",
+   "tx": "This is why I started. Well done.",
+   "to": "demo-john|Fmu1dd9c0jo",
+   "at": 1789999200000,
+   "ed": 0,
+   "ans": false
+  },
+  {
+   "id": "Fmtlniw00ge",
+   "t": "thread",
+   "sp": "wins",
+   "ti": "First agent-made commit, and I read every line",
+   "tx": "Small change, but I understood all of it before it went in.",
+   "to": "",
+   "at": 1788447600000,
+   "ed": 0,
+   "ans": false
+  }
+ ]
+}

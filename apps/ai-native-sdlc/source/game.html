@@ -1,0 +1,985 @@
+<title>Tanteo</title>
+<style>
+/* ============================================================
+   TANTEO — meeting icebreaker
+   Single self-contained file. No backend, no dependencies.
+   Sections: [TOKENS] [BASE] [COMPONENTS] [SCREENS] [RESPONSIVE]
+   ============================================================ */
+
+/* ---------- [TOKENS] ---------- */
+:root {
+  --bg: #f7f4ef;
+  --surface: #ffffff;
+  --ink: #1c1a17;
+  --ink-soft: #6b6459;
+  --line: #e5ded2;
+  --cool: #235fd6;
+  --mid: #8e3c8c;
+  --warm: #b84e0a;
+  --accent: #2f6fed;
+  --ok: #1f8a5f;
+  --radius: 20px;
+  --shadow: 0 2px 4px rgba(28,26,23,.04), 0 12px 32px rgba(28,26,23,.08);
+  --pad: clamp(20px, 4vw, 40px);
+}
+
+/* ---------- [BASE] ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(16px, 3vw, 40px);
+}
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+p { margin: 0; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+.wrap { width: 100%; max-width: 760px; margin: auto; }
+
+/* ---------- [COMPONENTS] ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--pad);
+}
+
+.eyebrow {
+  font-size: clamp(13px, 1.6vw, 15px);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Secondary rendering of the scenario, for screens where it is context rather
+   than the headline. Still properly readable — the Ranker has to weigh this
+   sentence to pick a number, so it must not be set as a tiny uppercase label. */
+.prompt-sm {
+  font-size: clamp(17px, 2.6vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.prompt {
+  font-size: clamp(24px, 4.2vw, 38px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  margin: 14px 0 28px;
+  text-wrap: balance;
+}
+
+/* the 1-10 scale */
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: clamp(13px, 1.9vw, 17px);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 10px;
+}
+.scale-labels .lo { color: var(--cool); }
+.scale-labels .hi { color: var(--warm); text-align: right; }
+
+/* Interactive scale — rendered ONLY where tapping actually does something.
+   Raised, bordered, hoverable: it looks like a control because it is one. */
+.scale {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+.scale button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: clamp(10px, 2.2vw, 18px) 0;
+  font-size: clamp(15px, 2.4vw, 20px);
+  font-weight: 650;
+  color: var(--ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(28,26,23,.07);
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.scale button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.scale button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.scale button.on { color: #fff; border-color: transparent; box-shadow: var(--shadow); }
+
+/* Display-only scale — deliberately NOT button-shaped. A ruler you read,
+   not a row of keys you press. Prevents the "why won't this click" moment. */
+.track { margin: 2px 0 4px; }
+.track.marked { padding-top: 52px; }
+.track-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cool), var(--mid), var(--warm));
+  opacity: .5;
+}
+.track-bar.marked { opacity: 1; }
+.pin {
+  position: absolute;
+  bottom: 15px;
+  transform: translateX(-50%);
+  width: clamp(40px, 7vw, 48px);
+  height: clamp(40px, 7vw, 48px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(16px, 2.6vw, 19px);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 4px var(--surface), var(--shadow);
+}
+.track-nums {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin-top: 12px;
+  font-size: clamp(12px, 1.7vw, 14px);
+  color: var(--ink-soft);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.track-nums .now { color: var(--ink); font-weight: 700; }
+
+.btn {
+  border: 1px solid transparent;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-weight: 600;
+  font-size: clamp(15px, 2vw, 17px);
+}
+.btn:hover { opacity: .88; }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.big { padding: 18px 34px; font-size: clamp(16px, 2.4vw, 19px); }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.row.end { justify-content: flex-end; }
+.stack { display: grid; gap: 18px; }
+.mt { margin-top: 24px; }
+
+input[type=text], input[type=number] {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+}
+input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* A typed value that isn't a usable 1-10 must never look accepted. */
+input.invalid {
+  border-color: #c0392b;
+  background: #fdf4f3;
+  color: #c0392b;
+}
+
+.players { display: grid; gap: 10px; }
+.player-row { display: flex; gap: 10px; align-items: center; }
+.player-row input { flex: 1; }
+.icon-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  width: 42px; height: 42px;
+  font-size: 20px; line-height: 1;
+  color: var(--ink-soft);
+  flex: none;
+}
+
+.note { color: var(--ink-soft); font-size: 15px; }
+
+.big-number {
+  font-size: clamp(64px, 16vw, 132px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent); /* overridden inline with the value's own scale colour */
+}
+
+.guess-grid { display: grid; gap: 10px; }
+.guess-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.guess-row input { width: 88px; text-align: center; }
+.guess-row .bad { grid-column: 1 / -1; color: #b3261e; font-size: 14px; font-weight: 600; text-align: right; }
+.dist { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.recap-item {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.recap-item .r-prompt { font-weight: 600; }
+
+.lookaway {
+  text-align: center;
+  padding: clamp(24px, 6vw, 56px) var(--pad);
+}
+.lookaway .warn {
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+/* The opening of a screen: where we are, the title, and what happens now. The work is in the card below it. */
+.open { margin: 0 0 22px; }
+.open .prompt { margin: 10px 0 12px; }
+.open .prompt:focus, .warn:focus { outline: none; }
+.lead { font-size: 18px; color: var(--ink-soft); max-width: 52ch; }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.quiet-btn { border: 0; background: none; color: var(--ink); min-height: 44px; padding: 0 4px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+.quiet-btn:hover { text-decoration-color: currentColor; }
+.btn:focus-visible, .icon-btn:focus-visible, .quiet-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The three rounds, on one line. */
+.rounds { display: flex; list-style: none; margin: 0; padding: 0; }
+.rounds li { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); position: relative; }
+.rounds li + li { margin-left: 22px; }
+.rounds li + li::after { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; border-top: 1px solid var(--ink-soft); opacity: .5; }
+.rounds li.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+/* The end: the three numbers beside each other, and the person who read the others best. */
+.ending { text-align: center; }
+.ending .lead { margin: 0 auto; }
+.sun { width: 190px; height: 190px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; align-content: center; background: radial-gradient(circle, #ffe3a8, #ffe3a800 70%); }
+.sun .big-number { font-size: 76px; }
+.recap-item .track.marked { padding-top: 46px; }
+.recap-item .guess-dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--surface); border: 3px solid var(--ink); }
+.recap-list { list-style: none; margin: 0; padding: 0; }
+
+#selfcheck {
+  position: fixed; left: 12px; bottom: 12px; z-index: 99;
+  font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 8px 12px; border-radius: 10px;
+  background: var(--ok); color: #fff;
+}
+#selfcheck.fail { background: #c0392b; }
+
+/* ---------- [RESPONSIVE] ---------- */
+@media (max-width: 560px) {
+  .scale { grid-template-columns: repeat(5, 1fr); }
+  .scale-labels { font-size: 13px; }
+  .btn.big { width: 100%; }
+}
+</style>
+
+<main class="wrap" id="app"></main>
+
+<script>
+/* ============================================================
+   [DATA] Original scenario bank v1 — 40 scenarios, 5 categories.
+   Written for this project; not derived from any commercial card set.
+   ============================================================ */
+const SCENARIOS = [
+  {id:"s001",category:"personal-silly",prompt:"You show up to a costume party and completely misjudged the dress code. Act out your entrance.",lo:"TOTAL DISASTER",hi:"NAILED IT"},
+  {id:"s002",category:"personal-silly",prompt:"You're assembling flat-pack furniture with only the picture instructions. Show us how it's going.",lo:"CALLING FOR HELP",hi:"SECRET CARPENTER"},
+  {id:"s003",category:"personal-silly",prompt:"You just took a sip of coffee that's way too hot. React.",lo:"POKER FACE",hi:"FULL DRAMA"},
+  {id:"s004",category:"personal-silly",prompt:"You're giving a toast at a wedding and just blanked on the name of the groom's new partner.",lo:"SMOOTH RECOVERY",hi:"AWKWARD SILENCE"},
+  {id:"s005",category:"personal-silly",prompt:"You open your suitcase at the hotel and realize you packed one shoe from two different pairs.",lo:"MINOR INCONVENIENCE",hi:"VACATION RUINED"},
+  {id:"s006",category:"personal-silly",prompt:"You're trying to parallel park while people are watching from the sidewalk.",lo:"CALM AND COOL",hi:"SWEATING BULLETS"},
+  {id:"s007",category:"personal-silly",prompt:"Someone waves at you enthusiastically from across the street. You wave back. They weren't waving at you.",lo:"SHRUG IT OFF",hi:"WANT TO DISAPPEAR"},
+  {id:"s008",category:"personal-silly",prompt:"You're the last one to laugh at a joke because you didn't get it the first time.",lo:"NOBODY NOTICED",hi:"EVERYONE NOTICED"},
+  {id:"s009",category:"personal-silly",prompt:"Act out trying a food you've never seen before, live on camera.",lo:"INSTANT REGRET",hi:"NEW FAVORITE"},
+  {id:"s010",category:"personal-silly",prompt:"Your phone rings loudly during a quiet moment in a meeting. Show us your reaction.",lo:"SMOOTH SILENCE",hi:"FUMBLING PANIC"},
+  {id:"s011",category:"fill-in-the-blank",prompt:"The office coffee machine finally broke, and the whole team's productivity...",lo:"BARELY NOTICED",hi:"COLLAPSED ENTIRELY"},
+  {id:"s012",category:"fill-in-the-blank",prompt:"If Monday mornings had a theme song, it would be something...",lo:"SLOW AND SLEEPY",hi:"LOUD AND CHAOTIC"},
+  {id:"s013",category:"fill-in-the-blank",prompt:"The last video call you joined without checking your camera first was...",lo:"COMPLETELY FINE",hi:"A LITTLE TOO HONEST"},
+  {id:"s014",category:"fill-in-the-blank",prompt:"Your browser currently has open tabs that are...",lo:"PERFECTLY ORGANIZED",hi:"A CRY FOR HELP"},
+  {id:"s015",category:"fill-in-the-blank",prompt:"The group chat you check most often is mostly full of...",lo:"USEFUL UPDATES",hi:"MEMES AND CHAOS"},
+  {id:"s016",category:"fill-in-the-blank",prompt:"Your desk right now would be best described as...",lo:"SHOWROOM CLEAN",hi:"ARCHAEOLOGICAL SITE"},
+  {id:"s017",category:"fill-in-the-blank",prompt:"Your typical response time to a non-urgent email is...",lo:"WITHIN MINUTES",hi:"WHENEVER, EVENTUALLY"},
+  {id:"s018",category:"fill-in-the-blank",prompt:"The last time you tried to fix something yourself instead of calling for help, it went...",lo:"SURPRISINGLY WELL",hi:"WORSE THAN BEFORE"},
+  {id:"s019",category:"roleplay-reaction",prompt:"You just realized you've been on mute for the last two minutes of a passionate point you were making. React.",lo:"LAUGH IT OFF",hi:"CLOSE THE LAPTOP FOREVER"},
+  {id:"s020",category:"roleplay-reaction",prompt:"You open the fridge at work and someone ate your labeled lunch. Act out the moment you find out.",lo:"MILD SHRUG",hi:"FULL INVESTIGATION MODE"},
+  {id:"s021",category:"roleplay-reaction",prompt:"You're mid-presentation and your slides suddenly won't advance. Show us how you handle it.",lo:"SMOOTH IMPROV",hi:"FULL PANIC"},
+  {id:"s022",category:"roleplay-reaction",prompt:"You just won a small raffle prize you didn't expect to win. Act out your reaction.",lo:"POLITE NOD",hi:"OVER-THE-TOP CELEBRATION"},
+  {id:"s023",category:"roleplay-reaction",prompt:"You just tripped in a public place and are trying to play it off like it was intentional.",lo:"CONVINCING",hi:"NOBODY BUYS IT"},
+  {id:"s024",category:"roleplay-reaction",prompt:"Someone calls you by the wrong name for the third time in a meeting. React.",lo:"LET IT SLIDE",hi:"FINALLY SAY SOMETHING"},
+  {id:"s025",category:"choice-comparison",prompt:"You have to give a surprise five-minute presentation right now with zero prep.",lo:"TERRIFYING",hi:"BRING IT ON"},
+  {id:"s026",category:"choice-comparison",prompt:"Your ideal weekend involves plans that are...",lo:"COMPLETELY UNPLANNED",hi:"SCHEDULED BY THE HOUR"},
+  {id:"s027",category:"choice-comparison",prompt:"When it comes to trying new restaurants, you are...",lo:"SAME ORDER EVERY TIME",hi:"ADVENTUROUS EVERY TIME"},
+  {id:"s028",category:"choice-comparison",prompt:"Your approach to reading instructions before using something new is...",lo:"NEVER READ THEM",hi:"READ EVERY WORD FIRST"},
+  {id:"s029",category:"choice-comparison",prompt:"How you feel about small talk in elevators is...",lo:"PAINFULLY AWKWARD",hi:"TOTALLY NATURAL"},
+  {id:"s030",category:"choice-comparison",prompt:"Your relationship with your phone's notification badges is...",lo:"MUST CLEAR IMMEDIATELY",hi:"999+ AND UNBOTHERED"},
+  {id:"s031",category:"hypothetical",prompt:"You're handed the office karaoke mic and everyone's waiting. How readily do you take it?",lo:"PASS IT ALONG FAST",hi:"GRAB IT IMMEDIATELY"},
+  {id:"s032",category:"hypothetical",prompt:"You're asked to plan the next team outing with a very tight budget.",lo:"STRESSFUL CHALLENGE",hi:"FUN PUZZLE TO SOLVE"},
+  {id:"s033",category:"hypothetical",prompt:"You wake up and realize you have a big meeting in 10 minutes you completely forgot about.",lo:"SOMEHOW MAKE IT",hi:"TOTAL SCRAMBLE"},
+  {id:"s034",category:"hypothetical",prompt:"A coworker asks for brutally honest feedback on their idea in front of the whole team.",lo:"SOFTEN IT A LOT",hi:"GIVE IT TO THEM STRAIGHT"},
+  {id:"s035",category:"hypothetical",prompt:"You're put in charge of picking the music for a long team road trip.",lo:"PLAY IT SAFE",hi:"CHAOTIC PLAYLIST"},
+  {id:"s036",category:"hypothetical",prompt:"Someone asks you to guess their age and you have to answer out loud right now.",lo:"DODGE THE QUESTION",hi:"BLURT OUT A GUESS"},
+  {id:"s037",category:"hypothetical",prompt:"You're asked to describe your job to a five-year-old in one sentence.",lo:"STRUGGLE TO EXPLAIN",hi:"NAIL IT INSTANTLY"},
+  {id:"s038",category:"hypothetical",prompt:"It's your turn to lead the icebreaker at the start of a meeting.",lo:"DREAD IT",hi:"SECRETLY LOVE IT"},
+  {id:"s039",category:"hypothetical",prompt:"You get put on the spot to settle a debate between two coworkers.",lo:"STAY NEUTRAL",hi:"PICK A SIDE IMMEDIATELY"},
+  {id:"s040",category:"hypothetical",prompt:"Someone asks if they can borrow your charger and you only have one.",lo:"HAND IT OVER",hi:"GUARD IT WITH YOUR LIFE"}
+];
+
+const TOTAL_ROUNDS = 3;
+
+/* ============================================================
+   [PURE LOGIC] No DOM access. Directly testable — see runSelfChecks().
+   ============================================================ */
+
+/** Trim, drop blanks, and make every name unique.
+    Two people called Ana become "Ana" and "Ana (2)" — otherwise every
+    name-keyed lookup in the game collides and one of them disappears. */
+function dedupeNames(names) {
+  const used = new Set();
+  return (names || []).map(n => String(n).trim()).filter(Boolean).map(n => {
+    if (!used.has(n)) { used.add(n); return n; }
+    let i = 2;
+    while (used.has(`${n} (${i})`)) i++;
+    const label = `${n} (${i})`;
+    used.add(label);
+    return label;
+  });
+}
+
+/** Round-robin Ranker selection. roundNumber is 1-based. */
+function pickRanker(roster, roundNumber) {
+  if (!Array.isArray(roster) || roster.length === 0) return null;
+  return roster[(roundNumber - 1) % roster.length];
+}
+
+/** Pick a scenario not already used this session. rng injectable for tests. */
+function pickScenario(bank, usedIds, rng) {
+  const available = bank.filter(s => !usedIds.includes(s.id));
+  const pool = available.length ? available : bank;
+  const r = typeof rng === 'function' ? rng() : Math.random();
+  return pool[Math.floor(r * pool.length) % pool.length];
+}
+
+/** Average of numeric ratings, rounded to 1 decimal. null when empty. */
+function average(ratings) {
+  const nums = (ratings || []).filter(n => typeof n === 'number' && !isNaN(n));
+  if (nums.length === 0) return null;
+  return Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10;
+}
+
+/** Is this raw input field text a usable point on the 1-10 scale?
+    Must be a whole number in range. parseInt is NOT good enough here:
+    it truncates, so "7.5" would pass as 7 and "7e1" as 7, both silently
+    storing a number the facilitator never typed. */
+function isScaleValue(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (s === '') return false;
+  const n = Number(s);
+  return Number.isInteger(n) && n >= 1 && n <= 10;
+}
+
+/** The smallest distance any guess achieved this round.
+    Returns a distance, not a winner: everyone who matches it tied for closest.
+    Picking one arbitrary player out of a tie is visibly unfair at the exact
+    moment the whole room is looking at the screen. */
+function bestDistance(values, answer) {
+  const nums = (values || []).filter(v => typeof v === 'number');
+  return nums.length ? Math.min(...nums.map(v => Math.abs(v - answer))) : null;
+}
+
+/** Who came closest over all the rounds: the smallest average distance, and everyone who shares it.
+    A person who picked a number in one round has fewer guesses, so the average is fair and a sum is not. */
+function bestReaders(history) {
+  const all = {};
+  (history || []).forEach((h) => Object.entries(h.guesses || {}).forEach(([p, g]) => { (all[p] = all[p] || []).push(Math.abs(g - h.answer)); }));
+  const list = Object.entries(all).map(([p, d]) => [p, average(d)]);
+  const away = list.length ? Math.min(...list.map(([, d]) => d)) : null;
+  return { names: list.filter(([, d]) => d === away).map(([p]) => p), away };
+}
+
+/** Names that changed while the game was waiting: the game knows its people by name. */
+function renamed(value, from, to) {
+  return Object.fromEntries(Object.entries(value || {}).filter(([p]) => from.includes(p)).map(([p, v]) => [to[from.indexOf(p)], v]));
+}
+
+/** Colour for a scale position 1-10: cool, plum, warm. White text on each one has a contrast of 4.5 to 1 or more. */
+function scaleColor(n) {
+  const t = (n - 1) / 4.5, stops = [[35, 95, 214], [142, 60, 140], [184, 78, 10]];
+  const c = stops[t < 1 ? 0 : 1], w = stops[t < 1 ? 1 : 2];
+  const mix = c.map((v, i) => Math.round(v + (w[i] - v) * (t < 1 ? t : t - 1)));
+  return `rgb(${mix.join(',')})`;
+}
+
+/**
+ * Escape a user-supplied string for innerHTML. Player names are the only
+ * untrusted input this app has, and every screen interpolates them, so this
+ * is the one place a mistake becomes an injection. It lived down in the
+ * render block for a while, which kept it outside the "pure logic is
+ * self-checked" rule — pure by nature, untested by accident.
+ */
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+/* ============================================================
+   [SELF-CHECKS] Only run with ?debug in the URL.
+   ============================================================ */
+function runSelfChecks() {
+  const results = [];
+  const check = (name, cond) => results.push({ name, pass: !!cond });
+
+  // pickRanker: rotates, never repeats within a 3-round game when roster >= 3
+  [3, 5, 8].forEach(size => {
+    const roster = Array.from({ length: size }, (_, i) => 'P' + (i + 1));
+    const picked = [1, 2, 3].map(r => pickRanker(roster, r));
+    check(`pickRanker/${size} distinct`, new Set(picked).size === 3);
+    check(`pickRanker/${size} in roster`, picked.every(p => roster.includes(p)));
+  });
+  check('pickRanker wraps', pickRanker(['A', 'B', 'C'], 4) === 'A');
+  check('pickRanker empty', pickRanker([], 1) === null);
+
+  // dedupeNames: blanks dropped, whitespace trimmed, every result unique
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  check('dedupe passes through',
+    eq(dedupeNames(['Ana', 'Beto', 'Caro']), ['Ana', 'Beto', 'Caro']));
+  check('dedupe suffixes repeats',
+    eq(dedupeNames(['Ana', 'Ana', 'Beto']), ['Ana', 'Ana (2)', 'Beto']));
+  check('dedupe handles three of a kind',
+    eq(dedupeNames(['Ana', 'Ana', 'Ana']), ['Ana', 'Ana (2)', 'Ana (3)']));
+  check('dedupe trims then compares',
+    eq(dedupeNames([' Ana ', 'Ana']), ['Ana', 'Ana (2)']));
+  check('dedupe drops blanks',
+    eq(dedupeNames(['Ana', '', '  ', 'Beto']), ['Ana', 'Beto']));
+  check('dedupe avoids colliding with a typed suffix',
+    eq(dedupeNames(['Ana', 'Ana (2)', 'Ana']), ['Ana', 'Ana (2)', 'Ana (3)']));
+  check('dedupe output always unique',
+    new Set(dedupeNames(['A', 'A', 'A', 'B', 'B'])).size === 5);
+  check('dedupe empty input', eq(dedupeNames([]), []));
+
+  // The duplicate-name bug this fixes: rankers must stay distinct
+  check('duplicate names still rotate distinctly',
+    new Set([1, 2, 3].map(r => pickRanker(dedupeNames(['Ana', 'Ana', 'Ana']), r))).size === 3);
+
+  // pickScenario: never repeats while unused remain
+  const used = [];
+  for (let i = 0; i < TOTAL_ROUNDS; i++) {
+    const s = pickScenario(SCENARIOS, used);
+    check(`pickScenario/${i} unused`, !used.includes(s.id));
+    used.push(s.id);
+  }
+  check('pickScenario distinct', new Set(used).size === TOTAL_ROUNDS);
+  check('pickScenario exhausted falls back',
+    !!pickScenario(SCENARIOS, SCENARIOS.map(s => s.id)));
+
+  // isScaleValue: whole numbers 1-10 only. The decimal cases are the ones a
+  // parseInt-based check silently truncated instead of rejecting.
+  // '1e1' is exactly 10 — an integer, in range, no truncation — so it is
+  // accepted. '7e1' is 70 and must not be, which is the case parseInt got wrong.
+  [1, 5, 10, '7', ' 7 ', '07', '7.0', '1e1'].forEach(v =>
+    check(`isScaleValue accepts ${JSON.stringify(v)}`, isScaleValue(v)));
+  ['7.5', '8.9', '0.5', '7e1', '-3', '0', '11', '50', '', '  ', 'abc', null, undefined]
+    .forEach(v => check(`isScaleValue rejects ${JSON.stringify(v)}`, !isScaleValue(v)));
+
+  // scaleColor: every scale position resolves to a real colour, and the ends differ
+  for (let n = 1; n <= 10; n++) {
+    check(`scaleColor(${n}) is rgb`, /^rgb\(\d+,\d+,\d+\)$/.test(scaleColor(n)));
+  }
+  check('scaleColor ends differ', scaleColor(1) !== scaleColor(10));
+  check('scaleColor is monotonic in red', (() => {
+    const red = n => Number(scaleColor(n).match(/\d+/g)[0]);
+    for (let n = 2; n <= 10; n++) if (red(n) < red(n - 1)) return false;
+    return true;
+  })());
+
+  // bestDistance: returns the winning DISTANCE, so ties resolve to the same
+  // value and every tied player can be marked. The old code picked a single
+  // winner and silently dropped everyone who matched it.
+  check('bestDistance exact', bestDistance([8], 8) === 0);
+  check('bestDistance picks nearest', bestDistance([6, 10, 3], 8) === 2);
+  check('bestDistance ties agree', bestDistance([6, 10], 8) === 2);
+  check('bestDistance three-way tie', bestDistance([5, 5, 5], 5) === 0);
+  check('bestDistance symmetric tie is not order-dependent',
+    bestDistance([10, 6], 8) === bestDistance([6, 10], 8));
+  check('bestDistance ignores unlogged guesses',
+    bestDistance([undefined, 7, null], 8) === 1);
+  check('bestDistance empty', bestDistance([], 8) === null);
+  check('bestDistance all unlogged', bestDistance([null, undefined], 8) === null);
+
+  // bestReaders: a tie names everyone, and a round without guesses changes nothing
+  check('bestReaders finds the closest', eq(bestReaders([{ answer: 5, guesses: { A: 5, B: 8 } }, { answer: 3, guesses: { A: 4 } }]), { names: ['A'], away: 0.5 }));
+  check('bestReaders keeps a tie', eq(bestReaders([{ answer: 5, guesses: { A: 4, B: 6 } }]).names, ['A', 'B']));
+  check('bestReaders without guesses', eq(bestReaders([{ answer: 5 }]), { names: [], away: null }));
+  check('renamed follows the seat', eq(renamed({ Ana: 3 }, ['Ana', 'Beto'], ['Anna', 'Beto']), { Anna: 3 }));
+
+  // average
+  check('average basic', average([8, 9, 10]) === 9);
+  check('average rounds', average([7, 8]) === 7.5);
+  check('average empty', average([]) === null);
+  check('average ignores junk', average([10, null, undefined, 8]) === 9);
+
+  // esc: enumerate the class, not three examples of it. Every character that
+  // can break out of either an element body or a quoted attribute must be
+  // encoded, and nothing else should be touched.
+  check('esc encodes each dangerous character',
+    esc('&') === '&amp;' && esc('<') === '&lt;'
+    && esc('>') === '&gt;' && esc('"') === '&quot;');
+  check('esc encodes ampersand first',
+    esc('&lt;') === '&amp;lt;');
+  // The backslashes are load-bearing. The HTML parser scans for a literal
+  // closing script tag without caring that it sits inside a JS string, so
+  // writing one unescaped here splits this one file in two and breaks the
+  // page — including in a comment like this one, which is how it broke once.
+  check('esc closes the element-body route',
+    esc('<script>x<\/script>') === '&lt;script&gt;x&lt;\/script&gt;');
+  check('esc closes the quoted-attribute route',
+    esc('" onerror="alert(1)') === '&quot; onerror=&quot;alert(1)');
+  check('esc leaves safe text alone',
+    esc("Ana O'Brien-Smith 42") === "Ana O'Brien-Smith 42");
+  check('esc encodes every occurrence, not the first',
+    esc('<<>>') === '&lt;&lt;&gt;&gt;');
+  check('esc coerces non-strings',
+    esc(null) === 'null' && esc(7) === '7' && esc(undefined) === 'undefined');
+  check('esc output carries no raw markup characters',
+    !/[<>"]/.test(esc('<a href="x">&</a>')));
+
+  // data integrity
+  check('bank size 40', SCENARIOS.length === 40);
+  check('bank ids unique', new Set(SCENARIOS.map(s => s.id)).size === SCENARIOS.length);
+  check('bank fully labelled', SCENARIOS.every(s => s.prompt && s.lo && s.hi));
+
+  const failed = results.filter(r => !r.pass);
+  const el = document.createElement('div');
+  el.id = 'selfcheck';
+  if (failed.length) {
+    el.className = 'fail';
+    el.textContent = `✗ ${failed.length}/${results.length} self-checks FAILED`;
+    console.error('Self-checks failed:', failed.map(f => f.name));
+  } else {
+    el.textContent = `✓ ${results.length}/${results.length} self-checks passed`;
+    console.log(`All ${results.length} self-checks passed.`);
+  }
+  document.body.appendChild(el);
+  return failed.length === 0;
+}
+
+/* ============================================================
+   [STATE] One object is the source of truth; render() redraws.
+   ============================================================ */
+const state = {
+  screen: 'welcome',
+  roster: ['', '', ''],
+  round: 0,
+  scenario: null,
+  ranker: null,
+  answer: null,
+  guesses: {},
+  usedIds: [],
+  history: [],
+  feedback: {},
+  back: null   // { screen, names, rows } after 'Leave the game': the game waits there. rows has the person of each box, or null for a new box
+};
+
+const app = document.getElementById('app');
+const activeRoster = () => dedupeNames(state.roster);
+/* The name that the game uses for each box, and null for an empty one. */
+const rowNames = () => { const names = activeRoster(); return state.roster.map((n) => (n.trim() ? names.shift() : null)); };
+
+/* Two visually distinct renderings of the same 1-10 scale.
+   Rule: button-shaped ONLY when pressing it does something. Everywhere else
+   the scale is a flat track, so it never invites a tap that goes nowhere. */
+function scaleButtons(selected, handlerName) {
+  const sc = state.scenario;
+  let out = `<div class="scale" role="group" aria-label="${esc(`1: ${sc.lo}. 10: ${sc.hi}.`)}">`;
+  for (let n = 1; n <= 10; n++) {
+    const on = selected === n;
+    const style = on ? ` style="background:${scaleColor(n)}"` : '';
+    out += `<button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}" data-val="${n}" data-act="${handlerName}"${style}>${n}</button>`;
+  }
+  return out + '</div>';
+}
+
+function scaleTrack(selected, guesses = []) {
+  const marked = typeof selected === 'number' && selected >= 1 && selected <= 10;
+  const pin = marked
+    ? `<span class="pin" style="left:${((selected - 0.5) / 10) * 100}%;background:${scaleColor(selected)}">${selected}</span>`
+    : '';
+  let nums = '';
+  for (let n = 1; n <= 10; n++) {
+    nums += `<span class="${marked && selected === n ? 'now' : ''}">${n}</span>`;
+  }
+  return `<div class="track${marked ? ' marked' : ''}">
+      <div class="track-bar${marked ? ' marked' : ''}">${guesses.map((g) => `<span class="guess-dot" style="left:${((g - 0.5) / 10) * 100}%"></span>`).join('')}${pin}</div>
+      <div class="track-nums">${nums}</div>
+    </div>`;
+}
+
+function scaleMarkup(selected, interactive, handlerName, guesses) {
+  return interactive ? scaleButtons(selected, handlerName) : scaleTrack(selected, guesses);
+}
+
+function scenarioCard(sc, selected, interactive, handlerName, guesses) {
+  return `
+    <div class="scale-labels">
+      <span class="lo">${esc(sc.lo)}</span>
+      <span class="hi">${esc(sc.hi)}</span>
+    </div>
+    ${scaleMarkup(selected, interactive, handlerName, guesses)}`;
+}
+
+/* ============================================================
+   [SCREENS]
+   ============================================================ */
+/* The top line of each screen in the game: the round, and the way out. */
+function topLine(label) {
+  const dots = Array.from({ length: TOTAL_ROUNDS }, (_, i) => `<li class="${i + 1 <= state.round ? 'on' : ''}">${i + 1}</li>`).join('');
+  return `<div class="topline"><p class="eyebrow">${label}</p><ol class="rounds" aria-hidden="true">${dots}</ol></div>`;
+}
+const leave = () => '<button type="button" class="quiet-btn" data-act="leave">Leave the game</button>';
+
+/* A row for one person's number. A value that the scale does not have says so in words. */
+function numberRow(p, value, act, label, i) {
+  return `<div class="guess-row">
+        <span>${esc(p)}</span>
+        <input type="number" min="1" max="10" inputmode="numeric" placeholder="?" value="${value ?? ''}"
+               data-player="${esc(p)}" data-act="${act}" aria-label="${esc(label)}" aria-describedby="bad${i}">
+        <small class="bad" id="bad${i}" role="alert"></small>
+      </div>`;
+}
+
+const screens = {
+
+  welcome() {
+    const rows = state.roster.map((name, i) => `
+      <div class="player-row">
+        <input type="text" placeholder="Player ${i + 1}" value="${esc(name)}"
+               data-idx="${i}" data-act="name" aria-label="Player ${i + 1} name">
+        ${state.roster.length > 3 ? `<button type="button" class="icon-btn" data-idx="${i}" data-act="removePlayer" aria-label="Remove player ${i + 1}">×</button>` : ''}
+      </div>`).join('');
+
+    const ready = activeRoster().length >= 3;
+    return `
+      <header class="open">
+        <p class="eyebrow">Meeting icebreaker · 3 rounds · ~15 min</p>
+        <h1 class="prompt" tabindex="-1">Tanteo</h1>
+        <p class="lead">A game that warms up a meeting, built with AI in six stages.</p>
+      </header>
+      <div id="stages"></div>
+      <div class="card stack">
+        <div>
+          <h2 class="head">Play it</h2>
+          <p class="note">One person picks a number from 1 to 10 in secret, for the scene on the screen. The others say where they think it is. Then you see it. Three rounds, three different people.</p>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">Who's playing? (3&ndash;8)</p>
+          <div class="players">${rows}</div>
+          <div class="row mt">
+            ${state.back ? `<button type="button" class="btn big" data-act="resume" ${ready ? '' : 'disabled'}>Go on with the game</button>` : ''}
+            <button type="button" class="btn big ${state.back ? 'ghost' : ''}" data-act="start" ${ready ? '' : 'disabled'}>${state.back ? 'Start a new game' : 'Start game'}</button>
+            ${state.roster.length < 8 ? '<button type="button" class="btn ghost" data-act="addPlayer">+ Add player</button>' : ''}
+          </div>
+          <p class="note mt" id="roster-hint" ${ready ? 'hidden' : ''}>Enter at least three names to start.</p>
+        </div>
+      </div>
+      <div id="learned"></div>`;
+  },
+
+  intro() {
+    return `
+      <header class="open">
+        ${topLine(`Round ${state.round} of ${TOTAL_ROUNDS}`)}
+        <h1 class="prompt" tabindex="-1">${esc(state.scenario.prompt)}</h1>
+        <p class="lead">Read it aloud. Then ${esc(state.ranker)} picks a number in secret.</p>
+      </header>
+      <div class="card stack">
+        <div>${scenarioCard(state.scenario, null, false)}</div>
+        <div class="row end">
+          <button type="button" class="btn big" data-act="toPrivate">${esc(state.ranker)}, you're up &rarr;</button>
+        </div>
+      </div>
+      <p class="out">${leave()}</p>`;
+  },
+
+  private() {
+    return `
+      <header class="open lookaway">
+        <h1 class="warn" tabindex="-1">Everyone else, look away 🙈</h1>
+        <p class="lead" style="margin:0 auto">
+          ${esc(state.ranker)} &mdash; pick your number for this one. Don't say it out loud.
+        </p>
+      </header>
+      <div class="card stack">
+        <div>
+          <p class="prompt-sm">${esc(state.scenario.prompt)}</p>
+          <div class="mt">${scenarioCard(state.scenario, state.answer, true, 'setAnswer')}</div>
+        </div>
+        <div class="row end">
+          <button type="button" class="btn big" data-act="toGuessing" ${state.answer ? '' : 'disabled'}>
+            Locked in &mdash; everyone look back
+          </button>
+        </div>
+      </div>
+      <p class="out">${leave()}</p>`;
+  },
+
+  guessing() {
+    const others = activeRoster().filter(p => p !== state.ranker);
+    const rows = others.map((p, i) => numberRow(p, state.guesses[p], 'setGuess', `Guess for ${p}`, i)).join('');
+
+    return `
+      <header class="open">
+        ${topLine(`Round ${state.round} · ${esc(state.ranker)} has locked in a number`)}
+        <h1 class="prompt" tabindex="-1">${esc(state.scenario.prompt)}</h1>
+        <p class="lead">Everyone else &mdash; call out your guess</p>
+      </header>
+      <div class="card stack">
+        <div>${scenarioCard(state.scenario, null, false)}</div>
+        <div>
+          <p class="note" style="margin-bottom:14px">Jot them down here if you want to score it. Optional.</p>
+          <div class="guess-grid">${rows}</div>
+        </div>
+        <div class="row end">
+          <button type="button" class="btn big" data-act="reveal">Reveal ${esc(state.ranker)}'s answer</button>
+        </div>
+      </div>
+      <p class="out"><button type="button" class="quiet-btn" data-act="changeAnswer">${esc(state.ranker)}: change my number</button>${leave()}</p>`;
+  },
+
+  reveal() {
+    const others = activeRoster().filter(p => p !== state.ranker);
+    const logged = others.filter(p => typeof state.guesses[p] === 'number');
+    const best = bestDistance(logged.map(p => state.guesses[p]), state.answer);
+
+    const guessList = logged.length ? `
+      <div class="guess-grid">
+        ${logged.map(p => {
+          const d = Math.abs(state.guesses[p] - state.answer);
+          return `<div class="guess-row">
+            <span>${esc(p)} guessed <strong>${state.guesses[p]}</strong>${d === best ? ' 🎯' : ''}</span>
+            <span class="dist">${d === 0 ? 'exact' : d + ' away'}</span>
+          </div>`;
+        }).join('')}
+      </div>` : '<p class="note">No guesses logged — hope someone was paying attention.</p>';
+
+    const last = state.round === TOTAL_ROUNDS;
+    return `
+      <header class="open ending">
+        ${topLine(`Round ${state.round} of ${TOTAL_ROUNDS}`)}
+        <h1 class="answer" tabindex="-1"><span class="eyebrow">${esc(state.ranker)} said</span>
+          <span class="sun"><span class="big-number" style="color:${scaleColor(state.answer)}">${state.answer}</span></span></h1>
+      </header>
+      <div class="card stack">
+        <div>
+          <p class="prompt-sm">${esc(state.scenario.prompt)}</p>
+          <div class="mt">${scenarioCard(state.scenario, state.answer, false)}</div>
+        </div>
+        ${guessList}
+        <div class="row end">
+          <button type="button" class="btn big" data-act="${last ? 'toFeedback' : 'nextRound'}">
+            ${last ? 'Finish &mdash; how was it?' : 'Next round →'}
+          </button>
+        </div>
+      </div>
+      <p class="out">${leave()}</p>`;
+  },
+
+  feedback() {
+    const rows = activeRoster().map((p, i) => numberRow(p, state.feedback[p], 'setFeedback', `Enjoyment rating for ${p}`, i)).join('');
+
+    return `
+      <header class="open">
+        ${topLine('One last card')}
+        <h1 class="prompt" tabindex="-1">How much did you enjoy this game?</h1>
+        <p class="lead">Each person says a number. This one is not a secret.</p>
+      </header>
+      <div class="card stack">
+        <div>
+          <div class="scale-labels">
+            <span class="lo">NOT MY THING</span>
+            <span class="hi">LOVED IT</span>
+          </div>
+          ${scaleMarkup(null, false)}
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">Log everyone's number</p>
+          <div class="guess-grid">${rows}</div>
+        </div>
+        <div class="row end">
+          <button type="button" class="btn big" data-act="toRecap">See results</button>
+        </div>
+      </div>
+      <p class="out">${leave()}</p>`;
+  },
+
+  recap() {
+    const ratings = activeRoster().map(p => state.feedback[p]).filter(n => typeof n === 'number');
+    const avg = average(ratings), readers = bestReaders(state.history);
+    const best = readers.names.map(esc).join(' &amp; ');
+
+    return `
+      <header class="open ending">
+        <p class="eyebrow">The end</p>
+        <h1 class="prompt last" tabindex="-1">Nobody was wrong</h1>
+        <p class="lead">You saw the same three scenes, and each person saw them in their own way.</p>
+        ${avg === null ? '' : `<div class="sun"><span class="big-number" data-test="avg" style="color:${scaleColor(Math.round(avg))}">${avg.toLocaleString('en-US')}</span><span class="note">Average enjoyment</span></div>
+        <p class="note">${ratings.length} of ${activeRoster().length} players rated it</p>`}
+      </header>
+      <div class="card stack">
+        ${best ? `<div class="reader"><p class="eyebrow">Read the others best</p><p class="who">${best}</p><p class="note">${readers.away === 0 ? 'Every guess was exact.' : `${readers.away.toLocaleString('en-US')} away, on average`}</p></div>` : ''}
+        <div>
+          <h2 class="head">What happened</h2>
+          <ol class="recap-list">${state.history.map(h => `
+            <li class="recap-item"><div>
+              <span class="r-prompt">${esc(h.prompt)}</span>
+              ${scenarioCard(h, h.answer, false, '', Object.values(h.guesses || {}))}
+              <span class="note">${esc(h.ranker)} said <strong>${h.answer}</strong></span>
+            </div></li>`).join('')}</ol>
+        </div>
+        <div class="row end">
+          <button type="button" class="btn big" data-act="playAgain">Play again</button>
+        </div>
+      </div>
+      <p class="bye">Now start the meeting.</p>`;
+  }
+};
+
+/* ============================================================
+   [ACTIONS]
+   ============================================================ */
+function startRound(n) {
+  state.round = n;
+  state.scenario = pickScenario(SCENARIOS, state.usedIds);
+  state.usedIds.push(state.scenario.id);
+  state.ranker = pickRanker(activeRoster(), n);
+  state.answer = null;
+  state.guesses = {};
+  state.screen = 'intro';
+}
+
+const actions = {
+  addPlayer() { if (state.roster.length < 8) { state.roster.push(''); state.back?.rows?.push(null); } },
+  removePlayer(el) { state.roster.splice(Number(el.dataset.idx), 1); state.back?.rows?.splice(Number(el.dataset.idx), 1); },
+  name(el) { state.roster[Number(el.dataset.idx)] = el.value; },
+  start() { state.back = null; state.usedIds = []; state.history = []; state.feedback = {}; startRound(1); },
+  leave() { state.back = { screen: state.screen, names: activeRoster(), rows: rowNames() }; state.screen = 'welcome'; },
+  /* A corrected name stays the same person, because the box is the same. With more or fewer people, or without the one
+     who picks the number, the round starts again from the scene. */
+  resume() {
+    const { screen, names, rows } = state.back, to = activeRoster(), now = rowNames();
+    const seats = rows || now.map((n) => (names.includes(n) ? n : null));   // a game that waits since before 23 December 2026 has no rows
+    const here = seats.map((p, i) => [p, now[i]]).filter(([p, n]) => p && n), [from, as] = [here.map(([p]) => p), here.map(([, n]) => n)];
+    /* Who left keeps their rounds, with a name that nobody else has now. */
+    const left = [...new Set([...names, ...state.history.flatMap((h) => [h.ranker, ...Object.keys(h.guesses || {})])])].filter((p) => !from.includes(p));
+    const everyone = [...from, ...left], called = [...as, ...dedupeNames([...to, ...left]).slice(to.length)];
+    const again = to.length !== names.length || !from.includes(state.ranker);
+    const name = (p) => called[everyone.indexOf(p)] ?? p;
+    Object.assign(state, { screen, back: null, ranker: name(state.ranker), guesses: renamed(state.guesses, from, as), feedback: renamed(state.feedback, from, as) });
+    state.history.forEach((h) => { h.ranker = name(h.ranker); h.guesses = renamed(h.guesses, everyone, called); });
+    if (again && ['intro', 'private', 'guessing'].includes(screen)) Object.assign(state, { screen: 'intro', ranker: pickRanker(to, state.round), answer: null, guesses: {} });
+  },
+  toPrivate() { state.screen = 'private'; },
+  changeAnswer() { state.answer = null; state.screen = 'private'; },
+  setAnswer(el) { state.answer = Number(el.dataset.val); },
+  toGuessing() { state.screen = 'guessing'; },
+  setGuess(el) {
+    const ok = isScaleValue(el.value);
+    if (ok) state.guesses[el.dataset.player] = Number(el.value);
+    else delete state.guesses[el.dataset.player];
+    markValidity(el, ok);
+  },
+  reveal() {
+    state.history.push({
+      prompt: state.scenario.prompt, ranker: state.ranker,
+      answer: state.answer, lo: state.scenario.lo, hi: state.scenario.hi, guesses: { ...state.guesses }
+    });
+    state.screen = 'reveal';
+  },
+  nextRound() { startRound(state.round + 1); },
+  toFeedback() { state.screen = 'feedback'; },
+  setFeedback(el) {
+    const ok = isScaleValue(el.value);
+    if (ok) state.feedback[el.dataset.player] = Number(el.value);
+    else delete state.feedback[el.dataset.player];
+    markValidity(el, ok);
+  },
+  toRecap() { state.screen = 'recap'; },
+  playAgain() { state.screen = 'welcome'; state.round = 0; state.back = null; }
+};
+
+/* Typing in a field shouldn't blow away focus, so text/number inputs
+   update state without a re-render; buttons always re-render. */
+const LIVE_ONLY = new Set(['name', 'setGuess', 'setFeedback']);
+
+function handle(e, el) {
+  const act = el.dataset.act;
+  if (!actions[act]) return;
+  actions[act](el);
+  if (!LIVE_ONLY.has(act)) render();
+  else updateButtons(); // cheap: toggles disabled state only, never steals focus
+}
+
+/* An empty box is fine; a box with something unusable in it must say so.
+   Without this the input keeps displaying "50" while state holds nothing. */
+function markValidity(el, ok) {
+  const bad = (el.value.trim() !== '' || el.validity.badInput) && !ok;
+  el.classList.toggle('invalid', bad);
+  el.setAttribute('aria-invalid', bad);
+  const words = document.getElementById(el.getAttribute('aria-describedby'));
+  if (words) words.textContent = bad ? 'A whole number from 1 to 10' : '';
+}
+
+function updateButtons() {
+  const ready = activeRoster().length >= 3;
+  app.querySelectorAll('[data-act="start"], [data-act="resume"]').forEach((btn) => { btn.disabled = !ready; });
+  const hint = document.getElementById('roster-hint');
+  if (hint) hint.hidden = ready;
+}
+
+/* The story of how it was built (story.html) stands on the first screen, between the title and the game. */
+const story = [...document.querySelectorAll('[data-slot]')];
+let shown = null;
+
+function render() {
+  const same = shown === state.screen, at = document.activeElement, was = at && at.dataset ? { ...at.dataset } : {};
+  app.innerHTML = screens[state.screen]();
+  document.body.dataset.screen = state.screen;
+  if (state.screen === 'welcome') story.forEach((el) => document.getElementById(el.dataset.slot).append(el));
+  app.querySelectorAll('[data-act]').forEach(el => {
+    const evt = el.tagName === 'INPUT' ? 'input' : 'click';
+    el.addEventListener(evt, e => handle(e, el));
+  });
+  /* The focus follows the person: the title of a new screen, or the same control when only a part of the screen changed. */
+  if (shown === null) { shown = state.screen; return; }
+  shown = state.screen;
+  if (!same) { window.scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true }); return; }
+  const names = app.querySelectorAll('[data-act="name"]');
+  if (was.act === 'addPlayer') { names[names.length - 1].focus(); return; }
+  if (was.act === 'removePlayer') { (app.querySelectorAll('[data-act="removePlayer"]')[Math.min(was.idx, names.length - 1)] || app.querySelector('[data-act="addPlayer"]')).focus(); return; }
+  const again = [...app.querySelectorAll(`[data-act="${was.act}"]`)].find((el) => el.dataset.val === was.val && el.dataset.idx === was.idx);
+  if (again) again.focus({ preventScroll: true });
+}
+
+/* Enter in a name goes to the next empty one, and starts the game after the last. */
+app.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.dataset.act !== 'name') return;
+  e.preventDefault();
+  const next = [...app.querySelectorAll('[data-act="name"]')].find((el) => !el.value.trim());
+  if (next && (activeRoster().length < 3 || next !== e.target)) next.focus();
+  else app.querySelector('[data-act="resume"]:not(:disabled), [data-act="start"]:not(:disabled)')?.click();
+});
+
+render();
+if (new URLSearchParams(location.search).has('debug')) runSelfChecks();
+</script>

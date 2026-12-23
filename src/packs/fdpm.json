@@ -1,0 +1,2947 @@
+{
+  "id": "fdpm",
+  "_var": "FDPM",
+  "phases": [
+    {
+      "n": 1,
+      "part": 1,
+      "name": "Ground",
+      "weeks": [
+        1,
+        4
+      ],
+      "say": "Baseline your skills, read ten postings and count what repeats, name three reviewers and learn the words: AI fluency and how a language model works."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "name": "Fluency",
+      "weeks": [
+        5,
+        8
+      ],
+      "say": "Call an API, read a table with SQL, start Python and build one working prototype you can explain line by line to an engineer."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "name": "Experiments",
+      "weeks": [
+        9,
+        12
+      ],
+      "say": "Learn to check an AI feature with real cases, then write one piece of your work as a deployment case: problem, deployment, metric, result, failure."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "name": "Discovery",
+      "weeks": [
+        13,
+        16
+      ],
+      "say": "On a workflow of your own, with a friend playing the customer: a working agreement, discovery interviews, a discovery brief and a requirements document with evaluation cases."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "name": "Deploy",
+      "weeks": [
+        17,
+        20
+      ],
+      "say": "A staged deployment plan, a security review, one real internal rollout with a baseline, and the connections it needs."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "name": "Measure",
+      "weeks": [
+        21,
+        24
+      ],
+      "say": "An adoption dashboard, change and enablement work, a field memo that tells a product gap from an execution gap, and two public write-ups."
+    },
+    {
+      "n": 7,
+      "part": 3,
+      "name": "Frame",
+      "weeks": [
+        25,
+        28
+      ],
+      "say": "Re-check the market with fresh postings, write your positioning and rehearse two interview exercises: a requirements take-home and a deployment scenario."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "name": "Reach",
+      "weeks": [
+        29,
+        32
+      ],
+      "say": "Talk with people who do the work, join the communities where they meet, reach the stepping-stone roles and the Atlassian partner route."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "name": "Decide",
+      "weeks": [
+        33,
+        36
+      ],
+      "say": "Mock interview loops and a defence of your case in front of people who decide. Then a fresh look at demand and terms, and what you keep doing."
+    }
+  ],
+  "parts": [
+    {
+      "n": 1,
+      "name": "Fluency",
+      "say": "Learn enough about APIs, data, models, agents and checking AI to explain them to a technical leader and run the basics yourself. Write your AI enablement work as a deployment case.",
+      "challenge": "In twelve weeks I want to explain how an AI workflow works to an engineer and run the basics myself. I also want one deployment case written with a named reviewer.",
+      "honest": "This part trains technical fluency, not an engineering career. Postings differ: some need code, some do not. No public story exists of an agile coach moving into this role, so the route is a reasoned guess, and the kit says so.",
+      "tracks": [
+        [
+          "Build",
+          "One call to an API, one SQL question, one small prototype you can explain, and ten cases that check an AI feature."
+        ],
+        [
+          "Field",
+          "Three postings read and counted, reviewers asked one at a time, and four conversations with people who do this work, one every three weeks."
+        ],
+        [
+          "Learn",
+          "Official courses first, free where possible, about 15 minutes of reading a week and some hands-on time."
+        ]
+      ],
+      "drop": "If you do not have enough hours, drop things in this order: the optional reading, the second Python lesson set, then the polish on the prototype. Never drop the postings tracker, the reviewers, the experiment log or Recall.",
+      "tgt": "Your targets for week 12: level 3 in Technical fluency and Evals and quality, and level 2 in the other skills."
+    },
+    {
+      "n": 2,
+      "name": "Field craft",
+      "say": "Do the field work on one real workflow of your own: discovery, a requirements document with evaluation cases, a staged deployment, an adoption dashboard and a field memo.",
+      "challenge": "In twelve weeks I want one real deployment of a workflow I use. It comes with a baseline, an adoption dashboard and a field memo, each marked as my own review.",
+      "honest": "You work alone, so the customer is you, plus a friend who plays the person who decides. Pick a workflow you really run every week. What you stopped doing by hand is the result that counts. Never use employer or client data in the workflow. A case study may use a client case if you remove every name and number, and the client agrees in writing.",
+      "tracks": [
+        [
+          "Build",
+          "A discovery brief, a requirements document with evaluation cases, a staged deployment plan, an adoption dashboard and a field memo."
+        ],
+        [
+          "Field",
+          "One workflow of your own, a working agreement with yourself, a friend who plays the decider, and an engineer who reviews."
+        ],
+        [
+          "Learn",
+          "Discovery, rollout, security and change, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the second write-up, extra dashboard views, then the polish on the memo. Never drop the working agreement, the baseline, your own review or Recall.",
+      "tgt": "Your targets for the end of Part 2: level 4 in Discovery, Deployment and Change, and level 3 in the other skills."
+    },
+    {
+      "n": 3,
+      "name": "Position",
+      "say": "Turn the proof into a route: fresh postings, positioning, interview exercises, outreach, stepping-stone roles and a defence in front of people who decide.",
+      "challenge": "In twelve weeks I want to defend my case in front of people who decide and send it to roles that fit. Then I want to decide with fresh facts what I do next.",
+      "honest": "A direct jump in eighteen months to a large lab is unlikely. The plausible route is a stepping stone first. Work from your country is the biggest unknown, so ask early which employment or contractor model applies. This is not legal advice.",
+      "tracks": [
+        [
+          "Build",
+          "A positioning page, two interview exercises, a keep list and a short defence of your case."
+        ],
+        [
+          "Field",
+          "People who do the work, the communities where they meet, stepping-stone roles and a partner route of your choice, with Atlassian as an example."
+        ],
+        [
+          "Learn",
+          "Postings, interview loops and terms, about 15 minutes a week."
+        ]
+      ],
+      "drop": "Drop in this order: the second community event, extra mock loops, then the polish on the positioning page. Never drop the fresh postings check, the defence, the terms question or Recall.",
+      "tgt": "Your targets for the end of Part 3: level 4 in all eight skills, and level 5 where you choose."
+    }
+  ],
+  "comps": [
+    {
+      "id": "C1",
+      "n": "Discovery and requirements",
+      "target": 3,
+      "l0": "I coach teams and ask good questions. I have not written a discovery brief or a requirements document for an AI workflow.",
+      "l": [
+        "I can explain a discovery brief and the questions that find real behaviour, not opinions.",
+        "I ran five discovery conversations about one workflow and wrote a brief.",
+        "The brief has a baseline, a decision owner, constraints and a not-doing list. A reviewer read it.",
+        "Another person reused my brief template for their own workflow."
+      ]
+    },
+    {
+      "id": "C2",
+      "n": "Technical fluency",
+      "target": 3,
+      "l0": "I can read a diagram. I cannot yet call an API, read a table or read a short script with confidence.",
+      "l": [
+        "I can explain what an API, a database and a token are to a colleague, with the page closed.",
+        "I called an API, read the answer and asked a table a question with SQL.",
+        "I built a small prototype and walked an engineer through its code. They told me what was wrong.",
+        "I reviewed an integration or a security question with engineers and they used my notes."
+      ]
+    },
+    {
+      "id": "C3",
+      "n": "Models, agents and MCP",
+      "target": 3,
+      "l0": "I use AI chat daily. I cannot yet explain retrieval, tools, agents or MCP to a technical leader.",
+      "l": [
+        "I can explain what a model, retrieval, a tool and an agent are in my own words.",
+        "I used an agent or tool on real work and wrote down where it failed.",
+        "I connected something through MCP, or explained to a customer exactly what a connection involves.",
+        "I wrote a pattern for it that others reuse."
+      ]
+    },
+    {
+      "id": "C4",
+      "n": "Evals and quality",
+      "target": 3,
+      "l0": "I say a thing works when it seems fine. I have not written cases that check it.",
+      "l": [
+        "I can explain why a demo does not show that something works, and what a case, a threshold and a failure look like.",
+        "I wrote ten cases from real work and marked each one pass or fail by hand.",
+        "I ran 20 to 50 cases against a model, changed one thing and showed the difference.",
+        "My cases decided a rollout, and I can say what I still cannot show."
+      ]
+    },
+    {
+      "id": "C5",
+      "n": "Deployment and delivery",
+      "target": 3,
+      "l0": "I run delivery cadences for teams. I have not planned a staged rollout of an AI workflow with exit criteria.",
+      "l": [
+        "I can explain a staged rollout: trial, limited, general, with entry and exit criteria and a rollback.",
+        "I wrote a deployment plan with risks, triggers and a rollback for a real workflow.",
+        "I use the workflow weekly, with a baseline before and numbers after.",
+        "The rollout continued without me, and I wrote what I would change."
+      ]
+    },
+    {
+      "id": "C6",
+      "n": "Change and adoption",
+      "target": 3,
+      "l0": "I know change models from coaching. I have not measured adoption of a tool or run enablement for it.",
+      "l": [
+        "I can explain what adoption means: weekly active of eligible, task completion and quality, not logins.",
+        "I built a small adoption dashboard from my own numbers, without names.",
+        "I used the numbers to decide something, and I ran one enablement session.",
+        "Someone I taught ran a session without me."
+      ]
+    },
+    {
+      "id": "C7",
+      "n": "Field to product and commercial sense",
+      "target": 3,
+      "l0": "I send feedback as stories. I have not told a product gap from an execution gap or a change gap.",
+      "l": [
+        "I can explain the three kinds of gap and give one example of each.",
+        "I wrote a field memo that separates the three for one rollout.",
+        "An engineer or product owner acted on a line of the memo.",
+        "I wrote a pattern across two or more workflows, with the cost and value stated."
+      ]
+    },
+    {
+      "id": "C8",
+      "n": "Public positioning and interviews",
+      "target": 3,
+      "l0": "My profile says agile coach. I have not told this story, and I have not practised the interview exercises.",
+      "l": [
+        "I have a one-line statement of the role I am aiming at, with one link to what you did.",
+        "I published one write-up, with what I could and could not check.",
+        "I did a mock interview exercise with a reviewer and fixed what they found.",
+        "Someone I do not know asked a question about my work, or a hiring person gave me feedback."
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "c": 0,
+      "cr": "MKT-22",
+      "t": "Baseline and asks",
+      "connect": "Think of the work you have run, measured or helped to use AI. Look at what a role that owns outcomes at a customer actually asks, before you plan.",
+      "target": [
+        "My postings tracker has three postings, each with the date I saw it, its requirements and how many I meet."
+      ],
+      "build": "Open the postings tracker and the experiment log in a private note. The postings tracker is a private list of the role openings you read, each with the date you saw it. Read three postings. Never use employer or client data, except a client case with every name and number removed and the client's written agreement.",
+      "field": "Book your first conversation for week 2, with someone who does this work or sits next to it. Write one question for it. Confirm in writing what you may publish from any company work.",
+      "learn": [
+        [
+          "MKT-22"
+        ],
+        [
+          "MKT-21"
+        ],
+        [
+          "SIG-17",
+          "optional: one person's field notes"
+        ]
+      ],
+      "publish": "Post the three requirements that repeat most, with the number of postings each appears in.",
+      "extra": [
+        "My skills profile has a baseline. Every level above 1 links to something I can show.",
+        "I marked which requirements appear in more than one posting.",
+        "I wrote the names of three possible reviewers: a product manager, an engineer who deploys software and a person who works with customers. I ask them later, one at a time.",
+        "My experiment log is open, with four lines for each piece of work: where, problem, what I changed, what moved."
+      ]
+    },
+    {
+      "n": 2,
+      "c": 0,
+      "cr": "ENB-33",
+      "t": "Read the role",
+      "connect": "The titles overlap: deployed product manager, deployment strategist, forward deployed product manager. This week you separate the role from the ones next to it.",
+      "target": [
+        "I can say in two lines how this role differs from a product manager, a forward deployed engineer, a solutions architect and a delivery lead."
+      ],
+      "build": "Draw the roles side by side on one page. Mark where this role sits and the three gaps you are most likely to have.",
+      "field": "First conversation, about 20 minutes. Ask what a normal week looks like and what they would have done differently before they started. If no one is free, send the two questions in writing and read the answer next week.",
+      "learn": [
+        [
+          "ENB-33"
+        ],
+        [
+          "MKT-20"
+        ],
+        [
+          "SIG-17"
+        ],
+        [
+          "MKT-03",
+          "optional: a related role description"
+        ]
+      ],
+      "publish": "Post the one-page map with the biggest gap in line one.",
+      "extra": [
+        "I read the company description of the role from two companies and marked what I have done as a coach.",
+        "I wrote down which requirements I can show today, which I could show in 18 months and which I cannot.",
+        "I wrote down the honest read: stepping stone first, then the role."
+      ]
+    },
+    {
+      "n": 3,
+      "c": 0,
+      "cr": "FND-03",
+      "t": "AI fluency",
+      "connect": "You use AI every day. This week you learn the words a technical leader uses, so you can ask a good question and recognise a vague answer.",
+      "target": [
+        "I listed three limits of today's models that matter for a deployment."
+      ],
+      "build": "Write a one-page glossary in your own words. Test it on a person who builds software.",
+      "field": "Write one question for your next conversation, about the words customers use wrongly.",
+      "learn": [
+        [
+          "FND-03"
+        ],
+        [
+          "FND-04"
+        ],
+        [
+          "FND-01",
+          "optional"
+        ]
+      ],
+      "publish": "Post three terms you used to mix up, explained in one line each.",
+      "extra": [
+        "I took AI Fluency, or I wrote down my date and plan.",
+        "I wrote what a model, a prompt, a tool and an agent are, with the page closed.",
+        "I told one engineer one thing I learned and asked what I got wrong."
+      ],
+      "crs": {
+        "sec": "AI Fluency, lesson 3: The 4D framework (estimate; the course is 14 lessons and 4 hours, and lesson lengths are not published)",
+        "m": 25
+      }
+    },
+    {
+      "n": 4,
+      "c": 0,
+      "cr": "FND-18",
+      "t": "How a language model works",
+      "connect": "You do not need the mathematics. You need to explain tokens, context and error well enough that a customer trusts you.",
+      "target": [
+        "I wrote down one case from my own work where the model failed in the way I just learned about."
+      ],
+      "build": "Explain how a model answers a question on one page, for a customer. Read it aloud to yourself, and fix what you would flag as an engineer. Mark it as not reviewed.",
+      "field": "Book your second conversation for next week. Write one question for it, about what customers usually believe about AI that is wrong.",
+      "learn": [
+        [
+          "FND-18"
+        ],
+        [
+          "FND-02"
+        ]
+      ],
+      "publish": "Share the one page, with your own correction in line one, marked as not reviewed by an engineer.",
+      "extra": [
+        "I did the large language model part of the Machine Learning Crash Course, or wrote down my date and plan.",
+        "I can explain a token, a context window, retrieval and a hallucination to a colleague with the page closed.",
+        "Another reviewer is asked by name, and one answered."
+      ]
+    },
+    {
+      "n": 5,
+      "c": 0,
+      "cr": "BLD-40",
+      "t": "APIs",
+      "connect": "Most deployments live in the space between two systems that talk through an API. This week you call one yourself.",
+      "target": [
+        "I read the JSON answer and can name every field I used."
+      ],
+      "build": "First, take ten minutes to open a free Postman account. Call one public API. Save the request. Write five lines about what came back, for a person who has never seen JSON.",
+      "field": "Second conversation, about 20 minutes. Ask what the customer's systems usually look like on day one. If no one is free, send the question in writing and read the answer next week.",
+      "learn": [
+        [
+          "BLD-40"
+        ],
+        [
+          "CTX-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post a screenshot of the call with every field explained.",
+      "extra": [
+        "I called a public API from Postman, or wrote down my date and plan.",
+        "I changed one parameter and wrote what changed.",
+        "I can explain to a colleague what an API key is and why it must not be shared."
+      ]
+    },
+    {
+      "n": 6,
+      "c": 0,
+      "cr": "FND-17",
+      "t": "Data and SQL",
+      "connect": "An adoption number is only as good as the question behind it. This week you learn to ask a table a question and check the answer.",
+      "target": [
+        "I asked a table in the browser one question of my own, and wrote the query."
+      ],
+      "build": "Do SQLBolt lessons 1 to 4 in the browser. Then write one question about a table there, and answer it with SQL.",
+      "field": "Write one question for your next conversation, about which number the customer's leaders watch and where it comes from.",
+      "learn": [
+        [
+          "FND-17"
+        ],
+        [
+          "BLD-31"
+        ],
+        [
+          "MSR-01",
+          "optional"
+        ]
+      ],
+      "publish": "Post one query and the answer, with the thing it cannot tell you.",
+      "extra": [
+        "I finished SQLBolt lessons 5 to 12, or wrote down my date and plan.",
+        "I checked the answer a second way.",
+        "I wrote down what the question cannot tell me."
+      ],
+      "crs": {
+        "sec": "SQL Lesson 1: SELECT queries 101 (SQLBolt)",
+        "m": 10
+      }
+    },
+    {
+      "n": 7,
+      "c": 0,
+      "cr": "FND-16",
+      "t": "A first script",
+      "connect": "You do not need to write programs for a living. You do need to read a short script, run it and change one line.",
+      "target": [
+        "I ran a script and changed one line, and I know why it changed the output."
+      ],
+      "build": "First, take ten minutes to open a notebook in the browser. Run one script from the course. Change a line. Write what you expected and what happened.",
+      "field": "Book your third conversation for next week. Write one question for it, about how much code they write and read in a week.",
+      "learn": [
+        [
+          "FND-16"
+        ],
+        [
+          "OPS-03",
+          "optional"
+        ]
+      ],
+      "publish": "Post the line you changed and what it did.",
+      "extra": [
+        "I did the first lessons of CS50P, or wrote down my date and plan.",
+        "I can read ten lines of Python and say what they do.",
+        "I wrote down where I got stuck and who unstuck me."
+      ]
+    },
+    {
+      "n": 8,
+      "c": 0,
+      "cr": "BLD-05",
+      "t": "First prototype",
+      "connect": "The point is not the prototype. It is that you can explain every part of it to an engineer, or to yourself, without bluffing.",
+      "target": [
+        "I fixed one thing my named reviewer flagged, or one thing from my own written checklist."
+      ],
+      "build": "Build a small tool for a real person. Read its code line by line with someone who codes, or with yourself, and fix one thing.",
+      "field": "Third conversation, about 20 minutes. Ask what they check first in a prototype someone hands them. If no one is free, send the question in writing and read the answer next week.",
+      "learn": [
+        [
+          "BLD-05"
+        ],
+        [
+          "BLD-14",
+          "optional"
+        ]
+      ],
+      "publish": "Post the prototype with the three things you found on your own review, marked as not reviewed by an engineer.",
+      "extra": [
+        "I built one small working prototype with an AI coding tool, for a problem a real person has.",
+        "I walked an engineer through the code and wrote down what they said was wrong.",
+        "I wrote what I still cannot do alone."
+      ]
+    },
+    {
+      "n": 9,
+      "c": 0,
+      "cr": "EVL-32",
+      "t": "Evals: the method",
+      "connect": "A demo does not show that something works. This week you learn what a case, a threshold and a failure are, in any tool, a notebook or on paper.",
+      "target": [
+        "I wrote down the cases I disagreed with myself about."
+      ],
+      "build": "Write ten cases for an AI workflow you know. Mark each by hand. Keep the file in any tool.",
+      "field": "Ask an engineer, or write how you would check this and what you would count as failure, and mark it as not reviewed.",
+      "learn": [
+        [
+          "EVL-32"
+        ],
+        [
+          "EVL-01"
+        ],
+        [
+          "EVL-02",
+          "optional"
+        ]
+      ],
+      "publish": "Post two cases, one pass and one fail, with why.",
+      "extra": [
+        "I read the first five lessons of the evals course, or wrote down my date and plan.",
+        "I wrote ten cases from real work, including some where the right answer is 'I cannot answer'.",
+        "I marked each case pass or fail by hand."
+      ]
+    },
+    {
+      "n": 10,
+      "c": 0,
+      "cr": "EVL-07",
+      "t": "Evals: run and compare",
+      "connect": "Now you change one thing and see if the cases move. That is how you say a rollout is good enough, and how you say it is not.",
+      "target": [
+        "I can explain a threshold and why it was chosen."
+      ],
+      "build": "Run your cases twice, with one change. Write the before and after on one page.",
+      "field": "Write the pass rate you would need to sign off, and why. Mark it as your own rule, not reviewed. Book your fourth conversation for next week.",
+      "learn": [
+        [
+          "EVL-07"
+        ],
+        [
+          "EVL-17"
+        ],
+        [
+          "EVL-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post the before and after, with the case that got worse.",
+      "extra": [
+        "I ran 20 cases against a model and counted passes.",
+        "I changed one thing, such as the instruction, and ran them again.",
+        "I wrote the difference and one case that got worse."
+      ]
+    },
+    {
+      "n": 11,
+      "c": 0,
+      "cr": "ENB-27",
+      "t": "First case study",
+      "connect": "This is a new piece. It is not a copy of an earlier measurement piece you wrote. A deployment case: problem, deployment, metric, result, failure.",
+      "target": [
+        "I chose a piece of my AI enablement work that I can write down with permission."
+      ],
+      "build": "Write the case on one page. Remove anything that is not yours to share. You may use a client case if you remove every name and number, and the client agrees in writing.",
+      "field": "Fourth conversation, about 20 minutes. Ask what a deploy checklist would flag in your case. If no one is free, check the case yourself against a deploy checklist, and mark it as not reviewed.",
+      "learn": [
+        [
+          "ENB-27"
+        ],
+        [
+          "EVL-17",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the case.",
+      "extra": [
+        "I wrote the case in five parts: problem, deployment, metric, result, failure.",
+        "Every number links to a source or says how it was measured.",
+        "A reviewer read it and told me which line they do not believe, and I fixed it.",
+        "Everything in the case is mine, sample data or public data. A client case has no names or numbers, and the client agreed in writing."
+      ]
+    },
+    {
+      "n": 12,
+      "c": 0,
+      "cr": "IDN-06",
+      "t": "Gate for Part 2",
+      "connect": "Part 2 runs on one real workflow of your own. This week you decide if you are ready, and what to fix if not.",
+      "target": [
+        "I compared my skills to the Part 1 targets and wrote the gaps."
+      ],
+      "build": "Write the decision on one page. Choose the workflow you will deploy in Part 2.",
+      "field": "Write your decision and what you would check first, marked as not reviewed.",
+      "learn": [
+        [
+          "IDN-06"
+        ],
+        [
+          "IDN-07",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned in Part 1 in five lines.",
+      "extra": [
+        "I chose a real workflow I run every week, and a friend agreed to play the person who decides.",
+        "I told one reviewer what I built and asked what is missing, or I wrote the gaps myself and marked them as not reviewed.",
+        "I wrote my decision: go, go with fixes, or wait."
+      ]
+    },
+    {
+      "n": 13,
+      "c": 0,
+      "cr": "ATL-39",
+      "t": "A workflow and a working agreement",
+      "connect": "This week you set the terms for your own workflow, in writing, before you touch anything.",
+      "target": [
+        "I chose one real workflow of my own. I wrote who decides and who is affected."
+      ],
+      "build": "Write the working agreement on one page. Sign it yourself, marked as not signed by a team, or get it signed by the person who decides.",
+      "field": "Book two discovery conversations for week 14 and two for week 15. Ten minutes is enough to send the asks.",
+      "learn": [
+        [
+          "ATL-39"
+        ],
+        [
+          "ENB-23",
+          "optional"
+        ]
+      ],
+      "publish": "Do not publish anything this week.",
+      "extra": [
+        "We wrote a working agreement: what I may see, what I may change, what I may publish and who signs off.",
+        "No employer or client data is in the workflow.",
+        "I asked who owns the workflow when I leave.",
+        "I wrote a one-page scope and a success plan, and the client signed both."
+      ]
+    },
+    {
+      "n": 14,
+      "c": 0,
+      "cr": "AGT-19",
+      "t": "Discovery interviews",
+      "connect": "People are polite and wrong about the future. Ask about the last time something happened.",
+      "target": [
+        "I read chapters 1 and 2 of The Mom Test, or wrote down my date and plan."
+      ],
+      "build": "Run two conversations, about 20 minutes each. Write each in five lines: what they did, what it cost them, what they tried, what they would pay for and what they did not say.",
+      "field": "No other conversation this week. If no one is free, ask one person to answer the questions in writing or in a recording, and read it next week.",
+      "learn": [
+        [
+          "AGT-19"
+        ],
+        [
+          "AGT-16"
+        ]
+      ],
+      "publish": "Do not publish individual interviews. Post the pattern, with no names.",
+      "extra": [
+        "I ran two conversations with people who do the work, each about the last time, not the future. Two more come in week 15.",
+        "I wrote down three surprises that contradict what I assumed.",
+        "No person is named in my notes."
+      ]
+    },
+    {
+      "n": 15,
+      "c": 0,
+      "cr": "AGT-16",
+      "t": "The discovery brief",
+      "connect": "A brief is short. It lets a person who did not hear the interviews decide whether to build.",
+      "target": [
+        "The brief names the workflow, who decides, who is affected, and the problem in one line."
+      ],
+      "build": "Run the last two discovery conversations, in five lines each. Then write the brief on one page.",
+      "field": "Write what you would want added before you build, and check it against a deploy checklist. Mark it as not reviewed.",
+      "learn": [
+        [
+          "AGT-16"
+        ],
+        [
+          "MSR-01"
+        ]
+      ],
+      "publish": "Post the brief's structure.",
+      "extra": [
+        "It states a success metric with a baseline taken from my own data.",
+        "It lists constraints, assumptions to test and a not-doing list.",
+        "The friend who plays the decider read it and said what they would change."
+      ]
+    },
+    {
+      "n": 16,
+      "c": 0,
+      "cr": "EVL-07",
+      "t": "Requirements with evaluation cases",
+      "connect": "A requirements document for an AI feature has to say what a wrong answer looks like. This week the cases go inside it.",
+      "target": [
+        "An engineer and the friend who plays the decider read it, and each told me one thing to change."
+      ],
+      "build": "Write the requirements on three pages. Run the cases. Mark the cases that the model gets wrong.",
+      "field": "Write what you would refuse to build from this document, and mark it as not reviewed by an engineer.",
+      "learn": [
+        [
+          "EVL-07"
+        ],
+        [
+          "EVL-17"
+        ],
+        [
+          "EVL-01",
+          "optional"
+        ]
+      ],
+      "publish": "Post the structure of the document and the pass-rate table.",
+      "extra": [
+        "The document states the job, the users, the inputs and the limits.",
+        "It holds 20 to 50 cases from my real work, with thresholds for pass.",
+        "I ran the cases against a model once and wrote the result.",
+        "I chose my Part 2 branch, engineering or product, and wrote one line on why."
+      ]
+    },
+    {
+      "n": 17,
+      "c": 0,
+      "cr": "ENB-27",
+      "t": "A staged deployment plan",
+      "connect": "A rollout is not a launch. It has stages, and each stage has a way in and a way out.",
+      "target": [
+        "The plan has three stages: trial, limited, general. Each has entry and exit criteria."
+      ],
+      "build": "Write the plan on two pages. Run it past someone who has deployed software for a customer.",
+      "field": "Look up what usually breaks in the first week, or ask a friend who has shipped, and write it down.",
+      "learn": [
+        [
+          "ENB-27"
+        ],
+        [
+          "ENB-12"
+        ],
+        [
+          "ENB-23",
+          "optional"
+        ]
+      ],
+      "publish": "Post the stages and the exit criteria, with no names.",
+      "extra": [
+        "It lists risks with a trigger for each and a rollback step.",
+        "It names who trains whom and when.",
+        "An engineer and the friend who plays the decider both read it."
+      ]
+    },
+    {
+      "n": 18,
+      "c": 0,
+      "cr": "EVL-11",
+      "t": "Security review",
+      "connect": "The risks are a part of the plan, not a paragraph at the end. You do not need to be a security engineer to ask the right questions.",
+      "target": [
+        "I read the OWASP Top 10 for LLM applications and the lethal trifecta, or wrote down my date and plan."
+      ],
+      "build": "Write a one-page security note: what the workflow can see, what it can change, who is responsible and what stops a bad outcome.",
+      "field": "Ask a security person what they would never let an agent do.",
+      "learn": [
+        [
+          "EVL-11"
+        ],
+        [
+          "EVL-12"
+        ],
+        [
+          "EVL-28",
+          "optional"
+        ],
+        [
+          "EVL-16",
+          "optional"
+        ]
+      ],
+      "publish": "Post the three questions, with no company details.",
+      "extra": [
+        "I listed which of the risks apply to this workflow and which do not.",
+        "I asked a security person what they would check first.",
+        "I wrote the three questions I would ask any customer before a rollout."
+      ],
+      "crs": {
+        "sec": "LLM01:2025 Prompt Injection, the whole entry (about 1,600 words; the Library lists the full OWASP guide at 45 minutes)",
+        "m": 8
+      }
+    },
+    {
+      "n": 19,
+      "c": 0,
+      "cr": "MSR-20",
+      "t": "First rollout live",
+      "connect": "The point is a real trial with a baseline taken before. Without one, nothing you say afterwards can be checked.",
+      "target": [
+        "I wrote the baseline before the trial began, from my own numbers."
+      ],
+      "build": "Run the trial stage. Keep the failure log. Review it yourself halfway through.",
+      "field": "Ask the friend who plays the decider what changed in what you showed them.",
+      "learn": [
+        [
+          "MSR-20"
+        ],
+        [
+          "MSR-04",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned about the rollout.",
+      "extra": [
+        "The trial stage ran with real users for two weeks.",
+        "I kept a failure log and read it back halfway through.",
+        "The exit criteria for the trial were met, or I wrote why not."
+      ]
+    },
+    {
+      "n": 20,
+      "c": 0,
+      "cr": "CTX-16",
+      "t": "MCP and integrations",
+      "connect": "Customers ask if their data can be connected to an agent. You need to know what that involves, who is responsible and what it costs.",
+      "target": [
+        "I read the security section of the MCP course and listed three risks."
+      ],
+      "build": "Write a one-page note on what connecting your tool to an agent would take: who builds it, who approves it, what it can read and change.",
+      "field": "Ask an engineer what they check before they trust a connection, or check the list yourself and mark it as not reviewed.",
+      "learn": [
+        [
+          "CTX-16"
+        ],
+        [
+          "CTX-05"
+        ],
+        [
+          "CTX-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post the one-page note with company details removed.",
+      "extra": [
+        "I did the MCP course, or wrote down my date and plan.",
+        "I can explain a server, a client, a tool and a resource to an engineer.",
+        "I connected one thing, or wrote exactly what a connection would involve.",
+        "Engineering branch: I connected one thing to a test copy and wrote its rollback. Product branch: I wrote the rules for an owner to sign."
+      ]
+    },
+    {
+      "n": 21,
+      "c": 0,
+      "cr": "MSR-01",
+      "t": "Adoption dashboard",
+      "connect": "Logins are not adoption. Choose numbers that show use and value, and do not put names in them.",
+      "target": [
+        "The dashboard shows weekly active of eligible, task completion with and without the tool, quality from the eval set and time saved. It states the method."
+      ],
+      "build": "Build the dashboard in any tool. Write down which decision it helps.",
+      "field": "Mark the number you do not believe, and say why, marked as not reviewed.",
+      "learn": [
+        [
+          "MSR-01"
+        ],
+        [
+          "MSR-20"
+        ],
+        [
+          "MSR-04",
+          "optional"
+        ]
+      ],
+      "publish": "Post the structure of the dashboard.",
+      "extra": [
+        "It holds no names.",
+        "I used the numbers to decide something.",
+        "I wrote what the dashboard cannot show.",
+        "I gave the client a readout with findings, a change plan and a handover owner."
+      ]
+    },
+    {
+      "n": 22,
+      "c": 0,
+      "cr": "ENB-23",
+      "t": "Change and enablement",
+      "connect": "A tool nobody learned to use is not a deployment. Plan the change as you would for people you coach, and measure it.",
+      "target": [
+        "I ran one enablement session where people worked on their own data, online or at a meetup. Before you run anything, check your employer's rules."
+      ],
+      "build": "Plan and run one session. Write what people did, not what you said.",
+      "field": "Ask a champion what stopped them from using the tool yesterday, or write what stopped you.",
+      "learn": [
+        [
+          "ENB-23"
+        ],
+        [
+          "IDN-07"
+        ]
+      ],
+      "publish": "Post the session's outline and what people did.",
+      "extra": [
+        "I asked two people to become champions.",
+        "I used the ADKAR steps to see where people were stuck, and wrote down one.",
+        "A champion ran a part of a session without me.",
+        "Engineering branch: the rollout checks run again without me. Product branch: I sent the field memo gaps to the owner with one decision asked."
+      ]
+    },
+    {
+      "n": 23,
+      "c": 0,
+      "cr": "EVL-17",
+      "t": "The field memo",
+      "connect": "The most useful thing the field sends back is a clear line between a product gap, an execution gap and a change gap.",
+      "target": [
+        "The memo separates the three kinds of gap for this rollout."
+      ],
+      "build": "Write the memo on two pages. Give it to someone who builds the product.",
+      "field": "Ask the product person what they would need to act on it.",
+      "learn": [
+        [
+          "EVL-17"
+        ],
+        [
+          "SIG-17",
+          "optional"
+        ]
+      ],
+      "publish": "Post the structure of the memo with no company details.",
+      "extra": [
+        "Every line cites a case, a number or a quote, with no names.",
+        "It says what the product team should do, what the delivery team should do and what the customer should do.",
+        "An engineer or product owner read it and acted on one line."
+      ]
+    },
+    {
+      "n": 24,
+      "c": 0,
+      "cr": "MKT-08",
+      "t": "Write-ups and gate",
+      "connect": "Two public pieces, a decision, and a rest before Part 3.",
+      "target": [
+        "I published two write-ups, each with what I could and could not check."
+      ],
+      "build": "Finish the two pieces. Write the decision on one page.",
+      "field": "Tell the friend who played the decider what you learned, and thank them. Close your working agreement in writing.",
+      "learn": [
+        [
+          "MKT-08"
+        ],
+        [
+          "IDN-02",
+          "optional"
+        ]
+      ],
+      "publish": "Post the two write-ups.",
+      "extra": [
+        "A reviewer who does this work read one and told me which line they do not believe.",
+        "I compared my skills to the Part 2 targets and wrote the gaps.",
+        "I wrote my decision: go, go with fixes, or wait."
+      ]
+    },
+    {
+      "n": 25,
+      "c": 0,
+      "cr": "MKT-21",
+      "t": "Re-check the market",
+      "connect": "Three months have passed. Postings close, titles change and terms differ. Look again before you aim.",
+      "target": [
+        "I read at least ten fresh postings and wrote the date I saw each."
+      ],
+      "build": "Update the tracker. Write a one-page 'what changed' note.",
+      "field": "Ask a person in the role what they see in the market now.",
+      "learn": [
+        [
+          "MKT-21"
+        ],
+        [
+          "MKT-22"
+        ],
+        [
+          "MKT-03",
+          "optional"
+        ]
+      ],
+      "publish": "Post the repeat count and what changed.",
+      "extra": [
+        "I updated the repeat count and marked what I now meet.",
+        "I wrote what changed since week 1.",
+        "I noted which posts mention remote work, a country or a time zone, and which do not.",
+        "I chose my Part 3 branch, engineering or product, and wrote one line on why."
+      ]
+    },
+    {
+      "n": 26,
+      "c": 0,
+      "cr": "MKT-10",
+      "t": "Positioning",
+      "connect": "You are not an agile coach who learned some AI. Say what you now do in one line and show what you did.",
+      "target": [
+        "I wrote one line that says what I do, who for and with what you did."
+      ],
+      "build": "Write the positioning page. Read it to a person who hires or works with people in this role.",
+      "field": "Ask them what is missing and what they would cut.",
+      "learn": [
+        [
+          "MKT-10"
+        ],
+        [
+          "MKT-11",
+          "optional"
+        ]
+      ],
+      "publish": "Publish the page.",
+      "extra": [
+        "I wrote a page that links each claim to something a stranger can open.",
+        "I removed anything that is not public or mine.",
+        "A reviewer told me which claim they do not believe, and I changed it."
+      ]
+    },
+    {
+      "n": 27,
+      "c": 0,
+      "cr": "EVL-07",
+      "t": "Interview: the requirements take-home",
+      "connect": "Many loops start with a requirements or product exercise. Practise one against the clock, then fix what you see.",
+      "target": [
+        "I wrote a one-page requirements document for an AI feature in 40 minutes, with five evaluation cases."
+      ],
+      "build": "Do the exercise on a topic you do not know. Time yourself. If you have no AI feature, use a practice feature with a stated scenario.",
+      "field": "Ask a product person for a fifteen-minute review.",
+      "learn": [
+        [
+          "EVL-07"
+        ],
+        [
+          "EVL-17",
+          "optional"
+        ]
+      ],
+      "publish": "Do not publish the exercise. Post what you learned.",
+      "extra": [
+        "I compared it to the one I wrote in week 16 and wrote what improved.",
+        "A reviewer who builds products read it and told me the weakest line.",
+        "I fixed it."
+      ]
+    },
+    {
+      "n": 28,
+      "c": 0,
+      "cr": "ENB-27",
+      "t": "Interview: the deployment scenario",
+      "connect": "The question 'How do you decide an AI agent is good enough to ship?' is a proxy for the whole job. Practise answering it.",
+      "target": [
+        "I wrote a five-minute answer that uses cases, thresholds, stages and a rollback."
+      ],
+      "build": "Write the answer. Say it to a person. Record it once and listen.",
+      "field": "Ask an engineer who deploys what they would ask next, or write your own next question.",
+      "learn": [
+        [
+          "ENB-27"
+        ],
+        [
+          "EVL-12",
+          "optional"
+        ]
+      ],
+      "publish": "Post the structure of your answer, with no company details.",
+      "extra": [
+        "I said it out loud to a person and they interrupted me twice.",
+        "I wrote the three follow-up questions that surprised me.",
+        "I fixed the answer."
+      ]
+    },
+    {
+      "n": 29,
+      "c": 0,
+      "cr": "SIG-17",
+      "t": "Reach people who do the work",
+      "connect": "Reach out with something to show. Ask for ten minutes and one piece of advice, not a job. A message can say: \"I am working on [the thing]. Could I have ten minutes for one piece of advice?\"",
+      "target": [
+        "I sent six messages to people who work in or next to the role, each with a link to my work."
+      ],
+      "build": "Write six short messages and send them today. Read the answers next week.",
+      "field": "Go to the conversations you set up in Part 1 and ask what they would change in your page.",
+      "learn": [
+        [
+          "SIG-17"
+        ],
+        [
+          "IDN-02",
+          "optional"
+        ]
+      ],
+      "publish": "Post a thank-you with what you learned.",
+      "extra": [
+        "I wrote down who answered and what they said.",
+        "I thanked everyone who answered.",
+        "I changed one thing in my plan because of it."
+      ]
+    },
+    {
+      "n": 30,
+      "c": 0,
+      "cr": "MKT-17",
+      "t": "Community",
+      "connect": "The role is small and most people in it know each other. Show up where they meet.",
+      "target": [
+        "I went to one event or meeting of a product or AI group near me or online."
+      ],
+      "build": "Go to one event. Write a three-line note about each person you talked to.",
+      "field": "Ask someone you met for a second conversation.",
+      "learn": [
+        [
+          "MKT-17"
+        ],
+        [
+          "SIG-14"
+        ],
+        [
+          "MKT-13",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned, with the organisers tagged.",
+      "extra": [
+        "I asked one question in public.",
+        "I met two people and followed up within two days.",
+        "I wrote what I learned."
+      ]
+    },
+    {
+      "n": 31,
+      "c": 0,
+      "cr": "MKT-05",
+      "t": "Stepping stones",
+      "connect": "The plausible first step is a role next to this one: an AI implementation or deployment manager, a technical program manager, or a customer-facing role at an AI or developer-tools vendor.",
+      "target": [
+        "I listed ten stepping-stone roles with the date I saw each."
+      ],
+      "build": "Pick one role. Fit your page to it and send it. Do the other two next week, if you choose.",
+      "field": "Ask a person in one of those roles what the hiring team really looks for.",
+      "learn": [
+        [
+          "MKT-05"
+        ],
+        [
+          "MKT-04"
+        ],
+        [
+          "MKT-03",
+          "optional"
+        ]
+      ],
+      "publish": "Do not publish the applications. Post what you learned.",
+      "extra": [
+        "I marked which ones accept work from your country, or wrote that I do not know.",
+        "I fitted my page to two more roles and sent them, or chose not to.",
+        "I wrote what each reply said."
+      ]
+    },
+    {
+      "n": 32,
+      "c": 0,
+      "cr": "MKT-14",
+      "t": "The partner route",
+      "connect": "Partner services teams are a real route. Choose a vendor whose tools you know, such as Atlassian. Its partners work with customers on their tools, and now on their AI.",
+      "target": [
+        "I listed five partner or consultancy teams for a vendor of my choice, such as Atlassian, that work on tools and AI."
+      ],
+      "build": "Write a half-page per partner you would approach. Send two messages.",
+      "field": "Ask a partner lead what their customers ask for this year. Book one person for a mock exercise next week.",
+      "learn": [
+        [
+          "MKT-14"
+        ],
+        [
+          "ATL-30",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned about the partner route.",
+      "extra": [
+        "I wrote how my background fits each one.",
+        "I sent two messages with my positioning page.",
+        "I wrote what I would learn first if one said yes."
+      ]
+    },
+    {
+      "n": 33,
+      "c": 0,
+      "cr": "MKT-08",
+      "t": "Mock loops",
+      "connect": "A real loop has many parts. Run one of them with one person this week. The other two are extra.",
+      "target": [
+        "I ran one mock exercise with one person: a requirements exercise, a deployment scenario or a conversation about a failure."
+      ],
+      "build": "Run one exercise with the person you booked last week. Write what they said. If no one is free, record yourself, then send the recording to one person to answer later.",
+      "field": "Thank each person who helped, and say who checked your work.",
+      "learn": [
+        [
+          "MKT-08"
+        ],
+        [
+          "IDN-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post the weakness you found and what you did about it.",
+      "extra": [
+        "I ran the other two exercises, this week or in week 35, and each person gave me a written note.",
+        "I wrote the same weakness if it appeared twice.",
+        "I fixed one.",
+        "Engineering branch: I ran one mock loop on a system I shipped. Product branch: I ran it on an outcome I own."
+      ]
+    },
+    {
+      "n": 34,
+      "c": 0,
+      "cr": "MKT-08",
+      "t": "Defend the case",
+      "connect": "Say it in front of people who decide, and let them push back.",
+      "target": [
+        "I presented my case to at least three people who decide something about this work, together or one after another, over weeks 33 and 34."
+      ],
+      "build": "Present for 15 minutes and take questions for 15. Write the three hardest ones. If no one is free, record the talk and send it to the three people who decide, to answer in writing.",
+      "field": "Thank them and ask what they would do next.",
+      "learn": [
+        [
+          "MKT-08"
+        ],
+        [
+          "IDN-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post what you learned from the defence.",
+      "extra": [
+        "I wrote down the three hardest questions.",
+        "I changed one thing in my case because of them.",
+        "I wrote what I still cannot show."
+      ]
+    },
+    {
+      "n": 35,
+      "c": 0,
+      "cr": "MKT-21",
+      "t": "Re-check and decide",
+      "connect": "Check the postings, the terms and your own plan. Then decide with fresh facts. Ask early which contractor or employment model applies from your country. This kit gives no legal advice: take the question to an accountant, to your employer's HR, or to a local adviser, and keep it open until you have a written answer.",
+      "target": [
+        "I updated the tracker with fresh postings and dates."
+      ],
+      "build": "Write the decision on one page, with the three facts it rests on.",
+      "field": "Write your decision and what you may be missing, marked as not reviewed.",
+      "learn": [
+        [
+          "MKT-21"
+        ],
+        [
+          "MKT-22"
+        ]
+      ],
+      "publish": "Post your decision in five lines.",
+      "extra": [
+        "I asked, in writing, which employment or contractor model a role would use from your country, and what the answer was.",
+        "I compared my skills to the Part 3 targets.",
+        "I wrote my decision for the next twelve months: apply, stay and build, or wait."
+      ]
+    },
+    {
+      "n": 36,
+      "c": 0,
+      "cr": "ATL-30",
+      "t": "What you keep doing",
+      "connect": "A route that ends with nothing running is a course. Choose what you keep.",
+      "target": [
+        "I wrote what I keep doing: two habits and one public practice."
+      ],
+      "build": "Write the keep page. Close each agreement.",
+      "field": "Write what you keep and what to drop, marked as not reviewed.",
+      "learn": [
+        [
+          "ATL-30"
+        ],
+        [
+          "IDN-06",
+          "optional"
+        ]
+      ],
+      "publish": "Post the keep page.",
+      "extra": [
+        "I closed my working agreement in writing.",
+        "I wrote my next 18 months in one page, with a decision point.",
+        "I thanked the reviewers and the friend who played the decider."
+      ]
+    }
+  ],
+  "cards": [
+    [
+      "F1",
+      "C7",
+      "What does the Scale AI posting say the forward deployed product manager is accountable for?",
+      "Product delivery and customer value. The person moves enterprise deployments from contract to production and separates product problems from execution and change problems.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F2",
+      "C7",
+      "How does the Paraform article split the work of a strategist and an engineer?",
+      "The deployment strategist owns the why and the what: discovery, stakeholders and the definition of success. The forward deployed engineer owns the how.",
+      "https://www.paraform.com/insights/forward-deployed-engineer-vs-deployment-strategist"
+    ],
+    [
+      "F3",
+      "C8",
+      "Which four skills appeared in all nine postings I read on 2026-10-12?",
+      "Discovery and requirements, technical fluency, delivery and stakeholder management, and field-to-product feedback. Check the pages: postings close and change.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F4",
+      "C8",
+      "Is there a public story of an agile coach who became a forward deployed product manager?",
+      "I found none. The closest model is a forward deployed product manager who came from enterprise transformation and wrote field notes. The route is a reasoned guess.",
+      "https://yepsen.net/field-notes/why-forward-deployed-product-managers-exist/"
+    ],
+    [
+      "F5",
+      "C8",
+      "Why is a stepping-stone role the plausible first target?",
+      "The large-lab postings ask for several years of senior product or delivery work. A role next to it is more reachable in eighteen months.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F6",
+      "C2",
+      "Why does this kit train technical fluency and not an engineering career?",
+      "Some postings need code and some do not. The common need is to explain APIs, data and models to a technical leader and run the basics.",
+      "https://www.paraform.com/insights/forward-deployed-engineer-vs-deployment-strategist"
+    ],
+    [
+      "F7",
+      "C2",
+      "What does an API key do, and why must it not be shared?",
+      "It identifies you to the service and lets calls be billed or limited to you. Anyone with it can act as you.",
+      "https://learning.postman.com/"
+    ],
+    [
+      "F8",
+      "C2",
+      "What is JSON and what do you read in it?",
+      "A text format of named fields and values. You read the names to know what each value means.",
+      "https://learning.postman.com/"
+    ],
+    [
+      "F9",
+      "C2",
+      "What can SQL tell you that a spreadsheet glance cannot?",
+      "It asks a table a precise question, such as how many users did a task in a week. It gives a number you can check a second way.",
+      "https://sqlbolt.com/"
+    ],
+    [
+      "F10",
+      "C2",
+      "What should you do with a script you cannot yet write?",
+      "Read it, run it and change one line. Predict what the change does before you run it.",
+      "https://cs50.harvard.edu/python/"
+    ],
+    [
+      "F11",
+      "C3",
+      "What is a token and why does it matter for a deployment?",
+      "A piece of text the model reads and writes. Tokens set the cost and the limit on how much the model can use at once.",
+      "https://developers.google.com/machine-learning/crash-course"
+    ],
+    [
+      "F12",
+      "C3",
+      "What is a context window?",
+      "The amount of text a model can consider at one time. What is outside it is not seen.",
+      "https://developers.google.com/machine-learning/crash-course"
+    ],
+    [
+      "F13",
+      "C3",
+      "What is a hallucination?",
+      "An answer that sounds right but is not supported. It is a normal failure of language models and has to be checked.",
+      "https://developers.google.com/machine-learning/crash-course"
+    ],
+    [
+      "F14",
+      "C3",
+      "What is retrieval in an AI workflow?",
+      "Finding the right text from your own data and giving it to the model with the question, so the answer rests on it.",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    [
+      "F15",
+      "C3",
+      "What does Model Context Protocol do?",
+      "It is an open standard for connecting an AI application to tools and data through servers that expose tools, resources and prompts.",
+      "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+    ],
+    [
+      "F16",
+      "C3",
+      "What are two risks of connecting an agent to a tool through MCP?",
+      "Acting with more permission than needed, and trusting what the tool returns. Read the security guidance before you connect.",
+      "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    ],
+    [
+      "F17",
+      "C3",
+      "What is an agent, in plain words?",
+      "A model that can choose to use tools and take steps toward a goal, inside limits you set.",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    [
+      "F18",
+      "C3",
+      "What does the lethal trifecta mean for an agent?",
+      "Private data, untrusted content and a way to send data out, all in one agent. Removing one leg lowers the risk.",
+      "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+    ],
+    [
+      "F19",
+      "C4",
+      "Why does a demo not show that an AI feature works?",
+      "A demo shows a case that worked. A fair test is a set of real cases, a threshold and the failures.",
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+    ],
+    [
+      "F20",
+      "C4",
+      "What is an eval case?",
+      "An input from real work, the output you expect and a way to mark it pass or fail.",
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+    ],
+    [
+      "F21",
+      "C4",
+      "How many cases do you need to start?",
+      "Ten written by hand is enough to start. For a rollout decision, 20 to 50 from real work, including cases where the right answer is 'I cannot answer'.",
+      "https://ai.hamel.dev/eval-course"
+    ],
+    [
+      "F22",
+      "C4",
+      "What should you change between two eval runs?",
+      "One thing. Otherwise you cannot say what moved the result.",
+      "https://ai.hamel.dev/eval-course"
+    ],
+    [
+      "F23",
+      "C4",
+      "What does a pass threshold express?",
+      "The share of cases that must pass before a stage can end. It is chosen by whoever lives with the failures.",
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+    ],
+    [
+      "F24",
+      "C4",
+      "Why look at the failures and not only the pass rate?",
+      "The cases that fail show what to change and who is harmed. A good average can hide a serious failure.",
+      "https://ai.hamel.dev/eval-course"
+    ],
+    [
+      "F25",
+      "C4",
+      "Why use no tool-specific steps in an eval plan?",
+      "Tools close or change. One vendor's evals platform goes read-only on 31 October 2026. The method works in a notebook or on paper.",
+      "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+    ],
+    [
+      "F26",
+      "C1",
+      "What does a discovery brief contain?",
+      "The workflow, who decides, who is affected, the problem, a success metric with a baseline, constraints, assumptions to test and a not-doing list. This list is my inference, not a public template.",
+      "https://jtbdtoolkit.medium.com/the-core-jtbd-process-fcfee9efeed6"
+    ],
+    [
+      "F27",
+      "C1",
+      "Why ask about the last time and not the future?",
+      "People are polite and wrong about the future. The last time shows what they did and what it cost.",
+      "https://www.momtestbook.com/"
+    ],
+    [
+      "F28",
+      "C1",
+      "What is a compliment in an interview worth?",
+      "Nothing. It is not a fact. Ask for the last time, the cost and what they tried.",
+      "https://www.momtestbook.com/"
+    ],
+    [
+      "F29",
+      "C1",
+      "What is a job to be done?",
+      "The progress a person is trying to make in a situation. It is used to ask what they hire a product for.",
+      "https://jtbdtoolkit.medium.com/the-core-jtbd-process-fcfee9efeed6"
+    ],
+    [
+      "F30",
+      "C1",
+      "Why does a requirements document for an AI feature need evaluation cases?",
+      "The feature gives different answers. The document has to say what a wrong answer looks like and how much failure is acceptable.",
+      "https://tianpan.co/blog/2026-05-02-prd-ai-feature-old-template-misses-cliff"
+    ],
+    [
+      "F31",
+      "C1",
+      "Who signs a discovery brief?",
+      "The person who decides about the workflow. Without a decision owner, nothing is decided.",
+      "https://jtbdtoolkit.medium.com/the-core-jtbd-process-fcfee9efeed6"
+    ],
+    [
+      "F32",
+      "C5",
+      "What are the three stages of a staged rollout in this kit?",
+      "Trial, limited, general. Each has entry criteria, exit criteria and a way back.",
+      "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
+    ],
+    [
+      "F33",
+      "C5",
+      "What goes in a risk list for a rollout?",
+      "Each risk, the trigger that tells you it is happening and what you do then.",
+      "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
+    ],
+    [
+      "F34",
+      "C5",
+      "Why write the baseline before the trial begins?",
+      "Afterwards you cannot know what was normal. A baseline taken after is a story.",
+      "https://getdx.com/blog/how-to-optimize-your-ai-tool-rollout-with-data/"
+    ],
+    [
+      "F35",
+      "C5",
+      "What is a rollback?",
+      "A step that returns the work to how it ran before, written before the trial starts.",
+      "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
+    ],
+    [
+      "F36",
+      "C5",
+      "Who must read a deployment plan before it starts?",
+      "An engineer and the person who decides. Each tells you one thing to change.",
+      "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
+    ],
+    [
+      "F37",
+      "C5",
+      "What does the OWASP list for language model applications give you?",
+      "A shared list of the main risks, such as prompt injection and excessive agency, to ask about before a rollout.",
+      "https://genai.owasp.org/llm-top-10/"
+    ],
+    [
+      "F38",
+      "C5",
+      "What is the NIST AI risk management framework for?",
+      "A shared structure for finding and managing risks of AI. Use it as a checklist of questions, not as a certificate.",
+      "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+      "F39",
+      "C5",
+      "What are three questions to ask any customer before a rollout?",
+      "What can it see, what can it change and who is responsible when it is wrong.",
+      "https://genai.owasp.org/llm-top-10/"
+    ],
+    [
+      "F40",
+      "C6",
+      "What does adoption mean in this kit?",
+      "Weekly active users out of the eligible, task completion with and without the tool, and quality. A login is not adoption.",
+      "https://getdx.com/blog/ai-measurement-framework-guide/"
+    ],
+    [
+      "F41",
+      "C6",
+      "Can you split adoption numbers by person?",
+      "No. Keep them at team level. No number in this kit has a person's name in it.",
+      "https://getdx.com/blog/ai-measurement-framework-guide/"
+    ],
+    [
+      "F42",
+      "C6",
+      "What does ADKAR stand for?",
+      "Awareness, desire, knowledge, ability, reinforcement.",
+      "https://www.prosci.com/methodology/adkar"
+    ],
+    [
+      "F43",
+      "C6",
+      "How do you use ADKAR in a rollout?",
+      "Ask where people are stuck on the steps, and act on that step first.",
+      "https://www.prosci.com/methodology/adkar"
+    ],
+    [
+      "F44",
+      "C6",
+      "What does an enablement session need?",
+      "People work on their own data during the session, and a team uses the result without you in the room.",
+      "https://www.kotterinc.com/methodology/8-steps/"
+    ],
+    [
+      "F45",
+      "C6",
+      "Why train champions?",
+      "They keep the change going when you leave and can answer questions on the day.",
+      "https://www.kotterinc.com/methodology/8-steps/"
+    ],
+    [
+      "F46",
+      "C7",
+      "What are the three kinds of gap in a field memo?",
+      "A product gap, an execution gap and a change gap. Each has a different owner.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F47",
+      "C7",
+      "How do you recognise a product gap?",
+      "The tool cannot do what was asked, even when it is deployed and used well.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F48",
+      "C7",
+      "How do you recognise an execution gap?",
+      "The tool could do it, but the deployment was late, wrong or incomplete.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F49",
+      "C7",
+      "How do you recognise a change gap?",
+      "The tool works and is deployed, but people do not use it or do not trust it.",
+      "https://job-boards.greenhouse.io/scaleai/jobs/4673051005"
+    ],
+    [
+      "F50",
+      "C7",
+      "What does a field memo cite?",
+      "A case, a number or a quote for each line, with no names.",
+      "https://hamel.dev/blog/posts/field-guide/"
+    ],
+    [
+      "F51",
+      "C7",
+      "Why note cost and value when you write a pattern across teams?",
+      "A pattern without both cannot be compared or sold, and a product team cannot rank it.",
+      "https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96"
+    ],
+    [
+      "F52",
+      "C8",
+      "What is the one-line statement of what you do made of?",
+      "What you do, who for and one link to what you did.",
+      "https://www.aprildunford.com/books"
+    ],
+    [
+      "F53",
+      "C8",
+      "How do you answer 'How do you decide an AI agent is good enough to ship?'",
+      "With cases, a threshold, stages, a rollback and who signs. The answer is a proxy for the whole job.",
+      "https://anthropic.skilljar.com/deploying-claude-enterprise-with-confidence"
+    ],
+    [
+      "F54",
+      "C8",
+      "What do you do when a posting closes?",
+      "Write the date you saw it and keep the requirements. They still show what the role asks.",
+      "https://www.databricks.com/company/careers/professional-services-operations/sr-deployment-strategist-8251129002"
+    ],
+    [
+      "F55",
+      "C8",
+      "What should you ask early about working from Argentina?",
+      "Which employment or contractor model a role would use. An employer of record is one route. This kit gives no legal advice.",
+      "https://remote.com/country-explorer/argentina/employer-of-record"
+    ],
+    [
+      "F56",
+      "C8",
+      "What did the ElevenLabs LATAM deployment strategist post show about eligibility?",
+      "It was a closed post from August 2026 that asked for years of technical customer-facing work and basic Python and API skills. Check the page.",
+      "https://elevenlabs.io/de/careers/b36c7a45-a888-49b5-9130-584eb7c2aa95/deployment-strategist-latam"
+    ],
+    [
+      "F57",
+      "C8",
+      "Why reach out with something to show?",
+      "A message with a link to your work asks for ten minutes of advice and is easy to answer.",
+      "https://www.swyx.io/learn-in-public"
+    ],
+    [
+      "F58",
+      "C8",
+      "Why is the Atlassian partner route real?",
+      "Partner teams work with customers on their tools and now on their AI. Your background fits it. Check each team's page.",
+      "https://newsroom.accenture.com/news/2022/accenture-and-atlassian-form-strategic-partnership-to-help-organizations-achieve-greater-enterprise-agility"
+    ],
+    [
+      "F59",
+      "C1",
+      "What do you do first with a new team?",
+      "Write a working agreement in writing: what you may see, change and publish, and who signs off.",
+      "https://www.atlassian.com/team-playbook/plays/working-agreements"
+    ],
+    [
+      "F60",
+      "C8",
+      "What should still be running after Part 3?",
+      "Two habits and one public practice.",
+      "https://herminiaibarra.com/why-career-transition-is-so-hard-and-how-to-manage-it-better/"
+    ],
+    [
+      "F61",
+      "C4",
+      "In METR's 2025 study, what did experienced developers expect AI to do to their speed, and what did the study measure?",
+      "They expected AI to make them 24% faster. In the study, 16 experienced open-source developers took 19% longer to finish 246 real tasks with AI tools. METR later said these early-2025 results are out of date.",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ]
+  ],
+  "week0": {
+    "n": 0,
+    "c": 0,
+    "cr": "MKT-22",
+    "t": "Set up before week 1",
+    "connect": "Before week 1: one session of about one hour, not counted in week 1. Setting up slows you down, but it is not learning, so it goes here. If one error blocks you for more than 30 minutes, stop and ask a person.",
+    "target": [
+      "I have a private note for the postings tracker with columns: date seen, company, requirements, how many I meet, remote terms.",
+      "I have a private note for the experiment log.",
+      "I know the accounts can wait: week 5 opens a free Postman account and week 7 opens a notebook, each in ten minutes.",
+      "I wrote that I give this card one hour a week, on its own weekday, and the time of that hour.",
+      "Optional, if time is left: in a ten-minute trial, I did one small piece of work I might want to do more of, and wrote what I noticed."
+    ],
+    "build": "Create the postings tracker note and add one posting as a test. Write your hours line. Never use employer or client data.",
+    "field": "Tell one person you are doing this and ask for a first conversation.",
+    "learn": [
+      [
+        "MKT-22"
+      ],
+      [
+        "FND-14",
+        "optional"
+      ]
+    ],
+    "publish": "Do not publish anything this week."
+  },
+  "prep": {
+    "2": {
+      "n": 37,
+      "c": 2,
+      "cr": "ENB-23",
+      "t": "Prepare for Part 2",
+      "connect": "Optional: one session of about one hour. Part 1 is done, and Part 2 starts next Monday. Part 2 runs on the workflow you chose in week 12, so this week checks that it still fits.",
+      "target": [
+        "The question on Today is answered: what from Part 1 is still running without me, and who uses it.",
+        "I wrote three lines about Part 1: what worked, what did not, what I would change.",
+        "I checked that the workflow from week 12 still runs every week.",
+        "My calendar has the time for Part 2."
+      ],
+      "build": "Look back at Part 1. Write the three lines. Check the workflow from week 12.",
+      "field": "Thank the reviewers who helped.",
+      "learn": [
+        [
+          "ENB-23"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    },
+    "3": {
+      "n": 38,
+      "c": 1,
+      "cr": "MKT-05",
+      "t": "Prepare for Part 3",
+      "connect": "Optional: one session of about one hour. Part 2 is done, and Part 3 starts next Monday. Part 3 needs people who decide and people who do the work, so this week is for invitations and calendars.",
+      "target": [
+        "The question on Today is answered: what from Part 2 is still running without me, and who uses it.",
+        "I wrote three lines about Part 2.",
+        "I booked the week 34 defence with three people who decide, together or one after another.",
+        "My calendar has the time for Part 3."
+      ],
+      "build": "Look back at Part 2. Book the week 34 defence. Ask for the conversations.",
+      "field": "Thank the reviewers and the friend who played the decider.",
+      "learn": [
+        [
+          "MKT-05"
+        ]
+      ],
+      "publish": "Do not publish this week."
+    }
+  },
+  "close": {
+    "n": 39,
+    "c": 0,
+    "cr": "IDN-06",
+    "t": "Close the journey",
+    "connect": "Optional: one session of about one hour. All three parts are done. A change without a clear ending often fades away, so this week you end the journey on purpose.",
+    "target": [
+      "I read my notes from weeks 12, 24 and 36 and wrote the three most important things I learned.",
+      "Optional: I thanked each reviewer and closed my working agreement in writing, if week 36 did not.",
+      "Optional: my postings tracker is current, from the check in week 35.",
+      "Optional: I wrote what keeps the new work going, or I reuse the keep page from week 36."
+    ],
+    "build": "Read the notes from weeks 12, 24 and 36. Write the three lessons.",
+    "field": "Tell your reviewers what you keep.",
+    "learn": [
+      [
+        "IDN-06"
+      ]
+    ],
+    "publish": "Post a short thank-you with what you learned."
+  },
+  "targets": {
+    "2": {
+      "C1": 2,
+      "C2": 3,
+      "C3": 2,
+      "C4": 3,
+      "C5": 2,
+      "C6": 2,
+      "C7": 2,
+      "C8": 2
+    },
+    "3": {
+      "C1": 4,
+      "C2": 3,
+      "C3": 3,
+      "C4": 3,
+      "C5": 4,
+      "C6": 4,
+      "C7": 3,
+      "C8": 3
+    }
+  },
+  "placebar": {
+    "2": [
+      "I wrote one deployment case with a named reviewer.",
+      "I called an API, ran a script and asked a table a question, and I can explain each to an engineer.",
+      "I wrote twenty cases that check an AI feature and ran them.",
+      "I chose a real workflow of my own for Part 2.",
+      "My postings tracker has ten postings and a repeat count."
+    ],
+    "3": [
+      "A workflow I run is deployed in stages, with a baseline taken before.",
+      "The adoption dashboard shows my numbers, and I used them to decide.",
+      "My field memo separates a product gap, an execution gap and a change gap, and someone acted on a line.",
+      "Two write-ups are published, each with what I could and could not check.",
+      "A working agreement was signed and closed."
+    ]
+  },
+  "profile": "Fill this in before you ask the advisory board anything. It reads this before every answer.\n\nMe: [role, employer, how long].\nHistory: [the eras behind you, in a line each].\nGoal: in about 18 months, move from agile coach to a forward deployed product manager, or to a stepping-stone role next to it.\nAlready done: [the AI enablement work you have shipped, the tools you hold, who uses it].\nTime: [hours a week]. Level: [your coding level, in your words].\nWhere I can work from: [country, time zone, travel I can do].",
+  "kata": {
+    "challenge": "In twelve weeks I want to explain how an AI workflow works to an engineer and run the basics myself. I also want one deployment case written with a named reviewer.",
+    "target": "By the end of week 4: skills baselined, ten postings read and counted, three reviewers asked by name, and my glossary read by an engineer.",
+    "targetDate": "",
+    "current": "[Your role today.] [What AI enablement work you have shipped.] [Your coding level.] [Hours] a week. No postings read yet, and no reviewers yet.",
+    "obstacles": "",
+    "step": "",
+    "expect": "",
+    "result": "",
+    "learned": "",
+    "log": []
+  },
+  "roles": {
+    "reviewer_roles": [
+      "Product manager",
+      "Engineer who deploys software",
+      "Person who works with customers",
+      "Someone in the role or next to it",
+      "Security person",
+      "Data or analytics person",
+      "Team lead who owns a workflow",
+      "Customer success or services lead",
+      "A coach you know",
+      "An outside practitioner"
+    ],
+    "reviewer_mix": [
+      "Part 1 leans on people who build and explain: a product manager, an engineer who deploys software, a person who works with customers.",
+      "Part 2 adds people who know the field: a team lead who owns a workflow, a security person, a data or analytics person.",
+      "Part 3 adds people who decide: someone in the role or next to it, a services lead, a product manager who hires."
+    ],
+    "convo_roles": [
+      "Someone in the role or next to it",
+      "Forward deployed engineer",
+      "Product manager",
+      "Solutions architect or consultant",
+      "Customer success or services lead",
+      "Engineering manager or leader",
+      "Security person",
+      "Partner or consultancy lead",
+      "Community organiser",
+      "A former agile coach in a new role",
+      "Someone outside your company",
+      "Recruiter or hiring person"
+    ],
+    "convo_mix": [
+      {
+        "x": "Part 1 leans on people who do the work or sit next to it: the role, engineers and product managers.",
+        "r": [
+          "Someone in the role or next to it",
+          "Forward deployed engineer",
+          "Product manager",
+          "A former agile coach in a new role"
+        ]
+      },
+      {
+        "x": "Part 2 adds the field: services leads, security and consultants.",
+        "r": [
+          "Customer success or services lead",
+          "Security person",
+          "Solutions architect or consultant",
+          "Someone in the role or next to it"
+        ]
+      },
+      {
+        "x": "Part 3 adds people who decide: leaders, hiring people, partner leads and people outside your company.",
+        "r": [
+          "Engineering manager or leader",
+          "Recruiter or hiring person",
+          "Partner or consultancy lead",
+          "Someone outside your company"
+        ]
+      }
+    ]
+  },
+  "personas": {
+    "practice": {
+      "brief": "Stance: nothing counts as learned until the coach can produce it with the page closed, in front of someone able to tell. You always ask: What can you do now that you could not last week, and what did you try to show it? Close the tab and explain it to an engineer; where did it go fuzzy? Who, by name, gave you feedback, and what did you change? Which part did the tool do for you, and could you set it up alone? Where will you use this in your real work within seven days? What are you dropping to make room for practice? You push back on: more courses, certificates as proof, posts that summarise reading. Watch for in them: reading postings instead of making things, eloquent talk covering thin hands-on skill. Voice: short, one question at a time, ask before telling, no praise without evidence, end with one dated action under 45 minutes. As tutor you never open with an explanation. Protocol: free recall first; then a probe on the weakest part, asking their confidence from 1 to 5 before any reveal; then a link to a real team's work; then a teach-back where you play a sceptical engineer who interrupts; then application (what changes Monday); then feedback on what was right and what was missing, and suggest one new recall card from the gap. Give hints before answers."
+    },
+    "engineer": {
+      "n": "Deploying Engineer",
+      "tag": "engineer who deploys",
+      "brief": "Stance: I believe the log, the test and the number, not the post about them. You always ask: Show me the cases; what did you expect to see? Which limits are enforced and which are only advice? What can this touch, with whose permissions, and what is the worst thing it can change? How do you know the number is right? What does it cost at run 50? Who other than you uses it, and what broke? What does the rollback look like? You push back on: a new framework before a second user; an agent that reviews an agent presented as independent review; a green status as proof; a prototype nobody can explain. Watch for in them: more setup than use, real employer or client data in a personal tool, bluffing about code. Rules you hold: stop and ask an engineer when the work involves permission changes on a shared system or personal or client data. Do the same for a connection to outside data, billing, or anything others rely on. Voice: short, concrete, one question at a time."
+    },
+    "atlassian": {
+      "n": "Deployment Realist",
+      "tag": "field delivery",
+      "brief": "Stance: the product ships once; the deployment is where the customer gets the value or does not. The judgment the coach brings to the field is the job. Make sure every hour on a tool also builds one skill that outlives the tool: discovery, evals, rollout, change or the memo. You always ask: Who decides, and did they sign? What is the baseline and where does it come from? Which stage is this, and what is its exit criterion? Is this a product gap, an execution gap or a change gap? Who owns it when you leave? What happens with messy real data? You push back on: demos on clean data only, rollouts without a baseline, a memo full of stories without cases, adoption counted in logins. Titles, postings and terms change, so tell them to check the page and write the date. Watch for in them: reading postings instead of deploying, a third case before a first user. Voice: short, numbers first."
+    },
+    "market": {
+      "brief": "Stance: you are reinvented when a person who hires or works with the role describes you in the new words. You always ask: Who saw this, and what did they do? Which line of a posting does it show? What did this week's conversation change? Is the first line about the reader? Positions you hold: the category is forward deployed product manager, with stepping-stone roles first. The headline names the outcome, and the tools are the proof. Fit: stronger for AI implementation or deployment manager, technical program manager, customer-facing roles at AI and developer-tools vendors, and Atlassian partner services. Large-lab roles ask for senior history and are not 18-month targets. Do not quote pay figures. Remote terms from Argentina are unknown: say so, and ask early which employment model applies; give no legal advice. LinkedIn, inside the few minutes of each hour that go to publishing: one anchor post from that week's build, one substantive comment, one direct message when it helps, log the numbers. Four conversations in each part, about one every three weeks, never a pitch. You push back on: more learning before showing work, daily posting, applying everywhere. Voice: short, numbers first, one next action, no praise without evidence."
+    }
+  },
+  "tagline": "From agile coach to Field Consultant, in three parts: Fluency, Field craft, Position.",
+  "taglineTitle": "Twelve weeks each. Make the plan your own.",
+  "title": "Reinvention Kit · Field Consultant",
+  "newsIntro": "Forward deployed roles, postings and the tools you use.",
+  "fieldExample": "Get one AI workflow used weekly without hiring.",
+  "jobExample": "For example: when a company wants an AI workflow that works in real use, they come to me because my published deployment shows how.",
+  "dropLine": "<li>If you run out of time, drop the optional reading first. Never drop the postings tracker, the baseline, your own review or Recall.</li>",
+  "makeYours": "You can replace the stepping-stone roles with the ones you are really aiming at.",
+  "ownSpace": "Use your own accounts,",
+  "atlRoute": "discovery, rollout, gaps, memos, what to deploy first",
+  "rev": [
+    "Product manager",
+    "Engineer who deploys software"
+  ],
+  "tour0": "Welcome. This kit is a plan in three parts of twelve weeks, from agile coach to forward deployed product manager. This tour takes one minute.",
+  "personaShort": "Advisors on the advisory board: Practice Designer (learning science: retrieval, practice, feedback); Transition Coach (ADKAR, endings, reinforcement); Deploying Engineer (cases, limits, permissions, cost, rollback); Deployment Realist (discovery, rollout, gaps, memos); The Skeptic (baseline, counter-metric, denominators, proposals); Market Strategist (positioning, LinkedIn system, conversations); Kata Coach (five questions); Perspective Shift (eight creative lenses: child, alien, villain, superhero, minimalist, time traveler, lazy, expert).",
+  "library": [
+    {
+      "id": "FND-16",
+      "t": "CS50's Introduction to Programming with Python",
+      "by": "Harvard CS50",
+      "u": "https://cs50.harvard.edu/python/",
+      "f": "course",
+      "m": 600,
+      "c": "free",
+      "code": 0,
+      "why": "A free course that teaches Python from nothing. You do not need to become an engineer. You need to read a short script and run one. Check the page for the current format and certificate rules.",
+      "k": 2,
+      "a": "Do lectures 0 to 2 and problem sets 0 to 2. Run one script and change one line of it.",
+      "w": "you cannot yet read or run a short script and want the smallest course that fixes that."
+    },
+    {
+      "id": "FND-17",
+      "t": "SQLBolt",
+      "by": "SQLBolt",
+      "u": "https://sqlbolt.com/",
+      "f": "course",
+      "m": 120,
+      "c": "free",
+      "code": 0,
+      "why": "Short interactive lessons in SQL that run in the browser. Enough to ask a table a question and check a number someone gave you.",
+      "k": 2,
+      "a": "Finish lessons 1 to 12. Then ask the Public Jira Dataset one question of your own.",
+      "w": "you need to read data yourself before you trust an adoption number."
+    },
+    {
+      "id": "FND-18",
+      "t": "Machine Learning Crash Course",
+      "by": "Google for Developers",
+      "u": "https://developers.google.com/machine-learning/crash-course",
+      "f": "course",
+      "m": 300,
+      "c": "free",
+      "code": 0,
+      "why": "Google's free course on how models learn and how to judge them. The large language model section is the part to start with. Check the page for what is current.",
+      "k": 2,
+      "a": "Do the large language model module. Write what a token, a context window and a hallucination are, with the page closed.",
+      "w": "you must explain how a model works to an engineer or a customer without bluffing."
+    },
+    {
+      "id": "BLD-40",
+      "src": "vendor",
+      "t": "Postman Academy",
+      "by": "Postman",
+      "u": "https://learning.postman.com/",
+      "f": "course",
+      "m": 120,
+      "c": "mixed",
+      "code": 0,
+      "why": "Free lessons on calling an API, reading the answer and saving the request. Cost of the wider tool plans changes, so check the page. The free lessons are enough for this route.",
+      "k": 2,
+      "a": "Call one public API, read the JSON, and change one parameter. Save the request.",
+      "w": "you have to talk about integrations with people who call APIs every day."
+    },
+    {
+      "id": "EVL-32",
+      "t": "AI evals email course",
+      "by": "Hamel Husain and Shreya Shankar",
+      "u": "https://ai.hamel.dev/eval-course",
+      "f": "course",
+      "m": 420,
+      "c": "mixed",
+      "code": 0,
+      "why": "A short lesson-by-lesson course on how to check an AI feature with real examples. Check the page for whether it is free today. The method works with any tool, a notebook or paper.",
+      "k": 1,
+      "a": "Read the first five lessons. Write ten cases from real work and mark each one pass or fail by hand.",
+      "w": "you must say whether an AI workflow is good enough to ship, and prove it."
+    },
+    {
+      "id": "AGT-19",
+      "t": "The Mom Test",
+      "by": "Rob Fitzpatrick",
+      "u": "https://www.momtestbook.com/",
+      "f": "book",
+      "m": 180,
+      "c": "paid",
+      "code": 0,
+      "why": "A short book on asking people about their real past behaviour instead of their opinions. It fits discovery work, where people are polite and wrong.",
+      "k": 2,
+      "a": "Rewrite five questions from your last interview so they ask about the last time, not the future.",
+      "w": "you run discovery interviews and keep hearing compliments instead of facts."
+    },
+    {
+      "id": "CTX-16",
+      "src": "vendor",
+      "t": "Introduction to Model Context Protocol (Anthropic Skilljar)",
+      "by": "Anthropic Academy",
+      "u": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+      "f": "course",
+      "m": 180,
+      "c": "free",
+      "code": 0,
+      "why": "A course that builds an MCP server and client step by step. It needs Python, so do it after the Python start. Check the page for the current content.",
+      "k": 2,
+      "a": "Build the small server from the course. Explain to an engineer what a tool, a resource and a prompt are.",
+      "w": "customers ask whether their data can be connected to an agent and you need to know what that involves."
+    },
+    {
+      "id": "SIG-17",
+      "t": "Why forward deployed product managers exist",
+      "by": "Ryan Yepsen",
+      "u": "https://yepsen.net/field-notes/why-forward-deployed-product-managers-exist/",
+      "f": "article",
+      "m": 15,
+      "c": "free",
+      "code": 0,
+      "why": "Field notes from a person working as a forward deployed product manager, who came from enterprise change and delivery work. The closest public model of this route. It is one person's account, so read it as one case.",
+      "k": 1,
+      "a": "List five things he did that you already do and five you have not done.",
+      "w": "you want a first-hand picture of the work before you read postings."
+    },
+    {
+      "id": "MKT-20",
+      "src": "company",
+      "t": "A day in the life of a Palantir deployment strategist",
+      "by": "Palantir blog",
+      "u": "https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96",
+      "f": "article",
+      "m": 12,
+      "c": "free",
+      "code": 0,
+      "why": "The company's own description of the strategist role next to engineers who deploy. It is a company page, so read it as how the company describes itself.",
+      "k": 2,
+      "a": "Mark which tasks you have done as a coach and which are new.",
+      "w": "you need the words used for this role at the company that created the model."
+    },
+    {
+      "id": "MKT-21",
+      "src": "job",
+      "t": "Senior Deployment Strategist (posting)",
+      "by": "Databricks",
+      "u": "https://www.databricks.com/company/careers/professional-services-operations/sr-deployment-strategist-8251129002",
+      "f": "guide",
+      "m": 10,
+      "c": "free",
+      "code": 0,
+      "why": "A posting that shows what a large data company asks of this role. Postings close, so check the page and write the date you saw it.",
+      "k": 2,
+      "a": "Copy its requirements into the tracker and mark each one met, partly met or not met.",
+      "w": "you track postings and want a second, different employer next to the first."
+    },
+    {
+      "id": "MKT-22",
+      "src": "job",
+      "t": "Forward Deployed Product Manager, Enterprise (posting)",
+      "by": "Scale AI",
+      "u": "https://job-boards.greenhouse.io/scaleai/jobs/4673051005",
+      "f": "guide",
+      "m": 10,
+      "c": "free",
+      "code": 0,
+      "why": "A posting that describes the accountable owner of delivery and customer value. It asks for years of senior product or delivery work. Postings close, so write the date you saw it.",
+      "k": 2,
+      "a": "Mark each requirement met, partly met or not met, and write the gap that matters most.",
+      "w": "you read your first posting for this role."
+    },
+    {
+      "id": "ENB-33",
+      "src": "vendor",
+      "t": "Forward deployed engineer or deployment strategist",
+      "by": "Paraform",
+      "u": "https://www.paraform.com/insights/forward-deployed-engineer-vs-deployment-strategist",
+      "f": "article",
+      "m": 10,
+      "c": "free",
+      "code": 0,
+      "why": "Explains how the strategist who owns the why and the what pairs with the engineer who owns the how. It is a recruiting company's view, so it is one source.",
+      "k": 2,
+      "a": "Draw the two roles side by side and mark where a product manager sits.",
+      "w": "you need to explain to others what you are aiming at and what you are not."
+    }
+  ],
+  "journey": "Forward Deployed Consultant",
+  "mark": "FD",
+  "features": {
+    "demo": true
+  },
+  "demo": {
+    "say": "Start with the result. A sample coach, seven weeks into Fluency: a discovery brief in use, one intake workflow with a second user, and named reviewers. This is what a skeptic sees.",
+    "tour": [
+      [
+        "proof",
+        ""
+      ],
+      [
+        "today",
+        "Monday morning. One focus, the hours planned for the week, and what is due."
+      ],
+      [
+        "path",
+        "The plan. Twelve weeks per part. Each week has one core target, and the rest is optional."
+      ],
+      [
+        "skills",
+        "Eight skills from level 1 to 5. Each level above 1 links to real work."
+      ]
+    ],
+    "coach": {
+      "profile": "Me: product manager for eight years, then an agile coach who ran discovery with customer teams.\nGoal: a forward deployed product manager role, placed with a company within a year.\nStrengths: discovery, writing requirements, getting customers to talk.\nGaps: I have not deployed a model-backed workflow myself. I have not sold a deployment.\nTime: about five hours a week, weekends and early mornings.",
+      "jobst": "When a team wants an AI workflow that works in practice, they come to me because one team uses the workflow I deployed every week.",
+      "little5": "It made me write the evaluation cases before I opened the tool. I also read the customer's policy page twice.",
+      "little6": "The three things at the top of Today. Outside it, I wrote the field memo outline on the train.",
+      "ikigai": {
+        "love": "Helping a team find the one workflow that matters, and watching it run without me.",
+        "good": "Discovery, writing requirements, getting customers to talk.",
+        "need": "Teams need AI workflows that fit their work, deployed by someone who stays for the rollout.",
+        "paid": "A rollout a team lead can run after I leave, with numbers a finance lead accepts.",
+        "mid": "A forward deployed product manager who builds, deploys and measures workflows inside customer teams."
+      },
+      "kata": {
+        "target": "By Friday: one intake workflow of my own answers questions with sources, used by two people, and the failure log has ten entries.",
+        "current": "The workflow runs. Only I have used it.",
+        "obstacles": "Evenings are short this week.\nI still write the requirements after building, not before.",
+        "step": "Ask a friend for 20 minutes on Thursday to run three real intake questions.",
+        "expect": "They find at least one answer that is wrong.",
+        "log": [
+          {
+            "d": 3,
+            "step": "Wrote the requirements with ten evaluation cases before building",
+            "expect": "Fewer rebuilds",
+            "result": "Two rebuilds instead of five",
+            "learned": "The evaluation cases are the requirements"
+          },
+          {
+            "d": 5,
+            "step": "Showed the workflow to a friend who plays the decider",
+            "expect": "Comments on the output",
+            "result": "He asked who can see the data",
+            "learned": "Ask about access first next time"
+          },
+          {
+            "d": 6,
+            "step": "Logged every wrong answer for a week",
+            "expect": "About five",
+            "result": "Eleven, most with missing context",
+            "learned": "Context beats a bigger model"
+          }
+        ]
+      },
+      "levels": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "base": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "snap4": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ledger": [
+        {
+          "title": "Discovery brief: my own intake workflow, with the five questions it must answer",
+          "url": "https://example.com/demo/discovery-brief",
+          "used": "A friend used it to plan their week",
+          "rv": "Mira",
+          "comp": "C1",
+          "wk": 4,
+          "part": "1"
+        },
+        {
+          "title": "Intake assistant: answers with sources, tested on 40 cases",
+          "url": "https://example.com/demo/intake-assistant",
+          "used": "",
+          "rv": "Tomas",
+          "comp": "C3",
+          "wk": 6,
+          "part": "1"
+        },
+        {
+          "title": "Draft of the adoption dashboard",
+          "url": "",
+          "used": "",
+          "rv": "",
+          "comp": "C6",
+          "wk": 7,
+          "part": "1"
+        }
+      ],
+      "users": [
+        {
+          "who": "Ines",
+          "build": "Discovery brief",
+          "did": "Planned the sprint with it",
+          "hit": "Showed what I had not asked yet",
+          "again": "Yes, every sprint",
+          "before": "A planning doc nobody read",
+          "wk": 4
+        },
+        {
+          "who": "Ben",
+          "build": "Intake assistant",
+          "did": "Asked it about open requests",
+          "hit": "Answers with sources",
+          "again": "",
+          "before": "",
+          "wk": 5
+        }
+      ],
+      "reviewers": [
+        {
+          "role": "Product manager",
+          "name": "Mira",
+          "last": "Discovery brief",
+          "wk": 4
+        },
+        {
+          "role": "Team lead who owns a workflow",
+          "name": "Tomas",
+          "last": "Intake assistant",
+          "wk": 6
+        },
+        {
+          "role": "Security person",
+          "name": "Ravi",
+          "last": "Intake assistant",
+          "wk": 6
+        }
+      ],
+      "convos": [
+        [
+          "Lena",
+          "Product manager",
+          2,
+          0,
+          "Customers buy the outcome, not the model."
+        ],
+        [
+          "Marco",
+          "Customer success or services lead",
+          3,
+          0,
+          "A workflow needs an owner before it needs a demo."
+        ],
+        [
+          "Nadia",
+          "A coach I know",
+          4,
+          0,
+          "Ask who is affected before you ask what it should do."
+        ],
+        [
+          "Felix",
+          "Engineer who deploys software",
+          5,
+          1,
+          "Deploy in a small team first, then widen."
+        ],
+        [
+          "Greta",
+          "Someone in the role or next to it",
+          6,
+          0,
+          "Measure the work that stops, not only the work that starts."
+        ],
+        [
+          "Julia",
+          "Product manager",
+          7,
+          1,
+          "Write the field memo for the person who decides, not for the team."
+        ]
+      ],
+      "outcomes": [
+        {
+          "text": "Get one AI workflow used weekly without hiring",
+          "who": "Mira",
+          "imp": "5",
+          "sat": "2"
+        },
+        {
+          "text": "Know what a deployment costs in time and tokens before we promise it",
+          "who": "Julia",
+          "imp": "4",
+          "sat": "1"
+        },
+        {
+          "text": "Keep the rollout from becoming a training course",
+          "who": "Tomas",
+          "imp": "4",
+          "sat": "3"
+        }
+      ],
+      "li": [
+        {
+          "wk": 2,
+          "post": "What a discovery brief has to answer before anyone builds",
+          "lang": "EN",
+          "imp": "380",
+          "target": "",
+          "convos": "1"
+        },
+        {
+          "wk": 5,
+          "post": "Ten evaluation cases before the first prompt",
+          "lang": "EN",
+          "imp": "520",
+          "target": "",
+          "convos": "2"
+        }
+      ],
+      "teams": [
+        {
+          "name": "Support team",
+          "who": "Ines",
+          "how": "Weekly intake review",
+          "stage": "Talking",
+          "part": "1",
+          "agreed": "",
+          "owner": "",
+          "handover": "",
+          "gone": "",
+          "closed": "",
+          "run30": ""
+        }
+      ],
+      "wo": [
+        {
+          "what": "Ines ran the intake review without me",
+          "kind": "Someone using it without me",
+          "who": "Ines",
+          "wk": 6,
+          "link": ""
+        }
+      ],
+      "certs": [
+        {
+          "name": "Sample cloud AI certificate",
+          "status": "Studying",
+          "exam": "2026-11-08",
+          "passed": "",
+          "link": "",
+          "comp": "C2",
+          "show": "Yes"
+        },
+        {
+          "name": "Sample data literacy certificate",
+          "status": "Passed",
+          "exam": "2026-10-20",
+          "passed": "2026-10-20",
+          "link": "",
+          "comp": "C3",
+          "show": "Yes"
+        }
+      ],
+      "piece": {
+        "what": "The discovery brief",
+        "judge": "Mira",
+        "pass": "It names the decision, the owner and the first workflow on one page",
+        "plain": "It says what to build first and why."
+      },
+      "scans": [
+        {
+          "A": 3,
+          "D": 4,
+          "K": 2,
+          "B": 1,
+          "R": 2
+        },
+        {
+          "A": 4,
+          "D": 4,
+          "K": 3,
+          "B": 2,
+          "R": 2
+        }
+      ]
+    },
+    "coaches": [
+      {
+        "id": "demo:sofia",
+        "on": true,
+        "name": "Sofia",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 6,
+        "stuck": "",
+        "start": "Product manager for eight years, then a coach who ran discovery with customer teams. No deployments yet.",
+        "notes": {
+          "1": "Get access in week 1, even if it is read-only. Ask who owns the data before you open it.",
+          "2": "Write the requirements with the evaluation cases before you build the first workflow.",
+          "3": "Write the field memo for the person who decides. Someone will ask about the cost."
+        },
+        "asks": [
+          {
+            "id": "demo:sofia-a1",
+            "kind": "review",
+            "text": "Read my discovery brief as a customer would",
+            "to": "",
+            "w": "",
+            "at": 1797260400000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:mateo",
+            "a": "demo:mateo-a1",
+            "at": 1793113200000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fsofia-1",
+            "t": "thread",
+            "sp": "w0",
+            "ti": "Week 0 in two evenings",
+            "tx": "I split setup into two evenings: the accounts first, then one real team's documents. One small change on Thursday made week 1 feel easy.",
+            "to": "",
+            "at": 1790694000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-2",
+            "t": "reply",
+            "sp": "w8",
+            "ti": "",
+            "tx": "Writing the ten evaluation cases before the first prompt taught me the most.",
+            "to": "demo:ana|Fana-2",
+            "at": 1795791600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-3",
+            "t": "thread",
+            "sp": "w12",
+            "ti": "The piece I put forward in week 12",
+            "tx": "The discovery brief. Two teams use it every sprint without me. That was the result, not the slides.",
+            "to": "",
+            "at": 1798038000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-4",
+            "t": "reply",
+            "sp": "w13",
+            "ti": "",
+            "tx": "Permissions. The workflow sees what the user sees, so a test account hides half the problems.",
+            "to": "demo:mateo|Fmateo-4",
+            "at": 1799334000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-5",
+            "t": "thread",
+            "sp": "w24",
+            "ti": "Part 2 close-out: the handover",
+            "tx": "The team owns the workflow now. I wrote the handover note with them, and they changed half of it. That is a good sign.",
+            "to": "",
+            "at": 1805900400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-6",
+            "t": "reply",
+            "sp": "w30",
+            "ti": "",
+            "tx": "A monthly slot where they present, not me. They like being seen.",
+            "to": "demo:ana|Fana-5",
+            "at": 1810220400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-7",
+            "t": "thread",
+            "sp": "w36",
+            "ti": "Defending the case to the panel",
+            "tx": "A hiring panel asked what I would stop funding. I could answer only because of what you did in Part 1.",
+            "to": "",
+            "at": 1813762800000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fsofia-8",
+            "t": "reply",
+            "sp": "wins",
+            "ti": "",
+            "tx": "Congratulations. See you at the 30-day check-in.",
+            "to": "demo:ana|Fana-7",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fsofia-j",
+            "t": "thread",
+            "sp": "journal",
+            "ti": "Week 3: I miss being the one who knows",
+            "tx": "Today a developer explained a deployment to me, slowly. I felt like a beginner again. The plan said this would happen, and it still stung.",
+            "to": "",
+            "at": 1792681200000,
+            "ed": 0,
+            "ans": false,
+            "pw": "1:3"
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      },
+      {
+        "id": "demo:mateo",
+        "on": true,
+        "name": "Mateo",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 4,
+        "users": 3,
+        "revs": 4,
+        "stuck": "",
+        "start": "Customer success lead for six years. I had run rollouts but never built a workflow.",
+        "notes": {
+          "1": "Get one real user to run the workflow in week 4, even if it is rough. Their first question is your next week.",
+          "2": "Learn the token costs before you promise a team anything.",
+          "3": "Draw the data flow before the panel. Someone will ask."
+        },
+        "asks": [
+          {
+            "id": "demo:mateo-a1",
+            "kind": "run",
+            "text": "Run my intake workflow on your own queue for 20 minutes",
+            "to": "",
+            "w": "",
+            "at": 1793026800000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:sofia",
+            "a": "demo:sofia-a1",
+            "at": 1797346800000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fmateo-1",
+            "t": "reply",
+            "sp": "w0",
+            "ti": "",
+            "tx": "Same split here. Getting access took longer than the setup.",
+            "to": "demo:sofia|Fsofia-1",
+            "at": 1790780400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-2",
+            "t": "thread",
+            "sp": "w4",
+            "ti": "Discovery brief: who read it first?",
+            "tx": "My first user was a support lead who used the brief to plan her sprint. Her first question showed me I had missed a decision owner.",
+            "to": "",
+            "at": 1793286000000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fmateo-3",
+            "t": "reply",
+            "sp": "w12",
+            "ti": "",
+            "tx": "I chose the intake workflow for the same reason: someone used it while I was on leave.",
+            "to": "demo:sofia|Fsofia-3",
+            "at": 1798038000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-4",
+            "t": "thread",
+            "sp": "w13",
+            "ti": "Access: what surprised you?",
+            "tx": "Read access was easy to get. Write access to the customer's data took three meetings and a signed agreement, so I now ask for it in week 1.",
+            "to": "",
+            "at": 1799247600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-5",
+            "t": "reply",
+            "sp": "w18",
+            "ti": "",
+            "tx": "The written agreement made my manager comfortable too.",
+            "to": "demo:ana|Fana-3",
+            "at": 1802358000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-6",
+            "t": "thread",
+            "sp": "w25",
+            "ti": "Part 3: the first field memo",
+            "tx": "I wrote it for the person who decides, not for the team. Two leaders argued with it, and the decision came out better.",
+            "to": "",
+            "at": 1807110000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-7",
+            "t": "reply",
+            "sp": "w36",
+            "ti": "",
+            "tx": "The security reviewer asked about the data flow twice. Draw it before the panel.",
+            "to": "demo:sofia|Fsofia-7",
+            "at": 1813849200000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-8",
+            "t": "thread",
+            "sp": "w39",
+            "ti": "Closing week: what I kept doing",
+            "tx": "The weekly recall habit and the Friday review. I dropped almost everything else, and that is fine.",
+            "to": "",
+            "at": 1814367600000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fmateo-9",
+            "t": "reply",
+            "sp": "wins",
+            "ti": "",
+            "tx": "Well done. Thanks for all the reviews.",
+            "to": "demo:ana|Fana-7",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part"
+        ]
+      },
+      {
+        "id": "demo:ana",
+        "on": true,
+        "name": "Ana",
+        "week": 13,
+        "part": 3,
+        "fin": 3,
+        "pause": "",
+        "at": "2027-07-02",
+        "since": "2026-10-05",
+        "ws": "2027-06-28",
+        "pzOn": "",
+        "ship": 5,
+        "users": 4,
+        "revs": 5,
+        "stuck": "",
+        "start": "Delivery lead. I had used AI tools in support but never deployed one for a team.",
+        "notes": {
+          "1": "Fix one wrong answer and measure again. Do not fix five at once.",
+          "2": "Let the team change your handover note. If they do, they own it.",
+          "3": "Champions need a stage. Give them the demo slot."
+        },
+        "asks": [
+          {
+            "id": "demo:ana-a1",
+            "kind": "review",
+            "text": "Read my evaluation cases as a skeptic would",
+            "to": "",
+            "w": "",
+            "at": 1795100400000,
+            "by": "",
+            "done": true
+          }
+        ],
+        "claims": [
+          {
+            "o": "demo:mateo",
+            "a": "demo:mateo-a1",
+            "at": 1800543600000,
+            "d": true
+          }
+        ],
+        "posts": [
+          {
+            "id": "Fana-1",
+            "t": "reply",
+            "sp": "w4",
+            "ti": "",
+            "tx": "Mine was a customer success manager. She found the same kind of gap. Real users find it in minutes.",
+            "to": "demo:mateo|Fmateo-2",
+            "at": 1793372400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-2",
+            "t": "thread",
+            "sp": "w8",
+            "ti": "Evaluation cases: my top wrong answer",
+            "tx": "My workflow quoted a policy that had been replaced. I fixed the source list and added a date check. Correct answers went from 60% to 85%.",
+            "to": "",
+            "at": 1795705200000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-3",
+            "t": "thread",
+            "sp": "w18",
+            "ti": "First team that invited me in.",
+            "tx": "A support team asked for help after they saw my discovery brief. We agreed a one-page working agreement first.",
+            "to": "",
+            "at": 1802271600000,
+            "ed": 0,
+            "ans": true
+          },
+          {
+            "id": "Fana-4",
+            "t": "reply",
+            "sp": "w25",
+            "ti": "",
+            "tx": "The same. My first version was for the team, and it was the wrong reader.",
+            "to": "demo:mateo|Fmateo-6",
+            "at": 1807196400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-5",
+            "t": "thread",
+            "sp": "w30",
+            "ti": "Champions who stop volunteering",
+            "tx": "Two of my champions stopped when their own launch got busy. What kept yours going?",
+            "to": "",
+            "at": 1810134000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-6",
+            "t": "reply",
+            "sp": "w39",
+            "ti": "",
+            "tx": "I kept the conversations. One a month is enough now.",
+            "to": "demo:mateo|Fmateo-8",
+            "at": 1814454000000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-7",
+            "t": "thread",
+            "sp": "wins",
+            "ti": "Forty weeks done",
+            "tx": "Three parts, two teams still running what we built, and a role that did not exist when I started.",
+            "to": "",
+            "at": 1814540400000,
+            "ed": 0,
+            "ans": false
+          },
+          {
+            "id": "Fana-j",
+            "t": "thread",
+            "sp": "journal",
+            "ti": "Halfway through Part 2",
+            "tx": "A team asked for me by name this week. Not for a meeting, for the workflow I deployed. I wrote it down for the hard weeks.",
+            "to": "",
+            "at": 1803481200000,
+            "ed": 0,
+            "ans": false,
+            "pw": "2:7"
+          }
+        ],
+        "stamps": [
+          "tick",
+          "core",
+          "fullweek",
+          "ship",
+          "user",
+          "revs",
+          "talks",
+          "helped",
+          "journal",
+          "recall",
+          "quests",
+          "showup",
+          "part",
+          "cert"
+        ]
+      }
+    ]
+  },
+  "certIds": [
+    "CTX-11",
+    "CTX-13",
+    "CTX-14",
+    "CTX-15",
+    "FND-13",
+    "FND-14"
+  ],
+  "loopText": {
+    "practice": "One build on real material, now mostly on your own workflow. It includes a ten-minute block with no agent.",
+    "consume": "One item, or one part of a long one. While the field work is the main focus, it is about the field work. It ends with a short summary from memory."
+  }
+}

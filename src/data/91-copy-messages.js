@@ -1,0 +1,23 @@
+/* ================= messages to copy =================
+   v139: every message a coach can copy, in one place. Field shows the first-user and reviewer messages (v135, v137),
+   Today the message to a partner after a break (v136) and the ask for a Part 3 team (v137), and the cohort the
+   invitation to bring one person (v136). Each row: id, where it shows (user, rev, back, p3, coh), label, message,
+   and for Field messages a short, a Spanish and a Portuguese version (MSG_VARIANTS names them).
+   A specific small ask gets more answers than "please review"; first users who hear from you on day 3 and day 14
+   come back more often. */
+const COPY_MSGS=[
+ ["u3","user","Day 3, to a first user","Hi [name], thanks for trying [what I built] on your own work. One quick question: what was the first thing that got in your way? A one-line answer is perfect.",
+  {short:"Thanks for trying [what I built]. What got in your way first? One line is perfect.",es:"Hola [nombre], gracias por probar [lo que construí] con tu propio trabajo. Una pregunta rápida: ¿qué fue lo primero que te trabó? Con una línea alcanza.",pt:"Oi [nome], obrigado por testar [o que eu construí] no seu próprio trabalho. Uma pergunta rápida: qual foi a primeira coisa que atrapalhou? Uma linha basta."}],
+ ["u14","user","Day 14, to a first user","Hi [name], two weeks ago you ran [what I built]. Have you used it again since? If not, what would have to change for it to be worth opening again? Either answer helps me.",
+  {short:"Did you use [what I built] again? If not, what would make it worth opening?",es:"Hola [nombre], hace dos semanas usaste [lo que construí]. ¿Lo volviste a usar? Si no, ¿qué tendría que cambiar para que valga la pena abrirlo de nuevo? Cualquier respuesta me ayuda.",pt:"Oi [nome], há duas semanas você usou [o que eu construí]. Usou de novo desde então? Se não, o que teria que mudar para valer a pena abrir de novo? Qualquer resposta me ajuda."}],
+ ["u5","user","Five minutes, watching a first user","Hi [name], can I watch you use [what I built] for five minutes on a call this week? You do your real task, I keep quiet and take notes. That is all.",
+  {short:"Can I watch you use [what I built] for five minutes on a call? I just take notes.",es:"Hola [nombre], ¿puedo verte usar [lo que construí] durante cinco minutos en una llamada esta semana? Hacés tu tarea real, yo me quedo callado y tomo notas. Nada más.",pt:"Oi [nome], posso ver você usar [o que eu construí] por cinco minutos numa chamada esta semana? Você faz sua tarefa real, eu fico quieto e tomo notas. Só isso."}],
+ ["ut","user","Thank you, to a first user (closing week)","Hi [name], thank you for using [what I built] and telling me what got in the way. Because of you, [what changed]. I wanted you to know.",
+  {short:"Thank you. Because you used [what I built], [what changed].",es:"Hola [nombre], gracias por usar [lo que construí] y contarme qué te trabó. Gracias a vos, [qué cambió]. Quería que lo supieras.",pt:"Oi [nome], obrigado por usar [o que eu construí] e me contar o que atrapalhou. Graças a você, [o que mudou]. Queria que você soubesse."}],
+ ["r20","rev","A reviewer ask: 20 minutes, three questions","Hi [name], could you give me 20 minutes this week to look at one thing I built? I have three questions: [1] [2] [3]. An honest answer to the first one is the most useful part.",
+  {short:"20 minutes this week for one review? Three questions: [1] [2] [3].",es:"Hola [nombre], ¿me darías 20 minutos esta semana para mirar algo que construí? Tengo tres preguntas: [1] [2] [3]. Una respuesta honesta a la primera es lo más útil.",pt:"Oi [nome], você me daria 20 minutos esta semana para olhar uma coisa que eu construí? Tenho três perguntas: [1] [2] [3]. Uma resposta honesta à primeira é o mais útil."}],
+ ["rt","rev","Thank you, to a reviewer (closing week)","Hi [name], thank you for your reviews. Here is what changed because of them: [one or two concrete changes]. It made the work better, and I learned how to ask.",
+  {short:"Thank you for the reviews. Because of them, [what changed].",es:"Hola [nombre], gracias por tus revisiones. Esto cambió gracias a ellas: [uno o dos cambios concretos]. Mejoraron el trabajo, y aprendí a pedir.",pt:"Oi [nome], obrigado pelas suas revisões. Isto mudou por causa delas: [uma ou duas mudanças concretas]. Melhoraram o trabalho, e eu aprendi a pedir."}],
+ ["b1","back","A message to a friend","Hi [name], I am back on my plan after a break. Could we talk for 15 minutes this week? I want to pick one small next step and say it out loud."],
+];
+const MSG_VARIANTS=[["short","Short"],["es","Español"],["pt","Português"]];

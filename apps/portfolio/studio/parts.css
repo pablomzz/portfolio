@@ -1,0 +1,25 @@
+/* The parts that every project can use, taken from the survival kit's home. A project says in its file which of its elements is which part.
+   --st-deep is the project's colour, dark enough for white text on it and for small text on its paper (4.5:1). */
+:root{--st-line:color-mix(in oklab,var(--st-ink) 14%,transparent);--st-soft:color-mix(in oklab,var(--st-ink) 74%,var(--st-paper));--st-serif:Fraunces,Georgia,"Times New Roman",serif}
+/* The label above a title: small, wide letters. */
+.st-label{font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--st-soft)!important}
+/* The quiet sentence under a title. */
+.st-quiet{font-family:var(--st-serif)!important;font-style:italic!important;font-weight:400!important;font-size:max(17px,1.05em)!important;line-height:1.5!important;color:var(--st-soft)!important}
+/* The name of a thing in a list, a card or a step. */
+.st-name{font-family:var(--st-serif)!important;font-weight:400!important;letter-spacing:-.01em!important}
+/* A row of views: one soft pill, and the current one is filled. */
+.st-nav{border:1px solid var(--st-line)!important;border-radius:999px!important;background:color-mix(in oklab,var(--st-paper) 72%,transparent)!important}
+.st-tab{border-radius:999px!important}
+.st-now{border-radius:999px!important;background:var(--st-deep)!important;color:var(--st-on,#fff)!important}
+/* The main action and the quiet one. One main action on a screen. */
+.st-main{border-radius:999px!important;background:var(--st-deep)!important;color:var(--st-on,#fff)!important;border-color:transparent!important;box-shadow:none!important}
+.st-second{border-radius:999px!important}
+/* A card: paper, a hair of a line, round corners. It lifts a little when it can be pressed. */
+.st-card{border:1px solid var(--st-line)!important;border-radius:16px!important;background:color-mix(in oklab,var(--st-paper) 86%,var(--st-lift,#fff))!important;box-shadow:none!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.st-press{transition:transform .25s,border-color .25s}.st-press:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--st-deep) 45%,transparent)!important}}
+/* The numbered rows of the home: 01, a name, a hair of a line. */
+.st-rows{counter-reset:st}
+.st-row{counter-increment:st;border-top:1px solid var(--st-line)!important}
+.st-row::before{content:counter(st,decimal-leading-zero);font:500 12px/1 var(--st-num,inherit);letter-spacing:.14em;color:var(--st-soft)}
+/* One quiet place at the end of a page. */
+.st-close{font-family:var(--st-serif)!important;font-style:italic!important;color:var(--st-soft)!important}

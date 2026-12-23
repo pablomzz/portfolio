@@ -1,0 +1,14 @@
+# Code owners (spec S-05.3).
+# This file names who to ask. It blocks nothing by itself. With one owner, "Require review from Code Owners" would
+# lock every merge, because GitHub does not let the author approve their own pull request. Require green checks instead.
+
+* @pablomzz
+
+# The gates. These paths keep full human review (S-05.3). ops/risk.json has the paths that count as critical, and tools/risk.js reads them.
+/.claude/ @pablomzz
+/tools/hook-*.js @pablomzz
+/tools/check-*.js @pablomzz
+/CLAUDE.md @pablomzz
+/REVIEW.md @pablomzz
+/release.sh @pablomzz
+/.github/ @pablomzz
