@@ -11,7 +11,7 @@
 5. Run the suites that cover your change: `ONLY="name1 name2" NOGUARD=1 npm test`. Before a release, run all of them with `npm test`.
 6. Open a pull request. CI runs lint, the checks, the build and a smoke set of browser suites.
 7. Every pull request gets a review: comment `@claude review` on the pull request when it is opened. Claude reviews the diff against `REVIEW.md` and answers on the pull request. The author acts on the findings. The workflow `.github/workflows/claude-review.yml` answers the comment, and it needs the `CLAUDE_CODE_OAUTH_TOKEN` secret.
-8. Release from `main` with `./release.sh` (see the README).
+8. Release from `main` with `./release.sh` (see `apps/kit/README.md`).
 
 ## Bug fixes start from a failing test
 
@@ -48,4 +48,4 @@ These rules are for the kit. The Job Funnel in `apps/job-funnel/` is about a job
 
 ## Code rules
 
-See "Rules for the app code" in the README. In short: `apps/kit/src/app` files share one scope in name order, the page source is not reformatted, and new views use the `html` tagged template.
+See "Rules for the app code" in `apps/kit/README.md`. In short: `apps/kit/src/app` files share one scope in name order, the page source is not reformatted, and new views use the `html` tagged template.

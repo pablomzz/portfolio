@@ -1,7 +1,11 @@
 # Version log
 
-## Not published yet (2026-12-23 Córdoba)
-- The move to this repository changed some texts of the kit so that they fit any reader: three library notes, two coaches of the board, one line of the stakeholders and the introduction of Change. The ids, links and minutes are the same. The live page keeps v243 until the owner approves a release.
+## v243, text correction (2026-12-23 Córdoba)
+- Sync: six texts were changed in the live page of v243, and nothing else. Published at the canonical URL as `index.html` (SHA-256 `7fa9bffe…`), and read back with the same hash.
+- Change: one library note, two coaches of the board, one line of the stakeholders and the introduction of Change fit any reader now. The ids, links and minutes are the same.
+- Not published: the newer look of `apps/kit/`, from the UX pass of 23 December. The source has it, and the live page does not, until the owner approves it.
+- The owner approved this publish in the project chat on 23 December: "Update both pages".
+- Rollback copy: the page before it was saved. The database did not change.
 
 ## v243 (2026-12-22 Córdoba)
 - Sync: `apps/kit/` build of this branch; published at the canonical URL (https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto) as one file, `index.html` (SHA-256 `d6705f35…`). The 34 files in `jobs/` are gone from the page.

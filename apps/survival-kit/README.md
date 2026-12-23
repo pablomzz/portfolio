@@ -2,7 +2,7 @@
 
 A community guide to getting ready for emergencies in Córdoba, Argentina. Its own name is *Guía Comunitaria de Preparación*. Its source is in Spanish and uses inclusive language, as the owner asked. The portfolio also has it in English, as *Community Guide to Preparedness*. The live page is a claude.ai artifact: https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk
 
-**The live page is older than this source.** It was last read on 23 December 2026, before the safety repairs of that day, so use the texts in this folder until the owner publishes them. `cases.json` lists the repaired texts, each with its source.
+The live page has had the safety repairs of 23 December 2026 since that day. `cases.json` lists the repaired texts, each with its source.
 
 ## What is here
 

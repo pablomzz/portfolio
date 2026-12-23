@@ -141,7 +141,7 @@ Two rows of the table in `docs/project/README.md`, shortened:
 | Live page | the artifact at https://claude.ai/artifact/... | none | generator tag, read by url |
 ```
 
-The live page is the one record outside git. The release steps in `README.md` read it by url and compare its generator tag with the build.
+The live page is the one record outside git. The release steps in `apps/kit/README.md` read it by url and compare its generator tag with the build.
 
 ### Governance
 
@@ -217,7 +217,7 @@ Article: "write a skill for institutional knowledge that must be applied consist
 
 ### What changes
 
-Before, the rules for copy, secrets and releases were spread across `README.md`, `CONTRIBUTING.md` and `REVIEW.md`. A session applied them only if it read the right file. Now each rule set is a skill: a folder with a SKILL.md file whose header says when it applies. Claude loads it when the task matches, and the spec in Stage 2 names each skill with its version.
+Before, the rules for copy, secrets and releases were spread across `apps/kit/README.md`, `CONTRIBUTING.md` and `REVIEW.md`. A session applied them only if it read the right file. Now each rule set is a skill: a folder with a SKILL.md file whose header says when it applies. Claude loads it when the task matches, and the spec in Stage 2 names each skill with its version.
 
 ### Getting started
 
@@ -255,7 +255,7 @@ The other two are `.claude/skills/security/SKILL.md` and `.claude/skills/release
 
 A skill is an advisory control: it makes Claude likely to apply the rule, and nothing forces it. Here each skill names a check or a hook that does force it. Plain English has `tools/check-copy.js`. Security has `tools/hook-secrets.js` and `tools/check-secrets.js`. Releases have `tools/hook-gate.js`. Skill changes are reviewed like code, and the owner signs them off.
 
-There are two gaps. Brand and UX rules are still prose in `README.md`, and the trigger test in step 5 is done by hand.
+There are two gaps. Brand and UX rules are still prose in `apps/kit/README.md`, and the trigger test in step 5 is done by hand.
 
 ### How to measure it
 

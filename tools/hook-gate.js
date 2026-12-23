@@ -109,7 +109,7 @@ const action = typeof input.action === "string" ? input.action.trim().toLowerCas
 const isPublish = action !== "read" && action !== "list";
 const url = input.url === undefined || input.url === null ? "" : typeof input.url === "string" ? input.url : JSON.stringify(input.url);
 if (isArtifact && isPublish && url.toLowerCase().includes(liveId)) {
-  askOwner("This publishes to the live artifact. The owner approves each publish, including a rollback (README, Release steps).");
+  askOwner("This publishes to the live artifact. The owner approves each publish, including a rollback (apps/kit/README.md, Release steps).");
 }
 // tools/hook-after.js compares the guarded files after the command with this copy. A command that the owner may still
 // refuse is saved too, because the hook cannot know the answer.

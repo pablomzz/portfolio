@@ -1,0 +1,48 @@
+# Reinvention Kit
+
+A coaching plan for agile coaches who are moving into AI-related work. It is published as one self-contained HTML page: [open the kit](https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto).
+
+The kit is for coaches who work alone (since v216). It has five cards: AI enablement, Atlassian and Rovo, Forward Deployed Consultant, AI Safety, and non-technical AI enablement.
+
+## Two builds of one source
+
+The source is in `apps/kit/src/`.
+
+- **The public page:** `node apps/kit/build.js <new folder>` makes it, with a shorter menu, the first 90 days and its own look. `npm run test:kit` opens it in a browser.
+- **The full page:** `node build.js <file>`, from the root. The browser suites in `tests/` use this one.
+
+`docs/building.md` has the tools, the checks and the hooks. `CLAUDE.md` in this folder has what must hold.
+
+## Rules for the app code
+
+- `apps/kit/src/app` files share one scope. A file may use only names from files before it in name order. To reach a later file, use `SHELL` (`setTab`, `renderAll`, `renderTab`) or a hook list. `npm run check:scope` enforces this.
+- The page source is compact on purpose and is not reformatted. Its bytes go into the published page, so a format pass would change every release diff. `.editorconfig` keeps editors from trimming it.
+- `npm run lint:src` lints `apps/kit/src/` as the build joins it (`tools/lint-src.js`, sharing `tools/assemble.js` with `build.js`), and maps each finding back to its own file and line. Errors and warnings both fail (`--max-warnings 0` since v221). `npm run lint:tools` lints the build, tools and tests.
+- Interface text is plain English: short sentences, no contractions, no idioms. New text is written as `$t("…")`; numbers go through `$f` and `$p`.
+- Build new views with the `html` tagged template (it escapes every value).
+
+## Release steps
+
+0. Dry run: `./release.sh --dry-run <n> <yymmdd> "<line>"` builds HEAD in a throwaway worktree, prints the generator tag, and changes nothing here. The `release` skill and agent follow these steps.
+1. Edit `apps/kit/src/`.
+2. `./release.sh <n> <yymmdd> "<Version history line>"`, then `./release.sh --wait <n>` until `DONE`.
+3. Read every failure. The guard may fail on views you changed on purpose.
+4. Commit the version, push its branch, and wait for the checks. `node tools/release-ready.js` must print `ready`: nothing changed after the commit, and each of its checks is green. Then back up the live page: read the artifact by its url and keep the saved file as the previous version's page (for example `live-v<n-1>.html` in the scratchpad). Then publish `index.html` of `node apps/kit/build.js <new folder>` with `url` and `file_path` (`out<n>.html` is only for the suites and the guard), then `./release.sh --after <n>`.
+5. Run `npm run measures -- --since <last release date>` and paste the summary into the loop entry.
+6. `tools/pack-source.sh <file>`, restore it into an empty folder, rebuild there, and compare the page with `out<n>.html` before you upload the bundle. Only the list of document names may differ, because the bundle has no `docs/`.
+
+### Rollback
+
+If a published page is wrong:
+
+1. Publish the backup (`live-v<n-1>.html`) to the same url with `file_path`, as in step 4.
+2. Read the url and check that the generator tag is the previous version's (for example `Reinvention Kit 261023.228`).
+3. Record the rollback in `docs/project/version-log.md` and the loop entry. The guard baseline recorded for `<n>` no longer matches the live page, so re-record it after the next publish.
+
+The rollback is rehearsed by rebuilding the previous version from its commit and checking that its page body matches the saved live page. The file headers differ, because the host adds a wrapper when a page is read.
+
+The longer builder guide is in the owner's private Claude project.
+
+## Versioning
+
+Each publish is `<yymmdd>.<n>`: the date in Córdoba and a number that goes up by one. `package.json` carries `0.<n>.0` for tools that expect semver. The Version history (`apps/kit/src/data/87-releases.js`) is the changelog.

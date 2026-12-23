@@ -29,7 +29,7 @@ Before, the owner read every line of every pull request. Now Claude runs the sam
 ### What it looks like here
 
 - `REVIEW.md` follows the article's shape, with the sections `## Passes`, `## What Important means here`, `## Cap the nits` and `## Do not report`. It keeps its own Blocking and Check first lists before them.
-- The passes follow the article. The first is "Bugs: logic errors, broken edge cases, subtle regressions". Security is "injection risks, authentication gaps, personal data in logs". Compliance checks the intent, the spec in `docs/spec/`, the plan and the design principles in `README.md`.
+- The passes follow the article. The first is "Bugs: logic errors, broken edge cases, subtle regressions". Security is "injection risks, authentication gaps, personal data in logs". Compliance checks the intent, the spec in `docs/spec/`, the plan and the rules for the app code in `apps/kit/README.md`.
 - What Important means: "A finding is Important when it would break behaviour, leak data or breach a policy. Style and naming are nits."
 - The nit cap: "Report at most five nits per review, and summarize the rest as a count." Each review ends with one line a script can read: `Findings: important=<n> nit=<n> (nits shown: <n>)`.
 - Do not report: build outputs, generated paths such as the hook log folder, and anything CI already enforces. A failing CI check is reported once, under Blocking.
@@ -86,7 +86,7 @@ Before, the release rule was a line in a document, and the agent had to remember
   const action = typeof input.action === "string" ? input.action.trim().toLowerCase() : "";
   const isPublish = action !== "read" && action !== "list";
   if (isArtifact && isPublish && url.toLowerCase().includes(liveId)) {
-    askOwner("This publishes to the live artifact. The owner approves each publish, including a rollback (README, Release steps).");
+    askOwner("This publishes to the live artifact. The owner approves each publish, including a rollback (apps/kit/README.md, Release steps).");
   }
   ```
 
@@ -135,7 +135,7 @@ Before, a failed build waited for the owner to read the log. A release and a rol
 3. Prepare a release with the `release` agent, or by hand: `./release.sh --dry-run <n> <yymmdd> "<line>"`. It builds HEAD in a throwaway worktree and changes nothing.
 4. Rehearse the rollback: `tools/rehearse-rollback.sh <previous release commit> <previous tag>`. It must print `rehearsal ok`. The weekly scan rehearses it too.
 5. The owner starts the release: `./release.sh <n> <yymmdd> "<line>"`. The hook asks first.
-6. Follow the release steps in `README.md`: back up the live page, publish with `url` and `file_path` only, and read the generator tag back.
+6. Follow the release steps in `apps/kit/README.md`: back up the live page, publish with `url` and `file_path` only, and read the generator tag back.
 7. If the page is wrong, roll back: publish the backup to the same url, and read the tag again.
 
 ### What it looks like here

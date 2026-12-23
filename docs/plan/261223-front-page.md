@@ -12,9 +12,9 @@ Prompt: none
 ## Files to change, in order
 1. `apps/kit/README.md`, `docs/building.md`: the manual, in two parts.
 2. `README.md`: the front page.
-3. `CLAUDE.md`, `CONTRIBUTING.md`, `REVIEW.md`, `apps/README.md`, `.claude/**`, `docs/playbook/*`, `docs/project/local-run.md`, `ops/risk.json`: where the manual is now.
+3. `CLAUDE.md`, `CONTRIBUTING.md`, `REVIEW.md`, `apps/README.md`, `.claude/**`, `docs/playbook/*`, `docs/project/README.md`, `ops/risk.json`, `tools/hook-gate.js` (the words of its question): where the manual is now.
 4. `tools/scores.js`, `tools/pack-source.sh`: the kit has its own README, and the bundle keeps the manual.
-5. `apps/survival-kit/README.md`, `apps/survival-kit/live.json`, `docs/project/version-log.md`, `docs/sdlc/**`: the public pages have had the corrected texts since 23 December.
+5. `apps/survival-kit/README.md`, `apps/survival-kit/live.json`, `docs/project/version-log.md`: the public pages have had the corrected texts since 23 December.
 
 ## Risk and the test that covers it
 - Risk: a file or a session looks for a step in the old place. Test: a script reads each relative link in every Markdown file, and `npm run check:playbook` and `npm run check:config` read the names of files.

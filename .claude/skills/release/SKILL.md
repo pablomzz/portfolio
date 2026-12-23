@@ -5,7 +5,7 @@ description: Use when making a version of the kit, publishing it to the artifact
 
 # Release and publish
 
-These steps come from `README.md` ("Release steps" and "Rollback") and `CLAUDE.md` (the publish, dummy build and baseline rules). Where they differ, the newest commit in `docs/project/` is the record. Do each step in order. Do not start the next step until its check passes.
+These steps come from `apps/kit/README.md` ("Release steps" and "Rollback") and `CLAUDE.md` (the publish, dummy build and baseline rules). Where they differ, the newest commit in `docs/project/` is the record. Do each step in order. Do not start the next step until its check passes.
 
 The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below, `<n>` is the new version number and `<n-1>` the live one.
 
@@ -23,7 +23,7 @@ The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below,
    Check: it prints `ready`, and the saved file holds the generator tag of `<n-1>`.
 6. **Rehearse the rollback.** Run `tools/rehearse-rollback.sh <commit of n-1> <tag of n-1>`.
    Check: it prints `rehearsal ok`.
-7. **Publish.** Publish `out<n>.html` to the artifact with `url` and `file_path` only. Never pass `capabilities`, unless the full declaration is restated.
+7. **Publish.** Build the public page with `node apps/kit/build.js <new folder>`, and publish its `index.html` to the artifact with `url` and `file_path` only. `out<n>.html` is for the suites and the guard. Never pass `capabilities`, unless the full declaration is restated.
    Check: the publish result names the same `url`.
 8. **Read it back.** Read the artifact by its `url`, and find the generator tag.
    Check: the tag is `Reinvention Kit <yymmdd>.<n>`. If it is not, roll back (below).

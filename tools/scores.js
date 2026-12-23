@@ -107,7 +107,7 @@ function score(root = here) {
   const f = facts(root);
   const rows = { repository: STAGES.map((s) => level(REPO[s], f)) };
   for (const p of f.json("apps/projects.json", [])) {
-    const project = { ...p, readme: p.id === "reinvention-kit" ? "README.md" : p.folder + "/README.md" };
+    const project = { ...p, readme: p.folder + "/README.md" };
     rows[p.id] = STAGES.map((s) => level(PROJECT[s], f, project));
   }
   return rows;
