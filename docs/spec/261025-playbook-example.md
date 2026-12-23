@@ -24,7 +24,7 @@
 - Walkthrough: `docs/playbook/walkthrough.md`, written last, with the commit of each stage.
 
 ## Policies applied
-Skills: plain-english@6c8f8b4, security@6c8f8b4, release@6c8f8b4
+Skills: plain-english@40db084, security@40db084, release@40db084
 Prompt: "Read the attached intent.md and the attached article, and produce a requirements and design spec for this repo. Apply the plain-english, security and release skills, and flag any concern a policy raises."
 
 - `plain-english`: the guide uses sentences of 25 words or fewer, no contractions and no idioms, like the rest of the docs.

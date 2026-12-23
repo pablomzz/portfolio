@@ -30,7 +30,7 @@
 - **Tests:** these suites check the old time wording and change with it: `tests/commitverify.js`, `tests/ui-shell-verify.js`, `tests/part-start-words-verify.js`, `tests/part-transitions-verify.js` and `tests/expfix-verify.js`. `tests/weekday-strip-verify.js` gets the cross-card check. The suite edits come first and fail on the old page. The gate asks the owner before each edit in `tests/`.
 
 ## Policies applied
-Skills: plain-english@6c8f8b4, security@6c8f8b4, release@6c8f8b4
+Skills: plain-english@40db084, security@40db084, release@40db084
 Prompt: "Read the accepted intent and the coach panel's joined findings, and write a requirements and design spec. Apply the plain-english, security and release skills, and flag any concern a policy raises."
 
 - `plain-english`: every new or changed line a coach reads has 25 words or fewer, no contractions and no idioms. `node tools/check-copy.js` must not grow its baseline. App text goes through `$t` and `$f`.
