@@ -28,7 +28,8 @@ function marks(list = {}) {
   const all = Object.keys(list);
   if (!all.length) return "";
   return `:is(${all.join(",")})::before{content:"";display:inline-block;flex:none;width:var(--st-mark,24px);height:var(--st-mark,24px);background:var(--st-deep);-webkit-mask:var(--st-d) center/contain no-repeat;mask:var(--st-d) center/contain no-repeat}\n` +
-    all.map((q) => `:is(${q})::before{--st-d:${drawings.url(list[q])}}`).join("\n");
+    all.map((q) => `:is(${q})::before{--st-d:${drawings.url(list[q])}}`).join("\n") +
+    `\n@media(forced-colors:active){:root:root :is(${all.join(",")})::before{forced-color-adjust:none;background:CanvasText!important}}`;   // high contrast takes a ground away, and a mark is one
 }
 
 function layer(id, colour) {

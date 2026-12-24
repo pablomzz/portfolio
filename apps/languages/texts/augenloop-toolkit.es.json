@@ -658,7 +658,6 @@
  "Pays back": "Se recupera",
  "conservative: ${13}. First month where value so far exceeds spend so far.": "conservador: ${13}. Primer mes en que el valor acumulado supera el gasto acumulado.",
  "The ask in one line:": "El pedido en una línea:",
- "invest ${14} over ${15} months to free up ${16}–${17}% of wo…#56fd7884": "invertir ${14} en ${15} meses para liberar ${16}–${17}% del tiempo de trabajo (unas ${18}–${19} h/semana) de las ${20} personas que esperamos que adopten; eso vale de ${21} a ${22} en tiempo recuperado, con un factor de realización del ${23}%.",
  "${24} of ${25} inputs are <b>assumptions</b> — this is a pla…#a17bf957": "${24} de ${25} datos son <b>supuestos</b>: esto es un plan para probar, no una promesa. Valor = tiempo liberado × costo total × realización; es capacidad, no efectivo, salvo que se reasigne. Ritmo del año 2 (esperado, sin nueva formación): ${26} netos / año.",
  "What moves the answer most": "Qué mueve más la respuesta",
  "Each bar shows expected net value if that one input is 30% lower or higher.": "Cada barra muestra el valor neto esperado si ese único dato es 30% más bajo o más alto.",
@@ -4488,5 +4487,6 @@
  "expected adopters (${0} licences)": "quienes se espera que adopten (${0} licencias)",
  "By ${0}, median time to first review is ≤ 10 hours…": "Para el ${0}, la mediana del tiempo hasta la primera revisión es ≤ 10 horas…",
  "By ${0}, median time to first review is ≤ 10 hours (from ~20…#51babe18": "Para el ${0}, la mediana del tiempo hasta la primera revisión es ≤ 10 horas (desde ~20 horas, ejemplo), y el porcentaje de pedidos de revisión respondidos en menos de 4 horas laborales es ≥ 80%.",
- "Add a date, e.g. 'By ${0}'.": "Sumá una fecha, p. ej., 'Para el ${0}'."
+ "Add a date, e.g. 'By ${0}'.": "Sumá una fecha, p. ej., 'Para el ${0}'.",
+ "invest ${14} over ${15} months to free up ${16}–${17}% of wo…#1ec6020f": "invertir ${14} en ${15} meses para liberar ${16}–${17}% del tiempo de trabajo (unas ${18}–${19} h/semana) de las ${20} personas que esperamos que adopten; eso vale de ${21} a ${22} en tiempo recuperado, con un factor de realización del ${23}%."
 }

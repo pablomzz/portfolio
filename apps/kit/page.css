@@ -46,3 +46,6 @@ button:not(.spine,.link-btn),.chip{min-width:24px;min-height:24px}
 @media (min-width:1240px){.shell.nav-off .sidenav .tab{position:relative}.shell.nav-off .sidenav .tab .lbl,.shell.nav-off .nav-col .lbl{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* the bold red is a ground for white words. As a word on the dark ground it is too weak */
 .set-pop .set-danger{color:var(--ds-danger)}
+/* on a tablet the name keeps its width, and the weeks have a row of their own below it */
+@media (min-width:601px) and (max-width:959px){.top .brand{flex:0 0 auto}.brand .tagline,.brand .status{display:none}}
+@media (min-width:601px) and (max-width:899px){.top .when{align-items:flex-start;text-align:left}.top-in{flex-wrap:wrap;row-gap:var(--s-50)}.top .top-tgs{order:1;margin-left:auto}.top .shelf-box{order:2;flex:1 0 100%;justify-content:space-between}}
