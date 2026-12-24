@@ -44,7 +44,7 @@ Version bump, Version history entry and visual baseline: none. The own pages of 
 
 ## How we will know
 - Leading measure (read during the change): the new checks are red before the repairs and hold after them.
-- Lagging measure (read after the change lands): Claude answers inside the Roleplay Academy on the live page.
+- Lagging measure (read after the change lands): Claude answers inside the Roleplay Academy on the live page. Read on 24 December 2026 at 15:41: yes. The owner started the first scene on a phone, and the game master answered.
 
 ## Status
 Accepted 261224 by owner

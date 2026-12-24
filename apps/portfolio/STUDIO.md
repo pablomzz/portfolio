@@ -35,7 +35,7 @@ These come from the home of the survival kit. A project uses the ones that help 
 | `close` | A quiet last sentence in serif italics | The end of a path |
 | `marks` | A small line drawing | One for each kind of thing, never only for decoration in a dense list |
 
-A text on the sky, on a hill or on `deep` needs a contrast of 4.5 to 1. When the look and a standard disagree, the standard wins.
+A text on the sky, on a hill or on `deep` needs a contrast of 4.5 to 1. When the look and a standard disagree, the standard wins. The golden light has four tenths of its strength in the dark, because a bright light behind a white text hides it. `apps/quality-smoke.js` reads the pixels behind each text.
 
 ## The front page
 
