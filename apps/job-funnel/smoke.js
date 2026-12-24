@@ -54,6 +54,11 @@ async function main() {
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelectorAll(".col.apply .card").length === 2);
     check("a role moves to the Apply list", (await cards("apply")) === 2);
+    for (const width of [640, 720, 820, 1000]) {
+      await page.setViewportSize({ width, height: 900 });
+      check(`at ${width} pixels the page is not wider than the screen`, await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    }
+    await page.setViewportSize({ width: 1400, height: 900 });
     for (const view of VIEWS) {
       await page.click(`.vsw [data-v="${view}"]`);
       const frame = await page.waitForSelector(`iframe[src^="${view}.html"]`, { state: "visible" }).then((el) => el.contentFrame());

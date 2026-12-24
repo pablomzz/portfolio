@@ -113,6 +113,9 @@ async function initStore(){try{store=BR&&BR.growStore?await BR.growStore():null;
     store.onRemote((json,at)=>{if(writing||at<=C.updatedAt)return;try{C=norm(JSON.parse(json));prep();renderAll();}catch(e){}});
     chip('Saved to your Claude account');}catch(e){chip('Saved in this browser only');if(++tries<4)setTimeout(initStore,4000*tries);}}
 
+/* a second tab of this browser saved: take the newer copy, so this tab does not write its old one over it */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue)return;try{const r=norm(JSON.parse(e.newValue));if(r.updatedAt<=C.updatedAt)return;C=r;prep();renderAll();}catch(x){}});
+
 /* ---------- the model: gaps per role, how far away each role is, which gaps unlock most ---------- */
 const bucketOf=mo=>mo<=3?1:mo<=6?2:mo<=12?3:mo<=24?4:5;
 const BUCKETS={0:['Within reach after your plan','You marked the gaps below as done. Add them to your CV (when true) and these roles are on the board.','--H0'],1:['Within 3 months','One short course, one certification, or one small experiment.','--H1'],2:['3 to 6 months','A certification plus a lab.','--H1'],3:['6 to 12 months','Several gaps, or one that needs a track record.','--H2'],4:['1 to 2 years','A step up in scope or a new line of work: a stretch assignment, not a course.','--H3'],5:['More than 2 years','Possible, but plan it as a career move, not a study plan.','--H3'],9:['Needs a different path','Even with its listed gaps closed, your CV would still cover only part of it. Look at the line of work, not at certificates.','--H4']};
@@ -165,7 +168,7 @@ function renderAll(){
 const setBtn=()=>{const b=$('#mapB');b.disabled=!(SAMPLE&&D&&R.length)||asking===1;b.textContent=asking===1?'Mapping your path…':C.map?'Map my path again':'Map my path with Claude';
   if(!SAMPLE)b.title='Claude is not available on this page right now';};
 function renderLeft(){const el=$('#left');
-  if(!D){el.innerHTML='<div class="card"><p class="hint">'+(READ?'The job list did not load. Open Jobs to try again.':'Loading the roles…')+'</p></div>';return;}
+  if(!D){el.innerHTML='<div class="card"><p class="hint">'+(READ?'The job list did not load. Open the Board to try again.':'Loading the roles…')+'</p></div>';return;}
   const H=C.ui.h,cnt={now:R.filter(r=>r.bucket===0).length,close:R.filter(r=>r.closable&&r.bucket>0&&r.vis).length,far:R.filter(r=>r.closable&&r.bucket>0&&!r.vis).length,path:R.filter(r=>r.bucket===9).length,tooFar:R.filter(r=>r.bucket===10).length};
   const cb=combo(),done=Object.keys(C.gaps).filter(t=>peek(t)===3);
   el.innerHTML=

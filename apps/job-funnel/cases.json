@@ -1,6 +1,6 @@
 {
- "note": "The script in \"before\" gives day(date) for the clock, fresh(jobs, board, time, base) for a new visit with that saved board, and with the board that both sides last agreed on, if there was one, shows(stage) for the cards of a list on the screen, saved(name) for what the browser kept, el(selector) for a part of the page, and firstLoad(board, time) for the first load of the account. firstLoad runs the page's own functions with no waiting. For the other pages, tap(data, more, type, where) is a click or another event, onScreen(where) is the text that a person sees, and board is what the page around gives. inTurn(f) is the text of a function with no waiting. grown(...) and circles(...) are a visit of Grow or the Compass with those roles, page(record) is a CV, and printed() stands in for the PDF library. broken(...) says what is wrong with the HTML of those parts: a tag that does not close, or a word such as NaN. The other names in \"before\" are made-up people, roles and files, such as resume(), career(), firms and fullCV(), or a short way to press or read something.",
- "before": "{const ears={},any=document,seen={},D=Date,fake=(more={})=>new Proxy(more,{get:(t,k)=>k in t?t[k]:any[k],set:(t,k,v)=>{t[k]=v;return true}});let clock=D.UTC(2026,11,10,12);globalThis.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(clock)}static now(){return clock}};globalThis.day=(d)=>{clock=D.parse(d+'T12:00:00Z')};globalThis.Option=class{};globalThis.CSS={escape:String};const list=()=>{let on=[];return fake({get firstElementChild(){on=[];return null},insertBefore:(e)=>{on.push(e)},append:(...e)=>{on.push(...e)},set innerHTML(v){on=[]},ids:()=>on.map((e)=>e.id)})};const column=()=>{const own={'.list':list()};return fake({querySelector:(s)=>own[s]??=fake()})};globalThis.el=(s)=>seen[s]??=fake({dataset:{},heard:{},addEventListener(k,f){const was=this.heard[k];this.heard[k]=(e)=>{was&&was(e);f(e)}}});const columns={};el('#board').querySelector=(s)=>/^\\.col\\.\\w+$/.test(s)?columns[s]??=column():null;document=fake({addEventListener:(k,f)=>{(ears[k]??=[]).push(f)},getElementById:(id)=>el('#'+id),querySelector:el,createElement:(n)=>n!=='template'?any:fake({set innerHTML(v){this.content={children:v.split('<article').slice(1).map((html)=>({id:html.match(/data-id=\"([^\"]*)\"/)[1],html}))}}})});globalThis.shows=(k)=>columns['.col.'+k].querySelector('.list').ids();globalThis.press=(s,more,id)=>el(s).heard.click({stopPropagation(){},target:{id,closest:(q)=>Object.keys(more).some((k)=>q.includes('[data-'+k+']'))?{dataset:more}:null}});globalThis.saved=(k)=>JSON.parse(localStorage.getItem('jf-'+k)||'{}');const inside=(f)=>(...a)=>inClosure('('+f+')')(...a);globalThis.fresh=inside((jobs,b={},at=0,base)=>{state=b.state||{};notes=b.notes||{};moved=b.moved||{};nexts=b.nexts||{};chk=b.chk||{};stars=b.stars||{};undo=[];boardT=null;boardReady=false;boardStore=null;boardBase=null;boardSeen=0;CV=null;PROF=null;MT.clear();cardCache.clear();for(const k in sortCache)delete sortCache[k];Object.assign(filt,{q:'',src:'',where:'',elig:true,sort:'s',min:0,age:0,paid:false,star:false,rec:false});filt.cats.clear();focOn=false;[['stage',state],['notes',notes],['moved',moved],['next',nexts],['chk',chk],['star',stars]].forEach(([k,v])=>localStorage.setItem('jf-'+k,JSON.stringify(v)));localStorage.setItem('jf-board-at',at||'');localStorage.setItem('jf-board-base',JSON.stringify(base||null));boot(jobs.map((j)=>norm({elig:'Argentina',...j})))});globalThis.firstLoad=inside((board,at)=>{const a={board,at},store={load:()=>a.board&&{json:JSON.stringify(a.board),updatedAt:a.at},save:(j,t)=>{a.board=JSON.parse(j);a.at=t},onRemote:(f)=>{a.tell=(b,t)=>f(JSON.stringify(b),t)}};const now=(f)=>f.toString().replace('async ','').replace(/\\bawait /g,'');eval('(()=>{const userDoc=()=>store;'+now(pushBoard)+now(syncBoard)+'a.push=pushBoard;syncBoard()})()');return a});globalThis.queueMicrotask=()=>{};globalThis.board={};globalThis.parent={JFB:board};globalThis.tap=(dataset,more={},type='click',s)=>{const t=fake({id:'',type:'',dataset,...more});if(!('closest' in more))t.closest=(q)=>{const k=[...q.matchAll(/\\[data-(\\w+)/g)].map((m)=>m[1]);return !k.length||k.some((x)=>x in dataset)?t:null};const e=fake({key:\"\",repeat:false,ctrlKey:false,metaKey:false,altKey:false,shiftKey:false,target:t,preventDefault(){},stopPropagation(){}});if(more.key)e.key=more.key;if(s)el(s).heard[type](e);else for(const f of ears[type]||[])f(e);return t};globalThis.onScreen=(s)=>String(el(s).innerHTML).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();globalThis.broken=(...where)=>where.flatMap((s)=>{const h=String(el(s).innerHTML),n=(r)=>(h.match(new RegExp(r,'g'))||[]).length;return [...(h.match(/NaN|undefined|\\[object/g)||[]),...['div','ul','ol','li','p','span','button','section','label','b'].filter((t)=>n('<'+t+'[ >]')!==n('</'+t+'>'))].map((x)=>s+' '+x)});globalThis.JFMOVE={};location.reload=()=>{};globalThis.use=inside((o)=>{CV={skills:['Scrum','Kanban','Jira'],custom:[],yrs:10,fams:['Agile Delivery','Data & BI'],text:'x',label:'L',date:'',prefs:{fams:[],floor:0,mode:''},...o};MT.clear()});globalThis.firms={T:{P:'Product',S:'Staffing firm',H:'Hidden',U:'?'},S:['','<50'],asof:'2026-12-01',a:{Uno:'u',Dos:'d',Tres:'t'},c:{u:{t:'P',n:'Uno',s:1,b:'checked',hq:'h',gd:['4.1',1200,'javascript:x'],ai:['H','lab'],news:[['2026-09-01','neg','Cut jobs','https://example.com/n'],['2026-10-02','pos','Grew','data:x']]},d:{t:'S',n:'Dos'},t:{t:'U'}}};globalThis.fullBoard=inside(()=>{CO=firms;fresh([{id:'a',t:'A & B',c:'Uno',ls:['X','Y'],why:['SQL'],gaps:['PMP asked','x'],pay:[1000,2000,1],src:['p','q'],d:'2026-12-01',snip:'s',sal:'9',ap:'3',desc:1,url:'https://example.com/'},{id:'b',st:'apply'}],{notes:{a:'n'},nexts:{a:'2026-01-01'},state:{b:'applied'},moved:{b:'2026-01-01'}})});globalThis.asked=inside((areas,city,more={})=>{const was=document.querySelectorAll;document.querySelectorAll=()=>areas.map((area)=>({dataset:{area}}));Object.assign(el('#pfcity'),{value:city});el('#pfname').value=' Sam ';el('#pfacc').value=more.acc||'hybrid';el('#pfba').checked=!!more.ba;try{return more.go()}finally{document.querySelectorAll=was}});globalThis.chips=(where,k,list)=>{const b=list.map((x)=>{const n={};return {n,dataset:{[k]:x},querySelector:()=>n,setAttribute(){},classList:{toggle(){}}}});el(where).querySelectorAll=()=>b;return ()=>b.map((x)=>x.n.textContent)};globalThis.zip=(parts)=>{const e=new TextEncoder(),b=[],at=[],w=(n,k)=>{for(let i=0;i<k;i++)b.push(n>>>8*i&255)};for(const [n,t] of parts){at.push(b.length);w(0x04034b50,4);w(0,22);w(n.length,2);w(3,2);b.push(...e.encode(n),1,2,3,...e.encode(t))}const dir=b.length;parts.forEach(([n,t],i)=>{w(0x02014b50,4);w(0,16);w(t.length,4);w(t.length,4);w(n.length,2);w(0,12);w(at[i],4);b.push(...e.encode(n))});w(0x06054b50,4);w(0,6);w(parts.length,2);w(b.length-dir,4);w(dir,4);w(0,2);return new Uint8Array(b).buffer};globalThis.walk=(lists,keys)=>{const d=el('#dlg'),was=d.classList,col={},cards={};d.classList={contains:()=>false};let at=null;for(const k in lists){for(const x of lists[k])cards[x]={x,dataset:{id:x},focus(){at=this},scrollIntoView(){},querySelector:()=>null,closest:(q)=>q==='.card'?cards[x]:col[k]};col[k]={dataset:{st:k},querySelector:()=>cards[lists[k][0]]||null,querySelectorAll:()=>[...lists[k]].map((x)=>cards[x])}}el('#board').querySelectorAll=(q)=>q==='.col'?Object.values(col):col[/st=\"(\\w+)\"/.exec(q)[1]].querySelectorAll();let r='';for(const key of keys){document.activeElement=at||{closest:()=>null};tap({},{key,closest:()=>null},'keydown');r+=at.x}delete el('#board').querySelectorAll;d.classList=was;document.activeElement=null;return r};}globalThis.heads=()=>hrFindings().map((f)=>f.title);globalThis.strong=(id,more)=>({id,t:'T'+id,c:'C'+id,fam:['AI Enablement'],you:80,s:80,pay:[5000,6000,0],...more});globalThis.strongly=(roles,more)=>circles(roles,{umb:[{name:'Delivery',desc:'',fams:['AI Enablement']}],...more},{energy:{Delivery:3},acts:{},themes:['people_ai']});globalThis.resources=()=>{const it=(u,g,c,more)=>({u,g,c,n:u.slice(-1),t:'Course',gap:'x',...more});return {asof:'2026-12-01',tracks:[{id:'late',name:'Late',prio:'later',groups:[{id:'g',name:'G',gaps:['SQL']}],items:[it('https://example.com/z','g','Free')]},{id:'one',name:'One',intro:'I',umb:'U',groups:[{id:'g',name:'G',gaps:['SQL'],why:'w'},{id:'e',name:'Empty'}],items:[it('https://example.com/a','g','Free',{h:'3'}),it('javascript:b','g','Paid',{h:'2 days'}),it('https://example.com/c','g','Free to audit')]}]}};globalThis.inTurn=(f)=>f.toString().replace(/\\basync /g,'').replace(/\\bawait\\b ?/g,'');globalThis.grown=(roles,more,saved)=>{D={today:'2026-12-20',has:true,cv:{skills:['Scrum'],yrs:8},umb:[],ready:2,all:9,...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],elig:'LATAM OK',s:50,you:50,pay:null,miss:[],open:[],lift:{},...r}))};C=norm(saved);prep();renderAll()};globalThis.circles=(roles,more,prof)=>{Object.assign(ui,{zone:'',scope:'pursue',shown:10,hl:''});D={today:'2026-12-20',cv:null,umb:[],counts:{},week:0,weekly:5,follow:[],interview:[],...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],why:[],gaps:[],elig:'LATAM OK',pay:null,s:50,snip:'',stage:'sourced',you:50,open:[],miss:[],co:null,...r}))};C=norm({v:1,prof});rescore();renderAll()};globalThis.page=(rec)=>{state=validate({v:1,updatedAt:0,basics:{name:'Sam'},...rec});proposal=null;undoStack.length=0;ETC={k:null,v:[]};return state};globalThis.printed=()=>{const out={text:[],link:[]};window.jspdf={jsPDF:class{constructor(o){this.o=o;this.n=1;out.format=o.format;out.text=[];out.link=[];this.internal={pageSize:{getWidth:()=>595,getHeight:()=>842}}}addPage(){this.n++}getNumberOfPages(){return this.n}setProperties(p){out.title=p.title}setFont(){}setFontSize(n){out.size=n}setTextColor(){}setDrawColor(){}setLineWidth(){}line(){}getTextWidth(t){return t.length*5}splitTextToSize(t,w){const l=[''];for(const x of t.split(' ')){const s=(l.at(-1)+' '+x).trim();if(s.length*5<=w)l[l.length-1]=s;else l.push(x)}return l}text(t,x,y,o){out.text.push({t,x,y,page:this.n,size:out.size,right:!!o})}link(x,y,w,h,o){out.link.push({x,w,url:o.url})}}};return out};globalThis.twoDevices=(key,put,get)=>{const out=[],s={save:(j,at)=>{if(at===99)throw new Error('offline');C=norm(JSON.parse(j));out.push(get());if(out.length===1){put(2);C.updatedAt=2;go.save()}},onRemote:(f)=>{s.tell=f}},go=eval('(()=>{const fresh=false;'+inTurn(save)+inTurn(initStore)+'return {save,initStore}})()'),said=()=>el('#saveChip').textContent;const set=(v,at)=>{C=norm({v:1});put(v);C.updatedAt=at},doc=(v)=>{set(v,v);return {json:JSON.stringify(C),updatedAt:v}},start=(theirs,mine)=>{s.load=()=>theirs;board[key]=()=>s;set(mine,mine);go.initStore();return get()};store=s;set(1,1);go.save();const r=[out.slice(),said()];set(3,99);go.save();r.push(said(),start(doc(9),5),start(doc(5),9));const late=doc(8),last=doc(10);set(9,9);s.tell(late.json,8);r.push(get());s.tell(last.json,10);r.push(get());store=null;set(4,4);go.save();return [...r,said()]};globalThis.fullGrow=()=>{const l={SQL:9,PMP:9};grown([{id:'a',t:'A & B',miss:['SQL'],lift:l,pay:[1500,3000,1]},{id:'b',miss:['SQL','PMP'],lift:l},{id:'c',you:36,open:['PhD asked']}],{umb:[{name:'Delivery',desc:'d',fams:['F']}]},{targets:['b'],sel:'SQL',ui:{sort:'pay'},gaps:{PMP:{st:3},SQL:{st:2,tgt:'t',by:'2027-01-01',log:[{step:'s',expect:'e',got:'g',d:'2026-12-01',done:0}],plan:{at:'x',why:'w',d30:['a'],d90:['b'],proof:'p',risk:'r'},prac:{at:'x',qs:[{q:'q',strong:'s'}]}}},map:{at:'x',north:{title:'n',why:'w'},stages:[{when:'w',focus:'f',gaps:['SQL'],moves:['m'],proof:'p'}],picks:[{id:'a',why:'y'}],watch:'w'}})};globalThis.job7={id:'7',t:'Coach',c:'Uno',ls:['Remote'],fam:['Agile Delivery'],gaps:['PMP asked'],open:['10+ yrs asked'],miss:['a','b','c','d','e','f','g'],snip:'Short text',posting:''};globalThis.talk=(more)=>({id:'new',at:'2026-12-10',target:{label:'L'},ctx:{title:'T',posting:'',version:'V'},o:{type:'manager',lang:'en',voice:false,n:4},msgs:[],tr:[],qAt:Date.now(),...more});globalThis.fullCoach=()=>{const tr=[{who:'ai',name:'Mara',text:'Q'},{who:'me',text:'A',dur:4}],score={overall:70,verdict:'v',scores:{structure:1,evidence:2,relevance:3,concision:4,confidence:5},redFlags:['r'],practiseNext:['p'],answers:[{q:'Q',rating:3,worked:'w',fix:'f',better:'b',check:['4'],story:'A'}],newStories:[{title:'N'}]};UMBS=[{name:'Delivery',desc:'d',fams:['F'],ex:[]}];ROLES=[{id:'7',t:'T',c:'C',g:'Applied',m:50}];C=norm({stories:[{id:'a',title:'A',missing:['x'],questions:['q'],themes:['Conflict'],draft:1}],narratives:[{id:'n',topic:'P',answer:'x',missing:['m'],draft:1}],sessions:[{id:'s',at:'2026-12-01T10:00',target:{label:'L'},type:'panel',tr,score}]});return talk({o:{type:'panel',lang:'en'},tr,score})};globalThis.resume=()=>page({basics:{name:'Sam',headline:'H',summary:'S',location:'Rosario',email:'s@example.com',linkedin:'linkedin.com/in/x',es:{headline:'T'}},roles:[{id:'p',sec:'proj',title:'Tool',link:'example.org/a/',bullets:[{id:'b4',text:'Built'}]},{id:'r',title:'Coach',company:'Uno',start:'Jan 2020',end:'Present',ctx:'Six teams',bullets:[{id:'b1',text:' one '},{id:'b2',text:'off'},{id:'b3',text:' '}]}],lists:[{title:'Skills',items:[{id:'i1',text:'SQL',es:'Bases'},{id:'i2',text:'old'}]}],baseHidden:{i2:true},apps:[{id:'a',company:'X',hidden:{b2:true},over:{headline:'New',b:{b1:'first'}}}]});globalThis.career=()=>{day('2026-12-10');lastPages=3;const R=(id,title,start,end,n=2)=>({id,title,company:id,start,end,ctx:'x',bullets:Array.from({length:n},(_,i)=>({id:id+i,text:(i?'Led 5 teams ':'Ran things ')+id+i}))}),I=(id,text,expires)=>({id,text,...(expires?{meta:{expires}}:{})});page({basics:{name:'Sam',email:'e',avail:'a'},roles:[R('new','Coach','Nov 2019','Present',4),R('mid','Head of Delivery','Jan 2015','Mar 2019'),R('old','Dev','2008','2014'),{...R('p','Tool','','',1),sec:'proj'}],lists:[{title:'Certifications',items:[I('c','PSM','Nov 2026'),...Array.from({length:6},(_,i)=>I('d'+i,'C'+i))]},{title:'Education',items:[I('e','BA, 2010'),I('f','MBA')]}],answers:{english:1,notice:1,start:1,mode:1},ack:{li:1}})};globalThis.word=()=>{const D={HeadingLevel:{},BorderStyle:{},TabStopType:{}};for(const k of ['Paragraph','TextRun','ExternalHyperlink','Document'])D[k]=class{constructor(o){Object.assign(this,o)}};return D};globalThis.jsonResume=()=>fromJson({basics:{name:'Sam',label:'Coach',location:{city:'Rosario',countryCode:'AR'},profiles:[{network:'GitHub',url:'x'},{network:'LinkedIn',url:'https://www.linkedin.com/in/sam'}]},work:[{name:'Uno',position:'Lead',startDate:'2020-03-01',summary:'All'},{company:'Dos',position:'Dev',startDate:'2015',endDate:'2019-12',highlights:['h'],summary:'no'}],projects:[{name:'Tool',entity:'Lab',startDate:'2018-01'}],skills:[{name:'Data',keywords:['SQL','R']},{name:'Talk'}],certificates:[{name:'PSM',issuer:'Org',date:'2021-05-02'}],education:[{studyType:'BA',area:'Law',institution:'U'}],languages:[{language:'Spanish',fluency:'Native'},{language:'English'}]});globalThis.imported=()=>{page({basics:{name:'Sam',headline:'Coach'},roles:[{id:'r',title:'Agile Coach',company:'Uno',start:'Jan 2020',end:'Present',bullets:[{id:'b',text:'Led six delivery teams across sites'}]}],lists:[{title:'Skills',items:[{id:'i',text:'SQL and data'}]}],apps:[{id:'a'}]});return ()=>buildDecisions({basics:{name:'SAM',headline:'Lead',email:'s@example.com'},roles:[{title:'Agile coach',company:'uno',start:'Mar 2020',end:'Present',bullets:['Led six delivery teams across sites.','Led seven delivery teams across sites','Wrote a guide']},{title:'Dev',company:'Dos',start:'2015',end:'2019',bullets:['Fixed bugs']}],lists:{Skills:['SQL and data','Python']}},'en',{on:false})};globalThis.fullCV=()=>{board.stage=()=>'Applied';board.gaps=()=>({pool:2,items:[{kind:'kw',term:'SQL',n:1,pct:50,addable:true,ex:[{id:'1',t:'T',c:'C',m:60}]}]});state=validate(sample());state.downloaded=1;const b=state.roles[0].bullets;b[0].draft=1;b[1].tr=1;state.roles[0].ask='How many?';state.lists[1].items[0].meta={expires:'Jan 2020'};Object.assign(state,{profiles:[{id:'o',name:'Ops',headline:'h',summary:'s',kw:['queue'],es:{},ai:1}],imports:[{date:'d',name:'n',applied:1}],answers:{notice:'x'}});state.apps=[{id:'a',jobId:'1',company:'C',role:'R',url:'',posting:'queue queue sql '.repeat(9),snip:true,status:'Applied',applied:'2026-12-01',follow:'2026-12-02',notes:'',hidden:{},over:{headline:'H',summary:'S',b:{sb1:'x'}},lang:'en',profile:'o',cover:'c',ref:'r',dm:'d',prep:{questions:[{q:'q',evidence:['sb1'],tip:'t'}],gaps:['g']},mgr:{call:'yes',first:'f',needs:[{need:'n',status:'thin',evidence:['sb1'],note:'n'}],ask:['a']}}];imp.decisions=buildDecisions({basics:{name:'Z'},lists:{Skills:['New']}},'en',{}).D;proposal={headline:'H',summary:'S 9',include:['sb1'],rewrites:[{id:'sb1',text:'t'}],missing:['m'],questions:['q']};setAside('Old')};globalThis.fitted=(a,b,c,d,list)=>{printed();const l=(id,n)=>Array.from({length:n},(_,i)=>({id:id+i,text:'Line '+i})),role=(id,start,n)=>({id,title:id,start,bullets:l(id,n)});page({roles:[role('d','2022',d),role('c','2021',c),role('b','2020',b),role('a','2019',a)],lists:[{title:'Languages',items:l('l',list)}]});const pages=()=>{pageCache.k='';return pageCount(blocks())},off=()=>'abcdl'.split('').map((k)=>Object.keys(state.baseHidden).filter((x)=>x[0]===k).length);fitPages();return {pages,off}};globalThis.read1=(t)=>{el('#impFile').files=[];el('#impText').value=t;eval('(()=>{const cap=()=>null;'+inTurn(structure)+inTurn(readResume)+'readResume()})()')};globalThis.asManager=(answer)=>{let p;const claudeText=(x)=>{p=x;return answer?{text:'x '+answer}:{error:'Claude is busy.'}};eval('('+inTurn(managerRead)+')')();return p};globalThis.moving=(name,more='')=>{const text=(n)=>inClosure('inTurn('+n+')');return inClosure('(()=>{const soon=(p)=>p;'+text('readDocs')+more+text(name)+'return '+name+'})()')};globalThis.dataFile=(store,docs={})=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-01T1',store,docs});globalThis.planned=(gap,p)=>{const got=[],pl=el('#plan'),was=document.createElement;document.createElement=()=>({});pl.isConnected=true;pl.querySelector=(s)=>s==='.lll'?{after:(x)=>got.push(x.innerHTML.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim())}:null;el('#planH').textContent=gap;return (f)=>{f();document.createElement=was;return got.pop()||''}};",
+ "note": "The script in \"before\" gives day(date) for the clock, fresh(jobs, board, time, base) for a new visit with that saved board, and with the board that both sides last agreed on, if there was one, shows(stage) for the cards of a list on the screen, saved(name) for what the browser kept, el(selector) for a part of the page, and firstLoad(board, time) for the first load of the account. firstLoad runs the page's own functions with no waiting. For the other pages, tap(data, more, type, where) is a click or another event, onScreen(where) is the text that a person sees, and board is what the page around gives. inTurn(f) is the text of a function with no waiting. grown(...) and circles(...) are a visit of Grow or the Compass with those roles, page(record) is a CV, and printed() stands in for the PDF library. broken(...) says what is wrong with the HTML of those parts: a tag that does not close, or a word such as NaN. The other names in \"before\" are made-up people, roles and files, such as resume(), career(), firms and fullCV(), or a short way to press or read something. otherTab(name, data) is a save of a second tab of the same browser.",
+ "before": "{const ears={},any=document,seen={},D=Date,fake=(more={})=>new Proxy(more,{get:(t,k)=>k in t?t[k]:any[k],set:(t,k,v)=>{t[k]=v;return true}});let clock=D.UTC(2026,11,10,12);globalThis.Date=class extends D{constructor(...a){if(a.length)super(...a);else super(clock)}static now(){return clock}};globalThis.day=(d)=>{clock=D.parse(d+'T12:00:00Z')};globalThis.Option=class{};globalThis.CSS={escape:String};const list=()=>{let on=[];return fake({get firstElementChild(){on=[];return null},insertBefore:(e)=>{on.push(e)},append:(...e)=>{on.push(...e)},set innerHTML(v){on=[]},ids:()=>on.map((e)=>e.id)})};const column=()=>{const own={'.list':list()};return fake({querySelector:(s)=>own[s]??=fake()})};globalThis.el=(s)=>seen[s]??=fake({dataset:{},heard:{},addEventListener(k,f){const was=this.heard[k];this.heard[k]=(e)=>{was&&was(e);f(e)}}});const columns={};el('#board').querySelector=(s)=>/^\\.col\\.\\w+$/.test(s)?columns[s]??=column():null;document=fake({addEventListener:(k,f)=>{(ears[k]??=[]).push(f)},getElementById:(id)=>el('#'+id),querySelector:el,createElement:(n)=>n!=='template'?any:fake({set innerHTML(v){this.content={children:v.split('<article').slice(1).map((html)=>({id:html.match(/data-id=\"([^\"]*)\"/)[1],html}))}}})});globalThis.shows=(k)=>columns['.col.'+k].querySelector('.list').ids();globalThis.press=(s,more,id)=>el(s).heard.click({stopPropagation(){},target:{id,closest:(q)=>Object.keys(more).some((k)=>q.includes('[data-'+k+']'))?{dataset:more}:null}});globalThis.saved=(k)=>JSON.parse(localStorage.getItem('jf-'+k)||'{}');const inside=(f)=>(...a)=>inClosure('('+f+')')(...a);globalThis.fresh=inside((jobs,b={},at=0,base)=>{state=b.state||{};notes=b.notes||{};moved=b.moved||{};nexts=b.nexts||{};chk=b.chk||{};stars=b.stars||{};roles=b.roles||{};undo=[];boardT=null;boardReady=false;boardStore=null;boardBase=null;boardSeen=0;CV=null;PROF=null;MT.clear();cardCache.clear();for(const k in sortCache)delete sortCache[k];Object.assign(filt,{q:'',src:'',where:'',elig:true,sort:'s',min:0,age:0,paid:false,star:false,rec:false});filt.cats.clear();focOn=false;[['stage',state],['notes',notes],['moved',moved],['next',nexts],['chk',chk],['star',stars],['role',roles]].forEach(([k,v])=>localStorage.setItem('jf-'+k,JSON.stringify(v)));localStorage.setItem('jf-board-at',at||'');localStorage.setItem('jf-board-base',JSON.stringify(base||null));boot(jobs.map((j)=>norm({elig:'Argentina',...j})))});globalThis.firstLoad=inside((board,at)=>{const a={board,at},store={load:()=>a.board&&{json:JSON.stringify(a.board),updatedAt:a.at},save:(j,t)=>{a.board=JSON.parse(j);a.at=t},onRemote:(f)=>{a.tell=(b,t)=>f(JSON.stringify(b),t)}};const now=(f)=>f.toString().replace('async ','').replace(/\\bawait /g,'');eval('(()=>{const userDoc=()=>store;'+now(pushBoard)+now(syncBoard)+'a.push=pushBoard;syncBoard()})()');return a});{const tabs=[];globalThis.addEventListener=(k,f)=>{if(k==='storage')tabs.push(f)};globalThis.otherTab=(name,o)=>{const key='jf-'+name,newValue=JSON.stringify(o),oldValue=localStorage.getItem(key);localStorage.setItem(key,newValue);tabs.forEach((f)=>f({key,newValue,oldValue}))};}globalThis.queueMicrotask=()=>{};globalThis.board={};globalThis.parent={JFB:board};globalThis.tap=(dataset,more={},type='click',s)=>{const t=fake({id:'',type:'',dataset,...more});if(!('closest' in more))t.closest=(q)=>{const k=[...q.matchAll(/\\[data-(\\w+)/g)].map((m)=>m[1]);return !k.length||k.some((x)=>x in dataset)?t:null};const e=fake({key:\"\",repeat:false,ctrlKey:false,metaKey:false,altKey:false,shiftKey:false,target:t,preventDefault(){},stopPropagation(){}});if(more.key)e.key=more.key;if(s)el(s).heard[type](e);else for(const f of ears[type]||[])f(e);return t};globalThis.onScreen=(s)=>String(el(s).innerHTML).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();globalThis.broken=(...where)=>where.flatMap((s)=>{const h=String(el(s).innerHTML),n=(r)=>(h.match(new RegExp(r,'g'))||[]).length;return [...(h.match(/NaN|undefined|\\[object/g)||[]),...['div','ul','ol','li','p','span','button','section','label','b'].filter((t)=>n('<'+t+'[ >]')!==n('</'+t+'>'))].map((x)=>s+' '+x)});globalThis.JFMOVE={};location.reload=()=>{};globalThis.use=inside((o)=>{CV={skills:['Scrum','Kanban','Jira'],custom:[],yrs:10,fams:['Agile Delivery','Data & BI'],text:'x',label:'L',date:'',prefs:{fams:[],floor:0,mode:''},...o};MT.clear()});globalThis.firms={T:{P:'Product',S:'Staffing firm',H:'Hidden',U:'?'},S:['','<50'],asof:'2026-12-01',a:{Uno:'u',Dos:'d',Tres:'t'},c:{u:{t:'P',n:'Uno',s:1,b:'checked',hq:'h',gd:['4.1',1200,'javascript:x'],ai:['H','lab'],news:[['2026-09-01','neg','Cut jobs','https://example.com/n'],['2026-10-02','pos','Grew','data:x']]},d:{t:'S',n:'Dos'},t:{t:'U'}}};globalThis.fullBoard=inside(()=>{CO=firms;fresh([{id:'a',t:'A & B',c:'Uno',ls:['X','Y'],why:['SQL'],gaps:['PMP asked','x'],pay:[1000,2000,1],src:['p','q'],d:'2026-12-01',snip:'s',sal:'9',ap:'3',desc:1,url:'https://example.com/'},{id:'b',st:'apply'}],{notes:{a:'n'},nexts:{a:'2026-01-01'},state:{b:'applied'},moved:{b:'2026-01-01'}})});globalThis.asked=inside((areas,city,more={})=>{const was=document.querySelectorAll;document.querySelectorAll=()=>areas.map((area)=>({dataset:{area}}));Object.assign(el('#pfcity'),{value:city});el('#pfname').value=' Sam ';el('#pfacc').value=more.acc||'hybrid';el('#pfba').checked=!!more.ba;try{return more.go()}finally{document.querySelectorAll=was}});globalThis.chips=(where,k,list)=>{const b=list.map((x)=>{const n={};return {n,dataset:{[k]:x},querySelector:()=>n,setAttribute(){},classList:{toggle(){}}}});el(where).querySelectorAll=()=>b;return ()=>b.map((x)=>x.n.textContent)};globalThis.zip=(parts)=>{const e=new TextEncoder(),b=[],at=[],w=(n,k)=>{for(let i=0;i<k;i++)b.push(n>>>8*i&255)};for(const [n,t] of parts){at.push(b.length);w(0x04034b50,4);w(0,22);w(n.length,2);w(3,2);b.push(...e.encode(n),1,2,3,...e.encode(t))}const dir=b.length;parts.forEach(([n,t],i)=>{w(0x02014b50,4);w(0,16);w(t.length,4);w(t.length,4);w(n.length,2);w(0,12);w(at[i],4);b.push(...e.encode(n))});w(0x06054b50,4);w(0,6);w(parts.length,2);w(b.length-dir,4);w(dir,4);w(0,2);return new Uint8Array(b).buffer};globalThis.walk=(lists,keys)=>{const d=el('#dlg'),was=d.classList,col={},cards={};d.classList={contains:()=>false};let at=null;for(const k in lists){for(const x of lists[k])cards[x]={x,dataset:{id:x},focus(){at=this},scrollIntoView(){},querySelector:()=>null,closest:(q)=>q==='.card'?cards[x]:col[k]};col[k]={dataset:{st:k},querySelector:()=>cards[lists[k][0]]||null,querySelectorAll:()=>[...lists[k]].map((x)=>cards[x])}}el('#board').querySelectorAll=(q)=>q==='.col'?Object.values(col):col[/st=\"(\\w+)\"/.exec(q)[1]].querySelectorAll();let r='';for(const key of keys){document.activeElement=at||{closest:()=>null};tap({},{key,closest:()=>null},'keydown');r+=at.x}delete el('#board').querySelectorAll;d.classList=was;document.activeElement=null;return r};}globalThis.heads=()=>hrFindings().map((f)=>f.title);globalThis.strong=(id,more)=>({id,t:'T'+id,c:'C'+id,fam:['AI Enablement'],you:80,s:80,pay:[5000,6000,0],...more});globalThis.strongly=(roles,more)=>circles(roles,{umb:[{name:'Delivery',desc:'',fams:['AI Enablement']}],...more},{energy:{Delivery:3},acts:{},themes:['people_ai']});globalThis.resources=()=>{const it=(u,g,c,more)=>({u,g,c,n:u.slice(-1),t:'Course',gap:'x',...more});return {asof:'2026-12-01',tracks:[{id:'late',name:'Late',prio:'later',groups:[{id:'g',name:'G',gaps:['SQL']}],items:[it('https://example.com/z','g','Free')]},{id:'one',name:'One',intro:'I',umb:'U',groups:[{id:'g',name:'G',gaps:['SQL'],why:'w'},{id:'e',name:'Empty'}],items:[it('https://example.com/a','g','Free',{h:'3'}),it('javascript:b','g','Paid',{h:'2 days'}),it('https://example.com/c','g','Free to audit')]}]}};globalThis.inTurn=(f)=>f.toString().replace(/\\basync /g,'').replace(/\\bawait\\b ?/g,'');globalThis.grown=(roles,more,saved)=>{D={today:'2026-12-20',has:true,cv:{skills:['Scrum'],yrs:8},umb:[],ready:2,all:9,...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],elig:'LATAM OK',s:50,you:50,pay:null,miss:[],open:[],lift:{},...r}))};C=norm(saved);prep();renderAll()};globalThis.circles=(roles,more,prof)=>{Object.assign(ui,{zone:'',scope:'pursue',shown:10,hl:''});D={today:'2026-12-20',cv:null,umb:[],counts:{},week:0,weekly:5,follow:[],interview:[],...more,roles:roles.map((r)=>({t:r.id,c:'Acme',fam:['F'],why:[],gaps:[],elig:'LATAM OK',pay:null,s:50,snip:'',stage:'sourced',you:50,open:[],miss:[],co:null,...r}))};C=norm({v:1,prof});rescore();renderAll()};globalThis.page=(rec)=>{state=validate({v:1,updatedAt:0,basics:{name:'Sam'},...rec});proposal=null;undoStack.length=0;ETC={k:null,v:[]};return state};globalThis.printed=()=>{const out={text:[],link:[]};window.jspdf={jsPDF:class{constructor(o){this.o=o;this.n=1;out.format=o.format;out.text=[];out.link=[];this.internal={pageSize:{getWidth:()=>595,getHeight:()=>842}}}addPage(){this.n++}getNumberOfPages(){return this.n}setProperties(p){out.title=p.title}setFont(){}setFontSize(n){out.size=n}setTextColor(){}setDrawColor(){}setLineWidth(){}line(){}getTextWidth(t){return t.length*5}splitTextToSize(t,w){const l=[''];for(const x of t.split(' ')){const s=(l.at(-1)+' '+x).trim();if(s.length*5<=w)l[l.length-1]=s;else l.push(x)}return l}text(t,x,y,o){out.text.push({t,x,y,page:this.n,size:out.size,right:!!o})}link(x,y,w,h,o){out.link.push({x,w,url:o.url})}}};return out};globalThis.twoDevices=(key,put,get)=>{const out=[],s={save:(j,at)=>{if(at===99)throw new Error('offline');C=norm(JSON.parse(j));out.push(get());if(out.length===1){put(2);C.updatedAt=2;go.save()}},onRemote:(f)=>{s.tell=f}},go=eval('(()=>{const fresh=false;'+inTurn(save)+inTurn(initStore)+'return {save,initStore}})()'),said=()=>el('#saveChip').textContent;const set=(v,at)=>{C=norm({v:1});put(v);C.updatedAt=at},doc=(v)=>{set(v,v);return {json:JSON.stringify(C),updatedAt:v}},start=(theirs,mine)=>{s.load=()=>theirs;board[key]=()=>s;set(mine,mine);go.initStore();return get()};store=s;set(1,1);go.save();const r=[out.slice(),said()];set(3,99);go.save();r.push(said(),start(doc(9),5),start(doc(5),9));const late=doc(8),last=doc(10);set(9,9);s.tell(late.json,8);r.push(get());s.tell(last.json,10);r.push(get());store=null;set(4,4);go.save();return [...r,said()]};globalThis.fullGrow=()=>{const l={SQL:9,PMP:9};grown([{id:'a',t:'A & B',miss:['SQL'],lift:l,pay:[1500,3000,1]},{id:'b',miss:['SQL','PMP'],lift:l},{id:'c',you:36,open:['PhD asked']}],{umb:[{name:'Delivery',desc:'d',fams:['F']}]},{targets:['b'],sel:'SQL',ui:{sort:'pay'},gaps:{PMP:{st:3},SQL:{st:2,tgt:'t',by:'2027-01-01',log:[{step:'s',expect:'e',got:'g',d:'2026-12-01',done:0}],plan:{at:'x',why:'w',d30:['a'],d90:['b'],proof:'p',risk:'r'},prac:{at:'x',qs:[{q:'q',strong:'s'}]}}},map:{at:'x',north:{title:'n',why:'w'},stages:[{when:'w',focus:'f',gaps:['SQL'],moves:['m'],proof:'p'}],picks:[{id:'a',why:'y'}],watch:'w'}})};globalThis.job7={id:'7',t:'Coach',c:'Uno',ls:['Remote'],fam:['Agile Delivery'],gaps:['PMP asked'],open:['10+ yrs asked'],miss:['a','b','c','d','e','f','g'],snip:'Short text',posting:''};globalThis.talk=(more)=>({id:'new',at:'2026-12-10',target:{label:'L'},ctx:{title:'T',posting:'',version:'V'},o:{type:'manager',lang:'en',voice:false,n:4},msgs:[],tr:[],qAt:Date.now(),...more});globalThis.fullCoach=()=>{const tr=[{who:'ai',name:'Mara',text:'Q'},{who:'me',text:'A',dur:4}],score={overall:70,verdict:'v',scores:{structure:1,evidence:2,relevance:3,concision:4,confidence:5},redFlags:['r'],practiseNext:['p'],answers:[{q:'Q',rating:3,worked:'w',fix:'f',better:'b',check:['4'],story:'A'}],newStories:[{title:'N'}]};UMBS=[{name:'Delivery',desc:'d',fams:['F'],ex:[]}];ROLES=[{id:'7',t:'T',c:'C',g:'Applied',m:50}];C=norm({stories:[{id:'a',title:'A',missing:['x'],questions:['q'],themes:['Conflict'],draft:1}],narratives:[{id:'n',topic:'P',answer:'x',missing:['m'],draft:1}],sessions:[{id:'s',at:'2026-12-01T10:00',target:{label:'L'},type:'panel',tr,score}]});return talk({o:{type:'panel',lang:'en'},tr,score})};globalThis.resume=()=>page({basics:{name:'Sam',headline:'H',summary:'S',location:'Rosario',email:'s@example.com',linkedin:'linkedin.com/in/x',es:{headline:'T'}},roles:[{id:'p',sec:'proj',title:'Tool',link:'example.org/a/',bullets:[{id:'b4',text:'Built'}]},{id:'r',title:'Coach',company:'Uno',start:'Jan 2020',end:'Present',ctx:'Six teams',bullets:[{id:'b1',text:' one '},{id:'b2',text:'off'},{id:'b3',text:' '}]}],lists:[{title:'Skills',items:[{id:'i1',text:'SQL',es:'Bases'},{id:'i2',text:'old'}]}],baseHidden:{i2:true},apps:[{id:'a',company:'X',hidden:{b2:true},over:{headline:'New',b:{b1:'first'}}}]});globalThis.career=()=>{day('2026-12-10');lastPages=3;const R=(id,title,start,end,n=2)=>({id,title,company:id,start,end,ctx:'x',bullets:Array.from({length:n},(_,i)=>({id:id+i,text:(i?'Led 5 teams ':'Ran things ')+id+i}))}),I=(id,text,expires)=>({id,text,...(expires?{meta:{expires}}:{})});page({basics:{name:'Sam',email:'e',avail:'a'},roles:[R('new','Coach','Nov 2019','Present',4),R('mid','Head of Delivery','Jan 2015','Mar 2019'),R('old','Dev','2008','2014'),{...R('p','Tool','','',1),sec:'proj'}],lists:[{title:'Certifications',items:[I('c','PSM','Nov 2026'),...Array.from({length:6},(_,i)=>I('d'+i,'C'+i))]},{title:'Education',items:[I('e','BA, 2010'),I('f','MBA')]}],answers:{english:1,notice:1,start:1,mode:1},ack:{li:1}})};globalThis.word=()=>{const D={HeadingLevel:{},BorderStyle:{},TabStopType:{}};for(const k of ['Paragraph','TextRun','ExternalHyperlink','Document'])D[k]=class{constructor(o){Object.assign(this,o)}};return D};globalThis.jsonResume=()=>fromJson({basics:{name:'Sam',label:'Coach',location:{city:'Rosario',countryCode:'AR'},profiles:[{network:'GitHub',url:'x'},{network:'LinkedIn',url:'https://www.linkedin.com/in/sam'}]},work:[{name:'Uno',position:'Lead',startDate:'2020-03-01',summary:'All'},{company:'Dos',position:'Dev',startDate:'2015',endDate:'2019-12',highlights:['h'],summary:'no'}],projects:[{name:'Tool',entity:'Lab',startDate:'2018-01'}],skills:[{name:'Data',keywords:['SQL','R']},{name:'Talk'}],certificates:[{name:'PSM',issuer:'Org',date:'2021-05-02'}],education:[{studyType:'BA',area:'Law',institution:'U'}],languages:[{language:'Spanish',fluency:'Native'},{language:'English'}]});globalThis.imported=()=>{page({basics:{name:'Sam',headline:'Coach'},roles:[{id:'r',title:'Agile Coach',company:'Uno',start:'Jan 2020',end:'Present',bullets:[{id:'b',text:'Led six delivery teams across sites'}]}],lists:[{title:'Skills',items:[{id:'i',text:'SQL and data'}]}],apps:[{id:'a'}]});return ()=>buildDecisions({basics:{name:'SAM',headline:'Lead',email:'s@example.com'},roles:[{title:'Agile coach',company:'uno',start:'Mar 2020',end:'Present',bullets:['Led six delivery teams across sites.','Led seven delivery teams across sites','Wrote a guide']},{title:'Dev',company:'Dos',start:'2015',end:'2019',bullets:['Fixed bugs']}],lists:{Skills:['SQL and data','Python']}},'en',{on:false})};globalThis.fullCV=()=>{board.stage=()=>'Applied';board.gaps=()=>({pool:2,items:[{kind:'kw',term:'SQL',n:1,pct:50,addable:true,ex:[{id:'1',t:'T',c:'C',m:60}]}]});state=validate(sample());state.downloaded=1;const b=state.roles[0].bullets;b[0].draft=1;b[1].tr=1;state.roles[0].ask='How many?';state.lists[1].items[0].meta={expires:'Jan 2020'};Object.assign(state,{profiles:[{id:'o',name:'Ops',headline:'h',summary:'s',kw:['queue'],es:{},ai:1}],imports:[{date:'d',name:'n',applied:1}],answers:{notice:'x'}});state.apps=[{id:'a',jobId:'1',company:'C',role:'R',url:'',posting:'queue queue sql '.repeat(9),snip:true,status:'Applied',applied:'2026-12-01',follow:'2026-12-02',notes:'',hidden:{},over:{headline:'H',summary:'S',b:{sb1:'x'}},lang:'en',profile:'o',cover:'c',ref:'r',dm:'d',prep:{questions:[{q:'q',evidence:['sb1'],tip:'t'}],gaps:['g']},mgr:{call:'yes',first:'f',needs:[{need:'n',status:'thin',evidence:['sb1'],note:'n'}],ask:['a']}}];imp.decisions=buildDecisions({basics:{name:'Z'},lists:{Skills:['New']}},'en',{}).D;proposal={headline:'H',summary:'S 9',include:['sb1'],rewrites:[{id:'sb1',text:'t'}],missing:['m'],questions:['q']};setAside('Old')};globalThis.fitted=(a,b,c,d,list)=>{printed();const l=(id,n)=>Array.from({length:n},(_,i)=>({id:id+i,text:'Line '+i})),role=(id,start,n)=>({id,title:id,start,bullets:l(id,n)});page({roles:[role('d','2022',d),role('c','2021',c),role('b','2020',b),role('a','2019',a)],lists:[{title:'Languages',items:l('l',list)}]});const pages=()=>{pageCache.k='';return pageCount(blocks())},off=()=>'abcdl'.split('').map((k)=>Object.keys(state.baseHidden).filter((x)=>x[0]===k).length);fitPages();return {pages,off}};globalThis.read1=(t)=>{el('#impFile').files=[];el('#impText').value=t;eval('(()=>{const cap=()=>null;'+inTurn(structure)+inTurn(readResume)+'readResume()})()')};globalThis.asManager=(answer)=>{let p;const claudeText=(x)=>{p=x;return answer?{text:'x '+answer}:{error:'Claude is busy.'}};eval('('+inTurn(managerRead)+')')();return p};globalThis.moving=(name,more='')=>{const text=(n)=>inClosure('inTurn('+n+')');return inClosure('(()=>{const soon=(p)=>p;'+text('readDocs')+more+text(name)+'return '+name+'})()')};globalThis.dataFile=(store,docs={})=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-01T1',store,docs});globalThis.planned=(gap,p)=>{const got=[],pl=el('#plan'),was=document.createElement;document.createElement=()=>({});pl.isConnected=true;pl.querySelector=(s)=>s==='.lll'?{after:(x)=>got.push(x.innerHTML.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim())}:null;el('#planH').textContent=gap;return (f)=>{f();document.createElement=was;return got.pop()||''}};",
  "pages": [
   "site/index.html"
  ],
@@ -424,7 +424,7 @@
   {
    "name": "a backup file brings back each saved part, takes the newer copy, and refuses a damaged file",
    "page": "site/move.js",
-   "run": "(()=>{const text=['jf-board-at','jf-cvrec-synced','jf-cvoff','jf-dens'],json=['jf-stage','jf-notes','jf-moved','jf-next','jf-star','jf-chk','jf-profile','jf-cv','jf-cvrec','jf-cvrec-aside','jf-coach','jf-coach-sel','jf-compass','jf-compass-ui','jf-grow','jf-grow-res','jf-filt'],file=(store,docs={},more)=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-23',store,docs,...more});text.forEach((k)=>localStorage.setItem(k,'5'));json.forEach((k)=>localStorage.setItem(k,JSON.stringify({k})));const f=newest({store:readStore(),docs:{}}),back=read(file(f.store,f.docs));const lost=[...text,...json].filter((k)=>back.store[k]!==localStorage.getItem(k));const doc=(o,updatedAt)=>({json:JSON.stringify(o),updatedAt}),two=read(file({'jf-stage':'{\"a\":\"short\"}','jf-board-at':'5','jf-cvrec':'{\"n\":\"new\",\"updatedAt\":9}','jf-coach':'{\"n\":\"old\",\"updatedAt\":2}'},{board:doc({state:{a:'offer'}},7),cv:doc({n:'old',updatedAt:3},3),coach:doc({n:'new',updatedAt:4},4)})).store;return [lost,...['jf-stage','jf-cvrec','jf-coach'].map((k)=>{const o=JSON.parse(two[k]);return o.a||o.n}),read(file({'jf-stage':'{\"a\":'})),read(file({'jf-stage':'{}'},{},{app:'other'})),read('')]})()",
+   "run": "(()=>{const text=['jf-board-at','jf-cvrec-synced','jf-cvoff','jf-dens'],json=['jf-stage','jf-notes','jf-moved','jf-next','jf-star','jf-role','jf-chk','jf-profile','jf-cv','jf-cvrec','jf-cvrec-aside','jf-coach','jf-coach-sel','jf-compass','jf-compass-ui','jf-grow','jf-grow-res','jf-filt'],file=(store,docs={},more)=>JSON.stringify({app:'job-funnel',v:1,at:'2026-12-23',store,docs,...more});text.forEach((k)=>localStorage.setItem(k,'5'));json.forEach((k)=>localStorage.setItem(k,JSON.stringify({k})));const f=newest({store:readStore(),docs:{}}),back=read(file(f.store,f.docs));const lost=[...text,...json].filter((k)=>back.store[k]!==localStorage.getItem(k));const doc=(o,updatedAt)=>({json:JSON.stringify(o),updatedAt}),two=read(file({'jf-stage':'{\"a\":\"short\"}','jf-board-at':'5','jf-cvrec':'{\"n\":\"new\",\"updatedAt\":9}','jf-coach':'{\"n\":\"old\",\"updatedAt\":2}'},{board:doc({state:{a:'offer'}},7),cv:doc({n:'old',updatedAt:3},3),coach:doc({n:'new',updatedAt:4},4)})).store;return [lost,...['jf-stage','jf-cvrec','jf-coach'].map((k)=>{const o=JSON.parse(two[k]);return o.a||o.n}),read(file({'jf-stage':'{\"a\":'})),read(file({'jf-stage':'{}'},{},{app:'other'})),read('')]})()",
    "want": [
     [],
     "offer",
@@ -434,7 +434,7 @@
     null,
     null
    ],
-   "source": "The 21 names are the ones that the views save. The board of the account is from 7, after 5. The CV here is from 9, after 3."
+   "source": "The 22 names are the ones that the views save. The board of the account is from 7, after 5. The CV here is from 9, after 3."
   },
   {
    "name": "the year of birth is not a year of work",
@@ -3670,6 +3670,319 @@
    "want": "Soren-Lukasz-Weiss-Munoz",
    "source": "The usual plain letters: ø is o, ł is l, ß is ss, ñ is n.",
    "from": "a fresh reader of round 6, 23 December 2026"
+  },
+  {
+   "name": "a CV that the person changes in one tab stays when the person goes on in another tab",
+   "page": "site/cv.js",
+   "run": "(()=>{page({updatedAt:5,basics:{name:'Mine'}});writing=pending=dirtyCloud=false;const r=[],rec=(name,updatedAt)=>({v:1,updatedAt,basics:{name}}),say=()=>state.basics.name;otherTab('cvrec',rec('Newer',9));r.push(say());otherTab('cvrec',rec('Older',7));r.push(say());otherTab('coach',rec('Not a CV',99));r.push(say());localStorage.setItem('jf-cvrec','{');otherTab('cvrec','x');r.push(say());return r})()",
+   "want": [
+    "Newer",
+    "Newer",
+    "Newer",
+    "Newer"
+   ],
+   "source": "The browser tells each other tab of a page about a save (the storage event of the HTML standard). The higher number is the newer copy. Each view saves its whole part.",
+   "from": "Two open tabs wrote their old copy over the work of each other. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "a story that the person writes in one tab stays when the person goes on in another tab",
+   "page": "site/coach.js",
+   "run": "(()=>{const story=(title)=>[{id:'a',title,themes:[]}],of=(t,updatedAt)=>({v:1,updatedAt,stories:story(t),narratives:[],sessions:[]});C=norm(of('Mine',5));writing=false;const r=[];otherTab('coach',of('Newer',9));r.push(C.stories[0].title);otherTab('coach',of('Older',7));r.push(C.stories[0].title);otherTab('grow',of('Other',99));r.push(C.stories[0].title);return r})()",
+   "want": [
+    "Newer",
+    "Newer",
+    "Newer"
+   ],
+   "source": "The browser tells each other tab of a page about a save (the storage event of the HTML standard). The higher number is the newer copy. Each view saves its whole part.",
+   "from": "Two open tabs wrote their old copy over the work of each other. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "a choice in the Compass in one tab stays when the person goes on in another tab",
+   "page": "site/compass.js",
+   "run": "(()=>{const of=(floor,updatedAt)=>({v:1,updatedAt,prof:{floor}});C=norm(of(1000,5));writing=false;const r=[];otherTab('compass',of(2000,9));r.push(C.prof.floor);otherTab('compass',of(3000,7));r.push(C.prof.floor);return r})()",
+   "want": [
+    2000,
+    2000
+   ],
+   "source": "The browser tells each other tab of a page about a save (the storage event of the HTML standard). The higher number is the newer copy. Each view saves its whole part.",
+   "from": "Two open tabs wrote their old copy over the work of each other. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "a plan that the person changes in one tab stays when the person goes on in another tab",
+   "page": "site/grow.js",
+   "run": "(()=>{const of=(sel,updatedAt)=>({v:1,updatedAt,sel});C=norm(of('mine',5));writing=false;const r=[];otherTab('grow',of('newer',9));r.push(C.sel);otherTab('grow',of('older',7));r.push(C.sel);return r})()",
+   "want": [
+    "newer",
+    "newer"
+   ],
+   "source": "The browser tells each other tab of a page about a save (the storage event of the HTML standard). The higher number is the newer copy. Each view saves its whole part.",
+   "from": "Two open tabs wrote their old copy over the work of each other. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "the row with the name and the views is never wider than the page",
+   "file": "site/index.html",
+   "find": "\\.ht\\{flex:1 0 auto;max-width:100%\\}",
+   "source": "In CSS a flex item with a basis of auto and no shrinking keeps the width of its longest line. With max-width it goes on to a second line. The browser test measures it at 640, 720, 820 and 1000 pixels.",
+   "from": "Between a phone and a computer the row was wider than the page, and its right end could not be reached. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "when the list of roles does not load, the filters stop nothing and the page keeps the reason on the screen",
+   "run": "(()=>{const was={...COLS};fresh([{id:'l1'}]);for(const k in COLS)delete COLS[k];JOBS=[];el('#ttl').textContent='Your job funnel';const r=[];const go=(f)=>{try{f();r.push('ok')}catch(e){r.push(e.message)}};go(()=>press('#starF',{}));go(()=>{filt.q='ai';applyF()});go(()=>resetFilters());r.push(el('#ttl').textContent);Object.assign(COLS,was);fresh([{id:'l1'}]);r.push(shows('sourced').length);return r})()",
+   "want": [
+    "ok",
+    "ok",
+    "ok",
+    "Your job funnel",
+    1
+   ],
+   "source": "With no roles there is nothing to draw. The name in the header must not say 0 roles, because the list is not empty: it did not come.",
+   "from": "A search or a filter stopped with a script error, and the header said 0 roles. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "each text that sends the person to another view uses the name on its button",
+   "file": "site",
+   "find": "did not load\\. Your network may block it\\. Your CV and the Coach still work\\.",
+   "never": "in Interviews\\.|Open Jobs to try|Your CV and Interviews still work",
+   "source": "The five buttons are Compass, CV, Board, Coach and Grow. Interviews and Jobs are the names of an older page.",
+   "from": "Three messages sent the person to Interviews or to Jobs, and no button has these names. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "the board says so when this browser keeps nothing, and the line goes away when it keeps again or the account has the board",
+   "run": "(()=>{const was=localStorage.setItem,bar=el('#nokeep'),go=(st)=>{JFB.move('s1',st);return bar.hidden!==false},r=[];bar.hidden=true;fresh([{id:'s1'}]);r.push(go('short'));const full=()=>{localStorage.setItem=()=>{throw new Error('full')}};full();r.push(go('apply'));toggleStar('s1');r.push(bar.hidden!==false);localStorage.setItem=was;r.push(go('applied'));const a=firstLoad(null,0);full();r.push(go('interview'));localStorage.setItem=was;fresh([{id:'s1'}]);return r})()",
+   "want": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "source": "In the Web Storage standard, setItem throws when the storage is full or blocked. With an account the board is saved there, so nothing is lost.",
+   "from": "With storage full or blocked, a role moved on the screen and was gone after the page closed, with no word about it. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "the file with the job data has the moves that this browser refused to keep",
+   "page": "site/move.js",
+   "run": "(()=>{const names=['stage','notes','moved','next','star','chk'];names.forEach((k)=>localStorage.removeItem('jf-'+k));localStorage.setItem('jf-stage','{\"old\":\"short\"}');H.board=()=>({state:{a:'applied'},notes:{a:'Ana'},moved:{},nexts:{},chk:{},stars:{}});H.lost=()=>false;const before=readStore()['jf-stage'];H.lost=()=>true;const f=newest({store:readStore(),docs:{}}).store;H.lost=()=>false;return [before,f['jf-stage'],f['jf-notes']]})()",
+   "want": [
+    "{\"old\":\"short\"}",
+    "{\"a\":\"applied\"}",
+    "{\"a\":\"Ana\"}"
+   ],
+   "source": "The line on the board tells the person to save the file, so the file must hold what is on the screen.",
+   "from": "The file read only the storage of the browser, which had refused the moves. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "the tag for a follow-up says why it is there",
+   "run": "(()=>{const at=(d,nexts={w1:'2026-12-17'})=>{day(d);fresh([{id:'w1'}],{state:{w1:'applied'},moved:{w1:'2026-12-10'},nexts});return (card(byId('w1')).match(/tag fu\" title=\"([^\"]*)/)||[])[1]||''};return [at('2026-12-16'),at('2026-12-17'),at('2026-12-18',{})]})()",
+   "want": [
+    "",
+    "Applied, and it is time for the next step: send a follow-up",
+    "Applied, and it is time for the next step: send a follow-up"
+   ],
+   "source": "The page sets the next step 7 days after an application, on 17 December, and the tag comes on that day. With no next step it comes after more than 7 days.",
+   "from": "The tag said that the application was over 10 days old and had no next step, and it came after 7 days, with a next step. Found in the review before the page became public, 24 December 2026."
+  },
+  {
+   "name": "a role that left the list stays on the board with its title, its stage and its note, and the person can still move it",
+   "run": "(()=>{day('2026-12-10');const again=(list)=>fresh(list,Object.fromEntries([['state','stage'],['notes','notes'],['moved','moved'],['nexts','next'],['chk','chk'],['stars','star'],['roles','role']].map(([k,n])=>[k,saved(n)])));fresh([{id:'i1',t:'Coach',c:'Uno'},{id:'i2',t:'Lead',c:'Dos'},{id:'i3'},{id:'i4'}]);JFB.move('i1','interview');open('i2');tap({},{id:'nt',value:'Call Ana'},'input','#dlg');closeDlg();JFB.move('i3','passed');again([{id:'i4'}]);const r=[shows('interview'),shows('sourced'),shows('passed'),el('#ttl').textContent.slice(0,7)];const card=goneCard(byId('i1')).replace(/<[^>]*>/g,' ');open('i2');const text=onScreen('#dlgb');closeDlg();r.push(card.includes('Coach')&&card.includes('Uno')&&card.includes('No longer in the list'),text.includes('Lead')&&text.includes('Call Ana'));JFB.move('i1','offer');r.push(shows('offer'),saved('stage').i1,saved('role').i1);again([{id:'i4'}]);r.push(shows('offer'));return r})()",
+   "want": [
+    [
+     "i1"
+    ],
+    [
+     "i2",
+     "i4"
+    ],
+    [],
+    "1 roles",
+    true,
+    true,
+    [
+     "i1"
+    ],
+    "offer",
+    {
+     "t": "Coach",
+     "c": "Uno"
+    },
+    [
+     "i1"
+    ]
+   ],
+   "source": "By hand. The second list has only the fourth role. The first one is in an interview and the second one has a note. The third one was only passed, so nothing of it is lost. A role with a note stands before the ones that nobody touched.",
+   "from": "A person in the middle of an interview lost sight of the role and its notes when refresh/jobs/merge.py took it off the list. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "a role that left the list takes its title from its star, when it was saved before the titles",
+   "run": "(()=>{fresh([{id:'i4'}],{state:{i1:'interview'},stars:{i1:{t:'Coach',c:'Uno',at:'2026-12-01'}}});const j=byId('i1');return [j.t,j.c,j.named]})()",
+   "want": [
+    "Coach",
+    "Uno",
+    true
+   ],
+   "source": "By hand. The star has kept the title and the company since the first version.",
+   "from": "The board said \"Title not saved\" for a role whose star had the title. Found by a fresh reader on 24 December 2026."
+  },
+  {
+   "name": "a stage and a note from before the board kept titles still show, and a line counts them",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'j1',t:'Coach',c:'Uno'}],{state:{old:'applied',old2:'short',old3:'passed',j1:'short'},notes:{old:'Ana, second call'}});const r=[shows('applied'),shows('short'),shows('passed'),el('#untitled').hidden,el('#untitledN').textContent,saved('role')];open('old');r.push(onScreen('#dlgb').includes('Ana, second call'),onScreen('#dlgb').includes('Title not saved'));closeDlg();fresh([{id:'j1'}]);r.push(el('#untitled').hidden);return r})()",
+   "want": [
+    [
+     "old"
+    ],
+    [
+     "j1",
+     "old2"
+    ],
+    [],
+    false,
+    "2",
+    {
+     "j1": {
+      "t": "Coach",
+      "c": "Uno"
+     }
+    },
+    true,
+    true,
+    true
+   ],
+   "source": "By hand. Two roles in play have no title and are not in the list. The third one was only passed. The role that is still in the list gets its title saved at this visit.",
+   "from": "An older save has a number and no title, so the board could not name the role and said nothing. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "the next actions, the list for interviews and the Compass keep a role that left the list",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'k1',t:'Lead',c:'Dos'}],{state:{gone:'interview',late:'applied'},moved:{late:'2026-11-01'},nexts:{gone:'2026-12-12'},notes:{gone:'Bring the case'},roles:{gone:{t:'Coach',c:'Uno'},late:{t:'Guide',c:'Tres'}}});const health=onScreen('#health'),coach=coachRoles().slice(0,2).map((r)=>[r.t,r.g]);const c=eval('('+inTurn(compassData).replace('Promise.all([loadCo(),loadDetail(GEN)]).catch(()=>{})','0').replace('jobsReady()','0')+')')();filt.min=70;filt.cats.add('QA & Quality');render();const hid=shows('interview');filt.q='nothing like it';render();const search=shows('interview');return [health.includes('Prepare · Uno'),health.includes('Follow up · Tres'),coach,c.interview,c.follow.map((x)=>x.t),c.counts.interview,c.roles.length,hid,search]})()",
+   "want": [
+    true,
+    true,
+    [
+     [
+      "Coach",
+      "Interviewing"
+     ],
+     [
+      "Guide",
+      "Applied"
+     ]
+    ],
+    [
+     {
+      "id": "gone",
+      "t": "Coach",
+      "c": "Uno",
+      "next": "2026-12-12"
+     }
+    ],
+    [
+     "Guide"
+    ],
+    1,
+    1,
+    [
+     "gone"
+    ],
+    []
+   ],
+   "source": "By hand. One role in an interview and one application with no answer left the list. The roles to compare in the Compass are only the ones of the list. A search for other words hides the role.",
+   "from": "Each of these read only the list of today. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "the titles go to the other device and stay there, also after a board that has none",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'m1'}],{state:{lost:'interview'}},5,{state:{lost:'interview'}});const a=firstLoad({state:{lost:'interview'},notes:{lost:'x'},roles:{lost:{t:'Coach',c:'Uno'}}},9),r=[saved('role'),shows('interview'),byId('lost').t];a.tell({state:{lost:'offer'},notes:{lost:'x'}},20);r.push(saved('role'),shows('offer'));a.tell({state:{},notes:{}},30);r.push(saved('role'),shows('offer'));return r})()",
+   "want": [
+    {
+     "lost": {
+      "t": "Coach",
+      "c": "Uno"
+     }
+    },
+    [
+     "lost"
+    ],
+    "Coach",
+    {
+     "lost": {
+      "t": "Coach",
+      "c": "Uno"
+     }
+    },
+    [
+     "lost"
+    ],
+    {},
+    []
+   ],
+   "source": "By hand. The second board comes from a page that does not know titles yet. The last one removed the stage and the note, so the title has nothing to stand for.",
+   "from": "Part of the repair above: a title that does not travel is lost on the other device."
+  },
+  {
+   "name": "a move that this browser refused to keep stays when another tab saves, and the change of that tab comes in too",
+   "run": "(()=>{const was=localStorage.setItem;day('2026-12-10');fresh([{id:'n1'},{id:'n2'},{id:'n3'}],{state:{n1:'short',n2:'short'}});localStorage.setItem=(k,v)=>{if(k==='jf-stage')throw new Error('full');was(k,v)};JFB.move('n1','applied');localStorage.setItem=was;otherTab('star',{n2:{t:'A',c:'B'}});const r=[shows('applied'),shows('short'),stars.n2.t];localStorage.setItem=(k,v)=>{if(k==='jf-stage')throw new Error('full');was(k,v)};localStorage.setItem=was;otherTab('stage',{n1:'short',n2:'offer'});r.push(shows('applied'),shows('offer'));toggleStar('n3');r.push(saved('stage'));fresh([{id:'n1'}]);return r})()",
+   "want": [
+    [
+     "n1"
+    ],
+    [
+     "n2"
+    ],
+    "A",
+    [
+     "n1"
+    ],
+    [
+     "n2"
+    ],
+    {
+     "n1": "applied",
+     "n2": "offer"
+    }
+   ],
+   "source": "By hand. This tab moved the first role and the browser refused it. The other tab first saves a star, and then moves the second role.",
+   "from": "A star in a second tab made the first one read the old stages again, while the line still offered to save the move. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "a file that does not fit never reloads over moves that are only on the screen",
+   "page": "site/move.js",
+   "run": "(()=>{Object.keys(KEYS).forEach((k)=>localStorage.removeItem(k));localStorage.setItem('jf-stage','{\"a\":\"applied\"}');const was=localStorage.setItem,kept={};let turned=0;globalThis.sessionStorage={setItem:(k,v)=>{kept[k]=v}};const load=location.reload;location.reload=()=>{turned+=1};localStorage.setItem=()=>{throw new Error('full')};JFMOVE.stop=()=>{};JFMOVE.account=()=>null;const lost=JFMOVE.lost;JFMOVE.lost=()=>true;moving('put')(read(dataFile({'jf-stage':'{\"a\":\"offer\"}'})));JFMOVE.lost=lost;localStorage.setItem=was;location.reload=load;Object.keys(KEYS).forEach((k)=>localStorage.removeItem(k));return [turned,'jf-loaded' in kept]})()",
+   "want": [
+    0,
+    false
+   ],
+   "source": "By hand. The browser refuses each save, and the board says that it holds newer moves. A reload would show the old board.",
+   "from": "The page went back to the last saved board and said that nothing was lost. Found by a fresh reader on 24 December 2026."
+  },
+  {
+   "name": "a file that does not fit in this browser leaves what was here, and says that it was not loaded",
+   "page": "site/move.js",
+   "run": "(()=>{const names=['stage','notes','star','coach','cvrec','filt'];Object.keys(KEYS).forEach((k)=>localStorage.removeItem(k));names.forEach((k)=>localStorage.setItem('jf-'+k,JSON.stringify({[k]:'mine'})));const all=()=>names.map((k)=>localStorage.getItem('jf-'+k)).join(),before=all(),was=localStorage.setItem,size=()=>Object.keys(KEYS).reduce((n,k)=>n+(localStorage.getItem(k)||'').length,0),kept={};globalThis.sessionStorage={setItem:(k,v)=>{kept[k]=v}};localStorage.setItem=(k,v)=>{if(size()+v.length>300)throw new Error('full');was(k,v)};JFMOVE.stop=()=>{};JFMOVE.account=()=>null;moving('put')(read(dataFile({'jf-stage':'{\"a\":\"offer\"}','jf-notes':'{\"a\":\"'+'x'.repeat(400)+'\"}'})));const r=[all()===before,kept['jf-loaded'].split('|')[0]];moving('put')(read(dataFile({'jf-stage':'{\"a\":\"offer\"}','jf-notes':'{\"a\":\"'+'y'.repeat(200)+'\"}'})));r.push(saved('stage'),localStorage.getItem('jf-coach'),kept['jf-loaded'].split('|')[0]);localStorage.setItem=was;Object.keys(KEYS).forEach((k)=>localStorage.removeItem(k));return r})()",
+   "want": [
+    true,
+    "none",
+    {
+     "a": "offer"
+    },
+    null,
+    "here"
+   ],
+   "source": "By hand. The stand-in keeps 300 letters. The first file needs 400, so nothing changes. The second one fits once the old data is out of the way.",
+   "from": "The parts of the file went in one by one, so a nearly full browser had half of it and half of the old data, and the page said that nothing was loaded. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "a backup file keeps the titles of the roles, also when the board of the account has none yet",
+   "page": "site/move.js",
+   "run": "(()=>{const f=newest({store:{'jf-stage':'{\"a\":\"offer\"}','jf-role':'{\"a\":{\"t\":\"Coach\"}}','jf-board-at':'5'},docs:{board:{json:'{\"state\":{\"a\":\"offer\"}}',updatedAt:9}}}).store,g=newest({store:{},docs:{board:{json:'{\"state\":{\"a\":\"offer\"},\"roles\":{\"a\":{\"t\":\"Lead\"}}}',updatedAt:9}}}).store,h=newest({store:{'jf-stage':'{}','jf-role':'{\"a\":{\"t\":\"Coach\"}}','jf-board-at':'5'},docs:{}});return [f['jf-role'],g['jf-role'],JSON.parse(h.docs.board.json).roles]})()",
+   "want": [
+    "{\"a\":{\"t\":\"Coach\"}}",
+    "{\"a\":{\"t\":\"Lead\"}}",
+    {
+     "a": {
+      "t": "Coach"
+     }
+    }
+   ],
+   "source": "By hand. The board of the account can come from a page that did not know titles.",
+   "from": "Part of the repair above: the file is how a person takes the board to another browser."
   }
  ],
  "known": []
