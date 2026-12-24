@@ -670,6 +670,8 @@ const appliedOn=id=>(chk[id]&&chk[id].ap)||(SENT.test(state[id])?moved[id]:'')||
 function setAp(id,v){const o=chk[id]||{};if(v)o.ap=v;else delete o.ap;if(Object.keys(o).length)chk[id]=o;else delete chk[id];put('jf-chk',chk)}
 function record(id,to){const j=byId(id),pa=chk[id]&&chk[id].ap,had=appliedOn(id);undo.push({id,prev:state[id],pm:moved[id],pn:nexts[id],pa,from:j?stageOf(j):null});setAp(id,SENT.test(to)?had||today():to==='passed'?had:'');if(to==='applied')nexts[id]=plusDays(7);else if(to==='passed'||(state[id]==='applied'&&to!=='applied'&&moved[id]&&nexts[id]===new Date(Date.parse(moved[id])+7*864e5).toISOString().slice(0,10)))delete nexts[id];if(undo.length>30)undo.shift();state[id]=to;moved[id]=today();save();saveX();if(to==='applied')cvApplied(id)}
 const filtersOn=()=>!!(filt.q||filt.cats.size||filt.src||filt.where||!filt.elig||filt.min||filt.age||filt.paid||filt.coT||filt.noLay||filt.star||filt.rec);
+/* The words of eligFor and of a role with no word. The board reads their first words, so they are names: a translation changes them on the screen only. */
+const ELIGS=['In your city','Out of reach: hybrid elsewhere','Out of reach: on-site','Maybe: check work mode','Maybe: not stated'];
 const okElig=j=>!/^(Restricted|On-site abroad|LATAM on-site|Other country|Out of reach|Unclear)/.test(j.elig);
 const maybe=j=>/^Maybe/.test(j.elig);
 const age=d=>{if(!d)return'';const n=Math.round(daysAgo(d));return isNaN(n)?'':n<1?'today':n<31?n+'d ago':Math.round(n/30)+'mo ago'};
@@ -1299,10 +1301,11 @@ function wrapSample(s){const opt=o=>{if(!o)return undefined;const c={};['modelTi
   const inp=x=>typeof x==='string'?x:JSON.parse(JSON.stringify(x));
   const f=(x,o)=>s(inp(x),opt(o));f.json=(x,o)=>s.json(inp(x),opt(o));return f}
 /* roles worth practising for: the ones in play first, then the best eligible matches */
-function coachRoles(){if(!JOBS.length)return[];const rank={interview:0,applied:1,apply:2,short:3};const seen=new Set(),out=[];
-  const push=(j,g)=>{if(seen.has(j.id))return;seen.add(j.id);out.push({id:j.id,t:j.t,c:j.c,g,m:mt(j),stage:stName(stageOf(j))})};
+/* with no CV no role is ranked, so it has no number */
+function coachRoles(){if(!JOBS.length)return[];const ranked=CV||fitsKnown();const rank={interview:0,applied:1,apply:2,short:3};const seen=new Set(),out=[];
+  const push=(j,g)=>{if(seen.has(j.id))return;seen.add(j.id);out.push({id:j.id,t:j.t,c:j.c,g,m:ranked?mt(j):'',stage:stName(stageOf(j))})};
   onBoard().filter(j=>rank[stageOf(j)]!==undefined).sort((a,b)=>rank[stageOf(a)]-rank[stageOf(b)]||mt(b)-mt(a)).forEach(j=>push(j,stName(stageOf(j))));
-  JOBS.filter(j=>okElig(j)&&stageOf(j)!=='passed').sort(SORTS.m).slice(0,30).forEach(j=>push(j,'Top matches'));return out.slice(0,80)}
+  JOBS.filter(j=>okElig(j)&&stageOf(j)!=='passed').sort(SORTS.m).slice(0,30).forEach(j=>push(j,ranked?'Top matches':'Open roles'));return out.slice(0,80)}
 function roleCtx(id){const j=byId(id);if(!j)return null;const ap=REC&&Array.isArray(REC.apps)?REC.apps.find(a=>a&&a.jobId===id):null;const r=CV?matchOf(j):null;
   return{id:j.id,t:j.t,c:j.c,ls:j.ls.slice(),elig:j.elig,fam:j.fam.slice(),why:j.why.slice(),gaps:j.gaps.slice(),snip:j.snip||'',url:j.url||'',stage:stName(stageOf(j)),
     posting:String(PASTE[id]||(ap&&ap.posting)||''),miss:r?r.miss.slice():[],open:r?r.open.slice():[],version:ap?ap.id:''}}
@@ -1438,13 +1441,13 @@ const KIT_ROUTES={'engineering-enabler':['Eng Enablement','Dev Productivity','AI
 function unranked(){return !CV&&(isOwn()||!PROF)}
 function needCV(){$('#needcv').hidden=!(isOwn()&&!CV)}
 function eligFor(j){const e=j.elig0,loc=fold(j.ls.join(' | ')),mode=fold(j.mode||''),city=fold(PROF.city.split(',')[0].trim());
-  if(e==='On-site abroad'&&city&&PROF.accept!=='remote'&&loc.includes(city))return'In your city';
+  if(e==='On-site abroad'&&city&&PROF.accept!=='remote'&&loc.includes(city))return ELIGS[0];
   if(e!=='Córdoba'&&e!=='Argentina')return e;
   const ok=e==='Córdoba'&&city.includes('cordoba')?'Córdoba':'Argentina',near=!!city&&loc.includes(city),ba=/buenos aires|\bcaba\b|capital federal/.test(loc),reach=near||(PROF.accept!=='remote'&&PROF.ba&&ba);
   if(/remot/.test(mode))return ok;
-  if(/hybrid|hibrid/.test(mode))return PROF.accept!=='remote'&&reach?ok:'Out of reach: hybrid elsewhere';
-  if(/on.?site|presencial/.test(mode))return PROF.accept==='onsite'&&reach?ok:'Out of reach: on-site';
-  return loc.replace(/argentina|[|,\s]/g,'')===''?ok:'Maybe: check work mode'}
+  if(/hybrid|hibrid/.test(mode))return PROF.accept!=='remote'&&reach?ok:ELIGS[1];
+  if(/on.?site|presencial/.test(mode))return PROF.accept==='onsite'&&reach?ok:ELIGS[2];
+  return loc.replace(/argentina|[|,\s]/g,'')===''?ok:ELIGS[3]}
 /* a posting can name a contact of the person who collected it: hide that from other profiles (display only), and prefer neutral posting keywords */
 const noVia=c=>c.replace(/\s*\((?:[^()]*\bvia\b[^()]*|[^()]*1st[- ]degree[^()]*)\)/gi,'').trim()||c;
 const noNote=t=>/^Note:[\s\S]*?(1st[- ]degree|Founder is)/i.test(t)?t.replace(/^Note:[\s\S]*?(?=Hiring post by|$)/i,''):t;
@@ -1467,7 +1470,7 @@ const safeUrl=u=>{u=S(u);return /^https?:\/\/\S/i.test(u)?u:''};   // never java
 const isoDate=d=>{d=S(d);let m=d.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];m=d.match(/^(\d\d)[-/](\d\d)[-/](\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:''};
 function norm(r,i){if(!r||typeof r!=='object')return null;const id=S(r.id);if(!id)return null;
   const j={id,t:S(r.t)||'Untitled role',c:S(r.c)||'Unknown company',ls:A(r.ls),url:safeUrl(r.url),d:isoDate(r.d),
-    s:Math.max(0,Math.min(100,Math.round(+r.s)||0)),fam:A(r.fam),why:A(r.why),gaps:A(r.gaps),elig:S(r.elig)||'Maybe: not stated',
+    s:Math.max(0,Math.min(100,Math.round(+r.s)||0)),fam:A(r.fam),why:A(r.why),gaps:A(r.gaps),elig:S(r.elig)||ELIGS[4],
     src:A(r.src),st:STAGE_NAME[r.st]?r.st:'sourced',desc:!!r.desc,pay:Array.isArray(r.pay)&&r.pay.length===3&&r.pay.every(Number.isFinite)&&r.pay[0]>0?r.pay:null,mode:S(r.mode),sal:S(r.sal),ap:S(r.ap),snip:S(r.snip),kw:A(r.kw),yrs:+r.yrs>0?Math.round(+r.yrs):0,_i:i};
   if(!j.ls.length)j.ls=['—'];if(!j.src.length)j.src=['Web'];if(!j.fam.length)j.fam=['Other'];return j}
 function decodeCore(d){if(d&&d.fx&&+d.fx.mep>0)FX={mep:+d.fx.mep,date:S(d.fx.date)};const K=d.k||{},base=Date.parse(d.base),DM={},day=n=>DM[n]||(DM[n]=new Date(base-n*864e5).toISOString().slice(0,10)),

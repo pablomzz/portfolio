@@ -22,7 +22,7 @@ const TOOLKIT = new Set(["days", "hours", "minutes", "weeks", "months", "items",
 
 const PROJECTS = {
   "roleplay-academy": { own: "en", also: ["negotiation", "tactics", "investigation", "improvisation", "survival", "intrigue", "leadership", "horror", "drama", "collaboration", "exploration", "comedy"] },
-  "job-funnel": { own: "en", also: [], json: { "resources.json": ["name", "intro", "why", "t", "c", "gap"] } },
+  "job-funnel": { own: "en", also: [], saved: ["ELIGS"], json: { "resources.json": ["name", "intro", "why", "t", "c", "gap"] } },
   "reinvention-kit": { own: "en", also: [], saved: ["CERT_STATUS", "CONVO_KINDS", "SEE_OPTS", "WO_KINDS", "convo_roles", "reviewer_roles", "opts"] },
   "survival-kit": { own: "es", also: ["esencial", "esenciales", "útil", "útiles", "ficha", "fichas", "bajo", "medio", "alto"], data: ["const CH=["], put: { "const CH=[": (lang) => require("../survival-kit/build.js").library(lang).slice(1) + ";" } },
   "noche-de-los-museos": { own: "es", also: ["lugar", "lugares"], data: ["const B=", "const KML="] },

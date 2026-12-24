@@ -124,6 +124,13 @@ function addInside(p, dest) {
   }
 }
 
+// The profile of the first reader of the Job Funnel shows scores that are in the job files. The files here have none, or made-up ones,
+// so the owner of this page sets up a search like any other person.
+function forEveryone(all) {
+  const file = path.join(all, "job-funnel", "index.html");
+  if (fs.existsSync(file)) edit(file, [["const ORIGINAL=true;", "const ORIGINAL=false;"]]);
+}
+
 function shareJobs(all, jobFiles) {
   const readers = JOB_READERS.filter(([id]) => fs.existsSync(path.join(all, id)));
   if (!readers.length) return;
@@ -148,6 +155,7 @@ function build(dest, jobFiles, { oneLanguage = false } = {}) {
     for (const lang of ["en", "es"]) fs.copyFileSync(path.join(__dirname, picture(p.id, lang)), path.join(dest, picture(p.id, lang)));
     addProject(p, path.join(dest, "projects", p.id));
   }
+  forEveryone(path.join(dest, "projects"));
   shareJobs(path.join(dest, "projects"), jobFiles);
   for (const p of projects) {
     const own = path.join(dest, "projects", p.id);

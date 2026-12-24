@@ -22,6 +22,7 @@ npm run check:languages
 
 - `${0}` is a value and `<1>…</1>` is a link or another tag. The translation keeps the tags. It may move a value or leave it out, and it cannot add one.
 - `null` means that the text stays as it is, such as a name.
+- A text that the code also compares, or reads the first words of, is a name. Put it in a list, and name the list under `saved` in `build.js`: then it changes on the screen only.
 - A key that starts with `screen: ` is for a word that changes only on the screen. `screen: due *` also changes what comes after the word.
 - A long text has a short key: its first 60 characters and a code.
 
