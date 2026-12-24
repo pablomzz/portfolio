@@ -519,6 +519,7 @@ What to do differently:
 
 ## 261224: the first repair of dead links
 - Learned: no dead link had to go without a replacement, and archive.org was out of reach. For most of them, the owner of the old page has a new one.
+- Learned: a stored copy hid that a new page was gone too. The link check on the branch found it, so run that check before the pull request.
 - Learned: a new page seldom says the same as the old one. The reader with a fresh context found two texts that still described the old page.
 - Learned: a search can offer an address with the name of the place that belongs to someone else. One of them sent the reader on to a site about audio books, so the map uses the page of the city.
 - Learned: the official page itself had links with a broken form, and the map had copied them.

@@ -4,14 +4,14 @@ Author: Pablo Mazzeo
 Date: 261224
 
 ## Problem
-The first weekly check of the links found 23 that are gone, in four projects. A person who presses one of them gets an error page, and cannot check what the project says.
+The first weekly check of the links found 23 that are gone, in four projects. A second look showed one more, in the map of the museums. A person who presses one of them gets an error page, and cannot check what the project says.
 
 ## Outcome
-Each of the 23 links opens a page that says the same as the old one, or the text around it changes to what the new page says.
+Each of these links opens a page that says the same as the old one, or the text around it changes to what the new page says.
 
 ## Who and what it touches
 - Users: people who use the Reinvention Kit, the Job Funnel, the survival guide and the map of the Noche de los Museos.
-- Cards and screens: four items of the kit's Library, two of its flashcards, two of its example postings, one course of the Job Funnel, the sources of three chapters of the guide, and twelve places of the map.
+- Cards and screens: four items of the kit's Library, two of its flashcards, two of its example postings, one course of the Job Funnel, the sources of three chapters of the guide, and thirteen places of the map.
 - Data or packs: `apps/kit/src/packs/fdpm.json`, for links only.
 - Build, scripts or release steps: none.
 
@@ -24,7 +24,7 @@ Each of the 23 links opens a page that says the same as the old one, or the text
 - none
 
 ## Done when
-- [ ] The link check on GitHub finds none of the 23 links any more, and opens each new one.
+- [ ] The link check on GitHub finds none of these links any more, and opens each new one.
 - [ ] The owner has read which pages change.
 
 ## Status

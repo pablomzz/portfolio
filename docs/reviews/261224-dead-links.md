@@ -1,4 +1,4 @@
-# Review: repair the 23 links that no longer open
+# Review: repair the links that no longer open
 
 Read on 24 December 2026, before the pull request.
 
@@ -16,9 +16,11 @@ Read on 24 December 2026, before the pull request.
 - Left: the survival guide says that a CiDi 2 is validated at a service centre or online. No source of the chapter says so. This was so before this change, or was in the page that is gone, which nobody can read now.
 
 ## The survival guide
-No advice changed. The page of the Food Standards Agency supports the advice on smoked fish. The two new sources of chapter 27 support the online procedure, the meter, the CiDi 2 for benefits, the credit line and the community scheme.
+No advice changed. The two new sources of chapter 27 support the online procedure, the meter, the CiDi 2 for benefits, the credit line and the community scheme.
+
+The source for smoked fish changed after this review. The reader had read a stored copy of a page of the Food Standards Agency, and the link check on GitHub then found that page gone. The new source is the page on Listeria of the same agency, on gov.uk. A second session with a fresh context read it. The page says that pregnant people and people with a weak immune system must avoid cold smoked fish, and that cooked smoked fish is safer. It asks older people to be aware of the risk. It gives no advice on fish for babies, so that part of the guide has no source there. Nothing contradicts the guide. Two details stay as they were, for the owner: the page says "steaming hot all the way through", and the guide says "bien cocido". The page also says to use an opened food within two days when its label says nothing.
 
 ## What the reader could not check
 The two pages of the Faculty of Medicine, which refused its fetch. The session that made the change had read them in a browser. Nobody could read the old pages again.
 
-Findings: important=2 nit=5 (nits shown: 5)
+Findings: important=2 nit=7 (nits shown: 7)
