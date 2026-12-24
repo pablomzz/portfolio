@@ -71,7 +71,7 @@ The page starts private, and only the owner can share it. To share it shares eve
 
 ## What fills this page each week
 
-Each project also has its own page. The owner decided on 22 December 2026 that the refreshes fill both, with the same scripts.
+Each project also has its own page. The owner decided on 22 December 2026 that the refreshes fill both, with the same scripts. Since 24 December they are parts of one weekly run (`refresh/weekly.md`), which also compares this page with the repository.
 
 | Refresh | On the project's own page | On this page |
 |---|---|---|

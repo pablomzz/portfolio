@@ -6,7 +6,7 @@ Each item is a list: `[scope, topic, place, day, title, text, [[source, link], â
 
 ## Steps
 
-1. Get `links.json` from the branch `refresh-data`, as in `kit.md`. Its rows with the list `survival-kit` are links that are gone. Take each of those items out: `node refresh/survival-kit/news.js --drop "<title>"`.
+1. Get `links.json` as in `weekly.md`. In `bad`, its rows with the list `survival-kit` are links that are gone. Open each one in another way first, as in step 4 of `weekly.md`. An item stays while one of its sources opens. Take the others out: `node refresh/survival-kit/news.js --drop "<title>"`.
 2. Look at the newest day in `news.json`. Search from that day on, in Spanish, with the web search in its "extended" mode. Look first in CÃ³rdoba, then in Argentina, Latin America and the world.
 3. Choose at most eight items. At least two are from CÃ³rdoba, when there are two good ones. Open each page before you use it.
 4. Write them in `new.json`, then `node refresh/survival-kit/news.js --add new.json`. It checks each item, sorts the list, and updates the count and the month on the page.
@@ -15,8 +15,8 @@ Each item is a list: `[scope, topic, place, day, title, text, [[source, link], â
    - Fill the file: short sentences, British spelling, the same numbers. The name of a medium stays, so its value is `null`.
    - `node apps/languages/build.js --add survival-kit en english.json`, then `npm run check:languages`.
 6. Run `node apps/check-pages.js`. It says that the page is not the same as the live one, and that is right.
-7. Open a pull request with the new items in its text, each with its link.
-8. After the owner merges it and says yes to the publish: build the page with `node apps/survival-kit/build.js <new folder>`, publish `index.html` to the live page, and update `apps/survival-kit/live.json`. Then build the Live portfolio with `node apps/portfolio/build.js <new folder>`, and publish only its `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` to that page.
+7. Open a pull request with the new items in its text, each with its link. Say in it which other changes wait for the live page, because a publish of the whole page takes them along. To find them, build the page from `main` and compare it with the live one.
+8. After the owner merges it and says yes to the publish: build the page with `node apps/survival-kit/build.js <new folder>`, publish `index.html` to the live page, and update `apps/survival-kit/live.json` with a pull request. Then build the Live portfolio with `node apps/portfolio/build.js <new folder>`, and publish only its `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` to that page.
 
 ## What fits
 

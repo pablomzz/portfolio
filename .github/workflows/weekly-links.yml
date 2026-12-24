@@ -1,0 +1,35 @@
+name: Weekly links
+
+# Opens the links of every project in apps/projects.json, for the weekly refresh (refresh/weekly.md).
+# Duet's computer cannot reach most sites, and a runner of GitHub can. The result is only in the log of this run: each
+# line starts with "LINKS-JSON ", and "node refresh/links.js --latest" reads it from there. So the job needs no right to
+# write, no secret and no saved file. It installs nothing.
+# A pull request that changes the check runs it once in full, so that a new version is seen before a Sunday.
+
+on:
+  schedule:
+    - cron: "47 22 * * 0" # Sundays 19:47 Córdoba time
+  workflow_dispatch:
+  pull_request:
+    paths: ["refresh/links.js", ".github/workflows/weekly-links.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Open every link once
+        run: node refresh/links.js links.json
+      - name: Print the result
+        run: sed 's/^/LINKS-JSON /' links.json

@@ -42,7 +42,7 @@ It happened four times with `tests/`: `docs/incidents/261223-same-write-other-wo
 4. Ask a reader with a fresh context to find another way around it.
 
 ## A refresh put a wrong thing on a page
-It has not happened. The first scheduled refresh is due on 28 December 2026.
+It has not happened.
 1. Owner: publish the files from before the refresh. Each run keeps them.
-2. Turn the scheduled task off until the cause is known.
+2. Turn the weekly task off until the cause is known. The log in its folder says which part wrote the page.
 3. Add a check to the script in `refresh/` that made the file, and never edit the file by hand.

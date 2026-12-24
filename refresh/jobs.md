@@ -5,7 +5,7 @@ It keeps the job board current: it adds new roles, closes the ones that left the
 | Page | Slug | Its job files | Who can open it |
 |---|---|---|---|
 | Job Funnel | `ce69eabe-1988-4d44-a035-d23dcabc766e` | `jobs-core.json`, `jobs-detail.json`, `companies.json` | everyone |
-| Live portfolio | not written here | the same three names in `projects/jobs-data/` | the owner, until the owner shares it |
+| Live portfolio | `1f64b0a1-5412-42db-879a-6aacbc079cbb` | the same three names in `projects/jobs-data/` | everyone |
 
 ## What it reads, and what it cannot
 

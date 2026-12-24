@@ -16,6 +16,7 @@
   { "file": "full-tests.yml", "name": "Full tests", "days": 9, "from": "2026-12-24" },
   { "file": "config-evals.yml", "name": "Config evals", "days": 9, "from": "2026-12-24" },
   { "file": "bands.yml", "name": "Bands", "days": 9, "from": "2026-12-24" },
-  { "file": "scheduled-scan.yml", "name": "Scheduled scan", "days": 9, "from": "2026-12-24" }
+  { "file": "scheduled-scan.yml", "name": "Scheduled scan", "days": 9, "from": "2026-12-24" },
+  { "file": "weekly-links.yml", "name": "Weekly links", "days": 9, "from": "2026-12-24" }
  ]
 }

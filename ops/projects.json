@@ -14,7 +14,8 @@
  "survival-kit": {
   "risk": "critical", "why": "A person can follow it in an emergency, so a wrong step can hurt someone.", "body": true,
   "checks": ["node tools/cases.js apps/survival-kit", "node apps/survival-kit/check-library.js", "node apps/check-pages.js"],
-  "browser": ["npm run test:portfolio"]
+  "browser": ["npm run test:portfolio"],
+  "proposes": ["refresh/survival-kit.md"]
  },
  "roleplay-academy": {
   "risk": "routine", "why": "A mistake spoils a game, or loses the progress in one browser.",
