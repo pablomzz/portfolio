@@ -179,7 +179,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
-let now=0,open=null,part='',lang='en',aim=null,tries=0,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
 const LANG='portfolio/lang';
@@ -232,10 +232,15 @@ function mark(i){
 function settle(){
  clearTimeout(timer);
  if(open||hand||wide!==box.clientWidth)return;   // behind an open project it has no size, a finger is on it, or the window has a new width: then the observer below puts the slide back
- if(aim!==null&&off(aim)&&tries++<5){box.scrollTo({left:at(aim),behavior:'instant'});timer=setTimeout(settle,60);return}   // the browser stopped on the way
+ if(aim!==null&&off(aim)&&tries<5){
+  // The browser is late, or stopped on the way. A jump on top of a slide that still runs would carry it one step too far. So wait until it stands, and slide again to the same place.
+  const here=box.scrollLeft,runs=here!==seen,smooth=!still.matches&&tries<3;seen=here;
+  if(!runs){tries++;box.scrollTo({left:at(aim),behavior:smooth?'smooth':'instant'})}
+  timer=setTimeout(settle,runs?160:smooth?400:60);return
+ }
  const i=aim!==null&&!off(aim)?aim:nearest(),old=slides.find(s=>!s.inert&&s!==slides[i]),held=old?.contains(document.activeElement);
  clearTimeout(rest);tries=0;
- if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},500);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
+ if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
  if(i!==now)mark(i);
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
