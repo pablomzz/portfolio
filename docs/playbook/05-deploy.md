@@ -112,7 +112,7 @@ Managed settings would make the gates impossible to switch off. Here the owner i
 ### How to measure it
 
 - Leading: time spent waiting at each gate. Source: the hook log, read by hand; `npm run measures` names it as not measured, because the log is not in git.
-- Lagging: gate violations that reach the live page, before and after the hooks. Source: not measured yet: no incident has been recorded in `docs/incidents/`, and the version log names one rollback.
+- Lagging: gate violations that reach the live page, before and after the hooks. Source: not measured yet: the records in `docs/incidents/` are too few for a number, and the version log names one rollback.
 
 ## Play: CI/CD integration and deployment
 

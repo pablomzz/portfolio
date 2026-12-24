@@ -43,10 +43,10 @@ Muchos de estos pasos son nuevos. Están en `main` desde el 23 de diciembre de 2
 
 ## Lo que no está
 
-- **El último paso.** En el repositorio privado, las pruebas semanales fallaron desde el 23 de noviembre hasta su arreglo, el 21 de diciembre. En este todavía no hubo ninguna corrida semanal.
+- **El último paso.** En el repositorio privado, las pruebas semanales fallaron desde el 23 de noviembre hasta su arreglo, el 21 de diciembre. Acá GitHub muestra cada corrida en la pestaña Actions.
 - **Dos personas.** Una sola persona no puede ser la segunda que aprueba. En su lugar lee una sesión que no conoce el cambio, y eso vale menos que la mirada de otra persona del equipo.
 - **Una traba en `main`.** Nuestro control pregunta antes de incorporar un cambio. GitHub también puede frenarlo, cuando la persona a cargo lo activa en la configuración.
-- **El último nivel.** Dos reglas todavía solo aconsejan: qué pruebas correr y con cuánto cuidado mirar. La persona a cargo las activa después de diez cambios sin fallas. [Por ahora, ninguno de diez](README.md#shadow-mode-and-when-it-ends).
-- **La respuesta.** La comparación es el 22 de enero de 2027. Hasta entonces sabemos que cambió la forma de trabajar, y no que el resultado sea más rápido o mejor.
+- **El último nivel.** Dos reglas todavía solo aconsejan: qué pruebas correr y con cuánto cuidado mirar. La persona a cargo las activa después de diez cambios sin fallas. [Cómo se cuentan](README.md#shadow-mode-and-when-it-ends).
+- **La respuesta.** La comparación necesita diez cambios más ya incorporados. Hasta entonces sabemos que cambió la forma de trabajar, y no que el resultado sea más rápido o mejor.
 
 [Todos los números, ronda por ronda](README.md) · [El nivel de cada proyecto](scores.md)

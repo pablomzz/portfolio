@@ -152,5 +152,5 @@ The session transcript and git are the audit trail: the rollback publish, the in
 
 ### How to measure it
 
-- Leading: time from finding a wrong page to the rollback. Source: not measured yet: no incident has been recorded in `docs/incidents/`.
-- Lagging: repeat incidents of the same class, which should fall as evals are added. Source: not measured yet: no incident has been recorded in `docs/incidents/`.
+- Leading: time from finding a wrong page to the rollback. Source: not measured yet: the records in `docs/incidents/` are too few for a number.
+- Lagging: repeat incidents of the same class, which should fall as evals are added. Source: not measured yet: the records in `docs/incidents/` are too few for a number.

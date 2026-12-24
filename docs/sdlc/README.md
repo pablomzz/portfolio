@@ -16,13 +16,13 @@ Where a change waited, before this work. These are the numbers of 23 December 20
 
 Both are a proposal of 23 December 2026, and the owner can change them.
 
-| | Then | Target on 22 January 2027 |
+| | Then | Target, after ten more pull requests |
 |---|---|---|
 | **Speed:** a pull request from opened to merged, median | 31 min | 20 min |
 | **Quality:** merged pull requests that needed a repair within seven days | 5 of 52 (10%) | not more than the old share by the same rule, which the tool prints again |
 | The first bottleneck: a problem from detected to fixed, each new one | 28 days, median of 5 | no new one waits more than 7 days |
 
-The comparison on 22 January reads only what is new: `node tools/flow.js --collect`, then `node tools/flow.js --since 2026-12-24`. Between the two, a session reads the new pull requests and adds what they repaired to `flow.json`. Until then the tool says that the quality is not known. It counts each pull request by the day of its merge, so this work counts too if it is merged by then. Each one gets the same seven days to show a defect, and so do the old ones. It says when there are too few cases to tell, and with one owner that can be the answer in January. Speed went up and quality held: go on. Speed went up and repairs too: add tests for what was missed. No change in speed: look for the bottleneck again.
+The comparison reads only what is new: `node tools/flow.js --collect`, then `node tools/flow.js --since 2026-12-24`. Between the two, a session reads the new pull requests and adds what they repaired to `flow.json`. Until then the tool says that the quality is not known. It counts each pull request by the day of its merge, so this work counts too if it is merged by then. Each one gets the same seven days to show a defect, and so do the old ones. It says when there are too few cases to tell, and with one owner that can be the answer in January. Speed went up and quality held: go on. Speed went up and repairs too: add tests for what was missed. No change in speed: look for the bottleneck again.
 
 ## The rounds
 
@@ -39,7 +39,7 @@ The comparison on 22 January reads only what is new: `node tools/flow.js --colle
 
 ## Shadow mode, and when it ends
 
-`tools/impact.js` chooses, and `ops/impact.json` says if the choice counts. Each run leaves one note that a script can read: the suites that failed, and the ones of them that were not chosen. A failed suite that was not chosen is a miss. The choice can count after ten pull requests in a row with no miss, when the owner changes one word in that file. Only a pull request with a choice smaller than all suites is one of the ten, because no other can show a miss. `node tools/impact.js --shadow <file>` counts the notes, and the head of that file says how to collect them. So far: 0 of 10.
+`tools/impact.js` chooses, and `ops/impact.json` says if the choice counts. Each run leaves one note that a script can read: the suites that failed, and the ones of them that were not chosen. A failed suite that was not chosen is a miss. The choice can count after ten pull requests in a row with no miss, when the owner changes one word in that file. Only a pull request with a choice smaller than all suites is one of the ten, because no other can show a miss. `node tools/impact.js --shadow <file>` counts the notes, and the head of that file says how to collect them.
 
 ## How closely we look
 

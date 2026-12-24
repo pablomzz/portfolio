@@ -13,7 +13,7 @@ This page is for a person or a session that changes something here. `CONTRIBUTIN
 ```sh
 npm install
 npm run build:out        # the kit's full page, out.html; it must print "(5 packs checked)"
-npm run check            # every check that needs no browser, about a minute
+npm run check            # every check that needs no browser, about half a minute
 npm run lint             # ESLint on the build, tools and tests
 ```
 
@@ -22,7 +22,9 @@ npm run lint             # ESLint on the build, tools and tests
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the kit's full page to `../reinvention-kit.html`. `node build.js <file>` builds to another path. |
-| `npm run check` | Runs `check:data` (packs, Library ids, counts), `check:scope` (the app files' layering rules), and the process checks: copy, loop entries, hooks, plan order, plan diff, configuration and the secret scan. |
+| `npm run check` | Runs the 37 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
+| `npm run later` | The same with a clock that is 400 days ahead, to see what turns red by itself. |
+| `npm run test:quality` | Asks each page of the ten projects the same hard questions in Chromium, in both languages: a phone of 320 pixels, axe in light and dark, the Tab key, less motion, no storage, damaged storage, and other sites that never answer. Then it plays a few real mistakes again. `npm run test:quality -- <id>` does one project. |
 | `npm run check:intent` | Checks each intent's format, that a coach-facing change links an Accepted intent, and the issue form against the template. |
 | `npm run signals` | Lists what waits on GitHub and in the records, the oldest first. It only reads. |
 | `node tools/impact.js --base <folder>` | Says which browser suites a change can affect, against a checkout of the base commit. |
@@ -34,7 +36,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run check:evals` | Runs the guardrail evals in `evals/cases/` on temp copies of the repo. Exits 1 below 100%. |
 | `npm run test:tools` | Fixture tests for the plan, fix-order, loop and config checks, including merged branches. |
 | `npm run test:release` | Runs `release.sh --dry-run` on a clean copy and on one with a planted data error, which must stop it. |
-| `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier test commit. A warning only. |
+| `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier commit in `tests/` or in the cases of the kit. A warning only. |
 | `npm run check:secrets` | Scans the tracked files for keys and tokens. Exits 1 on a finding. |
 | `npm run measures` | Prints the stage measures read from git (`docs/project/measures.md`). `npm run measures -- --since <yyyy-mm-dd>` reads one release window; `--json` is for scripts. A report; it always exits 0. |
 | `npm run check:funnel` | Checks the Job Funnel's source: no data files, no personal details, and every script parses. |
@@ -70,7 +72,7 @@ bump.js                  writes the version number
 release.sh               the release steps in one command
 tools/                   pack checks, scope map, view compare, source bundle pack and restore,
                          the hooks (hook-*.js), the process checks (check-*.js) and measures.js
-.claude/                 settings.json (hooks), skills/ (policies), agents/ (subagent definitions)
+.claude/                 settings.json (hooks), rules/ (for one part of the code), skills/ (policies), agents/ (subagents)
 ops/                     risk levels, limits, runbooks and what each project checks
 evals/                   guardrail eval cases and how to add one
 refresh/                 the scripts and the steps of the three refreshes

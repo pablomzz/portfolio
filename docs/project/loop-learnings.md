@@ -483,3 +483,10 @@ What to do differently:
 - Learned: a message for a project that cannot open hid a project that works. The smoke test passed, because it left each project too soon. A look at the pictures found it.
 - **Rule or check changed:** `apps/portfolio/smoke.js` now waits in each project, makes one fail on purpose, and walks the list with the keyboard. The build stops when a project has no drawing. The plan is `docs/plan/261223-ux-pass.md`, and the findings are in `docs/project/ux-pass-261223.md`.
 - Open: a real phone, a screen reader and Safari. The projects' own pages do not have these changes yet.
+
+## 261224: ten projects that are ready for visitors
+- Learned: every project passed its own cases, and all ten showed a white page for as long as one font server did not answer. Nobody had asked the same question of all of them.
+- Learned: repairs bring problems too. Three readings of the repairs found 13 important ones, and all three of the last reading were in the repairs themselves.
+- Learned: the first pass asked only about today. One check had an age limit, so CI would have turned red by itself in January 2027, for everybody.
+- **Rule or check changed:** `apps/quality-smoke.js` asks the same questions of the ten projects and runs in CI. `apps/check-pages.js` stops a page that waits for another site. `tools/check-all.js` runs the checks together and `npm run later` runs them as in 400 days. `CLAUDE.md` is shorter, and the rules of the kit moved to `.claude/rules/kit.md`. The record is `docs/reviews/261224-ready-for-visitors.md`.
+- Open: a person with first aid training has not read the guide. A real phone, a screen reader and Safari. The live pages do not have these changes yet.

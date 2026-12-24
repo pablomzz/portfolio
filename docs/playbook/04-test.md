@@ -55,7 +55,7 @@ Before, a signal that the code worked arrived late: in CI, or when the owner ope
 
 - Leading: share of pull requests whose CI passes on the first run. Source: not measured yet: CI results live on GitHub, and `npm run measures` reads only git.
 - Leading: fix commits that change `tests/` in the same commit or earlier in the pull request. Source: `npm run measures` (Test section).
-- Lagging: review time per pull request, and change failure rate. Source: not measured yet: review times live in the pull request metadata on GitHub, and no incident has been recorded in `docs/incidents/`.
+- Lagging: review time per pull request, and change failure rate. Source: not measured yet: review times live in the pull request metadata on GitHub, and the records in `docs/incidents/` are too few for a number.
 
 ## Play: Continuous evals in CI
 
@@ -108,5 +108,5 @@ The deterministic suite shows whether a guardrail still holds. It does not show 
 ### How to measure it
 
 - Leading: eval pass rate on every run. Source: the last line of `node tools/check-evals.js`, in each run of `.github/workflows/config-evals.yml`.
-- Leading: time from an incident to its eval. Source: not measured yet: no incident has been recorded in `docs/incidents/`.
+- Leading: time from an incident to its eval. Source: not measured yet: the records in `docs/incidents/` are too few for a number.
 - Lagging: regressions caught by the evals in CI against those found after a publish. Source: not measured yet: needs incident records and CI history from GitHub.
