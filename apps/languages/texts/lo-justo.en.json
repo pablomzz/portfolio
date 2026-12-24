@@ -123,7 +123,7 @@
  "Ya hay otra persona con este nombre. Agregale una inicial, así se entiende quién paga.": "There is another person with this name. Add an initial, so that it is clear who pays.",
  "Un alias tiene entre 6 y 20 caracteres: letras, números, pun…#d3d9ff76": "An alias has 6 to 20 characters: letters, numbers, full stops or hyphens. A CBU or CVU has 22 numbers.",
  "Poné el nombre de la persona.": "Write the name of the person.",
- "Los datos quedan guardados solo en este teléfono.": "The data stays only on this phone.",
+ "Los datos quedan guardados solo en este dispositivo.": "The data stays only on this device.",
  "Clarita la Cuenta no mueve plata: te dice cuánto y a qué ali…#0eeb63d4": "Clarita la Cuenta does not move money. It tells you how much and to which alias, and each person makes the transfer from their bank or wallet.",
  "Este navegador no puede guardar la cuenta. Mandá o copiá el resumen antes de cerrar la página.": "This browser cannot save the bill. Send or copy the summary before you close the page.",
  "Solo quedan deudas de menos de ${0}, y el redondeo las deja afuera.": "Only debts under ${0} are left, and the rounding leaves them out.",
