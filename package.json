@@ -43,7 +43,7 @@
     "check:playbook": "node tools/check-playbook.js --self-test && node tools/check-playbook.js",
     "test:pack-edit": "node tools/pack-edit.js --self-test",
     "check:hours": "node tools/check-hours.js --self-test && node tools/check-hours.js",
-    "check": "npm run check:data && npm run check:scope && npm run check:copy && npm run check:loop && npm run check:hooks && npm run check:plan && npm run check:plan-diff && npm run check:dates && npm run check:config && npm run check:secrets && npm run check:intent && npm run check:fix-order && npm run check:evals && npm run check:review-evals && npm run check:cases && npm run check:risk && npm run check:ready && npm run check:flow && npm run check:signals && npm run check:impact && npm run check:scores && npm run test:tools && npm run test:release && npm run check:spec && npm run check:settings && npm run test:bands && npm run check:playbook && npm run check:hours && npm run test:pack-edit && npm run check:funnel && npm run check:projects && npm run check:pages && npm run check:languages && npm run check:public && npm run check:private && npm run check:push && npm run check:refresh",
+    "check": "node tools/check-all.js",
     "measures": "node tools/measures.js",
     "lint": "npm run lint:tools && npm run lint:src",
     "test": "bash tests/run.sh",
@@ -69,19 +69,20 @@
     "test:move": "node apps/one-page/move-smoke.js",
     "test:kit": "node apps/kit/smoke.js",
     "test:crowd": "node apps/one-page/crowd.js",
-    "check:push": "node tools/check-push.js --self-test && node tools/check-push.js"
-  },
-  "dependencies": {
-    "playwright": "1.56.1"
+    "check:push": "node tools/check-push.js --self-test && node tools/check-push.js",
+    "test:quality": "node apps/quality-smoke.js",
+    "later": "node tools/check-all.js --days 400"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "acorn": "^8.19.0",
     "acorn-walk": "^8.3.5",
+    "axe-core": "^4.14.1",
     "eslint": "^10.13.0",
     "eslint-scope": "^8.2.0",
     "globals": "^17.13.0",
     "pixelmatch": "^8.0.0",
+    "playwright": "1.56.1",
     "pngjs": "^7.0.0"
   }
 }
