@@ -55,6 +55,8 @@ Every question of the first pass was about today. None asked about **time**: wha
 
 All three of the last reading were in the repairs, not in the old code. That is why the last reading was needed.
 
+After that, the full tests of the pull request found one more: a person who finished the last part of the kit with few ticks lost the list of what to do next. It is back.
+
 Left as it is, with a reason: a typed date in the kit moves the focus once when its week changes. In the guide, a removed row of the list comes back without the focus.
 
 ## Not read and not tried

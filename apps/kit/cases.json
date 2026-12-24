@@ -692,6 +692,17 @@
    "from": "A person with two weeks of ticks read \"Part 1 of 3 done\" and a date with no year, and was offered Part 2. Found by a fresh reader, 24 December 2026, before the page became public."
   },
   {
+   "name": "after the last part, a person with few ticks still reads what they can do next",
+   "run": "(()=>{const was=tab;day('2028-01-05');start('main',{startPicked:true,startDate:'2026-01-05',starts:{2:'2026-04-06',3:'2026-07-06'},tracks:{}});tab='today';renderToday();const t=el('#sec-today').innerHTML.replace(/<[^>]*>/g,' '),r=['The twelve weeks are over','Start again on','After the 39 weeks'].map((x)=>t.includes(x));start('main',{});tab=was;return r})()",
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "source": "By hand. The last part ended in 2026, and nothing has a tick.",
+   "from": "The page offered only a new start. The suite long-reads-verify found it on 24 December 2026."
+  },
+  {
    "name": "a card of the library says when its page was checked, and never that the check is late",
    "run": "(()=>{day('2028-01-05');const r={id:'x',ck:'2026-09-18'};return [ckSpan(r).replace(/<[^>]*>/g,''),/due/.test(ckSpan(r)),ckNote(r)]})()",
    "want": [
