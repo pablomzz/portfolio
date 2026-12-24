@@ -1,9 +1,12 @@
 /* ================= stores ================= */
-const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}};
 /* v152: solo coach journey, on by default. Off only when the coach stores "0". */
 /* v216: the kit is for solo coaches only; the switch is gone */
 function SOLO(){return true;}
 function status(t){const el=$("#save-status");if(el)el.textContent=t||"";}
+/* 261224: with no account and no storage nothing is kept, so a line above each view says it (#no-keep) */
+let keepBad=false;
+function keepNote(ok){if(keepBad===!ok)return;keepBad=!ok;const el=$("#no-keep");if(el)el.hidden=ok;status(ok?$t("Progress is kept in this browser only"):$t("This browser is not keeping your progress"));}
 const DEFAULT_PROFILE=PACK.profile;
 
 const DEFAULT_KATA=PACK.kata;
@@ -59,17 +62,17 @@ function normGrowth(raw){
   COMPETENCIES.forEach(c=>{const x=po(lv[c.id]);b.levels[c.id]={l:Math.max(0,Math.min(4,parseInt(x.l,10)||0)),ev:str(x.ev,500),rv:str(x.rv,120)};});
   b.snaps=pa(s.snaps).filter(x=>x&&typeof x==="object").slice(-12).map(x=>({d:str(x.d,10),label:str(x.label,40),levels:po(x.levels)}));
   b.ledger=rowsOf(s.ledger,["title","url","used","rv","comp","date","team","so","sod","sos","sou","part","see","replies"]);b.ledger.forEach(r=>{if(!/^[123]$/.test(r.part))r.part="1";});
-  b.teams=rowsOf(s.teams,["name","who","how","stage","part","agreed","owner","handover","gone","closed","run30"],60);
-  b.wo=rowsOf(s.wo,["what","kind","who","date","link"],120);
-  b.certs=rowsOf(s.certs,["name","status","exam","passed","link","comp","show"],40);
+  b.teams=rowsOf(s.teams,["name","who","how","stage","part","agreed","owner","handover","gone","closed","run30"]);
+  b.wo=rowsOf(s.wo,["what","kind","who","date","link"]);
+  b.certs=rowsOf(s.certs,["name","status","exam","passed","link","comp","show"]);
   const pc=po(s.piece);["what","judge","pass","plain"].forEach(f=>{b.piece[f]=str(pc[f],400);});
   b.convos=rowsOf(s.convos,["who","role","kind","date","learned","next","nextd"]);
-  b.outcomes=rowsOf(s.outcomes,["text","who","imp","sat"],40);
+  b.outcomes=rowsOf(s.outcomes,["text","who","imp","sat"]);
   b.li=rowsOf(s.li,["date","post","lang","imp","target","convos"]);
-  if(Array.isArray(s.reviewers))b.reviewers=rowsOf(s.reviewers,["role","name","last","date"],12);
+  if(Array.isArray(s.reviewers))b.reviewers=rowsOf(s.reviewers,["role","name","last","date"]);
   /* v53: reviewers swapped out stay here, so their reviews still count as history */
   b.revPast=rowsOf(s.revPast,["role","name","last","date","until"],40);
-  if(Array.isArray(s.users))b.users=rowsOf(s.users,["who","build","did","hit","again","date","team","before"],40);
+  if(Array.isArray(s.users))b.users=rowsOf(s.users,["who","build","did","hit","again","date","team","before"]);
   return b;
 }
 function blankChange(){const ad={};ADKAR.forEach(a=>{ad[a.k]={s:0,e:""};});
@@ -82,10 +85,10 @@ function normChange(raw){
   const b=blankChange(),ad=po(s.adkar);
   ADKAR.forEach(a=>{const x=po(ad[a.k]);b.adkar[a.k]={s:Math.max(0,Math.min(5,parseInt(x.s,10)||0)),e:str(x.e,1500)};});
   b.scans=pa(s.scans).filter(x=>x&&typeof x==="object").slice(-12).map(x=>({d:str(x.d,10),scores:po(x.scores)}));
-  b.endings=rowsOf(s.endings,["what","stop","tell","instead"],30);
+  b.endings=rowsOf(s.endings,["what","stop","tell","instead"]);
   b.keeping=str(s.keeping,2000);b.carrying=str(s.carrying,2000);["ik_love","ik_good","ik_need","ik_paid","ik_mid"].forEach(k=>{b[k]=str(s[k],2000);});
-  b.stake=rowsOf(s.stake,["who","need","ask","date"],30);
-  b.ifthen=rowsOf(s.ifthen,["text"],30);
+  b.stake=rowsOf(s.stake,["who","need","ask","date"]);
+  b.ifthen=rowsOf(s.ifthen,["text"]);
   b.expect=rowsOf(s.expect,["what","when","saw"],20);
   b.role2=str(s.role2,200);
   b.reinforce=po(s.reinforce);
@@ -107,8 +110,10 @@ function normCoach(raw){return{notes:pa(po(raw).notes).filter(n=>n&&typeof n==="
 function makeStore(name,blank,norm,shared){
   if(GOAL!=="ai"&&!shared){name=GOAL+"-"+name;}
   const s={name:name,data:null,ref:null,timer:null,writing:false,localDirty:false,norm:norm};
-  try{const j=LS.get("rs2."+name);s.data=j?norm(JSON.parse(j)):blank();}catch(e){s.data=blank();}
-  s.save=function(){LS.set("rs2."+name,JSON.stringify(s.data));if(!s.ref){s.localDirty=true;return;}clearTimeout(s.timer);s.timer=setTimeout(s.flush,700);};
+  s.read=function(){try{const j=LS.get("rs2."+name);s.data=j?norm(JSON.parse(j)):blank();}catch(e){s.data=blank();}};s.read();
+  /* 261224: a part that the browser refused is tried again with each save, and the line stays until all of them are kept */
+  s.keep=function(){s.refused=!LS.set("rs2."+name,JSON.stringify(s.data));};
+  s.save=function(){s.keep();const L=Object.values(S);L.forEach(x=>{if(x.refused)x.keep();});if(!s.ref){s.localDirty=true;keepNote(!L.some(x=>x.refused));return;}clearTimeout(s.timer);s.timer=setTimeout(s.flush,700);};
   s.flush=async function(){s.timer=null;if(!s.ref)return;if(s.writing){s.timer=setTimeout(s.flush,400);return;}s.writing=true;
     try{await s.ref.set(clone(s.data));s.retry=0;LS.set("rs2."+name+".dirty","");status($t("Saved"));}
     catch(e){
@@ -128,8 +133,8 @@ function makeStore(name,blank,norm,shared){
       if(!snap.exists){if(!saveTrouble())status($t("Progress saves to this page"));return;}
       const remote=norm(snap.data());
       if(JSON.stringify(remote)===JSON.stringify(s.data)){if(!saveTrouble())status($t("Saved"));return;}
-      s.data=remote;LS.set("rs2."+name,JSON.stringify(s.data));if(!saveTrouble())status($t("Saved"));
-      SHELL.remoteChange();
+      const was=s.data;s.data=remote;s.keep();if(!saveTrouble())status($t("Saved"));
+      SHELL.remoteChange(!sameLists(was,remote));
     },()=>{s.ref=null;status($t("Lost the connection to saved progress. Changes stay in this browser."));});
   };
   return s;
@@ -157,6 +162,11 @@ function findRes(id){return allRes().find(r=>r.id===id)||null;}
 /* v110: the page shell. Views ask it to change tab or redraw through these; 19-settings fills SHELL in when it loads.
    beforeRender and afterRender let a part of the page act around every full redraw (demo mode, stamps). */
 const SHELL={},beforeRender=hooks(),afterRender=hooks();
+/* A box in a list saves by the number of its row, so a list that changed elsewhere has to be drawn again before the person types on */
+function sameLists(a,b){const lists=d=>JSON.stringify(Object.values(po(d)).filter(Array.isArray));return lists(a)===lists(b);}
+/* 261224: a second tab of this browser saved, or deleted everything. Each save writes a whole store, so this tab takes the new copy first. */
+window.addEventListener("storage",e=>{/* not over what this browser refused to keep, nor over a save on its way to the account: the other tab can have an older copy from there */
+  const L=Object.values(S).filter(s=>!e.key||e.key==="rs2."+s.name&&!s.refused&&(s.retry||!s.timer&&!s.writing));let rows=false;L.forEach(s=>{const was=s.data;s.read();rows=rows||!sameLists(was,s.data);});if(L.length)SHELL.remoteChange(rows);});
 function setTab(t,keepScroll){return SHELL.setTab(t,keepScroll);}
 function renderAll(){beforeRender();SHELL.renderAll();afterRender();}
 function renderTab(){SHELL.renderTab();}

@@ -71,7 +71,7 @@ function renderFirst90(){
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest("#sec-first90"))return;const d=S.first90.data;
   if(t.dataset.f90){if(t.checked)d.done[t.dataset.f90]=true;else delete d.done[t.dataset.f90];}
   else if(t.id==="f90-start"){if(t.value&&t.value<"2000")return;d.start=t.value;}else return;
-  S.first90.save();const id=t.id||"",key=t.dataset.f90;renderFirst90();const back=key?document.querySelector('[data-f90="'+key+'"]'):$("#"+id);if(back)back.focus();});
+  S.first90.save();const key=t.dataset.f90;renderFirst90();/* the date box gives the focus on by itself (dateDone, keepFocus) */if(key)document.querySelector('[data-f90="'+key+'"]')?.focus();});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="f90-note"){S.first90.data.note=e.target.value;S.first90.save();}});
 /* After a button inside a view opens another view, the focus goes to the new view, not to the hidden button. */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-one-go]");if(!b)return;setTab(b.dataset.oneGo);focusTitle();});

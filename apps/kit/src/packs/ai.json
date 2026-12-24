@@ -1591,8 +1591,8 @@
     [
       "A2",
       "C7",
-      "What does a Rovo chat or agent call cost, and what changes in December 2026?",
-      "About 10 credits for each basic event. Search, definitions and summaries are free. Billing for extra usage starts on December 3, 2026, at one cent per credit. It is on by default.",
+      "What does a Rovo chat or agent call cost, and what happens when the credits run out?",
+      "About 10 credits for each basic event. Search, definitions and summaries are free. Billing for extra usage started on December 3, 2026, at one cent per credit. It is on by default.",
       "https://support.atlassian.com/rovo/docs/rovo-usage-limits/"
     ],
     [
@@ -1816,7 +1816,7 @@
           "optional: read it now if week 1 of Part 2 looks full"
         ]
       ],
-      "publish": "Nothing public is needed. If you want, write one line in this week's forum space: what you are taking from Part 1 into Part 2."
+      "publish": "Nothing public is needed. If you want, write one line in your notes: what you are taking from Part 1 into Part 2."
     },
     "3": {
       "n": 38,
@@ -1839,7 +1839,7 @@
           "optional: read it now if week 1 of Part 3 looks full"
         ]
       ],
-      "publish": "Nothing public is needed. If you want, write one line in this week's forum space: what you are taking from Part 2 into Part 3."
+      "publish": "Nothing public is needed. If you want, write one line in your notes: what you are taking from Part 2 into Part 3."
     }
   },
   "close": {

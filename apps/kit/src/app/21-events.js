@@ -19,6 +19,17 @@ function ctlKey(a){if(!a||a===document.body||!a.getAttribute)return"";
   if(a.getAttributeNames().some(n=>/^data-(goto|tab|forum-(th|sp|home)|ask|coh-view|week$|fweek|place|lib-wide|report-part|quick)/.test(n))||a.id==="skip-link")return"";
   if(a.id)return"#"+CSS.escape(a.id);
   for(const at of a.getAttributeNames()){if(at.indexOf("data-")===0&&at!=="data-tip")return a.tagName.toLowerCase()+"["+at+'="'+String(a.getAttribute(at)).replace(/["\\]/g,"\\$&")+'"]';}return"";}
+/* 261224: Chrome says "change" at each digit that makes a whole date. These boxes move a plan and draw the page again, so a typed
+   date waits until the person leaves the box or presses Enter. A pick in the calendar counts at once. */
+let dateKeys=false,dateWaits=null;
+const planDate=t=>/^(start-date|wl-start|f90-start)$/.test(t.id)||!!(t.dataset&&t.dataset.partStart);
+function dateDone(next){const t=dateWaits,k=ctlKey(next);dateKeys=false;dateWaits=null;if(!t)return;
+  if(k)setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body)return;const el=$(k);if(el)el.focus({preventScroll:true});},0);
+  t.dispatchEvent(new Event("change",{bubbles:true}));}
+document.addEventListener("keydown",e=>{if(!planDate(e.target))return;if(e.key==="Enter")dateDone(e.target);else if(e.key===" "||e.key==="F4"||e.altKey)dateKeys=false;else if(/^(\d|ArrowUp|ArrowDown|Backspace|Delete)$/.test(e.key))dateKeys=true;},true);
+document.addEventListener("pointerdown",e=>{if(planDate(e.target))dateKeys=false;},true);
+document.addEventListener("change",e=>{if(!planDate(e.target))return;dateWaits=null;if(dateKeys){dateWaits=e.target;e.stopImmediatePropagation();}},true);
+document.addEventListener("focusout",e=>{if(planDate(e.target))dateDone(e.relatedTarget);},true);
 function keepFocus(e){const k=ctlKey(e.target&&e.target.closest?e.target.closest("button,input,select,textarea,summary,[tabindex]"):null);if(!k)return;
   setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body)return;try{const el=$(k);if(el&&el.offsetParent)el.focus({preventScroll:true});}catch(x){}},0);}
 document.addEventListener("click",keepFocus,true);document.addEventListener("change",e=>{
@@ -75,6 +86,7 @@ document.addEventListener("click",e=>{
   if(d.place){const p=+d.place;if(!barReady(p))return;{const B=po(M().bar),b=po(B[p]),l=str(b.link,300).trim();if(!/^https?:\/\//i.test(l)){b.link="https://"+l;B[p]=b;M().bar=B;}}const PL=po(M().placed);for(let q=1;q<p;q++)if(!PL[q])PL[q]=isoToday();M().placed=PL;M().starts[p]=iso(nextMonday());S.main.save();partView=p;renderTop();renderPath();const mine=myCohort();if(mine&&mine.on)saveMine({});return;}
   if(d.placeUndo){M().placed={"1":"","2":""};S.main.save();renderTop();if(tab==="path")renderPath();else RENDER[tab]();const mine=myCohort();if(mine&&mine.on)saveMine({});return;}
   if(d.partSuggest){const q=d.partSuggest.split(":");if(/^[23]$/.test(q[0])&&/^\d{4}-\d\d-\d\d$/.test(q[1]||"")){M().starts[q[0]]=q[1];S.main.save();renderTop();renderToday();const mine=myCohort();if(mine&&mine.on)saveMine({});}return;}
+  if(d.again){const q=d.again.split(":"),p=+q[0];if(p===1){M().startDate=q[1];M().startPicked=true;}else M().starts[p]=q[1];M().pauses[p]=[];S.main.save();renderTop();renderToday();focusTitle();return;}
   if(t.id==="pause-week"){pauseNow();return;}
   if(t.id==="pause-undo"){resumeNow();return;}
   if(d.save){const id=d.save;if(M().saved[id])delete M().saved[id];else M().saved[id]=true;S.main.save();t.classList.toggle("on",!!M().saved[id]);t.setAttribute("aria-pressed",String(!!M().saved[id]));t.textContent=M().saved[id]?$t("Saved"):$t("Save for later");return;}
@@ -143,9 +155,9 @@ document.addEventListener("change",e=>{
   if(d.mvw){if(t.checked)TRK().mvw[d.mvw]=true;else delete TRK().mvw[d.mvw];S.main.save();renderToday();return;}
   if(d.re){S.change.data.reinforce[d.re]=t.checked;S.change.save();return;}
   if(d.checkin){const p=d.checkin.split(":");M().after[p[0]]=po(M().after[p[0]]);if(t.checked)M().after[p[0]][p[1]]=isoToday();else delete M().after[p[0]][p[1]];S.main.save();renderToday();return;}
-  if(d.partStart&&/^\d{4}-\d\d-\d\d$/.test(t.value)){M().starts[d.partStart]=t.value;S.main.save();renderTop();renderPath();return;}
+  if(d.partStart&&/^2\d{3}-\d\d-\d\d$/.test(t.value)){M().starts[d.partStart]=iso(mondayOnOrAfter(parseD(t.value)));S.main.save();renderTop();renderPath();return;}
   if(d.le&&(t.tagName==="SELECT"||t.type==="date")){leSet(t);return;}
-  if((t.id==="start-date"||t.id==="wl-start")&&/^\d{4}-\d\d-\d\d$/.test(t.value)){M().startDate=iso(mondayOnOrAfter(parseD(t.value)));M().startPicked=true;if(M().startDate!==t.value)t.value=M().startDate;S.main.save();LS.set("rs2.wl1","1");renderTop();if(RENDER[tab])RENDER[tab]();return;}
+  if((t.id==="start-date"||t.id==="wl-start")&&/^2\d{3}-\d\d-\d\d$/.test(t.value)){M().startDate=iso(mondayOnOrAfter(parseD(t.value)));M().startPicked=true;if(M().startDate!==t.value)t.value=M().startDate;S.main.save();LS.set("rs2.wl1","1");renderTop();if(RENDER[tab])RENDER[tab]();return;}
   if(t.id==="g-profile"){renderWho();if(tab==="today")renderToday();return;}
   if(t.id==="f-tier"){flt.tier=+t.value;renderLibrary();return;}
   if(t.id==="f-format"){flt.format=t.value;renderCards();return;}

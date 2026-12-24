@@ -224,7 +224,7 @@ async function initUser(){
 }
 async function initDb(){
   let db=null;try{db=(window.claude&&typeof window.claude.use==="function")?await window.claude.use("db"):null;}catch(e){db=null;}
-  if(!db){dbOff=true;status($t("Progress is kept in this browser only"));$("#add-res").hidden=true;if(tab==="today")renderToday();return;}
+  if(!db){dbOff=true;status($t("Progress is kept in this browser only"));keepNote(LS.set("rs2.tab",tab));$("#add-res").hidden=true;if(tab==="today")renderToday();return;}
   kitDb=db;
   Object.keys(S).forEach(k=>S[k].attach(db));
   resCol=db.collection("resources");

@@ -36,7 +36,7 @@ function renderSettings(){const p=$("#set-pop");if(!p)return;
      +(FEAT.demo?row("demo-on",demoOn(),$t("Demo mode"),$t("A sample coach fills every tab. Nothing is saved."))
      +'<label class="set-sel" for="demo-kind"><span class="set-hint">'+$t("Which demo")+'</span><select id="demo-kind">'+DEMO_KINDS.map(x=>'<option value="'+x[0]+'"'+(demoKind()===x[0]?" selected":"")+">"+esc(x[1])+"</option>").join("")+"</select></label>":"")
      +'</div>'+(fileMsg?'<div class="set-msg"><p class="small">'+esc(fileMsg.note)+'</p>'+(fileMsg.text?'<textarea readonly class="set-copy" rows="5" aria-label="'+$t("File contents")+'">'+esc(fileMsg.text)+'</textarea>':"")+"</div>":"")+'<div class="set-foot"><button class="link-btn" type="button" data-backlog="open" hidden>'+$t("Ideas board")+'</button><button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button><button class="link-btn" type="button" data-tour="again">'+$t("Take the tour again")+'</button><button class="link-btn set-danger" type="button" data-reset="ask">'+$t("Reset all my data")+"</button></div>";})()
-   :(setStep===1?'<h3>'+$t("Reset all my data?")+'</h3><p>'+$t("This deletes your start date, ticks, hours, notes, skills, evidence, change plan, Recall history, the advisory board's memory and chat, and your row in the cohort (with your asks and forum posts). It cannot be undone. Dark mode stays as it is.")+'</p><div class="row"><button class="btn sm danger" type="button" data-reset="go">'+$t("Delete everything")+'</button><button class="btn sm ghost" type="button" data-reset="no">'+$t("Cancel")+'</button></div>'
+   :(setStep===1?'<h3>'+$t("Reset all my data?")+'</h3><p>'+$t("This deletes your start date, ticks, hours, notes, skills, evidence, change plan, Recall history, and the advisory board's memory and chat. It cannot be undone. Dark mode stays as it is.")+'</p><div class="row"><button class="btn sm danger" type="button" data-reset="go">'+$t("Delete everything")+'</button><button class="btn sm ghost" type="button" data-reset="no">'+$t("Cancel")+'</button></div>'
    :'<h3>'+$t("Resetting…")+'</h3><p>'+$t("Deleting your data. The page reloads when it is done.")+'</p>');}
 function setOpen(open){const p=$("#set-pop"),b=$("#set-tg");if(!p||!b)return;setStep=0;if(open){fileMsg=null;}p.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open){renderSettings();const f=p.querySelector("button");if(f)f.focus();}}
 async function resetAll(){setStep=2;renderSettings();
@@ -47,7 +47,7 @@ async function resetAll(){setStep=2;renderSettings();
   setTimeout(()=>{try{location.reload();}catch(e){}},200);}
 function shellRenderAll(){renderTop();if(RENDER[tab])RENDER[tab]();const gp=$("#g-profile");if(document.activeElement!==gp)gp.value=M().profile;renderMem();renderWho();}
 function gotoWeek(n){partView=n===0?1:partOf(n);openWeeks.add(n);setTab("path",true);const el=$("#week-"+n);if(el)el.scrollIntoView({block:"start"});}
-Object.assign(SHELL,{setTab:shellTab,renderAll:shellRenderAll,renderTab:()=>{if(RENDER[tab])RENDER[tab]();},remoteChange:()=>{if(isTyping())renderTop();else renderAll();}});
+Object.assign(SHELL,{setTab:shellTab,renderAll:shellRenderAll,renderTab:()=>{if(RENDER[tab])RENDER[tab]();},remoteChange:rows=>{if(isTyping()&&!rows&&!document.hidden)renderTop();else renderAll();}});
 
 /* v152: the solo switch. Off writes "0"; on removes the key, so the default stays on. */
 
