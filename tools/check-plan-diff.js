@@ -18,9 +18,10 @@ function listedPaths(plan) {
   return paths;
 }
 
-// A listed path matches itself; a `*` in it matches any name inside one folder (not a deeper one).
-const globRe = (p) => new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*") + "$");
-const isListed = (file, listed) => listed.has(file) || [...listed].some((p) => p.includes("*") && globRe(p).test(file));
+// A listed path matches itself. A `*` in it matches any name inside one folder (not a deeper one), `**` matches at any
+// depth, and a folder such as `apps/kit/` covers what is in it. `apps/` and `apps/**` say too little to count.
+const globRe = (p) => new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, (stars) => (stars.length > 1 ? ".*" : "[^/]*")) + "$");
+const isListed = (file, listed) => listed.has(file) || [...listed].some((p) => (p.includes("*") && !/^[^/]+\/\*\*$/.test(p) && globRe(p).test(file)) || (/^[^/]+\/.+\/$/.test(p) && file.startsWith(p)));
 
 function run() {
   const warnings = [];

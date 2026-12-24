@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obstacle Dot-Vote Room · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 22px rgba(80,50,20,.09)}
 *{box-sizing:border-box}
@@ -105,7 +105,7 @@ input[type=range]{min-height:24px}
 <div class="first" role="region" aria-label="Sample session"><div class="bar" style="flex-wrap:nowrap"><span class="pill honey hidden" id="sampleTag">Sample session</span><button class="btn" id="sampleBtn">Load sample</button><button class="btn" id="resetBtn">New session</button></div></div>
 
 <section class="card tcbox" aria-labelledby="tcLbl"><span class="mono" id="tcLbl">Target condition we are working toward</span><div class="tcv" id="tcView"></div>
-<details id="tcEdit"><summary>Set or change the target condition</summary><label class="mono" for="tcIn" style="display:block;margin-top:8px">Type it, or paste an AUGENLOOP-TC: (or AUGENLOOP-CC:) code from Target Condition Generator / Current Condition Walk</label><textarea id="tcIn" rows="2" style="font-size:16px" placeholder="By 2027-01-15, median time to first review is ≤ 10 hours…"></textarea><div class="bar" style="margin-top:8px"><button class="btn primary" id="tcSet">Use this</button><a href="target-condition.html">Open Target Condition Generator →</a></div><p class="mono" id="tcMsg" role="status" style="text-transform:none"></p></details></section>
+<details id="tcEdit"><summary>Set or change the target condition</summary><label class="mono" for="tcIn" style="display:block;margin-top:8px">Type it, or paste an AUGENLOOP-TC: (or AUGENLOOP-CC:) code from Target Condition Generator / Current Condition Walk</label><textarea id="tcIn" rows="2" style="font-size:16px"></textarea><div class="bar" style="margin-top:8px"><button class="btn primary" id="tcSet">Use this</button><a href="target-condition.html">Open Target Condition Generator →</a></div><p class="mono" id="tcMsg" role="status" style="text-transform:none"></p></details></section>
 
 <nav class="phases" aria-label="Phases">
   <button data-p="1"><span class="mono">1 · write</span><b>Silent writing</b></button>
@@ -136,14 +136,16 @@ function ranked(){return S.notes.slice().sort(function(a,b){return total(b.id)-t
 function setPhase(p){if(p===S.phase)return;S.phase=p;sel=[];if(p!==1)pause();save();render();
   var hd=$('main').querySelector('h2,.mono,#go');if(hd&&!$('main').contains(document.activeElement)){if(hd.tagName!=='BUTTON')hd.tabIndex=-1;hd.focus({preventScroll:true});$('main').scrollIntoView({block:'nearest'})}}
 
-function addNote(txt){txt=txt.trim();if(!txt)return false;S.notes.push({id:S.nid++,text:txt.slice(0,200),c:Math.floor(Math.random()*5),kids:[]});save();return true}
+// A code with obstacles from another tool becomes one note for each of them.
+function fromCode(txt){var m=/AUGENLOOP-OBS:\s*([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{var o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return (Array.isArray(o.obstacles)?o.obstacles:[]).map(function(x){return String(typeof x==='string'?x:(x&&(x.obstacle||x.title||x.text))||'').trim()}).filter(Boolean).map(function(x){return x+(o.sample?' (sample)':'')})}catch(e){return []}}
+function addNote(txt){txt=txt.trim();if(!txt)return false;var list=fromCode(txt);if(list){list.forEach(addNote);if(!list.length)toast('Could not read that code — copy it again.');return list.length>0}S.notes.push({id:S.nid++,text:txt.slice(0,200),c:Math.floor(Math.random()*5),kids:[]});save();return true}
 function start(){if(S.remain<=0)S.remain=S.minutes*60;S.running=true;lastTick=Date.now();clearInterval(tickH);tickH=setInterval(tick,250);render()}
 function pause(){S.running=false;clearInterval(tickH);save();if(S.phase===1)render()}
 function tick(){var n=Date.now();S.remain-=(n-lastTick)/1000;lastTick=n;if(S.remain<=0){S.remain=0;pause();toast("Time's up — pens down")}var t=$('timer');if(t){t.textContent=fmt(S.remain);t.classList.toggle('low',S.remain<30)}}
 
 function merge(){if(sel.length<2){toast('Select 2+ notes to merge');return}
   var base=S.notes.find(function(n){return n.id===sel[0]});
-  sel.slice(1).forEach(function(id){var o=S.notes.find(function(n){return n.id===id});if(!o)return;base.kids.push(o.text);base.kids=base.kids.concat(o.kids);S.notes=S.notes.filter(function(n){return n.id!==id})});
+  sel.slice(1).forEach(function(id){var o=S.notes.find(function(n){return n.id===id});if(!o)return;if(S.votes[id]){S.votes[base.id]=total(base.id)+S.votes[id];delete S.votes[id]}if(S.cur[id]){S.cur[base.id]=(S.cur[base.id]||0)+S.cur[id];delete S.cur[id]}base.kids.push(o.text);base.kids=base.kids.concat(o.kids);S.notes=S.notes.filter(function(n){return n.id!==id})});
   sel=[];save();render();toast('Merged into one cluster')}
 function split(id){var n=S.notes.find(function(x){return x.id===id});if(!n||!n.kids.length)return;n.kids.forEach(function(t){S.notes.push({id:S.nid++,text:t,c:n.c,kids:[]})});n.kids=[];save();render()}
 
@@ -170,13 +172,13 @@ function render(){
     '<button class="btn primary" id="tgo">'+(S.running?'Pause':'Start')+'</button><button class="btn" id="treset">Reset</button></div>'+
     '<p style="color:var(--muted);margin:10px 0">One obstacle per note. What stops us from reaching our target condition? No names, no discussion yet.</p>'+
     '<div class="bar"><textarea id="ntxt" rows="2" placeholder="e.g. Code reviews wait 2 days for a second approver" aria-label="New obstacle"></textarea><button class="btn primary" id="nadd">Add note</button></div>'+
-    '<details style="margin-top:10px"><summary class="mono" style="cursor:pointer">Paste several notes (one per line)</summary><textarea id="bulk" rows="4" style="font-size:16px;margin-top:8px" aria-label="Notes, one per line"></textarea><button class="btn" id="bulkAdd" style="margin-top:8px">Add all</button></details></div>'+
+    '<details style="margin-top:10px"><summary class="mono" style="cursor:pointer">Paste several notes (one per line), or an AUGENLOOP-OBS code</summary><textarea id="bulk" rows="4" style="font-size:16px;margin-top:8px" aria-label="Notes, one per line"></textarea><button class="btn" id="bulkAdd" style="margin-top:8px">Add all</button></details></div>'+
     '<p class="mono" style="margin-top:16px">'+S.notes.length+' notes on the wall</p><div class="board">'+S.notes.map(function(n){return noteHTML(n,'<button class="x" data-del="'+n.id+'" aria-label="Delete note">×</button>')}).join('')+'</div>'+
     '<div class="bar" style="margin-top:16px"><span class="spacer"></span><button class="btn sage" data-go="2"'+(S.notes.length<2?' disabled':'')+'>Next: group →</button></div>'+(S.notes.length<2?'<p class="why-off" style="text-align:right">'+(S.notes.length?'Write one more note to go on.':'Write two notes to go on.')+'</p>':'');
     $('tgo').onclick=function(){S.running?pause():start()};
     $('treset').onclick=function(){pause();S.remain=S.minutes*60;save();render()};
     $('mins').onchange=function(){S.minutes=Math.min(30,Math.max(1,+this.value||5));if(!S.running)S.remain=S.minutes*60;save();render()};
-    $('bulkAdd').onclick=function(){var n=0;$('bulk').value.split('\n').forEach(function(l){if(addNote(l))n++});render();toast(n+' notes added')};
+    $('bulkAdd').onclick=function(){var had=S.notes.length;$('bulk').value.split('\n').forEach(addNote);render();if(S.notes.length>had)toast((S.notes.length-had)+' notes added')};
     var t=$('ntxt');$('nadd').onclick=function(){if(addNote(t.value)){render();$('ntxt').focus()}};
     t.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('nadd').click()}if(e.key==='Escape')t.blur()};
     m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var all=[].slice.call(m.querySelectorAll('[data-del]')),at=all.indexOf(b);S.notes=S.notes.filter(function(n){return n.id!==+b.dataset.del});save();render();var left=m.querySelectorAll('[data-del]');(left[Math.min(at,left.length-1)]||$('ntxt')).focus()}});
@@ -248,13 +250,14 @@ function band(x){return x<3?(x-.5)/2.5*50:50+(x-2.5)/3*50}
 function payload(){return winners().map(function(n,i){var v=ie(n.id);return{rank:i+1,obstacle:n.text,related:n.kids,votes:total(n.id),impact:v.impact,effort:v.effort,quadrant:quad(v),borderline:border(v)}})}
 function qtxt(v){return quad(v)+(border(v)?' (borderline)':'')}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-function exportText(){return 'AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'dot-vote-room',sample:!!S.sample,date:new Date().toISOString().slice(0,10),voters:S.voters,dotsPerPerson:S.dots,targetCondition:S.tc?S.tc.statement:null,note:'Votes inform; the learner picks the obstacle to work on.',obstacles:payload(),allNotes:ranked().map(function(n){return{obstacle:n.text,related:n.kids,votes:total(n.id)}})}))}
-function md(){var p=payload(),L=['# Obstacle Dot-Vote results'+(S.sample?' (SAMPLE)':''),'','- Date: '+new Date().toISOString().slice(0,10),'- Target condition: '+(S.tc?S.tc.statement:'(not set)'),'- Voters: '+S.voters+' · Dots per person: '+S.dots,'','## Candidate first obstacles','','_Votes inform, they don\'t decide: the learner picks one obstacle to work on with their coach._',''];
+function exportText(){return 'AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'dot-vote-room',sample:!!S.sample,date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),voters:S.voters,dotsPerPerson:S.dots,targetCondition:S.tc?S.tc.statement:null,note:'Votes inform; the learner picks the obstacle to work on.',obstacles:payload(),allNotes:ranked().map(function(n){return{obstacle:n.text,related:n.kids,votes:total(n.id)}})}))}
+function md(){var p=payload(),L=['# Obstacle Dot-Vote results'+(S.sample?' (SAMPLE)':''),'','- Date: '+new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),'- Target condition: '+(S.tc?S.tc.statement:'(not set)'),'- Voters: '+S.voters+' · Dots per person: '+S.dots,'','## Candidate first obstacles','','_Votes inform, they don\'t decide: the learner picks one obstacle to work on with their coach._',''];
   p.forEach(function(o){L.push(o.rank+'. **'+o.obstacle+'** — '+o.votes+' dots · impact '+o.impact+'/5 · effort '+o.effort+'/5 · '+o.quadrant+(o.borderline?' (borderline)':''));o.related.forEach(function(r){L.push('   - '+r)})});
   L.push('','## All notes','','| Rank | Obstacle | Dots |','|---|---|---|');ranked().forEach(function(n,i){L.push('| '+(i+1)+' | '+n.text.replace(/\|/g,'/')+(n.kids.length?' (+'+n.kids.length+')':'')+' | '+total(n.id)+' |')});
   L.push('','Kata Copilot / Kata Board import:','','```',exportText(),'```');return L.join('\n')}
 
 function renderResults(m){
+  if(S.stage==='hand'||S.stage==='voting'){m.innerHTML='<div class="card blind"><h2>The vote is still open</h2><p>'+S.voter+' of '+S.voters+' people have voted. The results stay hidden until everyone is done.</p><button class="btn primary" data-go="3">Go to voting</button></div>';return}
   if(!Object.keys(S.votes).length){m.innerHTML='<div class="card blind"><h2>No votes yet</h2><p>Run the dot-vote first.</p><button class="btn primary" data-go="3">Go to voting</button></div>';return}
   var r=ranked(),max=Math.max.apply(null,r.map(function(n){return total(n.id)}).concat(1)),w=winners(),wid=w.map(function(n){return n.id});
   m.innerHTML='<div class="grid2"><div class="card"><div class="bar"><span class="mono">Ranked obstacles</span><span class="spacer"></span><label class="mono">Candidates <input type="number" id="wn" min="1" max="10" value="'+S.winners+'" style="width:70px"></label></div><ol class="rank">'+
@@ -275,12 +278,15 @@ function placeChips(w){var mx=$('mx');mx.querySelectorAll('.chip').forEach(funct
     c.style.left=Math.min(94,band(v.effort)+o*7)+'%';c.style.top=(100-band(v.impact))+'%';mx.appendChild(c)})}
 function updateExport(){$('ex').value=exportText();var a=$('dl');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);a.dataset.u=URL.createObjectURL(new Blob([md()],{type:'text/markdown'}));a.href=a.dataset.u}
 
+// A goal is in the future, also in an example.
+function soon(){return new Date(Date.now()+56*864e5).toISOString().slice(0,10)}
+$('tcIn').placeholder='By '+soon()+', median time to first review is ≤ 10 hours…';
 function loadSample(){if(S.notes.length&&!S.sample&&!confirm('Replace the current session with the sample?'))return;
   S=blank();S.sample=true;
   ['PR reviews wait ~2 days for a second approver','Flaky integration tests force re-runs','Staging env is shared and often broken','Requirements change mid-sprint','Review queue has no owner','Release needs manual sign-off from ops','Test data is hard to create','Unclear definition of done for spikes'].forEach(addNote);
   var n=S.notes;n[0].kids=[n[4].text];n[1].kids=[n[6].text];S.notes=n.filter(function(x,i){return i!==4&&i!==6});
   S.sampleVotes={1:6,2:4,3:3,4:1,6:2,8:0};S.votes={};S.voter=0;S.cur={};S.stage='hand';S.voters=4;S.dots=4;S.ie={1:{impact:5,effort:2},2:{impact:4,effort:4},3:{impact:3,effort:3}};
-  S.tc={statement:'By 2027-01-15, median time to first review is ≤ 10 hours (from ~20 hours, sample), while the share of review requests answered within 4 working hours is ≥ 80%.',source:'sample'};S.phase=3;save();render();toast('Sample session loaded — voter 1 of 4')}
+  S.tc={statement:'By '+soon()+', median time to first review is ≤ 10 hours (from ~20 hours, sample), while the share of review requests answered within 4 working hours is ≥ 80%.',source:'sample'};S.phase=3;save();render();toast('Sample session loaded — voter 1 of 4')}
 
 $('sampleBtn').onclick=loadSample;$('tcSet').onclick=setTC;$('tcIn').addEventListener('paste',function(){setTimeout(function(){if(/AUGENLOOP-/.test($('tcIn').value))setTC()},0)});
 $('resetBtn').onclick=function(){if(S.notes.length&&!confirm('Start a new, empty session?'))return;pause();S=blank();sel=[];save();render()};

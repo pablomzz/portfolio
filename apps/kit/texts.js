@@ -89,6 +89,19 @@ module.exports = [
   // Learn opens on the library, because the plans point to it. News is the tab beside it.
   ["d.tab===\"library\"&&tab!==\"library\"?\"news\":d.tab",
     "d.tab"],
+  // The badge belonged to the card of a person in the cohort, and the kit has no cohort.
+  [',{f:"show",label:$t("Show a Passed badge on my cohort card"),type:"select",opts:["Yes","No"],more:true}', ""],
   ["The Over time view inside Proof.",
     "The Over time view inside Experiments."],
+  // A late check is work for the person who keeps the kit. A visitor sees the date of the last check, and no reproach.
+  ["function staleRes(r){const d=ckOf(r);return!!d&&daysSince(d)>STALE_DAYS;}", "function staleRes(){return false;}"],
+  ['<option value="due">Due a check</option>', ""],
+  [" A card with no check for six months says Due a check.", ""],
+  [" Due a check means nobody checked it for six months.", ""],
+  // The news are in the database of the page on claude.ai. A page from this repository has none, so nothing leads there and nothing is promised.
+  ["function learnSw(cur){return subSwitch(", 'function learnSw(cur){return !newsItems.length&&cur!=="news"?"":subSwitch('],
+  ["+GUIDE.map(g=>", '+GUIDE.filter(g=>g.t!=="news"||newsItems.length).map(g=>'],
+  [" New items are added after each research run, and each one is checked before it appears. If a run finds nothing new, the list stays as it is.",
+    " Each item is checked before it appears."],
+  ['$t("New items are added after each research run. Check back after the next one.")', '$t("This page has no news now.")'],
 ];

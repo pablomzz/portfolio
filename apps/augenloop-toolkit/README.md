@@ -2,7 +2,7 @@
 
 A menu of 20 small tools for a team that wants to know if AI helps it, and to improve step by step. A person answers three questions, and the menu gives an ordered path through the tools. A field guide explains the method: see, measure, target, experiment and learn.
 
-On claude.ai the menu and each tool are separate private pages. Here they are one project, and each link opens the copy in this folder. The menu's own page is https://claude.ai/artifact/Mt9aw2yhbQBU1xAMvKUhJB. Only the owner can open it for now.
+On claude.ai the menu and each tool are separate pages. Here they are one project, and each link opens the copy in this folder. The menu's own page is https://claude.ai/artifact/Mt9aw2yhbQBU1xAMvKUhJB. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here
 
@@ -22,7 +22,7 @@ The source is in English. `apps/languages/texts/augenloop-toolkit.es.json` has t
 
 Each tool saves only in the browser, under its own name. No tool asks Claude, and none has a shared database. The baseline diff and the friction hunter also keep the CSV text that a person pastes, so that person must clear it on a shared computer. The adoption index hands its levels to the skilling planner in the same way.
 
-Every example is made up: the teams, the people, the companies and the numbers. A tool that loads an example says so.
+Every example is made up: the teams, the people, the companies and the numbers. A tool that loads an example says so. In the budget case, the return, the radar and the index, each number keeps that mark until a person types it. The codes between the tools carry it too.
 
 ## Changes from the live pages
 
@@ -33,7 +33,7 @@ On 23 December 2026 five live tools got the repairs of rounds 5 and 6, and nothi
 - The adoption index has no link to share a result, because a link cannot reach a page inside the portfolio.
 - Each tool opens in the same way: its stage, its title, one quiet sentence, and "About this tool" for the longer text.
 - No text is smaller than 12 pixels, also in a chart on a phone. The one-pager is a sheet to print, so its preview keeps its size.
-- A button that deletes asks first. The question names the action, and "Cancel" has the focus.
+- A button that deletes asks first, and so does a button that puts the sample in the place of what a person typed. The question names the action, and "Cancel" has the focus.
 - Links open on the same page. The target condition and the skilling planner show a link where they opened a new tab.
 - The buttons that print are hidden inside another page, because claude.ai does not print from there. Each tool exports a file or a text to copy.
 - The tools that read words, such as the guardrail auditor and the target condition, also understand Spanish.

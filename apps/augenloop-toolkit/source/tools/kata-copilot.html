@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kata Copilot · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
 *{box-sizing:border-box}
@@ -205,7 +205,14 @@ var PAGE=document.documentElement.lang,LOC=(navigator.language||'').slice(0,2)==
 function fmtDate(s){if(!s)return '—';try{return new Intl.DateTimeFormat(LOC,{weekday:'short',year:'numeric',month:'short',day:'numeric'}).format(new Date(s+'T00:00:00'))}catch(e){return s}}
 function relDays(n){try{return new Intl.RelativeTimeFormat(document.documentElement.lang,{numeric:'auto'}).format(n,'day')}catch(e){return (n<0?Math.abs(n)+' days ago':'in '+n+' days')}}
 var S;
-function load(){try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):sample()}catch(e){S=sample()}}
+function load(){var r=null;try{r=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}S=whole(r)}
+/* What the browser kept can be damaged. Each part that is whole stays, and the rest starts empty. */
+function whole(r){if(!r||typeof r!=='object'||!r.target)return sample();
+ var b=blank(),text=function(a,d){var x={};a=a&&typeof a==='object'?a:{};Object.keys(d).forEach(function(k){x[k]=a[k]==null||typeof a[k]==='object'?d[k]:String(a[k])});return x},
+  list=function(a){return Array.isArray(a)?a.filter(function(o){return o&&typeof o==='object'}):[]},t=text(r,{team:'',challenge:''});
+ b.sample=r.sample===true;b.team=t.team;b.challenge=t.challenge;b.cycle=Math.max(1,parseInt(r.cycle,10)||1);b.step=[0,1,2,3,4].indexOf(r.step)<0?0:r.step;
+ ['target','actual','draft'].forEach(function(k){b[k]=text(r[k],b[k])});
+ b.obstacles=list(r.obstacles).filter(function(o){return isFinite(o.id)});b.log=list(r.log);b.current=b.obstacles.some(function(o){return o.id===r.current})?r.current:null;return b}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{renderDue()}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -336,7 +343,7 @@ $('qpane').addEventListener('click',function(e){var b=e.target;
  if(b.id==='commit'){var bad=['step','when'].some(function(k){return checks(k).some(function(c){return c.k==='warn'})});
   if(!S.draft.step.trim()||!S.draft.expect.trim()||!S.draft.when){toast('Fill step, expectation and date');return}
   if(bad&&!confirm('Some quality checks still flag issues. Log anyway?'))return;
-  S.log.push({c:S.cycle,date:new Date().toISOString().slice(0,10),obstacle:(obs(S.current)||{}).text||'',step:S.draft.step,expect:S.draft.expect,result:'',learned:'',status:'open',when:S.draft.when});
+  S.log.push({c:S.cycle,date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),obstacle:(obs(S.current)||{}).text||'',step:S.draft.step,expect:S.draft.expect,result:'',learned:'',status:'open',when:S.draft.when});
   S.cycle++;S.draft={step:'',expect:'',size:'',when:''};S.step=1;save();renderAll();toast('Logged. Next cycle starts at "Actual condition".')}
 });
 $('steps').addEventListener('click',function(e){if(e.target.dataset.s){S.step=+e.target.dataset.s;save();renderQ();renderSteps()}});
@@ -360,7 +367,7 @@ function md(){var t=S.target,a=S.actual,g=gap(),L=[];
  S.obstacles.forEach(function(o){L.push('- ['+(o.status==='done'?'x':' ')+'] '+o.text+(o.status==='working'?' (working on now)':''))});
  L.push('','## Experiment log (PDCA)','','| # | Date | Obstacle | Step | Expected | What happened | Learned | Status |','|---|---|---|---|---|---|---|---|');
  S.log.forEach(function(r){L.push('| '+[r.c,r.date,r.obstacle,r.step,r.expect,r.result,r.learned,r.status==='open'?'open — see '+(r.when||''):'closed'].map(function(x){return String(x||'').replace(/\|/g,'/').replace(/\n/g,' ')}).join(' | ')+' |')});
- L.push('','_Exported from Kata Copilot (AugenLoop Lab prototype) on '+new Date().toISOString().slice(0,10)+'_');return L.join('\n')}
+ L.push('','_Exported from Kata Copilot (AugenLoop Lab prototype) on '+new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)+'_');return L.join('\n')}
 $('dl').onclick=function(){var b=new Blob([md()],{type:'text/markdown'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='kata-storyboard.md';l.click();setTimeout(function(){URL.revokeObjectURL(u)},500)};
 $('copy').onclick=function(){try{navigator.clipboard.writeText(md()).then(function(){toast('Copied')},function(){toast('Copy failed')})}catch(e){toast('Copy failed')}};
 
@@ -390,10 +397,11 @@ function renderDue(){var lo=lastOpen(),el=$('due');if(!lo){el.innerHTML='<b>Next
 $('due').addEventListener('click',function(e){if(e.target.id==='goReflect'){S.step=1;save();tab('session');renderQ();renderSteps();renderDue()}});
 function checkImport(){var r;try{r=JSON.parse(localStorage.getItem('augenloop.handoff.tc')||'null')}catch(e){r=null}if(!r){$('imp').innerHTML='';return}
  $('imp').innerHTML='<div class="imp"><b>Target condition from the generator</b><br>'+esc(r.statement)+'<div class="bar" style="margin-top:10px"><button class="primary" id="impYes">Use as target (new storyboard)</button><button id="impNo">Dismiss</button></div></div>'}
-function applyTC(r){S=blank();S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||''};
+function applyTC(r){var real=r.base!=null&&r.base!==''&&r.baseMeasured!==false,cc=r.current&&typeof r.current==='object'?r.current:{};S=blank();S.sample=!!r.sample;S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||''};
  /* hypotheses from the generator arrive as open candidates; the example step is NOT pre-filled — decide it after going to see */
  S.obstacles=(r.obstacles||[]).map(function(t,i){return{id:i+1,text:String(typeof t==='string'?t:(t&&(t.text||t.obstacle))||'')+' (hypothesis)',status:'open'}}).filter(function(o){return o.text!==' (hypothesis)'});S.step=1;
- try{localStorage.removeItem('augenloop.handoff.tc')}catch(x){}save();tab('session');renderAll();checkImport();toast('Imported target condition. Go and see, then record the actual condition.')}
+ if(real){S.actual.value=String(r.base);var seen=(cc.observations||[]).join('; ');S.actual.desc=seen?seen+(cc.date?' (measured '+cc.date+')':''):''}
+ try{localStorage.removeItem('augenloop.handoff.tc')}catch(x){}save();tab('session');renderAll();checkImport();toast(real?'Imported the target condition and the value that was measured.':'Imported target condition. Go and see, then record the actual condition.')}
 $('imp').addEventListener('click',function(e){if(e.target.id==='impNo'){try{localStorage.removeItem('augenloop.handoff.tc')}catch(x){}checkImport()}
  if(e.target.id==='impYes'){try{applyTC(JSON.parse(localStorage.getItem('augenloop.handoff.tc')))}catch(x){toast('Could not read handoff')}}});
 $('impOpen').onclick=function(){$('pasteBox').classList.remove('hidden');$('pasteTxt').focus()};
@@ -404,7 +412,7 @@ function near(a,b){var A=norm(a).split(' ').filter(function(w){return w.length>2
  var inB={};B.forEach(function(w){inB[w]=1});var c=A.filter(function(w){return inB[w]}).length;return c/Math.max(A.length,B.length)>=0.6}
 var pendingObs=null;
 function importObs(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-OBS:')+14))}catch(x){toast('That text could not be read');return}
- var list=(r&&Array.isArray(r.obstacles)?r.obstacles:[]).map(function(o){return String(typeof o==='string'?o:(o&&(o.obstacle||o.text))||'').trim()}).filter(Boolean);
+ var list=(r&&Array.isArray(r.obstacles)?r.obstacles:[]).map(function(o){return String(typeof o==='string'?o:(o&&(o.obstacle||o.text))||'').trim()}).filter(Boolean).map(function(t){return t+(r.sample?' (sample)':'')});
  if(!list.length){toast('No obstacles found in that text');return}
  pendingObs=list;
  var dup=list.filter(function(t){return S.obstacles.some(function(o){return norm(o.text)===norm(t)})}).length;

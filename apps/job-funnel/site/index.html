@@ -323,7 +323,7 @@ kbd{font:600 12px/1 Geist,system-ui,sans-serif;padding:4px 7px;border:1px solid 
 
 /* ---------- slim header ---------- */
 header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;padding:14px max(3vw,16px) 2px}
-.ht{flex:1 0 auto}
+.ht{flex:1 0 auto;max-width:100%}
 .eyebrow{margin:0 0 4px;font-size:12px;gap:8px}.live{padding:2px 9px 2px 7px}
 h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025em;line-height:1.15}
 .health{flex:0 1 auto;justify-content:flex-end;margin:0;font-size:13px;gap:6px 10px}
@@ -490,8 +490,8 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
 #profd #pfacc,#profd #pfcity,#profd #pfname{width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:10px}
 #profd [data-pf="save"]{background:var(--grad);color:#fff;border-color:transparent}
 #profd [hidden]{display:none!important}
-#needcv{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
-#needcv[hidden],body.cvmode #needcv{display:none}
+#needcv,#nokeep,#untitled{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
+#needcv[hidden],#untitled[hidden],body.cvmode #needcv,body.cvmode #nokeep,body.cvmode #untitled{display:none}
 .mvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
 .mvb p{margin:0;flex:1 1 320px}.mvb a{text-decoration:none}
 .mvb[hidden],body.cvmode .mvb{display:none}
@@ -559,6 +559,8 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 </div>
 <input type="file" id="mvFile" accept=".json,application/json" aria-label="Job Funnel data file" hidden>
 <div class="mvb" id="mvO" role="region" aria-label="Bring your saved data" hidden><p>Did you use the Job Funnel page before? Save your data to a file there, and load the file here.</p><button type="button" class="chip" data-mv="pick">Load my data file</button><button type="button" class="chip" data-mv="no">No, thank you</button></div>
+<p id="nokeep" role="alert" hidden>This browser does not keep your board. Its storage is full or blocked, for example in a private window. <button type="button" class="chip" data-mv="open">Save my data to a file</button></p>
+<p id="untitled" role="status" hidden>Your roles that left the list with no saved title: <b id="untitledN"></b>. Their stages and notes are still on this board.</p>
 <p id="needcv" role="region" aria-label="Add your CV" hidden>These roles are not ranked for you yet. <button type="button" class="chip" id="needcvB">Add your CV to rank them</button></p>
 <main class="board" id="board" tabindex="-1" aria-label="Job board"><div class="loading" role="status" aria-label="Loading roles"><p class="vh">Loading the roles</p><div></div><div></div><div></div><div></div></div></main>
 <section class="cvv" id="cvv" aria-label="CV editor" hidden></section>
@@ -622,27 +624,41 @@ const STAGE_NAME=Object.fromEntries(STAGES);
 const byId=id=>BYID.get(id);
 // en-style thousands separator: toLocaleString() cost ~50 ms (4x CPU) of Intl warm-up on first paint
 const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,/^es/.test(document.documentElement.lang)?'.':',');
-const load=k=>{try{const o=JSON.parse(localStorage.getItem(k)||'{}');const m={};if(o&&typeof o==='object')for(const[k2,v]of Object.entries(o))m[/^\d+$/.test(k2)?'li'+k2:k2]=v;return m}catch(e){return{}}};
+const load=(k,text)=>{try{const o=JSON.parse((text===undefined?localStorage.getItem(k):text)||'{}');const m={};if(o&&typeof o==='object')for(const[k2,v]of Object.entries(o))m[/^\d+$/.test(k2)?'li'+k2:k2]=v;return m}catch(e){return{}}};
 const saveF=()=>{try{localStorage.setItem('jf-filt',JSON.stringify({...filt,q:'',cats:[...filt.cats],v:2}))}catch(e){}};
-const save=()=>{try{localStorage.setItem('jf-stage',JSON.stringify(state));localStorage.setItem('jf-notes',JSON.stringify(notes))}catch(e){}boardChanged()};
+/* the parts of the board that this browser refused to keep, because its storage is full or blocked. A line says it, unless the account has the board */
+const lost=new Set(),put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));lost.delete(k)}catch(e){lost.add(k)}};
+const keepLine=()=>{$('#nokeep').hidden=!lost.size||boardReady};
+const save=()=>{put('jf-stage',state);put('jf-notes',notes);boardChanged()};
 const stageOf=j=>STAGE_NAME[state[j.id]]?state[j.id]:j.st;
 let undo=[],moved={},nexts={},stars={};
+/* roles: {id:{t,c}}, for each role with a stage, a note, a date or a tick. A role that left the job list stays on the board with it (GONE) */
+let roles={},GONE=[];const onBoard=()=>GONE.length?JOBS.concat(GONE):JOBS;
 /* stars: {id:{t,c,at}}. Title and company are kept so a star can follow its role if a data refresh gives it a new id */
-const saveStar=()=>{try{localStorage.setItem('jf-star',JSON.stringify(stars))}catch(e){}boardChanged()};
+const saveStar=()=>{put('jf-star',stars);boardChanged()};
 const starKey=(t,c)=>fold(String(t||'')+' | '+String(c||'')).replace(/\s+/g,' ').trim();
 const starTitle=on=>(on?'Starred. Press to remove the star':'Star this role')+' (*)';
 function starCount(){let n=0,m=0;for(const id in stars)BYID.has(id)?n++:m++;return[n,m]}
 function syncStarUI(){const b=$('#starF');if(!b)return;const[n,m]=starCount();$('#starN').textContent=num(n);b.setAttribute('aria-pressed',!!filt.star);
   b.title=(filt.star?'Showing only roles you starred. Press to show all roles.':'Show only roles you starred.')+(m&&JOBS.length?` ${m} starred role${m===1?' is':'s are'} not in the current job list and will show again if ${m===1?'it returns':'they return'}.`:'')}
+function keepRoles(){if(!JOBS.length)return;const was=JSON.stringify(roles),kept={};
+  for(const id of new Set([state,notes,nexts,chk].flatMap(Object.keys))){const j=byId(id);if(j&&!j.gone)kept[id]={t:j.t,c:j.c0||j.c};else if(roles[id])kept[id]=roles[id]}
+  roles=kept;if(JSON.stringify(roles)!==was)put('jf-role',roles)}
+/* a role that was only passed or sorted has nothing to lose, so it goes with the list */
+function findGone(){if(!JOBS.length)return;GONE.forEach(j=>BYID.delete(j.id));const s=x=>typeof x==='string'?x:'';
+  GONE=[...new Set([state,notes,nexts].flatMap(Object.keys))].filter(id=>!BYID.has(id)&&(notes[id]||nexts[id]||STAGE_NAME[state[id]]&&!/^(sourced|passed)$/.test(state[id]))).map(id=>{
+    const o=[roles[id],stars[id]].find(isMap)||{},t=s(o.t);return{...norm({id,t:t||'Title not saved',c:s(o.c)||'Company not saved',elig:'No longer in the list'}),gone:true,named:!!t}});
+  if(isOwn())GONE.forEach(j=>{j.c0=j.c;j.c=noVia(j.c)});GONE.forEach(j=>BYID.set(j.id,j));
+  const n=GONE.filter(j=>!j.named).length;$('#untitled').hidden=!n;$('#untitledN').textContent=num(n)}
 function rekeyStars(){if(!JOBS.length)return;let ch=false;const ix=new Map();for(const j of JOBS)ix.set(starKey(j.t,j.c0||j.c),j.id);
-  for(const id of Object.keys(stars)){if(BYID.has(id))continue;const s=stars[id],nid=s&&ix.get(starKey(s.t,s.c));if(nid&&!stars[nid]){stars[nid]=s;delete stars[id];ch=true}}if(ch)saveStar()}
+  for(const id of Object.keys(stars)){const j=BYID.get(id);if(j&&!j.gone)continue;const s=stars[id],nid=s&&ix.get(starKey(s.t,s.c));if(nid&&!stars[nid]){stars[nid]=s;delete stars[id];ch=true}}if(ch)saveStar()}
 function setStarB(b,on){b.setAttribute('aria-pressed',on);b.textContent=on?'★ Starred':'☆ Star'}
 function toggleStar(id){const j=byId(id);if(!j)return;const on=!stars[id];if(on)stars[id]={t:j.t,c:j.c0||j.c,at:today()};else delete stars[id];saveStar();
   B.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] [data-star]`).forEach(b=>{b.setAttribute('aria-pressed',on);b.title=starTitle(on);if(on&&!RM){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}});
   const ce=cardCache.get(id);if(ce)ce.k=cardKey(j);const db=$('#starB');if(db&&$('#dlg').dataset.id===id)setStarB(db,on);
   if(filt.star&&!$('#dlg').classList.contains('on'))refresh(stageOf(j));else if(filt.star)renderHead();else syncStarUI();
   toast(`${on?'Starred':'Star removed from'} “${j.t.length>38?j.t.slice(0,36)+'…':j.t}”`)}
-const saveX=()=>{try{localStorage.setItem('jf-moved',JSON.stringify(moved));localStorage.setItem('jf-next',JSON.stringify(nexts))}catch(e){}boardChanged()};
+const saveX=()=>{put('jf-moved',moved);put('jf-next',nexts);boardChanged()};
 const stName=k=>(STAGES.find(s=>s[0]===k)||[,k])[1];
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const daysAgo=d=>d?(Date.parse(today())-Date.parse(d))/864e5:1e9;
@@ -650,7 +666,7 @@ const plusDays=n=>{const d=new Date(Date.parse(today())+n*864e5);return d.toISOS
 /* the day a role was applied to lives in chk[id].ap, so a later move (a rejection too) keeps it */
 const SENT=/^(applied|interview|offer)$/;
 const appliedOn=id=>(chk[id]&&chk[id].ap)||(SENT.test(state[id])?moved[id]:'')||'';
-function setAp(id,v){const o=chk[id]||{};if(v)o.ap=v;else delete o.ap;if(Object.keys(o).length)chk[id]=o;else delete chk[id];try{localStorage.setItem('jf-chk',JSON.stringify(chk))}catch(e){}}
+function setAp(id,v){const o=chk[id]||{};if(v)o.ap=v;else delete o.ap;if(Object.keys(o).length)chk[id]=o;else delete chk[id];put('jf-chk',chk)}
 function record(id,to){const j=byId(id),pa=chk[id]&&chk[id].ap,had=appliedOn(id);undo.push({id,prev:state[id],pm:moved[id],pn:nexts[id],pa,from:j?stageOf(j):null});setAp(id,SENT.test(to)?had||today():to==='passed'?had:'');if(to==='applied')nexts[id]=plusDays(7);else if(to==='passed'||(state[id]==='applied'&&to!=='applied'&&moved[id]&&nexts[id]===new Date(Date.parse(moved[id])+7*864e5).toISOString().slice(0,10)))delete nexts[id];if(undo.length>30)undo.shift();state[id]=to;moved[id]=today();save();saveX();if(to==='applied')cvApplied(id)}
 const filtersOn=()=>!!(filt.q||filt.cats.size||filt.src||filt.where||!filt.elig||filt.min||filt.age||filt.paid||filt.coT||filt.noLay||filt.star||filt.rec);
 const okElig=j=>!/^(Restricted|On-site abroad|LATAM on-site|Other country|Out of reach|Unclear)/.test(j.elig);
@@ -678,7 +694,7 @@ function renderPills(n){const P=[];
   $('#actv').hidden=!P.length;
   const sig=P.map(p=>p.join(':')).join('|');if(sig===pillSig)return;pillSig=sig;
   $('#pills').innerHTML=P.map(([k,t])=>`<button type="button" class="pill${pillSeen.has(k)?'':' in'}" data-rm="${esc(k)}" aria-label="Remove filter: ${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`).join('');pillSeen=new Set(P.map(p=>p[0]))}
-function applyF(){syncFilters();shown={};announce(render())}
+function applyF(){syncFilters();shown={};const n=render();if(JOBS.length)announce(n)}
 const NORANK='Not ranked yet: add your CV',noRankHTML=`<span class="vh">${NORANK}</span><span aria-hidden="true">–</span>`;
 const catVar=c=>(CATS.find(x=>x[0]===c)||[])[1]||'--c6';
 function toast(m,u){const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${u?'<button type="button" id="undo">Undo</button>':''}`;t.classList.add('on');t.classList.toggle('act',!!u);clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on','act'),u?6000:3000)}
@@ -707,9 +723,17 @@ function match(j,w=words(),noCat){
 // one sorted copy of JOBS per sort key (JOBS never changes after load); filtering a sorted list keeps order
 let COLL;const SORTS={d:(x,y)=>x.d<y.d?1:x.d>y.d?-1:0,c:(x,y)=>(COLL||(COLL=new Intl.Collator())).compare(x.c,y.c),s:(x,y)=>y.s-x.s,p:(x,y)=>payMid(y)-payMid(x)||y.s-x.s};
 const sortCache={};const sortedJobs=()=>sortCache[filt.sort]||(sortCache[filt.sort]=JOBS.slice().sort(SORTS[filt.sort]||SORTS.s));
-function eligTag(j){const ok=okElig(j);return `<span class="tag ${maybe(j)?'':ok?'ok':'no'}">${esc(j.elig)}</span>`}
-function card(j){
-  const loc=j.ls[0]+(j.ls.length>1?' +'+(j.ls.length-1):''),x=XPD.has(j.id),mid='mi-'+String(j.id).replace(/[^\w-]/g,'_'),late=nexts[j.id]&&nexts[j.id]<today();
+function eligTag(j){if(j.gone)return'<span class="tag">No longer in the list</span>';const ok=okElig(j);return `<span class="tag ${maybe(j)?'':ok?'ok':'no'}">${esc(j.elig)}</span>`}
+const stTags=j=>{const late=nexts[j.id]&&nexts[j.id]<today();return`${stageOf(j)==='apply'&&!state[j.id]?'<span class="tag sug" title="Suggested by the scorer: a top fit you can apply for from Argentina. Open for details.">Suggested</span>':''}${eligTag(j)}${recTag(j)}${tailTag(j)}${followUp(j)?'<span class="tag fu" title="Applied, and it is time for the next step: send a follow-up">Follow up</span>':''}${nexts[j.id]?`<span class="tag due${late?' late':''}" title="Next step or deadline">Next ${esc(nexts[j.id].slice(5).split('-').reverse().join('/'))}${late?'<span class="vh"> (overdue)</span>':''}</span>`:''}`};
+const starB=j=>`<button type="button" class="star" data-star="${esc(j.id)}" aria-pressed="${!!stars[j.id]}" title="${starTitle(!!stars[j.id])}"><span class="vh">Star ${esc(j.t)}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L2.9 9.4l6.3-.9z"/></svg></button>`;
+const qaB=j=>stageOf(j)!=='passed'?`<div class="qa"><button type="button" data-adv="${esc(j.id)}" title="Move to ${esc(nextName(j))}" aria-label="Move ${esc(j.t)} to ${esc(nextName(j))}">→</button><button type="button" data-pass="${esc(j.id)}" title="Pass" aria-label="Pass on ${esc(j.t)}">✕</button></div>`:'';
+/* a role that left the list: what the person saved about it, and nothing of the posting */
+const goneCard=j=>`<article class="card" draggable="true" data-id="${esc(j.id)}" aria-label="${esc(j.t)} at ${esc(j.c)}">${notes[j.id]?'<span class="note-dot" role="img" aria-label="Has notes" title="Has notes"></span>':''}
+  <h3><button type="button" class="ttl" dir="auto" aria-haspopup="dialog">${esc(j.t)}</button></h3><p class="co" dir="auto">${esc(j.c)}</p>
+  <div class="cf"><div class="tags st">${stTags(j)}</div><span class="age"></span>${starB(j)}</div>
+  ${qaB(j)}</article>`;
+function card(j){if(j.gone)return goneCard(j);
+  const loc=j.ls[0]+(j.ls.length>1?' +'+(j.ls.length-1):''),x=XPD.has(j.id),mid='mi-'+String(j.id).replace(/[^\w-]/g,'_');
   const ageT=`<span class="age${old(j)?' stale':''}" title="${old(j)?'Posted over 30 days ago: check it is still open':'Posted'}">${esc(age(j.d)||'date n/a')}${old(j)?'<span class="vh"> (over 30 days old, check it is still open)</span>':''}</span>`;
   return `<article class="card${x?' open':''}" draggable="true" data-id="${esc(j.id)}" style="--s:${CV?mt(j):j.s}" aria-label="${esc(j.t)} at ${esc(j.c)}">
   <span class="fit" title="${CV?esc(`Mutual match with your CV (base fit ${j.s})`):unranked()?NORANK:'Fit score'}">${CV?`<span class="vh">CV match </span>${mt(j)}<small aria-hidden="true">match</small>`:unranked()?noRankHTML:`<span class="vh">Fit score </span>${j.s}`}</span>${notes[j.id]?'<span class="note-dot" role="img" aria-label="Has notes" title="Has notes"></span>':''}
@@ -719,8 +743,8 @@ function card(j){
   ${j.pay?`<p class="pay${j.pay[2]===0?' posted':''}" title="${esc(payTip(j))}">${esc(payTxt(j))}</p>`:''}
   ${coLine(j)}
   <div class="foot"><span>${esc(j.src[0])}${j.src.length>1?' +'+(j.src.length-1):''}</span>${unranked()?'':`<span class="gauge"><i style="width:${j.s}%"></i></span>`}${ageT}</div></div></div>
-  <div class="cf"><div class="tags st">${stageOf(j)==='apply'&&!state[j.id]?'<span class="tag sug" title="Suggested by the scorer: a top fit you can apply for from Argentina. Open for details.">Suggested</span>':''}${eligTag(j)}${recTag(j)}${tailTag(j)}${followUp(j)?'<span class="tag fu" title="Applied over 10 days ago with no next step: send a follow-up">Follow up</span>':''}${nexts[j.id]?`<span class="tag due${late?' late':''}" title="Next step or deadline">Next ${esc(nexts[j.id].slice(5).split('-').reverse().join('/'))}${late?'<span class="vh"> (overdue)</span>':''}</span>`:''}</div>${ageT}<button type="button" class="star" data-star="${esc(j.id)}" aria-pressed="${!!stars[j.id]}" title="${starTitle(!!stars[j.id])}"><span class="vh">Star ${esc(j.t)}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L2.9 9.4l6.3-.9z"/></svg></button><button type="button" class="xp" data-xp="${esc(j.id)}" aria-expanded="${x}" aria-controls="${mid}" title="Show or hide details (E)"><span class="vh"><span class="xl">${x?'Less':'Details'}</span> for ${esc(j.t)}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button></div>
-  ${stageOf(j)!=='passed'?`<div class="qa"><button type="button" data-adv="${esc(j.id)}" title="Move to ${esc(nextName(j))}" aria-label="Move ${esc(j.t)} to ${esc(nextName(j))}">→</button><button type="button" data-pass="${esc(j.id)}" title="Pass" aria-label="Pass on ${esc(j.t)}">✕</button></div>`:''}</article>`}
+  <div class="cf"><div class="tags st">${stTags(j)}</div>${ageT}${starB(j)}<button type="button" class="xp" data-xp="${esc(j.id)}" aria-expanded="${x}" aria-controls="${mid}" title="Show or hide details (E)"><span class="vh"><span class="xl">${x?'Less':'Details'}</span> for ${esc(j.t)}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button></div>
+  ${qaB(j)}</article>`}
 let XPD=new Set();try{XPD=new Set(JSON.parse(sessionStorage.getItem('jf-xp')||'[]'))}catch(e){}
 function toggleXp(c,force){const id=c.dataset.id,o=force??!c.classList.contains('open');o?XPD.add(id):XPD.delete(id);try{sessionStorage.setItem('jf-xp',JSON.stringify([...XPD]))}catch(e){}
   c.classList.toggle('open',o);const b=c.querySelector('.xp');if(b){b.setAttribute('aria-expanded',o);b.querySelector('.xl').textContent=o?'Less':'Details'}}
@@ -746,7 +770,9 @@ function buildBoard(){
   STAGES.forEach(([k])=>{const sec=B.querySelector(`.col.${k}`);COLS[k]={small:sec.querySelector('small'),list:sec.querySelector('.list'),more:sec.querySelector('.more')}})}
 function compute(){const w=words(),by={},all={};STAGES.forEach(([k])=>{by[k]=[];all[k]=0});
   for(const j of sortedJobs()){const st=stageOf(j);all[st]++;if((!w.length&&!filt.star&&!filt.rec&&/^(applied|interview|offer)$/.test(st))||match(j,w))by[st].push(j)}
-  const pri=j=>nexts[j.id]?0:state[j.id]?1:2;for(const k in by)by[k].sort((a,b)=>pri(a)-pri(b)||(pri(a)?0:nexts[a.id]<nexts[b.id]?-1:nexts[a.id]>nexts[b.id]?1:0));VIS=by;ALL=all}
+  /* only a search or the two buttons for starred roles and recruiters can hide a role that left the list */
+  for(const j of GONE){const st=stageOf(j);all[st]++;if((!filt.star||stars[j.id])&&!filt.rec&&w.every(x=>hay(j).includes(x)))by[st].push(j)}
+  const pri=j=>nexts[j.id]?0:state[j.id]||j.gone?1:2;for(const k in by)by[k].sort((a,b)=>pri(a)-pri(b)||(pri(a)?0:nexts[a.id]<nexts[b.id]?-1:nexts[a.id]>nexts[b.id]?1:0));VIS=by;ALL=all}
 /* role-family chip counts: open roles (not passed) matching every other filter, so each number is what that chip would add */
 function famCounts(){const w=words(),cnt={};for(const j of JOBS){if(stageOf(j)==='passed'||!match(j,w,true))continue;for(const c of new Set(j.fam))cnt[c]=(cnt[c]||0)+1}
   $('#cats').querySelectorAll('[data-cat]').forEach(b=>{const n=cnt[b.dataset.cat]||0;b.querySelector('.fn').textContent=num(n);b.classList.toggle('zero',!n);b.title=`${num(n)} open role${n===1?'':'s'} with your other filters`});
@@ -774,7 +800,7 @@ function renderCol(k,append,lazy){const C=COLS[k],L=VIS[k],lim=shown[k]||PAGE,al
   else if(append)C.list.append(...cardEls(L.slice(lim-PAGE,lim)));
   else{const n=lazy?Math.min(lim,FIRST):lim;syncList(C.list,cardEls(L.slice(0,n)));if(n<Math.min(lim,L.length))pend.push([k,n,lim])}
   C.more.hidden=!(L.length>lim);if(L.length>lim)C.more.textContent=`Show ${Math.min(PAGE,L.length-lim)} more of ${num(L.length-lim)}`}
-function render(){saveF();pend=[];compute();renderHead();STAGES.forEach(([k])=>renderCol(k,false,true));
+function render(){saveF();/* no list came: its message stays on the screen */if(!JOBS.length)return 0;pend=[];compute();renderHead();STAGES.forEach(([k])=>renderCol(k,false,true));
   if(pend.length){const g=++gen,run=()=>{if(g===gen)flush()};requestAnimationFrame(()=>setTimeout(run,0));setTimeout(run,250)}
   let n=0;for(const k in VIS)n+=VIS[k].length;return n}
 // after a stage change only the affected lists (and header counts) are touched
@@ -798,28 +824,28 @@ function undoLast(){const u=undo.pop();if(!u){toast('Nothing to undo');return}
   else{const c=B.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`);if(c){(c.querySelector('.ttl')||c).focus();c.scrollIntoView({block:'nearest',inline:'nearest'})}}
   toast('Undone: back in '+stName(j?stageOf(j):u.from))}
 function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);toast('Moved to '+stName(to),true)}
-const metaHTML=j=>`${esc(j.c)} · ${DETAIL?esc(j.mode||'Mode not stated'):'…'} · posted ${esc(j.d||'n/a')}${j.pay?' · <span title="'+esc(payTip(j))+'">'+esc(payTxt(j,true))+'</span>':''}${j.sal&&!(j.pay&&j.pay[2]===0)?' · '+esc(j.sal):''}${j.ap?' · '+esc(j.ap):''}`;
+const metaHTML=j=>j.gone?esc(j.c):`${esc(j.c)} · ${DETAIL?esc(j.mode||'Mode not stated'):'…'} · posted ${esc(j.d||'n/a')}${j.pay?' · <span title="'+esc(payTip(j))+'">'+esc(payTxt(j,true))+'</span>':''}${j.sal&&!(j.pay&&j.pay[2]===0)?' · '+esc(j.sal):''}${j.ap?' · '+esc(j.ap):''}`;
 const snipHTML=j=>j.snip?`<div class="snip">${esc(j.snip)}…</div>`:'';
 function fillDetail(j){if(!j)return;const m=$('#dmeta'),s=$('#dsnip');if(m)m.innerHTML=metaHTML(j);if(s)s.innerHTML=snipHTML(j)}
 function open(id){
   const j=byId(id);if(!j)return;const cur=stageOf(j);
-  $('#dlgb').innerHTML=`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span><h2 id="dlgt">${esc(j.t)}</h2>
+  $('#dlgb').innerHTML=`${j.gone?'':`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span>`}<h2 id="dlgt">${esc(j.t)}</h2>
   <p class="kv" id="dmeta">${metaHTML(j)}</p>
-  <p class="kv">Locations: ${esc(j.ls.join('; '))}</p>
-  <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${eligTag(j)}</div>
+  ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: ${esc(j.ls.join('; '))}</p>
+  <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${eligTag(j)}</div>`}
   ${coachHTML(j,cur)}
-  <p class="kv"><b>${isOwn()?'Keywords in this posting':'Why it fits you'}:</b> ${esc(j.why.join(', ')||'Role family match only')}</p>
+  ${j.gone?'':`<p class="kv"><b>${isOwn()?'Keywords in this posting':'Why it fits you'}:</b> ${esc(j.why.join(', ')||'Role family match only')}</p>
   <p class="kv"><b>Gaps to check:</b> ${esc(j.gaps.join(', ')||'None spotted')}</p>
   ${recHTML(j)}
   ${reportHTML(j)}
   <p class="kv"><b>Found on:</b> ${esc(j.src.join(', '))}${j.desc?'':' (title only, posting text not read)'}</p>
-  <div id="dsnip">${snipHTML(j)}</div>
-  <div id="dco">${coBlock(j)}</div>
+  <div id="dsnip">${snipHTML(j)}</div>`}
+  <div id="dco">${j.gone&&!j.named?'':coBlock(j)}</div>
   <p class="kv" style="margin:12px 0 6px"><b>In ${esc(stName(cur))} because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}</p>
   <p class="kv" id="mvl" style="margin:12px 0 6px">Move to</p><div class="stages" role="group" aria-labelledby="mvl">${STAGES.map(([k,n])=>`<button type="button" class="chip" aria-pressed="${k===cur}" data-to="${k}">${n}</button>`).join('')}</div>
   <label class="kv" for="nt" style="display:block;margin:12px 0 6px">Notes</label><textarea id="nt" placeholder="Contact, referral, salary, next step…">${esc(notes[j.id]||'')}</textarea>
   <label class="kv" for="nx" style="display:block;margin:12px 0 6px">Next step or deadline</label><input type="date" id="nx" value="${esc(nexts[j.id]||'')}">
-  ${tailHTML(j)}<div class="row">${j.url?`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open posting<span class="vh"> (opens in a new tab)</span></a>`:''}<button type="button" class="btn" id="starB" aria-label="Star this role" aria-pressed="${!!stars[j.id]}" title="Star or unstar this role (*)">${stars[j.id]?'★ Starred':'☆ Star'}</button><button type="button" class="btn" id="tailorB">${TAIL.has(j.id)?'Open tailored CV':'Tailor CV for this role'}</button><button type="button" class="btn" id="practB">Practise interview</button>${CV&&matchOf(j).you<55&&okElig(j)?'<button type="button" class="btn" id="growB">Grow toward this role</button>':''}<button type="button" class="btn" id="cls">Close</button></div>`;
+  ${tailHTML(j)}<div class="row">${j.url?`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open posting<span class="vh"> (opens in a new tab)</span></a>`:''}<button type="button" class="btn" id="starB" aria-label="Star this role" aria-pressed="${!!stars[j.id]}" title="Star or unstar this role (*)">${stars[j.id]?'★ Starred':'☆ Star'}</button>${j.gone&&!TAIL.has(j.id)?'':`<button type="button" class="btn" id="tailorB">${TAIL.has(j.id)?'Open tailored CV':'Tailor CV for this role'}</button>`}<button type="button" class="btn" id="practB">Practise interview</button>${CV&&!j.gone&&matchOf(j).you<55&&okElig(j)?'<button type="button" class="btn" id="growB">Grow toward this role</button>':''}<button type="button" class="btn" id="cls">Close</button></div>`;
   const d=$('#dlg');delete d.dataset.cv;d.dataset.id=id;d.dataset.from=cur;if(!d.classList.contains('on'))lastFocus=document.activeElement;d.classList.add('on');$('#scrim').classList.add('on');setInert(true);d.scrollTop=0;d.focus();if(!DETAIL&&GEN)loadDetail(GEN)}
 const BG=['header','.bar','#board','footer','.skip'];
 function setInert(on){BG.forEach(s=>{const e=$(s);if(e)e.inert=on})}
@@ -906,7 +932,7 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');i
 $('#focB').addEventListener('click',()=>{filt.cats=new Set(inFocus()?[]:FOCUS);applyF()});
 $('#umb').addEventListener('click',e=>{const b=e.target.closest('[data-umb]');if(!b)return;const u=UMB.find(x=>x[0]===b.dataset.umb);const on=u[2].every(f=>filt.cats.has(f));u[2].forEach(f=>on?filt.cats.delete(f):filt.cats.add(f));applyF()});
 $('#copy').addEventListener('click',async()=>{
-  const rows=[['Stage','Fit','Title','Company','Locations','Eligibility','Umbrella','Families',isOwn()?'Posting keywords':'Why it fits','Gaps','Sources','Posted','Link','Notes','Next step','Moved on','Pay USD/mo low','Pay USD/mo high','Pay basis'].concat(CV?['CV match','You for them','Them for you','Recommendation']:[])].concat(sortedJobs().filter(j=>(!words().length&&!filt.star&&!filt.rec&&/^(applied|interview|offer)$/.test(stageOf(j)))||match(j)).map(j=>[STAGE_NAME[stageOf(j)],j.s,j.t,j.c,j.ls.join('; '),j.elig,umbOf(j).join('; '),j.fam.join('; '),j.why.join('; '),j.gaps.join('; '),j.src.join('; '),j.d,j.url,notes[j.id]||'',nexts[j.id]||'',moved[j.id]||'',j.pay?j.pay[0]:'',j.pay?j.pay[1]:'',j.pay?['posted','estimate (USD contract)','estimate (peso payroll)'][j.pay[2]]:''].concat(CV?(r=>[r.m,r.you,r.them,r.rec])(matchOf(j)):[])));
+  const rows=[['Stage','Fit','Title','Company','Locations','Eligibility','Umbrella','Families',isOwn()?'Posting keywords':'Why it fits','Gaps','Sources','Posted','Link','Notes','Next step','Moved on','Pay USD/mo low','Pay USD/mo high','Pay basis'].concat(CV?['CV match','You for them','Them for you','Recommendation']:[])].concat(sortedJobs().concat(GONE).filter(j=>j.gone||(!words().length&&!filt.star&&!filt.rec&&/^(applied|interview|offer)$/.test(stageOf(j)))||match(j)).map(j=>[STAGE_NAME[stageOf(j)],j.s,j.t,j.c,j.ls.join('; '),j.elig,umbOf(j).join('; '),j.fam.join('; '),j.why.join('; '),j.gaps.join('; '),j.src.join('; '),j.d,j.url,notes[j.id]||'',nexts[j.id]||'',moved[j.id]||'',j.pay?j.pay[0]:'',j.pay?j.pay[1]:'',j.pay?['posted','estimate (USD contract)','estimate (peso payroll)'][j.pay[2]]:''].concat(CV&&!j.gone?(r=>[r.m,r.you,r.them,r.rec])(matchOf(j)):[])));
   // quote every cell; prefix cells starting with = + - @ so spreadsheets don't run them as formulas
   const csv=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\n');
   try{await navigator.clipboard.writeText(csv);toast(`Copied ${rows.length-1} rows`)}catch(e){showCSV(csv,rows.length-1)}});
@@ -1125,7 +1151,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},
@@ -1159,12 +1185,12 @@ $('#recF').addEventListener('click',()=>{filt.rec=!filt.rec;shown={};applyF()});
 let boardT=null,boardStore=null,boardReady=false;
 const boardLocalAt=()=>{try{return+localStorage.getItem('jf-board-at')||0}catch(e){return 0}};
 const setBoardAt=v=>{try{localStorage.setItem('jf-board-at',String(v))}catch(e){}};
-function boardChanged(){setBoardAt(Date.now());clearTimeout(boardT);boardT=setTimeout(pushBoard,900)}
+function boardChanged(){keepRoles();if(lost.size){const b=boardNow();for(const[k,n]of Object.entries(BKEYS))if(lost.has(n))put(n,b[k])}keepLine();setBoardAt(Date.now());clearTimeout(boardT);boardT=setTimeout(pushBoard,900)}
 /* The account copy can change on another device. boardBase is the board both sides last agreed on. It stays in this browser
    too, so the next visit knows what changed where. A part that only one side changed comes from that side. When both did,
    the newest move of the role wins, an edit wins over a removal, and two notes are joined. */
-const BKEYS={state:'jf-stage',notes:'jf-notes',moved:'jf-moved',nexts:'jf-next',chk:'jf-chk',stars:'jf-star'},BASEK='jf-board-base';
-const boardNow=()=>({state,notes,moved,nexts,chk,stars});let boardBase=null,boardSeen=0;
+const BKEYS={state:'jf-stage',notes:'jf-notes',moved:'jf-moved',nexts:'jf-next',chk:'jf-chk',stars:'jf-star',roles:'jf-role'},BASEK='jf-board-base';
+const boardNow=()=>({state,notes,moved,nexts,chk,stars,roles});let boardBase=null,boardSeen=0;
 const isMap=v=>!!v&&typeof v==='object'&&!Array.isArray(v),isBoard=r=>isMap(r)&&Object.keys(BKEYS).some(k=>k in r);
 const setBase=b=>{boardBase=JSON.parse(JSON.stringify(b));try{localStorage.setItem(BASEK,JSON.stringify(b))}catch(e){}};
 /* a part that this browser lost is not a part that the person emptied */
@@ -1182,27 +1208,33 @@ function boardTake(r,theirs){if(!isBoard(r))return false;const J=JSON.stringify,
   const pick=([m,t,b],both)=>same(m,t)||same(m,b)?t:same(t,b)?m:m===undefined?t:t===undefined?m:both([m,t]);
   const join=v=>{const w=theirs?1:0,a=String(v[w]),b=String(v[1-w]);return a.includes(b)?a:b.includes(a)?b:a+'\n\n'+b};
   const ticks=(v,id)=>{const c={};for(const q of ids(o(v[0]),o(v[1]))){const x=pick([...v,P.chk[2][id]].map(y=>o(y)[q]),z=>q==='ap'?[...z].sort()[0]:z[win(id)]);if(x!==undefined)c[q]=x}return c};
-  for(const k of Object.keys(BKEYS)){out[k]={};for(const id of ids(P[k][0],P[k][1])){const v=pick(P[k].map(p=>p[id]),z=>k==='notes'?join(z):k==='chk'?ticks(z,id):z[win(id)]);if(v!==undefined)out[k][id]=v}}
+  for(const k of Object.keys(BKEYS)){out[k]={};for(const id of ids(P[k][0],P[k][1])){/* a title goes only with the last thing saved about its role (keepRoles) */const v=k==='roles'?P[k][win(id)][id]||P[k][1-win(id)][id]:pick(P[k].map(p=>p[id]),z=>k==='notes'?join(z):k==='chk'?ticks(z,id):z[win(id)]);if(v!==undefined)out[k][id]=v}}
   /* the side that lost its stage also loses what only came with that stage: the next step after 7 days, and the day of the application */
   for(const id of Object.keys(out.state)){const[m,t,b]=P.state.map(p=>p[id]);if(m===undefined||t===undefined||m===t||m===b||t===b)continue;const w=win(id),l=1-w,d=Date.parse(P.moved[l][id]),n=P.nexts[l][id];
     if(P.nexts[w][id]===undefined&&n&&(out.state[id]==='passed'||n===(isNaN(d)?'':new Date(d+7*864e5).toISOString().slice(0,10))))delete out.nexts[id];
     if(o(out.chk[id]).ap&&!SENT.test(out.state[id])&&out.state[id]!=='passed'){const{ap,...c}=out.chk[id];if(Object.keys(c).length)out.chk[id]=c;else delete out.chk[id]}}
-  ({state,notes,moved,nexts,chk,stars}=out);for(const[k,n]of Object.entries(BKEYS))try{localStorage.setItem(n,JSON.stringify(out[k]))}catch(e){}
-  cardCache.clear();if(JOBS.length){rekeyStars();render()}dlgFresh();
-  return Object.keys(BKEYS).some(k=>[...ids(out[k],o(r[k]))].some(id=>!same(out[k][id],o(r[k])[id])))}
+  ({state,notes,moved,nexts,chk,stars,roles}=out);for(const[k,n]of Object.entries(BKEYS))put(n,out[k]);
+  cardCache.clear();if(JOBS.length){keepRoles();findGone();rekeyStars();render()}dlgFresh();
+  /* a title goes to the account with the next change, never by itself */
+  return Object.keys(BKEYS).some(k=>k!=='roles'&&[...ids(out[k],o(r[k]))].some(id=>!same(out[k][id],o(r[k])[id])))}
 /* the time of a copy counts only when the copy arrived, and nothing changed here on its way */
 async function pushBoard(){clearTimeout(boardT);boardT=null;if(!boardReady||!boardStore)return;
   try{const d=await boardStore.load();if(!boardReady)return;if(d&&d.updatedAt!==boardSeen){let r=null;try{r=JSON.parse(d.json)}catch(e){}if(r)boardTake(r)}
     const at=Math.max(boardLocalAt()||Date.now(),(d&&d.updatedAt||0)+1);const js=JSON.stringify(boardNow());await boardStore.save(js,at);boardSeen=at;setBase(JSON.parse(js));if(JSON.stringify(boardNow())===js)setBoardAt(at)}catch(e){if(boardReady&&!boardT)boardT=setTimeout(pushBoard,8000)}}
 async function syncBoard(){boardStore=await userDoc('board');if(!boardStore)return;let d=null;try{d=await boardStore.load()}catch(e){return}
-  boardReady=true;const mine=boardLocalAt(),has=Object.values(boardNow()).some(o=>Object.keys(o).length);
+  boardReady=true;keepLine();const mine=boardLocalAt(),has=Object.values(boardNow()).some(o=>Object.keys(o).length);
   let r=null;try{r=d&&JSON.parse(d.json)}catch(e){}if(d)boardSeen=d.updatedAt;
   if(isBoard(r)&&mine===d.updatedAt)setBase(r);
   else if(isBoard(r)){boardBase=mine?oldBase():null;const more=boardTake(r,d.updatedAt>mine);setBase(r);if(more)pushBoard();else setBoardAt(d.updatedAt)}
   else if(has){if(!mine)setBoardAt(Date.now());pushBoard()}
   boardStore.onRemote((js,at)=>{if(boardT||!boardReady||at<=boardSeen)return;let r=null;try{r=JSON.parse(js)}catch(e){}if(isBoard(r)){boardTake(r,true);setBoardAt(at);boardAgree(at)}})}
 addEventListener('pagehide',()=>{if(boardT)pushBoard()});
-addEventListener('storage',e=>{if(!/^jf-(stage|notes|moved|next|chk|star)$/.test(e.key||''))return;stars=load('jf-star');state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load('jf-next');chk=load('jf-chk');cardCache.clear();if(JOBS.length)render();dlgFresh()});
+/* another tab saved. A part that this browser refused to keep holds changes of this tab, so they go on top of the part of the other tab */
+addEventListener('storage',e=>{if(!/^jf-(stage|notes|moved|next|chk|star|role)$/.test(e.key||''))return;const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const from=(k,mine)=>{if(!lost.has(k))return load(k);if(k!==e.key)return mine;const was=load(k,e.oldValue||''),out=load(k);
+    for(const id of new Set([...Object.keys(was),...Object.keys(mine)]))if(!same(was[id],mine[id])){if(mine[id]===undefined)delete out[id];else out[id]=mine[id]}return out};
+  state=from('jf-stage',state);notes=from('jf-notes',notes);moved=from('jf-moved',moved);nexts=from('jf-next',nexts);chk=from('jf-chk',chk);stars=from('jf-star',stars);roles=from('jf-role',roles);
+  cardCache.clear();if(JOBS.length){findGone();render()}dlgFresh()});
 /* the one-time profile choice, also reachable later from the Profile button */
 function setProf(p){PROF=normProf(p);try{localStorage.setItem('jf-profile',JSON.stringify(PROF));return true}catch(e){return false}}
 async function saveProf(){const s=await userDoc('profile');if(s&&PROF)try{await s.save(JSON.stringify(PROF),Date.now())}catch(e){}}
@@ -1254,7 +1286,7 @@ let jobsFailed=false;
 const jobsReady=()=>new Promise(ok=>{(function go(){if(JOBS.length||jobsFailed)ok();else setTimeout(go,100)})()});
 async function compassData(){await jobsReady();if(!JOBS.length)return null;await Promise.all([loadCo(),loadDetail(GEN)]).catch(()=>{});
   const T=today(),cut=plusDays(-7),cnt={};STAGES.forEach(([k])=>cnt[k]=0);let week=0;const follow=[],interview=[];
-  for(const j of JOBS){const st=stageOf(j);cnt[st]++;if(state[j.id]&&daysAgo(appliedOn(j.id))<=7)week++;if(followUp(j))follow.push({id:j.id,t:j.t,c:j.c,days:Math.round(daysAgo(moved[j.id]))});if(st==='interview')interview.push({id:j.id,t:j.t,c:j.c,next:nexts[j.id]||''})}
+  for(const j of onBoard()){const st=stageOf(j);cnt[st]++;if(state[j.id]&&daysAgo(appliedOn(j.id))<=7)week++;if(followUp(j))follow.push({id:j.id,t:j.t,c:j.c,days:Math.round(daysAgo(moved[j.id]))});if(st==='interview')interview.push({id:j.id,t:j.t,c:j.c,next:nexts[j.id]||''})}
   const roles=JOBS.filter(j=>okElig(j)).map(j=>{const r=CV?matchOf(j):null,c=coOf(j);
     return{id:j.id,t:j.t,c:j.c,fam:j.fam.slice(),why:j.why.slice(),gaps:j.gaps.slice(),elig:j.elig,unsure:maybe(j)||j.elig==='Remote (check)',pay:j.pay?j.pay.slice():null,s:j.s,d:j.d,src:j.src.slice(),snip:(j.snip||'').slice(0,600),mode:j.mode||'',
       stage:stageOf(j),next:nexts[j.id]||'',tail:TAIL.has(j.id),you:r?r.you:null,m:r?r.m:null,open:r?r.open.slice():[],miss:r?r.miss.slice(0,6):[],
@@ -1268,7 +1300,7 @@ function wrapSample(s){const opt=o=>{if(!o)return undefined;const c={};['modelTi
 /* roles worth practising for: the ones in play first, then the best eligible matches */
 function coachRoles(){if(!JOBS.length)return[];const rank={interview:0,applied:1,apply:2,short:3};const seen=new Set(),out=[];
   const push=(j,g)=>{if(seen.has(j.id))return;seen.add(j.id);out.push({id:j.id,t:j.t,c:j.c,g,m:mt(j),stage:stName(stageOf(j))})};
-  JOBS.filter(j=>rank[stageOf(j)]!==undefined).sort((a,b)=>rank[stageOf(a)]-rank[stageOf(b)]||mt(b)-mt(a)).forEach(j=>push(j,stName(stageOf(j))));
+  onBoard().filter(j=>rank[stageOf(j)]!==undefined).sort((a,b)=>rank[stageOf(a)]-rank[stageOf(b)]||mt(b)-mt(a)).forEach(j=>push(j,stName(stageOf(j))));
   JOBS.filter(j=>okElig(j)&&stageOf(j)!=='passed').sort(SORTS.m).slice(0,30).forEach(j=>push(j,'Top matches'));return out.slice(0,80)}
 function roleCtx(id){const j=byId(id);if(!j)return null;const ap=REC&&Array.isArray(REC.apps)?REC.apps.find(a=>a&&a.jobId===id):null;const r=CV?matchOf(j):null;
   return{id:j.id,t:j.t,c:j.c,ls:j.ls.slice(),elig:j.elig,fam:j.fam.slice(),why:j.why.slice(),gaps:j.gaps.slice(),snip:j.snip||'',url:j.url||'',stage:stName(stageOf(j)),
@@ -1333,7 +1365,7 @@ if(/^#(cv|coach|compass|grow)$/.test(location.hash))setView(location.hash.slice(
 const WEEKLY=5;
 const followUp=j=>stageOf(j)==='applied'&&!!state[j.id]&&(nexts[j.id]?nexts[j.id]<=today():daysAgo(moved[j.id])>7);
 function renderHealth(){const h=$('#health');if(!h)return;let wk=0;const fu=[],iv=[],ap=[],of=[],sh=[];let waiting=0;
-  for(const j of JOBS){const st=stageOf(j);if(state[j.id]&&daysAgo(appliedOn(j.id))<=7)wk++;if(followUp(j))fu.push(j);if(st==='interview')iv.push(j);if(st==='offer')of.push(j);if(st==='applied'&&state[j.id])waiting++;if(st==='short'&&state[j.id])sh.push(j);if(st==='apply')ap.push(j)}
+  for(const j of onBoard()){const st=stageOf(j);if(state[j.id]&&daysAgo(appliedOn(j.id))<=7)wk++;if(followUp(j))fu.push(j);if(st==='interview')iv.push(j);if(st==='offer')of.push(j);if(st==='applied'&&state[j.id])waiting++;if(st==='short'&&state[j.id])sh.push(j);if(st==='apply')ap.push(j)}
   fu.sort((a,b)=>(nexts[a.id]||moved[a.id]||'')<(nexts[b.id]||moved[b.id]||'')?-1:1);ap.sort((a,b)=>(a.d<b.d?1:-1));
   /* soonest interview first; undated after dated; a date already gone asks for the outcome */
   const past=j=>!!nexts[j.id]&&nexts[j.id]<today(),key=j=>past(j)?'0':nexts[j.id]||'9';iv.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
@@ -1385,9 +1417,9 @@ const CHK={sourced:['Read the full posting','Decide: apply this week, or pass'],
   interview:['Research the company and the people interviewing you','Prepare 3 short stories that match the posting','Have your salary range and your questions ready','Send a thank-you note the same day'],
   offer:['Compare with your pay floor and other processes','Negotiate once, with a specific number','Get the offer in writing']};
 function coachHTML(j,cur){const[r,why]=route(j),L=CHK[cur]||[];
-  return`<div class="coach">${SENT.test(cur)?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
-$('#dlg').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chk;if(k==null)return;const id=$('#dlg').dataset.id;if(!id)return;const o=chk[id]||(chk[id]={});if(e.target.checked){o[k]=1;if(k==='applied1'){nexts[id]=plusDays(7);const nx=$('#nx');if(nx)nx.value=nexts[id];saveX();toast('Next follow-up in 7 days')}}else delete o[k];if(!Object.keys(o).length)delete chk[id];try{localStorage.setItem('jf-chk',JSON.stringify(chk))}catch(err){}boardChanged()});
-state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load('jf-next');stars=load('jf-star');
+  return`<div class="coach">${SENT.test(cur)||j.gone?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
+$('#dlg').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chk;if(k==null)return;const id=$('#dlg').dataset.id;if(!id)return;const o=chk[id]||(chk[id]={});if(e.target.checked){o[k]=1;if(k==='applied1'){nexts[id]=plusDays(7);const nx=$('#nx');if(nx)nx.value=nexts[id];saveX();toast('Next follow-up in 7 days')}}else delete o[k];if(!Object.keys(o).length)delete chk[id];put('jf-chk',chk);boardChanged()});
+state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load('jf-next');stars=load('jf-star');roles=load('jf-role');
 try{const f=JSON.parse(localStorage.getItem('jf-filt')||'null');if(f&&typeof f==='object'){Object.assign(filt,{elig:f.elig!==false,src:typeof f.src==='string'?f.src:'',where:['Córdoba','Argentina','LATAM','sure'].includes(f.where)?f.where:'',min:[50,60,70].includes(f.min)?f.min:0,age:[7,30].includes(f.age)?f.age:0,paid:f.paid===true,coT:typeof f.coT==='string'&&/^[A-Z]$/.test(f.coT)?f.coT:'',noLay:f.noLay===true,star:f.star===true,sort:SORTS[f.sort]?f.sort:'s',q:'',cats:new Set((Array.isArray(f.cats)?f.cats:[]).filter(c=>CATS.some(x=>x[0]===c)))});$('#src').dataset.want=filt.src;$('#sort').value=filt.sort}
   /* a board with no filter saved since the focus came starts with it */
   if(inKit&&(!f||f.v!==2&&!filt.cats.size))filt.cats=new Set(FOCUS);syncFilters()}catch(e){}
@@ -1465,13 +1497,13 @@ function coBlock(j){if(!CO)return'';const c=coOf(j),q=encodeURIComponent(c&&c.n|
 function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');CO=d;
     const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}
     Object.keys(CO.T).filter(t=>cnt[t]).forEach(t=>sel.add(new Option(`${CO.T[t]} (${num(cnt[t])})`,t)));sel.value=filt.coT;if(sel.value!==filt.coT)filt.coT='';
-    if(JOBS.length)render();const dl=$('#dlg');if(dl.classList.contains('on')&&dl.dataset.id){const x=$('#dco');if(x)x.innerHTML=coBlock(byId(dl.dataset.id))}}).catch(()=>{coP=null}))}
+    if(JOBS.length)render();const dl=$('#dlg');if(dl.classList.contains('on')&&dl.dataset.id){const x=$('#dco');const j=byId(dl.dataset.id);if(x&&!(j.gone&&!j.named))x.innerHTML=coBlock(j)}}).catch(()=>{coP=null}))}
 const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then(d=>{
     if(!d||d.gen!==g||!Array.isArray(d.r))throw new Error('detail does not match core');
     for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=S(x[3])}}
     DETAIL=true;MT.clear();if(isOwn()){adapt();render()}const dl=$('#dlg');if(dl.classList.contains('on')){fillDetail(byId(dl.dataset.id));refreshOpen()}}).catch(()=>{detailP=null}))}
-function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();JOBS=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!JOBS.length)throw new Error('empty');BYID=new Map(JOBS.map(j=>[j.id,j]));NELIG=JOBS.filter(okElig).length;adapt();rekeyStars();
+function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();JOBS=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!JOBS.length)throw new Error('empty');BYID=new Map(JOBS.map(j=>[j.id,j]));NELIG=JOBS.filter(okElig).length;adapt();keepRoles();findGone();rekeyStars();
   const cnt={};JOBS.forEach(j=>j.src.forEach(s=>cnt[s]=(cnt[s]||0)+1));const sel=$('#src');sel.length=1;
   Object.entries(cnt).sort((a,b)=>b[1]-a[1]).forEach(([s,n])=>sel.add(new Option(`${s} (${n})`,s)));
   sel.value=sel.dataset.want||'';if(sel.value!==filt.src)filt.src='';
@@ -1479,7 +1511,7 @@ function boot(list){setTimeout(()=>document.documentElement.classList.remove('bo
 (function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);showAge(S(d.base));boot(decodeCore(d));
     (window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>{loadDetail(GEN);loadCo()},{timeout:2000})})
   .catch(()=>getJSON('jobs.json').then(d=>{if(!Array.isArray(d))throw new Error('format');DETAIL=true;GEN='';boot(d.map(norm));loadCo()}))
-  .catch(()=>{jobsFailed=true;B.innerHTML='<div class="empty">The job list did not load. Your network may block it. Your CV and Interviews still work. <button type="button" class="btn sm" id="again">Try again</button></div>';$('#again').addEventListener('click',()=>{B.innerHTML='<p class="empty" role="status">Loading the roles…</p>';start()})})})();
+  .catch(()=>{jobsFailed=true;B.innerHTML='<div class="empty" role="alert">The job list did not load. Your network may block it. Your CV and the Coach still work. <button type="button" class="btn sm" id="again">Try again</button></div>';$('#again').addEventListener('click',()=>{B.innerHTML='<p class="empty" role="status">Loading the roles…</p>';B.focus({preventScroll:true});start()})})})();
 }
 </script>
 <script src="move.js"></script>

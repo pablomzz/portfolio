@@ -66,14 +66,12 @@
  "Responde primero": "First to answer:",
  "Ahora mírense a los ojos, en silencio, durante cuatro minutos.": "Now look into each other's eyes, in silence, for four minutes.",
  "El final": "The end",
- "Dejen que el círculo marque la respiración.": "Let the circle set the pace of your breathing.",
  "${0} de 36": "${0} of 36",
  "Empezar": "Start",
  "Comenzar": "Begin",
  "Pausa": "Pause",
  "Seguir": "Go on",
  "Último paso": "Last step",
- "Respiren con el círculo. No hace falta decir nada.": "Breathe with the circle. You don't need to say anything.",
  "Vaivén, volver al inicio": "Vaivén, back to the start",
  "Las tres partes": "The three parts",
  "Empezar desde la primera": "Start from the first one",
@@ -91,5 +89,12 @@
  "Seguir en el final": "Go on at the end",
  "Empiezan los cuatro minutos.": "The four minutes start.",
  "Las preguntas salen de este estudio, acá con nuestras propia…#4044d669": "The questions come from this study, here in our own words: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D. and Bator, R. J. (1997), “The Experimental Generation of Interpersonal Closeness”,",
- "En 1997, el psicólogo Arthur Aron sentó frente a frente a pe…#4e018633": "In 1997, the psychologist Arthur Aron sat pairs of strangers face to face and gave them questions like these. They go from light to intimate."
+ "En 1997, el psicólogo Arthur Aron sentó frente a frente a pe…#4e018633": "In 1997, the psychologist Arthur Aron sat pairs of strangers face to face and gave them questions like these. They go from light to intimate.",
+ "La pantalla puede apagarse sola: el tiempo sigue igual.": "The screen may turn off by itself: the clock goes on all the same.",
+ "El tiempo quedó en pausa porque salieron de esta pantalla.": "The clock is paused, because you left this screen.",
+ "Respiren sin apuro.": "Breathe slowly.",
+ "Dejen que el círculo marque la respiración.": "Let the circle set the pace of your breathing.",
+ "${1} Al final suena una campana suave, así que suban un poco el volumen.": "${1} A soft bell sounds at the end, so turn the volume up a little.",
+ "Respiren con el círculo.": "Breathe with the circle.",
+ "${0} No hace falta decir nada.": "${0} There is no need to say anything."
 }

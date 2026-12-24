@@ -6,7 +6,7 @@ const path = require("path");
 const read = (name) => fs.readFileSync(path.join(__dirname, "source", name), "utf8").trim();
 // The game goes on after a reload, such as a change of language in the portfolio. It forgets when the page closes.
 const KEEP = `try {
-  Object.assign(state, JSON.parse(sessionStorage.getItem('game') || '{}'));
+  Object.assign(state, reopened(JSON.parse(sessionStorage.getItem('game') || '{}')));
   if (state.scenario) state.scenario = SCENARIOS.find((s) => s.id === state.scenario.id);
 } catch (e) { /* the browser keeps nothing here */ }
 addEventListener('pagehide', () => { try { sessionStorage.setItem('game', JSON.stringify(state)); } catch (e) { /* the same */ } });

@@ -47,7 +47,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 90
 
-  # Tier 3 only. It opens one issue labelled `intent`, or comments on the one that is still open.
+  # Tier 3 only. It opens one issue labelled `intent`. While that one is open, it adds nothing.
   # The body is the intent draft: numbers from git history, with no secrets and no log text.
   # It is the only job with write access, and only to issues.
   propose:
@@ -77,9 +77,8 @@ jobs:
             const body = `${draft}\nFound by the weekly bands run: ${runUrl}\n`;
             const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
             const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title
-            if (found) {
-              await github.rest.issues.createComment({ owner, repo, issue_number: found.number, body: `It breached again.\n\n${body}` });
-              core.notice(`Commented on #${found.number}`);
+            if (found) { // one open issue is enough: a comment each week about the same change helps nobody
+              core.notice(`#${found.number} is still open, so nothing was added`);
               return;
             }
             try {

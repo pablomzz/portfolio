@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Adoption Index · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
 --fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
@@ -265,6 +265,9 @@ var METRICS=[
 
 var N=0;LAYERS.forEach(function(l){N+=l.q.length});
 var ans=new Array(N).fill(-1),isSample=false;
+// The questions that still have an answer of the sample. It is a sample until a person has answered each one of them.
+var left=[];
+function mine(i){left=left.filter(function(x){return x!==i});isSample=left.length>0}
 var $=function(id){return document.getElementById(id)};
 function ladder(el,idx){el.innerHTML=LEVELS.map(function(l,i){return '<span class="'+(i===idx?'on':'')+'">'+(i+1)+' · '+l.n+'</span>'}).join('')}
 ladder($('ladderTop'),-1);
@@ -280,11 +283,14 @@ LAYERS.forEach(function(l,li){
  html+='</div>';});
 $('questions').innerHTML=html;
 
-function save(){try{localStorage.setItem('augen_aai',JSON.stringify(ans));localStorage.setItem('augen_aai_sample',isSample?'1':'0')}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem('augen_aai'));if(Array.isArray(s)&&s.length===N)ans=s;isSample=localStorage.getItem('augen_aai_sample')==='1'}catch(e){}}
+function save(){try{localStorage.setItem('augen_aai',JSON.stringify(ans));localStorage.setItem('augen_aai_sample',isSample?'1':'0');localStorage.setItem('augen_aai_left',JSON.stringify(left))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem('augen_aai'));if(Array.isArray(s)&&s.length===N)ans=s;isSample=localStorage.getItem('augen_aai_sample')==='1';
+ var l=JSON.parse(localStorage.getItem('augen_aai_left')||'null');left=!isSample?[]:Array.isArray(l)&&l.length?l.filter(function(i){return i>=0&&i<N}):ans.map(function(a,i){return i})}catch(e){}}
 function sync(){for(var i=0;i<N;i++){var r=document.querySelectorAll('input[name=q'+i+']');for(var j=0;j<r.length;j++)r[j].checked=(ans[i]===j)}progress()}
 function progress(){var d=ans.filter(function(a){return a>=0}).length;$('pct').textContent=d+' / '+N+' answered';$('bar').style.width=(d/N*100)+'%';$('go').disabled=d<N;var open=[];ans.forEach(function(a,i){if(!(a>=0))open.push(i+1)});$('goWhy').textContent=d<N?'Still to answer: '+(open.length>6?open.slice(0,6).join(', ')+' and '+(open.length-6)+' more':open.join(', '))+'.':''}
-$('questions').addEventListener('change',function(e){var m=e.target.name.match(/q(\d+)/);if(m){ans[+m[1]]=+e.target.value;isSample=false;save();progress()}});
+$('questions').addEventListener('change',function(e){var m=e.target.name.match(/q(\d+)/);if(m){ans[+m[1]]=+e.target.value;mine(+m[1]);save();progress()}});
+// The same answer pressed again gives no change, and it is the answer of the person now.
+$('questions').addEventListener('click',function(e){var m=/^q(\d+)$/.exec(e.target.name||'');if(m&&left.indexOf(+m[1])>=0&&e.target.checked){mine(+m[1]);save()}});
 
 function lvlOf(s){return Math.min(4,Math.floor(s/20))}
 function scores(){var out=[],k=0;LAYERS.forEach(function(l){var t=0;l.q.forEach(function(){t+=ans[k++]});out.push(Math.round(t/(l.q.length*4)*100))});return out}
@@ -308,6 +314,7 @@ function render(){
  $('score').textContent=avg;$('lvlName').textContent=LEVELS[L].n;$('lvlDesc').textContent=LEVELS[L].d;
  $('resTag').textContent=(isSample?'Sample result · ':'')+'Your result';$('resTag').style.cssText=isSample?'background:#F6EAD2;color:#7E5714':'';
  $('sampleNote').innerHTML=isSample?'<div class="samplebar"><b>Sample data.</b> These are made-up demo answers, not a real person or team. Do not quote them as results.</div>':'';
+ if(isSample&&left.length<N)$('sampleNote').innerHTML+='<p class="small">Still from the sample: question '+left.map(function(i){return i+1}).join(', ')+'.</p>';
  ladder($('ladderRes'),L);$('radar').innerHTML=radar(sc);
  $('levels').innerHTML=sc.map(function(v,i){var l=LEVELS[lvlOf(v)];return '<div class="lv"><span>'+LAYERS[i].n+'</span><div class="bar"><i style="width:'+v+'%;background:'+LAYERS[i].col+'"></i></div><span class="tag" style="background:'+l.c+'">'+l.n+'</span></div>'}).join('');
  var w=0;sc.forEach(function(v,i){if(v<sc[w])w=i});
@@ -325,8 +332,8 @@ function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTi
 
 $('go').onclick=function(){render()};
 $('edit').onclick=function(){$('result').classList.add('hidden');$('quiz').classList.remove('hidden');$('q0_'+Math.max(0,ans[0])).focus()};
-$('reset').onclick=function(){if(ans.some(function(a){return a>=0})&&!confirm('Clear your answers?'))return;ans=new Array(N).fill(-1);save();sync()};
-$('sample').onclick=function(){ans=[3,3,2,1,1, 2,1,0,1, 3,2,2,2,3, 1,1,0,1];isSample=true;sync();save();toast('Sample answers loaded — labelled "sample"')};
+$('reset').onclick=function(){if(ans.some(function(a){return a>=0})&&!confirm('Clear your answers?'))return;ans=new Array(N).fill(-1);left=[];isSample=false;save();sync()};
+$('sample').onclick=function(){if(left.length<ans.filter(function(a){return a>=0}).length&&!confirm('Replace what you typed with the sample?'))return;ans=[3,3,2,1,1, 2,1,0,1, 3,2,2,2,3, 1,1,0,1];isSample=true;left=ans.map(function(a,i){return i});sync();save();toast('Sample answers loaded — labelled "sample"')};
 
 // CFO summary
 function eur(v){return '€'+Math.round(v).toLocaleString('en')}
@@ -334,7 +341,9 @@ function cfo(){var g=function(i){return Math.max(0,+$(i).value||0)};var H=g('cHe
  var errs=[];if(H<1)errs.push('Engineers in scope must be at least 1.');if(wk<1)errs.push('Programme weeks must be at least 1.');if(wk>44)errs.push('Programme longer than 44 working weeks leaves no year-1 value.');
  $('cErr').textContent=errs.join(' ');['cHead','cWk'].forEach(function(i){$(i).setAttribute('aria-invalid',(i==='cHead'?H<1:wk<1)?'true':'false')});
  if(H<1||wk<1){$('cfoBody').innerHTML='<p class="small">Fix the highlighted assumptions below to see the summary.</p>';return}
- var vw=Math.max(0,44-wk),train=H*hr*wk*rate,licY=H*lic*12,cost=train+licY,steady=H*sv*44*rate,val=H*sv*vw*rate*re,net=val-cost,be=(H*vw*rate*re)>0?cost/(H*vw*rate*re):null,pay=steady>0?(train+licY)/(steady/12):0;
+ var vw=Math.max(0,44-wk),train=H*hr*wk*rate,licY=H*lic*12,cost=train+licY,steady=H*sv*44*rate,val=H*sv*vw*rate*re,net=val-cost,be=(H*vw*rate*re)>0?cost/(H*vw*rate*re):null,
+  // Nothing comes back during the training. The payback counts the same weeks and the same share as the value of year 1.
+  week=H*sv*rate*re,pay=week>0&&wk+cost/week<=44?(wk+cost/week)/44*12:null;
  var w=0;lastSc.forEach(function(v,i){if(v<lastSc[w])w=i});var L=LEVELS[lvlOf(lastAvg)];
  $('cfoTag').textContent=isSample?'CFO summary · SAMPLE DATA':'CFO summary';$('cfoTag').style.cssText=isSample?'background:#F6EAD2;color:#7E5714':'';
  $('cfoBody').innerHTML=(isSample?'<div class="samplebar"><b>Sample data</b>: illustrative only, not a real assessment.</div>':'')+
@@ -343,16 +352,18 @@ function cfo(){var g=function(i){return Math.max(0,+$(i).value||0)};var H=g('cHe
  '<div class="kpis"><div class="kpi"><span class="small">Training time cost</span><b>'+eur(train)+'</b><span class="small">'+H+' people × '+hr+' h × '+wk+' wks</span></div>'+
  '<div class="kpi"><span class="small">Licences / year</span><b>'+eur(licY)+'</b></div>'+
  '<div class="kpi"><span class="small">Assumed value, year 1</span><b>'+eur(val)+'</b><span class="small">'+sv+' h × '+vw+' wks after training × '+Math.round(re*100)+'% ramp</span></div>'+
- '<div class="kpi"><span class="small">Net year 1 (assumed)</span><b style="color:'+(net>=0?'#506D55':'#A84928')+'">'+eur(net)+'</b><span class="small">'+(be!=null?'break-even ≈ '+be.toFixed(1)+' h saved/person/wk':'')+'</span></div>'+
- '<div class="kpi"><span class="small">Steady-state value / yr</span><b>'+eur(steady)+'</b><span class="small">full year, 100% realisation'+(pay?'; payback ≈ '+pay.toFixed(1)+' mo':'')+'</span></div></div>'+
+ '<div class="kpi"><span class="small">Net year 1 (assumed)</span><b style="color:'+(net>=0?'#506D55':'#A84928')+'">'+eur(net)+'</b><span class="small">'+(be!=null?'break-even ≈ '+be.toFixed(1)+' h saved/person/wk':'')+(pay!=null?'; payback ≈ '+pay.toFixed(1)+' mo':'; no payback in year 1')+'</span></div>'+
+ '<div class="kpi"><span class="small">Steady-state value / yr</span><b>'+eur(steady)+'</b><span class="small">full year, 100% realisation</span></div></div>'+
  '<p class="small">Value only materialises if saved hours are redeployed to valuable work.</p>'+
  '<p><b>The ask:</b> fund a '+wk+'-week programme focused on '+low(LAYERS[w].n)+', re-run this index at the end, and track 1 adoption + 1 impact metric (e.g. weekly active AI users; time from code change to release).</p>'+
  '<p class="small"><b>Success criteria:</b> index +10 points; weekly active AI users ≥70% of licences; no rise in production incidents.</p>'}
-$('cfoBtn').onclick=function(){cfo();$('cfo').classList.remove('hidden');$('cfoClose').focus()};
-$('cfoClose').onclick=function(){$('cfo').classList.add('hidden')};
+// While the summary is open the page behind it is off, and the keyboard goes back to the button after it.
+function summary(on){$('cfo').classList.toggle('hidden',!on);[].forEach.call(document.body.children,function(e){if(e!==$('cfo'))e.inert=on});$(on?'cfoClose':'cfoBtn').focus()}
+$('cfoBtn').onclick=function(){cfo();summary(true)};
+$('cfoClose').onclick=function(){summary(false)};
 $('cfoPrint').onclick=function(){window.print()};
 ['cHead','cLic','cHrs','cWk','cRate','cSave','cReal'].forEach(function(i){$(i).addEventListener('input',cfo)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')$('cfo').classList.add('hidden')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('cfo').classList.contains('hidden'))summary(false)});
 // Hand-off to Skilling Planner
 $('toPlanner').onclick=function(){var lv=lvlOf;
  var L={tool:lv(lastSc[0]),build:lv(lastSc[1]),mind:lv(lastSc[2]),meas:lv(lastSc[3])};

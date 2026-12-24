@@ -6,6 +6,7 @@ A guide in Spanish for emergencies in Córdoba, Argentina. A tired person can fo
 - In a scene where a person can die, 107 comes before other help. Check: `the brazier: open air and 107 are the first answer of the scene`, `a baby who breathes fast: 107 comes before any other help`, `a person whose oxygen stops: 107 comes before any other solution`
 - Two dangers come before the call: leave the gas first, and never touch or follow the victim. Check: `in six more emergencies the first step is the one that saves a life`
 - The emergency panel starts with the four numbers, gives the steps for during the danger, and gives the page back. Check: `the emergency panel opens over any screen, starts with the four numbers, and gives the page back`
+- The emergency panel works alone: its script comes right after it, before the drawings and the library, and uses no other file. Check: `the emergency button works alone, before the drawings and the library come`, `the emergency script comes right after its panel, and before the other scripts`, `in each emergency of the panel, the first step is the one that saves a life`
 - One amount is the same in every chapter. Check: `each chapter gives the same bleach, wait and boil for safe water`
 - English has each number of the Spanish text, and the same order of steps. Check: `node apps/survival-kit/check-library.js`, `the brazier, in English: open air and 107 are the first answer of the scene`, `a baby who breathes fast, in English: 107 comes before any other help`, `a person whose oxygen stops, in English: 107 comes before any other solution`
 - Each amount, time, temperature, and each "never", has an official source at the end of its chapter. Check: none, a person reads the source.
@@ -18,8 +19,9 @@ A guide in Spanish for emergencies in Córdoba, Argentina. A tired person can fo
 
 ## Before you change it
 - One step is often in four places: the card, the scene, the questions and "Lo que no hay que hacer". Search all chapters and `source/app.js`.
-- `source/app.js` has short safety texts of its own (first aid, water, food). They do not come from the chapters.
+- `source/emergency.js` has the steps of the panel and the texts of the scenarios. `source/app.js` has short safety texts of its own (water, food), and its first aid card shows the texts of the panel. They do not come from the chapters.
+- What a person saves goes through `prepStore` in `emergency.js`. It checks the kind of a value, and tells when the browser does not save.
 - English is in two places: `source/library/en/` for chapters, and `apps/languages/texts/survival-kit.en.json` for the rest.
 - `check-library.js` compares numbers and tags, not words. A lost "never" passes it.
-- The cases read a text without its tags, so they do not see the number behind a phone link. Read each `tel:` link by eye.
+- The cases read a text without its tags. `check-library.js` reads what is in a tag: each `tel:` link calls the number that it shows, and no style sheet of another server holds the page.
 - A case that passes does not make a text safe. It only shows that a known correction is still there.

@@ -8,6 +8,7 @@ A map of one night of museums in Córdoba, with walks and times. A wrong time or
 - The agenda and the first line use the time of Córdoba, also after midnight. The time to leave is the start less the walk. Check: `the clock of the night is the one of Córdoba`, `the page says before, during and after the night`, `the agenda says when to leave to be there at the start, and what is on now`
 - After 01:00 on 14 November 2026, a walk goes by day. No text says that a door, the bus or the programme is open. Check: `after the night a walk goes by day: no closed doors, no free bus, and nothing is on now`
 - A saved plan keeps its name, its places and their order. Check: `a plan saved under another name is a second plan, and each opens with its own places`, `a plan keeps what the person adds, moves and removes`, `what a person takes away by mistake comes back in its place, once`
+- Without `lib/leaflet.js` the walks and the lists still work, and Back on a phone closes a walk or a place. Check: `without the library of the map, its stand-in answers everything and draws nothing`, `the Back button of the phone closes a place and a walk, and does not leave the page`
 - The times and places are the ones of the official programme. Check: none, the programme is on another site, so a person compares them
 
 ## Commands
@@ -17,6 +18,7 @@ A map of one night of museums in Córdoba, with walks and times. A wrong time or
 
 ## Before you change it
 - The night is over, so a page that you open shows the text for after it. Set `window.__ts` to a time in 2026 and draw the page again to see the text for before it.
+- A new screen that opens from another one needs a step in the history (`mark(true)`), and its button on the screen takes the step back (`unstep`). In a frame, as in the portfolio, the button changes the step in place, because the last step of the tab can belong to the page around.
 - `hhmm`, `km` and `hours` write another form when the page is in English. A test that reads `19:59` needs the page in Spanish.
 - Times are minutes from midnight of November 13, so 1500 is 01:00 of the next day.
 - One place has its times twice: as text in `hrs`, and as numbers in `open` and `close`. Change both.

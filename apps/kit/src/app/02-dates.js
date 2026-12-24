@@ -42,6 +42,8 @@ function nowExtra(cw){const t=isoToday(),inR=n=>{const r=weekRange(n);return iso
   if(cw.n===0){const n=prepOf(cw.part);return partStart(cw.part)&&inR(n)?n:null;}
   if(cw.after){if(cw.part<3){const q=cw.part+1,n=prepOf(q);return partStart(q)&&inR(n)?n:null;}return inR(39)?39:null;}
   return null;}
+/* a day with its year, when that is not this year */
+function dayY(d){return d.getFullYear()===new Date().getFullYear()?MF.format(d):new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric",year:"numeric"}).format(d);}
 function nextMonday(){const d=new Date();d.setHours(0,0,0,0);return addDays(d,(8-d.getDay())%7);}
 function mondayOnOrAfter(x){const d=new Date(x);d.setHours(0,0,0,0);return addDays(d,(8-d.getDay())%7);}
 function daysSince(s){if(!/^\d{4}-\d\d-\d\d$/.test(s||""))return 999;

@@ -124,8 +124,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     });
     check(at + p.name + " opens on the same page", seen.full && !seen.list && seen.sideways <= 0 && !seen.low && context.pages().length === 1, seen);
     const over = await f.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    // The Job Funnel's own page is a little too wide between a phone and a computer, here and on its live page.
-    if (width !== 720 || p.id !== "job-funnel") check(at + p.name + " is not wider than the screen", over <= 0, over);
+    check(at + p.name + " is not wider than the screen", over <= 0, over);
     // The look of the studio: each element that its list names is on the page, and nothing of it takes a click or a word away.
     const look = studio(p.id);
     const has = await f.evaluate((l) => ({ style: Boolean(document.querySelector("#studio")), light: !l?.ground || getComputedStyle(document.querySelector(l.ground), "::after").pointerEvents === "none", hidden: [...document.querySelectorAll("h1,h2")].filter((h) => h.checkVisibility() && getComputedStyle(h).color === "rgba(0, 0, 0, 0)" && getComputedStyle(h).backgroundImage === "none").length }), look && { ground: look.ground });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metric Gaming &amp; Guardrail Auditor · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}
@@ -307,7 +307,7 @@ function render(){
   $("dl").href="data:text/markdown;charset=utf-8,"+encodeURIComponent(md(rows,h));
 }
 function md(rows,h){
-  let s=`# Metric Gaming & Guardrail Audit\n\n_Source: ${isSample?"SAMPLE list (illustrative, not real data)":"user-provided list"} · generated ${new Date().toISOString().slice(0,10)} · AugenLoop Lab prototype_\n\n`;
+  let s=`# Metric Gaming & Guardrail Audit\n\n_Source: ${isSample?"SAMPLE list (illustrative, not real data)":"user-provided list"} · generated ${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)} · AugenLoop Lab prototype_\n\n`;
   if(h){s+=`## Portfolio health: ${h.total}/100\n\n| Check | Score | Detail |\n|---|---|---|\n`+h.dims.map(d=>`| ${d[0]} | ${d[1]} | ${d[2]} |`).join("\n")+`\n\n${h.hasX?"":"> No developer experience measure: score capped at 85.\n\n"}`}
   s+=`## Metrics\n\n`;
   rows.forEach(r=>{if(!r.name){s+=`### ${r.input}\n- Not in library. Pair with a quality metric; keep at team level.\n\n`;return}
@@ -316,7 +316,7 @@ function md(rows,h){
 }
 {const nV=LIB.filter(m=>m[2].includes("V")).length;$("libN").textContent=`${LIB.length} entries (${LIB.length-nV} recognised metrics plus ${nV} vanity/anti-pattern measures) and their synonyms. The DevProd Metrics Catalog lists only vetted metrics, so its count differs`;}
 $("run").onclick=()=>{isSample=$("inp").value.trim()===SAMPLE.trim();render()};
-$("sample").onclick=()=>{$("inp").value=SAMPLE;isSample=true;render()};
+$("sample").onclick=()=>{const v=$("inp").value.trim();if(v&&v!==SAMPLE.trim()&&!confirm("Replace what you typed with the sample?"))return;$("inp").value=SAMPLE;isSample=true;render()};
 $("clear").onclick=()=>{if($("inp").value.trim()&&!confirm("Clear your list?"))return;$("inp").value="";isSample=false;$("results").hidden=true;$("preview").hidden=false;$("msg").textContent="";try{localStorage.removeItem("al_guardrail_input")}catch(e){}};
 try{const v=localStorage.getItem("al_guardrail_input");if(v){$("inp").value=v;isSample=!!localStorage.getItem("al_guardrail_sample");render()}}catch(e){}
 </script>

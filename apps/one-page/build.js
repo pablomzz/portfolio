@@ -82,7 +82,7 @@ function kit() {
   ], "the kit");
 }
 
-const HEAD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">\n<link rel="stylesheet" href="jobs-look.css">\n<script src="jobs-look.js"></script>\n</head>';
+const HEAD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media=\'all\'">\n<link rel="stylesheet" href="jobs-look.css">\n<script src="jobs-look.js"></script>\n</head>';
 const SHELL = `window.JFSHELL={view:v=>setView(v),roles(slug){setView('board');if(!Object.hasOwn(KIT_ROUTES,slug))return;Object.assign(filt,{q:'',star:false,rec:false,src:'',where:'',min:0,age:0,paid:false,coT:'',noLay:false,cats:new Set(KIT_ROUTES[slug])});if(JOBS.length)applyF();else syncFilters();toast('Roles for the plan '+slug.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '))},quiet(){try{$('#coachframe').contentWindow.JFCOACH.quiet()}catch(e){}}};\n`;
 
 // With real job files the page is safe for anyone by default: public-data.js takes out what was made for one person.

@@ -8,13 +8,13 @@ No project will reach 100%. Many places only draw, and some mistakes change noth
 
 | Project | Caught | Share |
 |---|---|---|
-| Reinvention Kit | 7 of 60 | 12% |
-| Job Funnel | 30 of 60 | 50% |
-| Survival Kit | 4 of 60 | 7% |
-| Roleplay Academy | 19 of 60 | 32% |
-| Noche de los Museos | 27 of 60 | 45% |
-| Vaivén | 31 of 60 | 52% |
+| Reinvention Kit | 9 of 60 | 15% |
+| Job Funnel | 31 of 60 | 52% |
+| Survival Kit | 2 of 60 | 3% |
+| Roleplay Academy | 23 of 60 | 38% |
+| Noche de los Museos | 30 of 60 | 50% |
+| Vaivén | 32 of 60 | 53% |
 | AI-Native SDLC | 22 of 60 | 37% |
-| AugenLoop Toolkit | 8 of 60 | 13% |
-| Coreuta | 27 of 60 | 45% |
-| Clarita la Cuenta | 38 of 60 | 63% |
+| AugenLoop Toolkit | 12 of 60 | 20% |
+| Coreuta | 33 of 60 | 55% |
+| Clarita la Cuenta | 40 of 60 | 67% |

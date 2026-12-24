@@ -142,6 +142,9 @@ async function initBridge(){
   }catch(e){chip('Saved in this browser only');}
 }
 
+/* a second tab of this browser saved. Each save writes the whole record, so this tab takes the newer one before it saves again */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue||pending)return;try{const r=validate(JSON.parse(e.newValue));if(!r||(r.updatedAt||0)<=(state.updatedAt||0))return;state=r;proposal=null;renderAll();toast('Updated with changes made in another tab.');}catch(x){}});
+
 /* ---------- helpers over the record ---------- */
 const app=()=>state.apps.find(a=>a.id===state.active)||null;
 const hiddenMap=()=>{const a=app(); return a?a.hidden:state.baseHidden;};

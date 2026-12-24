@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Future Retro · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(74,48,30,.08)}
 *{box-sizing:border-box}
@@ -311,14 +311,14 @@ function sens(){const b=simulate(S.sig,{}),T0=sum(b,'T'),M0=b[12].M;
 let LAST=null,mdURL=null;
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
 function obsList(){return LAST?LAST.N.bad.concat(LAST.N.puz).map(x=>x.txt):[]}
-function mdText(){const {N,base,run,isInt}=LAST;const on=IVS.filter(v=>S.iv[v.k]);const L=['# Future Retro board (SAMPLE model output)','','- Date: '+new Date().toISOString().slice(0,10),'- View: '+(isInt?'with interventions':'baseline'),'- A thinking tool, not a prediction: coefficients are made-up sample assumptions.','','## Signals',''];
+function mdText(){const {N,base,run,isInt}=LAST;const on=IVS.filter(v=>S.iv[v.k]);const L=['# Future Retro board (SAMPLE model output)','','- Date: '+new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),'- View: '+(isInt?'with interventions':'baseline'),'- A thinking tool, not a prediction: coefficients are made-up sample assumptions.','','## Signals',''];
  SIG.forEach(s=>L.push(`- ${s.l}: ${S.sig[s.k]}${s.u}`));
  L.push('','## Interventions','');if(on.length)on.forEach(v=>L.push(`- ${v.l} (${v.d})`));else L.push('- none (baseline)');
  L.push('','## End of quarter','','| Measure | Baseline | With interventions |','|---|---|---|',`| Items shipped (13 wks) | ${sum(base,'T').toFixed(0)} | ${sum(run,'T').toFixed(0)} |`,`| Avg quality (wks 1–13) | ${avg(base,'Q').toFixed(0)} | ${avg(run,'Q').toFixed(0)} |`,`| Quality at week 13 | ${base[12].Q.toFixed(0)} | ${run[12].Q.toFixed(0)} |`,`| Morale at week 13 | ${base[12].M.toFixed(0)} | ${run[12].M.toFixed(0)} |`,`| Tech debt at week 13 | ${base[12].D.toFixed(1)} | ${run[12].D.toFixed(1)} |`);
  [['good','Went well'],['bad',"Didn't go well"],['puz','Puzzles'],['act','Hypotheses to test']].forEach(([k,t])=>{L.push('','## '+t,'');N[k].forEach(x=>L.push(`- ${x.txt} _(${x.why})_`))});
  return L.join('\n')+'\n'}
 function exportUI(){const a=document.getElementById('dlMd');if(mdURL)URL.revokeObjectURL(mdURL);mdURL=URL.createObjectURL(new Blob([mdText()],{type:'text/markdown'}));a.href=mdURL;document.getElementById('obsOut').innerHTML=''}
-document.getElementById('copyObs').onclick=()=>{const list=obsList();const txt='AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'future-retro',sample:true,date:new Date().toISOString().slice(0,10),obstacles:list.map((t,i)=>({rank:i+1,obstacle:t,hypothesis:true}))}));
+document.getElementById('copyObs').onclick=()=>{const list=obsList();const txt='AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'future-retro',sample:true,date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),obstacles:list.map((t,i)=>({rank:i+1,obstacle:t,hypothesis:true}))}));
  const box=document.getElementById('obsOut');box.innerHTML='<label class="mono" for="obsTxt" style="display:block;margin-top:10px">Obstacles code ('+list.length+' items)</label><textarea id="obsTxt" readonly rows="3" style="width:100%;font:12px \'DM Mono\',monospace;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)"></textarea><p class="mono" id="obsSt" style="text-transform:none"></p>';
  const ta=document.getElementById('obsTxt');ta.value=txt;const st=document.getElementById('obsSt');
  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>st.textContent='Copied. In Kata Copilot tap Import, then paste.',()=>{ta.focus();ta.select();st.textContent='Clipboard blocked: copy the selected text above.'})};

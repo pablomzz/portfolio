@@ -42,6 +42,8 @@ It does not move for a person who asks for less motion.
 - A project stays open in the background after a switch, so nothing is lost. It stops speaking and listening.
 - The kit's and the Job Funnel's row of links hides here. The bar does that work.
 - A link from one project to the own address of another one opens it here.
+- A link to another site opens in a new tab, also when the project gives it no `target`.
+- Without claude.ai around the page, a project waits for it once, for three seconds. Then each part answers at once that it is not there.
 - The Job Funnel's two languages read the same job files, so the page has them once, in `projects/jobs-data/`. The kit has no job files here.
 
 ## Build it and publish it

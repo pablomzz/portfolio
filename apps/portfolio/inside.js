@@ -139,10 +139,14 @@
     for (const k of Object.keys(sample)) call[k] = k === "json" ? (x, ...more) => sample.json(withAsk(x), ...more) : sample[k];
     return call;
   };
+  // claude.ai can arrive a moment after the page. The project waits for it once, for three seconds, and not at each question.
+  const there = () => host.claude && isFn(host.claude.use);
+  let first = null;
+  const arrive = async () => { for (let i = 0; i < 12 && !there(); i++) await wait(250); };
   const claude = {
     use: async (name) => {
-      for (let i = 0; i < 12 && !(host.claude && isFn(host.claude.use)); i++) await wait(250);
-      if (!host.claude || !isFn(host.claude.use)) return null;
+      await (first ||= arrive());
+      if (!there()) return null;
       const part = await host.claude.use(name);
       if (!part) return null;
       if (name === "db") {
@@ -172,12 +176,16 @@
   css.textContent = "nav.projects{display:none!important}";
   root.append(css);
 
-  /* ---- links to the other projects ---- */
+  /* ---- links: another project opens here, and a page of the web opens in a new tab. In this frame it would take the place of
+     the project, or stay blank, because many sites refuse a frame. ---- */
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     const to = host.PORTFOLIO.byAddress(a.origin + a.pathname);
-    if (!to || to === id) return;
+    if (!to || to === id) {
+      if (a.target === "" && /^https?:\/\//.test(a.getAttribute("href")) && a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
+      return;
+    }
     e.preventDefault();
     host.PORTFOLIO.open(to, a.hash.slice(1));
   }, true);

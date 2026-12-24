@@ -6,7 +6,7 @@ const path = require("path");
 const drawings = require("./drawings.js");
 
 const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
-const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&display=swap">';
+const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&display=swap" media="print" onload="this.media=\'all\'">';
 const PARTS = ["band", "ground", "title", "line", "settle", "label", "quiet", "name", "nav", "tab", "now", "main", "second", "card", "press", "rows", "row", "close"];
 const SERIF = ["title", "quiet", "name", "close"];
 const KNOWN = [...PARTS, "paper", "ink", "deep", "own", "marks"];

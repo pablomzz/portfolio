@@ -2,6 +2,7 @@
 // Checks the projects that are one page each, and the menu and the tools of the AugenLoop Toolkit. It fails when:
 //   - the page has an email address, a mobile or landline number (free help lines are fine), or a link to a private chat.
 //     The map of the museums has the public numbers of the museums;
+//   - the page waits for a style or a script of another site;
 //   - a script does not parse, or a {{part}} of the survival kit is left in the page.
 // It also says whether each page is the same as the live one (live.json). A difference is not an error: a change waits
 // to be published, or someone changed the live page outside this repository.
@@ -32,6 +33,8 @@ const RULES = [
   [/(?:\+54[\s-]?(?:9[\s-]?)?|\b0(?!800\b))\d{2,4}[\s-]\d{3,4}[\s-]?\d{4}\b/, "a phone number"],
   [/wa\.me\/\d|t\.me\/\w|chat\.whatsapp\.com/, "a link to a private chat"],
   [/\{\{[\w.-]+\}\}/, "a part that the build did not fill in"],
+  // The browser draws nothing before a style or a script of another site has come. With media="print" it does not wait.
+  [/<link\b(?=[^>]*stylesheet)(?=[^>]*https?:)(?![^>]*media=.print)[^>]*>|@import\s+(?:url\()?["']?https?:|<script\b(?=[^>]*\bsrc=["']?https?:)(?![^>]*\b(?:async|defer)\b)[^>]*>/i, "a file of another site that holds the page back"],
 ];
 
 function check(name, html) {
@@ -61,6 +64,10 @@ function selfTest() {
     ["a share link with no number passes", "https://wa.me/?text=", null],
     ["a broken script fails", "<script>const = 1</script>", /does not parse/],
     ["an empty part fails", "{{news}}", /did not fill in/],
+    ["a font that the page waits for fails", '<link href="https://fonts.example/a" rel="stylesheet">', /holds the page back/],
+    ["an import of a style from another site fails", "<style>@import url(https://fonts.example/a);</style>", /holds the page back/],
+    ["a script of another site fails", '<script src="https://cdn.example/a.js"></script>', /holds the page back/],
+    ["a font that comes later passes", '<link href="https://fonts.example/a" rel="stylesheet" media="print" onload="this.media=\'all\'">', null],
   ];
   const bad = cases.filter(([name, html, want]) => {
     const problems = check("page", html);

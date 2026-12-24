@@ -1,0 +1,368 @@
+// node apps/quality-smoke.js [project]   asks the same hard questions of each page of the ten projects, in Chromium
+// Each project has its own rules and cases. This asks what every page must do, whoever made it, in both languages:
+//   - it opens with no error, has a language, a title and one main part, and no other site can hold it back;
+//   - it fits a phone of 320 pixels with no sideways scroll (WCAG 2.2, 1.4.10);
+//   - axe finds nothing against WCAG 2.2, levels A and AA, in light and in dark;
+//   - it opens when the browser keeps nothing, and when what it kept is damaged;
+//   - the Tab key shows where it is (WCAG 2.2, 2.4.7), and nothing moves for ever for a person who asked for less motion.
+// Then it does a few things that only a browser can show, each from a real mistake: see STORIES below. The numbers of the projects come last.
+// The pages stand alone here, as in a clone of the repository: there is no claude.ai around them. CHROMIUM=<path> uses that browser.
+/* global state */
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { chromium } = require("playwright");
+const { serve } = require("./one-page/test-page.js");
+const { build } = require("./portfolio/build.js");
+
+const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const AT_ONCE = 4;
+const DAMAGED = ["null", "{", '{"a":1}', '"x"'];
+const only = process.argv[2];
+
+const results = new Map();
+function check(id, name, ok, more = "") {
+  const r = results.get(id) || { ok: 0, bad: 0 };
+  r[ok ? "ok" : "bad"] += 1;
+  results.set(id, r);
+  if (!ok) console.log(`FAIL ${name} ${JSON.stringify(more).slice(0, 700)}`);
+}
+
+// The pages of the built portfolio: projects/<id>/, its pages, and the same in the other language.
+function pagesOf(folder) {
+  const list = [];
+  for (const id of fs.readdirSync(path.join(folder, "projects"))) {
+    if (id === "jobs-data" || (only && id !== only)) continue;
+    for (const part of ["", "es", "en", "tools", "es/tools"]) {
+      const dir = path.join(folder, "projects", id, part);
+      if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith(".html")) list.push({ id, at: path.posix.join("projects", id, part, f) });
+    }
+  }
+  if (!only || only === "portfolio") list.push({ id: "portfolio", at: "index.html" });
+  return list;
+}
+
+async function open(browser, origin, at, options = {}, before = null, arg = null) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options }), errors = [];
+  if (before) await context.addInitScript(before, arg);
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror", (e) => errors.push(e.message.split("\n")[0]));
+  await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+  await page.goto(`${origin}/${at}`, { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  return { context, page, errors };
+}
+
+const words = () => document.body.innerText.trim().length;
+const sideways = () => {
+  const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  if (over <= 0) return null;
+  const wide = [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && e.checkVisibility()).slice(0, 4);
+  return { over, wide: wide.map((e) => e.tagName + (e.id ? "#" + e.id : "") + "." + String(e.className?.baseVal ?? e.className).split(" ").join(".")) };
+};
+
+// A text that is still fading in has another contrast for a moment, so axe waits until nothing moves.
+async function axe(page) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {});
+  await page.evaluate(AXE);
+  return page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"], resultTypes: ["violations"] })).violations
+    .map((v) => `${v.id} x${v.nodes.length}: ${v.nodes.slice(0, 2).map((n) => n.target.join(" ") + (n.any[0]?.data?.contrastRatio ? ` ${n.any[0].data.contrastRatio}` : "")).join(" | ")}`));
+}
+
+async function ask(browser, origin, { id, at }) {
+  const name = at.replace(/^projects\//, "");
+  // A page that waits for another site stays white while that site is slow. Here every other site never answers.
+  {
+    const context = await browser.newContext(), page = await context.newPage();
+    await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), () => {});
+    await page.goto(`${origin}/${at}`, { waitUntil: "commit" });
+    const seen = await page.waitForFunction(() => document.readyState !== "loading" && performance.getEntriesByType("paint").length && document.body.innerText.trim().length > 40, null, { timeout: 4000 }).then(() => true, () => false);
+    check(id, `${name}: it shows while another site does not answer`, seen);
+    await context.close();
+  }
+  const light = await open(browser, origin, at, { reducedMotion: "reduce" });
+  const facts = await light.page.evaluate(() => ({ lang: document.documentElement.lang, title: document.title.trim(), main: document.querySelectorAll("main,[role=main]").length,
+    moving: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity).map((a) => a.animationName || "animation").slice(0, 3) }));
+  const size = await light.page.evaluate(words);
+  check(id, `${name}: it opens with no error`, !light.errors.length && size > 40, light.errors);
+  check(id, `${name}: it has a language, a title and one main part`, Boolean(facts.lang && facts.title && facts.main === 1), facts);
+  check(id, `${name}: nothing moves for ever with less motion`, !facts.moving.length, facts.moving);
+  const found = await axe(light.page);
+  check(id, `${name}: axe, light`, !found.length, found);
+  // The Tab key: each place that takes the focus can be seen, and looks different from the rest.
+  const lost = [];
+  for (let i = 0; i < 12; i++) {
+    await light.page.keyboard.press("Tab");
+    const bad = await light.page.evaluate(async () => {
+      const e = document.activeElement;
+      if (!e || e === document.body || e.tagName === "IFRAME") return null;
+      const settled = () => new Promise((done) => setTimeout(done, 250));
+      const near = [e, e.parentElement, e.closest("label"), e.labels?.[0], e.nextElementSibling].filter(Boolean);
+      const look = () => near.map((x) => { const s = getComputedStyle(x); return [s.outlineStyle === "none" ? "" : s.outline, s.boxShadow, s.borderTop, s.borderBottom, s.backgroundColor, s.textDecorationLine].join(); }).join("|");
+      await settled();
+      const box = e.getBoundingClientRect(), now = look();
+      e.blur();
+      await settled();
+      const changed = look() !== now;
+      e.focus({ preventScroll: true });
+      return changed && box.width > 0 ? null : e.outerHTML.slice(0, 90);
+    });
+    if (bad) lost.push(bad);
+  }
+  check(id, `${name}: the Tab key shows where it is`, !lost.length, lost.slice(0, 3));
+  await light.context.close();
+
+  const phone = await open(browser, origin, at, { viewport: { width: 320, height: 640 }, colorScheme: "dark" });
+  const wide = await phone.page.evaluate(sideways);
+  check(id, `${name}: it fits a phone of 320 pixels`, !wide, wide);
+  const dark = await axe(phone.page);
+  check(id, `${name}: axe, dark, on a phone`, !dark.length, dark);
+  await phone.context.close();
+
+  const shut = await open(browser, origin, at, {}, () => { for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(window, k, { get() { throw new DOMException("denied", "SecurityError"); } }); });
+  const left = await shut.page.evaluate(words);
+  check(id, `${name}: it opens when the browser keeps nothing`, !shut.errors.length && left > size * 0.5, { errors: shut.errors, size, left });
+  await shut.context.close();
+  for (const value of DAMAGED) {
+    const hurt = await open(browser, origin, at, {}, (v) => { Storage.prototype.getItem = () => v; }, value);
+    const still = await hurt.page.evaluate(words);
+    check(id, `${name}: it opens when what it saved is damaged (${value})`, !hurt.errors.length && still > size * 0.5, { errors: hurt.errors, size, still });
+    await hurt.context.close();
+  }
+}
+
+// Things that only a browser can show. Each one is a real mistake that a reviewer found on 24 December 2026.
+const PHONE = { viewport: { width: 320, height: 640 } };
+const locks = () => { window.asked = 0; window.freed = 0; Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => { window.asked += 1; return { release: async () => { window.freed += 1; }, addEventListener() {} }; } } }); };
+
+const STORIES = [
+  ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/survival-kit/index.html", PHONE);
+    await page.locator("[data-sos]:visible").first().click();
+    const seen = await page.evaluate(() => { const p = document.querySelector("#sosP"), b = p.getBoundingClientRect(); return { text: p.innerText.slice(0, 200), left: b.left, right: b.right, call: Boolean(document.querySelector('#sos a[href="tel:107"]')) }; });
+    is(/107/.test(seen.text) && seen.left >= 0 && seen.right <= 320 && seen.call && !errors.length, { seen, errors });
+    await context.close();
+  }],
+  ["survival-kit", "a printed chapter has all of its text, and the first screen prints the phone numbers", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/index.html");
+    await page.emulateMedia({ media: "print" });
+    const first = await page.evaluate(() => document.body.innerText);
+    await page.emulateMedia({ media: "screen" });
+    await page.goto(`${origin}/projects/survival-kit/index.html#biblioteca`);
+    await page.evaluate(() => document.querySelector('#libG [data-c="26"]').click());
+    await page.waitForTimeout(300);
+    await page.emulateMedia({ media: "print" });
+    const all = await page.evaluate(() => { const r = document.querySelector("#libR"); let cut = 0; for (let e = r; e; e = e.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 4) cut += 1; return { words: r.innerText.length, cut, tall: document.documentElement.scrollHeight }; });
+    is(/107/.test(first) && all.words > 5000 && !all.cut && all.tall > 3000, { first: first.slice(0, 120), all });
+    await context.close();
+  }],
+  ["survival-kit", "a second tab does not delete the family plan", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/index.html#plan");
+    const two = await context.newPage();
+    await two.goto(`${origin}/projects/survival-kit/index.html#plan`);
+    await two.fill("#pf_contacto", "Ana");
+    await page.waitForTimeout(300);
+    await page.fill("#pf_lejos", "plaza");
+    const kept = await page.evaluate(() => JSON.parse(localStorage.prepCba_plan));
+    is(kept.contacto === "Ana" && kept.lejos === "plaza", kept);
+    await context.close();
+  }],
+  ["survival-kit", "closing a chapter in the portfolio stays in the project", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "index.html#survival-kit", { locale: "es-AR" });
+    const f = page.frameLocator('#frames iframe[src^="projects/survival-kit/"]');
+    await f.locator("#homeB").waitFor({ state: "attached" });
+    await page.frames().find((x) => x !== page.mainFrame() && x.url().includes("projects/survival-kit/")).evaluate(() => { location.hash = "cap-02"; });
+    await f.locator("#libMx").waitFor();
+    for (const h of ["coreuta", "survival-kit"]) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(800); }
+    await f.locator("#libMx").click();
+    await page.waitForTimeout(500);
+    is(new URL(page.url()).hash === "#survival-kit" && await f.locator("#libM").isHidden(), page.url());
+    await context.close();
+  }],
+  ["survival-kit", "in the winter of 2029 the plan marks one month and shows its detail", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/index.html#semanas", {}, () => { const D = Date; window.Date = class extends D { constructor(...a) { super(...(a.length ? a : [2029, 6, 10])); } }; });
+    is(await page.locator("#wk label.now small:visible").count() === 1, await page.locator("#wk label.now").count());
+    await context.close();
+  }],
+  ["noche-de-los-museos", "in the portfolio, the button to go back stays in the project, and Back keeps the new language", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "index.html#noche-de-los-museos", { locale: "es-AR" });
+    const f = page.frameLocator('#frames iframe[src^="projects/noche-de-los-museos/"]'), lang = () => f.locator("html").getAttribute("lang");
+    await f.locator(".cards [data-route]").first().click();
+    await page.click("#bar .back");
+    await page.evaluate(() => { location.hash = "noche-de-los-museos"; });
+    await f.locator('[data-act="routes"]').click();
+    await page.waitForTimeout(400);
+    const stays = page.url().endsWith("#noche-de-los-museos") && await f.locator(".cards").count() > 0;
+    await f.locator(".cards [data-route]").first().click();
+    await page.click("#bar .tongue");
+    await page.waitForTimeout(1500);
+    const before = await lang();
+    await page.evaluate(() => history.back());
+    await page.waitForTimeout(2000);
+    const after = await lang(), list = await f.locator(".cards").count();
+    is(stays && /^en/.test(before) && /^en/.test(after) && list > 0 && !errors.length, { stays, before, after, list, errors });
+    await context.close();
+  }],
+  ["noche-de-los-museos", "the walks work when the map does not load, and Back closes a walk", async (browser, origin, is) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 780 } }), page = await context.newPage(), errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route(/leaflet|^https:/, (route) => route.abort());
+    await page.goto(`${origin}/projects/noche-de-los-museos/index.html`);
+    const walks = await page.locator("[data-route]").count(), said = await page.locator(".nomap").count();
+    const id = await page.locator(".cards [data-route]").nth(2).getAttribute("data-route");
+    await page.locator(".cards [data-route]").nth(2).click();
+    const inside = await page.evaluate(() => location.hash);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    const back = await page.locator(`.cards [data-route="${id}"]`).count();
+    is(walks >= 24 && said === 1 && inside === "#r-" + id && back === 1 && !errors.length, { walks, said, inside, back, errors });
+    await context.close();
+  }],
+  ["job-funnel", "the board fits each width between a phone and a computer", async (browser, origin, is) => {
+    const wide = [];
+    for (const at of ["projects/job-funnel/index.html", "projects/job-funnel/es/index.html"]) for (const width of [360, 480, 640, 720, 820, 1000]) {
+      const { context, page } = await open(browser, origin, at, { viewport: { width, height: 800 } });
+      const over = await page.evaluate(sideways);
+      if (over) wide.push({ at, width, over });
+      await context.close();
+    }
+    is(!wide.length, wide);
+  }],
+  ["job-funnel", "a role that left the list stays on the board, with its notes", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/job-funnel/index.html", { viewport: { width: 360, height: 800 } }, () => {
+      for (const [k, v] of Object.entries({ profile: { kind: "own", city: "Rosario", accept: "remote", areas: ["Delivery"] }, stage: { gone1: "interview" }, notes: { gone1: "Call Ana" }, role: { gone1: { t: "Coach", c: "Uno" } } })) localStorage.setItem("jf-" + k, JSON.stringify(v));
+    });
+    await page.locator('.col.interview .card[data-id="gone1"] .ttl').click();
+    const note = await page.locator("#nt").inputValue(), over = await page.evaluate(sideways);
+    is(note === "Call Ana" && !over && !errors.length, { note, over, errors });
+    await context.close();
+  }],
+  ["reinvention-kit", "a typed start date waits until the person leaves the box", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/reinvention-kit/index.html", { locale: "en-US" });
+    await page.evaluate(() => document.querySelector('[data-tab="path"]').click());
+    const box = page.locator("#start-date"), was = await box.inputValue();
+    await box.focus();
+    await page.keyboard.type("02022027", { delay: 60 });
+    const same = await page.evaluate(() => document.activeElement.id === "start-date");
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("rs2.main") || "{}").startDate);
+    // The Tab key first goes to the calendar button inside the box, so it can take two.
+    for (let i = 0; i < 3 && await page.evaluate(() => document.activeElement.id === "start-date"); i++) { await page.keyboard.press("Tab"); await page.waitForTimeout(200); }
+    const now = await box.inputValue();
+    is(same && (!kept || kept === was) && now === "2027-02-08" && !errors.length, { same, kept, was, now, errors });
+    await context.close();
+  }],
+  ["reinvention-kit", "a start date that a person types stays the one that they typed", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { locale: "en-US" });
+    await page.evaluate(() => document.querySelector('[data-tab="first90"]').click());
+    const box = page.locator("#f90-start");
+    await box.focus();
+    await page.keyboard.type("12282026", { delay: 60 });
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(200);
+    is(await page.locator("#f90-start").inputValue() === "2026-12-28", await page.locator("#f90-start").inputValue());
+    await context.close();
+  }],
+  ["ai-native-sdlc", "a reload never shows the secret number, and a double click does not jump over the reveal", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-native-sdlc/index.html");
+    for (const [i, n] of ["Ana", "Beto", "Caro"].entries()) await page.locator('[data-act="name"]').nth(i).fill(n);
+    await page.locator('[data-act="start"]').click();
+    if (await page.locator('[data-act="toPrivate"]').count()) await page.locator('[data-act="toPrivate"]').click();
+    const number = page.locator('button[data-val="7"]');
+    await number.click();
+    const before = await number.getAttribute("aria-pressed");
+    await page.reload();
+    const after = await page.locator('button[data-val][aria-pressed="true"]').count();
+    if (!(await page.locator('button[data-val="7"]').count())) await page.locator('[data-act="resume"]').click();
+    await page.locator('button[data-val="7"]').click();
+    await page.locator('[data-act="toGuessing"]').click();
+    for (const [i, v] of ["6", "8"].entries()) await page.locator('[data-act="setGuess"]').nth(i).fill(v);
+    await page.locator('[data-act="reveal"]').dblclick();
+    await page.waitForTimeout(200);
+    const seen = await page.evaluate(() => state.screen);
+    is(before === "true" && after === 0 && seen === "reveal" && !errors.length, { before, after, seen, errors });
+    await context.close();
+  }],
+  ["mas-cerca", "a reload keeps the time that is left, and the phone stays awake only while the clock runs", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/mas-cerca/index.html", {}, locks);
+    for (let i = 0; i < 60 && !(await page.locator("#tt").count()); i++) { await page.locator("#next").click(); await page.waitForTimeout(420); }
+    await page.locator("#next").click();
+    await page.waitForTimeout(2300);
+    const run = await page.evaluate(() => window.asked);
+    await page.reload();
+    await page.waitForSelector("#tt");
+    const left = await page.innerText("#tt");
+    is(run === 1 && /^3:5\d/.test(left.trim()), { run, left });
+    await context.close();
+  }],
+  ["lo-justo", "a bill that is open in two tabs keeps what each one adds", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/lo-justo/index.html");
+    const other = await context.newPage();
+    await other.goto(`${origin}/projects/lo-justo/index.html`);
+    for (const [tab, name] of [[page, "Zoe"], [other, "Yago"]]) { await tab.fill("#newName", name); await tab.click("#addPerson button[type=submit]"); await tab.waitForTimeout(200); }
+    const both = await Promise.all([page, other].map((t) => t.evaluate(() => [...document.querySelectorAll("#people input")].map((i) => i.value).join() + document.querySelector("#people").innerText)));
+    is(both.every((t) => /Zoe/.test(t) && /Yago/.test(t)), both.map((t) => t.slice(0, 160)));
+    await context.close();
+  }],
+  ["coreuta", "a warm-up keeps the phone awake, and lets it go at the end", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/coreuta/index.html#calentamiento", { viewport: { width: 390, height: 780 } }, locks);
+    await page.locator("#warmList button").first().click();
+    await page.waitForTimeout(400);
+    const run = await page.evaluate(() => [window.asked, window.freed]);
+    await page.click("#wStop");
+    await page.waitForTimeout(200);
+    const end = await page.evaluate(() => [window.asked, window.freed]);
+    is(run[0] === 1 && run[1] === 0 && end[1] === 1 && !errors.length, { run, end, errors });
+    await context.close();
+  }],
+  ["roleplay-academy", "a browser that keeps nothing says so on the first screen", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/roleplay-academy/index.html", {}, () => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; });
+    const text = await page.evaluate(() => document.body.innerText);
+    is(/saves? nothing|does not save|cannot save|not save|keeps? nothing|not keep/i.test(text), text.slice(0, 400));
+    await context.close();
+  }],
+  ["augenloop-toolkit", "a tool with damaged data offers a way out, and it removes only its own data", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/augenloop-toolkit/tools/kata-board.html", {}, () => { if (!sessionStorage.once) { sessionStorage.once = "1"; localStorage.setItem("not-of-this-tool", "stays"); const real = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return this === localStorage && k !== "not-of-this-tool" ? '{"boards":5,"rounds":{"a":1}}' : real.call(this, k); }; } });
+    const note = page.locator("#al-damaged");
+    const told = await note.count();
+    if (told) { await note.locator("button").last().click(); await page.waitForTimeout(500); }
+    const kept = await page.evaluate(() => localStorage.getItem("not-of-this-tool")), size = await page.evaluate(words);
+    is(kept === "stays" && size > 300, { told, kept, size });
+    await context.close();
+  }],
+  ["portfolio", "a phone loads no picture that it does not show, and a link of a project opens a new tab", async (browser, origin, is) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
+    page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
+    await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+    await page.goto(`${origin}/index.html`);
+    await page.waitForTimeout(500);
+    const early = [...pictures];
+    await page.goto(`${origin}/index.html#survival-kit`);
+    const frame = await (await page.waitForSelector('#frames iframe[src^="projects/survival-kit/"]')).contentFrame();
+    await frame.waitForSelector("#libG button", { state: "attached" });
+    const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
+    is(!early.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, tab: Boolean(tab), url: page.url() });
+    await context.close();
+  }],
+];
+
+(async () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "quality-"));
+  build(path.join(folder, "one"));
+  const server = await serve(path.join(folder, "one")), origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+  try {
+    const jobs = pagesOf(path.join(folder, "one")).map((p) => [p.id, p.at, () => ask(browser, origin, p)]);
+    for (const [id, name, story] of STORIES) if (!only || id === only) jobs.push([id, name, () => story(browser, origin, (ok, more) => check(id, name, ok, more))]);
+    const worker = async () => { for (let job = jobs.shift(); job; job = jobs.shift()) await job[2]().catch((e) => check(job[0], `${job[1]}: the test stopped`, false, e.message.split("\n").slice(0, 3))); };
+    await Promise.all(Array.from({ length: AT_ONCE }, worker));
+  } finally {
+    await browser.close();
+    server.close();
+    fs.rmSync(folder, { recursive: true });
+  }
+  let bad = 0, all = 0;
+  for (const [id, r] of [...results].sort()) { console.log(`${id}: ${r.ok} of ${r.ok + r.bad} hold`); bad += r.bad; all += r.ok + r.bad; }
+  console.log(`quality: ${all - bad} of ${all} hold`);
+  process.exitCode = bad || !all ? 1 : 0;   // nothing asked is no pass: the name of the project was wrong
+})();

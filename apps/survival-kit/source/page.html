@@ -8,7 +8,7 @@
 <title>Guía Comunitaria de Preparación · Córdoba</title>
 <meta name="claude:search" content="Guía comunitaria e interactiva en castellano para preparar a familias y barrios de Córdoba, Argentina, ante crisis y colapso ecológico. Tiene calendario de riesgos, plan de 12 meses, calculadora de agua y comida, listas, planes por escenario, nuevas economías (banco de tiempo, trueque, compras comunitarias), trama de la vecindad, inventario de la vecindad y una biblioteca buscable de 600 fichas paso a paso. Estilo calmo y profesional, con un paisaje fluido de luz en verdes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>{{styles.css}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -167,6 +167,7 @@
   <div id="sosP" role="tabpanel"><ol class="sosL" id="sosL"></ol></div>
  </div>
 </section>
+<script>{{emergency.js}}</script>
 
 <nav class="scroll" aria-label="Secciones">
  <a href="#colapso">Miradas</a><a href="#calendario">Calendario</a><a href="#semanas">Plan 12 meses</a><a href="#calculadora">Cuánto y qué guardar</a><a href="#escenarios">Escenarios</a><a href="#plata">Nuevas economías</a><a href="#semaforo">Entramado</a><a href="#saber">Lo básico</a><a href="#noticias">Buenas noticias</a><a href="#biblioteca">Biblioteca</a><a href="#conversar">Conversar y decidir</a><a href="#especiales">Cuidados especiales</a><a href="#plan">Plan familiar</a>
@@ -312,10 +313,10 @@
   <div class="scroll"><table class="t stack">
    <thead><tr><th>Cuándo</th><th>En casa</th><th>En la vecindad y el barrio</th><th>Economía de la red</th></tr></thead>
    <tbody>
-    <tr><td><b>Verano 2026–27</b></td><td>Agua, despensa de 14 días, luz, botiquín, mosquitos</td><td>Grupo de vecinas y vecinos, inventario de la vecindad</td><td>Lista de lo que cada casa puede ofrecer; primera feria de canje</td></tr>
-    <tr><td><b>2027</b></td><td>Filtro, anafe, respaldo de energía; en las Sierras, perímetro limpio antes de julio</td><td>Curso de RCP; centro vecinal o brigada</td><td>Banco de tiempo o compra comunitaria funcionando</td></tr>
-    <tr><td><b>2028</b></td><td>Cosecha de agua de lluvia, huerta, aislación térmica</td><td>Compras comunitarias, banco de semillas, árboles nativos</td><td>Un oficio útil para la red (reparar, cuidar, cultivar, cocinar)</td></tr>
-    <tr><td><b>2029–2031</b></td><td>Solar con batería, menos dependencia del gas y la nafta</td><td>Huerta comunitaria, red de cuidados, defensa de cuencas y bosque</td><td>Cooperativa o emprendimiento asociado que cubra necesidades básicas (comida, salud, energía, reparaciones)</td></tr>
+    <tr><td><b>Primer verano</b></td><td>Agua, despensa de 14 días, luz, botiquín, mosquitos</td><td>Grupo de vecinas y vecinos, inventario de la vecindad</td><td>Lista de lo que cada casa puede ofrecer; primera feria de canje</td></tr>
+    <tr><td><b>Primer año</b></td><td>Filtro, anafe, respaldo de energía; en las Sierras, perímetro limpio antes de julio</td><td>Curso de RCP; centro vecinal o brigada</td><td>Banco de tiempo o compra comunitaria funcionando</td></tr>
+    <tr><td><b>Segundo año</b></td><td>Cosecha de agua de lluvia, huerta, aislación térmica</td><td>Compras comunitarias, banco de semillas, árboles nativos</td><td>Un oficio útil para la red (reparar, cuidar, cultivar, cocinar)</td></tr>
+    <tr><td><b>Años 3 a 5</b></td><td>Solar con batería, menos dependencia del gas y la nafta</td><td>Huerta comunitaria, red de cuidados, defensa de cuencas y bosque</td><td>Cooperativa o emprendimiento asociado que cubra necesidades básicas (comida, salud, energía, reparaciones)</td></tr>
    </tbody></table></div>
 
 </details>
@@ -330,12 +331,12 @@
    <h2>El verano trae tormentas y dengue; el invierno, frío e incendios</h2>
   <p class="note">El calendario sirve para prepararse una vez por temporada, no para vivir en alerta todo el año: miralo al empezar cada estación y después volvé a lo tuyo.</p>
    <div class="zona" role="radiogroup" aria-label="Dónde vivís" id="zona"></div>
-   <p class="note">Intensidad esperada de cada riesgo por mes, de diciembre de 2026 a noviembre de 2027, según dónde vivís. El mes actual tiene borde.</p>
+   <p class="note">Intensidad esperada de cada riesgo por mes, según dónde vivís. El mes actual tiene borde.</p>
    <div class="cal"><table id="calT"></table>
     <div class="legend"><span><i class="lv1"></i>Bajo</span><span><i class="lv2"></i>Medio</span><span><i class="lv3"></i>Alto</span></div>
    </div>
    <div class="callout" id="zonaTxt"></div>
-   <p class="note">Base: pronóstico del SMN para dic–feb (más lluvia, tormentas más intensas por El Niño), temporadas de incendio 2024–2026 (IDECOR), historia de dengue 2023–2026. Los niveles por mes y por zona son una estimación de esta guía para planificar, no un pronóstico oficial.</p>
+   <p class="note">Base: pronóstico del SMN para el verano 2026–27, temporadas de incendio 2024–2026 (IDECOR), historia de dengue 2023–2026. Los niveles por mes y por zona son una estimación de esta guía para planificar, no un pronóstico oficial.</p>
   <aside class="dudas"><h3>La memoria del lugar</h3>
    <p>Los datos oficiales no lo saben todo. Las personas mayores del barrio recuerdan por dónde bajó el agua en la última crecida, qué calle se cortó, qué monte frenó el fuego o qué verano faltó el agua. Como enseñan Moira Millán y Ailton Krenak, escuchar al territorio y a sus historias también es prepararse.</p>
    <p>Proponé una ronda de mate con dos o tres de esas personas, preguntá qué recuerdan de cada estación y anotalo junto al calendario de la vecindad.</p>
@@ -371,7 +372,7 @@
 <details class="soft fold"><summary>Tres niveles de equipamiento y costos</summary>
 
   <div class="scroll"><table class="t stack">
-   <thead><tr><th>Nivel</th><th>Qué incluye</th><th style="text-align:right">Costo aprox.</th><th>Para quién</th></tr></thead>
+   <thead><tr><th>Nivel</th><th>Qué incluye</th><th style="text-align:right">Costo aprox. (dic. 2026)</th><th>Para quién</th></tr></thead>
    <tbody>
     <tr><td><b>Básico</b></td><td>Agua para 3–7 días, despensa de 14 días, linternas, power banks, radio, botiquín, repelente, efectivo, documentos</td><td class="n">$550.000–900.000</td><td>Cualquier hogar. Cubre la mayoría de los cortes y tormentas</td></tr>
     <tr><td><b>Intermedio</b></td><td>Lo anterior + filtro de agua (~$37.500), anafe con cartuchos, generador a nafta 2,5 kVA (~$630.000) o estación de energía chica</td><td class="n">$1.200.000–2.000.000</td><td>Casas con heladera llena, niñas y niños, personas mayores, edificios con bomba</td></tr>
@@ -402,7 +403,7 @@
    <div class="panel">
     <h3>Lista de compras sugerida</h3>
     <div class="scroll"><table class="t" id="cTab"></table></div>
-    <p class="note">Precios relevados en oct–dic 2026 (Córdoba y online). Arroz $4.500/kg, fideos $3.220 cada 500 g, aceite $8.100 cada 1,5 L, yerba $7.900/kg. Legumbres ~$3.500/kg (lentejas $2.600 a $5.000/kg en Córdoba; garbanzos en lata ~$5.000/kg). Verduras en lata ~$3.500/kg (puré de tomate ~$2.100/kg, tomate en lata ~$3.300 a $4.300/kg, choclo ~$6.000/kg). Leche larga vida ~$1.850/L. Pescado en lata ~$19.000/kg (atún ~$23.500/kg, caballa ~$14.200/kg). La fruta (≈) es una estimación sin relevamiento. Chequealo en el súper o en Precios Claros: con ~2% de inflación mensual, estos precios quedan ~12% atrasados a mitad de 2027.</p>
+    <p class="note">Precios relevados en oct–dic 2026 (Córdoba y online). Arroz $4.500/kg, fideos $3.220 cada 500 g, aceite $8.100 cada 1,5 L, yerba $7.900/kg. Legumbres ~$3.500/kg (lentejas $2.600 a $5.000/kg en Córdoba; garbanzos en lata ~$5.000/kg). Verduras en lata ~$3.500/kg (puré de tomate ~$2.100/kg, tomate en lata ~$3.300 a $4.300/kg, choclo ~$6.000/kg). Leche larga vida ~$1.850/L. Pescado en lata ~$19.000/kg (atún ~$23.500/kg, caballa ~$14.200/kg). La fruta (≈) es una estimación sin relevamiento. Los precios suben: chequealos en el súper o en Precios Claros.</p>
    </div>
   </div>
  <div class="listas" id="listas">
@@ -433,7 +434,7 @@
    <div><a href="tel:08008885555"><b>0800 888 5555</b>Salud mental, Municipalidad de Córdoba (24 h)</a></div>
    <div><a href="tel:08009990091"><b>0800 999 0091</b>Crisis en salud mental, línea nacional (24 h)</a></div>
   </div>
-  <p class="note">911, 107, 100, 103 y 144: guía oficial de Turismo de la Municipalidad de Córdoba (2026). Fuera de la ciudad, confirmá que el 103 funcione en tu localidad. Salud mental: Municipalidad de Córdoba (27/12/2025) y Ministerio de Salud de la Nación (Dispositivo 0800). El número de reclamos de EPEC y de Aguas Cordobesas está en tu factura: anotalo en el plan familiar.</p>
+  <p class="note">911, 107, 100 y 144: guía oficial de Turismo de la Municipalidad de Córdoba (2026). 103, Defensa Civil: <a href="https://cordoba.gob.ar/segui-las-siguientes-recomendaciones-para-resguardarte-ante-una-emergencia-meteorologica/">Municipalidad de Córdoba (9/1/2024)</a> y <a href="https://www.argentina.gob.ar/tema/emergencias">Argentina.gob.ar, Emergencias</a>. Fuera de la ciudad, confirmá que el 103 funcione en tu localidad. Salud mental: Municipalidad de Córdoba (27/12/2025) y Ministerio de Salud de la Nación (Dispositivo 0800). El número de reclamos de EPEC y de Aguas Cordobesas está en tu factura: anotalo en el plan familiar.</p>
    </div>
   <p>Ocho escenarios que ya pasaron en Córdoba y pueden repetirse en los próximos 12 meses.</p>
   <details class="soft" id="desastre"><summary>Lo que pasa de verdad en un desastre</summary>
@@ -670,7 +671,7 @@
    <li>Electrodependientes: <a href="https://www.argentina.gob.ar/electrodependientes">argentina.gob.ar</a> · Vacuna dengue: <a href="https://www.perfil.com/noticias/cordoba/dengue-cordoba-inicia-vacunacion-temprana-de-trabajadores-sanitarios-de-cara-a-la-temporada-202627.phtml">Perfil Córdoba, sep 2026</a></li>
    <li>Bosque nativo (5,5 % de las Sierras, UNC e IMBIV): <a href="https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/solo-el-55-de-las-sierras-de-cordoba-estan-cubiertas-por-bosques-nativos">La Voz</a> · Empleo en Gran Córdoba: <a href="https://infonegocios.info/nota-principal/el-empleo-aguanta-pero-se-precariza-45-de-informalidad-en-gran-cordoba-el-desempleo-trepa-al-10-5-vs-7-9-total-pais">InfoNegocios, 17/9/2026</a> · Apagón del 3/2/2025: <a href="https://www.lapoliticaonline.com/politica/casi-5-millones-de-personas-sin-luz-masivo-apagon-en-cordoba-el-noreste-y-el-noroeste-del-pais/">LPO</a></li>
    <li>RCP (21.774 personas en 2025): <a href="https://www.cadena3.com/noticia/radioinforme-3/mas-de-21-mil-personas-se-capacitaron-en-rcp-en-cordoba-durante-2025_513348">Cadena 3, 28/1/2026</a> · Qdenga: <a href="https://www.argentina.gob.ar/node/490259">Ministerio de Salud de la Nación</a> · Tarjeta Activa: <a href="https://hoydia.com.ar/sociedad/la-tarjeta-activa-financiara-a-28-proyectos-sociales-y-creativos/">HoyDía, 30/8/2024</a> · Las Omas: <a href="https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/las-omas-una-ong-cordobesa-de-contencion-y-capacitacion-hecha-por-y-para-mujeres">La Voz</a></li>
-   <li>Teléfonos: <a href="https://turismo.cordoba.gob.ar/wp-content/uploads/2026/07/DATOS-UTILES-CIUDAD-DE-CORDOBA.pdf">Datos útiles, Municipalidad de Córdoba</a></li>
+   <li>Teléfonos: <a href="https://turismo.cordoba.gob.ar/wp-content/uploads/2026/07/DATOS-UTILES-CIUDAD-DE-CORDOBA.pdf">Datos útiles, Municipalidad de Córdoba</a> · <a href="https://www.argentina.gob.ar/tema/emergencias">Argentina.gob.ar, Emergencias</a></li>
   </ul>
   </details>
   <p class="sfline"><span>Guía Comunitaria de Preparación · Córdoba · Dic 2026 (v.129)</span><span>Independiente y no oficial: ante una alerta, seguí a Defensa Civil, Bomberos y Salud (<a href="https://www.smn.gob.ar/alertas">alertas del SMN</a>)</span><a href="#sobre" data-about>Sobre esta guía y contacto</a></p>

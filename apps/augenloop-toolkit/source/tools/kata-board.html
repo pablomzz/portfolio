@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kata Board · AugenLoop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
@@ -155,9 +155,9 @@ function hideToast(){clearTimeout(toast.t);$("toast").classList.remove("on")}
 function find(id){return st.teams.filter(function(t){return t.id===id})[0]}
 // edit
 var editing=null,F=["name","tc","metric","unit","base","cur","target","due","obstacle","exp","next","last"],NUMS={base:1,cur:1,target:1};
-function openEd(t){editing=t||null;$("edTitle").textContent=t?"Edit team":"Add team";var f=$("edForm");F.forEach(function(k){f.elements[k].value=t&&t[k]!=null?t[k]:(k==="next"&&!t?addDays(7):"")});f.elements.cands.value=t&&t.cands?t.cands.join("\n"):"";hideToast();$("edDlg").showModal()}
+function openEd(t){editing=t||null;$("edTitle").textContent=t?"Edit team":"Add team";var f=$("edForm");F.forEach(function(k){f.elements[k].value=t&&t[k]!=null?t[k]:(k==="next"&&!t?addDays(7):"")});f.elements.cands.value=t&&t.cands?t.cands.join("\n"):"";hideToast();$("edDlg").returnValue="";$("edDlg").showModal()}   // the browser keeps the last answer, so Escape after a save would save again
 $("edDlg").addEventListener("close",function(){if($("edDlg").returnValue!=="save")return;var f=$("edForm"),t=editing||{id:uid(),notes:[]};
- F.forEach(function(k){var v=f.elements[k].value.trim();t[k]=NUMS[k]?num(v):v});t.cands=f.elements.cands.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(t.obstacle)t.cands=t.cands.filter(function(c){return c!==t.obstacle});if(!t.name)return;if(editing)t.sample=t.sample&&true;else st.teams.push(t);save();render();toast(editing?"Saved":"Team added")});
+ F.forEach(function(k){var v=f.elements[k].value.trim();t[k]=NUMS[k]?num(v):v});t.cands=f.elements.cands.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(t.obstacle)t.cands=t.cands.filter(function(c){return c!==t.obstacle});if(!t.name)return;start(t);if(editing)t.sample=t.sample&&true;else st.teams.push(t);save();render();toast(editing?"Saved":"Team added")});
 $("addBtn").onclick=function(){openEd(null)};
 // After a card leaves the board the keyboard goes on with the next one.
 function place(b){return [].indexOf.call($("board").children,b.closest(".card"))}
@@ -174,9 +174,12 @@ function str(v){if(v==null)return"";if(Array.isArray(v))return v.map(str).filter
 function firstObs(v){if(Array.isArray(v))return str(v[0]);var s=str(v);return s.split(/\n|;/).map(function(x){return x.replace(/^[-*•\d.)\s]+/,"").trim()}).filter(Boolean)[0]||""}
 function validDate(v){var s=str(v);return /^\d{4}-\d{2}-\d{2}/.test(s)?s.slice(0,10):""}
 function decodeOBS(txt){var s=String(txt||"").trim(),i=s.indexOf("AUGENLOOP-OBS:");s=s.slice(i+14).replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var o;try{o=JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){throw new Error("Could not read that AUGENLOOP-OBS code")}
- var arr=Array.isArray(o)?o:(o&&(o.obstacles||o.items))||[];var list=arr.map(function(x){return str(typeof x==="string"?x:(x&&(x.obstacle||x.text||x.title)))}).filter(Boolean);if(!list.length)throw new Error("No obstacles found in that code");return list}
+ var arr=Array.isArray(o)?o:(o&&(o.obstacles||o.items))||[];var list=arr.map(function(x){return str(typeof x==="string"?x:(x&&(x.obstacle||x.text||x.title)))}).filter(Boolean).map(function(x){return x+(o.sample?" (sample)":"")});if(!list.length)throw new Error("No obstacles found in that code");return list}
 function allObs(v){if(Array.isArray(v))return v.map(str).filter(Boolean);var s=str(v);return s?s.split(/\n|;/).map(function(x){return x.replace(/^[-*•\d.)\s]+/,"").trim()}).filter(Boolean):[]}
-function mapTC(o,name){return{id:uid(),imported:true,notes:[],name:name||str(o.team)||str(o.challenge).slice(0,40)||"Imported team",tc:str(o.statement||o.targetCondition||o.tc),metric:str(o.metric||o.outcome),unit:str(o.unit),base:num(o.base!=null?o.base:o.baseline),cur:num(o.current!=null?o.current:(o.base!=null?o.base:o.baseline)),target:num(o.value!=null?o.value:o.target),due:validDate(o.date||o.due),obstacle:"",cands:allObs(o.obstacles||o.obstacle),exp:"",next:addDays(7),last:""}}
+// A target can come with a baseline that nobody measured. Then the team measures first, and that value is the start.
+function measured(o){return o.baseMeasured===false?null:num(o.current!=null&&typeof o.current!=="object"?o.current:(o.base!=null?o.base:o.baseline))}
+function start(t){if(num(t.base)==null&&num(t.cur)!=null)t.base=num(t.cur)}
+function mapTC(o,name){return{id:uid(),imported:true,sample:!!o.sample,notes:[],name:name||str(o.team)||str(o.challenge).slice(0,40)||"Imported team",tc:str(o.statement||o.targetCondition||o.tc),metric:str(o.metric||o.outcome),unit:str(o.unit),base:o.baseMeasured===false?null:num(o.base!=null?o.base:o.baseline),cur:measured(o),target:num(o.value!=null?o.value:o.target),due:validDate(o.date||o.due),obstacle:"",cands:allObs(o.obstacles||o.obstacle),exp:"",next:addDays(7),last:""}}
 $("impBtn").onclick=function(){$("impForm").reset();$("impErr").textContent="";$("obsPick").hidden=true;hideToast();$("impDlg").showModal()};
 function prepObs(){var v=$("impTxt").value;if(v.indexOf("AUGENLOOP-OBS:")<0){$("obsPick").hidden=true;return null}var list;try{list=decodeOBS(v)}catch(x){$("obsPick").hidden=true;return null}
  var act=st.teams.filter(function(t){return !t.archived});var cur=$("impTeam").value;$("impTeam").innerHTML=act.map(function(t){return '<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+esc(t.name)+'</option>'}).join("");
@@ -198,7 +201,7 @@ $("impForm").addEventListener("submit",function(e){if(e.submitter&&e.submitter.v
 var R={ids:[],i:0,sec:0,run:false,tick:null,ans:[]};
 function startRound(only){var ids=only?[only]:st.teams.filter(function(t){return !t.archived}).sort(function(x,y){return urgency(y)-urgency(x)}).map(function(t){return t.id});if(!ids.length){toast("No active teams");return}
  R.ids=ids;R.i=0;$("board").style.display="none";$("summary").style.display="none";$("round").classList.add("on");showTeam();$("round").scrollIntoView({block:"start"})}
-function showTeam(){var t=find(R.ids[R.i]);R.sec=0;hideToast();var last=(t.notes||[]).slice(-1)[0];R.refl=!!t.exp;R.r=["","","",""];
+function showTeam(){var t=find(R.ids[R.i]);R.sec=0;R.typed=false;hideToast();var last=(t.notes||[]).slice(-1)[0];R.refl=!!t.exp;R.r=["","","",""];
  R.ans=[t.tc?t.tc+(t.target!=null?" ("+(t.metric||"metric")+" "+t.target+" "+(t.unit||"")+(t.due?" by "+t.due:"")+")":""):"",num(t.cur)!=null?(t.metric||"Current")+": "+t.cur+" "+(t.unit||""):"",t.obstacle?"Working on: "+t.obstacle:"","",""];
  if(R.refl)R.r=[t.exp,(t.exp.match(/expect[^.]*\.?/i)||[""])[0],"",""];R.run=true;$("rPause").textContent="Pause";
  $("rPos").textContent="Team "+(R.i+1)+" of "+R.ids.length+(t.sample?" · sample":"");$("rName").textContent=t.name;
@@ -210,17 +213,20 @@ function showTeam(){var t=find(R.ids[R.i]);R.sec=0;hideToast();var last=(t.notes
  $("rNext").value=addDays(7);$("rCur").value=t.cur==null?"":t.cur;$("rPrev").disabled=R.i===0;$("rNextBtn").textContent=R.i===R.ids.length-1?"Save & finish":"Save & next team →";
  clearInterval(R.tick);R.tick=setInterval(function(){if(R.run){R.sec++;drawT()}},1000);drawT()}
 function drawT(){var m=Math.floor(R.sec/60),s=R.sec%60,el=$("rTimer");el.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;var b=(+$("rBudget").value||10)*60;el.classList.toggle("late",R.sec>b);if(R.sec===b)toast("Time budget reached for this team")}
+// Words that are not saved yet do not go away without a question.
+function stay(){return R.typed&&!confirm("Leave this team? What you typed here is not saved.")}
+["rQs","rCur","rNext"].forEach(function(k){$(k).addEventListener("input",function(){R.typed=true})});
 $("rQs").addEventListener("input",function(e){var q=e.target.dataset.q,r=e.target.dataset.r;if(q!=null)R.ans[+q]=e.target.value;if(r!=null)R.r[+r]=e.target.value});
 $("rQs").addEventListener("focusin",function(e){var li=e.target.closest("li");if(!li)return;[].forEach.call($("rQs").children,function(n){n.classList.toggle("cur",n===li)})});
 $("rPause").onclick=function(){R.run=!R.run;this.textContent=R.run?"Pause":"Resume"};
-function commit(){var t=find(R.ids[R.i]);if(!t)return;var c=num($("rCur").value);if(c!=null)t.cur=c;
+function commit(){var t=find(R.ids[R.i]);if(!t)return;var c=num($("rCur").value);if(c!=null){t.cur=c;start(t)}
  var learned=R.refl?R.r[3].trim():"x";
  if(R.refl&&!learned){t.pendingLearn=true;toast(t.name+": learning not recorded, so the reflection stays overdue")}else{t.pendingLearn=false;t.last=today();t.next=$("rNext").value||t.next}
  if(R.ans.some(Boolean)||R.r.some(Boolean)){t.notes=t.notes||[];t.notes.push({date:today(),mins:Math.max(1,Math.round(R.sec/60)),a:R.ans.slice(),r:R.refl?R.r.slice():null})}save()}
 $("rNextBtn").onclick=function(){commit();if(R.i<R.ids.length-1){R.i++;showTeam()}else{endRound();if(!$("toast").classList.contains("on"))toast("Coaching round complete")}};
-$("rPrev").onclick=function(){if(R.i>0){R.i--;showTeam()}};
+$("rPrev").onclick=function(){if(R.i>0&&!stay()){R.i--;showTeam()}};
 function endRound(){clearInterval(R.tick);$("round").classList.remove("on");$("board").style.display="";$("summary").style.display="";render()}
-$("rEnd").onclick=endRound;$("startRound").onclick=function(){startRound()};
+$("rEnd").onclick=function(){if(!stay())endRound()};$("startRound").onclick=function(){startRound()};
 window.__kb={decodeTC:decodeTC,mapTC:mapTC,progress:progress,md:md};
 render()})();
 </script></body></html>

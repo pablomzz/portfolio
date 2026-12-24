@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Upskilling Budget Case Builder · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
 --fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
@@ -184,13 +184,20 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S||!S.tag)S=JSON.parse(JSON.stringify(SAMPLE));
 ['hrsMonth','weeksYear','real','hrMin','hrMax','licScope','licPaid','cur'].forEach(function(k){if(S[k]===undefined)S[k]=SAMPLE[k]});
 if(!CURS[S.cur])S.cur='USD';
+// The numbers that are still from the sample. A number that a person types is theirs, also when it is the same one.
+var NUMS=F.filter(function(f){return f.t!=='text'}).map(function(f){return f.k});
+if(!Array.isArray(S.ex)&&!S.sample)S.ex=NUMS.filter(function(k){return S[k]===SAMPLE[k]});   // saved before the page kept the list
+function fromSample(){return NUMS.filter(function(k){return (Array.isArray(S.ex)?S.ex:S.sample?NUMS:[]).indexOf(k)>=0})}
+function own(k){S.ex=fromSample().filter(function(x){return x!==k});S.sample=false}
+function leftTxt(){return fromSample().map(function(k){return defOf(k).l}).join(', ')}
 var ERR={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 // The units and the two kinds of number, as a person reads them.
-var READ={people:' people',mo:' months',wk:' weeks',measured:' measured',assumed:' assumed'};
+var READ={people:' people',mo:' months',wk:' weeks',measured:' measured',assumed:' assumed',sample:'sample'};
 function read(w){return (READ[w]||w).trim()}
+function src(k){return read(fromSample().indexOf(k)>=0?'sample':S.tag[k])}
 function unit(u){if(!u)return'';return read(u).replace('cur',S.cur)}
 function tipH(id,label,text){return '<span class="tipw"><button type="button" class="tip" aria-label="About '+esc(label)+'" aria-describedby="'+id+'" aria-expanded="false">?</button><span role="tooltip" id="'+id+'" class="tipt">'+esc(text)+'</span></span>'}
 // 12.345 gets a zero more, so that parseNum does not read it as thousands.
@@ -247,49 +254,50 @@ function validateAll(){F.concat(A).forEach(function(f){if(f.t==='text')return;va
 document.addEventListener('input',function(e){
  var k=e.target.dataset.k,l=e.target.dataset.l,id=e.target.id;
  if(k){var f=defOf(k);
-  if(f.t==='text'){S[k]=e.target.value}
+  own(k);if(f.t==='text'){S[k]=e.target.value}
   else{var v=parseNum(e.target.value),m=check(f,v);ERR[k]=m;if(!m)S[k]=v}
-  S.sample=false;showErr();
+  showErr();
  }
- else if(l){S.lv[l]=+e.target.value;S.sample=false}
- else if(id==='licScope'){S.licScope=e.target.value;S.sample=false}
- else if(id==='licPaid'){S.licPaid=e.target.checked;S.sample=false}
+ else if(l){S.lv[l]=+e.target.value;own()}
+ else if(id==='licScope'){S.licScope=e.target.value;own()}
+ else if(id==='licPaid'){S.licPaid=e.target.checked;own()}
  else if(id==='cur'){S.cur=e.target.value;document.querySelectorAll('.u').forEach(function(u){u.textContent='('+unit(u.dataset.u)+')'})}
  else return;
  save();calc();
 });
-document.addEventListener('change',function(e){if(e.target.id==='licPaid'){S.licPaid=e.target.checked;S.sample=false;save();calc()}});
+document.addEventListener('change',function(e){if(e.target.id==='licPaid'){S.licPaid=e.target.checked;own();save();calc()}});
 document.addEventListener('click',function(e){
  var tp=e.target.closest('.tip');
  if(tp){var x=tp.getAttribute('aria-expanded')==='true';document.querySelectorAll('.tip[aria-expanded=true]').forEach(function(b){b.setAttribute('aria-expanded','false')});tp.setAttribute('aria-expanded',x?'false':'true');return}
  var t=e.target.closest('.tag');if(!t)return;
  var f=defOf(t.dataset.k);
- var v=S.tag[t.dataset.k]==='measured'?'assumed':'measured';S.tag[t.dataset.k]=v;t.dataset.v=v;t.textContent=v;t.setAttribute('aria-pressed',v==='measured');
+ var v=S.tag[t.dataset.k]==='measured'?'assumed':'measured';S.tag[t.dataset.k]=v;own(t.dataset.k);t.dataset.v=v;t.textContent=v;t.setAttribute('aria-pressed',v==='measured');
  t.setAttribute('aria-label',f.l+': '+read(v)+'. Press to mark as '+read(v==='measured'?'assumed':'measured'));save();calc();
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.tip[aria-expanded=true]').forEach(function(b){b.setAttribute('aria-expanded','false')})});
-$('resetBtn').onclick=function(){var c=S.cur;S=JSON.parse(JSON.stringify(SAMPLE));S.cur=c;ERR={};save();renderFields();calc()};
+$('resetBtn').onclick=function(){if(!S.sample&&!confirm('Replace what you typed with the sample?'))return;var c=S.cur;S=JSON.parse(JSON.stringify(SAMPLE));S.cur=c;ERR={};save();renderFields();calc()};
 
 /* ---------- handoff import ---------- */
 function dec(b){return decodeURIComponent(escape(atob(b)))}
 $('impBtn').onclick=function(){
  var t=$('impTxt').value.trim(),m=t.match(/AUGENLOOP-IDX:([A-Za-z0-9+/=]+)/);
- try{if(!m)throw 0;var d=JSON.parse(dec(m[1]));if(!d||!d.lv)throw 0;var got=[];
+ try{if(!m)throw 0;var d=JSON.parse(dec(m[1]));if(!d||!d.lv)throw 0;var got=[],left=fromSample();
   ['tool','build','mind','meas'].forEach(function(k){var v=+d.lv[k];if(d.lv[k]!=null&&v>=0&&v<=4){S.lv[k]=Math.round(v);got.push(k)}});
-  if(+d.head>=1){S.head=Math.round(+d.head);got.push('people')}
-  if(+d.hours>=0&&d.hours!=null){S.hours=+d.hours;got.push('learning hours')}
-  if(+d.rate>0){S.rate=+d.rate;got.push('hourly cost')}
+  if(+d.head>=1){S.head=Math.round(+d.head);got.push('people');came('head')}
+  if(+d.hours>=0&&d.hours!=null){S.hours=+d.hours;got.push('learning hours');came('hours')}
+  if(+d.rate>0){S.rate=+d.rate;got.push('hourly cost');came('rate')}
   if(d.cur&&CURS[d.cur]){S.cur=d.cur;got.push('currency')}
-  if(+d.adopt>=0&&+d.adopt<=100&&d.adopt!=null){S.adopt=+d.adopt;got.push('adoption')}
+  if(+d.adopt>=0&&+d.adopt<=100&&d.adopt!=null){S.adopt=+d.adopt;got.push('adoption');came('adopt')}
   if(+d.real>=0&&+d.real<=100&&d.real!=null){S.real=+d.real;got.push('realisation')}
-  S.sample=false;ERR={};save();renderFields();calc();
+  function came(k){left=left.filter(function(x){return x!==k});if(d.sample)left.push(k)}
+  S.ex=left;S.sample=false;ERR={};save();renderFields();calc();
   $('impMsg').textContent='Applied: '+got.join(', ')+(d.sample?' (from SAMPLE data)':'')+'. Check every number before you present it.';$('impTxt').value='';
  }catch(e){$('impMsg').textContent='That doesn\'t look like a valid code. It should start with AUGENLOOP-IDX:'}
 };
 
 /* ---------- model ---------- */
 function headroom(p){var a=0;LAYERS.forEach(function(L){a+=p.lv[L[0]]});a/=LAYERS.length;return p.hrMin+(p.hrMax-p.hrMin)*(4-a)/4}
-function licensed(p){return p.licPaid?0:(p.licScope==='all'?p.head:p.head*p.adopt/100)}
+function licensed(p){return p.licPaid?0:(p.licScope==='all'?p.head:Math.ceil(p.head*p.adopt/100-1e-9))}   // nobody buys half a licence
 function model(p,pct){
  var H=Math.max(1,Math.round(p.horizon)),n=p.head;
  var upfront=n*p.hours*p.rate+p.facil+p.content;
@@ -309,7 +317,7 @@ function money(x){
  try{return new Intl.NumberFormat(loc,{style:'currency',currency:S.cur,notation:Math.abs(x)>=1e4?'compact':'standard',maximumFractionDigits:Math.abs(x)>=1e4?(Math.abs(x)>=1e6?2:0):0}).format(x)}
  catch(e){return S.cur+' '+Math.round(x)}
 }
-function tg(k){return '<span class="m '+S.tag[k]+'">'+S.tag[k]+'</span>'}
+function tg(k){return fromSample().indexOf(k)>=0?'<span class="m assumed">sample</span>':'<span class="m '+S.tag[k]+'">'+S.tag[k]+'</span>'}
 
 var DRIVERS=[['pHi','Time saved per active user',['pLo','pHi']],['adopt','Adoption rate'],['real','Realisation factor'],['ramp','Ramp-up months'],['rate','Loaded hourly cost'],['lic','AI licence cost'],['hours','Learning hours'],['head','People in program']];
 function tagOf(d){if(d[2])return d[2].map(function(k){return read(S.tag[k])}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / ');return S.tag[d[0]]?read(S.tag[d[0]]):'assumption'}
@@ -372,21 +380,21 @@ function risks(c,e,t){
 
 function assumpRows(){
  return [['Currency',S.cur],['Productive hours / person / month',S.hrsMonth+' h'],['Working weeks / year',S.weeksYear],['Realisation factor',S.real+'%'],['Headroom range (Native → Curious)',S.hrMin+'× → '+S.hrMax+'×'],['Headroom applied',headroom(S).toFixed(2)+'×'],
-  ['Licences for',S.licPaid?'already paid — excluded':(S.licScope==='all'?'everyone ('+S.head+')':'expected adopters ('+Math.round(licensed(S))+')')],['Benefit ramp','linear over '+S.ramp+' months'],['Sensitivity swing','±30% per input']];
+  ['Licences for',S.licPaid?'already paid — excluded':(S.licScope==='all'?'everyone ('+S.head+')':'expected adopters ('+Math.round(licensed(S))+' licences)')],['Benefit ramp','linear over '+S.ramp+' months'],['Sensitivity swing','±30% per input']];
 }
 var last='';
 function calc(){
  var nErr=showErr();
  var es=$('errSum');
  var c=model(S,S.pLo),e=model(S,S.pHi),t=tornado(),rk=risks(c,e,t);
- var nAss=rk.assumed.length,nTot=F.length-1;
+ var left=leftTxt(),nAss=rk.assumed.length,nTot=F.length-1;
  var lvTxt=LAYERS.map(function(L){return L[1]+': '+LEVELS[S.lv[L[0]]]}).join(' · ');
  var payTxt=function(p){return p===null?'not within '+S.horizon+' mo':'month '+p};
  var hWk=function(p){return (p/100*S.hrsMonth*12/S.weeksYear).toFixed(1)};
  var lic=S.licPaid?'already paid — not counted':(S.licScope==='all'?S.head:Math.round(licensed(S)))+' licences × '+money(S.lic)+' × '+S.horizon+' mo';
  var h=(nErr?'<div class="errsum" role="alert" id="errSum">'+nErr+' input'+(nErr>1?'s need':' needs')+' fixing — the slide uses the last valid values until then.</div>':'')+
   '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">'+
-  '<span class="pill">Business case · '+S.horizon+'-month view</span>'+(S.sample?'<span class="pill sample">sample — not real results</span>':'')+'</div>'+
+  '<span class="pill">Business case · '+S.horizon+'-month view</span>'+(S.sample?'<span class="pill sample">sample — not real results</span>':left?'<span class="pill sample">partly sample numbers</span></div><p class="small" style="margin:8px 0 0"><b>Still from the sample:</b> '+esc(left)+'. Type your own number in each box, also when it is the same.</p><div>':'')+'</div>'+
   '<h2 style="margin-top:10px">'+esc(S.name||'AI upskilling program')+'</h2>'+
   '<p class="small">'+S.head+' people · starting point — '+lvTxt+'</p>'+
   '<div class="kpis">'+
@@ -418,12 +426,12 @@ function calc(){
  $('slide').innerHTML=h;clearTimeout(window.__a11yT);window.__a11yT=setTimeout(function(){var k=$('slide').querySelector('h2');$('a11yLive').textContent='Business case updated'+(k?': '+k.textContent:'')},900);
  $('sampleBanner').style.display=S.sample?'':'none';
  var AR=assumpRows();
- var md='# '+(S.name||'AI upskilling program')+' — Business case'+(S.sample?' (SAMPLE — fictional numbers)':'')+'\n\n'+
+ var md='# '+(S.name||'AI upskilling program')+' — Business case'+(S.sample?' (SAMPLE — fictional numbers)':left?' (partly SAMPLE numbers)\n\n> **Still from the sample:** '+left:'')+'\n\n'+
   '*'+S.horizon+'-month view · '+S.head+' people · Currency: '+S.cur+' · Starting point: '+lvTxt+'*\n\n'+
   '| | Conservative | Expected |\n|---|---|---|\n'+
   '| Total investment | '+money(c.invest)+' | '+money(e.invest)+' |\n| Value (time freed) | '+money(c.value)+' | '+money(e.value)+' |\n| Net value | '+money(c.net)+' | '+money(e.net)+' |\n| Payback | '+payTxt(c.pay)+' | '+payTxt(e.pay)+' |\n| Year-2 net run-rate | '+money(c.runRate)+' | '+money(e.runRate)+' |\n\n'+
   '## Inputs\n\n| Input | Value | Source |\n|---|---|---|\n'+
-  F.filter(function(f){return f.k!=='name'}).map(function(f){return '| '+f.l+' | '+S[f.k]+(f.u?' '+unit(f.u):'')+' | '+read(S.tag[f.k])+' |'}).join('\n')+'\n\n'+
+  F.filter(function(f){return f.k!=='name'}).map(function(f){return '| '+f.l+' | '+S[f.k]+(f.u?' '+unit(f.u):'')+' | '+src(f.k)+' |'}).join('\n')+'\n\n'+
   '## Model assumptions\n\n| Assumption | Value |\n|---|---|\n'+AR.map(function(r){return '| '+r[0]+' | '+r[1]+' |'}).join('\n')+'\n\n'+
   'Formula: value / month = people × adoption × time saved % × productive hours/month × loaded cost × headroom × realisation × ramp(month).\n\n'+
   '## Sensitivity (expected net value, ±30%)\n\n'+t.top.map(function(r){return '- **'+r.n+'** ('+r.t+'): '+money(r.lo)+' to '+money(r.hi)}).join('\n')+'\n\n'+
@@ -432,7 +440,7 @@ function calc(){
   '> '+nAss+' of '+nTot+' inputs are assumptions. Value is freed capacity, not cash, unless redeployed.\n\n_Built with AugenLoop Budget Case Builder (prototype)._\n';
  $('mdLink').href='data:text/markdown;charset=utf-8,'+encodeURIComponent(md);
  var q=function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- var csv='section,item,value,source\n'+F.filter(function(f){return f.k!=='name'}).map(function(f){return [' Input'.trim(),f.l+(f.u?' ('+unit(f.u)+')':''),S[f.k],read(S.tag[f.k])].map(q).join(',')}).join('\n')+'\n'+
+ var csv='section,item,value,source\n'+F.filter(function(f){return f.k!=='name'}).map(function(f){return [' Input'.trim(),f.l+(f.u?' ('+unit(f.u)+')':''),S[f.k],src(f.k)].map(q).join(',')}).join('\n')+'\n'+
   AR.map(function(r){return ['Assumption',r[0],r[1],'model constant'].map(q).join(',')}).join('\n')+'\n';
  $('csvLink').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
  last=md;

@@ -85,6 +85,9 @@ async function initStore(){try{store=BR&&BR.compassStore?await BR.compassStore()
     store.onRemote((json,at)=>{if(writing||at<=C.updatedAt)return;try{C=norm(JSON.parse(json));rescore();renderAll();}catch(e){}});
     chip('Saved to your Claude account');}catch(e){chip('Saved in this browser only');if(++tries<4)setTimeout(initStore,4000*tries);}}
 
+/* a second tab of this browser saved: take the newer copy, so this tab does not write its old one over it */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue)return;try{const r=norm(JSON.parse(e.newValue));if(r.updatedAt<=C.updatedAt)return;C=r;rescore();renderAll();}catch(x){}});
+
 /* ---------- scoring ---------- */
 const floorOf=()=>+C.prof.floor||(D&&D.cv&&D.cv.floor)||3000;
 const thriveSet=()=>{const f=floorOf(),t=+C.prof.thrive||0;return t>f?t:Math.max(Math.round(f*1.6/100)*100,f+1500);};
@@ -132,7 +135,7 @@ const inScope=r=>ui.scope==='all'?r.stage!=='passed':ui.scope==='play'?INPLAY.ha
 /* ---------- the next step ---------- */
 function nudge(){if(!D)return null;
   if(OWN&&!D.cv)return[{k:'start',id:'start',voice:'Set what you love on the left. Then add your CV.',sub:'The list is ranked by what you love and your causes. Your CV adds what you are good at.',btn:[['cv','Open the CV view']]}];const top=R.filter(r=>PURSUE.has(r.stage));const out=[];
-  D.interview.forEach(x=>out.push({k:'prep',id:x.id,voice:`You have an interview coming: ${x.t} at ${x.c}.`,sub:x.next?`Next step on ${x.next}. Rehearse your story for it in Interviews.`:'Rehearse your story for it in Interviews.',btn:[['practise','Practise this interview'],['open','Open the role']]}));
+  D.interview.forEach(x=>out.push({k:'prep',id:x.id,voice:`You have an interview coming: ${x.t} at ${x.c}.`,sub:x.next?`Next step on ${x.next}. Rehearse your story for it in the Coach.`:'Rehearse your story for it in the Coach.',btn:[['practise','Practise this interview'],['open','Open the role']]}));
   D.follow.sort((a,b)=>b.days-a.days).forEach(x=>out.push({k:'follow',id:x.id,voice:`Follow up on ${x.t} at ${x.c}.`,sub:`You applied ${x.days} days ago and nothing has moved. A short, warm note to the recruiter or hiring manager often does.`,btn:[['open','Open the role']]}));
   const left=Math.max(0,D.weekly-D.week);
   top.filter(r=>r.I>=50&&r.sc.G>=40).slice(0,6).forEach((r,i)=>{if(i>=Math.max(1,left))return;const w=CIRC[r.weak][0].toLowerCase();
@@ -255,7 +258,7 @@ function vennHTML(){const cnt={};Object.keys(ZDEF).forEach(z=>cnt[z]=R.filter(r=
     ${[['L',220,140],['W',300,220],['P',220,300],['G',140,220]].map(([k,x,y])=>`<circle cx="${x}" cy="${y}" r="114" fill="var(${CIRC[k][1]})" fill-opacity=".1" stroke="var(${CIRC[k][1]})" stroke-width="1.5" stroke-opacity=".7"/>`).join('')}
   </svg>${Object.keys(pos).map(btn).join('')}</div>
   <p class="legend">Counts are ${ui.scope==='play'?'roles in play':ui.scope==='all'?'all open roles':'roles not yet applied to'} scoring ${STRONG}+ in each circle. Tap a zone to list its roles${ui.zone?` · <button type="button" class="lnk" data-zone="">show all</button>`:''}.</p>`;}
-function renderMid(){const el=$('#mid');if(!D){el.innerHTML='<div class="card"><p class="hint" role="status">'+(READ?'The job list did not load. Open Jobs to try again.':'Loading the roles…')+'</p></div>';return;}
+function renderMid(){const el=$('#mid');if(!D){el.innerHTML='<div class="card"><p class="hint" role="status">'+(READ?'The job list did not load. Open the Board to try again.':'Loading the roles…')+'</p></div>';return;}
   const n=nudge(),f=n&&n[0],k=C.kata,ctr=R.filter(r=>PURSUE.has(r.stage)&&zoneHas(r,'center')).length,play=R.filter(r=>(INPLAY.has(r.stage)||r.stage==='apply')&&r.I>=60).length;
   const rd=C.reading;
   el.innerHTML=`
@@ -324,7 +327,7 @@ const PLAN_AT='https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#';
 function planHTML(){if(!D.plans||!(C.updatedAt||D.cv))return'';const top=R.filter(r=>inScope(r)).slice(0,10),n=Object.entries(D.plans).map(([slug,f])=>[slug,top.filter(r=>r.fam.some(x=>f.includes(x))).length]).sort((a,b)=>b[1]-a[1])[0];
   if(!n||!n[1])return'';const name=n[0].split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
   return`<div class="kitp"><p>${n[1]} of your ${top.length} closest roles fit the plan <b>${name}</b>.</p><a class="chip" href="${PLAN_AT+n[0]}" target="_blank" rel="noopener noreferrer">Open this plan</a></div>`;}
-function renderRight(){const el=$('#right');if(!D){el.innerHTML='<div class="card"><p class="hint" role="status">'+(READ?'The job list did not load. Open Jobs to try again.':'Loading the roles…')+'</p></div>';return;}
+function renderRight(){const el=$('#right');if(!D){el.innerHTML='<div class="card"><p class="hint" role="status">'+(READ?'The job list did not load. Open the Board to try again.':'Loading the roles…')+'</p></div>';return;}
   const L=R.filter(r=>inScope(r)&&(!ui.zone||zoneHas(r,ui.zone)));const z=ui.zone?ZONES[ui.zone]:null;
   el.innerHTML=`<div class="lhead"><h2 style="font-size:15px">${z?`${esc(z[0])} <span class="hint">(${esc(z[1])})</span>`:'Closest to your ikigai'}</h2><span class="hint" style="margin:0">${L.length} roles</span>
       <span class="seg">${ui.zone?'<button type="button" class="btn sm" data-zone="">Show all</button>':''}</span></div>

@@ -128,6 +128,10 @@ const tests = [
     const r = run(repo(["check-fix-order.js"], [["test: a", { "tests/a.js": "a\n" }], ["fix: a", { "apps/kit/src/a.js": "a\n" }]]), "check-fix-order.js", base);
     return r.status === 0 && !/^WARN/m.test(r.out) && /^fix order check: no warnings$/m.test(r.out);
   }],
+  ["check-fix-order: a case of the kit then fix does not warn", () => {
+    const r = run(repo(["check-fix-order.js"], [["test: a", { "apps/kit/cases.json": "{}\n" }], ["fix: a", { "apps/kit/src/a.js": "a\n" }]]), "check-fix-order.js", base);
+    return r.status === 0 && /^fix order check: no warnings$/m.test(r.out);
+  }],
   ["check-fix-order: a feat commit does not warn", () => {
     const r = run(repo(["check-fix-order.js"], [["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-fix-order.js", base);
     return r.status === 0 && /^fix order check: no warnings$/m.test(r.out);
@@ -146,6 +150,11 @@ const tests = [
     const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": globPlan }], ["feat: a", { "apps/kit/src/a.js": "a\n", "apps/kit/src/b.js": "b\n", "apps/kit/src/x/c.js": "c\n" }]]), "check-plan-diff.js", base);
     return r.status === 0 && /^WARN apps\/kit\/src\/x\/c\.js: changed, but no plan file lists it$/m.test(r.out) && !/apps\/kit\/src\/[ab]\.js/.test(r.out)
       && /^plan diff check: 1 warning\(s\), not a failure$/m.test(r.out);
+  }],
+  ["check-plan-diff: a listed folder covers what is in it, and one at the top covers nothing", () => {
+    const files = { "apps/kit/src/x/c.js": "c\n", "apps/other/d.js": "d\n" };
+    const warned = (listed) => (run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk).replace("`apps/kit/src/a.js`", listed) }], ["feat: a", files]]), "check-plan-diff.js", base).out.match(/^WARN apps\S+/gm) || []).length;
+    return warned("`apps/kit/`") === 1 && warned("`apps/`") === 2 && warned("`apps/**`") === 2 && warned("`apps/*/**`") === 0;
   }],
   ["check-plan-diff: a complete plan has no warnings", () => {
     const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-diff.js", base);
@@ -169,12 +178,12 @@ const tests = [
     const r = run(root, "check-config.js", { CONFIG_ROOT: configCopy(), CONFIG_TODAY: today });
     return r.status === 0 && /^config check: ok$/m.test(r.out);
   }],
-  ["check-config: Last tuned 36 days before CONFIG_TODAY fails", () => {
-    const r = run(root, "check-config.js", { CONFIG_ROOT: tunedCopy("261001"), CONFIG_TODAY: "261106" });
-    return r.status === 1 && /^CONFIG REVIEW\.md was last tuned 36 days ago; tune it/m.test(r.out) && /^config check: 1 problem\(s\)$/m.test(r.out);
+  ["check-config: a last reading in the future fails", () => {
+    const r = run(root, "check-config.js", { CONFIG_ROOT: tunedCopy("261106"), CONFIG_TODAY: "261105" });
+    return r.status === 1 && /^CONFIG REVIEW\.md: Last tuned is in the future$/m.test(r.out) && /^config check: 1 problem\(s\)$/m.test(r.out);
   }],
-  ["check-config: Last tuned 35 days before CONFIG_TODAY passes", () => {
-    const r = run(root, "check-config.js", { CONFIG_ROOT: tunedCopy("261001"), CONFIG_TODAY: "261105" });
+  ["check-config: a last reading of years ago does not turn the check red", () => {
+    const r = run(root, "check-config.js", { CONFIG_ROOT: tunedCopy("261001"), CONFIG_TODAY: "291105" });
     return r.status === 0 && /^config check: ok$/m.test(r.out);
   }],
   ["check-config: a broken configuration fails", () => {

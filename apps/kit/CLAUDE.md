@@ -8,6 +8,12 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - A start date that the person picked becomes the Monday on it or after it, and never moves by itself. Check: `a start date that the person picked becomes its Monday, and with one tick or a pick it never moves`
 - A tick and logged time are saved, and the person can take them back. The time that a tick added goes with the tick. Check: `taking a tick back also takes its time back after a new visit, and never the person's own time`, `a tick, logged time, a reading, a level and a step are saved, and a tick can be taken back`
 - A change that waits to be sent wins over the older copy in the account. Check: `a change that did not reach the account wins over the older copy there`
+- A save in one tab reaches the other tabs of the browser before they save. Check: `a tick in one tab stays when the person goes on in another tab, and a reset in one tab stays a reset`
+- A list that changed in another tab is drawn again before the person types on, because a box saves by the number of its row. Check: `a row that another tab removed never leaves the words of the person in the row of someone else`
+- What the browser refused to keep stays on the screen, and is tried again with each save. Check: `what this browser refused to keep stays on the screen when another tab saves, and the line goes away only when all of it is kept`
+- A date that a person types moves the plan only when they leave the box or press Enter. Check: `a date that a person types counts when they leave the box or press Enter, and a pick in the calendar counts at once`
+- A person who comes back after months loses nothing, and gets a new start date first. Check: `a person who comes back a year later reads that the twelve weeks are over, with the year, and gets a new start date first`
+- The page never says that it keeps what the browser refuses to keep. Check: `the page says so when this browser keeps nothing, and does not say that the progress is kept`
 - The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
 - The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`
 
@@ -22,5 +28,8 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - `build.js` replaces exact texts of `apps/kit/src/`. An edit in `apps/kit/src/` can stop this build while the root build is fine.
 - `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `apps/kit/src/` does not know.
 - The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
+- `planDate` in `21-events.js` lists the date boxes whose change draws the page again. A new one goes there.
+- `texts.js` takes out the label for a late check and the way to an empty News. The root page keeps both, because the suites in `tests/` read them.
+- A text box needs a `maxlength` that is the number in its `slice` or `norm`. Without it the save cuts words that the person still sees.
 - All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.
 - `normMain` keeps only the names that it lists. A new part of the main store is lost at the next visit without a line there. `normTrack` does the same for the part of each plan, where `tickTime` lives.

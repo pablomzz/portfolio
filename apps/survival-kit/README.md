@@ -10,6 +10,7 @@ The live page has had the safety repairs of 23 December 2026 since that day. `ca
 |---|---|
 | `source/page.html` | The page: its sections and texts. `{{file}}` marks the place of each other part. |
 | `source/styles.css` | The styles. |
+| `source/emergency.js` | The emergency panel, the scenarios, and the one place that reads what a person saved. It comes first, so that the panel opens before the library has come. |
 | `source/app.js`, `board.js`, `home.js`, `news.js` | The scripts: calendar, calculator and library; the neighbourhood board; the home view and search; the news list. |
 | `source/drawings.js` | The moving drawings of the cards. |
 | `source/library.json`, `source/library/` | The 29 chapters of the library, one file each, and their list. |
@@ -17,7 +18,7 @@ The live page has had the safety repairs of 23 December 2026 since that day. `ca
 | `source/news.json` | The good news list, one item in each line, with its source. |
 | `live.json` | The version and the hash of the live page when it was last read. |
 | `build.js` | Joins the parts into one page. |
-| `check-library.js` | Compares the tags and the numbers of each English chapter with the Spanish one. |
+| `check-library.js` | Compares the tags and the numbers of each English chapter with the Spanish one. It also reads the phone links and the style sheets. |
 
 The chapters were first written as Markdown notes. Those notes, their older versions and the screenshots stay in the owner's private project.
 

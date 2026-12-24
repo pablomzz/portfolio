@@ -144,6 +144,8 @@ function pubDue(n){if(M().commitment==="medium"||n===0||isExtra(n))return true;r
 /* v186: a week counts only what the coach sees and can tick without opening See more: the core target (every target
    when a week has no core), Build (also on Today's focus card), the core read and the checkpoint demo. Publish, Talk and
    the other reads sit under See more, so they do not count. */
+/* the dates of a part went by and most of its weeks have no tick: the last check-in was due 90 days after the end */
+function lapsed(cw){return cw.after&&!partStart(cw.part+1)&&daysSince(iso(partEnd(cw.part)))>90&&WEEKS.filter(w=>partOf(w.n)===cw.part&&weekStats(w).done).length<6;}
 function weekStats(w){
   const c=TRK().checks2[w.n]||{},hasCore=w.c!=null&&w.target[w.c]!=null;
   let total=0,done=0;

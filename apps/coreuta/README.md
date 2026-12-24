@@ -1,6 +1,6 @@
 # Coreuta
 
-It helps a person who sings in a choir or at home. They add a recording, and the page draws how close each note is. It also has warm-ups to sing with, an ear game, nine classic songs and a coach. The name is the Greek word for a member of the chorus. The page is a claude.ai artifact: https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F. It is private for now, so only the owner can open it.
+It helps a person who sings in a choir or at home. They add a recording, and the page draws how close each note is. It also has warm-ups to sing with, an ear game, nine classic songs and a coach. The name is the Greek word for a member of the chorus. The page is a claude.ai artifact: https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here
 
@@ -28,6 +28,7 @@ The live page was made for one person. Never copy it here again as it is: take o
 - Today has the whole stage. The other views have a low one, so the work starts higher on a phone. A change of view starts at its title.
 - Without a Claude account the questions and the buttons of the coach are not there, and one sentence says why.
 - What the page hears and plays is also said to a screen reader. A warm-up stops when the portfolio shows another project.
+- While a warm-up plays, the page asks the phone to keep its screen on. A browser can refuse that.
 
 ## What it saves
 
@@ -37,6 +38,7 @@ The range, the results, the days of practice, the taste in music and the chat st
 
 - The page cannot use the microphone, so a person records with another app.
 - The coach needs a Claude account.
+- A range test needs notes over a fifth or more. With less, the page asks for another recording.
 - The page reads one voice at a time. A recording with music or more voices gives wrong notes.
 
 ## Publish it

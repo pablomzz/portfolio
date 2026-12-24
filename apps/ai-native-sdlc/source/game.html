@@ -365,12 +365,22 @@ function pickRanker(roster, roundNumber) {
   return roster[(roundNumber - 1) % roster.length];
 }
 
+/** The order in which people pick a number: who did not pick one in the last game comes first. */
+function turns(roster, had) {
+  return [...roster.filter(p => !had.includes(p)), ...had.filter(p => roster.includes(p))];
+}
+
 /** Pick a scenario not already used this session. rng injectable for tests. */
 function pickScenario(bank, usedIds, rng) {
   const available = bank.filter(s => !usedIds.includes(s.id));
-  const pool = available.length ? available : bank;
+  const pool = available.length ? available : bank.filter(s => !usedIds.slice(1 - TOTAL_ROUNDS).includes(s.id));   // all are used: at least none twice in one game
   const r = typeof rng === 'function' ? rng() : Math.random();
   return pool[Math.floor(r * pool.length) % pool.length];
+}
+
+/** A game that opens again on the screen of the secret number asks for it again: the whole room is looking at that moment. */
+function reopened(s) {
+  return s.screen === 'private' ? { ...s, answer: null } : s;
 }
 
 /** Average of numeric ratings, rounded to 1 decimal. null when empty. */
@@ -587,6 +597,7 @@ const state = {
   answer: null,
   guesses: {},
   usedIds: [],
+  had: [],     // who picked a number in the game before this one
   history: [],
   feedback: {},
   back: null   // { screen, names, rows } after 'Leave the game': the game waits there. rows has the person of each box, or null for a new box
@@ -845,6 +856,7 @@ const screens = {
               <span class="r-prompt">${esc(h.prompt)}</span>
               ${scenarioCard(h, h.answer, false, '', Object.values(h.guesses || {}))}
               <span class="note">${esc(h.ranker)} said <strong>${h.answer}</strong></span>
+              ${Object.keys(h.guesses || {}).length ? `<span class="note">The others: ${Object.entries(h.guesses).map(([p, g]) => `${esc(p)} ${g}`).join(', ')}</span>` : ''}
             </div></li>`).join('')}</ol>
         </div>
         <div class="row end">
@@ -862,7 +874,7 @@ function startRound(n) {
   state.round = n;
   state.scenario = pickScenario(SCENARIOS, state.usedIds);
   state.usedIds.push(state.scenario.id);
-  state.ranker = pickRanker(activeRoster(), n);
+  state.ranker = pickRanker(turns(activeRoster(), state.had), n);
   state.answer = null;
   state.guesses = {};
   state.screen = 'intro';
@@ -872,7 +884,7 @@ const actions = {
   addPlayer() { if (state.roster.length < 8) { state.roster.push(''); state.back?.rows?.push(null); } },
   removePlayer(el) { state.roster.splice(Number(el.dataset.idx), 1); state.back?.rows?.splice(Number(el.dataset.idx), 1); },
   name(el) { state.roster[Number(el.dataset.idx)] = el.value; },
-  start() { state.back = null; state.usedIds = []; state.history = []; state.feedback = {}; startRound(1); },
+  start() { state.back = null; state.had = state.history.map((h) => h.ranker); state.history = []; state.feedback = {}; startRound(1); },
   leave() { state.back = { screen: state.screen, names: activeRoster(), rows: rowNames() }; state.screen = 'welcome'; },
   /* A corrected name stays the same person, because the box is the same. With more or fewer people, or without the one
      who picks the number, the round starts again from the scene. */
@@ -885,9 +897,9 @@ const actions = {
     const everyone = [...from, ...left], called = [...as, ...dedupeNames([...to, ...left]).slice(to.length)];
     const again = to.length !== names.length || !from.includes(state.ranker);
     const name = (p) => called[everyone.indexOf(p)] ?? p;
-    Object.assign(state, { screen, back: null, ranker: name(state.ranker), guesses: renamed(state.guesses, from, as), feedback: renamed(state.feedback, from, as) });
+    Object.assign(state, reopened({ screen, answer: state.answer }), { back: null, ranker: name(state.ranker), guesses: renamed(state.guesses, from, as), feedback: renamed(state.feedback, from, as), had: state.had.map(name) });
     state.history.forEach((h) => { h.ranker = name(h.ranker); h.guesses = renamed(h.guesses, everyone, called); });
-    if (again && ['intro', 'private', 'guessing'].includes(screen)) Object.assign(state, { screen: 'intro', ranker: pickRanker(to, state.round), answer: null, guesses: {} });
+    if (again && ['intro', 'private', 'guessing'].includes(screen)) Object.assign(state, { screen: 'intro', ranker: pickRanker(turns(to, state.had), state.round), answer: null, guesses: {} });
   },
   toPrivate() { state.screen = 'private'; },
   changeAnswer() { state.answer = null; state.screen = 'private'; },
@@ -922,10 +934,13 @@ const actions = {
    update state without a re-render; buttons always re-render. */
 const LIVE_ONLY = new Set(['name', 'setGuess', 'setFeedback']);
 
+/* A second click on the same place would press the button of the next screen, and the room would miss the reveal. */
+let turned = -Infinity;
 function handle(e, el) {
-  const act = el.dataset.act;
-  if (!actions[act]) return;
+  const act = el.dataset.act, before = state.screen;
+  if (!actions[act] || (e.timeStamp - turned < 600 && (e.detail > 1 || e.pointerType === 'touch'))) return;
   actions[act](el);
+  if (state.screen !== before) turned = e.timeStamp;
   if (!LIVE_ONLY.has(act)) render();
   else updateButtons(); // cheap: toggles disabled state only, never steals focus
 }

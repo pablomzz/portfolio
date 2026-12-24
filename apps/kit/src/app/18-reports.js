@@ -117,7 +117,7 @@ function renderReport(){
   const vis=W.filter(x=>x.state!=="future"),avg=vis.length?vis.reduce((a,x)=>a+x.hrs,0)/vis.length:0,avgP=vis.length?vis.reduce((a,x)=>a+x.prac,0)/vis.length:0,goal=loopFor(M().commitment).reduce((a,L)=>a+L[2],0);
   h+=$t('<div class="block"><h3>Week by week</h3><p class="small muted">')+(vis.length?$t("On average you logged ")+hNum(avg)+$t(" a week, against a target of ")+hNum(goal)+$t(" at ")+esc(lv[1])+$t(" commitment. You spent ")+hNum(avgP)+$t(" of it practising. "):$t("Nothing to show until week 1 starts. "))+$t("In a minimum week, the target is about 40 minutes.</p>")+weekChartHTML(W)
    +$t('<ul class="vz-leg"><li><i class="lg-bar"></i>Hours logged</li><li><i class="lg-tgt"></i>Weekly target</li><li><span class="cd ok">')+REP_CHECK+$t('</span>Core target done</li><li><span class="cd miss"></span>Core target not done</li></ul>')
-   +tblHTML([$t("Week"),$t("Dates"),$t("Hours"),$t("Target"),$t("Practise"),$t("Core target"),$t("Done")],W.map(x=>x.state==="future"?[x.k,fmtRange(x.r[0],x.r[1]),$t("not yet"),"","","",""]:[x.k,fmtRange(x.r[0],x.r[1]),fmtH(x.hrs),fmtH(x.goal)+(x.mv?$t(" (minimum week)"):""),fmtH(x.prac),x.core?(x.st.core?"done":(x.state==="now"?"open":$t("not done"))):"none",x.st.done+$t(" of ")+x.st.total]))+"</div>";
+   +tblHTML([$t("Week"),$t("Dates"),$t("Hours"),$t("Target"),$t("Practise"),$t("Core target"),$t("Done")],W.map(x=>x.state==="future"?[x.k,fmtRange(x.r[0],x.r[1]),$t("not yet"),"","","",""]:[x.k,fmtRange(x.r[0],x.r[1]),fmtH(x.hrs),fmtH(x.goal)+(x.mv?$t(" (minimum week)"):""),fmtH(x.prac),x.core?(x.st.core?$t("Done").toLowerCase():(x.state==="now"?$t("still open"):$t("not done"))):$t("none"),x.st.done+$t(" of ")+x.st.total]))+"</div>";
   h+=$t('<div class="block"><h3>Skills since your baseline</h3>')+skillsRepHTML(p)+"</div>";
   h+=$t('<div class="block"><h3>Each card</h3>')+cardsRepHTML(p)+"</div>";
   h+=$t('<p class="foot">Reports uses what you logged in other tabs: ticks and hours on Today and Path, the ledger, first users, teams and conversations in Field, and skill levels and snapshots in Skills. The running totals count each item in the week of its date. An item with no date counts in the current week.</p>');
@@ -131,7 +131,7 @@ function reportText(p){
   o.push($t("## Experiments"),"");repTiles(p).forEach(T=>o.push("- "+T.lab+": "+T.val+(T.of?" "+T.of:"")+" ("+T.sub.charAt(0).toLowerCase()+T.sub.slice(1)+")"));
   o.push("",$t("## Week by week"),"",$t("| Week | Dates | Core target | Done | Hours (target) |"),"|---|---|---|---|---|");
   const vis=W.filter(x=>x.state!=="future");
-  if(vis.length)vis.forEach(x=>o.push("| "+x.k+" | "+fmtRange(x.r[0],x.r[1])+" | "+(x.core?(x.st.core?"done":(x.state==="now"?"open":$t("not done"))):"none")+" | "+x.st.done+"/"+x.st.total+" | "+fmtH(x.hrs)+" ("+fmtH(x.goal)+(x.mv?$t(", minimum week"):"")+") |"));
+  if(vis.length)vis.forEach(x=>o.push("| "+x.k+" | "+fmtRange(x.r[0],x.r[1])+" | "+(x.core?(x.st.core?$t("Done").toLowerCase():(x.state==="now"?$t("still open"):$t("not done"))):$t("none"))+" | "+x.st.done+"/"+x.st.total+" | "+fmtH(x.hrs)+" ("+fmtH(x.goal)+(x.mv?$t(", minimum week"):"")+") |"));
   else o.push($t("| – | Part ")+p+$t(" has not started | | | |"));
   o.push("");
   if(base){o.push($t("## Skills since the baseline (")+base.d+")","");COMPETENCIES.forEach(c=>o.push("- "+c.id+" "+c.n+": "+((+base.levels[c.id]||0)+1)+" → "+(G.levels[c.id].l+1)+$t(" (target ")+(tgtFor(c,p)+1)+")"+(G.levels[c.id].l>0&&!(G.levels[c.id].ev||"").trim()?$t(", no evidence link yet"):"")));o.push("");}

@@ -3,8 +3,9 @@
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem('prepCba_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('prepCba_'+k,JSON.stringify(v))}catch(e){}}};
+const store=window.prepStore;
 const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const tick=(q,on)=>document.querySelectorAll(q).forEach(c=>{c.checked=!!on(c)});
 
 /* Calendario */
 const meses=['Dic','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
@@ -16,9 +17,9 @@ const riesgos=[
  ['Incendios en las Sierras',[0,0,0,0,0,1,2,3,3,3,2,1]],
  ['Frío, gas y monóxido',[0,0,0,0,1,2,3,3,1,0,0,0]],
  ['Precios, trabajo, abastecimiento',[2,2,2,2,2,2,2,2,2,2,2,2]]];
-const mNow=(new Date().getMonth()+1)%12; /* Dic=0 */
-const yNow=new Date().getFullYear();
-const nowIdx=(yNow===2026&&new Date().getMonth()===11)||(yNow===2027&&new Date().getMonth()<11)?mNow:-1;
+/* el calendario y el plan son estaciones: valen para cualquier año. Dic=0 */
+function monthNow(d=new Date()){return(d.getMonth()+1)%12}
+const nowM=monthNow();
 const ZO={
  cap:['Córdoba capital y Gran Córdoba',{3:1,4:0.34},'Prioridades: agua guardada (sobre todo en edificios), respaldo de luz para heladera y celulares, mosquitos y seguridad de la casa. El agua de la ciudad viene del San Roque: en una alerta por algas, usá agua guardada o envasada.'],
  sie:['Sierras (Punilla, Sierras Chicas, Calamuchita, Traslasierra)',{4:1,0:1,3:0.67},'Prioridades: perímetro limpio de 10 m y mochila de evacuación antes de julio, dos rutas de salida, más agua guardada (los sistemas de agua de los pueblos son chicos) y cuidado con las crecidas de arroyos en verano. En Villa Dolores hubo chikungunya local en 2026.'],
@@ -28,8 +29,8 @@ function drawCal(){
  const f=ZO[zona][1];
  $('#zona').innerHTML=Object.keys(ZO).map(k=>'<button role="radio" aria-checked="'+(k===zona)+'" data-z="'+k+'">'+ZO[k][0].split(' (')[0]+'</button>').join('');
  $('#zonaTxt').innerHTML='<b>'+ZO[zona][0]+'.</b> '+ZO[zona][2];
- $('#calT').innerHTML='<thead><tr><th class="rl">Riesgo</th>'+meses.map((m,i)=>'<th>'+m+(i===0?' 26':i===1?' 27':'')+'</th>').join('')+'</tr></thead><tbody>'+
- riesgos.map((r,ri)=>{const k=f[ri]??1;if(k===0)return '';return '<tr><td class="rl">'+r[0]+'</td>'+r[1].map((v0,i)=>{const v=Math.min(3,Math.round(v0*k));return '<td class="c lv'+v+(i===nowIdx?' now':'')+'" title="'+r[0]+' · '+meses[i]+': '+['sin riesgo relevante','bajo','medio','alto'][v]+'"></td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+ $('#calT').innerHTML='<thead><tr><th class="rl">Riesgo</th>'+meses.map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody>'+
+ riesgos.map((r,ri)=>{const k=f[ri]??1;if(k===0)return '';return '<tr><td class="rl">'+r[0]+'</td>'+r[1].map((v0,i)=>{const v=Math.min(3,Math.round(v0*k));return '<td class="c lv'+v+(i===nowM?' now':'')+'" title="'+r[0]+' · '+meses[i]+': '+['sin riesgo relevante','bajo','medio','alto'][v]+'"></td>'}).join('')+'</tr>'}).join('')+'</tbody>';
 }
 $('#zona').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zona=b.dataset.z;store.set('zona',zona);drawCal()});
 drawCal();
@@ -40,7 +41,7 @@ const L={
   ['Bidones o botellas aptas para alimentos llenos: 3–4 L por persona por día','Para 4 personas: 36 L para 3 días, 168 L para 14 días'],
   ['Rotar el agua guardada cada 6 meses','Anotá la fecha de llenado en cada bidón'],
   ['Lavandina común sin perfume para potabilizar','2 gotas por litro y esperar 30 minutos'],
-  ['Filtro de agua (tipo Sawyer Mini u otro de 0,1 micras)','~$37.500 importado; no saca toxinas de algas'],
+  ['Filtro de agua (tipo Sawyer Mini u otro de 0,1 micras)','~$37.500 importado, a precios de diciembre de 2026; no saca toxinas de algas'],
   ['Olla y combustible para hervir agua','Hervor fuerte 3 minutos'],
   ['Bolsas de consorcio y aserrín/arena para inodoro sin agua','Si no hay agua, no tires la cadena'],
   ['Saber cerrar la llave de paso de agua y gas','Probalo hoy, no el día del problema']],
@@ -69,8 +70,8 @@ const L={
   ['Repelente con DEET o icaridina y mosquiteros en ventanas',''],
   ['Descacharrado semanal: vaciar todo recipiente con agua','Floreros, tapitas, cubiertas, canaletas'],
   ['Barbijos N95 para humo de incendios',''],
-  ['Vacunas al día (tétanos, sarampión) y consultar por la de dengue','Qdenga: dos dosis separadas por 3 meses, aprobada por ANMAT desde los 4 años. La Nación la aplica gratis a personas de 15 a 39 años de departamentos priorizados, y Córdoba suma grupos propios; para el resto se compra en farmacias. Preguntá a tu médica o médico'],
-  ['Curso gratuito de RCP y primeros auxilios','La Municipalidad los dicta gratis en 2026 (21.774 personas capacitadas en 2025), en centros vecinales, escuelas y en Av. Pueyrredón 1154']],
+  ['Vacunas al día (tétanos, sarampión) y consultar por la de dengue','Qdenga: dos dosis separadas por 3 meses, aprobada por ANMAT desde los 4 años. En diciembre de 2026, la Nación la daba gratis a personas de 15 a 39 años de departamentos priorizados, y Córdoba sumaba grupos propios; para el resto se compraba en farmacias. Preguntá a tu médica o médico'],
+  ['Curso gratuito de RCP y primeros auxilios','La Municipalidad capacitó gratis a 21.774 personas en 2025, en centros vecinales, escuelas y en Av. Pueyrredón 1154. Preguntá por las próximas fechas']],
  'Papeles y red':[
   ['Efectivo en billetes chicos para una semana','Si se cae el sistema, sin efectivo no comprás'],
   ['Lista de lo que podés ofrecer a la red (saberes, herramientas, tiempo)',''],
@@ -127,10 +128,11 @@ const areas=Object.keys(L);/* nuevas áreas: Botiquín, Auto */
 let done=store.get('done',{});
 let cur=store.get('tab',areas[0]);if(!L[cur])cur=areas[0];
 const key=(a,i)=>a+'|'+i;
-function drawTabs(){$('#tabs').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;return '<button role="tab" aria-selected="'+(a===cur)+'" data-a="'+esc(a)+'">'+esc(a)+' · '+n+'/'+L[a].length+'</button>'}).join('')}
+function drawTabs(){const had=$('#tabs').contains(document.activeElement);$('#tabs').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;return '<button role="tab" aria-selected="'+(a===cur)+'" data-a="'+esc(a)+'">'+esc(a)+' · '+n+'/'+L[a].length+'</button>'}).join('');if(had)$('#tabs [aria-selected=true]').focus({preventScroll:true})}
 function drawList(){$('#lst').innerHTML=L[cur].map((x,i)=>'<li><label class="chk"><input type="checkbox" data-k="'+esc(key(cur,i))+'"'+(done[key(cur,i)]?' checked':'')+'><span>'+esc(x[0])+'</span></label>'+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>').join('')}
 function drawMeter(){let t=0,d=0;$('#bars').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;t+=L[a].length;d+=n;const p=Math.round(n/L[a].length*100);return '<div><span>'+esc(a)+'</span><span class="tr"><i style="width:'+p+'%"></i></span><span>'+p+'%</span></div>'}).join('');const p=t?Math.round(d/t*100):0;$('#ringPct').textContent=p+'%';$('#ringArc').setAttribute('stroke-dasharray',(p/100*106.8).toFixed(1)+' 107');$('#ringArc').style.opacity=p?1:0}
 function allChk(){drawTabs();drawList();drawMeter()}
+store.on('done',()=>{done=store.get('done',done);tick('#lst input',c=>done[c.dataset.k]);drawTabs();drawMeter()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;store.set('tab',cur);allChk()});
 $('#lst').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];store.set('done',done);drawTabs();drawMeter()});
 $('#btnReset').addEventListener('click',()=>{if(!$('#btnReset').dataset.c){$('#btnReset').dataset.c=1;$('#btnReset').textContent='Tocá otra vez para confirmar';return}delete $('#btnReset').dataset.c;$('#btnReset').textContent='Borrar todas las marcas';done={};store.set('done',done);allChk()});
@@ -139,7 +141,7 @@ allChk();
 
 /* Calculadora */
 const cin=['cPer','cDias','cMas','cTorre','cHig'];
-const cs=store.get('calc',null);if(cs)cin.forEach(id=>{const el=$('#'+id);if(cs[id]!==undefined){if(el.type==='checkbox')el.checked=cs[id];else el.value=cs[id]}});
+const cs=store.get('calc',null,{});if(cs)cin.forEach(id=>{const el=$('#'+id);if(cs[id]!==undefined){if(el.type==='checkbox')el.checked=cs[id];else el.value=cs[id]}});
 /* Un número fuera de lugar no se usa en silencio: la cuenta toma el más cercano (o el último bueno, si no hay ninguno) y lo dice debajo. */
 const cGood={cPer:4,cMas:1};let cSaid='';
 function cNum(id,end){const el=$('#'+id),no=$('#'+id+'N'),lo=+el.min,hi=+el.max,v=el.value.trim(),n=v===''||isNaN(v)?cGood[id]:Math.min(hi,Math.max(lo,Math.round(+v))),ok=v!==''&&+v===n;
@@ -154,63 +156,28 @@ function calc(end){
   ['Verduras en lata / puré',p*d*0.3,'kg',3500,1],['Fruta en lata o seca',p*d*0.25,'kg',4000,0],['Leche larga vida',p*d*0.26,'L',1850,1],
   ['Atún, caballa, picadillo',p*d*0.15,'kg',19000,1],['Aceite',p*d*0.036,'L',5400,1],['Yerba (si toman mate)',p*d*0.033,'kg',7900,1]];
  let tot=0;
- $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?q.toFixed(1).replace('.',','):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+'$'+fmt(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total aproximado</b></td><td></td><td class="n"><b>$'+fmt(tot)+'</b></td></tr></tbody>';
+ $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?q.toFixed(1).replace('.',','):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+'$'+fmt(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total a precios de diciembre de 2026</b></td><td></td><td class="n"><b>$'+fmt(tot)+'</b></td></tr></tbody>';
  const bid=Math.ceil(agua/20);
  const said='<div><small>Agua total</small><span class="big">'+fmt(agua)+' L</span><small>≈ '+bid+' bidones de 20 L</small></div><div><small>Comida total</small><span class="big">'+fmt(p*d*1.45)+' kg</span><small>≈ 1,45 kg por persona por día</small></div>'+(torre?'<div style="grid-column:1/-1"><small>Edificio con bomba</small>En un apagón el tanque se vacía en horas. Guardá el agua en tu departamento, no en la terraza, y tené un balde para el inodoro.</div>':'');
  if(said!==cSaid){cSaid=said;$('#cRes').innerHTML=said}
 }
 cin.forEach(id=>$('#'+id).addEventListener('input',()=>calc(false)));Object.keys(cGood).forEach(id=>$('#'+id).addEventListener('change',()=>calc(true)));calc(true);
 
-/* Escenarios */
-const SC=[
- ['Apagón por calor','Ene–feb, picos de más de 40 °C. El 3/2/2025, un apagón masivo dejó sin luz a cientos de miles de personas en Córdoba.',
-  ['Agua guardada (en edificios se corta con la luz)','Power banks y linternas cargados','Botellas congeladas en el freezer','Efectivo a mano'],
-  ['Heladera cerrada; abrila lo menos posible','Desenchufá equipos para evitar picos al volver','Hidratate, ropa clara, quedate en la parte más fresca','Nada de generadores ni braseros adentro'],
-  ['Revisá alimentos: si estuvieron más de 4 h a más de 5 °C, descartalos','Reclamá a EPEC con el número de la factura']],
- ['Tormenta, granizo, crecida','Dic–mar. El Niño 2026–27 trae tormentas más intensas que lo normal.',
-  ['Activá alertas del SMN','Limpiá canaletas y desagües','Auto bajo techo','Papeles y cosas de valor lejos del piso'],
-  ['Alejate de ventanas; desenchufá electrodomésticos','No cruces calles o vados anegados: 15 cm de agua corriendo voltean a una persona y 60 cm arrastran un auto','Lejos de cables caídos y árboles'],
-  ['Sacá fotos de los daños para el seguro','Llamá al 103 por árboles o cables caídos','Hervir o potabilizar agua si hubo inundación']],
- ['Corte de agua o alerta por algas','Cortes programados de ~12 h en decenas de barrios; el San Roque tiene floraciones en verano.',
-  ['Agua guardada para 3 días como mínimo','Lavandina y filtro','Bolsas y aserrín para el inodoro'],
-  ['Prioridad: beber y cocinar; higiene con toallitas','Si hay alerta de toxinas, ni el hervor ni el filtro alcanzan: usá agua guardada o envasada'],
-  ['Dejá correr el agua unos minutos al volver','Rellená y fechá los bidones']],
- ['Brote de dengue o chikungunya','Mar–abr es el pico. 2023–24 fue récord (~100.000 casos en la provincia).',
-  ['Descacharrado semanal en casa y vereda','Mosquiteros y repelente','Consultá por la vacuna'],
-  ['Repelente cada pocas horas, sobre todo al amanecer y atardecer','Con fiebre: consultá, tomá paracetamol, mucho líquido. Nada de aspirina ni ibuprofeno'],
-  ['Atención a los signos de alarma: dolor abdominal fuerte, vómitos persistentes, sangrado, somnolencia. Ir a la guardia ya']],
- ['Incendio en las Sierras','Jul–oct, pico en septiembre. En 2024 se quemaron 103.000 ha.',
-  ['Perímetro limpio de 10 m alrededor de la casa','Mochila de evacuación junto a la puerta','Dos rutas de salida conocidas','Barbijos N95'],
-  ['Si te piden evacuar, salí temprano: no esperes a ver el fuego','Avisá al 100 apenas veas humo','Con humo: ventanas cerradas, trapo húmedo en rendijas'],
-  ['No vuelvas hasta que lo autoricen','Cuidado con brasas y árboles debilitados']],
- ['Suba fuerte de precios o desabastecimiento','Puede pasar en cualquier momento: el colapso económico y ecológico ya está en curso.',
-  ['Compra comunitaria armada y probada','Despensa de 14 días que se rota','Lista de lo que cada casa puede ofrecer a la red'],
-  ['No acapares: comprá lo que ibas a usar y compartí lo que sobra','Activá la compra comunitaria y la feria de canje','Cocinen en conjunto: rinde más y gasta menos gas'],
-  ['Priorizá alimentos, medicación y lo necesario para cuidar a quien depende de vos','Sumá a la red a quien no tiene con quién compartir']],
- ['Ola de frío y monóxido','Jun–ago. El monóxido de braseros, estufas y calefones mal ventilados mata cada invierno.',
-  ['Service de estufas y calefones','Detector de monóxido','Leña o garrafa de reserva con ventilación'],
-  ['Siempre una ventana entreabierta con estufa encendida','Nunca dormir con brasero o estufa sin salida al exterior','Dolor de cabeza, mareo o náuseas: salir ya al aire libre y llamar al 107'],
-  ['Revisá que la llama sea azul; amarilla indica mala combustión']],
- ['Pérdida de trabajo o de ingresos','Gran Córdoba tiene 10,5% de desempleo y 45% de informalidad (INDEC, datos publicados en septiembre de 2026): le puede pasar a cualquiera, y la red es lo que más sostiene.',
-  ['Una lista de lo que sabés hacer y podés ofrecer','Contactos del banco de tiempo, la feria de canje y la compra comunitaria','Lista de gastos que se pueden cortar ya'],
-  ['Pedí la liquidación final por escrito y consultá tus derechos (indemnización, seguro de desempleo)','Primero cubrí comida, techo, servicios y medicación; renegociá deudas antes de atrasarte','Contalo en tu grupo: pedir ayuda a tiempo es parte de la organización'],
-  ['Ofrecé tu tiempo en el banco de tiempo: lo que sabés hacer tiene valor aunque hoy nadie te lo pague en pesos','Cooperativas de trabajo, ferias y oficios útiles (reparaciones, cuidados, comida, energía) son una salida colectiva','Anotate en capacitaciones gratuitas de la provincia y la UNC']]
-];
+/* Escenarios: los textos están en emergency.js */
+const SC=window.prepSC;
 $('#scen').innerHTML=SC.map(s=>'<details class="panel fd"><summary><h3>'+s[0]+'</h3><p class="note">'+s[1]+'</p><span class="mas">Antes, durante y después</span></summary><span class="tag">Antes</span><ul>'+s[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag">Durante</span><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag">Después</span><ul>'+s[4].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
 
-/* Emergencia ahora */
-let sosI=0;
-function sosDraw(){const had=$('#sosTabs').contains(document.activeElement);$('#sosTabs').innerHTML=SC.map((s,i)=>'<button type="button" role="tab" id="sosT'+i+'" aria-controls="sosP" tabindex="'+(i===sosI?0:-1)+'" aria-selected="'+(i===sosI)+'" data-i="'+i+'">'+s[0]+'</button>').join('');$('#sosP').setAttribute('aria-labelledby','sosT'+sosI);if(had)$('#sosT'+sosI).focus({preventScroll:true});$('#sosL').innerHTML=SC[sosI][3].map(x=>'<li>'+x+'</li>').join('')}
-$('#sosTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sosI=+b.dataset.i;sosDraw()});
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 
 /* Nuevas economías */
 const NEC=['Comida','Agua','Energía y calor','Cuidado (niñas y niños, mayores, salud)','Arreglos y herramientas','Saberes y aprendizaje'];
 const FU=[['casa','Lo produzco o lo hago en casa'],['red','Intercambio, trueque o banco de tiempo'],['comun','Compartido: huerta, depósito, compra comunitaria'],['local','Lo compro en comercios del barrio, ferias o a productoras y productores'],['merc','Lo compro en grandes cadenas o traído de lejos']];
 let ef=store.get('eco',{});
-$('#ecoF').innerHTML=NEC.map((n,i)=>'<fieldset class="ecof"><legend>'+n+'</legend>'+FU.map(f=>'<label class="chk"><input type="checkbox" data-n="'+i+'" data-f="'+f[0]+'"'+((ef[i]||[]).includes(f[0])?' checked':'')+'> '+f[1]+'</label>').join('')+'</fieldset>').join('');
+$('#ecoF').innerHTML=NEC.map((n,i)=>'<fieldset class="ecof"><legend>'+n+'</legend>'+FU.map(f=>'<label class="chk"><input type="checkbox" data-n="'+i+'" data-f="'+f[0]+'"'+([].concat(ef[i]||[]).includes(f[0])?' checked':'')+'> '+f[1]+'</label>').join('')+'</fieldset>').join('');
 const ETIP={casa:['Producir algo propio','Una huerta en macetas o en el patio, conservas de estación y reparar en vez de tirar.','#cap-25'],red:['Sumarte a una red de intercambio','Un banco de tiempo o una feria de canje en la vecindad convierten lo que sabés hacer en lo que necesitás.','#plata'],comun:['Compartir lo que no hace falta tener de a uno','Herramientas, compras al por mayor, una huerta o un depósito comunitario.','#cap-28'],local:['Comprar cerca','Productoras y productores del cinturón verde, ferias agroecológicas, paseos populares, almacenes y cooperativas del barrio.','#senales'],merc:['Bajar la dependencia de las cadenas largas','Las grandes cadenas y los productos traídos de lejos son lo primero que se encarece o falta cuando se corta el abastecimiento.','#plata']};
-function eco(){ef={};document.querySelectorAll('#ecoF input:checked').forEach(c=>{(ef[c.dataset.n]=ef[c.dataset.n]||[]).push(c.dataset.f)});store.set('eco',ef);
+function eco(){ef={};document.querySelectorAll('#ecoF input:checked').forEach(c=>{(ef[c.dataset.n]=ef[c.dataset.n]||[]).push(c.dataset.f)});store.set('eco',ef);ecoDraw()}
+store.on('eco',()=>{ef=store.get('eco',ef);tick('#ecoF input',c=>[].concat(ef[c.dataset.n]||[]).includes(c.dataset.f));ecoDraw()});
+function ecoDraw(){
  const cnt={};FU.forEach(f=>cnt[f[0]]=0);let tot=0,solo=[];NEC.forEach((n,i)=>{const a=ef[i]||[];a.forEach(x=>{cnt[x]++;tot++});if(a.length===1&&a[0]==='merc')solo.push(n)});
  $('#ecoBars').innerHTML=FU.map(f=>{const p=tot?Math.round(cnt[f[0]]*100/tot):0;return '<div><span>'+({casa:'En casa',red:'Intercambio',comun:'Compartido',local:'Comercio cercano',merc:'Cadenas y lejos'})[f[0]]+'</span><span class="tr"><i style="width:'+p+'%"></i></span><span>'+p+'%</span></div>'}).join('');
  const miss=FU.filter(f=>f[0]!=='merc'&&!cnt[f[0]]).map(f=>f[0]);
@@ -253,7 +220,8 @@ const SE=[
  ['huerta','Huertas activas o en macetas en el grupo',2,[4,1],'Comida cerca y saberes vivos','huertas'],
  ['sim','Meses desde el último simulacro o charla de práctica',6,[6,12],'Idealmente uno por estación','práctica o simulacro']];
 let sv=store.get('semR',{});
-$('#sem').innerHTML=SE.map(x=>'<div class="panel"><label for="se_'+x[0]+'">'+x[1]+'</label><input type="number" step="any" min="0" id="se_'+x[0]+'" value="'+(sv[x[0]]??x[2])+'"><p class="note" id="sn_'+x[0]+'"></p></div>').join('')+'<div class="panel" id="semTot"></div>';
+$('#sem').innerHTML=SE.map(x=>'<div class="panel"><label for="se_'+x[0]+'">'+x[1]+'</label><input type="number" step="any" min="0" id="se_'+x[0]+'" value="'+esc(sv[x[0]]??x[2])+'"><p class="note" id="sn_'+x[0]+'"></p></div>').join('')+'<div class="panel" id="semTot"></div>';
+store.on('semR',()=>{sv=store.get('semR',sv);SE.forEach(x=>{$('#se_'+x[0]).value=sv[x[0]]??x[2]});sem()});
 function sem(){let g=0,r=0;SE.forEach(x=>{const v=+$('#se_'+x[0]).value;sv[x[0]]=$('#se_'+x[0]).value;const inv=x[0]==='sim';const ok=inv?v<=x[3][0]:v>=x[3][0],bad=inv?v>x[3][1]:v<x[3][1];if(ok)g++;if(bad)r++;
   $('#sn_'+x[0]).innerHTML='<span class="dot" style="background:'+(ok?'var(--ok)':bad?'var(--bad)':'var(--warn)')+'"></span>'+x[4]});store.set('semR',sv);
  const L=r>=3?['Trama frágil','Todavía hay pocas conexiones. Elijan una sola cosa para este mes, por ejemplo una charla de vereda o una compra comunitaria.','var(--bad)']:g>=5?['Trama tejida','La red está viva. Sumen a una vecindad cercana y practiquen un simulacro.','var(--ok)']:['Trama en camino','Ya hay una base. Elijan un hilo para reforzar y trabájenlo este mes; el mes que viene, otro.','var(--warn)'];
@@ -263,10 +231,10 @@ SE.forEach(x=>$('#se_'+x[0]).addEventListener('input',sem));sem();
 
 /* Saber hacer */
 const SA=[
- ['Agua segura',['Prioridad: beber y cocinar. Una persona necesita 2,5–3 L por día solo para beber.','Hervir: hervor fuerte y sostenido durante 3 minutos (recomendación del Ministerio de Salud). Dejá enfriar tapado.','Clorar: 2 gotas de lavandina común (sin perfume, sin detergente) por litro de agua clara. Esperá 30 minutos; tiene que quedar un leve olor a cloro. Si el agua está turbia, primero dejala decantar y filtrala con tela.','Filtros: los de 0,1 micras sacan bacterias y parásitos, no virus ni químicos. Combiná filtro + cloro si dudás.','Ni hervir ni filtrar elimina toxinas de algas, pesticidas o arsénico: en esos casos, agua envasada o guardada.','Guardá agua en bidones limpios de uso alimentario, en lugar fresco y oscuro, y rotala cada 6 meses.']],
+ ['Agua segura',['Prioridad: beber y cocinar. Una persona necesita 2,5–3 L por día solo para beber.','Hervir: hervor fuerte y sostenido durante 3 minutos (recomendación del Ministerio de Salud). Dejá enfriar tapado.','Clorar: 2 gotas de lavandina común (sin perfume, sin detergente) por litro de agua clara. Esperá 30 minutos; tiene que quedar un leve olor a cloro. Si el agua está turbia, primero dejala decantar y filtrala con tela.','Filtros: los de 0,1 micras sacan bacterias y parásitos, no virus ni químicos. Combiná filtro + cloro si dudás.','Ni hervir ni filtrar elimina toxinas de algas, combustible, pesticidas o arsénico: en esos casos, agua envasada o guardada.','Guardá agua en bidones limpios de uso alimentario, en lugar fresco y oscuro, y rotala cada 6 meses.']],
  ['Saneamiento sin agua corriente',['Si se corta el agua, no tires la cadena: tapa las cloacas.','Inodoro de emergencia: dos bolsas de consorcio en el inodoro o en un balde con tapa; cubrí cada uso con aserrín, tierra seca o piedritas sanitarias; cerrá y sacá la bolsa al llenarse un tercio.','Lavado de manos con jabón después del baño y antes de comer: es lo que más previene diarreas en emergencias.','Una letrina de largo plazo va a más de 30 m de pozos de agua y cursos de agua, y por debajo de ellos en la pendiente.']],
  ['Rehidratación y diarrea',['Usá sales de rehidratación de farmacia si tenés.','Receta casera (OMS): 1 litro de agua segura + 6 cucharaditas rasas de azúcar + ½ cucharadita rasa de sal. Tomar de a sorbos.','Signos de deshidratación grave: no orina, boca muy seca, somnolencia, en bebés la mollera hundida. Ir a la guardia.']],
- ['Primeros auxilios básicos',['Hemorragia: presión directa y firme con gasa o tela limpia, sin soltar, al menos 10 minutos. Si empapa, agregá encima sin sacar lo anterior.','RCP en personas adultas: si no responde y no respira normal, llamá al 107 y comprimí en el centro del pecho, 5–6 cm de profundidad, 100–120 por minuto, sin parar hasta que llegue ayuda.','Quemaduras: agua fresca (no helada) 20 minutos; no pongas manteca, pasta de dientes ni hielo.','Golpe de calor: piel caliente, confusión. Llamá al 107 ya. Mientras tanto, llevá a la persona a la sombra, mojale el cuerpo y abanicala.','Hacé el curso gratuito de RCP de la Municipalidad: la práctica con muñeco cambia todo.']],
+ ['Primeros auxilios básicos',[...window.prepSOS[1],'Golpe de calor: piel caliente, confusión. Llamá al 107 ya. Mientras tanto, llevá a la persona a la sombra, mojale el cuerpo y abanicala.','Hacé el curso gratuito de RCP de la Municipalidad: la práctica con muñeco cambia todo.']],
  ['Comida sin heladera ni luz',['Heladera cerrada mantiene el frío ~4 horas; un freezer lleno ~48 horas, medio lleno ~24.','Comé primero lo de la heladera, después lo del freezer, y al final la despensa.','Cocinar con poco combustible: poné en remojo legumbres y arroz. Hervir el arroz 5 minutos, y las legumbres 10 minutos con hervor fuerte (los porotos poco cocidos dan vómitos), y terminar la cocción tapado en una caja aislada con mantas ("cocina de retención").','Conservar: secado al sol de tomates y frutas; salado de carne; escabeche con vinagre. Las conservas caseras en frasco mal hechas pueden causar botulismo: seguí recetas probadas con acidez y tiempos de baño María exactos.']],
  ['Huerta en Córdoba',['Primavera (septiembre a noviembre): tomate, zapallo, zapallito, maíz, poroto, pimiento, albahaca.','Otoño (marzo a mayo): acelga, lechuga, espinaca, habas, arvejas, ajo, cebolla, remolacha, zanahoria.','Lo que más rinde en poco espacio: acelga, zapallito, tomate cherry, aromáticas.','Guardá semillas de las plantas más sanas; el INTA tiene una guía gratuita de semillas para huertas familiares.','La Feria Agroecológica de Ciudad Universitaria (sábados a la mañana) es un buen lugar para conseguir plantines y aprender.']],
  ['Energía de respaldo',['Un celular necesita 10–15 Wh por día; un power bank de 20.000 mAh carga 3–4 veces un teléfono.','Una heladera consume ~1–1,5 kWh por día: hace falta una estación de energía grande o un generador.','Generador: siempre afuera, a más de 6 m de puertas y ventanas, nunca en garaje ni balcón cerrado. Combustible guardado en bidón aprobado, en poca cantidad.','Solar en el techo: Córdoba permite inyectar a la red (Ley 10.604). Ojo: un equipo conectado a red se apaga en un corte salvo que tenga baterías y modo isla; preguntalo a la persona instaladora.']],
@@ -295,12 +263,12 @@ const WK=[
 const MES=['Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre'];
 /* migración: el plan de 12 semanas guardaba 'wk'; cada semana vieja pasa a su mes */
 const WK_OLD=[0,3,7,5,2,4,1,10,9,8,6,11];
-let wd=store.get('mes',null);
+let wd=store.get('mes',null,{});
 if(!wd){wd={};const ow=store.get('wk',{});WK_OLD.forEach((o,m)=>{if(ow[o])wd[m]=1});store.set('mes',wd)}
-const nowM=(()=>{const d=new Date(),k=(d.getFullYear()-2026)*12+d.getMonth()-11;return k>=0&&k<12?k:-1})();
-$('#wk').innerHTML=WK.map((w,i)=>'<label'+(i===nowM?' class="now"':'')+'><input type="checkbox" data-i="'+i+'"'+(wd[i]?' checked':'')+'><span class="w">'+MES[i]+(i===nowM?' · este mes':'')+(w[2]?' · ~$'+fmt(w[2]):' · gratis')+'</span><b>'+w[0]+'</b><small>'+w[1]+'</small></label>').join('');
-function wkTot(){const t=WK.reduce((a,w)=>a+w[2],0),d=WK.reduce((a,w,i)=>a+(wd[i]?w[2]:0),0),n=Object.keys(wd).length;$('#wkTot').textContent='Hechos '+n+' de 12 pasos · Gasto total estimado en el año $'+fmt(t)+' (unos $'+fmt(Math.round(t/12/1000)*1000)+' por mes), ya cubierto $'+fmt(d)+' (se puede bajar mucho comprando en conjunto). Los montos de equipos son estimaciones: verificá precios.'}
+$('#wk').innerHTML=WK.map((w,i)=>'<label'+(i===nowM?' class="now"':'')+'><input type="checkbox" data-i="'+i+'"'+(wd[i]?' checked':'')+'><span class="w">'+MES[i]+(i===nowM?' · este mes':'')+(w[2]?' · ~$'+fmt(w[2]):' · sin costo')+'</span><b>'+w[0]+'</b><small>'+w[1]+'</small></label>').join('');
+function wkTot(){const t=WK.reduce((a,w)=>a+w[2],0),d=WK.reduce((a,w,i)=>a+(wd[i]?w[2]:0),0),n=Object.keys(wd).length;$('#wkTot').textContent='Hechos '+n+' de 12 pasos · Gasto total estimado en el año, a precios de diciembre de 2026, $'+fmt(t)+' (unos $'+fmt(Math.round(t/12/1000)*1000)+' por mes), ya cubierto $'+fmt(d)+' (se puede bajar mucho comprando en conjunto). Los montos de equipos son estimaciones: verificá precios.'}
 $('#wk').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;if(e.target.checked)wd[i]=1;else delete wd[i];store.set('mes',wd);wkTot()});wkTot();
+store.on('mes',()=>{wd=store.get('mes',wd);tick('#wk input',c=>wd[c.dataset.i]);wkTot()});
 
 
 /* Conversar y decidir */
@@ -358,18 +326,26 @@ const ES=[
 $('#espL').innerHTML=ES.map(s=>'<div class="panel"><h3>'+s[0]+'</h3><ul>'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
 
 /* Inventario de la vecindad */
+/* un navegador que bloquea o llenó su espacio no guarda: decirlo, porque la página promete que queda guardado */
+const NOSAVE='Este navegador no está guardando lo que escribís. Copialo antes de cerrar la página.';
+const saved=(id,ok)=>{const m=$(id),s=ok?'':NOSAVE;if(m.textContent!==s)m.textContent=s};
+const invSave=()=>saved('#invMsg',store.set('inv',inv));
 let inv=store.get('inv',[{n:'',s:'',t:'',x:''},{n:'',s:'',t:'',x:''},{n:'',s:'',t:'',x:''}]);
 const IC=[['n','Persona / depto'],['s','Sabe (oficio, salud, idioma…)'],['t','Tiene (herramientas, generador, auto…)'],['x','Necesita (vive sin compañía, medicación…)']];
+const invFit=()=>{inv=inv.filter(r=>r&&typeof r==='object');if(!inv.length)inv=[{n:'',s:'',t:'',x:''}]};invFit();
 function invDraw(){$('#invT').innerHTML='<thead><tr>'+IC.map(c=>'<th>'+c[1]+'</th>').join('')+'<th></th></tr></thead><tbody>'+inv.map((r,i)=>'<tr>'+IC.map(c=>'<td><input type="text" aria-label="'+c[1]+'" data-r="'+i+'" data-c="'+c[0]+'" value="'+esc(r[c[0]]||'')+'"></td>').join('')+'<td><button data-del="'+i+'" aria-label="Quitar fila">Quitar</button></td></tr>').join('')+'</tbody>'}
-$('#invT').addEventListener('input',e=>{const t=e.target;if(t.dataset.r===undefined)return;inv[+t.dataset.r][t.dataset.c]=t.value;store.set('inv',inv)});
-$('#invT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;inv.splice(+d,1);if(!inv.length)inv.push({n:'',s:'',t:'',x:''});store.set('inv',inv);invDraw()});
-$('#invAdd').addEventListener('click',()=>{inv.push({n:'',s:'',t:'',x:''});store.set('inv',inv);invDraw()});
+$('#invT').addEventListener('input',e=>{const t=e.target;if(t.dataset.r===undefined)return;inv[+t.dataset.r][t.dataset.c]=t.value;invSave()});
+$('#invT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;inv.splice(+d,1);if(!inv.length)inv.push({n:'',s:'',t:'',x:''});invSave();invDraw()});
+store.on('inv',()=>{const a=document.activeElement,box=a&&$('#invT').contains(a)&&a.dataset.r!==undefined?[+a.dataset.r,a.dataset.c,a.value,a.selectionStart]:null;inv=store.get('inv',inv);invFit();
+ if(box&&document.hasFocus()){while(!inv[box[0]])inv.push({n:'',s:'',t:'',x:''});inv[box[0]][box[1]]=box[2]}
+ invDraw();const b=box&&$('#invT [data-r="'+box[0]+'"][data-c="'+box[1]+'"]');if(b){b.focus({preventScroll:true});b.setSelectionRange(box[3],box[3])}});
+$('#invAdd').addEventListener('click',()=>{inv.push({n:'',s:'',t:'',x:''});invSave();invDraw()});
 $('#invCopy').addEventListener('click',async()=>{const t='INVENTARIO DE LA VECINDAD\n\n'+inv.filter(r=>r.n||r.s||r.t||r.x).map(r=>'• '+(r.n||'(sin nombre)')+'\n  Sabe: '+(r.s||'-')+'\n  Tiene: '+(r.t||'-')+'\n  Necesita: '+(r.x||'-')).join('\n\n');try{await navigator.clipboard.writeText(t);$('#invMsg').textContent='Copiado.'}catch(e){$('#invMsg').textContent='No se pudo copiar en este navegador.'}});
 invDraw();
 
 /* Biblioteca */
 const CH={{library}};
-let libC=store.get('libC',null),libF='';
+let libC=store.get('libC',null,''),libF='';
 const LFN={es:['esencial','esenciales'],ut:['útil','útiles'],lp:['de largo plazo','de largo plazo']};
 function libCount(c,f){return(c.h.match(new RegExp('data-p="[^"]*\\b'+f+'\\b','g'))||[]).length}
 function libGrid(){$('#libG').innerHTML=CH.map(c=>{const k=libF?libCount(c,libF):0;if(libF&&!k)return'';return'<button data-c="'+c.n+'" aria-current="'+(c.n===libC)+'"><span class="nn">'+(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+(libF?' · '+k+(k===1?' ficha '+LFN[libF][0]:' fichas '+LFN[libF][1]):(c.es?' · '+c.es+' esenciales':''))+'</span><b>'+esc(c.t)+'</b><span title="'+esc(c.d)+'">'+esc(c.d)+'</span></button>'}).join('')}
@@ -389,7 +365,7 @@ function libOpen(n,sec,scroll){const c=CH.find(x=>x.n===n);if(!c)return;libC=n;s
  const body=$('#libMbody');if(sec){const el=$('#libR #'+sec);if(el){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>libGo(el)))}}else if(open)body.scrollTop=0;}
 function libMopen(c,at){const m=$('#libM');$('#libMt').textContent=(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+' · '+c.t;if(m.hidden){libMy=scrollY;m.hidden=false;document.documentElement.classList.add('libMon');try{history.pushState({libM:1},'')}catch(e){}libMret=document.activeElement;if(!at)setTimeout(()=>$('#libMx').focus({preventScroll:true}),30)}}
 let libMret=null,libMy=0;
-function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)history.back()}catch(e){}}const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
+function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)window.prepBack()}catch(e){}}const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
 $('#libMx').addEventListener('click',()=>libMclose());$('#libMc').addEventListener('click',()=>libMclose());$('#libMscrim').addEventListener('click',()=>libMclose());
 addEventListener('popstate',()=>{if(!$('#libM').hidden)libMclose(true)});
 addEventListener('hashchange',()=>{if(!$('#libM').hidden)libMclose(true)});
@@ -424,9 +400,12 @@ const PF=[
 let pv=store.get('plan',{});
 $('#planF').innerHTML=PF.map(f=>'<label for="pf_'+f[0]+'">'+f[1]+'</label>'+(f[2]==='textarea'?'<textarea id="pf_'+f[0]+'"></textarea>':'<input type="text" id="pf_'+f[0]+'">')).join('');
 PF.forEach(f=>{$('#pf_'+f[0]).value=pv[f[0]]||''});
-function plan(){PF.forEach(f=>pv[f[0]]=$('#pf_'+f[0]).value);store.set('plan',pv);
+function plan(){PF.forEach(f=>pv[f[0]]=$('#pf_'+f[0]).value);saved('#planMsg',store.set('plan',pv));planDraw()}
+function planDraw(){
  $('#planOut').textContent='PLAN FAMILIAR DE EMERGENCIA\n\n'+PF.map(f=>f[1]+':\n'+(pv[f[0]]||'______________________')).join('\n\n')+'\n\nEmergencias: 911 Policía · 107 Médica · 100 Bomberos · 103 Defensa Civil'}
 PF.forEach(f=>$('#pf_'+f[0]).addEventListener('input',plan));plan();
+/* solo cambia lo que cambió la otra pestaña, y nunca la casilla donde se está escribiendo */
+store.on('plan',was=>{const now=store.get('plan',pv);PF.forEach(([k])=>{const e=$('#pf_'+k);if((now[k]||'')!==(was[k]||'')&&!(document.hasFocus()&&document.activeElement===e))e.value=now[k]||'';pv[k]=e.value});planDraw()});
 $('#planCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#planOut').textContent);$('#planMsg').textContent='Copiado. Pegalo e imprimilo.'}catch(e){$('#planMsg').textContent='No se pudo copiar: seleccioná el texto a mano.'}});
 }
 

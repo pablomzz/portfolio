@@ -49,6 +49,8 @@ async function initStore(){
     else if(C.updatedAt)save();
     store.onRemote((json,at)=>{if(writing||at<=C.updatedAt)return;try{C=norm(JSON.parse(json));if(!S)render();}catch(e){}});
     chip('Saved to your Claude account');}catch(e){chip('Saved in this browser only');if(++tries<4)setTimeout(initStore,4000*tries);}}
+/* a second tab of this browser saved: take the newer copy, so this tab does not write its old one over it */
+addEventListener('storage',e=>{if(e.key!==LS||!e.newValue)return;try{const r=norm(JSON.parse(e.newValue));if(r.updatedAt<=C.updatedAt)return;C=r;if(!S)render();}catch(x){}});
 async function caps(){if(!BR)return;try{SAMPLE=await BR.cap('sample');}catch(e){}try{TTS=await BR.cap('tts');}catch(e){}try{DIC=await BR.cap('dictation');}catch(e){}
   if(TTS)try{TTS.onState(({state})=>{ttsState=state;const s=$('#spk');if(s)s.hidden=state!=='speaking';});}catch(e){TTS=null;}
   if(DIC)try{DIC.onPartial(({text})=>{const p=$('#partial');if(p)p.textContent=text||'';});

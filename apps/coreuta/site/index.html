@@ -6,7 +6,7 @@
 <title>Coreuta · entrenador vocal</title>
 <meta name="claude:search" content="Con estética de teatro de ópera: telón de terciopelo bordó, detalles dorados y tipografía clásica. Coreuta es un entrenador de canto para quienes cantan en un coro o en casa, con un coach de Claude. Subís una grabación de tu voz y la app dibuja tu afinación nota por nota, mide tu rango y puntúa ejercicios. Incluye calentamientos para cantar encima, un juego de oído, canciones clásicas y un chat con el coach, que puede tocarte notas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: ceremonioso pero cálido, como un programa de mano de ópera; invita a cantar.
    IDEA: el telón de un teatro lírico: tu voz sale a escena sobre el pentagrama.
@@ -246,7 +246,8 @@ button,select{border-radius:999px}.k{border-radius:0 0 8px 8px}
   </div>
   <div class="card"><h3 id="aTitle">Resultado</h3><div id="aRes" class="hint">Todavía no analizaste ninguna grabación.</div><div class="row" style="margin-top:12px"><button class="sec" id="aAsk" aria-describedby="aWhy" disabled>Pedirle una devolución a tu coach</button><span class="hint" id="aWhy"></span></div><p class="sr" role="status" id="aSay"></p></div>
  </div>
- <div class="fig"><canvas id="cvA" role="img" aria-label="Dibujo de tu voz: todavía vacío"></canvas><div class="empty" id="aEmpty">Acá va a aparecer tu voz: una línea sobre las notas, verde donde das la nota.</div></div>
+ <div class="fig"><canvas id="cvA" role="img" aria-label="Dibujo de tu voz: todavía vacío"></canvas><div class="empty" id="aEmpty">Acá va a aparecer tu voz: una línea sobre las notas.</div></div>
+ <p class="hint">Línea gruesa y verde: diste la nota. Línea fina: te fuiste un poco.</p>
 </section>
 
 <section class="view" id="v-calentamiento">
@@ -261,7 +262,7 @@ button,select{border-radius:999px}.k{border-radius:0 0 8px 8px}
  <h2>Entrená el oído</h2><p class="lede">Afinar empieza por escuchar bien.</p>
  <div class="grid">
   <div class="card"><div class="row"><label for="qMode">Juego</label><select id="qMode"><option value="ud">¿Sube o baja?</option><option value="iv">¿Qué intervalo es?</option><option value="nt">¿Qué nota es? (con referencia Do)</option></select></div>
-   <p id="qAsk" style="margin-top:12px">Tocá “Nueva pregunta”.</p>
+   <p id="qAsk" role="status" style="margin-top:12px">Tocá “Nueva pregunta”.</p>
    <div class="row"><button class="pri" id="qNew">Nueva pregunta</button><button id="qRep" disabled>Repetir</button></div>
    <div class="opts" id="qOpts"></div></div>
   <div class="card"><div class="row" style="justify-content:space-around;text-align:center"><div><div class="hint">Racha</div><div class="stat" id="qStreak">0</div></div><div><div class="hint">Récord</div><div class="stat" id="qBest">0</div></div><div><div class="hint">Aciertos hoy</div><div class="stat" id="qToday">0</div></div></div>
@@ -308,10 +309,15 @@ const S={at:0,taste:'',range:null,log:{},warmBest:{},earBest:0,analyses:[],chat:
 const day=()=>S.log[dk(0)]||(S.log[dk(0)]={sec:0,warm:0,ear:0,rec:0});
 const NONE={low:55,high:72},R=()=>S.range||NONE;   // the notes for a person who has not measured a range yet
 let db=null,docRef=null,loaded=false,saveTimer=null;
-function save(){S.at=Date.now();try{localStorage.setItem('coreuta.state',JSON.stringify(S))}catch(e){}
+// A private window or a full disk keeps nothing, and the first screen says so.
+function keep(key,text){let ok=true;try{localStorage.setItem(key,text)}catch(e){ok=false}const c=$('#chipSave');if(!ok)c.textContent='Este navegador no guarda tus datos';else if(c.textContent!=='Guardado en tu cuenta')c.textContent='Se guarda en este navegador';return ok}
+function save(){S.at=Date.now();const here=keep('coreuta.state',JSON.stringify(S));
  clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{
- if(docRef&&loaded){try{await docRef.set(JSON.parse(JSON.stringify(S)));$('#chipSave').textContent='Guardado en tu cuenta'}catch(e){$('#chipSave').textContent='Guardado solo en este navegador'}}},1200)}
-function apply(o){if(!o)return;for(const k of Object.keys(S))if(o[k]!=null)S[k]=o[k];renderAll()}
+ if(docRef&&loaded){try{await docRef.set(JSON.parse(JSON.stringify(S)));$('#chipSave').textContent='Guardado en tu cuenta'}catch(e){if(here)$('#chipSave').textContent='Guardado solo en este navegador'}}},1200)}
+const isList=Array.isArray,EMPTY=JSON.parse(JSON.stringify(S));
+const fits=(k,v)=>v!=null&&(k==='range'?v===false||(v.low>=0&&v.high>v.low&&v.high<128):typeof v===typeof EMPTY[k]&&isList(v)===isList(EMPTY[k]));   // a damaged part is left out, and the rest counts
+function apply(o){if(!o)return;for(const k of Object.keys(S))if(fits(k,o[k]))S[k]=isList(o[k])?o[k].filter(Boolean):o[k];renderAll()}
+try{if(localStorage.getItem('coreuta.state')===null)keep('coreuta.state','null')}catch(e){keep()}
 try{apply(JSON.parse(localStorage.getItem('coreuta.state')||'null'))}catch(e){}
 const was=S.at;   // this browser can be newer than the account, such as after a quick change of language
 (async()=>{try{
@@ -365,13 +371,16 @@ function summarize(res,mode,extra){
  if(v.length<20)return {ok:false,msg:'Casi no encontré voz en la grabación. Probá más cerca del micrófono y con menos ruido de fondo.'};
  const inSeg=segs.flatMap(s=>s.ms),dev=inSeg.map(m=>Math.abs(m-Math.round(m))*100);
  const sum={fecha:dk(0),tipo:mode,duracion_s:Math.round(res.dur),voz_s:Math.round(voiced),nota_grave:nameOf(pct(v.map(p=>p.m),.05)),nota_aguda:nameOf(pct(v.map(p=>p.m),.95)),
-  notas_sostenidas:segs.length,afinacion_pct:Math.round(100*dev.filter(x=>x<=25).length/Math.max(1,dev.length)),desvio_medio_cents:Math.round(dev.reduce((a,b)=>a+b,0)/Math.max(1,dev.length)),
-  estabilidad_cents:Math.round(segs.length?segs.reduce((a,s)=>{const mu=s.ms.reduce((x,y)=>x+y,0)/s.ms.length;return a+Math.sqrt(s.ms.reduce((x,y)=>x+(y-mu)**2,0)/s.ms.length)*100},0)/segs.length:0),
+  notas_sostenidas:segs.length,afinacion_pct:dev.length?Math.round(100*dev.filter(x=>x<=25).length/dev.length):null,desvio_medio_cents:dev.length?Math.round(dev.reduce((a,b)=>a+b,0)/dev.length):null,   // no held note, no number
+  estabilidad_cents:segs.length?Math.round(segs.reduce((a,s)=>{const mu=s.ms.reduce((x,y)=>x+y,0)/s.ms.length;return a+Math.sqrt(s.ms.reduce((x,y)=>x+(y-mu)**2,0)/s.ms.length)*100},0)/segs.length):null,
   primeras_notas:segs.slice(0,24).map(s=>nameOf(s.m)).join(' ')};
  if(mode==='note'){const t=extra;const near=v.filter(p=>Math.abs(fold(p.m-t))<=.5);const c=near.map(p=>fold(p.m-t)*100);sum.objetivo=nameOf(t);sum.en_la_nota_pct=Math.round(100*near.length/v.length);sum.tendencia_cents=c.length?Math.round(c.reduce((a,b)=>a+b,0)/c.length):null}
  if(mode==='ex'){const w=WARM.find(x=>x.id===extra);const iv=w.pat.slice(1).map((p,i)=>p-w.pat[i]);const reps=Math.max(1,Math.min(8,Math.round(segs.length/w.pat.length)));const target=[];for(let r=0;r<reps;r++)target.push(...iv);
   const sung=segs.slice(1).map((s,i)=>s.note-segs[i].note);sum.ejercicio=w.name;sum.patron_pct=Math.round(100*lcs(sung,target)/target.length)}
- if(mode==='range'){const st=segs.filter(s=>s.t1-s.t0>=.3).map(s=>s.note);const lo=st.length?Math.min(...st):Math.round(pct(v.map(p=>p.m),.05)),hi=st.length?Math.max(...st):Math.round(pct(v.map(p=>p.m),.95));sum.rango=nameOf(lo)+'–'+nameOf(hi);sum._lo=lo;sum._hi=hi}
+ if(mode==='range'){const st=segs.filter(s=>s.t1-s.t0>=.3).map(s=>s.note);let lo=Math.min(...st),hi=Math.max(...st);
+  if(!(hi-lo>=7)){lo=Math.round(pct(v.map(p=>p.m),.05));hi=Math.round(pct(v.map(p=>p.m),.95))}   // a slide that rests on one end, or on none
+  if(hi-lo<7)return {ok:false,msg:`Solo escuché ${lo===hi?'la nota '+nameOf(lo):'de '+nameOf(lo)+' a '+nameOf(hi)}, y tu rango quedó como estaba. Cantá desde tu nota más grave cómoda hasta la más aguda, y subí esa grabación.`};
+  sum.rango=nameOf(lo)+'–'+nameOf(hi);sum._lo=lo;sum._hi=hi}
  return {ok:true,sum,segs}}
 
 /* ---------- drawing ---------- */
@@ -379,15 +388,15 @@ const probe=document.createElement('i');probe.style.display='none';document.body
 const colour=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color};
 let lastRes=null,lastTarget=null;
 function drawA(){const cv=$('#cvA');if(!lastRes)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;
- const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const C={grid:colour('--grid'),mute:colour('--mute'),ok:colour('--ok'),coral:colour('--coral'),sea:colour('--sea')};
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const C={grid:colour('--grid'),mute:colour('--mute'),ok:colour('--ok'),coral:colour('--coral'),off:colour('--warn')};
  const v=lastRes.fr.filter(p=>p.m!=null);const lo=Math.floor(Math.min(pct(v.map(p=>p.m),.02),lastTarget??99,R().low))-2,hi=Math.ceil(Math.max(pct(v.map(p=>p.m),.98),lastTarget??0,R().high))+2;
  const pad=34,y=m=>H-(m-lo+.5)/(hi-lo+1)*H,x=t=>pad+(t/lastRes.dur)*(W-pad-8),step=H/(hi-lo+1);
  g.font='12px Inter,sans-serif';g.textBaseline='middle';
  for(let m=lo;m<=hi;m++){if(isBlack(m)){g.fillStyle=C.grid;g.fillRect(0,y(m)-step/2,W,step)}if(!isBlack(m)&&(step>13||m%12===0)){g.fillStyle=C.mute;g.fillText(nameOf(m),4,y(m))}}
  if(lastTarget!=null){g.strokeStyle=C.coral;g.setLineDash([6,6]);g.lineWidth=2;g.beginPath();g.moveTo(pad,y(lastTarget));g.lineTo(W,y(lastTarget));g.stroke();g.setLineDash([])}
- g.lineWidth=3;g.lineCap='round';let prev=null;
+ g.lineCap='round';let prev=null;
  for(const p of lastRes.fr){if(p.m==null){prev=null;continue}const X=x(p.t),Y=y(p.m);
-  if(prev&&Math.abs(p.m-prev.m)<2){const ok=lastTarget!=null?Math.abs(fold(p.m-lastTarget))<=.5:Math.abs(p.m-Math.round(p.m))<=.25;g.strokeStyle=ok?C.ok:C.coral;g.beginPath();g.moveTo(prev.X,prev.Y);g.lineTo(X,Y);g.stroke()}prev={m:p.m,X,Y}}}
+  if(prev&&Math.abs(p.m-prev.m)<2){const ok=lastTarget!=null?Math.abs(fold(p.m-lastTarget))<=.5:Math.abs(p.m-Math.round(p.m))<=.25;g.strokeStyle=ok?C.ok:C.off;g.lineWidth=ok?4:2;g.beginPath();g.moveTo(prev.X,prev.Y);g.lineTo(X,Y);g.stroke()}prev={m:p.m,X,Y}}}
 new ResizeObserver(drawA).observe($('#cvA'));
 new MutationObserver(()=>requestAnimationFrame(drawA)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
@@ -407,41 +416,43 @@ $('#aNote').onchange=()=>tone(+$('#aNote').value,ctx().currentTime+.05,1);
 const drop=$('#drop');['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault()}));
 drop.addEventListener('drop',ev=>{ev.preventDefault();const f=ev.dataTransfer.files[0];if(f)runAnalysis(f)});
 $('#file').onchange=e=>{const f=e.target.files[0];if(f)runAnalysis(f);e.target.value=''};
-let lastSum=null;
-async function runAnalysis(f){
+let lastSum=null,aRun=0;
+async function runAnalysis(f){const id=++aRun;   // the newest file counts
  const mode=$('#aMode').value,extra=mode==='note'?+$('#aNote').value:mode==='ex'?$('#aEx').value:null;
  $('#aRes').textContent='Leyendo el audio…';$('#aSay').textContent='Analizando tu voz…';$('#aAsk').disabled=true;
- try{const res=await analyzeFile(f,p=>{$('#aRes').textContent='Analizando tu voz… '+Math.round(p*100)+'%'});
-  const out=summarize(res,mode,extra);lastRes=res;lastTarget=mode==='note'?extra:null;$('#aEmpty').hidden=true;drawA();
-  if(!out.ok){$('#aSay').textContent=$('#aRes').textContent=out.msg;return}
+ try{const res=await analyzeFile(f,p=>{if(id===aRun)$('#aRes').textContent='Analizando tu voz… '+Math.round(p*100)+'%'});
+  if(id!==aRun)return;const out=summarize(res,mode,extra);
+  if(!out.ok){$('#aSay').textContent=$('#aRes').textContent=out.msg;return askWhy()}
+  lastRes=res;lastTarget=mode==='note'?extra:null;$('#aEmpty').hidden=true;drawA();
   const s=out.sum;lastSum=s;if(mode==='range'){setRange(s._lo,s._hi);delete s._lo;delete s._hi}
   S.analyses.unshift(s);S.analyses=S.analyses.slice(0,12);day().sec+=s.voz_s;day().rec++;save();renderAll();
-  const cells=[['Afinación',s.afinacion_pct+'%'],['Desvío promedio',s.desvio_medio_cents+' ¢'],['Estabilidad',s.estabilidad_cents+' ¢'],['Del',s.nota_grave],['Al',s.nota_aguda],['Voz',s.voz_s+' s']];
+  const num=(n,u)=>n==null?'–':n+u,cells=[['Afinación',num(s.afinacion_pct,'%')],['Desvío promedio',num(s.desvio_medio_cents,' ¢')],['Estabilidad',num(s.estabilidad_cents,' ¢')],['Del',s.nota_grave],['Al',s.nota_aguda],['Voz',s.voz_s+' s']];
   if(s.en_la_nota_pct!=null)cells.unshift(['En '+s.objetivo,s.en_la_nota_pct+'%'],['Tendencia',s.tendencia_cents==null?'–':(s.tendencia_cents>0?'+':'')+s.tendencia_cents+' ¢']);
   if(s.patron_pct!=null)cells.unshift(['Patrón',s.patron_pct+'%']);if(s.rango)cells.unshift(['Tu rango',s.rango]);
   $('#aRes').innerHTML=(res.cut?'<p>Analicé los primeros 3 minutos.</p>':'')+`<div class="stats">${cells.map(c=>`<div><span class="hint">${esc(c[0])}</span><b>${esc(c[1])}</b></div>`).join('')}</div><p class="hint" style="margin-top:10px">Afinación: parte del tiempo en notas sostenidas que cae a menos de 25 cents de una nota. Estabilidad: cuánto tiembla la nota (menos es más firme).</p>`;
-  $('#aSay').textContent=`Listo. Afinación: ${s.afinacion_pct}%. Vas de ${s.nota_grave} a ${s.nota_aguda}.`;
-  $('#cvA').setAttribute('aria-label',`Dibujo de tu voz: ${s.voz_s} segundos, de ${s.nota_grave} a ${s.nota_aguda}. El ${s.afinacion_pct}% está en la nota.`);
+  $('#aSay').textContent=`Listo. ${s.afinacion_pct==null?'No hay notas sostenidas para medir la afinación':'Afinación: '+s.afinacion_pct+'%'}. Vas de ${s.nota_grave} a ${s.nota_aguda}.`;
+  $('#cvA').setAttribute('aria-label',`Dibujo de tu voz: ${s.voz_s} segundos, de ${s.nota_grave} a ${s.nota_aguda}.${s.afinacion_pct==null?'':` El ${s.afinacion_pct}% está en la nota.`}`);
   askWhy();
- }catch(e){$('#aSay').textContent=$('#aRes').textContent='No pude leer ese archivo. Probá con MP3, M4A o WAV.'}}
+ }catch(e){if(id!==aRun)return;$('#aSay').textContent=$('#aRes').textContent='No pude leer ese archivo. Probá con MP3, M4A o WAV.';askWhy()}}
 $('#aAsk').onclick=()=>{location.hash='coach';ask('Acabo de subir una grabación. Dame una devolución concreta sobre ella y un ejercicio para mejorar.')};
 
 /* ---------- warm-ups (play-along) ---------- */
-let wRun=0;
+let wRun=0,lock=null;
+// A person who sings does not touch the phone, so the page asks it to keep the screen on.
+function awake(on){try{if(lock)lock.then(l=>l.release()).catch(()=>{});lock=on&&navigator.wakeLock?navigator.wakeLock.request('screen'):null;if(lock)lock.catch(()=>{})}catch(e){lock=null}}
 const wait=(until,id)=>new Promise(res=>{const f=()=>{if(away())hush();if(id!==wRun)return res(false);clock()>=until?res(true):setTimeout(f,40)};f()});
 function roots(w){const r=R(),top=Math.max(...w.pat),a=r.low+2,b=r.high-1-top;if(b<a)return r.high-top<r.low?[]:[r.high-top];const n=Math.min(6,b-a+1),st=Math.max(1,Math.floor((b-a)/(n-1||1)));return[...Array(n)].map((_,i)=>a+i*st)}
 function renderWarm(){$('#warmList').innerHTML=WARM.map((w,i)=>`<li id="w-${w.id}"><div class="n">${i+1}</div><div><b>${w.name}</b><div class="hint">${w.desc}</div></div><button data-w="${w.id}">Hacer</button></li>`).join('')}
 $('#warmList').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)startWarm([WARM.find(w=>w.id===b.dataset.w)])});
 $('#wAll').onclick=()=>startWarm(WARM);$('#wStop').onclick=()=>{wRun++;stopAll();endWarm('Detenido.')};
-function endWarm(msg){$('#wStop').disabled=true;$('#wAll').disabled=false;$('#breathBox').hidden=true;$('#wStatus').textContent=msg;document.querySelectorAll('#warmList li').forEach(l=>l.classList.remove('playing'))}
+function endWarm(msg){const at=document.activeElement===$('#wStop');awake(false);$('#wStop').disabled=true;$('#wAll').disabled=false;if(at)$('#wAll').focus();$('#breathBox').hidden=true;$('#wStatus').textContent=msg;document.querySelectorAll('#warmList li').forEach(l=>l.classList.remove('playing'))}
 const BIG='Un ejercicio que necesita más notas que las de tu rango no suena.';
-async function startWarm(all){ctx();const id=++wRun,list=all.filter(w=>!w.pat||roots(w).length);stopAll();if(!list.length){$('#wTitle').textContent=all[0].name;return endWarm(BIG)}$('#wStop').disabled=false;$('#wAll').disabled=true;
- for(const w of list){$('#wTitle').textContent=w.name;document.querySelectorAll('#warmList li').forEach(l=>l.classList.toggle('playing',l.id==='w-'+w.id));
+async function startWarm(all){ctx();const id=++wRun,list=all.filter(w=>!w.pat||roots(w).length);stopAll();if(!list.length){$('#wTitle').textContent=all[0].name;return endWarm(BIG)}{const at=document.activeElement===$('#wAll');$('#wStop').disabled=false;$('#wAll').disabled=true;if(at)$('#wStop').focus()}awake(true);
+ for(const w of list){$('#breathBox').hidden=true;$('#wTitle').textContent=w.name;document.querySelectorAll('#warmList li').forEach(l=>l.classList.toggle('playing',l.id==='w-'+w.id));
   let ok=true;
   if(w.kind==='breath'){$('#breathBox').hidden=false;const el=$('#breath');
-   for(let c=0;c<3&&ok;c++)for(const [lab,sec,s0,s1] of [['Inhalá',4,.7,1.15],['Sostené',4,1.15,1.15],['Soltá “sss”',8,1.15,.7]]){const t0=clock();$('#wStatus').textContent=`Vuelta ${c+1} de 3`;
-    while(clock()<t0+sec){if(away())hush();if(id!==wRun)return;const u=(clock()-t0)/sec;el.style.transform=`scale(${s0+(s1-s0)*u})`;el.textContent=lab+' '+Math.ceil(sec-(clock()-t0));await new Promise(r=>setTimeout(r,80))}}
-   $('#breathBox').hidden=true}
+   for(let c=0;c<3&&ok;c++)for(const [lab,sec,s0,s1] of [['Inhalá',4,.7,1.15],['Sostené',4,1.15,1.15],['Soltá “sss”',8,1.15,.7]]){const t0=clock();$('#wStatus').textContent=`Vuelta ${c+1} de 3: ${lab}`;
+    while(clock()<t0+sec){if(away())hush();if(id!==wRun)return;const u=(clock()-t0)/sec;el.style.transform=`scale(${s0+(s1-s0)*u})`;el.textContent=lab+' '+Math.ceil(sec-(clock()-t0));await new Promise(r=>setTimeout(r,80))}}}
   else if(w.kind==='glide'){const r=R();for(let k=0;k<2;k++){const t0=ctx().currentTime+.3;glide(r.low+1,r.high-1,t0,3.4);$('#wStatus').textContent='Escuchá la sirena…';if(!await wait(t0+3.6,id))return;$('#wStatus').textContent='Tu turno: de grave a agudo y volvé';if(!await wait(t0+7.4,id))return}}
   else{const rs=roots(w);for(let k=0;k<rs.length;k++){const t0=ctx().currentTime+.3,len=w.pat.length*w.d;w.pat.forEach((p,i)=>tone(rs[k]+p,t0+i*w.d,w.d*.95));
    $('#wStatus').textContent=`Escuchá: empieza en ${nameOf(rs[k])} (${k+1} de ${rs.length})`;if(!await wait(t0+len+.2,id))return;$('#wStatus').textContent=`Tu turno (${k+1} de ${rs.length})`;if(!await wait(t0+2*len+.6,id))return}}
@@ -456,7 +467,7 @@ $('#qNew').onclick=()=>{const mode=$('#qMode').value,r=R(),base=r.low+Math.floor
  if(mode==='ud'){const d=(1+Math.floor(Math.random()*4))*(Math.random()<.5?-1:1);q={notes:[base+6,base+6+d],ans:d>0?'Sube':'Baja',opts:['Sube','Baja'],ask:'¿La segunda nota sube o baja?'}}
  else if(mode==='iv'){const v=IV[Math.floor(Math.random()*IV.length)];q={notes:[base,base+v[0]],ans:v[1],opts:IV.map(x=>x[1]),ask:'¿Qué intervalo hay entre las dos notas?'}}
  else{const c=60,n=c+[0,2,4,5,7,9,11][Math.floor(Math.random()*7)];q={notes:[c,n],ans:NN[n%12],opts:['Do','Re','Mi','Fa','Sol','La','Si'],ask:'La primera es Do. ¿Cuál es la segunda?'}}
- $('#qAsk').textContent=q.ask;$('#qRep').disabled=false;$('#qOpts').innerHTML=q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('');qPlay()};
+ $('#qAsk').textContent=q.ask;$('#qMsg').textContent='';$('#qRep').disabled=false;$('#qOpts').innerHTML=q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('');qPlay()};
 $('#qRep').onclick=qPlay;
 $('#qOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||!q||q.done)return;q.done=true;const ok=b.dataset.o===q.ans;b.classList.add(ok?'right':'wrong');
  if(!ok)[...$('#qOpts').children].find(x=>x.dataset.o===q.ans)?.classList.add('right');
@@ -482,7 +493,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-ex]'
  const c=e.target.closest('button[data-coach]');if(c){const s=SONGS[+c.dataset.coach];location.hash='coach';ask(`Quiero aprender a cantar "${s.t}" (${s.a}). ¿Cómo la encaro en mi rango, por qué partes empiezo y qué practico esta semana?`)}});
 
 /* ---------- coach ---------- */
-let sampleFn=null,busy=false,abortC=null;
+let sampleFn=null,busy=false,played=false;
 (async()=>{if(!window.claude)return noCoach();try{sampleFn=await claude.use('sample')}catch(e){}if(!sampleFn)return noCoach();askWhy();renderChat()})();
 function noCoach(){document.body.classList.add('nocoach');$('#coachState').textContent='Tu coach necesita una cuenta de Claude, y en esta vista no hay una. El resto de la app funciona igual.';$('#chatSend').disabled=true;askWhy()}
 function askWhy(){$('#aWhy').textContent=document.body.classList.contains('nocoach')?'La devolución de tu coach necesita una cuenta de Claude.':lastSum?'':'Se activa cuando analices una grabación.';$('#aAsk').disabled=!sampleFn||!lastSum}
@@ -495,27 +506,27 @@ function profile(){const r=R();return{rango:S.range?nameOf(r.low)+'–'+nameOf(r
  calentamientos_hechos:Object.keys(S.warmBest),ultimas_grabaciones:S.analyses.slice(0,4),
  gusto_musical:S.taste||'todavía no lo contaste',
  repertorio_sugerido:SONGS.map(s=>s.t+' – '+s.a+' ('+DN[s.d]+')'),ejercicios:WARM.map(w=>w.name)}}
-function renderCtx(){const p=profile();$('#ctxBox').innerHTML=`<p>Rango: <b>${esc(p.rango)}</b><br>Racha: ${days(p.racha_dias)} · ${p.minutos_cantados} min cantados<br>Grabaciones analizadas: ${S.analyses.length}${S.analyses[0]?' (última: '+esc(S.analyses[0].afinacion_pct)+'% de afinación)':''}</p><p>Gusto musical: ${esc(p.gusto_musical)}.</p>`}
+function renderCtx(){const p=profile();$('#ctxBox').innerHTML=`<p>Rango: <b>${esc(p.rango)}</b><br>Racha: ${days(p.racha_dias)} · ${p.minutos_cantados} min cantados<br>Grabaciones analizadas: ${S.analyses.length}${S.analyses[0]?.afinacion_pct!=null?' (última: '+esc(S.analyses[0].afinacion_pct)+'% de afinación)':''}</p><p>Gusto musical: ${esc(p.gusto_musical)}.</p>`}
 function renderChat(){const c=$('#chat');c.innerHTML='';if(!S.chat.length)addMsg('assistant','¡Hola! Soy tu coach de canto. Puedo armarte la rutina, explicarte una técnica, tocarte notas para que las cantes y comentar tus grabaciones. ¿Por dónde empezamos?');
  S.chat.forEach(m=>addMsg(m.role,m.content))}
 function addMsg(role,text){const d=document.createElement('div');d.className='msg '+(role==='user'?'u':role==='sys'?'sys':'a');d.textContent=text;$('#chat').appendChild(d);$('#chat').scrollTop=1e9;return d}
 const tools=[
  {name:'tocar_notas',description:'Toca notas por el parlante de la persona para que las escuche y las cante. Usa nombres en español con octava (Do4, Re#3, Sib3) o en inglés (C4). Duración en segundos por nota (0.15 a 3). Usa "silencio" como nota para una pausa.',
   inputSchema:{type:'object',properties:{notas:{type:'array',items:{type:'object',properties:{nota:{type:'string'},duracion:{type:'number'}},required:['nota']}}},required:['notas']},
-  execute(inp){const raw=(inp.notas||[]).slice(0,48),bad=[],list=[];raw.forEach(n=>{const sil=/silencio/i.test(n.nota||''),m=sil?null:parseNote(n.nota);if(!sil&&m==null)bad.push(n.nota);else list.push({m,d:n.duracion||.5})});
+  execute(inp){played=true;const raw=(inp.notas||[]).slice(0,48),bad=[],list=[];raw.forEach(n=>{const sil=/silencio/i.test(n.nota||''),m=sil?null:parseNote(n.nota);if(!sil&&m==null)bad.push(n.nota);else list.push({m,d:n.duracion||.5})});
    const secs=playSeq(list);addMsg('sys','♪ Tu coach tocó '+list.filter(n=>n.m!=null).length+' notas');return{reproducido:true,segundos:Math.round(secs*10)/10,no_entendidas:bad}}},
  {name:'fijar_rango',description:'Guarda el rango cómodo de la persona cuando ella lo confirma. Notas con octava, por ejemplo La2 y Mi4.',
   inputSchema:{type:'object',properties:{grave:{type:'string'},agudo:{type:'string'}},required:['grave','agudo']},
   execute(inp){const a=parseNote(inp.grave),b=parseNote(inp.agudo);if(a==null||b==null)throw new Error('Nota no reconocida');setRange(a,b);addMsg('sys','Rango guardado: '+nameOf(R().low)+'–'+nameOf(R().high));return{rango:nameOf(R().low)+'–'+nameOf(R().high)}}}];
 async function ask(text){
- if(!sampleFn||busy)return;ctx();busy=true;$('#chatSend').disabled=true;
+ if(!sampleFn)return;if(busy){if(!$('#chatIn').value)$('#chatIn').value=text;return}ctx();busy=true;played=false;$('#chatSend').disabled=true;
  S.chat.push({role:'user',content:text});addMsg('user',text);const out=addMsg('assistant','…');
  const sys=`Sos coach de canto en Coreuta, una app para aprender a cantar de forma amateur, también en un coro. Hablás en español de Argentina, con vos y sin suponer el género de la persona, en tono cálido, concreto y alentador. Respuestas breves (máximo unas 130 palabras) salvo que pida más; usá listas cortas si ayudan. No inventes datos: solo conocés lo que está en el PERFIL. La persona no puede usar el micrófono en vivo acá: para que la escuches tiene que grabarse y subir el audio en la pestaña "Analizar grabación"; vos ves solo los números del análisis (afinacion_pct = % del tiempo a menos de 25 cents de una nota; desvio_medio_cents; estabilidad_cents = temblor, menor es mejor; patron_pct = parecido al patrón del ejercicio). Podés usar la herramienta tocar_notas para tocarle notas, escalas o frases dentro de su rango; tocalas cuando sirva y decile qué cantar. Usá fijar_rango solo si la persona confirma su rango. No escribas letras de canciones completas. Si menciona dolor, ronquera que dura días o pérdida de voz, recomendá descanso vocal y una consulta de fonoaudiología. Las pestañas de la app son: Hoy, Coach, Analizar grabación, Calentamiento, Oído, Repertorio, Progreso.\n\nPERFIL:\n${JSON.stringify(profile())}`;
- const hist=S.chat.slice(-14).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!=='user')hist.shift();
+ const hist=S.chat.slice(-14).filter(m=>m.content).map(m=>({role:m.role,content:m.content}));while(hist.length&&hist[0].role!=='user')hist.shift();
  hist[0]={role:'user',content:sys+'\n\nMENSAJE DE LA PERSONA:\n'+hist[0].content};
- abortC=new AbortController();
- try{const r=await sampleFn(hist,{tools,signal:abortC.signal,cache:false,onText:({text})=>{out.textContent=text;$('#chat').scrollTop=1e9}});
-  out.textContent=r.text||out.textContent;S.chat.push({role:'assistant',content:r.text||''});S.chat=S.chat.slice(-30);save()}
+ try{const r=await sampleFn(hist,{tools,cache:false,onText:({text})=>{out.textContent=text;$('#chat').scrollTop=1e9}});
+  const said=r.text||(played?'♪':'');if(!said)throw 0;   // Claude refuses a chat with an empty message in it
+  out.textContent=said;S.chat.push({role:'assistant',content:said});S.chat=S.chat.slice(-30);save()}
  catch(e){S.chat.pop();if(!$('#chatIn').value)$('#chatIn').value=text;out.textContent=e&&e.code==='rate_limited'?'Estoy recibiendo muchas preguntas, probá de nuevo en un minuto.':e&&e.code==='not_granted'?'Falta tu permiso para usar a Claude en esta página.':'No pude responder ahora. Probá otra vez.';if(e&&e.code==='not_granted')noCoach()}
  busy=false;if(sampleFn)$('#chatSend').disabled=false}
 
@@ -523,7 +534,7 @@ async function ask(text){
 const PRESETS=[['Bajo',40,62],['Barítono',43,65],['Tenor',48,69],['Contralto',53,74],['Mezzosoprano',57,77],['Soprano',60,81]];
 $('#rPreset').innerHTML+=PRESETS.map((p,i)=>`<option value="${i}">${p[0]} (${nameOf(p[1])}–${nameOf(p[2])})</option>`).join('');
 $('#rPreset').onchange=e=>{const p=PRESETS[+e.target.value];if(p)setRange(p[1],p[2])};
-function setRange(lo,hi){S.range={low:Math.round(Math.min(lo,hi)),high:Math.round(Math.max(lo,hi))};if(S.range.high-S.range.low<7)S.range.high=S.range.low+7;save();renderAll()}
+function setRange(lo,hi){S.range={low:Math.round(Math.min(lo,hi)),high:Math.round(Math.max(lo,hi))};if(S.range.high-S.range.low<7)S.range.low=S.range.high-7;save();renderAll()}
 function renderPiano(){const r=R(),a=r.low-5,b=r.high+5;let x=0,h='';
  for(let m=a;m<=b;m++){if(isBlack(m))continue;h+=`<button class="k w${m>=r.low&&m<=r.high?' in':''}" data-m="${m}" style="left:${x}px" aria-label="${nameOf(m)}">${m%12===0||m===a?nameOf(m):''}</button>`;
   if(isBlack(m+1)&&m+1<=b)h+=`<button class="k b" data-m="${m+1}" style="left:${x+27}px" aria-label="${nameOf(m+1)}"></button>`;x+=40}
@@ -535,16 +546,16 @@ function streak(){let n=0;for(let i=0;i<400;i++){if(active(S.log[dk(i)]))n++;els
 const totalMin=()=>Math.round(Object.values(S.log).reduce((a,d)=>a+(d.sec||0),0)/60);
 function renderHoy(){const d=S.log[dk(0)]||{};
  const plan=[['Medí tu rango',S.range?`Listo: ${nameOf(S.range.low)}–${nameOf(S.range.high)}`:'Grabate deslizando de grave a agudo y subilo como prueba de rango. O elegí tu tipo de voz en Progreso.','#grabacion',!!S.range],
-  ['Calentamiento','Respiración, boca cerrada, sirena y escalas para cantar encima. Unos 6 minutos.','#calentamiento',d.warm>0],
+  ['Calentamiento','Respiración, boca cerrada, sirena y escalas para cantar encima. Unos 4 minutos.','#calentamiento',d.warm>0],
   ['Entrená el oído','Cinco preguntas de intervalos o de sube y baja.','#oido',(d.ear||0)>=5],
   ['Grabá tu canción del día','Escuchala, cantala encima y subí la grabación.','#grabacion',(d.rec||0)>0],
   ['Hablá con tu coach','Pedile una devolución o la rutina de mañana.','#coach',false]];
  $('#plan').innerHTML=plan.map((p,i)=>`<li class="${p[3]?'done':''}"><div class="n">${p[3]?'✓':['I','II','III','IV','V'][i]}</div><div><span class="act">${['Obertura','Primer acto','Intermezzo','Aria','Bis'][i]}</span><b>${p[0]}</b><div class="hint">${esc(p[1])}</div></div><a href="${p[2]}" class="go">Ir<span class="sr">: ${p[0]}</span></a></li>`).join('');
- const lv=totalMin()<30?1:totalMin()<150?2:3;const pool=SONGS.map((s,i)=>[s,i]).filter(x=>x[0].d<=lv);const p=pool[Math.floor(Date.now()/864e5)%pool.length];
+ const lv=totalMin()<30?1:totalMin()<150?2:3;const pool=SONGS.map((s,i)=>[s,i]).filter(x=>x[0].d<=lv);const p=pool[Date.parse(dk(0))/864e5%pool.length];
  $('#songOfDay').innerHTML='<div class="hint">Tu aria del día</div>'+songCard(p[0],p[1],false)}
 const said=k=>{const d=S.log[k]||{};return `${+k.slice(8)}/${+k.slice(5,7)}: ${Math.round((d.sec||0)/60)} min de voz, ${d.warm||0} de calentamiento, ${d.ear||0} de oído`};
 function renderProgress(){$('#pLede').textContent=Object.values(S.log).some(active)?'Cada día cuenta, aunque sea corto.':'Hoy está en blanco. Un calentamiento ya suma tu primer día.';const s=streak();$('#pStreak').textContent=days(s);$('#pTotal').textContent=totalMin()+' min';$('#pEar').textContent=S.earBest;
- const t=S.analyses.map(a=>a.afinacion_pct);$('#pTune').textContent=t.length?Math.max(...t)+'%':'–';
+ const t=S.analyses.map(a=>a.afinacion_pct).filter(n=>n!=null);$('#pTune').textContent=t.length?Math.max(...t)+'%':'–';
  const last=[...Array(14)].map((_,i)=>dk(13-i)),val=last.map(k=>{const d=S.log[k]||{};return (d.sec||0)/60+(d.warm||0)*5+(d.ear||0)*.3}),mx=Math.max(5,...val);
  $('#pBars').innerHTML=last.map((k,i)=>`<div style="height:${Math.max(2,val[i]/mx*100)}%" role="img" aria-label="${said(k)}" title="${said(k)}"><span aria-hidden="true">${+k.slice(8)}</span></div>`).join('')}
 function renderAll(){$('#chipRange').textContent=S.range?`Rango: ${nameOf(S.range.low)}–${nameOf(S.range.high)}`:'Rango: sin medir';const s=streak();$('#chipStreak').textContent='Racha: '+days(s);
@@ -565,7 +576,7 @@ function route(e){const h=location.hash.slice(1),v=views.includes(h)?h:'hoy';vie
 // Nobody hears a warm-up from a page that is closed or behind another one.
 addEventListener('pagehide',hush);document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 const away=()=>!document.documentElement.getClientRects().length||!innerWidth;   // the portfolio shows another project
-function hush(){if(!$('#wStop').disabled)$('#wStop').click();else stopAll()}
+function hush(){stopAll();if($('#wStop').disabled)return;wRun++;endWarm('Se detuvo porque la página dejó de estar a la vista. Podés empezar de nuevo.')}
 addEventListener('hashchange',route);
 renderWarm();renderSongs();renderAll();renderChat();route();
 }

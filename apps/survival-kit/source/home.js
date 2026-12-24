@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const st={get(k,d){try{const v=localStorage.getItem('prepCba_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('prepCba_'+k,JSON.stringify(v))}catch(e){}}};
+const st=window.prepStore;
 const IC={
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  cloud:'<path d="M7 16h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 16z"/><path d="M12 13l-2 4h3l-2 4"/>',
@@ -23,7 +23,7 @@ const GV=G.filter(g=>!g.aux);
 const ORD=G.flatMap(g=>g.secs);
 const grpOf=id=>G.find(g=>g.secs.includes(id));
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
-document.body.classList.add('app');
+document.body.classList.add('app');const sos=$('#sos');
 
 /* mover contenido de la portada vieja dentro de La mirada (no se pierde nada) */
 const col=$('#colapso .wrap'),h2=col&&col.querySelector('h2'),oldP=$('header.top .wrap p'),nums=$('header.top .nums');
@@ -33,7 +33,7 @@ if(h2){const rs=col.querySelector('.resumen'),ip=[...col.querySelectorAll(':scop
   if(oldP){oldP.classList.remove('callout');d.appendChild(oldP)}if(ip)d.appendChild(ip);(nums||rs).after(d)}}
 
 /* semillas y menú */
-let vis=st.get('vis',[]);
+let vis=st.get('vis',[]);st.on('vis',()=>{vis=st.get('vis',vis);paintSeen()});
 $('#seeds').innerHTML=GV.map((g,i)=>'<li><a class="seed" href="#'+g.secs[0]+'" data-g="'+i+'"><span class="n">'+String(i+1).padStart(2,'0')+'</span><b>'+g.t+'</b><small>'+g.s+'</small></a></li>').join('');
 $('#menuL').innerHTML='<a href="#inicio">Inicio</a>'+G.map(g=>'<h3>'+g.t+'</h3>'+g.secs.map(s=>'<a href="#'+s+'">'+N[s]+'</a>').join('')).join('')+'<h3>Sobre</h3><a href="#calma" data-calma>¿Necesitás una pausa?</a><a href="#atajos" data-atajos>Atajos de teclado</a><a href="#sobre" data-about>Sobre esta guía y contacto</a>';
 function paintSeen(){document.querySelectorAll('.seed').forEach(a=>{const g=GV[a.dataset.g];a.classList.toggle('seen',g.secs.some(s=>vis.includes(s)))});
@@ -182,7 +182,7 @@ function srchRun(){const raw=$('#srchQ').value.trim(),q=norm(raw),box=$('#srchR'
  box.innerHTML=h;box.scrollTop=0}
 function srchOpen(){const m=$('#srch');if(!m.hidden)return;closeMenu();srchRet=document.activeElement;srchY=scrollY;m.hidden=false;document.documentElement.classList.add('srchOn');$('#srchB').setAttribute('aria-expanded','true');try{history.pushState({srch:1},'')}catch(e){}const q=$('#srchQ');q.focus({preventScroll:true});q.select();if(q.value.trim().length>=3)srchRun()}
 function srchHide(){const m=$('#srch');if(m.hidden)return false;m.hidden=true;document.documentElement.classList.remove('srchOn');$('#srchB').setAttribute('aria-expanded','false');return true}
-function srchClose(fromPop){if(!srchHide())return;const y=srchY,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);if(!fromPop){try{if(history.state&&history.state.srch)history.back()}catch(e){}}(srchRet&&srchRet.focus?srchRet:$('#srchB')).focus({preventScroll:true})}
+function srchClose(fromPop){if(!srchHide())return;const y=srchY,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);if(!fromPop){try{if(history.state&&history.state.srch)window.prepBack()}catch(e){}}(srchRet&&srchRet.focus?srchRet:$('#srchB')).focus({preventScroll:true})}
 function srchFoc(el){if(!el)return;if(el.tagName!=='SUMMARY')el.tabIndex=-1;el.focus({preventScroll:true})}
 function srchGo(i){const it=srchHits[i];if(!it)return;srchHide();
  const nav=hash=>{try{history.replaceState(null,'',hash)}catch(e){location.hash=hash;return}route()};
@@ -217,11 +217,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('.shCopy');if(!b)
  let kb=false;addEventListener('keydown',()=>{kb=true},true);addEventListener('pointerdown',()=>{kb=false},true);
  addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(!(h in N)&&h!=='inicio'&&!/^cap-/.test(h))return;
   setTimeout(()=>{const t=(h==='inicio'||!h)?document.getElementById('htitle'):document.querySelector('main>section:not([hidden]) h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}},30)});
- /* pestañas: flechas, Inicio y Fin */
- document.addEventListener('keydown',e=>{const tab=e.target.closest&&e.target.closest('[role=tab]');if(!tab)return;const list=tab.closest('[role=tablist]');if(!list)return;
-  const ts=[...list.querySelectorAll('[role=tab]')];let i=ts.indexOf(tab),j=null;
-  if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%ts.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+ts.length)%ts.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=ts.length-1;
-  if(j===null)return;e.preventDefault();e.stopPropagation();ts[j].click();setTimeout(()=>{const n=[...list.querySelectorAll('[role=tab]')][j];n&&n.focus()},0)},true);
  /* atajos globales */
  const typing=el=>el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
  document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||typing(e.target)||!sos.hidden)return;{const lm=document.getElementById('libM');if(lm&&!lm.hidden)return}{const sm=document.getElementById('srch');if(sm&&!sm.hidden)return}
@@ -262,15 +257,8 @@ $('#treeB').addEventListener('click',()=>$('#menu').hidden?openMenu():closeMenu(
 $('#menuX').addEventListener('click',()=>{closeMenu();$('#treeB').focus()});$('#menuScrim').addEventListener('click',closeMenu);
 $('#menuL').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 
-/* emergencia como capa */
-const sos=$('#sos');let sosRet=null,sosOff=[];sos.setAttribute('role','dialog');sos.setAttribute('aria-modal','true');sos.setAttribute('aria-label','Emergencia');
-const x=document.createElement('button');x.id='sosX';x.textContent='Cerrar';sos.querySelector('.wrap').prepend(x);
-/* se abre desde el inicio, el menú y una ficha abierta; al cerrar, el foco vuelve adonde estaba */
-function sosOpen(from){if(!sos.hidden)return;const inMenu=$('#menu').contains(from);closeMenu();sosRet=inMenu?$('#treeB'):from;sosDraw();sos.hidden=false;sos.scrollTop=0;document.documentElement.classList.add('sosOn');
- sosOff=[...document.body.children].filter(e=>e!==sos&&!e.inert);sosOff.forEach(e=>{e.inert=true});$('#sosR').focus({preventScroll:true})}
-function sosClose(){if(sos.hidden)return;sos.hidden=true;document.documentElement.classList.remove('sosOn');sosOff.forEach(e=>{e.inert=false});(sosRet||$('#treeB')).focus({preventScroll:true})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sos]');if(b)sosOpen(b)});x.addEventListener('click',sosClose);addEventListener('popstate',sosClose);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!sos.hidden){sosClose()}else if(!$('#menu').hidden){closeMenu();$('#treeB').focus()}});
+/* emergencia: emergency.js */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sos.hidden&&!$('#menu').hidden){closeMenu();$('#treeB').focus()}});
 
 /* recorrido: qué rincones se visitaron y cuáles faltan */
 function progClose(){const P=$('#progP'),B=$('#progI');if(P&&!P.hidden){P.hidden=true;B.setAttribute('aria-expanded','false')}}
