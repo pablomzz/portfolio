@@ -2,6 +2,16 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261224: thirty visitors, and what a page at rest does not show
+
+- **Learned:** the test had its own claude.ai, and it was kinder than the real one. It gave the frames of the projects nothing, so nobody saw that the real one gives each frame a `window.claude` that cannot be defined again. Claude was off in all ten projects, and 941 of 941 questions held.
+- **Learned:** axe reads a page as it opens. The first aid steps were white on near-white behind one press. With the panel open, axe still found nothing, because it skips a text below the fold of a panel that scrolls. A test for a safety text now computes the contrast by itself.
+- **Learned:** the repair of the night before made the panel wrong. It used a class name that already had a look.
+- **Learned:** a page compared a saved text with its English words. In Spanish the kit took its own sample profile for a real one, and hid the first steps.
+- **Learned:** one of the thirty reports was wrong. The levels of the academy did nothing because Claude was off, and they are not locked.
+- **Rule or check changed:** the made-up claude.ai in `apps/portfolio/smoke.js` locks `window.claude` in each frame. `apps/quality-smoke.js` has eight more questions. Plan: `docs/plan/261224-thirty-perspectives.md`. Incident: `docs/incidents/261224-first-aid-white-on-white.md`.
+- **Open:** a real phone, a real screen reader and Safari; closed: the review says so.
+
 ## 261223: round 6, what a strict outside reader found
 
 - **Learned:** the sentence that opened the story was wrong. "Writing the code took 3 minutes" measured the time from the first commit to the pull request, and an agent commits after it writes. Five rounds and three reviews did not see it. The reader who saw it knew nothing of the work, and asked what the number measures.
