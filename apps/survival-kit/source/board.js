@@ -1,7 +1,7 @@
 
 {
 const $=s=>document.querySelector(s);
-const st={get(k,d){try{const v=localStorage.getItem('prepCba_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('prepCba_'+k,JSON.stringify(v))}catch(e){}}};
+const st=window.prepStore;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- Tu primer paso ---- */
 const PP={
@@ -27,8 +27,9 @@ function ppDraw(save){const a=ppRead();if(save)st.set('pp',a);const out=$('#ppOu
  const ks=['base1','plan','zona',a.z,a.v,...a.q,'eco','vereda','basico'];const done=st.get('ppDone',{});
  out.innerHTML='<h3>Tu camino, paso a paso</h3><ol class="ppl">'+ks.map((k,i)=>{const s=PP[k];return '<li class="glass"><label class="chk"><input type="checkbox" data-k="'+k+'"'+(done[k]?' checked':'')+'><span><small>Paso '+(i+1)+'</small><b>'+s[0]+'</b>'+s[1]+'</span></label><a href="'+s[2]+'">'+s[3]+' →</a></li>'}).join('')+'</ol>';
  if(save){const zb=document.querySelector('#zona button[data-z="'+a.z+'"]');if(zb)zb.click()}}
-const pa=st.get('pp',null);if(pa){const f=$('#ppF');if(pa.z){const r=f.querySelector('[name=ppZ][value='+pa.z+']');if(r)r.checked=true}if(pa.v){const r=f.querySelector('[name=ppV][value='+pa.v+']');if(r)r.checked=true}(pa.q||[]).forEach(v=>{const c=f.querySelector('[name=ppQ][value='+v+']');if(c)c.checked=true})}
-ppDraw(false);$('#ppF').addEventListener('change',()=>ppDraw(true));
+function ppPut(){const pa=st.get('pp',null,{});if(!pa)return;const on=[pa.z,pa.v].concat(pa.q||[]);$('#ppF').querySelectorAll('input').forEach(i=>{i.checked=on.includes(i.value)})}
+ppPut();st.on('pp',()=>{ppPut();ppDraw(false)});
+ppDraw(false);st.on('ppDone',()=>ppDraw(false));$('#ppF').addEventListener('change',()=>ppDraw(true));
 $('#ppOut').addEventListener('change',e=>{const c=e.target.closest('input[data-k]');if(!c)return;const d=st.get('ppDone',{});d[c.dataset.k]=c.checked;st.set('ppDone',d)});
 /* ---- Sumarse ---- */
 const SU=[
@@ -47,7 +48,7 @@ suDraw();$('#sumT').addEventListener('click',e=>{const b=e.target.closest('butto
 /* ---- Herramientas del lector: guardar, practicada, tamaño, imprimir ---- */
 const R=$('#libR');let fs=st.get('rfs',17);R.style.setProperty('--rfs',fs+'px');
 function key(n,id){return n+':'+id}
-function decorate(){const n=st.get('libC',null);if(!n||!R.querySelector('.rhead'))return;
+function decorate(){const n=st.get('libC',null,'');if(!n||!R.querySelector('.rhead'))return;
  if(!R.querySelector('.rtools')){const t=document.createElement('div');t.className='rtools';t.innerHTML='<button data-a="m" aria-label="A−: letra más chica">A−</button><button data-a="p" aria-label="A+: letra más grande">A+</button><button data-a="i">Imprimir capítulo</button>';R.querySelector('.rhead>div').prepend(t)}
  const fav=st.get('fav',{}),pr=st.get('prac',{});
  R.querySelectorAll('h3.fi').forEach(h=>{if(h.nextElementSibling&&h.nextElementSibling.classList.contains('fact'))return;const id=h.parentElement.id,k=key(n,id);const d=document.createElement('div');d.className='fact';
@@ -55,7 +56,7 @@ function decorate(){const n=st.get('libC',null);if(!n||!R.querySelector('.rhead'
 new MutationObserver(()=>decorate()).observe(R,{childList:true});decorate();
 R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a==='m'||b.dataset.a==='p'){fs=Math.max(15,Math.min(23,fs+(b.dataset.a==='p'?1:-1)));st.set('rfs',fs);R.style.setProperty('--rfs',fs+'px');return}
- if(b.dataset.a==='i'){document.body.classList.add('printLib');R.querySelectorAll('.sec').forEach(s=>s.hidden=false);try{print()}catch(err){}setTimeout(()=>document.body.classList.remove('printLib'),800);return}
+ if(b.dataset.a==='i'){R.querySelectorAll('.sec').forEach(s=>s.hidden=false);try{print()}catch(err){}return}
  if(b.dataset.f){const f=st.get('fav',{}),k=b.dataset.f;if(f[k])delete f[k];else f[k]=plain(b.parentElement.previousElementSibling.textContent);st.set('fav',f);b.setAttribute('aria-pressed',String(!!f[k]));b.textContent=f[k]?'★ Guardada':'☆ Guardar';mine();return}
  if(b.dataset.p){const p=st.get('prac',{}),k=b.dataset.p;if(p[k])delete p[k];else p[k]=1;st.set('prac',p);b.setAttribute('aria-pressed',String(!!p[k]));b.textContent=p[k]?'✓ La practiqué':'○ La practiqué'}});
 const M=document.createElement('div');M.id='libMine';$('#libG').before(M);

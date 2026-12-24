@@ -139,7 +139,8 @@ html.sosOn,html.sosOn body{overflow:hidden}
 .sosP .tabs button{color:#fff;background:transparent;border-color:#5d7a69}
 .sosP .tabs button[aria-selected=true]{background:#f2b705;border-color:#f2b705;color:#12291d}
 .sosL{font-size:19px;padding-left:1.4em;max-width:60ch}
-.sosL li{margin:.5em 0}
+.sosL li{margin:.5em 0}.sosL b~b{display:block;margin-top:.4em}
+.sosL.alt{list-style:none;padding-left:0}.sosL.alt li{margin:1em 0}.sosL a{color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .libbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:14px 0}
 .libbar .tabs{margin:0}
@@ -239,7 +240,6 @@ details.soft[open]>*:not(summary){animation:fadeUp .6s ease both}
 details.mine{background:var(--card);border-color:transparent}
 details.mine .chips button{min-height:36px;font-size:14px;font-weight:600}
 .about{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
-@media print{body.printLib *{visibility:hidden}body.printLib #libR,body.printLib #libR *{visibility:visible}body.printLib #libR{position:absolute;left:0;top:0;border:0}body.printLib .fact,body.printLib .rtools,body.printLib .toc{display:none}}
 /* ===== Modo app: paisaje calmo y semillas (v12) ===== */
 .home[hidden],.vhead[hidden],main[hidden]{display:none!important}
 body.app header.top,body.app nav.scroll{display:none}
@@ -318,10 +318,10 @@ body.onhome .abar .brand{visibility:hidden}
 .drawer a[aria-current=page]{color:var(--or)}
 .drawer .dhead{display:flex;justify-content:space-between;align-items:center}
 /* emergency overlay */
-body.app #sos{position:fixed;inset:0;z-index:70;overflow:auto;padding-top:28px}
-body.app #sos[hidden]{display:none}
+#sos{position:fixed;inset:0;z-index:70;overflow:auto;padding-top:28px}
+#sos[hidden]{display:none}
 #sosX{position:absolute;top:0;right:0;color:#fff;background:transparent;border-color:#5d7a69}
-body.app #sos .wrap{position:relative}
+#sos .wrap{position:relative}
 @media(max-width:480px){.abar{gap:6px;padding:8px 10px}.abar button,.abar a{padding:8px 12px}.abar .brand{font-size:0;gap:0;width:44px;justify-content:center}.abar .brand i{width:12px;height:12px}}
 input[type=search]{font:inherit;font-size:16px;width:100%;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:48px}
 @media(prefers-reduced-motion:reduce){.seed{animation:none}.htitle{animation:none}}
@@ -1011,4 +1011,11 @@ body.app .vhead{padding-top:124px}
 @media(max-width:480px){.libMbar .sosGo{padding:6px 13px}.libMbar .sosGo svg{display:none}}
 @media(max-width:700px){.hfoot .progw{height:auto;min-height:20px}.hrow{padding-bottom:18px}}
 @media(max-width:350px){.hrow .sosGo{font-size:14px;padding:8px 14px}}
-
+/* Papel: siempre claro. Con un capítulo abierto sale el capítulo entero y nada más (la ventana en pantalla tiene un alto fijo y lo cortaba). Desde el inicio, o con la emergencia abierta, salen los teléfonos y los pasos. */
+@media print{:root{color-scheme:light!important}
+html.libMon:not(.sosOn) body>:not(.libM),html.sosOn body>:not(#sos),.libMscrim,.libMbar,.reader .toc{display:none!important}
+html.libMon,html.libMon body,html.sosOn,html.sosOn body{overflow:visible}
+.libM:not([hidden]),.libMpanel,.libMbody{display:block;position:static;width:auto;height:auto;overflow:visible;border:0;box-shadow:none;animation:none}
+body.onhome #sos,html.sosOn #sos{display:block;position:static;overflow:visible;padding:0;background:#fff;color:#000}
+#sos .sosT a,#sos .sosL a{color:#000}#sosTabs button[aria-selected=true]{display:block;padding:0;border:0;color:#000;background:none;font-weight:700}
+.sosL li{break-inside:avoid}}
