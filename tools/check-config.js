@@ -8,7 +8,8 @@
 //     and "## Mistakes Claude made twice"; and at most 60 lines, one page (the same count as tools/measures.js);
 //   - REVIEW.md keeps its "## Blocking" section, has a "## Passes" section and the tally rule
 //     (`Findings: important=<n> nit=<n> ...`), and a line `Last tuned: <yymmdd>` that is not in the
-//     future and not more than 35 days before today (S-05.2: REVIEW.md is tuned each month);
+//     future. How old it is does not count here: a check must not turn red by itself for a stranger
+//     who opens a pull request. tools/signals.js tells the owner when a reading is due (S-05.2);
 //   - each skill under .claude/skills/ has a name that matches its folder, and a description;
 //   - each subagent under .claude/agents/ has frontmatter, a name that matches its file name,
 //     a description, and a tools list; the release agent has no Edit or Write tool (S-05.6);
@@ -21,7 +22,6 @@ const { frontMatter, field, readText } = require("./lib");
 
 const root = process.env.CONFIG_ROOT || path.join(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-const maxTuningDays = 35;
 const maxClaudeLines = 60;
 const problems = [];
 
@@ -100,7 +100,6 @@ function checkReview() {
   const days = Math.round((today - date) / 86400000);
   if (new Date(date).getUTCMonth() !== tuned[1] - 1) problems.push("REVIEW.md: Last tuned is not a real date");
   else if (days < 0) problems.push("REVIEW.md: Last tuned is in the future");
-  else if (days > maxTuningDays) problems.push(`REVIEW.md was last tuned ${days} days ago; tune it and update "Last tuned" (at most ${maxTuningDays} days)`);
 }
 
 function checkSkills() {

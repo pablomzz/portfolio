@@ -79,7 +79,7 @@ Here `nit` counts every nit found, and `nits shown` counts the nits listed, at m
 
 ## Tuning
 
-Once a month, rank the findings from the last month's reviews. Move a finding that was raised twice into `CLAUDE.md` or a check, drop a rule that found nothing, and keep the nit cap at five. Then update the date below. `check:config` fails when it is more than 35 days old. Set `CONFIG_TODAY` in `tools/check-evals.js` and `tools/test-tools.js` to the same date.
+Once a month, rank the findings from the last month's reviews. Move a finding that was raised twice into `CLAUDE.md` or a check, drop a rule that found nothing, and keep the nit cap at five. Then update the date below, and set `CONFIG_TODAY` in `tools/check-evals.js` and `tools/test-tools.js` to the same date. `npm run signals` tells the owner when a reading is due. No check turns red because of it.
 
 Tuning 261221: 22 of the 35 pull requests since 261025 asked for a review with `@claude review`. None got an answer, so no review posted a tally line. With no findings to rank, no rule moved to `CLAUDE.md` or a check, and no rule was dropped. The nit cap stays at five.
 
