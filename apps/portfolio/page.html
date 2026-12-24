@@ -8,7 +8,7 @@
 <meta name="description" content="Projects by Pablo Mazzeo. Choose one, and open it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--soft:light-dark(#44546f,#a9abaf);--line:light-dark(#dfe1e6,#3d3f43);
@@ -123,7 +123,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
  <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a></footer>
 </div>
 <div class="stage light" id="stage" style="--own:{{colour}}">
- <a id="look" href="#{{first}}" tabindex="-1" aria-hidden="true"><img id="shot" src="{{picture}}" alt="" width="1440" height="900"></a>
+ <a id="look" href="#{{first}}" tabindex="-1" aria-hidden="true"><img id="shot" alt="" width="1440" height="900" loading="lazy"></a>
 </div>
 </main>
 <div id="app" hidden>
@@ -181,6 +181,7 @@ function turn(item,f){
 /* ---- the list ---- */
 // The list starts closed, so all projects show at once. On a phone the picture sits inside the chosen project. On a wide screen it fills the right side.
 const place=()=>{stage.hidden=narrow.matches&&!now;const home=narrow.matches&&now?$('.more',now):$('main');if(stage.parentElement!==home){if(narrow.matches)home.prepend(stage);else home.append(stage)}};
+// Only the picture that shows is loaded, in one language: none under a closed list on a phone, and none under an open project.
 function picture(item){shot.src=`pictures/${item.id}.${lang}.jpg`}
 function show(item){
  if(item===now)return;
@@ -202,7 +203,9 @@ function start(item){
  const real=()=>{try{return Boolean(f.contentDocument.querySelector('script[data-project]'))}catch(e){return false}};
  const done=()=>{try{return f.contentDocument.readyState==='complete'&&f.contentWindow.location.href!=='about:blank'}catch(e){return true}};   // not one that a change of language just stopped
  const come=()=>{if(!real())return false;f.classList.remove('coming');if(open===item)$('#note').replaceChildren();return true};
- f.className='coming';f.addEventListener('load',()=>{if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
+ // The button to go back of the browser can bring a page from before a change of language. It turns too, and one behind waits for its turn in enter().
+ const tongue=()=>{try{const at=f.contentWindow.location.pathname.split(`projects/${item.id}/`)[1];if(at!==undefined)f.dataset.lang=/^(es|en)\//.test(at)?at.slice(0,2):item.dataset.language}catch(e){}};
+ f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang)turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
  running.set(item.id,f);frames.append(f);
  return f;
 }

@@ -62,7 +62,6 @@ function page(projects) {
     shapes: studio.shapes(),
     items: projects.map(item).join("\n"),
     first: projects[0].id,
-    picture: picture(projects[0].id),
     colour: projects[0].colour,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
