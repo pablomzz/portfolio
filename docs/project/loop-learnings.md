@@ -501,3 +501,10 @@ What to do differently:
 - Learned: the first pass asked only about today. One check had an age limit, so CI would have turned red by itself in January 2027, for everybody.
 - **Rule or check changed:** `apps/quality-smoke.js` asks the same questions of the ten projects and runs in CI. `apps/check-pages.js` stops a page that waits for another site. `tools/check-all.js` runs the checks together and `npm run later` runs them as in 400 days. `CLAUDE.md` is shorter, and the rules of the kit moved to `.claude/rules/kit.md`. The record is `docs/reviews/261224-ready-for-visitors.md`.
 - Open: a person with first aid training has not read the guide. A real phone, a screen reader and Safari. The live pages do not have these changes yet.
+
+## 261224: a light behind a text, which no check could see
+- Learned: the owner opened the live page on a phone, and Claude answered in the Roleplay Academy. The same picture showed a golden light that hid part of the title, in the dark.
+- Learned: axe reads one colour for each ground, so a gradient has no answer. It said nothing about four projects where a text had a contrast between 2.2 and 4.4.
+- Learned: the first version of the new case missed the worst texts. Their colour is a mix, and the browser gives it in another form. The number from the owner's picture showed the mistake.
+- **Rule or check changed:** `apps/quality-smoke.js` takes a picture of each project in the dark, without its letters, and reads the pixels behind each text. The plan is `docs/plan/261224-dark-glow.md`.
+- Open: the case reads the first screen of each project, and the second one of two projects.

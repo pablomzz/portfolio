@@ -17,7 +17,7 @@ module.exports = {
     [`${tool("grow")} #left .card:nth-child(2) h2`]: "hills", [`${tool("grow")} #mid .card:first-child h2`]: "path", [`${tool("grow")} #mid .card:nth-child(2) h2`]: "tick", [`${tool("grow")} #right .card .empty`]: "seed",
   },
   own: `
-:root:root{--acc:light-dark(#5b4bb0,#7563cf);--acc2:var(--acc);--acc3:var(--acc);--grad:linear-gradient(var(--acc),var(--acc));--glow:transparent;--acc-ink:light-dark(#4f409f,#b9aef5);--acc-soft:light-dark(#eceaf7,#241f3d)}
+:root:root{--mute:light-dark(#5a6072,#a3aabb);--acc:light-dark(#5b4bb0,#7563cf);--acc2:var(--acc);--acc3:var(--acc);--grad:linear-gradient(var(--acc),var(--acc));--glow:transparent;--acc-ink:light-dark(#4f409f,#b9aef5);--acc-soft:light-dark(#eceaf7,#241f3d)}
 :root:has(body.t-coach,body.t-cv){--accent:light-dark(#5b4bb0,#b9aef5)!important;--accent-soft:light-dark(#eceaf7,#241f3d)!important}
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .aura,.gridbg,.seg.hot::after,.tag.sug::after,.btn.pri::after{display:none!important}
@@ -72,7 +72,7 @@ nav.tabs a[aria-current=page]{background:var(--accent-soft)!important;color:var(
 
 .arr{padding-bottom:210px!important}
 .arr::before,.arr::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.arr::before{background:radial-gradient(46% 52% at 78% 16%,color-mix(in oklab,#ffd98a 42%,transparent),transparent),linear-gradient(light-dark(color-mix(in oklab,var(--st-own) 15%,var(--st-paper)),color-mix(in oklab,var(--st-own) 30%,var(--st-paper))),color-mix(in oklab,var(--st-own) 5%,var(--st-paper)) 92%,var(--st-paper))}
+.arr::before{background:radial-gradient(46% 52% at 78% 16%,light-dark(color-mix(in oklab,#ffd98a 42%,transparent),color-mix(in oklab,#ffd98a 15%,transparent)),transparent),linear-gradient(light-dark(color-mix(in oklab,var(--st-own) 15%,var(--st-paper)),color-mix(in oklab,var(--st-own) 30%,var(--st-paper))),color-mix(in oklab,var(--st-own) 5%,var(--st-paper)) 92%,var(--st-paper))}
 .arr::after{top:auto;height:min(440px,58%);background:linear-gradient(color-mix(in oklab,var(--st-own) 72%,var(--st-paper)) 20%,var(--st-paper) 98%);opacity:.6;-webkit-mask:var(--h1) center bottom/max(100%,1200px) 100% no-repeat,var(--h2) center bottom/max(100%,1200px) 100% no-repeat;mask:var(--h1) center bottom/max(100%,1200px) 100% no-repeat,var(--h2) center bottom/max(100%,1200px) 100% no-repeat}
 .arr h2{font-size:clamp(42px,5.6vw,68px)!important}.arr .quiet{font-size:22px!important;text-wrap:balance}
 .arrl b{font-size:21px!important}
