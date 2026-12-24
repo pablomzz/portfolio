@@ -11,7 +11,7 @@ Written here, because each change is small:
 4. A role that is not ranked has no number in the list of the interview coach.
 5. A table with children gets no Fiasco (crime) and no Comandos de Guerra (war). When a child plays, Claude knows it. Claude assumes nothing about what a person has played before.
 6. In English, the calculator of the guide writes decimals with a point. The slide and the search say which chapters are only in Spanish.
-7. The three names in the menu of the guide show from 860 pixels, not from 1060.
+7. The three names in the menu of the guide show from 760 pixels, not from 1060.
 8. The name of the kit does not lie under its date, at any width.
 9. In high contrast, a drawing, the view that is open and the colours of the map can be seen.
 10. On paper, the front page has all ten projects, and the map of the museums has dark letters.
