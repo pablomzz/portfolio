@@ -6,7 +6,7 @@
 <title>Clarita la Cuenta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* Layout: una columna tipo ticket de bar, tres pasos apilados, resultado al final. */
 :root{
@@ -74,7 +74,8 @@ button,.btn{font:inherit;font-weight:600;border-radius:999px;border:1px solid va
 .full{width:100%}
 .person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;align-items:center}
 .person .hint{grid-column:1/-1;font-size:13px;color:var(--warn);display:none}
-.person.bad .hint{display:block}
+.person.bad .hint,.person .twin{display:block}
+#pErr:empty{display:none}
 .person.bad .palias{border-color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:44px;padding:6px 14px;border-radius:999px;font-weight:500;color:var(--muted);background:transparent}
@@ -152,11 +153,12 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
       <div id="people" class="stack"></div>
       <form id="addPerson" class="row" autocomplete="off">
         <label for="newName" style="flex:1 1 120px">Nombre
-          <input type="text" id="newName" placeholder="Ej: Caro">
+          <input type="text" id="newName" aria-describedby="pErr" placeholder="Ej: Caro">
         </label>
         <label for="newAlias" style="flex:1.3 1 150px">Alias CBU/CVU (opcional)
           <input type="text" id="newAlias" class="mono" placeholder="caro.mp" autocapitalize="none" spellcheck="false">
         </label>
+        <p id="pErr" class="small full" role="alert" style="color:var(--warn)"></p>
         <button class="primary full" type="submit">Sumar persona</button>
       </form>
     </div>
@@ -176,7 +178,7 @@ footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:
 
   <footer>
     <p class="fin">Las cuentas claras conservan la amistad.</p>
-    <p>Los datos quedan guardados solo en este teléfono. Clarita la Cuenta no mueve plata: te dice cuánto y a qué alias, y la transferencia la hace cada persona desde su banco o billetera.</p>
+    <p><span id="kept">Los datos quedan guardados solo en este teléfono.</span> Clarita la Cuenta no mueve plata: te dice cuánto y a qué alias, y la transferencia la hace cada persona desde su banco o billetera.</p>
   </footer>
 </main>
 <button type="button" class="peek" id="peek" data-act="peek" hidden></button>
@@ -242,18 +244,23 @@ function compute(s){
   }
   var balances={};
   ids.forEach(function(id){acc[id].balance=acc[id].paid-acc[id].consumed;balances[id]=acc[id].balance;});
-  return {acc:acc,total:total,tipTotal:tipTotal,tipMissing:tipMissing,skipped:skipped,transfers:settle(balances,s.step||100)};
+  return {acc:acc,total:total,tipTotal:tipTotal,tipMissing:tipMissing,skipped:skipped,transfers:settle(balances,s.step||100),
+    small:settle(balances,1).some(function(t){return t.debt>=100&&!Math.round(t.debt/(s.step||100))})};   // a debt of a peso or more that the rounding leaves out
+}
+// One number, as people write a price here: "12.500", "12,500", "12 500", "$ 12.500,50", "12.500.-", "12.500 pesos".
+// Anything else gives 0, because "2 x 4500" without its other signs is 24500.
+function oneNumber(str){
+  var t=String(str).trim().replace(/^(ars|\$)\s*/i,'').replace(/\s*(ars|pesos?|\$)$/i,'').replace(/[.,]?\s*-*$/,'');
+  return /^(\d+|\d{1,3}([., ]\d{3})+)([.,]\d{1,2})?$/.test(t.replace(/\s/g,' '))?t.replace(/\s/g,''):'';
 }
 function parseMoney(str){
-  if(/[-−–]\s*\$?\s*\d/.test(String(str)))return 0;   // no expense is less than nothing
-  var t=String(str).replace(/[^\d.,]/g,'');
-  if(!t)return 0;
+  var t=oneNumber(str);
   var cents=(t.match(/[.,](\d{1,2})$/)||[])[1];
   t=(cents?t.slice(0,-cents.length-1):t).replace(/[.,]/g,'')+(cents?'.'+cents:'');
   var v=parseFloat(t);
   return isFinite(v)&&v>0?Math.round(v*100):0;
 }
-function aliasOk(a){return /^[A-Za-z0-9.\-]{6,20}$/.test(a);}
+function aliasOk(a){return /^([A-Za-z0-9.\-]{6,20}|\d{22})$/.test(a);}   // or the 22 numbers of a CBU or CVU
 /*LOGIC-END*/
 
 var KEY='lojusto.v1';
@@ -269,9 +276,16 @@ function example(){
     ]};
 }
 function blank(){return {seq:1,name:'',sample:false,tipPct:0,tipPayer:'',step:100,done:{},people:[],gastos:[]};}
-var S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||!Array.isArray(S.people)||!Array.isArray(S.gastos))S=example();
+// A saved bill, with an empty form for each part that it does not have. null when the text is no bill.
+function read(text){
+  var s=null;try{s=JSON.parse(text)}catch(e){}
+  if(!s||!Array.isArray(s.people)||!Array.isArray(s.gastos))return null;
+  s.gastos.forEach(function(g){if(!Array.isArray(g.parts))g.parts=[]});
+  return Object.assign(blank(),s);
+}
+var S=null;
+try{S=read(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=example();
 if(S.sample){S.name=example().name;example().gastos.forEach(function(g){var old=gasto(g.id);if(old)old.desc=g.desc})}
 // A tick keeps the debt that was sent, in cents. An old saved bill has only true, so it takes the debt of that transfer now.
 compute(S).transfers.forEach(function(t){if(S.done[pair(t)]===true)S.done[pair(t)]=t.debt});
@@ -282,7 +296,14 @@ try{draft=Object.assign(draft,JSON.parse(localStorage.getItem(DRAFT)))}catch(e){
 var TYPED={nd:'desc',na:'amt',newName:'name',newAlias:'alias'};
 function keepDraft(){try{localStorage.setItem(DRAFT,JSON.stringify(draft))}catch(e){}}
 document.addEventListener('input',function(e){var k=TYPED[e.target.id];if(k){draft[k]=e.target.value;keepDraft()}});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+// When the browser cannot save, the page says it, because the bill goes away with the page.
+function save(){
+  var ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){ok=false}
+  $('kept').hidden=!ok;
+  if(!ok)$('banner').innerHTML+='<div class="banner"><span>Este navegador no puede guardar la cuenta. Mandá o copiá el resumen antes de cerrar la página.</span></div>';
+}
+// The same bill in another tab. Without this, the last tab to save would take away what the other one added.
+addEventListener('storage',function(e){var s=e.key===KEY&&read(e.newValue);if(s)stay(function(){S=s;noUndo();renderAll()})});
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(c){
@@ -321,6 +342,9 @@ function chipsHtml(act,on){
     return '<button type="button" class="chip'+(is?' on':'')+'" data-act="'+act+'" data-pid="'+p.id+'" aria-pressed="'+is+'"><span data-pn="'+p.id+'">'+esc(p.name||'Sin nombre')+'</span></button>'}).join('');
 }
 
+// The second person with a name. Without an initial, nobody knows who pays whom.
+var TWIN='Ya hay otra persona con este nombre. Agregale una inicial, así se entiende quién paga.';
+function twin(p){var key=function(x){return x.name.trim().toLowerCase()};return !!key(p)&&S.people.slice(0,S.people.indexOf(p)).some(function(x){return key(x)===key(p)})}
 function renderPeople(){
   $('people').innerHTML=S.people.length?S.people.map(function(p){
     var bad=p.alias&&!aliasOk(p.alias);
@@ -328,7 +352,8 @@ function renderPeople(){
       '<input type="text" id="pn-'+p.id+'" data-act="pname" value="'+esc(p.name)+'" aria-label="Nombre" placeholder="Nombre">'+
       '<input type="text" id="pa-'+p.id+'" class="palias mono" data-act="palias" value="'+esc(p.alias)+'" aria-label="Alias de '+esc(p.name)+'" placeholder="alias CBU/CVU" autocapitalize="none" spellcheck="false">'+
       '<button type="button" class="ghost" data-act="pdel" aria-label="Quitar a '+esc(p.name)+'">✕</button>'+
-      '<p class="hint">Un alias tiene entre 6 y 20 caracteres: letras, números, punto o guion.</p></div>'}).join('')
+      '<p class="hint">Un alias tiene entre 6 y 20 caracteres: letras, números, punto o guion. Un CBU o CVU tiene 22 números.</p>'+
+      '<p class="hint twin"'+(twin(p)?'':' hidden')+'>'+TWIN+'</p></div>'}).join('')
     :'<p class="empty">Sumá a las personas que fueron. El alias solo hace falta para quien tiene que recibir plata.</p>';
 }
 function renderGastos(){
@@ -367,6 +392,7 @@ function renderTip(){
   if(!S.people.length){$('tipCard').hidden=true;return;}
   $('tipCard').hidden=false;
   $('tipCard').innerHTML='<h3>Propina</h3><p class="small muted">Se reparte en proporción a lo que consumió cada persona.</p>'+
+    (S.tipPct?'<p class="small muted">Para dejar un gasto afuera, como un taxi, abrilo en la lista y destildá «Lleva propina».</p>':'')+
     '<div class="row"><div class="pcts" role="group" aria-label="Porcentaje de propina">'+[0,10,15].map(function(n){
       return '<button type="button" data-act="tippct" data-v="'+n+'" class="'+(S.tipPct===n?'on':'')+'" aria-pressed="'+(S.tipPct===n)+'">'+(n?n+'%':'Sin')+'</button>'}).join('')+'</div>'+
     '<label for="tp">Quién la puso<select id="tp" data-act="tippayer">'+payerOptions(S.tipPayer)+'</select></label></div>';
@@ -382,7 +408,7 @@ function buildText(r){
       var to=person(t.to);
       L.push('• '+pname(t.from)+' → '+pname(t.to)+': '+money(t.amount)+(to&&to.alias?'\n   alias: '+to.alias:''));
     });
-  }else L.push('Nadie le debe nada a nadie.');
+  }else L.push(even(r));
   if(sends().length)L.push('*Ya se transfirió (no está descontado arriba)*');
   sends().forEach(function(x){L.push('• '+sname(x[0])+' → '+sname(x[1])+': '+money(x[2]))});
   L.push('');L.push('*Detalle por persona*');
@@ -393,14 +419,15 @@ function buildText(r){
   });
   return L.join('\n');
 }
+function even(r){return r.small&&!r.transfers.length?'Solo quedan deudas de menos de '+money(S.step/2)+', y el redondeo las deja afuera.':'Nadie le debe nada a nadie.'}
 var shown=null;
 function say(t){$('say').textContent=t}
 // The first transfer that is still open, in one line at the foot of the screen.
 function peek(r){
-  var left=r.transfers.filter(function(t){return sent(pair(t))!==t.amount}),t=left[0],b=$('peek');
+  var left=r.transfers.filter(function(t){return sent(pair(t))!==t.amount}),t=left[0],b=$('peek'),rest=t?t.amount-sent(pair(t)):0;   // below zero: too much was sent, so it goes back
   b.dataset.none=r.total?'':'1';
   if(!r.total){b.hidden=true;return}
-  b.innerHTML='<span>'+(t?'<b>'+esc(pname(t.from))+'</b> → <b>'+esc(pname(t.to))+'</b> &nbsp;<b class="num">'+money(t.amount)+'</b>':'Nadie le debe nada a nadie.')+'</span><span class="go">'+(left.length>1?'y '+(left.length-1)+' más':'Ver')+'</span>';
+  b.innerHTML='<span>'+(t?'<b>'+esc(pname(rest<0?t.to:t.from))+'</b> → <b>'+esc(pname(rest<0?t.from:t.to))+'</b> &nbsp;<b class="num">'+money(Math.abs(rest))+'</b>':even(r))+'</span><span class="go">'+(left.length>1?'y '+(left.length-1)+' más':'Ver')+'</span>';
   place();
 }
 var seen=false;
@@ -419,16 +446,17 @@ function renderResults(){
     h+='<div class="banner"><span>'+(r.skipped.length?'Hay '+r.skipped.length+' gasto'+(r.skipped.length>1?'s':'')+' sin completar que no entra'+(r.skipped.length>1?'n':'')+' en la cuenta. ':'')+(r.tipMissing?'Falta elegir quién puso la propina.':'')+'</span></div>';
   }
   h+='<div class="card"><h3>Transferencias</h3>';
-  if(!r.transfers.length)h+='<p class="empty">Nadie le debe nada a nadie.</p>';
+  if(!r.transfers.length)h+='<p class="empty">'+even(r)+'</p>';
   else h+='<div class="stack" style="gap:12px">'+r.transfers.map(function(t){
     var to=person(t.to),k=pair(t),was=sent(k),done=was===t.amount;
     return '<div class="tx'+(done?' done':'')+'"><div class="tx-top"><span><b>'+esc(pname(t.from))+'</b> le transfiere a <b>'+esc(pname(t.to))+'</b></span><span class="amt num">'+money(t.amount)+'</span></div>'+
       '<div class="row">'+(to&&to.alias?'<span class="alias">'+esc(to.alias)+'</span><button type="button" data-act="copy" data-text="'+esc(to.alias)+'">Copiar alias</button>'
         :'<span class="noalias">Falta el alias de '+esc(pname(t.to))+'. Cargalo en el paso 1.</span>')+'</div>'+
-      '<label class="check" for="dn-'+esc(k)+'"><input type="checkbox" id="dn-'+esc(k)+'" data-act="done" data-k="'+esc(k)+'"'+(done?' checked':'')+'>Ya transfirió</label>'+(was&&!done?'<p class="small" style="color:var(--warn)">Ya habías marcado que transfirió '+money(was)+'.</p>':'')+'</div>'}).join('')+'</div>';
+      '<label class="check" for="dn-'+esc(k)+'"><input type="checkbox" id="dn-'+esc(k)+'" data-act="done" data-k="'+esc(k)+'"'+(done?' checked':'')+'>Ya transfirió</label>'+(was&&!done?'<p class="small" style="color:var(--warn)">Ya habías marcado que transfirió '+money(was)+'. '+(was<t.amount?'Faltan '+money(t.amount-was):'Son '+money(was-t.amount)+' de más')+'.</p>':'')+'</div>'}).join('')+'</div>';
   // What was sent stays in view when its transfer is gone or goes the other way. A press takes the tick away.
   sends().filter(function(x){return !r.transfers.some(function(t){return pair(t)===x[3]})}).forEach(function(x){
     h+='<label class="check" for="dn-'+esc(x[3])+'" style="color:var(--warn)"><input type="checkbox" id="dn-'+esc(x[3])+'" data-act="done" data-k="'+esc(x[3])+'" checked style="flex:none"><span>'+esc('Ya se transfirió: '+sname(x[0])+' → '+sname(x[1])+', '+money(x[2])+'. La cuenta cambió, y acá no se descuenta ese pago.')+'</span></label>'});
+  if(r.small&&r.transfers.length)h+='<p class="small muted">El redondeo deja afuera deudas de menos de '+money(S.step/2)+'.</p>';
   h+='<label for="step" style="flex:none">Redondear cada transferencia<select id="step" data-act="step">'+[[100,'Al peso'],[1000,'A los $ 10'],[10000,'A los $ 100']].map(function(o){
     return '<option value="'+o[0]+'"'+(S.step===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label></div>';
 
@@ -488,16 +516,17 @@ document.addEventListener('submit',function(e){
   e.preventDefault();
   if(e.target.id==='addPerson'){
     var n=$('newName').value.trim(),a=$('newAlias').value.trim();
+    $('pErr').textContent=n?'':'Poné el nombre de la persona.';
     if(!n){$('newName').focus();return;}
     var id=nid('p');S.people.push({id:id,name:n,alias:a});
     if(draft.parts)draft.parts.push(id);
     if(S.people.length===1)S.tipPayer=id;
     $('newName').value='';$('newAlias').value='';draft.name=draft.alias='';keepDraft();touched();
-    renderPeople();renderGastos();renderAdd();renderTip();renderResults();$('newName').focus();
+    renderPeople();renderGastos();renderAdd();renderTip();renderResults();$('newName').focus();if(twin(person(id)))say(TWIN);
   }
   if(e.target.id==='gForm'){
     var amt=parseMoney($('na').value),err=$('gErr'),msg='';
-    if(!amt)msg=/\d/.test($('na').value)?'Poné un monto mayor que cero.':'Poné cuánto salió, por ejemplo 12.500.';
+    if(!amt)msg=/\d/.test($('na').value)?oneNumber($('na').value.replace(/[-−–]/,''))?'Poné un monto mayor que cero.':'Poné un solo número, por ejemplo 12.500.':'Poné cuánto salió, por ejemplo 12.500.';
     else if(!person(draft.payer))msg='Elegí quién lo pagó.';
     else if(!draft.parts.length)msg='Elegí al menos una persona entre quienes se divide.';
     $('na').toggleAttribute('aria-invalid',!amt);if(msg){err.textContent=msg;$(!amt?'na':!person(draft.payer)?'np':'nd').focus();return;}
@@ -514,6 +543,8 @@ function changed(e){
   else if(act==='pname'){
     var p=person(id);p.name=t.value.trim();
     document.querySelectorAll('[data-pn="'+id+'"]').forEach(function(el){el.textContent=p.name||'Sin nombre'});
+    document.querySelectorAll('.person').forEach(function(el){el.querySelector('.twin').hidden=!twin(person(el.dataset.id))});
+    if(twin(p))say(TWIN);
     refreshSubs();
   }
   else if(act==='palias'){

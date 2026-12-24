@@ -4,7 +4,7 @@ It splits the bill of a night out, in Argentine pesos. A wrong sum makes one per
 ## Must hold
 - The parts of an expense add up to it, to the cent. The transfers pay every debt, before the rounding that a person chooses. Check: `the parts of an expense add up to the expense`, `the transfers leave nobody in debt`, `a transfer rounds to the peso, to 10 or to 100`
 - A tip counts only what is marked for a tip, and splits by what each person had. Check: `the tip counts only what has a tip`
-- "12,500" and "12.500" are both twelve thousand five hundred. Check: `12,500 and 12.500 are the same amount`
+- "12,500" and "12.500" are both twelve thousand five hundred, and "2 x 4500" gets a message. Check: `12,500 and 12.500 are the same amount`, `an amount that is not one plain number gets a message, and never becomes another number`
 - A new expense keeps who paid, the amount and the people. An edit changes only that expense. Check: `a new expense keeps who paid, the amount and the people`, `an edit of an expense changes that expense and the sum`
 - An expense that is not complete stays out of the sum, and the page says so. Check: `an expense that is not complete stays out and says why`
 - The screen and the message say who owes, who gets and how much. Check: `the screen says who owes, who gets and who pays whom`, `the message for the group has each sum`, `the message that goes to the group is the one of this bill`
@@ -12,6 +12,7 @@ It splits the bill of a night out, in Argentine pesos. A wrong sum makes one per
 - A tick says that one sum was sent. When the sum changes, the tick goes. Check: `a transfer that changed is not marked as sent`, `a tick that an older page saved is still a tick, for the sum of that transfer`
 - Money that was marked as sent never leaves the page or the message without a word. Check: `money that was already sent stays on the page when the transfer goes away or turns round`, `the message for the group says what was already sent, also when the debt changed`
 - Nobody becomes a payer without a word when the payer leaves, for an expense, the tip or the form. Check: `a tip whose payer leaves the bill has no payer`, `a form whose payer leaves the bill asks who paid, and an undo gives the payer back`
+- A bill that the browser cannot save is never lost without a word, and two tabs hold one bill. Check: `a browser that cannot save the bill says so, and the promise at the foot goes`, `a bill that is open in two tabs is one bill`
 - A name that a person types never becomes code in the page. Check: `a name cannot break the page`
 
 ## Commands
