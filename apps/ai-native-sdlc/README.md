@@ -1,6 +1,6 @@
 # AI-Native SDLC, with the Tanteo game
 
-A game that warms up a meeting, and the short story of how it was built with AI in six stages. The game is a claude.ai artifact: https://claude.ai/artifact/EYxPwbwgfZeRwkrkYdpmKi. It is private for now, so only the owner can open it. The story is only here and in the portfolio.
+A game that warms up a meeting, and the short story of how it was built with AI in six stages. The game is a claude.ai artifact: https://claude.ai/artifact/EYxPwbwgfZeRwkrkYdpmKi. Its owner decides who can open it, so the link may not open for you. The story is only here and in the portfolio.
 
 ## What is here
 
