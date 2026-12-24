@@ -15,7 +15,7 @@ Prompt: "Fix the dead links"
 
 ## Files to change, in order
 1. `apps/noche-de-los-museos/cases.json`: two cases that fail today.
-2. `apps/noche-de-los-museos/site/index.html`: the links of twelve places, one Instagram link with a broken address, and the text for a place that did not open.
+2. `apps/noche-de-los-museos/site/index.html`: the links of twelve places, four more links with a broken form that the check or the new case found, and the text for a place that did not open.
 3. `apps/kit/src/data/10-library.js`, `apps/kit/src/data/20-parts.js`, `apps/kit/src/data/90-careers.js` and `apps/kit/src/packs/fdpm.json`: the kit.
 4. `apps/job-funnel/site/resources.json`: one course.
 5. `apps/survival-kit/source/library/`: chapters 00, 05 and 27, and the English chapters 00 and 27.

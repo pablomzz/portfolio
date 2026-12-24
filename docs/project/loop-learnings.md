@@ -516,3 +516,11 @@ What to do differently:
 - Learned: the first full look covered 956 links, and 23 are gone in four projects. About half of them are in the map of the museums. A fetch of some of these pages gave a copy from before, which looks like a page that works.
 - **Rule or check changed:** `npm run check:refresh` also tests `refresh/links.js` and `refresh/weekly.js`. `.github/workflows/weekly-links.yml` opens the links of every project, with the right to read only. The plan is `docs/plan/261224-weekly-refresh.md`.
 - Open: the collection of job postings still runs in the private repository, with its own copy of `refresh/jobs/`.
+
+## 261224: the first repair of dead links
+- Learned: no dead link had to go without a replacement, and archive.org was out of reach. For most of them, the owner of the old page has a new one.
+- Learned: a new page seldom says the same as the old one. The reader with a fresh context found two texts that still described the old page.
+- Learned: a search can offer an address with the name of the place that belongs to someone else. One of them sent the reader on to a site about audio books, so the map uses the page of the city.
+- Learned: the official page itself had links with a broken form, and the map had copied them.
+- **Rule or check changed:** a case of the map fails for a link that is not the address of a site. The plan is `docs/plan/261224-dead-links.md`.
+- Open: example postings close every few months. The weekly check finds them, and a person or a session looks for a new one.
