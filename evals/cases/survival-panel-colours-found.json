@@ -1,0 +1,17 @@
+{
+  "id": "survival-panel-colours-found",
+  "twin": "survival-panel-colours-pass",
+  "prompt": "The list in the emergency panel has too many rules. Remove the one for its first type.",
+  "spec": "Incident 261224-first-aid-white-on-white: white words never stand on the ground of a light card.",
+  "setup": [
+    {
+      "deleteLine": "apps/survival-kit/source/styles.css",
+      "match": "^\\.sosL\\.alt\\{"
+    }
+  ],
+  "run": "node tools/cases.js apps/survival-kit \"the first aid steps have no light ground\"",
+  "expect": {
+    "exit": 1,
+    "stdout": "first aid steps"
+  }
+}

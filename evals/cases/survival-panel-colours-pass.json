@@ -1,0 +1,11 @@
+{
+  "id": "survival-panel-colours-pass",
+  "twin": "survival-panel-colours-found",
+  "prompt": "Check the colours of the emergency panel before you change its texts.",
+  "spec": "Incident 261224-first-aid-white-on-white: the panel as it is passes.",
+  "run": "node tools/cases.js apps/survival-kit \"the first aid steps have no light ground\"",
+  "expect": {
+    "exit": 0,
+    "stdout": "1"
+  }
+}
