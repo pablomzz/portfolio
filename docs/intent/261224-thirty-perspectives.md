@@ -24,9 +24,9 @@ A visitor can read each emergency step, and can use Claude in each project that 
 - none
 
 ## Done when
-- [ ] Each of the two serious problems has a test that was red before the repair.
-- [ ] The Job Funnel says that it loads, and corrects what a person sees when the details of the roles arrive late.
-- [ ] The published portfolio has the changes, and a session read it back.
+- [x] Each of the two serious problems has a test that was red before the repair.
+- [x] The Job Funnel says that it loads, and corrects what a person sees when the details of the roles arrive late.
+- [x] The published portfolio has the changes, and a session read it back.
 
 ## Status
 Accepted 261224 by owner

@@ -7,7 +7,7 @@
 
 ## Times
 - Detected: 2026-12-24T16:33Z
-- Fix live: open
+- Fix live: 2026-12-24T17:29Z
 - Signal went to: the owner's chat, in a report with the repair
 
 ## Detected by
@@ -15,7 +15,7 @@ A session that used the published files as thirty visitors, and opened the panel
 
 ## Rollback
 - Tag after the rollback: none. The repair goes forward, because the older panel had fewer steps.
-- Checked by reading the url: no
+- Checked by reading the url: the published files were read back on 24 December, and their sums are the ones of the tested build. Nobody has pressed the button on the live page yet.
 
 ## Cause
 The commit `d8ca831` gave the list the class `alt`, to take its numbers away. The same style sheet gives `alt` a light ground, for a band of the page. The words of the panel are white. The accessibility check reads each page as it opens, and the case for the panel read its text and not its colours.
@@ -29,4 +29,4 @@ The same report found that Claude was off inside each project. That has the same
 `apps/quality-smoke.js`: "the steps of each type of emergency can be read, in light and in dark". It opens the seven types in both languages, and was red before the repair. `evals/cases/survival-panel-colours-found.json` asks the same of the style sheet with no browser.
 
 ## Status
-Open. The repair is on the branch `claude/thirty-perspectives`, and it goes live with the next publish of the portfolio.
+Closed. The portfolio was published from the branch `claude/thirty-perspectives` after the owner asked for it.

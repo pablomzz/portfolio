@@ -8,6 +8,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** axe reads a page as it opens. The first aid steps were white on near-white behind one press. With the panel open, axe still found nothing, because it skips a text below the fold of a panel that scrolls. A test for a safety text now computes the contrast by itself.
 - **Learned:** the repair of the night before made the panel wrong. It used a class name that already had a look.
 - **Learned:** a page compared a saved text with its English words. In Spanish the kit took its own sample profile for a real one, and hid the first steps.
+- **Learned:** an improvement for speed made five new mistakes. All the suites were green, and a fresh reader found them with a file that arrives late. The idea was withdrawn, and a test now holds that file back.
 - **Learned:** one of the thirty reports was wrong. The levels of the academy did nothing because Claude was off, and they are not locked.
 - **Rule or check changed:** the made-up claude.ai in `apps/portfolio/smoke.js` locks `window.claude` in each frame. `apps/quality-smoke.js` has eight more questions. Plan: `docs/plan/261224-thirty-perspectives.md`. Incident: `docs/incidents/261224-first-aid-white-on-white.md`.
 - **Open:** a real phone, a real screen reader and Safari; closed: the review says so.
