@@ -161,7 +161,7 @@
   };
   // On claude.ai each frame gets a window.claude of its own, which nobody can define again and which gives nothing here. Its "use" can be replaced.
   const given = Object.getOwnPropertyDescriptor(window, "claude");
-  if (given && !given.configurable) window.claude.use = claude.use;
+  if (given && !given.configurable) try { window.claude.use = claude.use; if (window.claude.use !== claude.use) throw new Error("it kept its own"); } catch (e) { console.warn("Claude is off in this project: " + e.message); }
   else Object.defineProperty(window, "claude", { configurable: true, get: () => claude, set() {} });
 
   /* ---- light or dark, as the page around this one shows it. The job pages in the kit follow the kit's own choice ---- */
