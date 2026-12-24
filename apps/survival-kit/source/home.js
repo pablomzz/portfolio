@@ -177,7 +177,7 @@ function srchRun(){const raw=$('#srchQ').value.trim(),q=norm(raw),box=$('#srchR'
  if(secHits.length){h+='<h3>Secciones</h3>';secHits.forEach(k=>{srchHits.push({kind:'sec',s:k});const gg=grpOf(k);h+=btn(esc(gg?gg.t:''),srchHi(N[k],q),'')})}
  const GL=14,LL=16;
  if(gd.length){h+='<h3>En la guía</h3>';gd.slice(0,GL).forEach(r=>{srchHits.push({kind:'el',r});h+=btn(esc(N[r.s]),srchHi(r.t,q),r.h?'':srchHi(srchSnip(r.x,q),q))});if(gd.length>GL)h+='<p class="srchMore">Y '+(gd.length-GL)+' coincidencias más: probá con una palabra más precisa.</p>'}
- if(lb.length){h+='<h3>En la biblioteca</h3>';lb.slice(0,LL).forEach(r=>{srchHits.push({kind:'lib',r});h+=btn((r.n==='00'?'Capítulo inicial':'Capítulo '+r.n)+' · '+esc(r.t),srchHi(r.h,q),srchHi(srchSnip(r.x,q),q),r.l)});if(lb.length>LL)h+='<p class="srchMore">Y '+(lb.length-LL)+' fichas más.</p>'}
+ if(lb.length){h+='<h3>En la biblioteca</h3>';lb.slice(0,LL).forEach(r=>{srchHits.push({kind:'lib',r});h+=btn((r.n==='00'?'Capítulo inicial':'Capítulo '+r.n)+' · '+esc(r.t)+(r.l?' · <span class="srchLg">solo en castellano</span>':''),srchHi(r.h,q),srchHi(srchSnip(r.x,q),q),r.l)});if(lb.length>LL)h+='<p class="srchMore">Y '+(lb.length-LL)+' fichas más.</p>'}
  if(!h)h='<p class="srchHint">No encontramos nada con «'+esc(raw)+'». Probá con otra palabra o una más corta.</p>';
  box.innerHTML=h;box.scrollTop=0}
 function srchOpen(){const m=$('#srch');if(!m.hidden)return;closeMenu();srchRet=document.activeElement;srchY=scrollY;m.hidden=false;document.documentElement.classList.add('srchOn');$('#srchB').setAttribute('aria-expanded','true');try{history.pushState({srch:1},'')}catch(e){}const q=$('#srchQ');q.focus({preventScroll:true});q.select();if(q.value.trim().length>=3)srchRun()}

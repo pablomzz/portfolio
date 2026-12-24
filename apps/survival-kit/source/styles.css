@@ -406,7 +406,9 @@ main details[id]{scroll-margin-top:84px}
 .abar .gnav a[aria-current]{background:var(--or);color:light-dark(#fff,#0d1a14)}
 .abar .gnav svg,.snav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(min-width:760px){.gnav{display:flex}}
-@media(max-width:1059px){.abar .gnav a:not([aria-current]) span{display:none}.abar .gnav a:not([aria-current]){padding:6px 10px}}
+/* between a tablet and a computer the three names stay, without their drawings. Only a smaller screen keeps the drawings alone. */
+@media(min-width:760px) and (max-width:1059px){.abar .gnav svg{display:none}.abar .gnav a{padding:6px 8px}}
+@media(max-width:759px){.abar .gnav a:not([aria-current]) span{display:none}.abar .gnav a:not([aria-current]){padding:6px 10px}}
 .snav{position:fixed;z-index:29;top:66px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;overflow:hidden}
 .snav[hidden]{display:none}
 .snav::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--or) calc(var(--p,0)*100%),transparent 0);opacity:.55;pointer-events:none}
@@ -705,6 +707,7 @@ html.srchOn,html.srchOn body{overflow:hidden}
 .srchBody button b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
 .srchBody button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:var(--mut);margin-top:2px}
 .srchBody mark{background:color-mix(in srgb,var(--or) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+#srchR small .srchLg{display:inline;font:inherit;font-weight:600;color:var(--ink)}
 .srchMore{margin:4px 12px 0;font-size:13px;color:var(--mut)}
 .srchFlash{animation:srchFl 2.4s ease}
 @keyframes srchFl{0%,40%{background:color-mix(in srgb,var(--or) 18%,transparent)}100%{background:transparent}}

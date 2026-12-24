@@ -5,6 +5,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store=window.prepStore;
 const fmt=n=>Math.round(n).toLocaleString('es-AR');
+const fmt1=n=>n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const tick=(q,on)=>document.querySelectorAll(q).forEach(c=>{c.checked=!!on(c)});
 
 /* Calendario */
@@ -156,7 +157,7 @@ function calc(end){
   ['Verduras en lata / puré',p*d*0.3,'kg',3500,1],['Fruta en lata o seca',p*d*0.25,'kg',4000,0],['Leche larga vida',p*d*0.26,'L',1850,1],
   ['Atún, caballa, picadillo',p*d*0.15,'kg',19000,1],['Aceite',p*d*0.036,'L',5400,1],['Yerba (si toman mate)',p*d*0.033,'kg',7900,1]];
  let tot=0;
- $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?q.toFixed(1).replace('.',','):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+'$'+fmt(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total a precios de diciembre de 2026</b></td><td></td><td class="n"><b>$'+fmt(tot)+'</b></td></tr></tbody>';
+ $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?fmt1(q):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+'$'+fmt(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total a precios de diciembre de 2026</b></td><td></td><td class="n"><b>$'+fmt(tot)+'</b></td></tr></tbody>';
  const bid=Math.ceil(agua/20);
  const said='<div><small>Agua total</small><span class="big">'+fmt(agua)+' L</span><small>≈ '+bid+' bidones de 20 L</small></div><div><small>Comida total</small><span class="big">'+fmt(p*d*1.45)+' kg</span><small>≈ 1,45 kg por persona por día</small></div>'+(torre?'<div style="grid-column:1/-1"><small>Edificio con bomba</small>En un apagón el tanque se vacía en horas. Guardá el agua en tu departamento, no en la terraza, y tené un balde para el inodoro.</div>':'');
  if(said!==cSaid){cSaid=said;$('#cRes').innerHTML=said}

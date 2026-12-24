@@ -44,7 +44,7 @@
   "about": "It has a plan for 12 months, a water and food calculator, advice for eight situations, and a library of 600 step-by-step cards. Its full name is Community Guide to Preparedness.",
   "for": "Families and neighbours in Córdoba",
   "start": "Open Get ready and make the family plan.",
-  "note": "It works without an account.",
+  "note": "It works without an account. Chapters 1 to 23 of the library are only in Spanish.",
   "es": {"name": "Guía de Preparación", "line": "Una guía comunitaria para emergencias en Córdoba, Argentina.", "about": "Tiene un plan para 12 meses, una calculadora de agua y comida, consejos para ocho situaciones y una biblioteca de 600 fichas paso a paso. Su nombre completo es Guía Comunitaria de Preparación.", "for": "Familias y vecindades de Córdoba", "start": "Abrí Prepararnos y armá el plan familiar.", "note": "Funciona sin cuenta."},
   "drawing": "hills",
     "colour": "#1f845a",
