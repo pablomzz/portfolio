@@ -1,11 +1,11 @@
 # Live portfolio
 
-One page that holds the projects of this repository. A visitor chooses one, and it opens on the same page under a bar that goes back to the list or to another project. The page is built from `apps/projects.json`, so the list is in one place.
+One page that holds the projects of this repository. A visitor swipes from one large slide to the next, or presses a name to go straight to a project. It opens on the same page, under a bar that goes back to its slide or to another project. The page is built from `apps/projects.json`, so the list is in one place.
 
 ## Add a project
 
 1. Put its source in a new folder in `apps/`, with a short `README.md`. The folder has a `site/` with the finished page, or a `build.js` with `build(<new folder>)`.
-2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `line` (one short sentence), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same six texts in Spanish of Argentina, with "vos"), `colour`, and `needs`. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
+2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `line` (one short sentence), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same six texts in Spanish of Argentina, with "vos"), `colour`, `phone`, and `needs`. In `phone` goes the part of its picture that a phone shows: the `left`, `top` and `width` in pixels of 1440 by 900. Choose a part of 600 to 800 pixels with the title in it. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
 3. Add the project to `apps/languages/build.js`, and write its texts in the other language. `apps/languages/README.md` says how. The build stops when a text is missing.
 4. Add the project to `apps/portfolio/pictures.js`, and run it. It takes two pictures of 1440 by 900, `apps/portfolio/pictures/<id>.en.jpg` and `<id>.es.jpg`.
 5. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry.
@@ -13,9 +13,16 @@ One page that holds the projects of this repository. A visitor chooses one, and 
 
 Leave out `"selector": true`. It is only for a page that has the row of links at its top, now the kit and the Job Funnel.
 
+## The front page
+
+- **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
+- **The ten names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide.
+- **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
+- **Addresses:** `#coreuta` opens Coreuta. The bar goes back to its slide.
+
 ## In two languages
 
-The page and every project are in English and in Spanish. It starts in the language of the browser. One button changes it, on the list and in the bar of an open project.
+The page and every project are in English and in Spanish. It starts in the language of the browser. One button changes it, on the front page and in the bar of an open project.
 
 - The source of a project has one language. The build makes the page in the other one, in `projects/<id>/es/` or `projects/<id>/en/`.
 - Both pages of a project save under the same names, so a change of language loses nothing. The open project starts again at the same place, from what it saved.
@@ -29,7 +36,7 @@ These stay in their own language: job postings, company notes, titles of outside
 
 The projects look like the work of one studio. The look comes from the survival kit: a sky and soft hills in the colour of each project, a light serif title, and space before the work begins. `STUDIO.md` has the rules, what each project takes, and why.
 
-- **On the list and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
+- **On each slide and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
 - **Inside a project:** `studio/`. The build adds it as one style, so no project changes its source.
 
 It does not move for a person who asks for less motion.

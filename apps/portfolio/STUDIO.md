@@ -37,6 +37,10 @@ These come from the home of the survival kit. A project uses the ones that help 
 
 A text on the sky, on a hill or on `deep` needs a contrast of 4.5 to 1. When the look and a standard disagree, the standard wins.
 
+## The front page
+
+Each slide of the front page is a place, as the home of the survival kit is: a sky, hills, one light title, one quiet sentence and one main button. Its title is the title of the screen, so "Choose a project" is smaller and stays outside the slide. The slide leaves out the lines of light, because ten of them slow down a phone. The name that shows is filled with its colour, as `now` is.
+
 ## Where each one stands
 
 | Project | What it takes | What it keeps |

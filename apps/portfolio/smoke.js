@@ -1,6 +1,7 @@
 // node apps/portfolio/smoke.js [folder for screenshots]
 // Builds the live portfolio with made-up jobs and uses it in Chromium at three widths, in light and dark mode:
-//   - the list: each project with its text, its picture and its button;
+//   - the carousel: each project has its slide, with its text, its picture and its button, and its name goes straight to it;
+//   - a finger, the arrow keys, the two arrows and the edge of the next slide each move one step;
 //   - each project opens on the same page, with the bar above it; the Back button and the bar go to another one;
 //   - what one project saves, in the browser and in the account, never touches another one, and is there after a reload;
 //   - a change of language changes each project and loses nothing;
@@ -78,15 +79,23 @@ function claudeAi() {
   window.claude = { use: async (name) => parts[name] || null };
 }
 
+// What the front page shows once it stands still. The other slides are inert, so nobody reaches them by mistake.
 const read = () => {
-  const open = [...document.querySelectorAll('.item h2 button[aria-expanded="true"]')].map((b) => b.closest(".item").id);
-  const link = document.querySelector(".more:not([hidden]) .act a"), shot = document.querySelector("#shot"), box = shot.getBoundingClientRect();
+  const slides = [...document.querySelectorAll(".slide")], names = [...document.querySelectorAll(".names button")], here = slides.filter((s) => !s.inert), [slide] = here;
+  const at = slides.indexOf(slide), beside = (slides[at + 1] || slides[at - 1]).getBoundingClientRect(), shot = slide.querySelector(".shot"), img = shot.querySelector("img"), box = shot.getBoundingClientRect(), pic = img.getBoundingClientRect(), frame = slide.getBoundingClientRect(), view = slide.parentElement.getBoundingClientRect();
   return {
-    open, link: link && link.hash, picture: shot.complete && shot.naturalWidth > 0 && shot.getAttribute("src"), wide: Math.round(box.width),
+    open: here.map((s) => s.id), named: names.filter((b) => b.ariaCurrent === "true").map((b) => b.getAttribute("aria-controls")), link: slide.querySelector(".act a").hash,
+    picture: img.complete && img.naturalWidth > 0 && img.getAttribute("src"), wide: Math.round(box.width), high: Math.round(box.height),
+    filled: pic.left <= box.left + 1 && pic.top <= box.top + 1 && pic.right >= box.right - 1 && pic.bottom >= box.bottom - 1,
+    top: view.top >= 0, whole: frame.left >= view.left && frame.right <= view.right + 1, edge: Math.round(Math.min(view.right, beside.right) - Math.max(view.left, beside.left)),
+    cut: [...slide.querySelectorAll("h2,.say,.act a,.act button"), ...names.map((b) => b.lastElementChild), document.querySelector("h1")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent),
+    away: innerWidth < 900 ? [] : names.filter((b) => b.getBoundingClientRect().bottom > innerHeight).map((b) => b.textContent),
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     low: [...document.querySelectorAll("button,.act a,#bar a,#bar select")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length,
   };
 };
+const choose = (page, id) => page.click(`.names [aria-controls="${id}"]`);
+const stands = (page, id) => page.waitForFunction((x) => { const s = document.getElementById(x), i = s.querySelector("img"), box = s.parentElement; return !s.inert && document.querySelectorAll(".slide:not([inert])").length === 1 && i.complete && i.naturalWidth > 0 && Math.abs(box.scrollLeft - Math.min(s.offsetLeft - box.firstElementChild.offsetLeft, box.scrollWidth - box.clientWidth)) < 2; }, id);
 
 async function openPage(context, url, errors) {
   const page = await context.newPage();
@@ -112,10 +121,12 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   const page = await openPage(context, url, errors);
   const shot = (name) => (shots ? page.screenshot({ path: path.join(shots, `portfolio-${name}-${width}-${colorScheme}.png`) }) : null);
   for (const p of projects) {
-    if (await page.getAttribute(`#${p.id} h2 button`, "aria-expanded") === "false") await page.click(`#${p.id} h2 button`);
-    await page.waitForFunction((id) => document.querySelector(`#${id} h2 button`).ariaExpanded === "true" && document.querySelector("#shot").complete, p.id);
+    await choose(page, p.id);
+    await stands(page, p.id);
     const got = await page.evaluate(read);
-    check(at + p.name + " in the list", got.open.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
+    check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
+    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all ten names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
     const f = await frameOf(page, p.id);
     const seen = await page.evaluate(() => {
@@ -134,7 +145,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     await page.waitForFunction((id) => document.querySelector("#app").hidden && document.activeElement === document.querySelector(`#${id} .act a`), p.id);
   }
   // To another project from the bar, and back with the browser's own button.
-  await page.click(`#${projects[0].id} h2 button`);
+  await choose(page, projects[0].id);
   await page.click(`#${projects[0].id} .act a`);
   const first = await frameOf(page, projects[0].id);
   await first.evaluate(() => { window.stillHere = true; });
@@ -150,17 +161,79 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   await context.close();
 }
 
+// Each way to move, on a phone with a real touch: one step at a time, and never past an end.
+async function moves(browser, url, projects) {
+  const errors = [], context = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-US" });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors), ids = projects.map((p) => p.id), touch = await context.newCDPSession(page);
+  const swipe = async (x) => {
+    const box = await page.locator("#slides").boundingBox(), from = x < 0 ? 340 : 50, y = Math.round(box.y + 60), at = (type, to) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: to, y }] });
+    await at("touchStart", from);
+    for (let i = 1; i <= 10; i += 1) { await at("touchMove", from + (x * i) / 10); await page.waitForTimeout(12); }
+    await at("touchEnd");
+    await page.waitForTimeout(400);   // the browser brings the slide into its place by itself
+  };
+  const goes = async (name, id, act) => { await act(); const ok = await stands(page, id).then(() => true, () => false); check(`${name}: ${id}`, ok, ok || await page.evaluate(read)); };
+  await stands(page, ids[0]);
+  await goes("a swipe shows the next one", ids[1], () => swipe(-230));
+  await goes("a strong swipe moves one step only", ids[2], () => swipe(-300));
+  await goes("a swipe back", ids[1], () => swipe(230));
+  await goes("the arrow on the page", ids[2], () => page.click("#next"));
+  await goes("the other arrow", ids[1], () => page.click("#prev"));
+  await goes("a press on the edge of the next one", ids[2], async () => { const box = await page.locator("#slides").boundingBox(); await page.mouse.click(380, box.y + 200); });
+  await page.focus(`#${ids[2]} .act a`);
+  await goes("the arrow key", ids[3], () => page.keyboard.press("ArrowRight"));
+  check("the focus goes along to the new slide", await page.evaluate((id) => document.activeElement === document.querySelector(`#${id} .act a`), ids[3]));
+  check("a change is told to a person who does not see it", (await page.textContent("#told")) === `${projects[3].name}, 4 of 10`, await page.textContent("#told"));
+  await page.focus(`.names [aria-controls="${ids[3]}"]`);
+  await goes("End, in the names", ids[9], () => page.keyboard.press("End"));
+  await goes("no way past the last one", ids[9], () => page.keyboard.press("ArrowRight"));
+  check("the arrow says that it is the end", (await page.getAttribute("#next", "aria-disabled")) === "true" && (await page.getAttribute("#prev", "aria-disabled")) === "false");
+  await goes("a name far away", ids[4], () => choose(page, ids[4]));
+  // What a project does stands in the place of its picture, and closes when its slide goes.
+  const details = `#${ids[4]} .act button`, more = `#${ids[4]}-more`;
+  await page.click(details);
+  const text = await page.innerText(more);
+  check("the details show in the place of the picture", text.includes(projects[4].about) && text.includes(projects[4].note) && await page.locator(`#${ids[4]} .shot`).isHidden() && (await page.getAttribute(details, "aria-expanded")) === "true", text.slice(0, 80));
+  check("the slide stays when its details open", await stands(page, ids[4]).then(() => true, () => false), await page.evaluate(read));
+  await page.click(details);
+  check("a second press brings the picture back", await page.locator(more).isHidden() && await page.locator(`#${ids[4]} .shot`).isVisible());
+  await page.click(details);
+  await goes("the next one, with the details open", ids[5], () => page.click("#next"));
+  check("the details close when their slide goes", await page.evaluate((x) => document.querySelector(x).hidden, more));
+  // A turn of the phone keeps the slide, and so does a window that only gets higher.
+  await page.setViewportSize({ width: 390, height: 1000 });
+  await page.waitForTimeout(400);
+  await goes("a higher window keeps the slide", ids[5], async () => {});
+  await page.setViewportSize({ width: 760, height: 390 });
+  await stands(page, ids[5]);
+  await page.setViewportSize({ width: 390, height: 760 });
+  await goes("a turn of the phone keeps the slide", ids[5], async () => {});
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.waitForTimeout(400);
+  await goes("a window that is wide for a moment keeps the slide", ids[5], async () => {});
+  await page.setViewportSize({ width: 1, height: 1 });
+  await page.waitForTimeout(700);
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.waitForTimeout(400);
+  await goes("a window that is almost nothing for a while keeps the slide", ids[5], async () => {});
+  await page.screenshot({ fullPage: true });
+  await page.waitForTimeout(400);
+  await goes("a picture of the whole page keeps the slide", ids[5], async () => {});
+  check("the carousel: no page errors", !errors.length, errors);
+  await context.close();
+}
+
 // The findings of the UX review of 23 December 2026: a project that cannot open says so, one that opens stays, and the list works with the keyboard.
 async function staysOpen(browser, url, projects) {
   const errors = [], context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "en-US" });
   await context.addInitScript(claudeAi);
   const page = await openPage(context, url, errors), last = projects.at(-1), note = () => page.innerText("#note");
-  await page.click(`#${last.id} h2 button`);
-  await page.waitForFunction(() => document.querySelector("#shot").complete);
-  const box = await page.evaluate(() => { const r = document.querySelector("#shot").getBoundingClientRect(); return [r.top, r.bottom - innerHeight]; });
+  await choose(page, last.id);
+  await stands(page, last.id);
+  const box = await page.evaluate((id) => { const r = document.querySelector(`#${id} .shot`).getBoundingClientRect(); return [r.top, r.bottom - innerHeight]; }, last.id);
   check("the picture of the last project is in view", box[0] >= 0 && box[1] <= 0, box);
-  await page.click(`#${last.id} h2 button`);
-  check("a second press closes a project of the list", await page.getAttribute(`#${last.id} h2 button`, "aria-expanded") === "false");
   const broken = new RegExp(`/projects/${last.id}/(e[ns]/)?index\\.html$`);
   await page.route(broken, (route) => route.fulfill({ status: 404, body: "Not found" }));
   await page.evaluate((id) => { location.hash = id; }, last.id);
@@ -291,9 +364,10 @@ async function useProjects(browser, origin) {
   const esContext = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "es-AR" });
   await esContext.addInitScript(claudeAi);
   const es = await openPage(esContext, origin + "/one/index.html", errors);
-  const words = () => es.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent, document.querySelector("#survival-kit b").textContent, [...document.querySelectorAll("[data-es]")].filter((el) => !el.dataset.es).length].join("|"));
-  check("Spanish: the list", (await words()) === "es-AR|Elegí un proyecto|Guía de Preparación|0", await words());
-  await es.click("#roleplay-academy h2 button");
+  const words = () => es.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent, document.querySelector("#survival-kit h2").textContent, [...document.querySelectorAll("[data-es]")].filter((el) => !el.dataset.es).length].join("|"));
+  check("Spanish: the front page", (await words()) === "es-AR|Elegí un proyecto|Guía de Preparación|0", await words());
+  await choose(es, "roleplay-academy");
+  check("Spanish: the names for a reader", (await es.evaluate(() => [document.querySelector("#next").ariaLabel, document.querySelector("#slides").ariaRoleDescription, document.querySelector("#bar").ariaLabel].join("|"))) === "Proyecto siguiente|carrusel|Proyectos");
   await es.click("#roleplay-academy .act a");
   check("Spanish: the Roleplay Academy", await (await frameOf(es, "roleplay-academy")).evaluate(() => document.querySelector("#lang").value === "Spanish" && document.documentElement.lang === "es-AR"));
   await es.click("#bar .back");
@@ -334,7 +408,7 @@ async function changeLanguage(browser, url, projects) {
   check("a change to Spanish keeps the round of the game", later[0] === round && later[1] && /^Ronda 1/.test(later[2]), later);
   // The others change when they open again, with what they saved.
   let pair = await open("mas-cerca");
-  check("a project behind it is in Spanish when it opens again", (await pair.evaluate(() => document.documentElement.lang)) === "es" || (await pair.evaluate(() => document.documentElement.lang)) === "es-AR");
+  check("a project behind it is in Spanish when it opens again", await pair.waitForFunction(() => /^es(-AR)?$/.test(document.documentElement.lang)).then(() => true, () => false));   // the English page can still be there for a moment
   await pair.fill("#na", "Ana");
   await pair.click("#next");
   await pair.waitForFunction(() => JSON.parse(localStorage.getItem("mas-cerca-36")).p === 1);
@@ -423,6 +497,7 @@ async function main(shots) {
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
   check("the build stops when a project has no text", /has no "about"/.test(stop({ about: "" })));
   check("the build stops when a project has no Spanish text", /has no "about" in Spanish/.test(stop({ es: { ...projects[0].es, about: "" } })));
+  check("the build stops when a project does not say what a phone shows of its picture", /needs "phone"/.test(stop({ phone: { left: 900, top: 0, width: 800 } })) && /needs "phone"/.test(stop({ phone: undefined })));
   check("the build stops when a project has no source", /needs a folder/.test(stop({ folder: "apps/nothing" })));
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
   const rules = needs(projects).db.rules.map((r) => r.path);
@@ -437,7 +512,7 @@ async function main(shots) {
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1500, "light"]];
-    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects)]);
+    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
   } finally {
     await browser.close();
     server.close();
