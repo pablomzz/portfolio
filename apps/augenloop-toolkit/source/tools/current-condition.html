@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Current Condition Walk — AugenLoop Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
@@ -145,15 +145,17 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function blank(){return {team:"",process:"",metric:"",unit:"",date:today(),points:[],steps:[],obs:[],sample:false,step:0}}
 var S=blank();
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.points)S=Object.assign(blank(),o)}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&[o.points,o.steps||[],o.obs||[]].every(Array.isArray))S=Object.assign(blank(),o,{points:o.points.filter(function(p){return p&&isFinite(p.v)})})}}catch(e){}
+// The walk is a sample while one line of the sample is still in it. The code says so to the next tool.
+function stillSample(){var has=function(l,x){return l.some(function(y){return JSON.stringify(y)===JSON.stringify(x)})};return ["points","steps","obs"].some(function(k){return S[k].some(function(x){return has(SAMPLE[k],k==="points"?{t:x.t,v:x.v}:x)})})}
+function save(){if(S.sample)S.sample=stillSample();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function median(a){if(!a.length)return null;var s=a.slice().sort(function(x,y){return x-y}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
 function fmt(n){return n==null?"–":String(Math.round(n*100)/100)}
 function vals(){return S.points.map(function(p){return p.v})}
 function encode(o){return PFX+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function decode(code){var c=String(code||"").trim().replace(/\s+/g,"");if(c.indexOf(PFX)!==0)throw new Error("Code must start with "+PFX);
  var o=JSON.parse(decodeURIComponent(escape(atob(c.slice(PFX.length)))));if(!o||o.v!==1)throw new Error("Unsupported code version");return o}
-function ccObj(){var m=median(vals());return {v:1,metric:S.metric,unit:S.unit,value:m==null?null:Math.round(m*100)/100,date:S.date||today(),team:S.team,observations:S.obs.slice(),steps:S.steps.slice()}}
+function ccObj(){var m=median(vals());return {v:1,metric:S.metric,unit:S.unit,value:m==null?null:Math.round(m*100)/100,date:S.date||today(),team:S.team,observations:S.obs.slice(),steps:S.steps.slice(),...(S.sample?{sample:true}:{})}}
 function fields(){["team","process","metric","unit","date"].forEach(function(k){$(k).value=S[k]||""})}
 ["team","process","metric","unit","date"].forEach(function(k){$(k).addEventListener("input",function(){S[k]=this.value;save();$("unitL").textContent=S.unit||"unit"})});
 function stepsNav(){var h="";NAMES.forEach(function(n,i){var done=i<4&&isDone(i);h+='<li><button type="button" data-go="'+i+'"'+(i===S.step?' aria-current="step"':'')+(done?' class="done"':'')+'>'+(i+1)+' '+n+(done?'<span class="sr-only"> (done)</span>':'')+'</button></li>'});$("steps").innerHTML=h}
@@ -208,13 +210,15 @@ var SAMPLE={team:"Sample squad (fictional)",process:"Code review: PR opened → 
  points:[["2026-11-16T09:10",3.5],["2026-11-16T11:40",6],["2026-11-16T15:05",1.2],["2026-11-17T09:30",18],["2026-11-17T13:20",4.5],["2026-11-17T16:45",2.8],["2026-11-18T10:00",22],["2026-11-18T14:15",5]].map(function(a){return {t:a[0],v:a[1]}}),
  steps:["Author opens PR and posts link in team chat","PR waits in queue until someone volunteers","Reviewer reads diff, leaves comments","Author addresses comments (often next day)","Second review pass","CI re-runs, then merge"],
  obs:["2 of 8 PRs waited overnight with no reviewer assigned","Reviewer was pulled into a meeting mid-review on 3 PRs","Small PRs (<100 lines) were all reviewed within 3 hours","Nobody looked at the review queue between 12:00 and 13:30"]};
-$("loadSample").onclick=function(){S=Object.assign(blank(),JSON.parse(JSON.stringify(SAMPLE)),{sample:true,step:S.step});fields();save();render()};
+// A walk that a person changed. The sample itself is no loss, and neither is an empty walk.
+function typed(){var p=function(x){return JSON.stringify(["team","process","metric","unit","points","steps","obs"].map(function(k){return x[k]}))};return p(S)!==p(SAMPLE)&&p(S)!==p(blank())}
+$("loadSample").onclick=function(){if(typed()&&!confirm("Replace what you typed with the sample?"))return;S=Object.assign(blank(),JSON.parse(JSON.stringify(SAMPLE)),{sample:true,step:S.step});fields();save();render()};
 $("reset").onclick=function(){if(!confirm("Clear this walk?"))return;S=blank();fields();save();render()};
 $("copy").onclick=function(){var t=$("ccOut").textContent,m=$("copyMsg");function ok(){m.textContent="Copied — now paste this code into the Target Condition Generator."}
  function fb(){var r=document.createRange();r.selectNodeContents($("ccOut"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){m.textContent="Code selected — copy it manually."}}
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
 $("loadCC").onclick=function(){var m=$("ccMsg");try{var o=decode($("ccIn").value);
- S=Object.assign(blank(),{metric:String(o.metric||""),unit:String(o.unit||""),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today(),team:String(o.team||""),
+ S=Object.assign(blank(),{metric:String(o.metric||""),unit:String(o.unit||""),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today(),team:String(o.team||""),sample:!!o.sample,
   steps:(o.steps||[]).map(String),obs:(o.observations||[]).map(String),points:typeof o.value==="number"?[{t:(o.date||today())+"T12:00",v:o.value}]:[]});
  fields();save();go(0,false);m.className="okm";m.textContent="Loaded. The code carries only the median, so it is restored as one data point — add fresh observations to rebuild the run chart."}
  catch(e){m.className="err";m.textContent="Could not read that code: "+e.message}};

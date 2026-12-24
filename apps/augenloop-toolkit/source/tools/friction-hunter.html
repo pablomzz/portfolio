@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Friction Hunter · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}
@@ -183,7 +183,7 @@ function toRecords(text){
   rows.slice(1).forEach(function(r){
     var o={};COLS.forEach(function(k){o[k]=idx[k]===undefined?'':(r[idx[k]]||'').trim()});
     var c=pd(o.created_at);if(isNaN(c)){skipped++;return}
-    if(o.id){if(seen[o.id]){dupes++;return}seen[o.id]=1}
+    if(o.id){var key=o.repo+' #'+o.id;if(seen[key]){dupes++;return}seen[key]=1}   // each repository counts its pull requests from 1
     var lines=num(o.lines_changed),runs=num(o.ci_runs),fails=num(o.ci_failures),com=num(o.comments);
     if([lines,runs,fails,com].some(function(x){return x<0})){negNum++;return}
     lines=lines||0;runs=runs||0;fails=fails||0;com=com||0;
@@ -240,9 +240,9 @@ function hotspots(s){
     H.push({score:(rel-1)*40+w.waitP50/24*20,tc:{metric:'p50 first-review wait in '+w.repo,unit:'h',base:w.waitP50,value:s.waitP50*1.5},title:'"'+w.repo+'" has the slowest reviews',metric:'p50 wait '+fmtH(w.waitP50)+' vs '+fmtH(s.waitP50)+' overall · '+w.n+' PRs',
       why:'When one repo or team waits much longer than the rest, it usually signals too few reviewers, unclear ownership, or reviewers stretched across too many places. Its contributors pay a hidden tax on every change.',
       exp:'Pair this repo with a named review rotation (CODEOWNERS + a weekly "reviewer on duty"). Target condition: its p50 wait within 1.5× of the org median in 3 weeks.'});}
-  if(s.hasReview&&s.unrev/s.n>.05)H.push({score:s.unrev/s.n*250,tc:{metric:'PRs older than 7 days without a review',unit:'PRs',base:s.unrev,value:0},title:'Some PRs never get reviewed',metric:s.unrev+' of '+s.n+' PRs have no first review',
+  if(s.hasReview&&s.unrev/s.n>.05)H.push({score:s.unrev/s.n*250,tc:{metric:'share of PRs without a first review',unit:'%',base:s.unrev/s.n*100,value:5},title:'Some PRs never get reviewed',metric:s.unrev+' of '+s.n+' PRs have no first review',
       why:'Unreviewed PRs are abandoned work-in-progress: effort spent with no value delivered, and a signal that something (priority, ownership, size) is unclear.',
-      exp:'Run a weekly 15-min "PR graveyard" check: merge, hand off, or close each one. Target condition: zero PRs older than 7 days without a review.'});
+      exp:'Run a weekly 15-min "PR graveyard" check: merge, hand off, or close each one. Target condition: under 5% of PRs without a first review.'});
   // raw = uncapped heuristic (ranks meaningfully); rel = relative friction, worst in this dataset = 100
   H.forEach(function(h){h.raw=Math.max(0,h.score);h.sev=h.raw>=60?'high':h.raw>=30?'med':'low'});
   var top=Math.max.apply(null,H.map(function(h){return h.raw}).concat([1e-9]));
@@ -273,7 +273,9 @@ function bars(items,color,fmt){
 function render(text,sample){
   var r;try{r=toRecords(text)}catch(e){$('msg').className='msg err';$('msg').textContent=e.message;$('results').hidden=true;if(e.map)mappingUI(['created_at'],{});else $('mapping').innerHTML='';return}
   mappingUI(sample?[]:r.missing,sample?{}:r.auto);
-  var s=analyze(r.recs);s.hasReview=r.has('first_review_at');var H=hotspots(s);
+  var s=analyze(r.recs);s.hasReview=r.has('first_review_at');var all=hotspots(s),met=all.filter(function(h){return h.tc.base<=h.tc.value}),H=all.filter(function(h){return met.indexOf(h)<0});
+  // What is already inside the target of the tool is no friction, and no target asks for less than today.
+  H.forEach(function(h){h.score=Math.round(h.raw/(H[0].raw||1)*100)});
   H.forEach(function(h){h.conf=s.n<30?'low':s.n<100?'medium':'ok'});
   var W=[];
   if(s.n<30)W.push('<b>Small sample: '+s.n+' PRs.</b> Percentiles (especially p85) are unstable below ~30 PRs; treat scores as conversation starters, not findings. Aim for 4–8 weeks of PRs.');
@@ -292,12 +294,13 @@ function render(text,sample){
   var small=s.repoStats.filter(function(x){return x.n<10}).length;if(small)W.push(small+' repo(s) have fewer than 10 PRs: shown in charts/table but excluded from the "slowest repo" hotspot.');
   if(r.missing.length&&!sample)W.push('Missing columns ('+r.missing.join(', ')+'): related hotspots are skipped rather than estimated.');
   $('dq').innerHTML=W.length?'<div class="warnbox"><b>Data quality &amp; confidence</b><ul>'+W.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul></div>':'';
-  var dropped=r.total-s.n;LAST={s:s,H:H,sample:sample,W:W};
+  var dropped=r.total-s.n;LAST={s:s,H:H,met:met.map(metTxt),sample:sample,W:W};
   $('msg').className='msg'+(dropped?' err':'');$('msg').textContent='Analysed '+s.n+' of '+r.total+' PRs'+(dropped?' · '+dropped+' row(s) dropped, see "Data quality" below':'')+'.';
   $('srcPill').className='pill'+(sample?' sample':'');$('srcPill').textContent=sample?'SAMPLE DATA — fictional':'Your data';
   $('kpis').innerHTML=[['PRs analysed',s.n],['Review wait p50 / p85',fmtH(s.waitP50)+' / '+fmtH(s.waitP85)],['Cycle time p50 / p85',fmtH(s.cycleP50)+' / '+fmtH(s.cycleP85)],['CI run failure rate',Math.round(s.ciRate*100)+'%']]
     .map(function(k){return '<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b></div>'}).join('');
   $('hotspots').innerHTML=H.map(function(h,i){return '<article class="card hot '+h.sev+'"><div class="row"><span class="rank">#'+(i+1)+'</span><span class="pill sev-'+h.sev+'">relative friction '+h.score+' (worst = 100) · '+sayLevel(h.sev)+'</span>'+(h.conf!=='ok'?'<span class="pill">'+sayLevel(h.conf)+' confidence · n='+s.n+'</span>':'')+'</div><h3>'+esc(h.title)+'</h3><div class="mono" style="color:var(--muted)">'+esc(h.metric)+'</div><div class="box"><b>Why this hurts.</b> '+h.why+'</div><div class="box exp"><b>Experiment to try.</b> '+h.exp+'</div><div class="btns"><button data-tc="'+i+'">Copy as target condition (AUGENLOOP-TC)</button></div><div class="hc" id="hc'+i+'" aria-live="polite"></div></article>'}).join('')||'<div class="card">No notable friction found. Nice.</div>';
+  if(met.length)$('hotspots').innerHTML+='<p class="card"><b>Already inside the target of this tool:</b> '+LAST.met.map(esc).join('; ')+'.</p>';
   $('hWait').innerHTML=histogram(s.waits,'#E07A4F','h');
   $('hCycle').innerHTML=histogram(s.cycles,'#7A4E6B','h');
   var rs=s.repoStats.slice();
@@ -311,10 +314,12 @@ function render(text,sample){
 var LAST=null,mdURL=null;
 function strip(h){return String(h).replace(/<[^>]+>/g,'')}
 function r1(v){return Math.round(v*10)/10}
-function tcFor(h){var t=h.tc,d=new Date(Date.now()+21*864e5).toISOString().slice(0,10);
+function metTxt(h){return h.tc.metric+' '+r1(h.tc.base)+' '+h.tc.unit+' (target '+r1(h.tc.value)+' '+h.tc.unit+')'}
+function tcFor(h){var t=h.tc,d=new Date(Date.now()+21*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
   return {v:1,source:'friction-hunter',sample:!!LAST.sample,challenge:'Reduce PR friction: '+h.title,statement:'By '+d+', '+t.metric+' is '+(t.value<t.base?'at or below ':'at ')+r1(t.value)+' '+t.unit+' (from '+r1(t.base)+' '+t.unit+' measured now in Friction Hunter).',metric:t.metric,unit:t.unit,base:r1(t.base),value:r1(t.value),date:d,obstacles:[],experiment:'',hypothesis_experiment:strip(h.exp)}}
-function mdReport(){var s=LAST.s,L=['# Friction Hunter report'+(LAST.sample?' (SAMPLE DATA, fictional)':''),'','- Date: '+new Date().toISOString().slice(0,10),'- PRs analysed: '+s.n,'- Review wait p50 / p85: '+fmtH(s.waitP50)+' / '+fmtH(s.waitP85),'- Cycle time p50 / p85: '+fmtH(s.cycleP50)+' / '+fmtH(s.cycleP85),'- CI run failure rate: '+Math.round(s.ciRate*100)+'%','- Per repo only; no author data is used.','','## Ranked hotspots',''];
+function mdReport(){var s=LAST.s,L=['# Friction Hunter report'+(LAST.sample?' (SAMPLE DATA, fictional)':''),'','- Date: '+new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),'- PRs analysed: '+s.n,'- Review wait p50 / p85: '+fmtH(s.waitP50)+' / '+fmtH(s.waitP85),'- Cycle time p50 / p85: '+fmtH(s.cycleP50)+' / '+fmtH(s.cycleP85),'- CI run failure rate: '+Math.round(s.ciRate*100)+'%','- Per repo only; no author data is used.','','## Ranked hotspots',''];
   LAST.H.forEach(function(h,i){L.push('### '+(i+1)+'. '+h.title,'','- Relative friction: '+h.score+' (worst = 100) · severity '+sayLevel(h.sev),'- '+h.metric,'- Why: '+h.why,'- Experiment: '+strip(h.exp),'')});
+  if(LAST.met.length)L.push('Already inside the target of this tool: '+LAST.met.join('; ')+'.','');
   if(LAST.W.length){L.push('## Data quality','');LAST.W.forEach(function(w){L.push('- '+strip(w))});L.push('')}
   L.push('## Repos','','| Repo | PRs | Wait p50 | Cycle p50 | Cycle p85 | CI fail | >400 lines |','|---|---|---|---|---|---|---|');
   s.repoStats.forEach(function(r){L.push('| '+r.repo.replace(/\|/g,'/')+' | '+r.n+' | '+fmtH(r.waitP50)+' | '+fmtH(r.cycleP50)+' | '+fmtH(r.cycleP85)+' | '+Math.round(r.ciRate*100)+'% | '+Math.round(r.big*100)+'% |')});
@@ -345,7 +350,7 @@ function sampleCSV(){
 }
 
 $('analyze').onclick=function(){isSample=false;store($('csv').value);render($('csv').value,false)};
-$('sample').onclick=function(){var t=sampleCSV();$('csv').value=t;isSample=true;store('');render(t,true)};
+$('sample').onclick=function(){if($('csv').value.trim()&&!isSample&&!confirm('Replace what you typed with the sample?'))return;var t=sampleCSV();$('csv').value=t;isSample=true;store('');render(t,true)};
 $('clear').onclick=function(){if($('csv').value.trim()&&!confirm('Clear your data?'))return;$('csv').value='';store('');$('results').hidden=true;$('msg').textContent=''};
 $('file').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$('csv').value=rd.result;store(rd.result);render(rd.result,false)};rd.readAsText(f);e.target.value=''};
 $('template').onclick=function(){

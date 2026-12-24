@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEx Radar · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}html,body{margin:0}
@@ -200,17 +200,24 @@ function sample(){var v={};SURF.forEach(function(s){s.m.forEach(function(r){v[r[
  return {sample:true,team:"Team Kestrel (sample)",qp:"Q2 2026",qc:"Q3 2026",vals:v,sel:"flow"};}
 var st;
 try{st=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){st=null;}
-if(!st||!st.vals){st=sample();}
+if(!st||!st.vals||typeof st.vals!=="object"){st=sample();}
 ORDER.forEach(function(id){if(!st.vals[id]){var d=sample().vals[id];st.vals[id]=d;}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+// The boxes that still hold a number of the sample, as metric.box. A number that a person types is theirs, also when it is the same one.
+function fromSample(){return Array.isArray(st.ex)?st.ex:st.sample?[].concat.apply([],ORDER.map(function(id){return ["b","t","p","c"].map(function(f){return id+"."+f;});})):[];}
+if(!Array.isArray(st.ex)&&!st.sample&&!st.blank){var was=sample().vals;st.ex=[].concat.apply([],ORDER.map(function(id){return ["b","t","p","c"].filter(function(f){return st.vals[id][f]===was[id][f];}).map(function(f){return id+"."+f;});}));}   // saved before the page kept the list
+function own(id,f){st.ex=fromSample().filter(function(x){return x!==id+"."+f;});st.sample=false;}
+function leftOver(){var l=fromSample();return ORDER.filter(function(id){return l.some(function(x){return x.split(".")[0]===id;});}).length;}
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function num(x){return typeof x==="number"&&isFinite(x);}
 
-function mScore(id,which){var v=st.vals[id],x=v[which];if(!num(x)||!num(v.b)||!num(v.t))return null;
+// A target on the wrong side of the baseline would score 100 for getting worse, so it gives no score.
+function wrongWay(id){var v=st.vals[id];return num(v.b)&&num(v.t)&&(v.t-v.b)*META[id].dir<0;}
+function mScore(id,which){var v=st.vals[id],x=v[which];if(!num(x)||!num(v.b)||!num(v.t)||wrongWay(id))return null;
  if(v.t===v.b)return x*META[id].dir>=v.t*META[id].dir?100:0;
  return Math.max(0,Math.min(100,(x-v.b)/(v.t-v.b)*100));}
-function mRaw(id){var v=st.vals[id];if(!num(v.c)||!num(v.b)||!num(v.t)||v.t===v.b)return null;return (v.c-v.b)/(v.t-v.b)*100;}
+function mRaw(id){var v=st.vals[id];if(wrongWay(id)||!num(v.c)||!num(v.b)||!num(v.t)||v.t===v.b)return null;return (v.c-v.b)/(v.t-v.b)*100;}
 function sScore(s,which){var a=[];s.m.forEach(function(r){var k=mScore(r[0],which);if(k!==null)a.push(k);});
  return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:null;}
 function fmt(n){return n===null?"–":Math.round(n);}
@@ -252,6 +259,7 @@ function kata(){var g=gapSurf();if(!g){$("kata").innerHTML='<div class="empty"><
  var M=META[worst],v=st.vals[worst],next=dp(v.c+(v.t-v.c)*0.5),pc=sScore(g,"p"),cc=sScore(g,"c");
  var trend=pc===null?"no previous quarter yet":cc-pc>=0?"improving slowly (+"+Math.round(cc-pc)+" pts)":"slipping ("+Math.round(cc-pc)+" pts)";
  if(worst===null){$("kata").innerHTML='<div class="empty">Add at least one baseline, target and current value to get a suggested kata.</div>';return;}
+ if(ws>=100){$("kata").innerHTML='<div class="empty"><strong>Each metric with data is at its target.</strong><br>Set a new target for one of them, or add data to another surface.</div>';return;}
  $("kata").innerHTML='<span class="pill">Toyota Kata · suggested next target condition</span><h2 style="font-size:22px;margin-top:10px">Focus: <em>'+esc(g.name)+'</em> — health '+fmt(cc)+'/100, '+trend+'</h2>'+
  '<ol><li><strong>Direction (challenge):</strong> bring '+esc(g.name)+' to its targets.</li>'+
  '<li><strong>Current condition:</strong> '+esc(M.name)+' is '+v.c+' '+esc(M.unit)+' (baseline '+v.b+', target '+v.t+') — the weakest metric on this surface at '+Math.round(ws)+'% of the way.</li>'+
@@ -267,14 +275,16 @@ function table(){var s=SURF.filter(function(x){return x.id===st.sel;})[0]||SURF[
  s.m.forEach(function(r){var id=r[0],M=META[id],v=st.vals[id],k=mScore(id,"c");
   h+='<tr><td class="name"><strong>'+esc(M.name)+'</strong><br><span class="muted small">'+esc(M.unit)+' · '+(M.dir>0?"higher is better":"lower is better")+'</span></td><td class="tagc">'+tags(M)+'</td>'+
   ["b","t","p","c"].map(function(f){return '<td data-l="'+{b:"Baseline",t:"Target",p:esc(st.qp),c:esc(st.qc)}[f]+'"><input type="number" step="any" inputmode="decimal" aria-label="'+esc(M.name)+': '+{b:"the baseline",t:"the target",p:"previous period",c:"current period"}[f]+'" data-id="'+id+'" data-f="'+f+'" value="'+(num(v[f])?v[f]:"")+'"></td>';}).join("")+
-  '<td data-l="Progress"><div class="bar" title="'+fmt(k)+'%"><i style="width:'+(k||0)+'%"></i></div><span class="mono">'+(mRaw(id)!==null&&(mRaw(id)<0||mRaw(id)>100)?Math.round(mRaw(id))+'% (raw)':fmt(k)+'%')+'</span></td><td data-l="Trend">'+spark(mScore(id,"p"),k)+'</td></tr>';});
+  '<td data-l="Progress"><div class="bar" title="'+fmt(k)+'%"><i style="width:'+(k||0)+'%"></i></div><span class="mono">'+(mRaw(id)!==null&&(mRaw(id)<0||mRaw(id)>100)?Math.round(mRaw(id))+'% (raw)':fmt(k)+'%')+'</span>'+(wrongWay(id)?'<br><span class="small" style="color:#A84928">No score: the target is worse than the baseline.</span>':'')+'</td><td data-l="Trend">'+spark(mScore(id,"p"),k)+'</td></tr>';});
  $("tbody").innerHTML=h;
- Array.prototype.forEach.call($("tbody").querySelectorAll("input"),function(inp){inp.onchange=function(){var x=parseFloat(String(inp.value).replace(",","."));st.vals[inp.getAttribute("data-id")][inp.getAttribute("data-f")]=isFinite(x)?x:null;markEdited();save();render();};});}
+ Array.prototype.forEach.call($("tbody").querySelectorAll("input"),function(inp){inp.onchange=function(){var x=parseFloat(String(inp.value).replace(",","."));st.vals[inp.getAttribute("data-id")][inp.getAttribute("data-f")]=isFinite(x)?x:null;own(inp.getAttribute("data-id"),inp.getAttribute("data-f"));save();render();};
+ inp.oninput=function(){own(inp.getAttribute("data-id"),inp.getAttribute("data-f"));save();header();execView();};});}
 
-function markEdited(){if(st.sample){st.sample=false;}}
+function markEdited(){own();}
 function header(){$("teamName").value=st.team;$("qPrev").value=st.qp;$("qCur").value=st.qc;
- $("teamBadge").textContent=st.sample?"SAMPLE TEAM · fictional data":st.blank?"Your data":"Your data · edited (started from sample)";
+ $("teamBadge").textContent=st.sample?"SAMPLE TEAM · fictional data":leftOver()?leftTxt():st.blank||st.ex?"Your data":"Your data · edited (started from sample)";
  $("lgPrev").textContent=st.qp;$("lgCur").textContent=st.qc;$("thPrev").textContent=st.qp;$("thCur").textContent=st.qc;}
+function leftTxt(){return leftOver()+" of "+ORDER.length+" metrics still have numbers from the sample";}
 function defs(){var h="";SURF.forEach(function(s){h+='<h3 style="font-size:17px;margin-top:18px">'+esc(s.name)+'</h3>';s.m.forEach(function(r){var M=META[r[0]];
  h+='<div class="def"><h4>'+esc(M.name)+' <span class="muted mono">'+esc(M.id)+'</span></h4><div>'+tags(M)+'</div><p class="small" style="margin:6px 0 0">'+esc(M.def)+' Unit: '+esc(M.unit)+'; '+(M.dir>0?" higher":" lower").trim()+' is better.</p></div>';});});$("defs").innerHTML=h;}
 function overall(w){var a=[];SURF.forEach(function(s){var v=sScore(s,w);if(v!==null)a.push(v);});return a.length?a.reduce(function(p,c){return p+c;},0)/a.length:null;}
@@ -292,19 +302,20 @@ function execView(){var o=overall("c"),op=overall("p"),g=gapSurf(),b=best();
  '<div class="kpi"><span>Quarter over quarter</span><b class="'+(d===null?"":d>=0?"up":"down")+'">'+(d===null?"–":(d>=0?"+":"")+Math.round(d))+'</b></div>'+
  '<div class="kpi"><span>Biggest gap</span><b style="font-size:18px;color:var(--terra)">'+(g?esc(g.name):"–")+'</b></div>'+
  '<div class="kpi"><span>Metrics ≥ halfway</span><b>'+cnt+'<small class="muted" style="font-size:14px">/'+tot+'</small></b></div></div>'+
- (b?'<p class="small" style="margin:0">Biggest win: <strong>'+esc(b.s.name)+'</strong> ('+(b.d>=0?"+":"")+Math.round(b.d)+' pts). Adoption ≠ impact: check the AI Impact surface before claiming ROI.</p>':'');}
+ (b?'<p class="small" style="margin:0">Biggest win: <strong>'+esc(b.s.name)+'</strong> ('+(b.d>=0?"+":"")+Math.round(b.d)+' pts). Adoption ≠ impact: check the AI Impact surface before claiming ROI.</p>':'');
+ if(leftOver()&&!st.sample)$("execBody").innerHTML+='<p class="small"><strong>'+leftTxt()+'.</strong> Type your own numbers, or press “Start blank”.</p>';}
 function render(){header();execView();radar();surfaces();kata();tabs();table();}
 
 $("teamName").onchange=function(){st.team=this.value;markEdited();save();render();};
 $("qPrev").onchange=function(){st.qp=this.value;save();render();};
 $("qCur").onchange=function(){st.qc=this.value;save();render();};
 $("blankBtn").onclick=function(){if(!confirm("Clear all values and start with your own team?"))return;var v={};ORDER.forEach(function(id){v[id]={b:null,t:null,p:null,c:null};});st={sample:false,blank:true,team:"My team",qp:st.qp,qc:st.qc,vals:v,sel:"flow"};save();render();$("csvMsg").textContent="Blank slate — fill baselines/targets or paste CSV.";$("edTitle").scrollIntoView();};
-$("copySum").onclick=function(){var l=summaryLines();if(!l){$("sumMsg").textContent="Add data first.";return;}var t=l.join("\n")+(st.sample?"\n(sample data)":"");
+$("copySum").onclick=function(){var l=summaryLines();if(!l){$("sumMsg").textContent="Add data first.";return;}var t=l.join("\n")+(st.sample?"\n(sample data)":leftOver()?"\n("+leftTxt()+")":"");
  function done(){$("sumMsg").textContent="Copied — paste into Slack or your staff update.";}
  try{navigator.clipboard.writeText(t).then(done,function(){$("sumMsg").textContent=t;});}catch(e){$("sumMsg").textContent=t;}};
 $("jumpKata").onclick=function(){$("kata").scrollIntoView({behavior:"smooth"});};
 Array.prototype.forEach.call(document.querySelectorAll(".mbar button"),function(b){b.onclick=function(){$(b.getAttribute("data-go")).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};});
-$("resetBtn").onclick=function(){st=sample();save();render();$("csvMsg").textContent="Sample data reloaded.";};
+$("resetBtn").onclick=function(){if(!st.sample&&ORDER.some(function(id){var v=st.vals[id];return num(v.b)||num(v.t)||num(v.p)||num(v.c);})&&!confirm("Replace what you typed with the sample?"))return;st=sample();save();render();$("csvMsg").textContent="Sample data reloaded.";};
 $("exportBtn").onclick=function(){var l=["metric_id,baseline,target,prev,current"];ORDER.forEach(function(id){var v=st.vals[id];l.push([id,v.b,v.t,v.p,v.c].map(function(x){return x===null||x===undefined?"":x;}).join(","));});$("csv").value=l.join("\n");$("csvMsg").textContent="Exported "+ORDER.length+" metrics.";};
 // The mark for decimals that a number shows by itself: 3,5 and 1.234,5 a comma, 6.5 and 1,234.5 a point. 1.200 shows none.
 var ONE=/^[-+]?[1-9]\d{0,2}[.,]\d{3}$/,BOTH=/\..*,|,.*\./;
@@ -321,8 +332,8 @@ $("importBtn").onclick=function(){var txt=$("csv").value,ok=0,skip=0,bad=[],neg=
   if(!META[id]){if(!/metric/i.test(c[0]))skip++;return;}
   var v=st.vals[id];["b","t","p","c"].forEach(function(f,i){var raw=c[i+1];if(raw===undefined||raw==="")return;var at=id+"/"+FN[f]+" (“"+raw+"”)";if(ONE.test(raw)&&!dec){two.push(at);return;}
    var x=parseNum(raw,dec);if(!isFinite(x)){bad.push(at);return;}if(x<0){neg.push(id+"/"+FN[f]);return;}
-   v[f]=x;var d=mark(raw)||dec;if(d&&raw.indexOf(d==="."?",":".")>=0)thou++;if(d===","&&raw.indexOf(",")>=0)comma++;});ok++;});
- if(ok)markEdited();save();render();
+   v[f]=x;own(id,f);var d=mark(raw)||dec;if(d&&raw.indexOf(d==="."?",":".")>=0)thou++;if(d===","&&raw.indexOf(",")>=0)comma++;});ok++;});
+ save();render();
  var m="Applied "+ok+" metric rows ("+(D==="\t"?"tab":D===";"?"semicolon":"comma")+"-separated)"+(skip?", skipped "+skip+" unknown id"+(skip>1?"s":""):"")+".";
  if(comma)m+=" "+comma+" number(s) used a decimal comma and were read as decimals (e.g. 3,5 → 3.5).";
  if(thou)m+=" "+thou+" number(s) had thousands separators, which were removed (e.g. 1.200 → 1200).";

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevProd Metrics Catalog · AugenLoop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--t:#A84928;--t2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "DM Sans",system-ui,sans-serif}
@@ -269,11 +269,13 @@ function openBrief(){const d=briefData();if(!d.b.length)return;
  $('brBody').innerHTML=`<p class="note">Goal: <b>${esc(d.g)}</b> · ${d.b.length} metrics · ${d.lead} leading / ${d.lag} lagging · ${d.survey} from developer surveys. Team-level only — never used to rate individuals.</p><ol>`+
  d.items.map(x=>`<li><b>${esc(x.m.name)}</b> <span class="pill ${x.m.ll==="Leading"?"lead":"lag"}">${x.m.ll}</span><br><span class="note">${esc(x.m.def)}</span><div class="pair">Data: ${esc(x.m.src)} · Gaming risk: <span class="risk-${x.m.gr}">${esc(x.m.gr)}</span>${x.pair?` → watch alongside <b>${esc(x.pair)}</b>`:""}</div></li>`).join("")+
  `</ol><p class="note">Ratings are editorial sample estimates, not benchmarks.</p>`;
- $('brMsg').textContent="";$('brief').classList.add('open');$('brClose').focus()}
+ $('brMsg').textContent="";brief(true)}
+// While the brief is open the page behind it is off, and the keyboard goes back to the button after it.
+function brief(on){$('brief').classList.toggle('open',on);[].forEach.call(document.body.children,e=>{if(e!==$('brief'))e.inert=on});$(on?'brClose':'briefBtn').focus()}
 function briefText(){const d=briefData();return `Engineering metrics proposal — ${d.g}\n${d.b.length} metrics (${d.lead} leading, ${d.lag} lagging), team-level only.\n`+d.items.map((x,i)=>`${i+1}. ${x.m.name} [${say(x.m.ll)}] — ${x.m.def}${x.pair?` Guardrail: ${x.pair}.`:""}`).join("\n")}
-$('briefBtn').onclick=openBrief;$('brClose').onclick=()=>$('brief').classList.remove('open');
-$('brief').onclick=e=>{if(e.target.id==="brief")$('brief').classList.remove('open')};
-document.addEventListener('keydown',e=>{if(e.key==="Escape")$('brief').classList.remove('open')});
+$('briefBtn').onclick=openBrief;$('brClose').onclick=()=>brief(false);
+$('brief').onclick=e=>{if(e.target.id==="brief")brief(false)};
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&$('brief').classList.contains('open'))brief(false)});
 $('brCopy').onclick=()=>{const t=briefText();try{navigator.clipboard.writeText(t).then(()=>$('brMsg').textContent="Copied.",()=>$('brMsg').textContent="Copy blocked — select the text above.")}catch(e){$('brMsg').textContent="Copy blocked — select the text above."}};
 if(matchMedia('(min-width:980px)').matches)$('fdet').open=true;if(st.goal)$('goal').value=st.goal;
 $('total').textContent=M.length;renderB();render();

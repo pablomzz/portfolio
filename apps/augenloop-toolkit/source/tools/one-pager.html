@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevEx One-Pager · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="pageStyle">@page{size:A4 landscape;margin:0}
 /* a11y: WCAG 2.2 AA helpers */
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -138,6 +138,8 @@ function blank(){return{org:"",period:"",health:"",surf:["","","","","","",""],t
 var st=null;
 try{st=JSON.parse(localStorage.getItem(KEY));}catch(e){st=null;}
 if(!st||!st.surf||st.surf.length!==7||!st.trends)st=sample();
+// A page that a person changed. The sample itself is no loss.
+function typed(){var p=function(x){return JSON.stringify(["org","period","health","surf","trends","risk","ask","methods"].map(function(k){return x[k];}),function(k,v){return typeof v==="number"?String(v):v;});};return p(st)!==p(sample())&&p(st)!==p(blank());}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -283,7 +285,7 @@ function md(){var L=[];L.push("# Developer Experience one-pager — "+(st.org||"
  return L.join("\n")+"\n";}
 
 $("f").addEventListener("input",function(){fromForm();save();render();});
-$("loadSample").onclick=function(){var m=st.mode;st=sample();st.mode=m;toForm();save();render();$("msg").textContent="Sample loaded (fictional data).";};
+$("loadSample").onclick=function(){if(typed()&&!confirm("Replace what you typed with the sample?"))return;var m=st.mode;st=sample();st.mode=m;toForm();save();render();$("msg").textContent="Sample loaded (fictional data).";};
 $("clearAll").onclick=function(){if(!confirm("Clear all your inputs?"))return;st=blank();toForm();save();render();$("msg").textContent="Cleared. Enter your own numbers.";};
 $("mSlide").onclick=function(){st.mode="slide";save();render();};
 $("mA4").onclick=function(){st.mode="a4";save();render();};

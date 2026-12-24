@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First 90 Days · Head of DevEx / AI Enablement · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--sh:0 6px 24px rgba(42,33,28,.07)}
 *{box-sizing:border-box}
@@ -151,7 +151,7 @@ var OPTS={
 var CONS=[['budget','No new budget'],['regulated','Regulated / compliance'],['security','Restricted AI tools'],['remote','Fully distributed'],['buyin','Skeptical leadership'],['freeze','Hiring freeze']];
 var KEY='augenloop.first90.v1';
 var st={size:'150',maturity:'assisted',mandate:'speed',cons:{},done:{}};
-try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in st){if(s[k]!==undefined)st[k]=s[k];}}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){for(var k in st){if(s[k]!=null&&typeof s[k]===typeof st[k])st[k]=s[k];}}}catch(e){}
 /* old 4-level labels -> canonical 5-level scale */
 var OLDM={experimenting:'assisted',adopting:'fluent'};if(OLDM[st.maturity])st.maturity=OLDM[st.maturity];
 ['size','maturity','mandate'].forEach(function(k){if(!OPTS[k].some(function(o){return o[0]===st[k];}))st[k]=OPTS[k][1][0];});

@@ -29,5 +29,6 @@ svg[role=img]{overflow:visible}
 [aria-invalid=true]{border-color:var(--acc)!important;outline:1px solid var(--acc)}
 .ask{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--panel);color:var(--text);font:16px/1.5 'DM Sans',system-ui,sans-serif}.ask::backdrop{background:rgba(42,33,28,.45)}.ask p{margin:0 0 16px;white-space:pre-line}.ask div{display:flex;gap:8px;flex-wrap:wrap}
 .ask button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:600 15px 'DM Sans',system-ui,sans-serif;cursor:pointer}.ask button.ask-main{background:var(--acc);color:var(--on)}
+.damaged{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px;padding:12px 18px;border:1.5px solid var(--acc);border-radius:18px;background:var(--panel);color:var(--text);font:16px/1.5 'DM Sans',system-ui,sans-serif}.damaged p{margin:0}.damaged :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:none;color:var(--acc);font:600 15px 'DM Sans',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .framed .prints{display:none!important}
 @media print{:root{color-scheme:light!important}.home-bar,.stage-close{display:none!important}}

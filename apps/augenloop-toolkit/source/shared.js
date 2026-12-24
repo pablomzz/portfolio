@@ -1,18 +1,44 @@
-/* What each page of the toolkit shares. It runs first. claude.ai refuses confirm(), print() and a normal download inside a page. */
 (function () {
+  /* What each page of the toolkit shares. It runs first. claude.ai refuses confirm(), print() and a normal download inside a page. */
   var root = document.documentElement, framed = window !== window.parent;
   var tool = (location.pathname.match(/\/tools\/([\w-]+\.html)$/) || [])[1];
 
   /* ---- buttons that print hide inside another page, where print() does nothing ---- */
   if (framed) root.classList.add("framed");
 
+  /* ---- a tool that stops while it opens, because what it saved here is damaged, would stop each time. It says so, and the
+     person can keep a file of what was saved and start the tool again. ---- */
+  var read = {}, opening = true;
+  try {
+    var store = window.localStorage, seen = new Proxy(store, {
+      get: function (s, k) {
+        if (k === "getItem") return function (name) { var v = s.getItem(name); if (opening && v !== null) read[name] = v; return v; };
+        var v = Reflect.get(s, k, s); return typeof v === "function" ? v.bind(s) : v;
+      },
+      set: function (s, k, v) { s[k] = v; return true; }
+    });
+    Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return seen; } });
+  } catch (e) { /* the browser keeps nothing here */ }
+  window.addEventListener("load", function () { setTimeout(function () { opening = false; }, 0); });
+  function damaged() {
+    if (document.getElementById("al-damaged") || !document.body) return;
+    var box = document.createElement("div"), p = document.createElement("p"), keep = document.createElement("a"), again = document.createElement("button");
+    box.id = "al-damaged"; box.className = "damaged"; box.setAttribute("role", "alert");
+    p.textContent = "This tool cannot open what it saved in this browser.";
+    keep.textContent = "Download what it saved"; keep.download = "saved.json"; keep.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(read, null, 1));
+    again.type = "button"; again.textContent = "Clear it and start again";
+    again.onclick = function () { opening = false; Object.keys(read).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* the same */ } }); location.reload(); };
+    box.append(p, keep, again); document.body.prepend(box);
+  }
+
   /* ---- after a change of language the project starts at the menu: go on to the tool that was open ---- */
+  function goOn(was) { return was && was.lang !== root.lang && /^[\w-]+\.html$/.test(was.tool) ? "tools/" + was.tool : ""; }
   try {
     var KEY = "al-open", was = JSON.parse(sessionStorage.getItem(KEY) || "null");
     if (tool) sessionStorage.setItem(KEY, JSON.stringify({ tool: tool, lang: root.lang }));
     else {
       sessionStorage.removeItem(KEY);
-      if (was && was.lang !== root.lang) location.replace("tools/" + was.tool);
+      if (goOn(was)) location.replace(goOn(was));
     }
   } catch (e) { /* the browser keeps nothing here */ }
 
@@ -39,7 +65,7 @@
     throw new Asked();
   };
   function Asked() { this.message = "waiting for an answer"; }
-  window.addEventListener("error", function (e) { if (e.error instanceof Asked) { e.preventDefault(); e.stopImmediatePropagation(); } });
+  window.addEventListener("error", function (e) { if (e.error instanceof Asked) { e.preventDefault(); e.stopImmediatePropagation(); } else if (opening && e.error && Object.keys(read).length) damaged(); });
 
   /* ---- a drawing gets smaller on a phone, and its words do not: 12 px on the screen at least. The one-pager is a sheet to print. ---- */
   var due = 0;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Target Condition Generator · AugenLoop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',system-ui,sans-serif}
@@ -179,21 +179,21 @@ function build(p,weeks,start,base,cc){
  var unit=p[3],dir=p[4],rel=p[5]*Math.min(1.6,Math.sqrt(weeks/8)),b=base!=null?base:(BASE[unit]!=null?BASE[unit]:10),t;
  if(dir<0)t=b*(1-Math.min(rel,0.8));else if(unit.indexOf("%")===0)t=Math.min(95,b*(1+rel));else t=b*(1+rel);
  var date=addDays(start,weeks*7);
- var bl=m?"measured "+fmt(b)+" "+un(unit)+(m.date?" on "+m.date:""):"~"+fmt(b)+" "+un(unit)+", sample baseline";
- return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:fmt(b),measured:!!m,baseLabel:bl,target:fmt(t),process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
+ var real=!!m&&!m.sample,bl=real?"measured "+fmt(b)+" "+un(unit)+(m.date?" on "+m.date:""):"~"+fmt(b)+" "+un(unit)+", sample baseline";
+ return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:fmt(b),measured:real,baseLabel:bl,target:fmt(t),process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
   statement:"By "+date+", "+lc1(p[2])+" is "+(dir<0?"≤ ":"≥ ")+fmt(t)+" "+un(unit)+" (from "+bl+"), while "+procClause(p[6],p[7])+"."};
 }
 var state=load();
-function readCC(){var v=$("ccVal").value,o={v:1,metric:$("ccMetric").value.trim(),unit:$("ccUnit").value.trim(),value:v===""?null:+v,date:$("ccDate").value,team:$("ccTeam").value.trim(),observations:$("ccObs").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};if(state&&state.cc&&state.cc.steps)o.steps=state.cc.steps;return (o.metric||o.value!=null||o.observations.length)?o:null}
+function readCC(){var v=$("ccVal").value,o={v:1,metric:$("ccMetric").value.trim(),unit:$("ccUnit").value.trim(),value:v===""?null:+v,date:$("ccDate").value,team:$("ccTeam").value.trim(),observations:$("ccObs").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};if(state&&state.cc&&state.cc.steps)o.steps=state.cc.steps;if(state&&state.cc&&state.cc.sample&&state.cc.value===o.value)o.sample=true;return (o.metric||o.value!=null||o.observations.length)?o:null}
 function fillCC(c){c=c||{};$("ccMetric").value=c.metric||"";$("ccUnit").value=c.unit||"";$("ccVal").value=c.value!=null&&!isNaN(c.value)?c.value:"";$("ccDate").value=c.date||"";$("ccTeam").value=c.team||"";$("ccObs").value=(c.observations||[]).join("\n")}
 function importCC(){var raw=$("ccCode").value.trim(),msg=$("ccMsg");msg.className="hint";$("ccCode").removeAttribute("aria-invalid");var bad=function(){msg.className="ccbad";$("ccCode").setAttribute("aria-invalid","true")};
  var i=raw.indexOf("AUGENLOOP-CC:");if(i<0){bad();msg.textContent=/AUGENLOOP-(TC|OBS|IDX):/.test(raw)?"That is a different AugenLoop code — this field needs one starting with AUGENLOOP-CC:.":"Paste a code that starts with AUGENLOOP-CC:.";return}
  try{var c=JSON.parse(decodeURIComponent(escape(atob(raw.slice(i+13).replace(/\s+/g,"")))));if(typeof c!=="object"||!c)throw 0;
   c.value=(c.value===""||c.value==null)?null:+c.value;c.observations=Array.isArray(c.observations)?c.observations.map(String):[];c.steps=Array.isArray(c.steps)?c.steps.map(String):[];
-  state.cc=c;fillCC(c);save(state);msg.className="ccok";msg.textContent="Imported: "+(c.metric||"metric")+(c.value!=null?" = "+c.value+" "+(c.unit||""):", without a value: measure it first, or type it below")+(c.date?" on "+c.date:"")+(c.steps.length?" · "+c.steps.length+" process steps":"")+".";
+  state.cc=c;fillCC(c);save(state);msg.className="ccok";msg.textContent="Imported: "+(c.metric||"metric")+(c.value!=null?" = "+c.value+" "+(c.unit||""):", without a value: measure it first, or type it below")+(c.date?" on "+c.date:"")+(c.steps.length?" · "+c.steps.length+" process steps":"")+".";if(c.sample)msg.textContent+=" It is sample data, so it does not count as measured.";
   if(state.items&&state.items.length)generate()}catch(e){bad();msg.textContent="Could not read that code — copy it again from Current Condition Walk."}}
 function generate(){
- var ch=$("ch").value.trim(),pain=$("pain").value.trim(),wk=+$("hz").value,start=$("start").value||new Date().toISOString().slice(0,10);
+ var ch=$("ch").value.trim(),pain=$("pain").value.trim(),wk=+$("hz").value,start=$("start").value||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
  $("ch").toggleAttribute("aria-invalid",false);if(!ch){$("ch").setAttribute("aria-invalid","true");$("ch").setAttribute("aria-describedby","matchInfo");$("ch").focus();$("matchInfo").textContent="Add a challenge first.";return}
  if($("ccMsg").className==="ccbad"){$("ccMsg").className="hint";$("ccMsg").textContent="";$("ccCode").removeAttribute("aria-invalid")}
  var cc=readCC(),ws=toks(ch+" "+pain+" "+(cc?cc.metric:""));
@@ -223,7 +223,7 @@ function smart(it,ch){
  r.A=!extreme&&ratio<=5;
  var cw=toks(ch).map(stem);r.R=cw.length===0||(it.rel>0&&low.indexOf(it.outcome.toLowerCase())>=0)||cw.some(function(w){return w.length>2&&(low.indexOf(w)>=0)})||toks(it.theme+" "+it.outcome).some(function(w){return cw.indexOf(stem(w))>=0})||/\b(lead|ai|quality|incident|review|deploy|onboard|focus|ia|calidad|revisi|despliegue|incorporaci|foco)/.test(low)&&scoreP(["",low],toks(ch))>0;
  r.T=/\b20\d\d-\d\d-\d\d\b|\bby (end of |q[1-4]|week|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d)|\bpara (el |la |fin|ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic|\d)/i.test(s);
- var tips={S:"Name one concrete metric (e.g. 'median lead time').",M:"Add a number and a direction (≤ / ≥).",A:"Avoid 0%/100%/'never'; keep the stretch under ~5× baseline.",R:"Connect it to words from your challenge.",T:"Add a date, e.g. 'By 2027-01-15'."};
+ var tips={S:"Name one concrete metric (e.g. 'median lead time').",M:"Add a number and a direction (≤ / ≥).",A:"Avoid 0%/100%/'never'; keep the stretch under ~5× baseline.",R:"Connect it to words from your challenge.",T:"Add a date, e.g. 'By "+addDays(Date.now(),56)+"'."};
  return {r:r,tips:tips,n:Object.keys(r).filter(function(k){return r[k]}).length};
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -277,7 +277,7 @@ $("ccImp").onclick=importCC;$("ccCode").addEventListener("keydown",function(e){i
 $("ccCode").addEventListener("paste",function(){setTimeout(importCC,0)});
 if(state.cc)fillCC(state.cc);
 $("libN").textContent=L.length;$("gen").onclick=generate;
-$("start").value=state.start||new Date().toISOString().slice(0,10);
+$("start").value=state.start||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 // What a person types stays after a change of language, before they generate too.
 var DRAFT=KEY+".draft",TYPED=["ch","pain","hz","start","ccMetric","ccUnit","ccVal","ccDate","ccTeam","ccObs"];
 TYPED.forEach(function(k){$(k).addEventListener("input",function(){var o={};TYPED.forEach(function(x){o[x]=$(x).value});try{localStorage.setItem(DRAFT,JSON.stringify(o))}catch(e){}})});

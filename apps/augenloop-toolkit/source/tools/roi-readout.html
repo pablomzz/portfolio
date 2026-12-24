@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI ROI Readout Builder · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tc2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;
 --fd:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'DM Mono',ui-monospace,monospace;--sh:0 8px 28px rgba(42,33,28,.08)}
@@ -168,12 +168,16 @@ var SAMPLE={org:'Sample Org (fictional)',
  nResp:{a:74},nPr:{a:1850},weeks:{a:8}};
 SAMPLE.seats.b=200;
 var state={org:'',sample:false,v:{}};
+// The boxes that still hold a number of the sample, as name.box. A number that a person types is theirs, also when it is the same one.
+function fromSample(){return Array.isArray(state.ex)?state.ex:[]}
+function leftTxt(){var l=fromSample();return FIELDS.map(function(f){var b=l.indexOf(f[0]+'.b')>=0,a=l.indexOf(f[0]+'.a')>=0;return b&&a?f[1]:b?f[1]+' before':a?f[1]+(f[4]?' after':''):''}).filter(Boolean).join(', ')}
 
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(x){var n=parseFloat(x);return isFinite(n)?n:null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v)state=s}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v)state=s}catch(e){}
+  if(!Array.isArray(state.ex))state.ex=[].concat.apply([],FIELDS.map(function(f){return ['b','a'].filter(function(p){var x=(SAMPLE[f[0]]||{})[p];return x!=null&&(state.v[f[0]]||{})[p]===x}).map(function(p){return f[0]+'.'+p})}))}   // saved before the page kept the list
 
 function buildInputs(){
   var half=Math.ceil(FIELDS.length/2),h='<tr><th>Metric</th><th>Before</th><th>After</th><th>Source</th></tr>';
@@ -192,7 +196,7 @@ function buildInputs(){
   document.querySelectorAll('[data-k]').forEach(function(inp){
     inp.addEventListener('input',function(){
       var k=inp.dataset.k,p=inp.dataset.p;state.v[k]=state.v[k]||{};state.v[k][p]=p==='s'?inp.value:num(inp.value);
-      state.sample=false;render();save();
+      state.ex=fromSample().filter(function(x){return x!==k+'.'+p});state.sample=false;render();save();
     });
   });
   el('org').addEventListener('input',function(){state.org=this.value;state.sample=false;render();save()});
@@ -232,12 +236,14 @@ function confidence(k){
 function delta(k){
   var b=g(k,'b'),a=g(k,'a');if(b==null||a==null)return null;
   var f=FIELDS.filter(function(x){return x[0]===k})[0],abs=a-b,rel=b!==0?abs/Math.abs(b):null;
-  var better=f[5]?abs<0:abs>0,thr=rel==null?0:Math.abs(rel);
+  var better=f[5]?abs<0:abs>0,thr=rel==null?(abs?1:0):Math.abs(rel);   // from zero, each change is a change
   return{b:b,a:a,abs:abs,rel:rel,cls:thr<0.03?'flat':(better?'good':'bad'),better:better&&thr>=0.03,worse:!better&&thr>=0.03};
 }
 function compute(){
   var r={};
-  var seats=g('seats','a'),wau=g('wau','a'),hc=g('headcount','a'),lic=g('license','a'),rate=g('rate','a'),saved=g('saved','a');
+  var seats=g('seats','a'),wau=g('wau','a');
+  if(seats!=null&&wau>seats)addW('Weekly active users ('+wau+') are more than the licensed seats ('+seats+'). Check both, because the value counts each active user.');
+  var hc=g('headcount','a'),lic=g('license','a'),rate=g('rate','a'),saved=g('saved','a');
   r.activation=seats&&wau!=null?wau/seats:null;
   r.reach=hc&&wau!=null?wau/hc:null;
   r.licCost=seats!=null&&lic!=null?seats*lic*12:null;r.enable=g('enable','a');
@@ -288,7 +294,7 @@ function rowHtml(k,label,unit){
 }
 var r_;
 function render(){
-  WARN=[];var r=r_=compute(),org=state.org||'Your org',now=new Date().toISOString().slice(0,10);
+  WARN=[];var left=leftTxt(),r=r_=compute(),org=state.org||'Your org',now=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
   el('sampleTag').hidden=!state.sample;
   var vc=confidence('saved');var valConf=r.gross==null?'—':r.flowBetter?(vc.lvl==='High'?'Medium':vc.lvl):'Low';
   var sayConf=SAY[valConf]||valConf,confWhy=r.gross==null?'Not enough inputs to rate.':sayConf+': value rests on self-reported time saved ('+vc.why+')'+(r.flowBetter?'; telemetry shows a flow gain, which caps it at Medium':'; no telemetry flow gain backs it up')+(r.qWorse?'; quality regressed':'')+'.';
@@ -296,7 +302,7 @@ function render(){
   var w=el('warns');w.hidden=!WARN.length;w.innerHTML=WARN.length?'<b>Check inputs:</b><ul class="tight">'+WARN.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'';
   var th='<tr><th>Metric</th><th>Before</th><th>After</th><th>Δ</th><th>Conf.</th></tr>';
   var h='';
-  h+='<div class="ro-head"><div><span class="pill">Executive readout</span>'+(state.sample?' <span class="pill sample">Sample data — fictional</span>':'')+'<h2>AI tooling ROI · '+esc(org)+'</h2></div><div class="note">'+now+' · window '+fmt(g('weeks','a'),0)+' wks · n='+fmt(g('nResp','a'),0)+' survey / '+fmt(g('nPr','a'),0)+' PRs</div></div>';
+  h+='<div class="ro-head"><div><span class="pill">Executive readout</span>'+(state.sample?' <span class="pill sample">Sample data — fictional</span>':left?' <span class="pill sample">partly sample numbers</span>':'')+'<h2>AI tooling ROI · '+esc(org)+'</h2></div><div class="note">'+now+' · window '+fmt(g('weeks','a'),0)+' wks · n='+fmt(g('nResp','a'),0)+' survey / '+fmt(g('nPr','a'),0)+' PRs</div></div>'+(left&&!state.sample?'<p class="note"><b>Still from the sample:</b> '+esc(left)+'. Type your own number in each box, also when it is the same.</p>':'');
   h+='<div class="kpis">'+
    '<div class="kpi"><span>Seat activation</span><b>'+(r.activation==null?'—':fmt(r.activation*100,0)+'%')+'</b></div>'+
    '<div class="kpi"><span>PRs AI-assisted</span><b>'+(g('aiPr','a')==null?'—':fmt(g('aiPr','a'),0)+'%')+'</b></div>'+
@@ -307,11 +313,11 @@ function render(){
    (r.qWorse?'<span class="chip">Quality regressed — value at risk</span>':'')+
    '<p class="note"><b>Why '+sayConf+':</b> '+esc(confWhy)+' Confidence here means data quality, not statistical significance — for significance use <a href="baseline-diff.html">Baseline Diff</a>.</p>';
   h+='<div class="cols">';
-  h+='<div class="sec adopt"><h3>Adoption <span class="note">— usage, not value</span></h3><table class="d">'+th+rowHtml('seats','Licensed seats','')+rowHtml('wau','Weekly active','')+rowHtml('aiPr','PRs AI-assisted','%')+'</table>'+
+  h+='<div class="sec adopt" tabindex="0" role="region" aria-label="Adoption"><h3>Adoption <span class="note">— usage, not value</span></h3><table class="d">'+th+rowHtml('seats','Licensed seats','')+rowHtml('wau','Weekly active','')+rowHtml('aiPr','PRs AI-assisted','%')+'</table>'+
      '<p class="note" style="margin-top:6px">Reach: '+(r.reach==null?'—':fmt(r.reach*100,0)+'% of engineers active weekly')+'.</p></div>';
   h+='<div class="sec impact" tabindex="0" role="region" aria-label="Impact"><h3>Impact <span class="note">— outcomes</span></h3><table class="d">'+th+rowHtml('lead','Lead time','d')+rowHtml('cycle','PR cycle','h')+rowHtml('deploys','Deploys','/wk')+rowHtml('cfr','Change fail','%')+rowHtml('rework','Rework','%')+rowHtml('survey','DevEx score','/5')+'</table></div>';
   // value
-  h+='<div class="sec"><h3>Value range (annual)</h3>';
+  h+='<div class="sec" tabindex="0" role="region" aria-label="Value range (annual)"><h3>Value range (annual)</h3>';
   if(r.val){
     h+='<div class="range"><div><small>Conservative</small><b>'+money(r.val.c)+'</b><small>'+(r.net?'net '+money(r.net.c):'')+'</small></div><div class="mid"><small>Likely</small><b>'+money(r.val.l)+'</b><small>'+(r.net?'net '+money(r.net.l):'')+'</small></div><div><small>Optimistic</small><b>'+money(r.val.o)+'</b><small>'+(r.net?'net '+money(r.net.o):'')+'</small></div></div>'+
       '<p class="note">Boxes show value before cost (net below each). Optimistic assumes no quality haircut and full redeployment of saved time. <span class="gross">Gross self-reported (undiscounted, not a value claim): '+money(r.gross)+'</span></p>';
@@ -333,7 +339,7 @@ function mdRow(k,label){var d=r_.D[k],c=confidence(k);if(!d)return'| '+label+' |
 function toMd(r,org,now,valConf){
   var L=[];
   L.push('# AI tooling ROI readout · '+org);
-  if(state.sample)L.push('\n> **Sample data — fictional. Not real results.**');
+  if(state.sample)L.push('\n> **Sample data — fictional. Not real results.**');else if(leftTxt())L.push('\n> **Still from the sample:** '+leftTxt());
   L.push('\n_'+now+' · window '+fmt(g('weeks','a'),0)+' weeks · n='+fmt(g('nResp','a'),0)+' survey respondents, '+fmt(g('nPr','a'),0)+' PRs_');
   var th='| Metric | Before | After | Δ | Confidence |\n|---|---|---|---|---|';
   L.push('\n## Adoption (usage, not value)\n'+th);
@@ -358,13 +364,13 @@ function toMd(r,org,now,valConf){
   return L.join('\n');
 }
 function loadSample(){
-  state={org:SAMPLE.org,sample:true,v:{}};
-  FIELDS.forEach(function(f){var s=SAMPLE[f[0]]||{};state.v[f[0]]={b:s.b!=null?s.b:null,a:s.a!=null?s.a:null,s:f[6]}});
+  state={org:SAMPLE.org,sample:true,v:{},ex:[]};
+  FIELDS.forEach(function(f){var s=SAMPLE[f[0]]||{};['b','a'].forEach(function(p){if(s[p]!=null)state.ex.push(f[0]+'.'+p)});state.v[f[0]]={b:s.b!=null?s.b:null,a:s.a!=null?s.a:null,s:f[6]}});
   fillInputs();render();save();
 }
 buildInputs();load();
 if(!state.v||!Object.keys(state.v).length)loadSample();else{fillInputs();render()}
-el('loadSample').addEventListener('click',loadSample);
+el('loadSample').addEventListener('click',function(){if(!state.sample&&Object.keys(state.v).some(function(k){return state.v[k].a!=null||state.v[k].b!=null})&&!confirm('Replace what you typed with the sample?'))return;loadSample()});
 el('clearAll').addEventListener('click',function(){if((state.org||Object.keys(state.v||{}).length)&&!confirm('Clear all your numbers?'))return;state={org:'',sample:false,v:{}};fillInputs();render();save()});
 el('printBtn').addEventListener('click',function(){window.print()});
 })();

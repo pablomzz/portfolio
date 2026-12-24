@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baseline Diff · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}
@@ -126,12 +126,15 @@ function sniff(t){const line=(t.split(/\r?\n/).find(l=>l.trim())||'');const cnt=
 function parseCSV(t){const D=sniff(t);const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c===D){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);
   if(!rows.length)return{headers:[],data:[]};const headers=rows[0].map(h=>h.trim());return{delim:D,headers,data:rows.slice(1).map(x=>Object.fromEntries(headers.map((h,i)=>[h,(x[i]||'').trim()])))}}
 function norm(h){return h.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
-function detect(headers){const m={},sure={};for(const role in ROLES){const cands=ROLES[role];let hit=headers.find(h=>cands.includes(norm(h)));sure[role]=!!hit;if(!hit){const key={created:'creat',review:'review',end:/merg|deploy|close/}[role];hit=headers.find(h=>key instanceof RegExp?key.test(norm(h)):norm(h).includes(key))}m[role]=hit||''}return{m,sure}}
-function toMs(v){if(!v)return NaN;if(/^\d{9,13}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.');return n<1e11?n*1000:n}const d=Date.parse(v.includes('T')||v.includes('Z')?v:v.replace(' ','T'));return d}
+function detect(headers){const m={},sure={};for(const role in ROLES){const cands=ROLES[role];let hit=cands.map(c=>headers.find(h=>norm(h)===c)).find(Boolean);sure[role]=!!hit;if(!hit){const key={created:'creat',review:'review',end:/merg|deploy|close/}[role];hit=headers.find(h=>key instanceof RegExp?key.test(norm(h)):norm(h).includes(key))}m[role]=hit||''}return{m,sure}}
+// A database writes 2026-10-05 14:00:00+00, and git writes -0300. The browser reads them only as T14:00:00+00:00.
+const STAMP=/^(\d{4}-\d\d-\d\d)[ T](\d\d?:\d\d(?::\d\d(?:\.\d+)?)?) ?(Z|UTC|[+-]\d\d(?::?\d\d)?)$/i;
+function toMs(v){if(!v)return NaN;const s=STAMP.exec(v);if(s)return Date.parse(`${s[1]}T${s[2].padStart(s[2].indexOf(':')<2?s[2].length+1:0,'0')}${/^[+-]/.test(s[3])?s[3].slice(0,3)+':'+(s[3].slice(3).replace(':','')||'00'):'Z'}`);if(/^\d{9,13}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.');return n<1e11?n*1000:n}const d=Date.parse(v.includes('T')||v.includes('Z')?v:v.replace(' ','T'));return d}
 // 05/10/2026 can be May or October, so it is counted and not guessed.
 const UNCLEAR=/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}(\D|$)/;
-function durations(parsed,m){const cyc=[],rev=[];let unclear=0,bad=0,badEnd=0,noEnd=0,neg=0,negRev=0,dup=0;const idCol=parsed.headers.find(h=>['id','number','pr','pr_id','key','deploy_id'].includes(norm(h)));const seen=new Set();const ms=v=>{if(UNCLEAR.test(v||'')){unclear++;return NaN}return toMs(v)};
-  for(const row of parsed.data){if(idCol&&row[idCol]){if(seen.has(row[idCol])){dup++;continue}seen.add(row[idCol])}const c=ms(row[m.created]);if(isNaN(c)){bad++;continue}const ev=row[m.end],e=ms(ev);if(!ev)noEnd++;else if(isNaN(e))badEnd++;else if(e<c)neg++;else cyc.push((e-c)/36e5);if(m.review){const r=ms(row[m.review]);if(!isNaN(r)){if(r>=c)rev.push((r-c)/36e5);else negRev++}}}
+function durations(parsed,m){const cyc=[],rev=[];let unclear=0,bad=0,badEnd=0,noEnd=0,neg=0,negRev=0,dup=0;const idCol=parsed.headers.find(h=>['id','number','pr','pr_id','key','deploy_id'].includes(norm(h))),repoCol=parsed.headers.find(h=>['repo','repository','repo_name','project','project_name','service'].includes(norm(h)));const seen=new Set();const ms=v=>{if(UNCLEAR.test(v||'')){unclear++;return NaN}return toMs(v)};
+  for(const row of parsed.data){if(idCol&&row[idCol]){const id=(row[repoCol]||'')+' #'+row[idCol];if(seen.has(id)){dup++;continue}seen.add(id)}   // each repository counts its pull requests from 1
+    const c=ms(row[m.created]);if(isNaN(c)){bad++;continue}const ev=row[m.end],e=ms(ev);if(!ev)noEnd++;else if(isNaN(e))badEnd++;else if(e<c)neg++;else cyc.push((e-c)/36e5);if(m.review){const r=ms(row[m.review]);if(!isNaN(r)){if(r>=c)rev.push((r-c)/36e5);else negRev++}}}
   return{cyc,rev,unclear,bad,badEnd,noEnd,neg,negRev,dup,n:parsed.data.length}}
 
 // stats
@@ -213,7 +216,7 @@ function run(redetect=true){const ta=$('csvA').value.trim(),tb=$('csvB').value.t
   h+=`<section class="card"><h2>5 · Export</h2><p>Share the result as a Markdown report.</p><a class="filebtn" style="display:inline-block;text-decoration:none" id="dl" download="baseline-diff-report.md" href="data:text/markdown;charset=utf-8,${encodeURIComponent(lastReport)}">Download Markdown report</a></section>`;
   $('out').innerHTML=h}
 
-function report(metrics,warns,caveats){let s=`# Baseline Diff report\n\n_Generated ${new Date().toISOString().slice(0,10)} with AugenLoop Baseline Diff (prototype)._${sampleLoaded?'\n\n> **SAMPLE DATA** — synthetic, not real team results.':''}\n\n## Verdict\n\n`;
+function report(metrics,warns,caveats){let s=`# Baseline Diff report\n\n_Generated ${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)} with AugenLoop Baseline Diff (prototype)._${sampleLoaded?'\n\n> **SAMPLE DATA** — synthetic, not real team results.':''}\n\n## Verdict\n\n`;
   metrics.filter(m=>m.r).forEach(m=>s+=`- **${m.name}: ${VERD[m.r.verdict][0]}** — p50 ${fh(m.r.p50.before)} → ${fh(m.r.p50.after)} (${fs(m.r.p50.diff)}, 95% CI ${fs(m.r.p50.ci[0])} to ${fs(m.r.p50.ci[1])}); Mann-Whitney p=${fp(m.r.mw.p)}\n`);
   s+=`\n## Numbers\n\n| Metric | Stat | n before/after | Before | After | Diff | 95% CI |\n|---|---|---|---|---|---|---|\n`;metrics.filter(m=>m.r).forEach(m=>['p50','p85'].forEach(k=>{const x=m.r[k];s+=`| ${m.name} | ${k} | ${m.r.na}/${m.r.nb} | ${fh(x.before)} | ${fh(x.after)} | ${fs(x.diff)} | ${fs(x.ci[0])} … ${fs(x.ci[1])} |\n`}));
   if(warns.length)s+=`\n## Warnings\n\n${warns.map(w=>'- '+w).join('\n')}\n`;s+=`\n## Caveats\n\n${caveats.map(c=>'- '+c).join('\n')}\n\n## Method\n\nPercentile bootstrap (${bootB(metrics[0].r.na+metrics[0].r.nb)} resamples, seeded mulberry32 = 20261119) on after − before; Mann-Whitney U (normal approx., tie-corrected) as cross-check. Verdict: CI excludes 0 and p < 0.05.\n`;return s}
@@ -226,7 +229,7 @@ function genSample(){const rnd=mulberry32(42),gauss=()=>{let u=0,v=0;while(!u)u=
 function readFile(inp,ta){inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(ta).value=r.result;sampleLoaded=false;save()};r.readAsText(f)}}
 readFile($('fileA'),'csvA');readFile($('fileB'),'csvB');
 ['csvA','csvB'].forEach(id=>$(id).addEventListener('input',()=>{sampleLoaded=false;save()}));
-$('run').onclick=()=>{$('msg').className='msg';$('msg').textContent='Computing… (large files take a second or two)';setTimeout(()=>run(true),30)};$('sample').onclick=genSample;$('clear').onclick=()=>{if(($('csvA').value||$('csvB').value)&&!confirm('Clear both periods?'))return;$('csvA').value=$('csvB').value='';mapping={A:null,B:null};sampleLoaded=false;$('out').innerHTML='';$('mapPanel').innerHTML='';$('msg').textContent='';save()};
+$('run').onclick=()=>{$('msg').className='msg';$('msg').textContent='Computing… (large files take a second or two)';setTimeout(()=>run(true),30)};$('sample').onclick=()=>{if(($('csvA').value.trim()||$('csvB').value.trim())&&!sampleLoaded&&!confirm('Replace what you typed with the sample?'))return;genSample()};$('clear').onclick=()=>{if(($('csvA').value||$('csvB').value)&&!confirm('Clear both periods?'))return;$('csvA').value=$('csvB').value='';mapping={A:null,B:null};sampleLoaded=false;$('out').innerHTML='';$('mapPanel').innerHTML='';$('msg').textContent='';save()};
 load();if($('csvA').value&&$('csvB').value)run(false);
 </script>
 </body>

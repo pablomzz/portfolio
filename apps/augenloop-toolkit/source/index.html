@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AugenLoop Toolkit — pick your journey</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--tc:#A84928;--tcd:#C4552F;--honey:#C98B2B;--honeyt:#885E1D;--sage:#506D55;--plum:#7A4E6B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 'DM Sans',sans-serif}
@@ -67,7 +67,8 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}foote
 <details class="about"><summary>About the toolkit</summary><p class="lede">20 tools, one improvement loop for <abbr title="Developer experience: how easy or hard it is for engineers to get their work done">DevEx</abbr>. Answer three questions and get an ordered path: which tool, what to do there, what to carry into the next tool, and how long it takes.</p></details></header>
 <main id="main">
 <section class="card" aria-labelledby="pk"><h2 id="pk">Three questions</h2>
-<p class="hint">Nothing is pre-selected. Not sure? Pick <b>Engineering manager</b> + <b>Prove AI impact</b> + <b>~1 hour</b>. New to the terms? Start with the <a href="tools/jargon-decoder.html">DevEx Jargon Decoder →</a> (English/Spanish glossary).</p>
+<p><button class="btn ghost" type="button" id="usual">Not sure? Show me one path of an hour</button></p>
+<p class="hint">New to the terms? Start with the <a href="tools/jargon-decoder.html">DevEx Jargon Decoder →</a> (English/Spanish glossary).</p>
 <form id="picker" novalidate>
 <fieldset><legend>1. Your role</legend><div class="opts" id="q-role"></div></fieldset>
 <fieldset><legend>2. Your goal</legend><div class="opts" id="q-goal"></div></fieldset>
@@ -76,7 +77,7 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}foote
 <button class="btn" type="submit" id="go" disabled aria-describedby="need">Show my journey</button>
 </form></section>
 
-<section class="card preview" id="result" tabindex="-1" aria-labelledby="rh"><h2 id="rh">Your journey will appear here</h2><p>Answer the three questions above. You get 3–8 steps, each with the tool to open, what to do, and what to bring to the next tool.</p></section>
+<section class="card preview" id="result" tabindex="-1" aria-labelledby="rh"><h2 id="rh">Your journey will appear here</h2><p>Answer the three questions above. You get 2 to 8 steps, each with the tool to open, what to do, and what to bring to the next tool.</p></section>
 <p class="sr" id="announce" role="status" aria-live="polite"></p>
 
 <section class="card" aria-labelledby="cf"><h2 id="cf">How "carry forward" works</h2>
@@ -145,7 +146,7 @@ const J={
 ai:{t:"Prove AI impact",s:[
 ["cat","Pick 3–5 metrics that show AI value without vanity (flow, quality, experience).\nMark which you can already measure.","Copy your shortlisted metric names.",20,0],
 ["aai","Score adoption across tool fluency, building with AI and judgment.\nNote the weakest dimension.","Copy the adoption score and weakest dimension.",20,2],
-["diff","Enter before/after values for your shortlisted metrics.\nKeep only changes you can explain.","Copy the before/after changes you trust.",25,1],
+["diff","Paste two exports of pull requests or deploys: one from before AI, and one from after.\nNo files yet? Press Load sample to see what you get.","Copy the medians of before and after, such as the PR cycle time.",25,1],
 ["guard","Check each change for gaming or side effects (quality, burnout).\nDrop or caveat anything that fails.","Your caveated, defensible changes.",20,0],
 ["roi","Convert the changes into hours and money with explicit assumptions.\nExport the readout.","ROI readout with assumptions.",25,1],
 ["pager","Tell the story on one page: context, evidence, next bet.","Shareable one-pager.",20,0]]},
@@ -153,8 +154,7 @@ skill:{t:"Skill up teams",s:[
 ["aai","Run the index with the team to find adoption gaps.\nCopy the AUGENLOOP-IDX handoff code at the end.","Copy the <code>AUGENLOOP-IDX</code> code → paste it into Skilling Planner's import box.",20,1],
 ["skill","Paste AUGENLOOP-IDX to prefill gaps; choose learning paths per role.\nSet a 4–6 week cadence.","Skilling plan with owners and dates.",30,1],
 ["tc","Turn the plan into one target condition (e.g. 'by week 6, 70% pair with AI weekly').\nCopy AUGENLOOP-TC.","Copy the <code>AUGENLOOP-TC</code> code → paste it into Kata Board.",20,0],
-["board","Paste AUGENLOOP-TC, log the first experiment and its expected result.","A live experiment card.",15,2],
-["diff","After the cycle, rerun the index and compare against the baseline.","Before/after adoption change.",20,0]]},
+["board","Paste AUGENLOOP-TC, log the first experiment and its expected result.\nAfter the cycle, answer the index again and compare the two scores.","A live experiment card.",15,2]]},
 flow:{t:"Fix delivery flow",s:[
 ["radar","Rate the DevEx dimensions with the team; spot the lowest two.","Write down the two weakest dimensions.",20,1],
 ["friction","Hunt friction inside those dimensions; size each by time lost.","Copy the top friction point and its time cost.",30,0],
@@ -163,7 +163,7 @@ flow:{t:"Fix delivery flow",s:[
 ["tc","Paste AUGENLOOP-CC, then write a target condition for that metric and a date.\nCopy the AUGENLOOP-TC code.","Copy the <code>AUGENLOOP-TC</code> code → paste it into Kata Copilot and Kata Board.",20,2],
 ["kata","Paste AUGENLOOP-TC and walk the five Kata questions to choose the next experiment.","First experiment + what you expect.",20,0],
 ["board","Paste AUGENLOOP-TC, track experiments step by step until the target is hit.","Experiment log.",15,0],
-["diff","Compare the flow metric before vs after.","Measured improvement.",15,0]]},
+["diff","Paste two exports of pull requests or deploys: one from before the experiments, and one from after.","Measured improvement.",15,0]]},
 ritual:{t:"Run better improvement rituals",s:[
 ["fretro","Run a Future Retro: imagine the next quarter went great and list what made it so.","Copy the candidate improvement themes.",30,1],
 ["focus","Optional: add real interrupt data from the ledger as extra themes.","Copy <code>AUGENLOOP-OBS</code> → paste it into Dot-Vote Room.",15,0],
@@ -192,7 +192,7 @@ const ROLE_TIP={eng:"Tip for managers: run each step with your team, not for the
 const AT=["see","measure","target","experiment","learn"];
 const KEY="augenloop-journeys-v2";
 let st={role:null,goal:null,time:null,done:{}},restored=false;
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s){st=Object.assign(st,s);restored=!!(st.role&&st.goal&&st.time)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){[["role",ROLES],["goal",GOALS],["time",TIMES]].forEach(([k,l])=>{if(l.some(x=>x[0]===s[k]))st[k]=s[k]});if(s.done&&typeof s.done==="object")st.done=s.done;restored=!!(st.role&&st.goal&&st.time)}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const NT='';
@@ -232,6 +232,8 @@ function prog(){const ss=steps(),n=ss.filter(x=>st.done[st.goal+":"+x[0]]).lengt
 function map(){const inJ=new Set(st.goal&&!document.getElementById("result").classList.contains("preview")?steps().map(x=>x[0]):[]);
  document.getElementById("map").innerHTML=STAGES.map(([s,b,c,cap],i)=>`<div class="stage" id="${AT[i]}" style="--b:${b};--c:${c}"><h3 class="to-${AT[i]}">${s}</h3><p class="cap">${cap}</p>${Object.entries(T).filter(([k,t])=>t[2]===s).map(([k,t])=>`<a href="${t[1]}" class="${inJ.has(k)?"on":""}">${esc(t[0])} →${t[4]?'<span class="new">NEW</span>':""}${inJ.has(k)?'<span class="sr"> (in your journey)</span>':""}${NT}<small>${esc(t[3])}</small></a>`).join("")}</div>`).join("")}
 form.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(form);if(!f.get("role")||!f.get("goal")||!f.get("time")){check();return}st.role=f.get("role");st.goal=f.get("goal");st.time=f.get("time");save();render(true)});
+// One press for a person who only wants to see how it works: the usual role, goal and time.
+document.getElementById("usual").onclick=()=>{Object.assign(st,{role:"eng",goal:"ai",time:"q"});opts("q-role","role",ROLES);opts("q-goal","goal",GOALS);opts("q-time","time",TIMES);restored=false;check();save();render(true)};
 map();
 if(restored&&J[st.goal])render(false);
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());

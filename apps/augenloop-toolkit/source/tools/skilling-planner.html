@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-Native Skilling Planner · AugenLoop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF5EC;--alt:#F4EADB;--panel:#FFFDF9;--line:#E6D8C3;--text:#2A211C;--muted:#6E5F55;--terra:#A84928;--terra2:#E07A4F;--honey:#C98B2B;--sage:#506D55;--plum:#7A4E6B;--r:22px;--sh:0 6px 24px rgba(42,33,28,.07)}
 *{box-sizing:border-box}
@@ -226,7 +226,7 @@ $("#goal").innerHTML=Object.entries(GOALS).map(([k,v])=>`<option value="${k}">${
 $("#levels").innerHTML=LAYERS.map(L=>`<div><label class="l" for="lv-${L.k}">${L.n}</label><input type="range" id="lv-${L.k}" min="0" max="4" step="1" value="1"><div class="lvl"><span class="note">${L.d}</span><b id="lvt-${L.k}">Aware</b></div></div>`).join("");
 
 const st=store.get("ind",null);
-if(st){$("#name").value=st.name||"";$("#role").value=st.role||"backend";$("#hours").value=st.hours||4;$("#weeks").value=st.weeks||10;$("#goal").value=st.goal||"prod";LAYERS.forEach(L=>{if(st.lv&&st.lv[L.k]!=null)$("#lv-"+L.k).value=st.lv[L.k]})}
+if(st){$("#name").value=st.name||"";$("#role").value=ROLES[st.role]?st.role:"backend";$("#hours").value=st.hours||4;$("#weeks").value=[8,10,12].includes(+st.weeks)?st.weeks:10;$("#goal").value=GOALS[st.goal]?st.goal:"prod";LAYERS.forEach(L=>{if(st.lv&&st.lv[L.k]!=null)$("#lv-"+L.k).value=st.lv[L.k]})}
 
 function showPrefill(pf){$("#prefill").innerHTML=`<div class="banner ${pf.sample?"":"ok"}">Levels prefilled from the AI Adoption Index (overall ${+pf.score}/100)${pf.sample?" — <b>SAMPLE answers, not a real person</b>":""}. Adjust the sliders if they don't fit. <button id="pfx" style="padding:2px 10px;margin-left:6px">Dismiss</button></div>`;
   $("#pfx").onclick=()=>{try{localStorage.removeItem("al-skill-prefill")}catch(e){}$("#prefill").innerHTML=""}}
@@ -312,7 +312,9 @@ $("#print").onclick=()=>window.print();
 $("#md").onclick=()=>{const p=readInd();dl(`skilling-plan-${(p.name||p.role).toLowerCase().replace(/\W+/g,"-")}.md`,planMD())};
 
 // ---- Team mode
-let team=store.get("team",[]);
+// What the browser kept can be damaged, so only a whole row counts.
+const savedTeam=()=>[].concat(store.get("team",null)||[]).filter(r=>r&&typeof r==="object").map(r=>({name:String(r.name??""),role:ROLES[r.role]?r.role:"backend",...Object.fromEntries(LAYERS.map(L=>[L.k,Math.max(0,Math.min(4,+r[L.k]||0))]))}));
+let team=savedTeam();
 const SAMPLE=[["Sample · Ana","backend",3,1,2],["Sample · Ben","frontend",2,2,1],["Sample · Chen","qa",1,0,3],["Sample · Dana","sre",2,1,2],["Sample · Eli","data",3,3,2],["Sample · Fran","em",1,1,3]].map(r=>({name:r[0],role:r[1],tool:r[2],build:r[3],mind:r[4]}));
 function heatColor(v){const c=[["#F3D3C6","#8E3A1E"],["#F7E2CF","#8E3A1E"],["#F6EAD2","#7E5714"],["#DDE8DF","#3E5C43"],["#B9D0BD","#2F4733"]];return c[Math.max(0,Math.min(4,Math.round(v)))]}
 let showNames=!!store.get("names",false);
@@ -354,7 +356,7 @@ function teamMD(){
 $("#rows").addEventListener("input",e=>{const i=e.target.dataset.i,f=e.target.dataset.f;if(i==null)return;team[i][f]=f==="name"||f==="role"?e.target.value:Math.max(0,Math.min(4,+e.target.value||0));renderHeat()});
 $("#rows").addEventListener("click",e=>{const d=e.target.dataset.del;if(d!=null){team.splice(+d,1);renderRows();renderHeat()}});
 $("#add").onclick=()=>{team.push({name:"Engineer "+(team.length+1),role:"backend",tool:1,build:1,mind:1});renderRows();renderHeat()};
-$("#sample").onclick=()=>{team=SAMPLE.map(r=>({...r}));renderRows();renderHeat()};
+$("#sample").onclick=()=>{if(team.some(r=>!/^(Sample|Ejemplo)/.test(r.name))&&!confirm("Replace what you typed with the sample?"))return;team=SAMPLE.map(r=>({...r}));renderRows();renderHeat()};
 $("#clear").onclick=()=>{if(team.length&&!confirm("Clear the whole team?"))return;team=[];renderRows();renderHeat()};
 $("#tmd").onclick=()=>dl("team-skills-heatmap.md",teamMD());
 $("#tprint").onclick=()=>window.print();
@@ -399,7 +401,7 @@ $("#cfoT").onclick=()=>{cfoT();$("#cfoBox").classList.remove("hide");$("#cfoBox"
 $("#cfoX").onclick=()=>$("#cfoBox").classList.add("hide");
 $("#cfoPrint").onclick=()=>{document.body.classList.add("cfoprint");window.print();setTimeout(()=>document.body.classList.remove("cfoprint"),500)};
 ["cHrs","cWk","cRate","cScale","cSave","cAdopt","cReal","cRamp","cCur"].forEach(i=>$("#"+i).addEventListener("input",()=>{cfoT();store.set("cfo",Object.fromEntries(["cHrs","cWk","cRate","cScale","cSave","cAdopt","cReal","cRamp","cCur"].map(k=>[k,$("#"+k).value])))}));
-(function(){const c=store.get("cfo",null);if(c)Object.entries(c).forEach(([k,v])=>{if($("#"+k)&&v!=null)$("#"+k).value=v})})();
+(function(){const c=store.get("cfo",null);if(c)["cHrs","cWk","cRate","cScale","cSave","cAdopt","cReal","cRamp","cCur"].forEach(k=>{if(c[k]!=null)$("#"+k).value=c[k]})})();
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $("#toBC").onclick=()=>{const c=cfoCalc(),n=team.length||1;const avg={};LAYERS.forEach(L=>avg[L.k]=team.length?team.reduce((a,r)=>a+r[L.k],0)/n:1);
   const lv={};LAYERS.forEach(L=>lv[L.k]=Math.max(0,Math.min(4,Math.round(avg[L.k]))));
@@ -416,7 +418,7 @@ $("#wipe").onclick=()=>{if(!confirm("Clear everything that this tool saved in th
   $("#wipeMsg").textContent="Cleared everything this tool saved in your browser."};
 function tab(t){$("#ind").classList.toggle("hide",t!=="ind");$("#team").classList.toggle("hide",t!=="team");$("#tInd").classList.toggle("on",t==="ind");$("#tTeam").classList.toggle("on",t==="team");store.set("tab",t)}
 $("#tInd").onclick=()=>tab("ind");$("#tTeam").onclick=()=>tab("team");
-renderPlan();renderRows();renderHeat();tab(store.get("tab","ind"));
+renderPlan();renderRows();renderHeat();tab(store.get("tab","ind")==="team"?"team":"ind");
 </script>
 </body>
 </html>
