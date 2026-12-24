@@ -1,6 +1,6 @@
 # Roleplay Academy
 
-A practice table for tabletop roleplaying games. A person chooses one of 17 games, plays short levels with Claude, and ends as its game master. It works in English and Spanish. The page is a claude.ai artifact: https://claude.ai/artifact/FzmpPVSB2DjmZcvXnE6MvD. It is private for now, so only the owner can open it.
+A practice table for tabletop roleplaying games. A person chooses one of 17 games, plays short levels with Claude, and ends as its game master. It works in English and Spanish. The page is a claude.ai artifact: https://claude.ai/artifact/FzmpPVSB2DjmZcvXnE6MvD. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here
 
