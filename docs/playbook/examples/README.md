@@ -24,7 +24,7 @@ Keep this file as the starting point if the kit ever gets a second builder, an a
 - `sandbox.network.allowedDomains`: shell commands reach only the hosts this repo needs. `github.com` is for git fetch and push, `registry.npmjs.org` is for `npm ci`, and `claude.ai` is for the artifact. Add `api.github.com` if the builder uses the `gh` command.
 - `sandbox.network.allowManagedDomainsOnly`: no project or user file can add a host to that list.
 - `sandbox.credentials`: a sandboxed command cannot read `~/.ssh`, and does not see `ANTHROPIC_API_KEY`. The deny list covers the file tools; this covers the shell.
-- `hooks`: the same hooks as `.claude/settings.json`: the output guard, the secret scan, the gate (edits to `tests/`, a release start, a push to `main`, a publish to the live artifact) and the lint of `src/`.
+- `hooks`: the same hooks as `.claude/settings.json`: the output guard, the secret scan, the gate (edits to `tests/`, a release start, a push to `main`, a publish to the live artifact) and the lint of `apps/kit/src/`.
 - `allowManagedHooksOnly`: only the hooks in managed settings run. A project file cannot turn a gate off. This is why the `hooks` block above must list every hook: with this key set, the hooks in `.claude/settings.json` do not run.
 - `requiredMinimumVersion`: Claude Code does not start below the version the admin has tested. `X.Y.Z` is a placeholder; put a real version there before use.
 

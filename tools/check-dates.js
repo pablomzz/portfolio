@@ -20,13 +20,13 @@ for (const dir of ["docs/intent", "docs/spec", "docs/plan", "docs/incidents"]) {
   }
 }
 
-// The newest Version history entry is the first "{v:" line in src/data/87-releases.js; its date is d:"yyyy-mm-dd".
-const releases = path.join(root, "src/data/87-releases.js");
+// The newest Version history entry is the first "{v:" line in apps/kit/src/data/87-releases.js; its date is d:"yyyy-mm-dd".
+const releases = path.join(root, "apps/kit/src/data/87-releases.js");
 if (fs.existsSync(releases)) {
   const m = fs.readFileSync(releases, "utf8").match(/\{v:"\d+",d:"(\d{4})-(\d{2})-(\d{2})"/);
   if (m) {
     const yymmdd = m[1].slice(2) + m[2] + m[3];
-    if (yymmdd > today) problems.push("src/data/87-releases.js newest entry is dated " + yymmdd + ", later than today (" + today + ", Córdoba)");
+    if (yymmdd > today) problems.push("apps/kit/src/data/87-releases.js newest entry is dated " + yymmdd + ", later than today (" + today + ", Córdoba)");
   }
 }
 

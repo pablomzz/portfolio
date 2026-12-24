@@ -434,10 +434,10 @@
   },
   {
    "name": "no message promises a way back that the kit does not have",
-   "file": "../../src/app/20f-files.js",
+   "file": "src/app/20f-files.js",
    "never": "Restore it from Settings",
    "gone": "no part of the kit loads a backup, so the sentence can only go away or the loading comes back",
-   "source": "Nothing in src/app reads a backup file.",
+   "source": "Nothing in apps/kit/src/app reads a backup file.",
    "find": "The kit cannot load this file",
    "from": "The message after a backup said that Settings restores it, and #38 took that out. Found on 23 December 2026, repaired in round 5."
   },

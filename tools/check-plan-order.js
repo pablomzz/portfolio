@@ -1,14 +1,14 @@
 // node tools/check-plan-order.js   (PLAN_BASE=<ref> overrides the base, default origin/main)
 // Checks that a plan file was committed before the first source change on this branch. It walks the
 // commits from the base to HEAD in order, including those a merge brought in (merge commits themselves
-// are skipped). A commit that changes src/, tests/ or build.js fails the
+// are skipped). A commit that changes apps/kit/src/, tests/ or build.js fails the
 // check if no earlier commit added a plan under docs/plan/ (TEMPLATE.md does not count). A branch
 // with no commits ahead of the base passes, and so does a missing base, which the check says it skipped.
 // A release commit (subject "release:") that changes only the release files is exempt: a release is not a change to what a coach does,
 // and its plan is the one that already merged (the same rule as the intent gate).
 const { git, lines, baseRef } = require("./lib");
 
-const RELEASE_FILES = /^(package\.json|src\/data\/00-meta\.js|src\/data\/87-releases\.js|src\/shell\.html|docs\/project\/.+)$/;
+const RELEASE_FILES = /^(package\.json|apps\/kit\/src\/data\/00-meta\.js|apps\/kit\/src\/data\/87-releases\.js|apps\/kit\/src\/shell\.html|docs\/project\/.+)$/;
 
 function run() {
   const { ref: base, present } = baseRef();
@@ -22,7 +22,7 @@ function run() {
   for (const [sha, ...parents] of commits) {
     if (parents.length > 1) continue;
     const files = lines(git(["diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha]));
-    const touchesSource = files.some((f) => /^(src|tests)\//.test(f) || f === "build.js");
+    const touchesSource = files.some((f) => /^(apps\/kit\/src|tests)\//.test(f) || f === "build.js");
     const subject = git(["log", "-1", "--format=%s", sha]);
     const releaseOnly = /^release:/.test(subject) && files.every((f) => RELEASE_FILES.test(f));
     if (touchesSource && !planSeen && !releaseOnly) {

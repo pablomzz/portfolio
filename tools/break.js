@@ -12,7 +12,7 @@ const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const { root } = require("./lib");
 
-const SOURCES = { "reinvention-kit": ["src/app"] };
+const SOURCES = { "reinvention-kit": ["apps/kit/src/app"] };
 const TEXTS = { "survival-kit": /^(?!.*[\\/]en[\\/]).*library[\\/].*\.html$/ };
 const SKIP = /[\\/](lib|fonts|en)[\\/]|\.min\.js$/;
 
@@ -156,7 +156,7 @@ function apart(projects, tries, seed) {
 function one(project, tries, seed) {
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), "break-"));
   try {
-    for (const part of ["apps", "src", "tools", "build.js", "package.json"]) fs.cpSync(path.join(root, part), path.join(copy, part), { recursive: true });
+    for (const part of ["apps", "tools", "build.js", "package.json"]) fs.cpSync(path.join(root, part), path.join(copy, part), { recursive: true });
     return breakProject(project, copy, tries, seed);
   } finally { fs.rmSync(copy, { recursive: true, force: true }); }
 }

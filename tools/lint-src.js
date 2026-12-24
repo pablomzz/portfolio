@@ -4,7 +4,7 @@
 const { Linter } = require("eslint");
 const js = require("@eslint/js");
 const globals = require("globals");
-const { packScripts, parts } = require("./assemble.js");
+const { packScripts, parts, SRC } = require("./assemble.js");
 
 const { virt, problems } = packScripts();
 if (problems.length) { console.error("pack check failed:\n  " + problems.join("\n  ")); process.exit(1); }
@@ -20,8 +20,8 @@ const acorn = require("acorn");
 const topNames = text => acorn.parse(text, { ecmaVersion: 2022 }).body.flatMap(n =>
   n.type === "FunctionDeclaration" || n.type === "ClassDeclaration" ? [n.id.name] :
   n.type === "VariableDeclaration" ? n.declarations.filter(d => d.id.type === "Identifier").map(d => d.id.name) : []);
-// The small head scripts (src/*.js: i18n helpers, theme, meta) load before both.
-const headText = fs.readdirSync(path.join(__dirname, "..", "src")).filter(f => f.endsWith(".js")).map(f => fs.readFileSync(path.join(__dirname, "..", "src", f), "utf8")).join("\n");
+// The small head scripts (apps/kit/src/*.js: i18n helpers, theme, meta) load before both.
+const headText = fs.readdirSync(SRC).filter(f => f.endsWith(".js")).map(f => fs.readFileSync(path.join(SRC, f), "utf8")).join("\n");
 const headNames = Object.fromEntries(topNames(headText).map(n => [n, "readonly"]));
 const dataNames = Object.fromEntries(topNames(join(data).text).map(n => [n, "readonly"]));
 

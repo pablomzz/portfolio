@@ -52,7 +52,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run check:evals` | Runs the guardrail evals in `evals/cases/` on temp copies of the repo. Exits 1 below 100%. |
 | `npm run test:tools` | Fixture tests for the plan, fix-order, loop and config checks, including merged branches. |
 | `npm run test:release` | Runs `release.sh --dry-run` on a clean copy and on one with a planted data error, which must stop it. |
-| `npm run check:fix-order` | Warns when a `fix:` commit to `src/` has no earlier test commit. A warning only. |
+| `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier test commit. A warning only. |
 | `npm run check:secrets` | Scans the tracked files for keys and tokens. Exits 1 on a finding. |
 | `npm run measures` | Prints the stage measures read from git (`docs/project/measures.md`). `npm run measures -- --since <yyyy-mm-dd>` reads one release window; `--json` is for scripts. A report; it always exits 0. |
 | `npm run check:funnel` | Checks the Job Funnel's source: no data files, no personal details, and every script parses. |
@@ -75,14 +75,14 @@ npm run lint             # ESLint on the build, tools and tests
 ## Layout
 
 ```
-src/
+apps/kit/src/
   shell.html             page markup with {{file}} placeholders
   style0.css style1.css  styles
   theme-early.js i18n.js small helpers (English only since v60)
   data/*.js              shared content, joined in name order into the data script
   packs/<id>.json        one per card: phases, parts, weeks, skills, recall cards, demo
   app/*.js               the app, one file per area, joined in name order into one IIFE
-build.js                 joins src/ into one page and checks every pack
+build.js                 joins apps/kit/src/ into one page and checks every pack
 bump.js                  writes the version number
 release.sh               the release steps in one command
 tools/                   pack checks, scope map, view compare, source bundle pack and restore,
@@ -96,9 +96,9 @@ tests/                   browser suites (Playwright), the runner, the guard, the
 
 ### Rules for the app code
 
-- `src/app` files share one scope. A file may use only names from files before it in name order. To reach a later file, use `SHELL` (`setTab`, `renderAll`, `renderTab`) or a hook list. `npm run check:scope` enforces this.
+- `apps/kit/src/app` files share one scope. A file may use only names from files before it in name order. To reach a later file, use `SHELL` (`setTab`, `renderAll`, `renderTab`) or a hook list. `npm run check:scope` enforces this.
 - The page source is compact on purpose and is not reformatted. Its bytes go into the published page, so a format pass would change every release diff. `.editorconfig` keeps editors from trimming it.
-- `npm run lint:src` lints `src/` as the build joins it (`tools/lint-src.js`, sharing `tools/assemble.js` with `build.js`), and maps each finding back to its own file and line. Errors and warnings both fail (`--max-warnings 0` since v221). `npm run lint:tools` lints the build, tools and tests.
+- `npm run lint:src` lints `apps/kit/src/` as the build joins it (`tools/lint-src.js`, sharing `tools/assemble.js` with `build.js`), and maps each finding back to its own file and line. Errors and warnings both fail (`--max-warnings 0` since v221). `npm run lint:tools` lints the build, tools and tests.
 - Interface text is plain English: short sentences, no contractions, no idioms. New text is written as `$t("…")`; numbers go through `$f` and `$p`.
 - Build new views with the `html` tagged template (it escapes every value).
 
@@ -112,7 +112,7 @@ tests/                   browser suites (Playwright), the runner, the guard, the
 | `tools/hook-secrets.js` | before Edit or Write | blocks a key or token in the new text |
 | `tools/hook-gate.js` | before Edit, Write or Bash | asks the owner before an edit in `tests/` or to a guardrail, a release start, a push to `main`, a force push, a merge, `git reset --hard`, or a shell command that holds a secret. `tools/hook-writes.js` reads the shell commands |
 | `tools/hook-push-check.js` | before Bash | blocks a push when one of its new commits holds a secret, a personal file or a personal email address |
-| `tools/hook-lint-src.js` | after Edit or Write | fails when `src/` no longer lints |
+| `tools/hook-lint-src.js` | after Edit or Write | fails when `apps/kit/src/` no longer lints |
 | `tools/hook-after.js` | after Bash | says when the command changed a file in `tests/` or a guardrail, by any way |
 
 ## Testing
@@ -134,7 +134,7 @@ tests/                   browser suites (Playwright), the runner, the guard, the
 ## Release steps
 
 0. Dry run: `./release.sh --dry-run <n> <yymmdd> "<line>"` builds HEAD in a throwaway worktree, prints the generator tag, and changes nothing here. The `release` skill and agent follow these steps.
-1. Edit `src/`.
+1. Edit `apps/kit/src/`.
 2. `./release.sh <n> <yymmdd> "<Version history line>"`, then `./release.sh --wait <n>` until `DONE`.
 3. Read every failure. The guard may fail on views you changed on purpose.
 4. Commit the version, push its branch, and wait for the checks. `node tools/release-ready.js` must print `ready`: nothing changed after the commit, and each of its checks is green. Then back up the live page: read the artifact by its url and keep the saved file as the previous version's page (for example `live-v<n-1>.html` in the scratchpad). Then publish `out<n>.html` with `url` and `file_path`, then `./release.sh --after <n>`.
@@ -155,14 +155,14 @@ The longer builder guide is in the owner's private Claude project.
 
 ## Versioning
 
-Each publish is `<yymmdd>.<n>`: the date in Córdoba and a number that goes up by one. `package.json` carries `0.<n>.0` for tools that expect semver. The Version history (`src/data/87-releases.js`) is the changelog.
+Each publish is `<yymmdd>.<n>`: the date in Córdoba and a number that goes up by one. `package.json` carries `0.<n>.0` for tools that expect semver. The Version history (`apps/kit/src/data/87-releases.js`) is the changelog.
 
 ## Licence
 
 Copyright 2026 Pablo Augusto Mazzeo. This repository has two licences, one for the code and one for the content.
 
-- **Code: MIT (`LICENSE`).** This covers `apps/` except the third-party files in `THIRD-PARTY.md` and the texts named below, `src/app/`, the styles, `src/shell.html`, the helper scripts in `src/`, the build and release scripts, `tools/`, `tests/`, `evals/`, `ops/`, `.github/` and `.claude/`. It also covers the code in `src/data/` and the code examples in the docs.
-- **Content: Creative Commons Attribution 4.0 International (`LICENSE-CC-BY-4.0`).** This covers the text in `src/packs/` and `src/data/`, `docs/`, and the Markdown files in the root folder. It also covers copies of that text in `tests/fixtures/`, and the text of the survival kit, the Roleplay Academy, Noche de los Museos, Vaivén, the SDLC exercise, the AugenLoop Toolkit, Coreuta and Clarita la Cuenta, with their translations in `apps/languages/texts/`.
+- **Code: MIT (`LICENSE`).** This covers `apps/` except the third-party files in `THIRD-PARTY.md` and the texts named below, `apps/kit/src/app/`, the styles, `apps/kit/src/shell.html`, the helper scripts in `apps/kit/src/`, the build and release scripts, `tools/`, `tests/`, `evals/`, `ops/`, `.github/` and `.claude/`. It also covers the code in `apps/kit/src/data/` and the code examples in the docs.
+- **Content: Creative Commons Attribution 4.0 International (`LICENSE-CC-BY-4.0`).** This covers the text in `apps/kit/src/packs/` and `apps/kit/src/data/`, `docs/`, and the Markdown files in the root folder. It also covers copies of that text in `tests/fixtures/`, and the text of the survival kit, the Roleplay Academy, Noche de los Museos, Vaivén, the SDLC exercise, the AugenLoop Toolkit, Coreuta and Clarita la Cuenta, with their translations in `apps/languages/texts/`.
 - **Not covered:** parts of those projects come from other people, such as libraries, fonts, map data, quotes, names of published games and a chapter under CC BY-SA 4.0. [`THIRD-PARTY.md`](THIRD-PARTY.md) lists them, and `LICENSES/` has their licences.
 
 The built page holds both parts, and each part keeps its own licence.

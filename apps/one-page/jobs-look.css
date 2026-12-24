@@ -1,5 +1,5 @@
 /* The kit's look for the five job pages. It is used only inside the kit's page (html.one, set by jobs-look.js), and it
-   comes after each page's own styles. The colours are the kit's tokens from src/style1.css. */
+   comes after each page's own styles. The colours are the kit's tokens from apps/kit/src/style1.css. */
 html.one,html.one[data-theme]{
   --k-line:light-dark(#dfe1e6,#38393d);--k-text:light-dark(#172b4d,#e6e7ea);--k-sub:light-dark(#44546f,#a9abb0);--k-brand:light-dark(#1868db,#669df1);
   --k-on:light-dark(#ffffff,#1f1f21);--k-soft:light-dark(#e9f2fe,#1c2b41);--k-link:light-dark(#1868db,#8fb8f6);--k-raise:light-dark(#ffffff,#242528);--k-sunk:light-dark(#f7f8f9,#161618);

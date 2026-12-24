@@ -1,6 +1,6 @@
 # Reinvention Kit, its own page
 
-This folder builds the public page of the kit from `src/`, with a shorter menu and the first 90 days. People keep months of progress in it, and a mistake can lose that.
+This folder builds the public page of the kit from `apps/kit/src/`, with a shorter menu and the first 90 days. People keep months of progress in it, and a mistake can lose that.
 
 ## Must hold
 - Each of the five plans has weeks 1 to 36, because ticks are saved by number. Check: `node tests/unit/data-check.js`
@@ -18,9 +18,9 @@ This folder builds the public page of the kit from `src/`, with a shorter menu a
 - `npm run test:kit`: this page in a browser. `npm test` uses the page of the root `build.js`, not this one.
 
 ## Before you change it
-- The page is in `src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
-- `build.js` replaces exact texts of `src/`. An edit in `src/` can stop this build while the root build is fine.
-- `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `src/` does not know.
+- The page is in `apps/kit/src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
+- `build.js` replaces exact texts of `apps/kit/src/`. An edit in `apps/kit/src/` can stop this build while the root build is fine.
+- `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `apps/kit/src/` does not know.
 - The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
 - All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.
 - `normMain` keeps only the names that it lists. A new part of the main store is lost at the next visit without a line there. `normTrack` does the same for the part of each plan, where `tickTime` lives.

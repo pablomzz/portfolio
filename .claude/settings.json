@@ -75,7 +75,7 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/tools/hook-lint-src.js\"",
             "timeout": 120,
-            "statusMessage": "Linting src/"
+            "statusMessage": "Linting apps/kit/src/"
           }
         ]
       },

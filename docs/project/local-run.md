@@ -31,7 +31,7 @@ Set this before the suites and before `./release.sh --after <n>`. A preset `PLAY
 |---|---|
 | Plan | Write `docs/intent/<yymmdd>-<name>.md` from the template. Run `npm run check:intent`. Owner accepts it by changing its Status line. |
 | Design | Write `docs/spec/<yymmdd>-<name>.md`. Run `npm run check:spec`. |
-| Build | Write `docs/plan/<yymmdd>-<name>.md` and commit it before the first source edit. Run `npm run check:plan` and `npm run check:plan-diff`. Edit `src/`, then `node build.js dummy.html` and compare with `cmp`. |
+| Build | Write `docs/plan/<yymmdd>-<name>.md` and commit it before the first source edit. Run `npm run check:plan` and `npm run check:plan-diff`. Edit `apps/kit/src/`, then `node build.js dummy.html` and compare with `cmp`. |
 | Test | `npm run lint`, `npm run check`, `npm run check:evals`, `npm run test:tools`. Suites: `ONLY="name1 name2" bash tests/run.sh` (one or a few suites), then `bash tests/run.sh` for all. |
 | Deploy (local part) | `./release.sh --dry-run <n> <yymmdd> "<line>"`, then `./release.sh <n> <yymmdd> "<line>"`, then `./release.sh --wait <n>` until it prints `DONE`. Read every failure. |
 | Maintain | `npm run measures`, `npm run check:config`, and a loop entry in `docs/project/loop-learnings.md`. |

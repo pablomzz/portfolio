@@ -1,5 +1,5 @@
 /* v143 · Two small changes. (1) Each Library card shows an evidence tag, Verified, Reported or Opinion, from its format
-   (evOf in src/app/07-library.js; an item's ev field overrides it). (2) The owner's ideas board can drop an idea: Drop asks
+   (evOf in apps/kit/src/app/07-library.js; an item's ev field overrides it). (2) The owner's ideas board can drop an idea: Drop asks
    once inline, the card moves to a Dropped list under the stage columns, and Restore brings it back to the Idea column.
    Outside Claude there is no database, so the board is checked by rendering rows through hooks in a copy of the page.
    Hooks go into a copy, not the page. */

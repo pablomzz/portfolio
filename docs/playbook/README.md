@@ -2,7 +2,7 @@
 
 This guide shows the Reinvention Kit repo as a worked example of one article. The article is "The AI-native SDLC playbook" by Louis Claxton, on the Claude blog, dated 21 August 2026. The article groups its advice into six stages and seventeen plays. This is independent work: Anthropic did not make, review or endorse it. For each play, this guide names the real files, commands and checks that carry it out here. Where the repo does a play only in part, or not at all, the guide says so and names the gap.
 
-The kit is a single-page coaching plan, built from `src/` and published as one claude.ai artifact. It has one builder, the owner, who steers Claude sessions. The guide is written for that setting, and it says where the article assumes a team.
+The kit is a single-page coaching plan, built from `apps/kit/src/` and published as one claude.ai artifact. It has one builder, the owner, who steers Claude sessions. The guide is written for that setting, and it says where the article assumes a team.
 
 The record of why this guide exists is the intent `docs/intent/261025-playbook-example.md`, its spec `docs/spec/261025-playbook-example.md` and its plan `docs/plan/261025-sdlc-round-3.md`.
 

@@ -372,7 +372,7 @@ What to do differently:
 - Learned: a plan's "Files to change" list must name each new docs file in the same change. `check:plan-diff` warned on the intent and spec files until the list named them.
 - Learned: a fresh checkout has no guard baseline, so the guard reports `no baseline yet` before `./release.sh --after <n>`. That run is the one failure to read, not a visual difference. Set `PLAYWRIGHT_BROWSERS_PATH=/root/.cache/reinvention-kit/pw` before `--after`, or the baseline step fails with a browser error.
 - Learned: the artifact publish refused until this session had read the latest version by its url (the read without `path`). A read of the saved file did not count.
-- **Rule or check changed:** none. The lessons stay as notes. The intent rule for CSS in `src/` is already in `tools/check-intent.js`, so the rule is not new.
+- **Rule or check changed:** none. The lessons stay as notes. The intent rule for CSS in `apps/kit/src/` is already in `tools/check-intent.js`, so the rule is not new.
 - Measures (`npm run measures -- --since 2026-10-26`): see the report from that run. Lead time and pass rate are not in git.
 - Open: on the touch-size change, the checklist boxes grew from 20px to 24px on phones. The owner has seen the change only in the dummy build, not on a real phone. Check it on a phone after publish.
 

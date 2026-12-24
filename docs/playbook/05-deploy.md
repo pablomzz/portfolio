@@ -147,7 +147,7 @@ Before, a failed build waited for the owner to read the log. A release and a rol
 - `.claude/agents/release.md` stops at the gate: "Do not run `./release.sh <n>` without `--dry-run`, `git push` or an Artifact publish."
 - `.claude/skills/release/SKILL.md` lists the publish and rollback steps, each with the check that shows it worked.
 - `tools/rehearse-rollback.sh` rebuilds an earlier release in a throwaway worktree and checks its generator tag. `.github/workflows/scheduled-scan.yml` runs it every Wednesday, in the step "Rollback rehearsal (previous release)".
-- That step picks the previous release from git. It takes the second newest commit that is not a merge and whose subject names a version, such as "release: v230". It reads `KIT_VERSION` and `KIT_DATE` from `src/data/00-meta.js` at that commit, and checks the tag `<date>.<version>`.
+- That step picks the previous release from git. It takes the second newest commit that is not a merge and whose subject names a version, such as "release: v230". It reads `KIT_VERSION` and `KIT_DATE` from `apps/kit/src/data/00-meta.js` at that commit, and checks the tag `<date>.<version>`.
 - A failed rehearsal turns the weekly run red. The last step fails the run after the logs are uploaded, and the `intent-on-failure` job then opens an `intent` issue.
 - The autonomy tiers, mapped here:
 

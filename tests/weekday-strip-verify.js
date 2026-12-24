@@ -3,7 +3,7 @@
 const fs=require("fs");const {chromium}=require("playwright");let bad=0;
 const check=(n,c,d)=>{if(c){console.log("  ok "+n);}else{bad++;console.log("  FAIL "+n+"  "+JSON.stringify(d===undefined?"":d).slice(0,300));}};
 const url="file://"+process.cwd()+"/reinvention-kit.html";
-const atl=JSON.parse(fs.readFileSync("../src/packs/atl.json","utf8"));
+const atl=JSON.parse(fs.readFileSync("../apps/kit/src/packs/atl.json","utf8"));
 const checks2={};atl.weeks.forEach(w=>{if(w.c!=null)checks2[w.n]={["t"+w.c]:true};});
 (async()=>{const b=await chromium.launch();
   const c=await b.newContext({viewport:{width:1200,height:900}});const p=await c.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));

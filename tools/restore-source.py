@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Restores the kit source from a bundle written by tools/pack-source.sh.
 #   python3 tools/restore-source.py <bundle-file> <target-folder>
-# Checks the sha256 in the first line before it unpacks. Refuses a target folder that already has src/.
+# Checks the sha256 in the first line before it unpacks. Refuses a target folder that already has apps/kit/src/.
 import base64, hashlib, io, os, re, sys, tarfile
 
 def main(bundle, target):
@@ -12,8 +12,8 @@ def main(bundle, target):
     raw = base64.b64decode("".join(l for l in lines if not l.startswith("#") and not l.startswith("KIT-")))
     if hashlib.sha256(raw).hexdigest() != m.group(2):
         sys.exit("checksum mismatch: the bundle is damaged; do not build from it")
-    if os.path.exists(os.path.join(target, "src")):
-        sys.exit("target already has src/: use an empty folder")
+    if os.path.exists(os.path.join(target, "apps", "kit", "src")):
+        sys.exit("target already has apps/kit/src/: use an empty folder")
     os.makedirs(target, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as t:
         for mem in t.getmembers():

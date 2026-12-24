@@ -45,7 +45,7 @@ The other sections follow `docs/intent/TEMPLATE.md`: Problem, Outcome, Who and w
 
 ### Governance
 
-The record is the committed file and its git history: who wrote it, when, and every edit since. The owner is the only one who changes the Status line. `check:intent` fails a pull request that changes a coach-facing file in `src/` when its plan does not link an Accepted intent. A release-only change is exempt, and so is a small fix with a `none: <reason>` plan. The gate is listed in `docs/project/README.md` ("Gates and who approves them").
+The record is the committed file and its git history: who wrote it, when, and every edit since. The owner is the only one who changes the Status line. `check:intent` fails a pull request that changes a coach-facing file in `apps/kit/src/` when its plan does not link an Accepted intent. A release-only change is exempt, and so is a small fix with a `none: <reason>` plan. The gate is listed in `docs/project/README.md` ("Gates and who approves them").
 
 The article assumes a product team that picks the idea up. Here one owner holds that gate. The acceptance is a line in the file, written by the owner, rather than a merge by a separate team.
 

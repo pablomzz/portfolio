@@ -75,7 +75,7 @@ Before, the builder approved each edit as it came, so the owner watched every st
 ### How to execute it here
 
 1. Commit an approved plan for the change (the plan mode play above).
-2. Confirm the work is routine: no change to `src/` or `tests/`, and `npm run check` passes before you start.
+2. Confirm the work is routine: no change to `apps/kit/src/` or `tests/`, and `npm run check` passes before you start.
 3. Switch the session to auto mode in Claude Code.
 4. Let Claude work through the plan. The hooks still run on every call: `tools/hook-gate.js` still asks before a release start, a push to `main`, a `tests/` edit or a publish to the live artifact.
 5. Run `npm run lint`, `npm run check` and `node build.js /tmp/x.html` at the end, and read the output.
@@ -87,14 +87,14 @@ The rules in `CONTRIBUTING.md`, section "Auto mode":
 
 ```
 - Auto mode is off by default. Each edit is approved as it comes.
-- It is allowed for routine work only: an approved plan, no change to `src/`
+- It is allowed for routine work only: an approved plan, no change to `apps/kit/src/`
   or `tests/`, and `npm run check` passing before and after.
 - It never covers a release, a push to `main` or a publish. Those still ask
   the owner (`tools/hook-gate.js`).
 - `.claude/settings.json` never sets `bypassPermissions`. `check:config` fails if it does.
 ```
 
-The session that wrote this stage ran in auto mode within those rules. It worked from the committed plan, changed only docs and one tool, and touched nothing in `src/` or `tests/`.
+The session that wrote this stage ran in auto mode within those rules. It worked from the committed plan, changed only docs and one tool, and touched nothing in `apps/kit/src/` or `tests/`.
 
 ### Governance
 
@@ -244,7 +244,7 @@ The head of `.claude/skills/plain-english/SKILL.md`:
 ---
 name: plain-english
 description: Use when writing or editing any text a coach reads in the kit:
-  pack text in src/packs, interface text, or copy in src/data. Covers the
+  pack text in apps/kit/src/packs, interface text, or copy in apps/kit/src/data. Covers the
   plain-English rules and how to check them.
 ---
 ```
@@ -269,7 +269,7 @@ Article: "build-phase hooks should be fast and scoped to the file that changed."
 
 ### What changes
 
-Before, the rules that must always hold were written down and followed by habit. Now they run as code on each tool call. A hook blocks an edit to a build output, blocks a key or token in new text, and lints `src/` after each edit. The skill makes a breach rare, and the hook makes it close to impossible.
+Before, the rules that must always hold were written down and followed by habit. Now they run as code on each tool call. A hook blocks an edit to a build output, blocks a key or token in new text, and lints `apps/kit/src/` after each edit. The skill makes a breach rare, and the hook makes it close to impossible.
 
 ### Getting started
 

@@ -3,7 +3,7 @@
 Copy this file to `docs/plan/<yymmdd>-<short-name>.md` before the first source edit. Link it from the pull request. A change that alters what a coach does links its intent file from `docs/intent/` as well. A small fix needs the plan only.
 
 ## Intent
-Link to `docs/intent/<yymmdd>-<short-name>.md`, or `none: <reason>` for a small fix. A change to a coach-facing file in `src/` must link an intent whose Status is Accepted (`tools/check-intent.js`).
+Link to `docs/intent/<yymmdd>-<short-name>.md`, or `none: <reason>` for a small fix. A change to a coach-facing file in `apps/kit/src/` must link an intent whose Status is Accepted (`tools/check-intent.js`).
 
 ## Spec
 For a change with an intent, link `docs/spec/<yymmdd>-<short-name>.md`. The spec's `## Intent` must name the same intent as this plan (`tools/check-spec.js`). Only for a small change, write the spec here instead: what the change must do and the policies it must meet (brand, security, UX, content rules in CONTRIBUTING.md), with any conflict and how it was resolved. Or write `none: <reason>`.

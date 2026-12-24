@@ -3,7 +3,7 @@
 // repo with one commit (neutral git config), links node_modules, and runs
 // `bash release.sh --dry-run 999 261025 x` there. A clean copy must exit 0 and print "dry run ok". A copy
 // with a planted data error (an atl week's core read set to a Library id that does not exist, which
-// tests/unit/data-check.js catches) must exit non-zero and must not print "dry run ok". The real src/ is
+// tests/unit/data-check.js catches) must exit non-zero and must not print "dry run ok". The real apps/kit/src/ is
 // never touched. Prints PASS or FAIL per test, then "release tests: N/M ok", and exits 1 on any failure.
 const { execFileSync, spawnSync } = require("child_process");
 const fs = require("fs");
@@ -65,7 +65,7 @@ const tests = [
     return r.status === 0 && /\(5 packs checked\)/.test(r.out) && /Reinvention Kit 261025\.999/.test(r.out) && /^dry run ok/m.test(r.out);
   }],
   ["dry run: a failed data check stops it", () => {
-    const r = dryRun(copy((dir) => jsonSet(dir, "src/packs/atl.json", ["weeks", 0, "cr"], "ATL-NO-SUCH-ID")));
+    const r = dryRun(copy((dir) => jsonSet(dir, "apps/kit/src/packs/atl.json", ["weeks", 0, "cr"], "ATL-NO-SUCH-ID")));
     if (r.status === 0 || /dry run ok/.test(r.out)) console.log(r.out.split("\n").slice(-8).map((l) => "  " + l).join("\n"));
     return r.status !== 0 && !/dry run ok/.test(r.out);
   }],

@@ -78,7 +78,7 @@ function run(dir, script, extraEnv = {}) {
   return { status: res.status, out: res.stdout || "" };
 }
 
-const plan = (body) => `# Plan: x\n\n## Files to change, in order\n1. \`src/a.js\`\n\n${body}## How we will know\n- Leading measure (read during the change): x\n- Lagging measure (read after the change lands): y\n`;
+const plan = (body) => `# Plan: x\n\n## Files to change, in order\n1. \`apps/kit/src/a.js\`\n\n${body}## How we will know\n- Leading measure (read during the change): x\n- Lagging measure (read after the change lands): y\n`;
 const risk = "## Risk and the test that covers it\n- Risk: x. Test: y.\n\n";
 const base = { PLAN_BASE: "base" };
 // The config runs read this as today (CONFIG_TODAY), so the age rule does not follow the real clock.
@@ -86,69 +86,69 @@ const today = "261221";
 
 const tests = [
   ["check-plan-order: plan then src passes", () => {
-    const r = run(repo(["check-plan-order.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "src/a.js": "a\n" }]]), "check-plan-order.js", base);
+    const r = run(repo(["check-plan-order.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-order.js", base);
     return r.status === 0 && /^plan order: ok, 2 commit\(s\) ahead of base$/m.test(r.out);
   }],
   ["check-plan-order: src then plan fails", () => {
-    const r = run(repo(["check-plan-order.js"], [["feat: a", { "src/a.js": "a\n" }], ["docs(plan): a", { "docs/plan/a.md": plan(risk) }]]), "check-plan-order.js", base);
+    const r = run(repo(["check-plan-order.js"], [["feat: a", { "apps/kit/src/a.js": "a\n" }], ["docs(plan): a", { "docs/plan/a.md": plan(risk) }]]), "check-plan-order.js", base);
     return r.status === 1 && /^PLAN commit [0-9a-f]{7} changes source before any plan commit/m.test(r.out);
   }],
   ["check-plan-order: a release commit that changes only release files passes (261026)", () => {
-    const r = run(repo(["check-plan-order.js"], [["release: v9 (261026.9)", { "package.json": "{}\n", "src/data/00-meta.js": "x\n", "src/data/87-releases.js": "y\n", "src/shell.html": "z\n", "docs/project/version-log.md": "v\n" }]]), "check-plan-order.js", base);
+    const r = run(repo(["check-plan-order.js"], [["release: v9 (261026.9)", { "package.json": "{}\n", "apps/kit/src/data/00-meta.js": "x\n", "apps/kit/src/data/87-releases.js": "y\n", "apps/kit/src/shell.html": "z\n", "docs/project/version-log.md": "v\n" }]]), "check-plan-order.js", base);
     return r.status === 0 && /^plan order: ok, 1 commit\(s\) ahead of base$/m.test(r.out);
   }],
   ["check-plan-order: a release commit that also changes other source fails (261026)", () => {
-    const r = run(repo(["check-plan-order.js"], [["release: v9 (261026.9)", { "src/data/00-meta.js": "x\n", "src/app/05-today.js": "a\n" }]]), "check-plan-order.js", base);
+    const r = run(repo(["check-plan-order.js"], [["release: v9 (261026.9)", { "apps/kit/src/data/00-meta.js": "x\n", "apps/kit/src/app/05-today.js": "a\n" }]]), "check-plan-order.js", base);
     return r.status === 1 && /^PLAN commit [0-9a-f]{7} changes source before any plan commit/m.test(r.out);
   }],
   ["check-plan-order: missing base skips", () => {
-    const r = run(repo(["check-plan-order.js"], [["feat: a", { "src/a.js": "a\n" }]]), "check-plan-order.js", { PLAN_BASE: "nonexistent" });
+    const r = run(repo(["check-plan-order.js"], [["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-order.js", { PLAN_BASE: "nonexistent" });
     return r.status === 0 && /^plan order: skipped, base nonexistent is not present/m.test(r.out);
   }],
   ["check-plan-order: a merged side branch with src and no plan fails", () => {
-    const dir = mergedRepo(["check-plan-order.js"], [["feat: a", { "src/a.js": "a\n" }]], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }]]);
+    const dir = mergedRepo(["check-plan-order.js"], [["feat: a", { "apps/kit/src/a.js": "a\n" }]], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }]]);
     const r = run(dir, "check-plan-order.js", base);
     return r.status === 1 && /^PLAN commit [0-9a-f]{7} changes source before any plan commit under docs\/plan\/$/m.test(r.out);
   }],
   ["check-fix-order: a merged fix to src with no test warns", () => {
-    const dir = mergedRepo(["check-fix-order.js"], [["fix(app): a", { "src/a.js": "a\n" }]], [["test: a", { "tests/a.js": "a\n" }]]);
+    const dir = mergedRepo(["check-fix-order.js"], [["fix(app): a", { "apps/kit/src/a.js": "a\n" }]], [["test: a", { "tests/a.js": "a\n" }]]);
     const r = run(dir, "check-fix-order.js", base);
-    return r.status === 0 && /^WARN [0-9a-f]{7} fix to src\/ with no earlier test commit$/m.test(r.out) && /^fix order check: 1 warning\(s\), not a failure$/m.test(r.out);
+    return r.status === 0 && /^WARN [0-9a-f]{7} fix to apps\/kit\/src\/ with no earlier test commit$/m.test(r.out) && /^fix order check: 1 warning\(s\), not a failure$/m.test(r.out);
   }],
   ["check-fix-order: a merged test then fix does not warn", () => {
-    const dir = mergedRepo(["check-fix-order.js"], [["test: a", { "tests/a.js": "a\n" }], ["fix: a", { "src/a.js": "a\n" }]], []);
+    const dir = mergedRepo(["check-fix-order.js"], [["test: a", { "tests/a.js": "a\n" }], ["fix: a", { "apps/kit/src/a.js": "a\n" }]], []);
     const r = run(dir, "check-fix-order.js", base);
     return r.status === 0 && !/^WARN/m.test(r.out) && /^fix order check: no warnings$/m.test(r.out);
   }],
   ["check-fix-order: fix then test warns", () => {
-    const r = run(repo(["check-fix-order.js"], [["fix(app): a", { "src/a.js": "a\n" }], ["test: a", { "tests/a.js": "a\n" }]]), "check-fix-order.js", base);
-    return r.status === 0 && /^WARN [0-9a-f]{7} fix to src\/ with no earlier test commit$/m.test(r.out) && /^fix order check: 1 warning\(s\), not a failure$/m.test(r.out);
+    const r = run(repo(["check-fix-order.js"], [["fix(app): a", { "apps/kit/src/a.js": "a\n" }], ["test: a", { "tests/a.js": "a\n" }]]), "check-fix-order.js", base);
+    return r.status === 0 && /^WARN [0-9a-f]{7} fix to apps\/kit\/src\/ with no earlier test commit$/m.test(r.out) && /^fix order check: 1 warning\(s\), not a failure$/m.test(r.out);
   }],
   ["check-fix-order: test then fix does not warn", () => {
-    const r = run(repo(["check-fix-order.js"], [["test: a", { "tests/a.js": "a\n" }], ["fix: a", { "src/a.js": "a\n" }]]), "check-fix-order.js", base);
+    const r = run(repo(["check-fix-order.js"], [["test: a", { "tests/a.js": "a\n" }], ["fix: a", { "apps/kit/src/a.js": "a\n" }]]), "check-fix-order.js", base);
     return r.status === 0 && !/^WARN/m.test(r.out) && /^fix order check: no warnings$/m.test(r.out);
   }],
   ["check-fix-order: a feat commit does not warn", () => {
-    const r = run(repo(["check-fix-order.js"], [["feat: a", { "src/a.js": "a\n" }]]), "check-fix-order.js", base);
+    const r = run(repo(["check-fix-order.js"], [["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-fix-order.js", base);
     return r.status === 0 && /^fix order check: no warnings$/m.test(r.out);
   }],
   ["check-plan-diff: unlisted file warns", () => {
-    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "src/a.js": "a\n", "src/b.js": "b\n" }]]), "check-plan-diff.js", base);
-    return r.status === 0 && /^WARN src\/b\.js: changed, but no plan file lists it$/m.test(r.out) && !/src\/a\.js/.test(r.out)
+    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "apps/kit/src/a.js": "a\n", "apps/kit/src/b.js": "b\n" }]]), "check-plan-diff.js", base);
+    return r.status === 0 && /^WARN apps\/kit\/src\/b\.js: changed, but no plan file lists it$/m.test(r.out) && !/apps\/kit\/src\/a\.js/.test(r.out)
       && /^plan diff check: 1 warning\(s\), not a failure$/m.test(r.out);
   }],
   ["check-plan-diff: missing Risk section warns", () => {
-    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan("") }], ["feat: a", { "src/a.js": "a\n" }]]), "check-plan-diff.js", base);
+    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan("") }], ["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-diff.js", base);
     return r.status === 0 && /^WARN docs\/plan\/a\.md: no "Risk and the test" section$/m.test(r.out) && /^plan diff check: 1 warning\(s\)/m.test(r.out);
   }],
   ["check-plan-diff: a listed glob covers its files, not a deeper folder", () => {
-    const globPlan = plan(risk).replace("`src/a.js`", "`src/*.js`");
-    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": globPlan }], ["feat: a", { "src/a.js": "a\n", "src/b.js": "b\n", "src/x/c.js": "c\n" }]]), "check-plan-diff.js", base);
-    return r.status === 0 && /^WARN src\/x\/c\.js: changed, but no plan file lists it$/m.test(r.out) && !/src\/[ab]\.js/.test(r.out)
+    const globPlan = plan(risk).replace("`apps/kit/src/a.js`", "`apps/kit/src/*.js`");
+    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": globPlan }], ["feat: a", { "apps/kit/src/a.js": "a\n", "apps/kit/src/b.js": "b\n", "apps/kit/src/x/c.js": "c\n" }]]), "check-plan-diff.js", base);
+    return r.status === 0 && /^WARN apps\/kit\/src\/x\/c\.js: changed, but no plan file lists it$/m.test(r.out) && !/apps\/kit\/src\/[ab]\.js/.test(r.out)
       && /^plan diff check: 1 warning\(s\), not a failure$/m.test(r.out);
   }],
   ["check-plan-diff: a complete plan has no warnings", () => {
-    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "src/a.js": "a\n" }]]), "check-plan-diff.js", base);
+    const r = run(repo(["check-plan-diff.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-diff.js", base);
     return r.status === 0 && /^plan diff check: no warnings$/m.test(r.out);
   }],
   ["check-loop: an entry naming a real file passes", () => {

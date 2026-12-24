@@ -4,7 +4,7 @@
 //   required headings, a Users line, and a first Status line in one of the fixed forms.
 // - Form: each field id in .github/ISSUE_TEMPLATE/intent.yml names a heading or a bullet label in
 //   docs/intent/TEMPLATE.md, so the issue form and the template do not drift. Read by regex, no YAML parser.
-// - Link: when base...HEAD changes a coach-facing file in src/, a plan added on the branch (not an old
+// - Link: when base...HEAD changes a coach-facing file in apps/kit/src/, a plan added on the branch (not an old
 //   plan changed) must name docs/intent/<file>.md in its ## Intent section, and that intent must be
 //   Accepted. Only the lines release.sh and bump.js write are exempt: an added ` {v:` line in
 //   87-releases.js, the KIT_VERSION/KIT_DATE assignment in 00-meta.js and the version label in
@@ -17,7 +17,7 @@ const { root, tryGit, lines, baseRef, readText } = require("./lib");
 const HEADINGS = ["Problem", "Outcome", "Who and what it touches", "Constraints", "Open questions", "Done when", "Status"];
 const STATUS = /^(Proposed|Accepted (\d{6}) by owner(, PR #\d+)?|Rejected (\d{6}) by owner: \S.*)$/;
 // Coach-facing paths: what a coach reads or sees on the built page.
-const COACH = [/^src\/packs\//, /^src\/app\//, /^src\/data\//, /^src\/shell\.html$/, /^src\/i18n\.js$/, /^src\/style[^/]*\.css$/];
+const COACH = [/^apps\/kit\/src\/packs\//, /^apps\/kit\/src\/app\//, /^apps\/kit\/src\/data\//, /^apps\/kit\/src\/shell\.html$/, /^apps\/kit\/src\/i18n\.js$/, /^apps\/kit\/src\/style[^/]*\.css$/];
 // release.sh adds the Version history line to 87-releases.js; bump.js sets the version in 00-meta.js
 // and in two places in shell.html (and package.json, which is not coach-facing). The rest of those
 // files is coach-facing (00-meta.js holds the track labels), so only these lines are exempt.
@@ -82,7 +82,7 @@ const shellDiffIsRelease = (diffText) => labelOnly(diffText, SHELL_VERSION);
 const metaDiffIsRelease = (diffText) => labelOnly(diffText, META_VERSION);
 // Is an 87-releases.js diff only added Version history lines, in the form release.sh inserts?
 const historyDiffIsRelease = (diffText) => { const c = changedLines(diffText); return c.length > 0 && c.every((l) => HISTORY_LINE.test(l)); };
-const RELEASE_CHECKS = { "src/shell.html": shellDiffIsRelease, "src/data/00-meta.js": metaDiffIsRelease, "src/data/87-releases.js": historyDiffIsRelease };
+const RELEASE_CHECKS = { "apps/kit/src/shell.html": shellDiffIsRelease, "apps/kit/src/data/00-meta.js": metaDiffIsRelease, "apps/kit/src/data/87-releases.js": historyDiffIsRelease };
 
 // The link check. changedFiles: paths changed on the branch. plans: [{ file, text, added }] changed on
 // the branch; only a plan added on the branch (added: true) can link an intent. intents:
@@ -128,37 +128,37 @@ function selfTest() {
   const intents = { "docs/intent/261020-ok.md": good("Accepted 261021 by owner, PR #30"), "docs/intent/261020-new.md": good("Proposed"), "docs/intent/261020-no.md": good("Rejected 261021 by owner: out of scope") };
   const plan = (intent, added = true) => [{ file: "docs/plan/261025-x.md", added, text: `# Plan: x\n\n## Intent\n${intent}\n\n## Spec\ns\n` }];
   // -U0 diffs of the two release files, as git prints them.
-  const meta = (from, to) => `--- a/src/data/00-meta.js\n+++ b/src/data/00-meta.js\n@@ -4 +4 @@\n-${from}\n+${to}\n`;
+  const meta = (from, to) => `--- a/apps/kit/src/data/00-meta.js\n+++ b/apps/kit/src/data/00-meta.js\n@@ -4 +4 @@\n-${from}\n+${to}\n`;
   const metaLine = (v, d) => `const KIT_VERSION=${v},KIT_DATE="${d}",KIT_LABEL=KIT_DATE+"."+KIT_VERSION,KIT_AUTHOR="Pablo";`;
   const versionDiff = meta(metaLine(230, "261024"), metaLine(231, "261025"));
-  const trackDiff = '--- a/src/data/00-meta.js\n+++ b/src/data/00-meta.js\n@@ -6 +6 @@\n-  ["BLD","Build","Shipping software by directing coding agents"],\n+  ["BLD","Build","Shipping software with coding agents"],\n';
+  const trackDiff = '--- a/apps/kit/src/data/00-meta.js\n+++ b/apps/kit/src/data/00-meta.js\n@@ -6 +6 @@\n-  ["BLD","Build","Shipping software by directing coding agents"],\n+  ["BLD","Build","Shipping software with coding agents"],\n';
   const authorDiff = meta(metaLine(230, "261024"), metaLine(231, "261025").replace("Pablo", "Someone"));
-  const historyDiff = '--- a/src/data/87-releases.js\n+++ b/src/data/87-releases.js\n@@ -11,0 +12 @@ const RELEASES = [\n+ {v:"231",d:"2026-10-25",x:"Card wording."},\n';
-  const historyEdit = '--- a/src/data/87-releases.js\n+++ b/src/data/87-releases.js\n@@ -13 +13 @@\n- {v:"229",d:"2026-10-24",x:"Card text."},\n+ {v:"229",d:"2026-10-24",x:"Card text, changed."},\n';
-  const otherEdit = '--- a/src/data/87-releases.js\n+++ b/src/data/87-releases.js\n@@ -5 +5 @@\n-const USD_PER_MTOK = 0.30;\n+const USD_PER_MTOK = 0.40;\n';
-  const release = { "src/data/87-releases.js": historyDiff, "src/data/00-meta.js": versionDiff };
-  const pack = ["src/packs/ai.json", "docs/plan/261025-x.md"];
+  const historyDiff = '--- a/apps/kit/src/data/87-releases.js\n+++ b/apps/kit/src/data/87-releases.js\n@@ -11,0 +12 @@ const RELEASES = [\n+ {v:"231",d:"2026-10-25",x:"Card wording."},\n';
+  const historyEdit = '--- a/apps/kit/src/data/87-releases.js\n+++ b/apps/kit/src/data/87-releases.js\n@@ -13 +13 @@\n- {v:"229",d:"2026-10-24",x:"Card text."},\n+ {v:"229",d:"2026-10-24",x:"Card text, changed."},\n';
+  const otherEdit = '--- a/apps/kit/src/data/87-releases.js\n+++ b/apps/kit/src/data/87-releases.js\n@@ -5 +5 @@\n-const USD_PER_MTOK = 0.30;\n+const USD_PER_MTOK = 0.40;\n';
+  const release = { "apps/kit/src/data/87-releases.js": historyDiff, "apps/kit/src/data/00-meta.js": versionDiff };
+  const pack = ["apps/kit/src/packs/ai.json", "docs/plan/261025-x.md"];
   const decideCases = [
-    ["passes: no src/ change", ["tools/x.js", "docs/plan/261025-x.md"], plan("none: process only"), true],
-    ["passes: a src/ change that is not coach-facing", ["src/theme-early.js"], [], true],
+    ["passes: no apps/kit/src/ change", ["tools/x.js", "docs/plan/261025-x.md"], plan("none: process only"), true],
+    ["passes: a apps/kit/src/ change that is not coach-facing", ["apps/kit/src/theme-early.js"], [], true],
     ["fails: a pack change with a none: plan", pack, plan("none: small fix"), false],
-    ["fails: a pack change with no plan on the branch", ["src/packs/ai.json"], [], false],
+    ["fails: a pack change with no plan on the branch", ["apps/kit/src/packs/ai.json"], [], false],
     ["fails: a link to a missing intent", pack, plan("`docs/intent/261020-gone.md`"), false],
     ["fails: a link to a Proposed intent", pack, plan("Link: `docs/intent/261020-new.md`"), false],
     ["fails: a link to a Rejected intent", pack, plan("`docs/intent/261020-no.md`"), false],
     ["passes: a link to an Accepted intent", pack, plan("`docs/intent/261020-ok.md`"), true],
-    ["passes: an Accepted link on a later line of ## Intent", ["src/app/05-today.js"], plan("The intent is\n`docs/intent/261020-ok.md`."), true],
+    ["passes: an Accepted link on a later line of ## Intent", ["apps/kit/src/app/05-today.js"], plan("The intent is\n`docs/intent/261020-ok.md`."), true],
     ["fails: an intent named outside ## Intent only", pack, [{ file: "docs/plan/261025-x.md", text: "## Intent\nnone: x\n\n## Spec\nsee docs/intent/261020-ok.md\n" }], false],
-    ["passes: a release-only change", ["src/data/87-releases.js", "src/data/00-meta.js", "package.json"], [], true, release],
-    ["fails: a release plus a style change", ["src/data/87-releases.js", "src/style1.css"], [], false, release],
-    ["fails: a track label edit in 00-meta.js", ["src/data/00-meta.js"], [], false, { "src/data/00-meta.js": trackDiff }],
-    ["fails: a version change plus a track label edit in 00-meta.js", ["src/data/00-meta.js"], [], false, { "src/data/00-meta.js": versionDiff + trackDiff }],
-    ["fails: a version change that also edits the rest of its line", ["src/data/00-meta.js"], [], false, { "src/data/00-meta.js": authorDiff }],
-    ["passes: a version-only change in 00-meta.js", ["src/data/00-meta.js"], [], true, { "src/data/00-meta.js": versionDiff }],
-    ["fails: 00-meta.js changed with no diff given", ["src/data/00-meta.js"], [], false, {}],
-    ["fails: an edit to an old history line in 87-releases.js", ["src/data/87-releases.js"], [], false, { "src/data/87-releases.js": historyEdit }],
-    ["fails: a non-history edit in 87-releases.js", ["src/data/87-releases.js"], [], false, { "src/data/87-releases.js": otherEdit }],
-    ["passes: an added {v: line in 87-releases.js", ["src/data/87-releases.js"], [], true, { "src/data/87-releases.js": historyDiff }],
+    ["passes: a release-only change", ["apps/kit/src/data/87-releases.js", "apps/kit/src/data/00-meta.js", "package.json"], [], true, release],
+    ["fails: a release plus a style change", ["apps/kit/src/data/87-releases.js", "apps/kit/src/style1.css"], [], false, release],
+    ["fails: a track label edit in 00-meta.js", ["apps/kit/src/data/00-meta.js"], [], false, { "apps/kit/src/data/00-meta.js": trackDiff }],
+    ["fails: a version change plus a track label edit in 00-meta.js", ["apps/kit/src/data/00-meta.js"], [], false, { "apps/kit/src/data/00-meta.js": versionDiff + trackDiff }],
+    ["fails: a version change that also edits the rest of its line", ["apps/kit/src/data/00-meta.js"], [], false, { "apps/kit/src/data/00-meta.js": authorDiff }],
+    ["passes: a version-only change in 00-meta.js", ["apps/kit/src/data/00-meta.js"], [], true, { "apps/kit/src/data/00-meta.js": versionDiff }],
+    ["fails: 00-meta.js changed with no diff given", ["apps/kit/src/data/00-meta.js"], [], false, {}],
+    ["fails: an edit to an old history line in 87-releases.js", ["apps/kit/src/data/87-releases.js"], [], false, { "apps/kit/src/data/87-releases.js": historyEdit }],
+    ["fails: a non-history edit in 87-releases.js", ["apps/kit/src/data/87-releases.js"], [], false, { "apps/kit/src/data/87-releases.js": otherEdit }],
+    ["passes: an added {v: line in 87-releases.js", ["apps/kit/src/data/87-releases.js"], [], true, { "apps/kit/src/data/87-releases.js": historyDiff }],
     ["fails: an old plan changed, not added, links an Accepted intent", pack, plan("`docs/intent/261020-ok.md`", false), false],
     ["passes: an added plan links an Accepted intent beside a changed old one", pack, [...plan("`docs/intent/261020-ok.md`", false), { ...plan("`docs/intent/261020-ok.md`")[0], file: "docs/plan/261026-y.md" }], true],
   ];

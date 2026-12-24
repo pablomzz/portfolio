@@ -85,7 +85,7 @@ function main(argv) {
   const projects = JSON.parse(fs.readFileSync(path.join(root, "apps", "projects.json"), "utf8")).filter((p) => p.selector);
   const problems = projects.flatMap((p) => check(fs.readFileSync(path.join(root, p.page), "utf8"), p, projects));
   const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
-  problems.push(...checkSlugs(read("src/app/17b-careers.js"), read("apps/job-funnel/site/index.html"), read("apps/job-funnel/site/grow.html"), projects[0].url));
+  problems.push(...checkSlugs(read("apps/kit/src/app/17b-careers.js"), read("apps/job-funnel/site/index.html"), read("apps/job-funnel/site/grow.html"), projects[0].url));
   for (const p of problems) console.log("PROJECTS " + p);
   if (!problems.length) console.log(`projects check: ok, ${projects.length} projects`);
   return problems.length ? 1 : 0;

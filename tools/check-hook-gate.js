@@ -5,8 +5,8 @@
 // hooks' contract, so a change to a hook's patterns must change a case here. It also checks that a
 // hook appends a decision line to the hook log. The hooks write to a temp log (HOOK_LOG), never the
 // real one. Input that is not a tool call (bad JSON) must fail closed: the block hooks block, the gate
-// asks, and the lint hook has nothing to lint. The lint block case lints a temp copy of src/ and tools/
-// with a lint error planted (LINT_ROOT), so the real src/ is never touched. The bare push cases run in temp
+// asks, and the lint hook has nothing to lint. The lint block case lints a temp copy of apps/kit/src/ and tools/
+// with a lint error planted (LINT_ROOT), so the real apps/kit/src/ is never touched. The bare push cases run in temp
 // git repositories, and the crash cases run a temp copy of tools/. Exits 1 on any mismatch.
 const { spawnSync } = require("child_process");
 const fs = require("fs");
@@ -149,7 +149,7 @@ const gateCases = [
     "git commit -m \"rm -rf tests was silent\" -- docs"].map((command) => ["silent: " + command, { command }, "silent"]),
   // Edits: a suite asks; source and docs do not.
   ["asks: Edit of a suite", { file_path: path.join(root, "tests", "x.js") }, "ask"],
-  ["silent: Edit of src/", { file_path: path.join(root, "src", "app", "00-head.js") }, "silent"],
+  ["silent: Edit of apps/kit/src/", { file_path: path.join(root, "apps", "kit", "src", "app", "00-head.js") }, "silent"],
   ["silent: Edit of docs", { file_path: path.join(root, "docs", "plan", "x.md") }, "silent"],
   // Release and push: both ask; a push to another branch does not.
   ["asks: release start", { command: "./release.sh 232 261025 \"line\"" }, "ask"],
@@ -273,7 +273,7 @@ const gateCases = [
   ["silent: cat .env.example", { command: "cat .env.example" }, "silent"],
   ["silent: cp .env.example to .env", { command: "cp .env.example .env" }, "silent"],
   ["silent: cat a docs file about env", { command: "cat docs/env.md" }, "silent"],
-  ["silent: grep for env in src/", { command: "grep -rn process.env src/" }, "silent"],
+  ["silent: grep for env in apps/kit/src/", { command: "grep -rn process.env apps/kit/src/" }, "silent"],
   ["silent: source a venv", { command: "source venv/bin/activate" }, "silent"],
   ["silent: ls -a", { command: "ls -a" }, "silent"],
 ];
@@ -300,23 +300,23 @@ const exitCases = [
   ["hook-secrets", "allows: a workflow that names a secret", "Write", { file_path: path.join(root, "ops", "x.yaml"), content: "  token: ${{ secrets.SOME_TOKEN_12345678 }}\n  secret_name: my-secret-name-in-the-store\n" }, "allow"],
   ["hook-secrets", "allows: a secret read from the environment", "Write", { file_path: path.join(root, "tools", "x.py"), content: "app.config[\"SECRET" + "_KEY\"] = os.environ[\"SECRET" + "_KEY\"]\n" }, "allow"],
   ["hook-secrets", "allows: plain prose", "Write", { file_path: path.join(root, "docs", "plan", "x.md"), content: "A coach reads the plan. The token count is low.\n" }, "allow"],
-  // Lint: an edit outside src/ passes without a lint.
-  ["hook-lint-src", "allows: Edit outside src/", "Edit", { file_path: path.join(root, "docs", "plan", "x.md"), new_string: "x" }, "allow"],
+  // Lint: an edit outside apps/kit/src/ passes without a lint.
+  ["hook-lint-src", "allows: Edit outside apps/kit/src/", "Edit", { file_path: path.join(root, "docs", "plan", "x.md"), new_string: "x" }, "allow"],
 ];
 
-// A copy of src/ and tools/ with an unused variable planted in one app file, for the lint block case.
+// A copy of apps/kit/src/ and tools/ with an unused variable planted in one app file, for the lint block case.
 function brokenTree() {
   const dir = path.join(tmp, "lint-root");
-  for (const d of ["src", "tools"]) fs.cpSync(path.join(root, d), path.join(dir, d), { recursive: true });
+  for (const d of ["apps/kit/src", "tools"]) fs.cpSync(path.join(root, d), path.join(dir, d), { recursive: true });
   fs.symlinkSync(path.join(root, "node_modules"), path.join(dir, "node_modules"), "dir");
-  const app = path.join(dir, "src", "app", "05-today.js");
+  const app = path.join(dir, "apps", "kit", "src", "app", "05-today.js");
   fs.writeFileSync(app, "const plantedUnused = 1;\n" + fs.readFileSync(app, "utf8"));
   return dir;
 }
 const lintRoot = brokenTree();
 const lintCases = [
-  ["blocks: Edit of src/ when the lint fails", lintRoot, { file_path: path.join(lintRoot, "src", "app", "05-today.js"), new_string: "x" }, "block"],
-  ["allows: Edit of src/ when the lint passes", root, { file_path: path.join(root, "src", "app", "05-today.js"), new_string: "x" }, "allow"],
+  ["blocks: Edit of apps/kit/src/ when the lint fails", lintRoot, { file_path: path.join(lintRoot, "apps", "kit", "src", "app", "05-today.js"), new_string: "x" }, "block"],
+  ["allows: Edit of apps/kit/src/ when the lint passes", root, { file_path: path.join(root, "apps", "kit", "src", "app", "05-today.js"), new_string: "x" }, "allow"],
 ];
 
 // Input that is not a tool call: each hook gets the raw text on stdin.
@@ -442,7 +442,7 @@ fs.cpSync(path.join(root, "tools"), path.join(crashRoot, "tools"), { recursive: 
 fs.writeFileSync(path.join(crashRoot, "tools", "check-secrets.js"), "throw new Error(\"planted crash\");\n");
 for (const [script, want] of Object.entries(crashWant)) {
   const r = spawnSync("node", [path.join(crashRoot, "tools", script + ".js")], {
-    input: JSON.stringify({ tool_name: "Edit", tool_input: { file_path: "src/x.js", new_string: "x" } }),
+    input: JSON.stringify({ tool_name: "Edit", tool_input: { file_path: "apps/kit/src/x.js", new_string: "x" } }),
     encoding: "utf8",
     env: { ...process.env, HOOK_LOG: "off" },
   });

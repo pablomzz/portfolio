@@ -41,7 +41,7 @@ Before, a signal that the code worked arrived late: in CI, or when the owner ope
 - `.claude/agents/verifier.md` runs the checks and reports only: "You run the checks ... and you report the results. You do not fix anything."
 - `CONTRIBUTING.md`, section "Bug fixes start from a failing test", sets the order: test first, committed alone, then the fix.
 - `tools/hook-gate.js` protects the loop. It asks the owner before any edit in `tests/`: "This edits a suite in tests/. Check that the change does not weaken a check."
-- `tools/check-fix-order.js` warns when a `fix:` commit to `src/` has no earlier test commit.
+- `tools/check-fix-order.js` warns when a `fix:` commit to `apps/kit/src/` has no earlier test commit.
 - `tests/guard/snap.js` is the visual loop: it records a baseline and reports text, shape and pixel differences.
 
 ### Governance

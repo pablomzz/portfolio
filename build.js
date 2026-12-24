@@ -1,5 +1,5 @@
-// node build.js [out.html] : assembles src/ into the single published page (English only since v60).
-// Goal packs are data: each src/packs/<id>.json is checked (tools/pack-check.js) and joined into the
+// node build.js [out.html] : assembles apps/kit/src/ into the single published page (English only since v60).
+// Goal packs are data: each apps/kit/src/packs/<id>.json is checked (tools/pack-check.js) and joined into the
 // data script as "05-pack-<id>.js". A bad pack stops the build. The joining lives in tools/assemble.js.
 const fs = require("fs");
 const { page } = require("./tools/assemble.js");

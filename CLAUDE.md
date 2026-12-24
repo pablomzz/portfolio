@@ -12,16 +12,16 @@
 ## Conventions
 - Dates and times are Córdoba time, GMT-3 (America/Argentina/Cordoba), everywhere: release tags, intent, spec and plan names, log dates. Take the date with `TZ=America/Argentina/Cordoba date +%y%m%d`, never from UTC or the session clock.
 - Plain English: sentences of 25 words or fewer, no contractions, no idioms (skill `plain-english`, `CONTRIBUTING.md`).
-- The page source in `src/` is compact on purpose. Never reformat it: its bytes go into the published page.
+- The page source in `apps/kit/src/` is compact on purpose. Never reformat it: its bytes go into the published page.
 - Rewrite pack text by JSON path, not by string match: many pack strings repeat.
 - Build new views with the `html` tagged template, which escapes every value.
 - Commits use Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`); see `CONTRIBUTING.md`.
 - A secret never goes into a file. Read it from an environment variable. `tools/hook-secrets.js` blocks an edit that holds one; build a harmless sample by concatenation.
 
 ## Architecture
-- `src/` is the page: `app/` files share one scope in name order (a file uses only names from files before it; `check:scope`), plus `packs/`, `data/`, styles and `shell.html`. `build.js` joins them into one page.
+- `apps/kit/src/` is the page: `app/` files share one scope in name order (a file uses only names from files before it; `check:scope`), plus `packs/`, `data/`, styles and `shell.html`. `build.js` joins them into one page.
 - `tools/` holds the checks and hooks. Each hook is a script in `tools/hook-*.js`; it reads input through `tools/hook-io.js` and logs its decision to `.claude/logs/hook-decisions.jsonl`. A change to a hook's decision changes its case in `tools/check-hook-gate.js` in the same pull request.
-- Subagents in `.claude/agents/`: `verifier` runs the checks below before you report done; `reviewer` reads the diff against `REVIEW.md` and the plan before a pull request; `researcher` answers questions that need many files; `simplifier` tidies tools and docs after a task, never `src/`; `release` prepares a release up to the gate and never starts, pushes or publishes. Skills: `release` (publish checklist), `security`, `plain-english`.
+- Subagents in `.claude/agents/`: `verifier` runs the checks below before you report done; `reviewer` reads the diff against `REVIEW.md` and the plan before a pull request; `researcher` answers questions that need many files; `simplifier` tidies tools and docs after a task, never `apps/kit/src/`; `release` prepares a release up to the gate and never starts, pushes or publishes. Skills: `release` (publish checklist), `security`, `plain-english`.
 - The docs chain: intent (`docs/intent/`) → spec (`docs/spec/`) → plan (`docs/plan/`). Incidents go in `docs/incidents/`, evals in `evals/cases/`.
 - The project docs (`claude/reinvention-kit-current.md`, `claude/learnings.md`, `claude/BUILDING.md`) live in the claude.ai Project, not in this repo. They still hold the publishing rules. Where they differ from `docs/project/`, the newest commit in `docs/project/` is the record.
 - The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`.
