@@ -56,7 +56,7 @@
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/hook-lint-src.js\"", "timeout": 120, "statusMessage": "Linting src/" }
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/hook-lint-src.js\"", "timeout": 120, "statusMessage": "Linting apps/kit/src/" }
         ]
       }
     ]

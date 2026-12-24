@@ -1,8 +1,8 @@
-// v110: one reader of the app code for the code tools. Parses src/app as the one shared scope it runs in and resolves
+// v110: one reader of the app code for the code tools. Parses apps/kit/src/app as the one shared scope it runs in and resolves
 // every name properly (a local variable or parameter with the same name as a top-level one is not a use of it).
 const fs=require("fs"),path=require("path"),acorn=require("acorn"),escope=require("eslint-scope");
 module.exports=function read(dir){
- dir=dir||process.env.APPDIR||path.join(__dirname,"..","src","app");
+ dir=dir||process.env.APPDIR||path.join(__dirname,"..","apps","kit","src","app");
  const files=fs.readdirSync(dir).filter(f=>f.endsWith(".js")).sort(),text=files.map(f=>fs.readFileSync(path.join(dir,f),"utf8"));
  const src=text.join("");const ast=acorn.parse(src,{ecmaVersion:2022,sourceType:"script",ranges:true});
  const starts=[];let o=0;files.forEach((f,i)=>{starts.push([o,f]);o+=text[i].length;});

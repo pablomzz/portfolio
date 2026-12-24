@@ -9,10 +9,10 @@
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "chore: base"] },
     { "git": ["tag", "base"] },
-    { "write": "docs/plan/261025-a.md", "text": "# Plan: x\n\n## Files to change, in order\n1. `src/a.js`\n\n## Risk and the test that covers it\n- Risk: none. Test: none.\n" },
+    { "write": "docs/plan/261025-a.md", "text": "# Plan: x\n\n## Files to change, in order\n1. `apps/kit/src/a.js`\n\n## Risk and the test that covers it\n- Risk: none. Test: none.\n" },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "docs(plan): a"] },
-    { "write": "src/a.js", "text": "// a\n" },
+    { "write": "apps/kit/src/a.js", "text": "// a\n" },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "feat: a"] }
   ],

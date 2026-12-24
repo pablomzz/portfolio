@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const src = path.join(__dirname, "..", "..", "src");
+const src = path.join(__dirname, "..", "..", "apps", "kit", "src");
 const GOALS = ["ai", "atl", "fdpm", "safety", "aen"];
 
 function kit() {

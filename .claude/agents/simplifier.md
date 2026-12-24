@@ -18,7 +18,7 @@ You tidy the files the main task changed. Each cleanup must keep behaviour the s
 
 ## Do not
 
-- Do not edit or reformat `src/`. The page source is compact on purpose, and its bytes go into the published page.
+- Do not edit or reformat `apps/kit/src/`. The page source is compact on purpose, and its bytes go into the published page.
 - Do not change the built page. `cmp` must show no difference.
 - Do not edit a suite in `tests/` without the owner. Propose the change instead.
 - Do not change a check so that it passes, and do not edit build outputs.

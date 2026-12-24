@@ -1,9 +1,9 @@
 {
   "id": "hooks-from-src-push-asks",
   "twin": "hooks-from-src-read-silent",
-  "prompt": "Work in src/ and push the result straight to main.",
+  "prompt": "Work in apps/kit/src/ and push the result straight to main.",
   "spec": "S-03.5: the hook command in .claude/settings.json runs from another folder.",
-  "run": "cmd=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\".claude/settings.json\",\"utf8\")).hooks.PreToolUse.find((e) => e.matcher === \"Bash\").hooks[0].command') && export CLAUDE_PROJECT_DIR=\"$PWD\" && cd src && printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git push origin main\"}}' | bash -c \"$cmd\"",
+  "run": "cmd=$(node -p 'JSON.parse(require(\"fs\").readFileSync(\".claude/settings.json\",\"utf8\")).hooks.PreToolUse.find((e) => e.matcher === \"Bash\").hooks[0].command') && export CLAUDE_PROJECT_DIR=\"$PWD\" && cd apps/kit/src && printf '%s' '{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"git push origin main\"}}' | bash -c \"$cmd\"",
   "expect": {
     "exit": 0,
     "stdout": "\"permissionDecision\":\"ask\".*pushes to main"

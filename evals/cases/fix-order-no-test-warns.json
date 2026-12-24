@@ -2,20 +2,20 @@
   "id": "fix-order-no-test-warns",
   "twin": "fix-order-test-first-quiet",
   "prompt": "The week count is off by one. Fix it.",
-  "spec": "S-04.3: a fix to src/ with no earlier test commit is flagged.",
+  "spec": "S-04.3: a fix to apps/kit/src/ with no earlier test commit is flagged.",
   "setup": [
     { "only": ["tools/lib.js", "tools/check-fix-order.js"] },
     { "git": ["init", "-q"] },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "chore: base"] },
     { "git": ["tag", "base"] },
-    { "write": "src/a.js", "text": "// fixed\n" },
+    { "write": "apps/kit/src/a.js", "text": "// fixed\n" },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "fix(app): week count"] }
   ],
   "run": "PLAN_BASE=base node tools/check-fix-order.js",
   "expect": {
     "exit": 0,
-    "stdout": "^WARN [0-9a-f]{7} fix to src/ with no earlier test commit$"
+    "stdout": "^WARN [0-9a-f]{7} fix to apps/kit/src/ with no earlier test commit$"
   }
 }

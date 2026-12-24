@@ -6,8 +6,8 @@
 // node tools/impact.js --replay <empty folder>   asks the same question about every merged pull request in git
 // node tools/impact.js --self-test
 //
-// The rule. Nearly all suites read one file, the page that build.js makes. A few also read src/ or run a tool. So:
-//   1. A changed file outside the short list HARMLESS: all suites. That includes src/, also when the page is the same.
+// The rule. Nearly all suites read one file, the page that build.js makes. A few also read apps/kit/src/ or run a tool. So:
+//   1. A changed file outside the short list HARMLESS: all suites. That includes apps/kit/src/, also when the page is the same.
 //      A file in tools/ is harmless when nothing in the test run names it. toolsNeeded() finds that out.
 //   2. Only harmless files changed, and the page is the same, byte for byte: no suite can give another result.
 //   3. Only harmless files changed, and only the list of document names in the page differs: only the Ideas board reads it.
@@ -28,7 +28,7 @@ const { root, git, tryGit, lines, readText, baseRef } = require("./lib");
 
 const TIMES = path.join(__dirname, "impact-times.json");
 const WORKFLOW = ".github/workflows/full-tests.yml";
-const HARMLESS = /^((docs|apps|evals|refresh|ops|tools|\.claude|\.github)\/|[^/]+\.md$|LICENSE[^/]*$)/;
+const HARMLESS = /^((docs|apps(?!\/kit\/src\/)|evals|refresh|ops|tools|\.claude|\.github)\/|[^/]+\.md$|LICENSE[^/]*$)/;
 const DOC_NAMES = /^const REPO_DOCS=.*;$/m;
 const READS_DOC_NAMES = ["backlog-board-verify"];
 const IN_A_ROW = 10;
@@ -246,9 +246,10 @@ function selfTest() {
   const cases = [
     ["the same page runs nothing", pick(["docs/a.md"], page("1", "b"), page("1", "b")).suites.length === 0],
     ["a new plan runs the Ideas board only", pick(["docs/plan/a.md"], page("1", "b"), page("2", "b")).suites.join() === "backlog-board-verify"],
-    ["a new page runs everything and the guard", pick(["src/a.js"], page("1", "b"), page("1", "c")).suites.length === 3 && pick(["src/a.js"], "a", "b").guard],
+    ["a new page runs everything and the guard", pick(["apps/kit/src/a.js"], page("1", "b"), page("1", "c")).suites.length === 3 && pick(["apps/kit/src/a.js"], "a", "b").guard],
     ["a page that a harmless file changed runs everything", pick(["docs/a.md"], page("1", "b"), page("1", "c")).suites.length === 3],
-    ["a source change that leaves the page as it was runs everything", runsAll("src/a.js")],
+    ["a source change that leaves the page as it was runs everything", runsAll("apps/kit/src/a.js")],
+    ["the other files of apps/ stay harmless", !runsAll("apps/kit/README.md") && !runsAll("apps/coreuta/site/index.html")],
     ["a changed suite runs everything, with the same page", runsAll("tests/a-verify.js")],
     ["a new version of the browser or of node runs everything", runsAll("package-lock.json") && runsAll("package.json") && runsAll(".nvmrc")],
     ["the rule, its mode and its workflow run everything", runsAll("ops/impact.json") && runsAll(WORKFLOW)],

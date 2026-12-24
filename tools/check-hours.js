@@ -2,7 +2,7 @@
 // The coach panel's guardrail (docs/project/coach-panel-261025-findings.md): each card gets one hour a week,
 // one hour each weekday. This fails when coach-facing text still promises a session longer than that, in the
 // words the panel found: "two hours", "three hours", "two sessions", "two-hour", "90 minutes", "1.5 hours".
-// It reads every string in src/packs/*.json, and the code (comments removed) of every app and data file. It skips what has a real length of its own: the Library, the recall cards (facts from
+// It reads every string in apps/kit/src/packs/*.json, and the code (comments removed) of every app and data file. It skips what has a real length of its own: the Library, the recall cards (facts from
 // a source), the demo coach, the profile template, a reading note that starts with "optional", and the
 // description of a reading slice (crs.sec), which names its source's own length.
 // --self-test runs fixed samples through the same rules. Exits 1 on any finding.
@@ -24,8 +24,8 @@ const PATTERNS = [
 const SKIP_KEYS = new Set(["library", "cards", "demo", "profile"]);
 // Every app and data file, except the ones that hold real lengths or history: the Library, the goal Library,
 // the demo coach (its data and its loader) and the Version history.
-const SKIP_CODE = new Set(["src/data/10-library.js", "src/data/11-goal-library.js", "src/data/80-demo.js", "src/data/87-releases.js", "src/app/20d-demo.js"]);
-const CODE_FILES = ["src/app", "src/data"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".js")).sort().map((f) => d + "/" + f)).filter((f) => !SKIP_CODE.has(f));
+const SKIP_CODE = new Set(["apps/kit/src/data/10-library.js", "apps/kit/src/data/11-goal-library.js", "apps/kit/src/data/80-demo.js", "apps/kit/src/data/87-releases.js", "apps/kit/src/app/20d-demo.js"]);
+const CODE_FILES = ["apps/kit/src/app", "apps/kit/src/data"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".js")).sort().map((f) => d + "/" + f)).filter((f) => !SKIP_CODE.has(f));
 
 const hit = (text) => PATTERNS.find((p) => p.test(text));
 
@@ -57,7 +57,7 @@ function codeFindings(name, code) {
 
 function run() {
   const found = [];
-  const packDir = path.join(root, "src", "packs");
+  const packDir = path.join(root, "apps", "kit", "src", "packs");
   for (const f of fs.readdirSync(packDir).filter((n) => n.endsWith(".json")).sort()) {
     found.push(...packFindings(f, JSON.parse(fs.readFileSync(path.join(packDir, f), "utf8"))));
   }

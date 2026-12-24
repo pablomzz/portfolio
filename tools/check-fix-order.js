@@ -1,7 +1,7 @@
 // node tools/check-fix-order.js   (PLAN_BASE=<ref> overrides the base, default origin/main)
 // S-04.3: a bug fix starts from a failing test. It walks the commits from the base to HEAD in order,
 // including those a merge brought in (merge commits themselves are skipped).
-// A fix commit (subject "fix: ..." or "fix(scope): ...") that changes src/ warns when no earlier
+// A fix commit (subject "fix: ..." or "fix(scope): ...") that changes apps/kit/src/ warns when no earlier
 // commit on the branch changed tests/. Only warnings: the check always exits 0, because a fix with
 // no test can be right (a text fix the suites do not read). A missing base is a skip note.
 const { git, lines, baseRef } = require("./lib");
@@ -22,8 +22,8 @@ function run() {
     if (parents.length > 1) continue;
     const files = lines(git(["diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha]));
     const subject = git(["log", "-1", "--format=%s", sha]);
-    if (FIX.test(subject) && files.some((f) => f.startsWith("src/")) && !testSeen) {
-      warnings.push(`${sha.slice(0, 7)} fix to src/ with no earlier test commit`);
+    if (FIX.test(subject) && files.some((f) => f.startsWith("apps/kit/src/")) && !testSeen) {
+      warnings.push(`${sha.slice(0, 7)} fix to apps/kit/src/ with no earlier test commit`);
     }
     if (files.some((f) => f.startsWith("tests/"))) testSeen = true;
   }

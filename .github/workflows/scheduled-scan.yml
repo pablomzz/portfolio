@@ -77,11 +77,11 @@ jobs:
             echo "No previous release commit was found, so the rehearsal is skipped." | tee rollback.log
             exit 0
           fi
-          meta=$(git show "$prev:src/data/00-meta.js")
+          meta=$(git show "$prev:apps/kit/src/data/00-meta.js")
           version=$(printf '%s\n' "$meta" | sed -n 's/.*KIT_VERSION=\([0-9][0-9]*\).*/\1/p' | sed -n '1p')
           date=$(printf '%s\n' "$meta" | sed -n 's/.*KIT_DATE="\([0-9]\{6\}\)".*/\1/p' | sed -n '1p')
           if [ -z "$version" ] || [ -z "$date" ]; then
-            echo "No KIT_VERSION or KIT_DATE in src/data/00-meta.js at $prev." | tee rollback.log
+            echo "No KIT_VERSION or KIT_DATE in apps/kit/src/data/00-meta.js at $prev." | tee rollback.log
             exit 1
           fi
           echo "Previous release: $(git log -1 --format='%h %s' "$prev"), tag $date.$version"

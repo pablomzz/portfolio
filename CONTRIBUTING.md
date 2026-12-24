@@ -6,7 +6,7 @@
 
 1. For a change to what a coach sees: an accepted intent in `docs/intent/`, a spec in `docs/spec/`, then a plan in `docs/plan/`, each in its own commit. `docs/playbook/walkthrough.md` shows one change done this way.
 2. Branch from `main`: `git switch -c <short-topic>`.
-3. Edit `src/` (and the suites in `tests/` when the text they check changes).
+3. Edit `apps/kit/src/` (and the suites in `tests/` when the text they check changes).
 4. Run `npm run lint`, `npm run check` and `node build.js out.html` (it must print `(5 packs checked)`).
 5. Run the suites that cover your change: `ONLY="name1 name2" NOGUARD=1 npm test`. Before a release, run all of them with `npm test`.
 6. Open a pull request. CI runs lint, the checks, the build and a smoke set of browser suites.
@@ -29,7 +29,7 @@
 ## Auto mode
 
 - Auto mode is off by default. Each edit is approved as it comes.
-- It is allowed for routine work only: an approved plan, no change to `src/` or `tests/`, and `npm run check` passing before and after.
+- It is allowed for routine work only: an approved plan, no change to `apps/kit/src/` or `tests/`, and `npm run check` passing before and after.
 - It never covers a release, a push to `main`, a merge or a publish. Those still ask the owner (`tools/hook-gate.js`).
 - `.claude/settings.json` never sets `bypassPermissions`. `check:config` fails if it does.
 
@@ -48,4 +48,4 @@ These rules are for the kit. The Job Funnel in `apps/job-funnel/` is about a job
 
 ## Code rules
 
-See "Rules for the app code" in the README. In short: `src/app` files share one scope in name order, the page source is not reformatted, and new views use the `html` tagged template.
+See "Rules for the app code" in the README. In short: `apps/kit/src/app` files share one scope in name order, the page source is not reformatted, and new views use the `html` tagged template.

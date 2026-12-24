@@ -1,11 +1,11 @@
-// Joins src/ the way the page is built. build.js and tools/lint-src.js both use it, so the
+// Joins apps/kit/src/ the way the page is built. build.js and tools/lint-src.js both use it, so the
 // linted code is exactly the code that ships. parts(dir) also returns where each file starts.
 const fs = require("fs");
 const path = require("path");
 const check = require("./pack-check.js");
 
 const ROOT = path.join(__dirname, "..");
-const SRC = path.join(ROOT, "src");
+const SRC = path.join(ROOT, "apps", "kit", "src");
 
 function packScripts() {
   const dir = path.join(SRC, "packs");
@@ -36,7 +36,7 @@ function parts(d, virt) {
   const real = fs.readdirSync(path.join(SRC, d)).filter(f => f.endsWith(".js"));
   const names = d === "data" ? real.concat(Object.keys(virt)) : real;
   return names.sort().map(f => ({
-    name: "src/" + d + "/" + f,
+    name: "apps/kit/src/" + d + "/" + f,
     text: virt[f] !== undefined && d === "data" && !real.includes(f) ? virt[f] : fs.readFileSync(path.join(SRC, d, f), "utf8"),
   }));
 }

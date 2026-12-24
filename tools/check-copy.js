@@ -1,5 +1,5 @@
 // node tools/check-copy.js [--write-baseline]
-// Checks the plain-English rules in the pack text (src/packs/*.json): no sentence over 25 words, no contractions.
+// Checks the plain-English rules in the pack text (apps/kit/src/packs/*.json): no sentence over 25 words, no contractions.
 // Existing violations are listed in tools/copy-baseline.json, so only new ones fail. Fixing a baselined
 // sentence removes it from the list; the list should only get shorter. --write-baseline rewrites the list
 // from the current text, so review its diff before committing.
@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const packDir = path.join(root, "src", "packs");
+const packDir = path.join(root, "apps", "kit", "src", "packs");
 const baselineFile = path.join(__dirname, "copy-baseline.json");
 const MAX_WORDS = 25;
 const CONTRACTION = /\b\w+'(ve|re|ll|d)\b|n't\b/;

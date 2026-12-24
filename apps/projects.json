@@ -4,7 +4,7 @@
   "name": "Reinvention Kit",
   "url": "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto",
   "folder": "apps/kit",
-  "page": "src/shell.html",
+  "page": "apps/kit/src/shell.html",
   "selector": true,
   "line": "A plan to move into AI work, one hour a week.",
   "about": "Choose one of five directions and follow its 36 weeks of reading, practice and proof. Then plan the first 90 days in the new role.",

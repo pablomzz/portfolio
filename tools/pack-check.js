@@ -1,4 +1,4 @@
-// v106: checks one goal pack (src/packs/<id>.json) before it goes into the page. Used by build.js and tests/unit/data-check.js.
+// v106: checks one goal pack (apps/kit/src/packs/<id>.json) before it goes into the page. Used by build.js and tests/unit/data-check.js.
 // Returns a list of problems; empty means the pack is fine. Library ids that weeks point to are checked in data-check, where the Library is loaded.
 const isStr=x=>typeof x==="string"&&x.trim().length>0;
 module.exports=function check(p,name){

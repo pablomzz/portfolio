@@ -21,8 +21,8 @@
     ["tools/{risk,release-ready}.js", "tests a guardrail"],
     ["build.js", "makes the page that people open"],
     ["release.sh", "makes the page that people open"],
-    ["src/app/01-stores.js", "saved work"],
-    ["src/app/20f-files.js", "saved work"],
+    ["apps/kit/src/app/01-stores.js", "saved work"],
+    ["apps/kit/src/app/20f-files.js", "saved work"],
     ["apps/one-page/move*", "saved work"],
     ["apps/one-page/public-data.js", "keeps job data private"],
     ["package-lock.json", "code from other people"]

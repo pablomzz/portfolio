@@ -52,7 +52,7 @@ function selfTest() {
   const cases = [
     ["a safety text is critical", is("critical", "apps/survival-kit/source/library/24-salud-sin-medico-cerca.html")],
     ["the style of the same project is routine", is("routine", "apps/survival-kit/build.js")],
-    ["one critical path decides for all", is("critical", "docs/a.md", "src/app/05-today.js", ".github/workflows/ci.yml")],
+    ["one critical path decides for all", is("critical", "docs/a.md", "apps/kit/src/app/05-today.js", ".github/workflows/ci.yml")],
     ["a plan alone is exploration", is("exploration", "docs/plan/x.md", "README.md")],
     ["a name with an accent is read as it is", is("critical", "apps/survival-kit/source/library/30-niños.html")],
     ["a new test is routine", is("routine", ["tests/x-verify.js", 0])],

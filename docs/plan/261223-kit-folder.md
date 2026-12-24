@@ -14,7 +14,8 @@ Prompt: none
 2. `tools/*`, `bump.js`, `release.sh`, `build.js`, `eslint.config.js`, `.editorconfig`, `package.json`, `refresh/kit/data.js`: the new folder.
 3. `tests/*`, `tests/unit/data-check.js`, `evals/cases/*`, `ops/risk.json`, `apps/kit/cases.json`, `apps/projects.json`: the new folder.
 4. `.github/workflows/scheduled-scan.yml`, `.claude/**`: the new folder.
-5. `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `REVIEW.md`, `THIRD-PARTY.md`, `apps/README.md`, `apps/kit/CLAUDE.md`, `docs/playbook/*`, `docs/plan/TEMPLATE.md`, `docs/intent/README.md`, `docs/project/*`: the living documents. The dated records keep the old names, because they say what was true on their day.
+5. `docs/reviews/261223-kit-folder.md`: the review by a fresh reader.
+6. `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `REVIEW.md`, `THIRD-PARTY.md`, `apps/README.md`, `apps/kit/CLAUDE.md`, `docs/playbook/*`, `docs/plan/TEMPLATE.md`, `docs/intent/README.md`, `docs/project/*`: the living documents. The dated records keep the old names, because they say what was true on their day.
 
 ## Risk and the test that covers it
 - Risk: a guard that looks for `src/` no longer sees a change to the kit, and lets it pass. Test: the self-tests of `check:intent`, `check:plan`, `check:fix-order`, `check:risk`, `check:impact` and `check:hooks`, each with the new path.

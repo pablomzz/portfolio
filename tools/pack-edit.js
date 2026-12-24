@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const packFile = (id) => path.join(root, "src", "packs", id + ".json");
+const packFile = (id) => path.join(root, "apps", "kit", "src", "packs", id + ".json");
 
 function parsePath(p) {
   const keys = [];
@@ -64,7 +64,7 @@ function selfTest() {
   r = apply([{ pack: "p", path: "weeks.length", value: 0 }], base);
   ok(r.refused.length === 1, "an inherited key (length) passed");
   r = apply([{ pack: "../../package", path: "weeks[0].build", value: "x" }], base);
-  ok(r.refused.length === 1, "a pack name outside src/packs passed");
+  ok(r.refused.length === 1, "a pack name outside apps/kit/src/packs passed");
   bad.forEach((b) => console.log("PACK-EDIT self-test " + b));
   console.log(bad.length ? `pack-edit self-test: ${bad.length} failure(s)` : `pack-edit self-test: ${n} cases ok`);
   return bad.length === 0;

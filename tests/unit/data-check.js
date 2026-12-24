@@ -1,9 +1,9 @@
 // Fast data checks (step 7), no browser: node unit/data-check.js [srcdir]
-// Loads src/data/*.js once per goal in a sandbox and checks the content the page relies on.
+// Loads apps/kit/src/data/*.js once per goal in a sandbox and checks the content the page relies on.
 const fs=require("fs"),path=require("path"),vm=require("vm");
-const src=process.argv[2]||path.join(__dirname,"..","..","src");
-// v106: packs are JSON (src/packs/*.json), joined into the data scripts the same way build.js does.
-const packCheck=require(path.join(src,"..","tools","pack-check.js"));
+const src=process.argv[2]||path.join(__dirname,"..","..","apps","kit","src");
+// v106: packs are JSON (apps/kit/src/packs/*.json), joined into the data scripts the same way build.js does.
+const packCheck=require(path.join(__dirname,"..","..","tools","pack-check.js"));
 const pdir=path.join(src,"packs"),virt={};
 (fs.existsSync(pdir)?fs.readdirSync(pdir).filter(f=>f.endsWith(".json")):[]).forEach(f=>{const p=JSON.parse(fs.readFileSync(path.join(pdir,f),"utf8"));
  const probs=packCheck(p,f);console.log((probs.length?"  FAIL ":"  ok ")+f+" passes the pack check "+probs.slice(0,5).join("; "));if(probs.length)process.exitCode=1;

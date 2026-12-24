@@ -30,7 +30,7 @@ These are not blocking, but a reviewer looks for them.
 - **A bug fix has a test that failed first.** The test should fail on the base commit and pass on the fix.
 - **Docs follow the code.** A change to a rule, a script or a release step updates `README.md`, `CONTRIBUTING.md` or `CLAUDE.md` in the same PR.
 - **`CLAUDE.md` stays current.** A change that makes `CLAUDE.md` out of date updates it. A mistake a review flags for the second time goes into `CLAUDE.md` under "Mistakes Claude made twice", in that PR.
-- **Version history.** A release PR adds one line to `src/data/87-releases.js`. Other PRs do not.
+- **Version history.** A release PR adds one line to `apps/kit/src/data/87-releases.js`. Other PRs do not.
 - **Hooks keep their contract.** A change to a `tools/hook-*.js` decision changes its case in `tools/check-hook-gate.js`. A change to `.claude/settings.json` does not widen permissions without the owner.
 - **Agent definitions stay checked.** A new file in `.claude/agents/` has a name, a description and a tools list (`check:config`), and its tools are no wider than its job.
 - **Visual changes are read.** A change to layout or colour says which views it touches. The visual guard's report is read, not ignored.

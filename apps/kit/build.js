@@ -1,5 +1,5 @@
 // node apps/kit/build.js <new folder>
-// Builds the Reinvention Kit as a project of its own: index.html is the kit from src/ with a short menu, eight steps on
+// Builds the Reinvention Kit as a project of its own: index.html is the kit from apps/kit/src/ with a short menu, eight steps on
 // the Overview and a plan for the first 90 days. The job search is in the Job Funnel (apps/job-funnel), and the kit only
 // links to it. apps/one-page/ is the older page that holds both. The kit's public page has this one since 23 December 2026.
 // It does not change the source: each edit names the text it needs, and the build stops when that text is not there once.

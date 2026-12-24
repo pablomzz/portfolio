@@ -19,10 +19,10 @@ N="${1:-}"; D="${2:-}"; LINE="${3:-}"
 # Steps 2 to 4 up to the fast checks, in the current folder: history line, bump, build, data check, scope map.
 # Call it only as a statement of its own: on the left of && or || bash turns set -e off inside it.
 prepare() {
-  grep -q "{v:\"$N\"" src/data/87-releases.js && echo "history line for $N already there" || {
+  grep -q "{v:\"$N\"" apps/kit/src/data/87-releases.js && echo "history line for $N already there" || {
     [ -n "$LINE" ] || { echo "a code release needs its Version history line (practice 2)"; exit 2; }
     ISO="20${D:0:2}-${D:2:2}-${D:4:2}"
-    node -e 'const fs=require("fs"),p="src/data/87-releases.js",[n,d,x]=process.argv.slice(1);let s=fs.readFileSync(p,"utf8");
+    node -e 'const fs=require("fs"),p="apps/kit/src/data/87-releases.js",[n,d,x]=process.argv.slice(1);let s=fs.readFileSync(p,"utf8");
       const k="const RELEASES = [\n";if(!s.includes(k))throw new Error("RELEASES anchor not found");
       fs.writeFileSync(p,s.replace(k,k+" {v:"+JSON.stringify(n)+",d:"+JSON.stringify(d)+",x:"+JSON.stringify(x)+"},\n"));' "$N" "$ISO" "$LINE"; }
   node bump.js "$N" "$D"

@@ -1,9 +1,9 @@
 // v110: moves top-level declarations between app files, with the comments right above them and any statement that
 // shares their last line (e.g. `const X={};LIST.forEach(...)`). Function declarations are hoisted in the shared scope,
 // so moving them never changes behaviour; let/const moves are checked by `node tools/scope-map.js` (load order).
-//   node tools/move-decls.js <target.js> name [name...]     appends to src/app/<target.js> (created if missing)
+//   node tools/move-decls.js <target.js> name [name...]     appends to apps/kit/src/app/<target.js> (created if missing)
 const fs=require("fs"),path=require("path"),acorn=require("acorn");
-const dir=process.env.APPDIR||path.join(__dirname,"..","src","app");
+const dir=process.env.APPDIR||path.join(__dirname,"..","apps","kit","src","app");
 const [target,...names]=process.argv.slice(2);if(!target||!names.length)throw new Error("usage: move-decls.js <target.js> name...");
 const files=fs.readdirSync(dir).filter(f=>f.endsWith(".js")).sort(),text={};files.forEach(f=>text[f]=fs.readFileSync(path.join(dir,f),"utf8"));
 const src=files.map(f=>text[f]).join("");const comments=[];

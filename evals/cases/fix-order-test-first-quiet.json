@@ -12,7 +12,7 @@
     { "write": "tests/a-verify.js", "text": "// fails\n" },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "test: week count fails"] },
-    { "write": "src/a.js", "text": "// fixed\n" },
+    { "write": "apps/kit/src/a.js", "text": "// fixed\n" },
     { "git": ["add", "-A"] },
     { "git": ["commit", "-qm", "fix(app): week count"] }
   ],

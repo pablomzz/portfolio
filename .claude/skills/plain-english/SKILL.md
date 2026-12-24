@@ -1,6 +1,6 @@
 ---
 name: plain-english
-description: Use when writing or editing any text a coach reads in the kit: pack text in src/packs, interface text, or copy in src/data. Covers the plain-English rules and how to check them.
+description: Use when writing or editing any text a coach reads in the kit: pack text in apps/kit/src/packs, interface text, or copy in apps/kit/src/data. Covers the plain-English rules and how to check them.
 ---
 
 # Plain English in the kit
@@ -25,11 +25,11 @@ Run:
 node tools/check-copy.js
 ```
 
-It checks the sentence length and contractions in `src/packs/*.json`. It fails only on problems that are not in `tools/copy-baseline.json`.
+It checks the sentence length and contractions in `apps/kit/src/packs/*.json`. It fails only on problems that are not in `tools/copy-baseline.json`.
 
 - The baseline lists the sentences that already break the rule. Fixing one of those sentences should remove it from the baseline. Run `node tools/check-copy.js --write-baseline` after the fix, and read the diff. The list should only get shorter.
 - Do not add to the baseline to get a check to pass. Shorten the sentence instead.
-- The check does not yet cover interface text in `src/app` or `src/shell.html`. Check those by reading them.
+- The check does not yet cover interface text in `apps/kit/src/app` or `apps/kit/src/shell.html`. Check those by reading them.
 
 ## Changing existing copy
 

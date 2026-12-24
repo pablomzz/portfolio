@@ -164,7 +164,7 @@ function buildMeasure(rows) {
   return out;
 }
 
-// Best effort: a fix commit that changed src/, and whether tests/ changed in it or earlier in its PR.
+// Best effort: a fix commit that changed apps/kit/src/ (src/ until 23 December 2026), and whether tests/ changed in it or earlier in its PR.
 function testMeasure(merges) {
   const out = { stage: "Test", spec: "S-04.7", values: {}, notMeasured: ["pass rate and first-pass CI success: CI results live on GitHub, not in git"] };
   if (shallow) { out.notMeasured.push(SHALLOW); return out; }
@@ -172,9 +172,9 @@ function testMeasure(merges) {
   const prOf = new Map();
   for (const m of merges) lines(tryGit(["rev-list", "--reverse", `${m.sha}^1..${m.sha}^2`])).forEach((c, i, all) => prOf.set(c, all.slice(0, i + 1)));
   const fixes = lines(tryGit(["log", "--no-merges", "--format=%H%x09%s", ...sinceArg])).map((l) => l.split("\t"))
-    .filter(([, s]) => /^fix(\([^)]*\))?!?:/.test(s)).filter(([sha]) => files(sha).some((f) => f.startsWith("src/")));
+    .filter(([, s]) => /^fix(\([^)]*\))?!?:/.test(s)).filter(([sha]) => files(sha).some((f) => /^(apps\/kit\/)?src\//.test(f)));
   const first = fixes.filter(([sha]) => (prOf.get(sha) || [sha]).some((c) => files(c).some((f) => f.startsWith("tests/"))));
-  out.values["fix commits that changed src/"] = fixes.length;
+  out.values["fix commits that changed apps/kit/src/"] = fixes.length;
   out.values["of those, tests/ changed in the same commit or earlier in the PR"] = first.length;
   out.values.note = "best effort: it reads commit order, not whether the test failed first";
   return out;
