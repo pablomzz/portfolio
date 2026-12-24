@@ -21,7 +21,7 @@ Prompt: "Update the tasks so are combined into a weekly tasks that works for all
 2. `refresh/weekly.js`: the list of the week, the comparison with the live pages, and the report of what is new.
 3. `.github/workflows/weekly-links.yml`: runs `refresh/links.js` on Sundays.
 4. `apps/kit/live.json`: the kit had no record of its live page.
-5. `ops/projects.json`: `proposes` for the survival kit.
+5. `ops/projects.json`: `proposes` for the survival kit. `ops/signals.json`: the new workflow must run each week. `apps/survival-kit/live.json`: the version that is live.
 6. `refresh/weekly.md`, `refresh/README.md`, `refresh/jobs.md`, `refresh/kit.md`, `refresh/survival-kit.md`: the steps.
 7. `package.json`, `docs/building.md`, `apps/README.md`, `apps/portfolio/README.md`, `README.md`, `ops/runbooks.md` and `docs/project/loop-learnings.md`: the check and the records.
 

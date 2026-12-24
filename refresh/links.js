@@ -1,12 +1,58 @@
-// node refresh/links.js <out.json> [--few N]
-// Opens each link of the kit's Library and of the survival kit's good news, and lists the ones that are gone.
+// node refresh/links.js <out.json> [--few N]     opens the links of every project in apps/projects.json; --few takes N of each
+// node refresh/links.js --latest <out.json>      gets the result of the last weekly run on GitHub, from its log
+// node refresh/links.js --self-test
+// It lists the links that are gone, in three lists: "library" (the kit's Library, with the id of the item), "survival-kit" (the
+// good news, with the title of the item) and "page" (every other link, with the file that has it).
 // It reads one page at a time from a site, with a pause. A site that refuses a script is listed as "not read", not as gone.
+const { execFileSync } = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { kit } = require("./kit/data.js");
 
+const root = path.join(__dirname, "..");
 const PAUSE = 1500, AT_ONCE = 12, AGENT = "link-check/1.0 (weekly, low volume)";
+const REPO = "pablomzz/portfolio", WORKFLOW = "weekly-links.yml", MARK = "LINKS-JSON ";
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const projects = () => JSON.parse(fs.readFileSync(path.join(root, "apps", "projects.json"), "utf8"));
+
+// Addresses that are no link to read: names inside code, made-up sites, fonts, and claude.ai, which refuses every script.
+const NO_LINK = /^(www\.w3\.org|schema\.org|fonts\.(googleapis|gstatic)\.com|claude\.ai|([\w-]+\.)*example(\.\w+)?|localhost)$/;
+// Other people's code, and the collected jobs. Each posting there is checked by the job refresh.
+const NOT_OURS = /(^|\/)lib\/|(^|\/)(jobs-core|jobs-detail|companies)\.json$/;
+
+// The addresses in a text that stand whole inside quotes or brackets. An address that the page completes later is not whole.
+function linksIn(text) {
+  const found = new Set();
+  for (const [, url, plus] of text.matchAll(/["'`(>](https?:\/\/[^\s"'`<>\\)]+)\\?["'`)<\s]\s*(\+?)/g)) {
+    if (plus || /[{$]|=$/.test(url)) continue;
+    const plain = url.replace(/&amp;/g, "&").replace(/#.*$/, "").replace(/[.,;]+$/, "");
+    try { if (!NO_LINK.test(new URL(plain).hostname)) found.add(plain); } catch { /* not an address */ }
+  }
+  return [...found];
+}
+
+// The project as a visitor gets it, so that a link in a part that the build leaves out does not count.
+function linksOf(project, dir) {
+  const own = path.join(root, project.folder, "build.js"), dest = path.join(dir, project.id);
+  if (fs.existsSync(own)) require(own).build(dest);
+  else fs.cpSync(path.join(root, project.folder, "site"), dest, { recursive: true });
+  const files = fs.readdirSync(dest, { recursive: true }).map((f) => f.split(path.sep).join("/")).filter((f) => /\.(html|js|json)$/.test(f) && !NOT_OURS.test(f)).sort();
+  return files.flatMap((f) => linksIn(fs.readFileSync(path.join(dest, f), "utf8")).map((url) => ({ list: "page", project: project.id, id: f, url })));
+}
+
+function everyLink(few) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "links-"));
+  const news = JSON.parse(fs.readFileSync(path.join(root, "apps", "survival-kit", "source", "news.json"), "utf8"));
+  const named = [...kit().library.map((r) => ({ list: "library", project: "reinvention-kit", id: r.id, url: r.url })), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", project: "survival-kit", id: n[4], url })))];
+  try {
+    return projects().flatMap((p) => {
+      const own = named.filter((l) => l.project === p.id), have = new Set(own.map((l) => l.url));
+      const rest = linksOf(p, dir).filter((l) => !have.has(l.url) && have.add(l.url));
+      return [...own.slice(0, few), ...rest.slice(0, few)];
+    });
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
 
 async function status(url) {
   for (const method of ["HEAD", "GET"]) {
@@ -21,33 +67,76 @@ async function status(url) {
   }
 }
 
-async function main(argv) {
-  const out = argv.find((a) => a.endsWith(".json"));
-  if (!out) {
-    console.error("usage: node refresh/links.js <out.json> [--few N]");
-    process.exit(2);
-  }
-  const few = argv.includes("--few") ? Number(argv[argv.indexOf("--few") + 1]) : Infinity;
-  const news = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "apps", "survival-kit", "source", "news.json"), "utf8"));
-  const links = [...kit().library.map((r) => ({ list: "library", id: r.id, url: r.url })).slice(0, few), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", id: n[4], url }))).slice(0, few)];
-  const sites = Object.values(Object.groupBy(links, (l) => new URL(l.url).host));
-  const bad = [], unread = [];
-  let ok = 0;
+const verdict = (r) => ([404, 410].includes(r.code) || r.error === "ENOTFOUND" || r.home ? "gone" : r.code >= 200 && r.code < 300 ? "open" : "unread");
+
+async function collect(out, few) {
+  const links = everyLink(few), read = new Map(), bad = [], unread = [], count = {};
+  const sites = Object.values(Object.groupBy([...new Set(links.map((l) => l.url))], (url) => new URL(url).host)).sort((a, b) => a.length - b.length);
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
     for (let site = sites.pop(); site; site = sites.pop()) {
-      for (const link of site) {
-        const r = await status(link.url);
-        if ([404, 410].includes(r.code) || r.error === "ENOTFOUND") bad.push({ ...link, code: r.code || r.error });
-        else if (r.home) bad.push({ ...link, code: "goes to the home page" });
-        else if (r.code >= 200 && r.code < 300) ok += 1;
-        else unread.push({ ...link, code: r.code || r.error });
-        await wait(PAUSE);
-      }
+      for (const url of site) { read.set(url, await status(url)); await wait(PAUSE); }
     }
   }));
-  fs.writeFileSync(out, JSON.stringify({ day: new Date().toISOString().slice(0, 10), few: Number.isFinite(few) ? few : 0, ok, bad, unread }, null, 1));
-  console.log(`links: ${ok} open, ${bad.length} gone, ${unread.length} not read`);
-  bad.forEach((b) => console.log(`GONE ${b.list} ${b.id}: ${b.url} (${b.code})`));
+  for (const link of links) {
+    const r = read.get(link.url), what = verdict(r), row = { ...link, code: r.home ? "goes to the home page" : r.code || r.error };
+    count[link.project] = count[link.project] || { open: 0, gone: 0, unread: 0 };
+    count[link.project][what] += 1;
+    if (what === "gone") bad.push(row);
+    if (what === "unread") unread.push(row);
+  }
+  const day = new Date().toLocaleDateString("sv", { timeZone: "America/Argentina/Cordoba" });
+  fs.writeFileSync(out, JSON.stringify({ day, few: Number.isFinite(few) ? few : 0, ok: links.length - bad.length - unread.length, projects: count, bad, unread }, null, 1) + "\n");
+  for (const [id, c] of Object.entries(count)) console.log(`${id}: ${c.open} open, ${c.gone} gone, ${c.unread} not read`);
 }
 
-main(process.argv.slice(2));
+// A log of GitHub has the time in front of each line, and the lines of every step.
+function fromLog(log) {
+  const lines = log.split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
+  if (!lines.length) throw new Error("the log has no result");
+  const got = JSON.parse(lines.join("\n"));
+  if (!/^\d{4}-\d\d-\d\d$/.test(got.day) || !Array.isArray(got.bad) || !Array.isArray(got.unread) || !got.projects) throw new Error("the result in the log is not whole");
+  return got;
+}
+
+function latest(out) {
+  const gh = (where) => execFileSync("gh", ["api", `repos/${REPO}/actions/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
+  const [run] = JSON.parse(gh(`workflows/${WORKFLOW}/runs?branch=main&status=success&per_page=1`)).workflow_runs;
+  if (!run) throw new Error("no run on GitHub has finished");
+  const job = JSON.parse(gh(`runs/${run.id}/jobs`)).jobs.find((j) => j.name === "links");
+  const got = fromLog(gh(`jobs/${job.id}/logs`));
+  fs.writeFileSync(out, JSON.stringify(got, null, 1) + "\n");
+  console.log(`links of ${got.day}: ${got.ok} open, ${got.bad.length} gone, ${got.unread.length} not read`);
+}
+
+function selfTest() {
+  const result = { day: "2026-12-27", few: 0, ok: 1, projects: { a: { open: 1, gone: 1, unread: 0 } }, bad: [{ url: "https://a.org/x" }], unread: [] };
+  const log = ["2026-12-27T23:50:00.1Z a: 1 open", ...JSON.stringify(result, null, 1).split("\n").map((l) => `2026-12-27T23:50:00.1Z ${MARK}${l}`), "2026-12-27T23:50:01.1Z the end"].join("\n");
+  const throws = (f) => { try { f(); return false; } catch { return true; } };
+  const ids = new Set(everyLink(1).map((l) => l.project));
+  const tests = [
+    ["a link in an attribute, in a script and in JSON", linksIn(`<a href="https://a.org/x">, u:'https://b.org/y', {\\"u\\":\\"https://c.org/z\\"}`).join() === "https://a.org/x,https://b.org/y,https://c.org/z"],
+    ["an address that the page completes is left out", linksIn("'https://a.org/?q='+x `https://b.org/${id}` 'https://c.org/p/' + id").length === 0],
+    ["a name inside code and a made-up site are left out", linksIn('"http://www.w3.org/2000/svg" "https://example.com/a" "https://jobs.example/a" "https://claude.ai/x"').length === 0],
+    ["the part after # and a sign after the address do not count", linksIn('"https://a.org/x#part" (https://a.org/x.)').join() === "https://a.org/x"],
+    ["a closed door is not a missing page", verdict({ code: 403 }) === "unread" && verdict({ code: 0, error: "TimeoutError" }) === "unread" && verdict({ code: 404 }) === "gone" && verdict({ code: 200, home: true }) === "gone" && verdict({ code: 200 }) === "open"],
+    ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
+    ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
+    ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
+  ];
+  const failed = tests.filter(([, ok]) => !ok);
+  failed.forEach(([name]) => console.log("LINKS self-test failed: " + name));
+  console.log(`links self-test: ${tests.length - failed.length}/${tests.length} ok`);
+  return failed.length ? 1 : 0;
+}
+
+async function main(argv) {
+  if (argv[0] === "--self-test") return selfTest();
+  const out = argv.find((a) => a.endsWith(".json")), few = argv.includes("--few") ? Number(argv[argv.indexOf("--few") + 1]) : Infinity;
+  if (!out || Number.isNaN(few)) { console.error("usage: node refresh/links.js [--latest] <out.json> [--few N]"); return 2; }
+  if (argv.includes("--latest")) latest(out);
+  else await collect(out, few);
+  return 0;
+}
+
+module.exports = { fromLog, linksIn };
+if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => { console.error("links: " + err.message); process.exitCode = 1; });

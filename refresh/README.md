@@ -1,27 +1,34 @@
-# The refreshes
+# The weekly refresh
 
-Four pages hold content that grows old. This folder has the scripts and the steps of each refresh. **They do not run from this repository.** The scheduled collection, its data and the texts of the scheduled tasks are in the owner's private repository, which has the same scripts.
+One run each week goes through every project in `apps/projects.json`. It brings new content to the projects that have some, and it asks every project the same three questions. A project that joins the list is in the next run, and nobody changes the schedule.
 
-| Refresh | Steps | Where it runs | How often | What it changes |
-|---|---|---|---|---|
-| Collect | `jobs/collect.py`, `links.js` | GitHub Actions, in the private repository | Sundays, 20:23 | The branch `refresh-data`, and no page |
-| Jobs | `jobs.md` | Duet | Mondays, 9:30 | The three job files of the Job Funnel and the Live portfolio |
-| Kit | `kit.md` | Duet | Mondays, 10:30 | News, Library items, postings and check dates in the kit's database, and the same in the Live portfolio, also in Spanish |
-| Good news of the survival kit | `survival-kit.md` | Duet | The first Monday of the month, 11:30 | Nothing live: it opens a pull request for the owner |
-| What waits | `tools/signals.js` | Duet, once the owner turns it on | Tuesdays, 9:00 | Nothing: it tells the owner what was found and still waits |
+| Part | Steps | Which projects | What it changes |
+|---|---|---|---|
+| Jobs | `jobs.md` | Job Funnel | The three job files of the Job Funnel and the Live portfolio |
+| Kit | `kit.md` | Reinvention Kit | News, Library items, postings and check dates in the kit's database, and the same in the Live portfolio, also in Spanish |
+| Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
+| Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
 
-The times are Córdoba times. The owner approved them on 22 December 2026, and on the same day also the Live portfolio as one more page to fill.
+`node refresh/weekly.js list` prints the projects, and which of them have a refresh of their own. `ops/projects.json` says so: `refresh` names steps that publish data, and `proposes` names steps that end in a pull request. A new project with content that grows old gets its steps here and one of these two lines there. The others need nothing.
 
-## Why two places
+## Who does what, and when
 
-- GitHub's runners reach the job sites and most of the linked pages. Duet's own computer does not. But GitHub cannot write to a claude.ai page.
-- Duet can read a page, judge it, write a short text, and publish to a claude.ai page.
-- So GitHub collects and Duet publishes. In the private repository, the branch `refresh-data` passes the files from one to the other. It holds one commit, and each run replaces it. Its files are `harvest.json` (jobs) and `links.json` (dead links).
+| When, in Córdoba | Where | What |
+|---|---|---|
+| Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project. The result is in the log of the run |
+| Sundays, 20:23 | GitHub Actions, in the owner's private repository | `jobs/collect.py` collects job postings |
+| Mondays, in the morning | Duet | The four parts, one after the other, and one report |
+| Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |
 
-No secret is needed. The workflow uses the token that GitHub gives to each run, and only its last job can write to the repository.
+GitHub's runners reach the job sites and most of the linked pages. Duet's own computer does not. But GitHub cannot write to a claude.ai page, and it cannot judge a text. So GitHub collects, and Duet reads, judges and publishes.
 
-## Rules for all of them
+The collected postings are not in this repository. They stay in the private one, in the branch `refresh-data`, with the steps for a page that only the owner can open. The collection there uses its own copy of `jobs/`, so a change to `jobs/` here must reach the private repository too. Everything else runs from here.
 
+No secret is needed. The link job can only read this repository.
+
+## Rules for all parts
+
+- One part that stops does not stop the others.
 - The Live portfolio has two languages. A new text of the kit or of the survival kit needs both there. Job postings stay in the language of the company.
 - Read slowly. The scripts wait between two calls to one site and stop when a site says "too many requests".
 - A site that refuses is written down as skipped. Do not try another way in, and do not sign in anywhere.
@@ -29,15 +36,17 @@ No secret is needed. The workflow uses the token that GitHub gives to each run, 
 - Publish only data. The code of a page changes only with a pull request and the owner's yes.
 - A public page never gets scores, private contacts or email addresses. `apps/one-page/public-data.js` checks that.
 - What belongs to one person never enters this repository. `npm run check:private` stops it.
+- Never change who can open a page.
 
-## Turn one on or off
+## Turn it on or off
 
-The owner does that in the private repository and in Duet. A script that changes here must reach the private repository too, because the runs use the copy there. A task pauses itself when the same thing stops it three times in a row.
+The owner does that in Duet, for the whole run or for one part. A part that stops for the same reason three weeks in a row waits until the owner says to go on. GitHub turns a schedule off after 60 days without a commit in a public repository. The report then says that the links are too old.
 
 ## Test without touching a page
 
 ```sh
 npm run check:refresh                                  # the tests of every script
 python3 refresh/jobs/collect.py /tmp/h.json --few 2    # two boards for each system, two searches for each site
+node refresh/links.js /tmp/links.json --few 1          # one link of each project
+node refresh/weekly.js report <work folder> <state>    # reads, compares and prints; it writes only in the work folder
 ```
-

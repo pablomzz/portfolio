@@ -47,7 +47,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run test:portfolio` | Opens the live portfolio in Chromium at three widths, opens each project in it, and checks that what one project saves never touches another one. |
 | `npm run check:languages` | Fails when a text of a project has no translation, or when a translated chapter of the survival kit has other tags or numbers than its source. |
 | `npm run test:kit` | Opens the kit on its own page in Chromium, without the job board. |
-| `npm run check:refresh` | Tests the refresh scripts: the job rules and the merge, the check of new kit items, and the good news list. It reads no site. |
+| `npm run check:refresh` | Tests the refresh scripts: the weekly comparison of every project, the link check, the job rules and the merge, the check of new kit items, and the good news list. It reads no site. |
 | `npm run check:private` | Fails when a personal file or a personal address is in the repository. |
 | `npm run check:push` | Reads every commit that is not on a remote yet, and fails on a secret, a personal file or a personal email address in any of them. |
 | `npm run lint` | `lint:tools` (ESLint on the build, tools and tests) and `lint:src` (the page source as the build joins it). Any error or warning fails; prefix a name with `_` to keep it unused on purpose. |
@@ -75,7 +75,7 @@ tools/                   pack checks, scope map, view compare, source bundle pac
 .claude/                 settings.json (hooks), rules/ (for one part of the code), skills/ (policies), agents/ (subagents)
 ops/                     risk levels, limits, runbooks and what each project checks
 evals/                   guardrail eval cases and how to add one
-refresh/                 the scripts and the steps of the three refreshes
+refresh/                 the scripts and the steps of the weekly refresh
 docs/                    intent/, plan/, incidents/, specs/ and project/ (the records; see docs/project/README.md)
 tests/                   browser suites (Playwright), the runner, the guard, the unit data check
 ```
