@@ -6,7 +6,7 @@ Each item is a list: `[scope, topic, place, day, title, text, [[source, link], �
 
 ## Steps
 
-1. Get `links.json` as in `weekly.md`. In `bad`, its rows with the list `survival-kit` are links that are gone. Take each of those items out: `node refresh/survival-kit/news.js --drop "<title>"`.
+1. Get `links.json` as in `weekly.md`. In `bad`, its rows with the list `survival-kit` are links that are gone. Open each one in another way first, as in step 4 of `weekly.md`. An item stays while one of its sources opens. Take the others out: `node refresh/survival-kit/news.js --drop "<title>"`.
 2. Look at the newest day in `news.json`. Search from that day on, in Spanish, with the web search in its "extended" mode. Look first in Córdoba, then in Argentina, Latin America and the world.
 3. Choose at most eight items. At least two are from Córdoba, when there are two good ones. Open each page before you use it.
 4. Write them in `new.json`, then `node refresh/survival-kit/news.js --add new.json`. It checks each item, sorts the list, and updates the count and the month on the page.

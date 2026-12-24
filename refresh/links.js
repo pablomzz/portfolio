@@ -3,7 +3,9 @@
 // node refresh/links.js --self-test
 // It lists the links that are gone, in three lists: "library" (the kit's Library, with the id of the item), "survival-kit" (the
 // good news, with the title of the item) and "page" (every other link, with the file that has it).
-// It reads one page at a time from a site, with a pause. A site that refuses a script is listed as "not read", not as gone.
+// It reads one page at a time from a site, with a pause. A site that refuses a script is listed as "not read", not as gone. When a
+// site says "too many requests", or gives no answer three times in a row, its other links are not read either.
+// It reads the links of this repository. A Library item that a refresh added is only in the kit's database: refresh/kit.md opens those.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -11,7 +13,7 @@ const path = require("path");
 const { kit } = require("./kit/data.js");
 
 const root = path.join(__dirname, "..");
-const PAUSE = 1500, AT_ONCE = 12, AGENT = "link-check/1.0 (weekly, low volume)";
+const PAUSE = 1500, AT_ONCE = 12, SILENT = 3, AGENT = "link-check/1.0 (weekly, low volume)";
 const REPO = "pablomzz/portfolio", WORKFLOW = "weekly-links.yml", MARK = "LINKS-JSON ";
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const projects = () => JSON.parse(fs.readFileSync(path.join(root, "apps", "projects.json"), "utf8"));
@@ -24,8 +26,8 @@ const NOT_OURS = /(^|\/)lib\/|(^|\/)(jobs-core|jobs-detail|companies)\.json$/;
 // The addresses in a text that stand whole inside quotes or brackets. An address that the page completes later is not whole.
 function linksIn(text) {
   const found = new Set();
-  for (const [, url, plus] of text.matchAll(/["'`(>](https?:\/\/[^\s"'`<>\\)]+)\\?["'`)<\s]\s*(\+?)/g)) {
-    if (plus || /[{$]|=$/.test(url)) continue;
+  for (const [, url, plus] of text.matchAll(/["'`(>]\s*(https?:\/\/[^\s"'`<>\\)]+)\\?["'`)<\s]\s*(\+?)/g)) {
+    if (plus || /[{$]|[?&][\w.-]+=$/.test(url)) continue;
     const plain = url.replace(/&amp;/g, "&").replace(/#.*$/, "").replace(/[.,;]+$/, "");
     try { if (!NO_LINK.test(new URL(plain).hostname)) found.add(plain); } catch { /* not an address */ }
   }
@@ -56,30 +58,48 @@ function everyLink(few) {
 
 async function status(url) {
   for (const method of ["HEAD", "GET"]) {
+    if (method === "GET") await wait(PAUSE);
     try {
       const r = await fetch(url, { method, redirect: "follow", headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(20000) });
       if (r.body) await r.body.cancel();
       if (r.ok) return { code: r.status, home: new URL(r.url).pathname === "/" && new URL(url).pathname.length > 1 };
-      if (method === "GET") return { code: r.status };
+      if (method === "GET" || r.status === 429) return { code: r.status };
     } catch (err) {
       if (method === "GET") return { code: 0, error: err.cause && err.cause.code ? err.cause.code : err.name };
     }
   }
 }
 
+// Reads the links of one site, one after the other. read(url) gives what status() gives.
+async function readSite(urls, read, pause = PAUSE) {
+  const got = new Map();
+  let silent = 0, stop = "";
+  for (const url of urls) {
+    if (stop) { got.set(url, { code: 0, error: stop }); continue; }
+    const r = await read(url);
+    got.set(url, r);
+    silent = r.code ? 0 : silent + 1;
+    if (r.code === 429) stop = "the site asked for fewer requests";
+    else if (silent === SILENT && r.error !== "ENOTFOUND") stop = "the site does not answer";
+    await wait(pause);
+  }
+  return got;
+}
+
 const verdict = (r) => ([404, 410].includes(r.code) || r.error === "ENOTFOUND" || r.home ? "gone" : r.code >= 200 && r.code < 300 ? "open" : "unread");
 
 async function collect(out, few) {
-  const links = everyLink(few), read = new Map(), bad = [], unread = [], count = {};
-  const sites = Object.values(Object.groupBy([...new Set(links.map((l) => l.url))], (url) => new URL(url).host)).sort((a, b) => a.length - b.length);
+  const links = everyLink(few), read = new Map(), bad = [], unread = [], hosts = {};
+  const count = Object.fromEntries(projects().map((p) => [p.id, { open: 0, gone: 0, unread: 0 }]));   // a project with no link has its zeros
+  for (const url of new Set(links.map((l) => l.url))) (hosts[new URL(url).host] ||= []).push(url);
+  const sites = Object.values(hosts).sort((a, b) => a.length - b.length);
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
     for (let site = sites.pop(); site; site = sites.pop()) {
-      for (const url of site) { read.set(url, await status(url)); await wait(PAUSE); }
+      for (const [url, r] of await readSite(site, status)) read.set(url, r);
     }
   }));
   for (const link of links) {
     const r = read.get(link.url), what = verdict(r), row = { ...link, code: r.home ? "goes to the home page" : r.code || r.error };
-    count[link.project] = count[link.project] || { open: 0, gone: 0, unread: 0 };
     count[link.project][what] += 1;
     if (what === "gone") bad.push(row);
     if (what === "unread") unread.push(row);
@@ -98,17 +118,28 @@ function fromLog(log) {
   return got;
 }
 
+// The newest run that is ours. A pull request from a copy of this repository can also have a branch with the name main, so its run
+// must not count. When the newest run failed, there is no result: an older one would look like this week.
+function newest(runs) {
+  const own = runs.filter((r) => ["schedule", "workflow_dispatch"].includes(r.event) && r.head_repository?.full_name === REPO && r.status === "completed");
+  if (!own.length) throw new Error("no run on GitHub has finished");
+  if (own[0].conclusion !== "success") throw new Error(`the run of ${own[0].created_at} ended with "${own[0].conclusion}"`);
+  return own[0];
+}
+
 function latest(out) {
   const gh = (where) => execFileSync("gh", ["api", `repos/${REPO}/actions/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
-  const [run] = JSON.parse(gh(`workflows/${WORKFLOW}/runs?branch=main&status=success&per_page=1`)).workflow_runs;
-  if (!run) throw new Error("no run on GitHub has finished");
+  const run = newest(JSON.parse(gh(`workflows/${WORKFLOW}/runs?branch=main&per_page=50`)).workflow_runs);
   const job = JSON.parse(gh(`runs/${run.id}/jobs`)).jobs.find((j) => j.name === "links");
   const got = fromLog(gh(`jobs/${job.id}/logs`));
   fs.writeFileSync(out, JSON.stringify(got, null, 1) + "\n");
   console.log(`links of ${got.day}: ${got.ok} open, ${got.bad.length} gone, ${got.unread.length} not read`);
 }
 
-function selfTest() {
+async function selfTest() {
+  const run = (more) => ({ event: "schedule", status: "completed", conclusion: "success", head_repository: { full_name: REPO }, created_at: "2026-12-27", ...more });
+  const site = async (codes) => { let calls = 0; const got = await readSite(codes.map((_, i) => "u" + i), async () => { calls += 1; return codes[calls - 1]; }, 0); return calls + " " + [...got.values()].map((r) => r.code).join(); };
+  const dead = { code: 0, error: "TimeoutError" };
   const result = { day: "2026-12-27", few: 0, ok: 1, projects: { a: { open: 1, gone: 1, unread: 0 } }, bad: [{ url: "https://a.org/x" }], unread: [] };
   const log = ["2026-12-27T23:50:00.1Z a: 1 open", ...JSON.stringify(result, null, 1).split("\n").map((l) => `2026-12-27T23:50:00.1Z ${MARK}${l}`), "2026-12-27T23:50:01.1Z the end"].join("\n");
   const throws = (f) => { try { f(); return false; } catch { return true; } };
@@ -116,9 +147,13 @@ function selfTest() {
   const tests = [
     ["a link in an attribute, in a script and in JSON", linksIn(`<a href="https://a.org/x">, u:'https://b.org/y', {\\"u\\":\\"https://c.org/z\\"}`).join() === "https://a.org/x,https://b.org/y,https://c.org/z"],
     ["an address that the page completes is left out", linksIn("'https://a.org/?q='+x `https://b.org/${id}` 'https://c.org/p/' + id").length === 0],
+    ["a sign = at the end of a value, and a space after the quote", linksIn('"https://a.org/?k=ab==" " https://b.org/x"').join() === "https://a.org/?k=ab==,https://b.org/x"],
     ["a name inside code and a made-up site are left out", linksIn('"http://www.w3.org/2000/svg" "https://example.com/a" "https://jobs.example/a" "https://claude.ai/x"').length === 0],
     ["the part after # and a sign after the address do not count", linksIn('"https://a.org/x#part" (https://a.org/x.)').join() === "https://a.org/x"],
     ["a closed door is not a missing page", verdict({ code: 403 }) === "unread" && verdict({ code: 0, error: "TimeoutError" }) === "unread" && verdict({ code: 404 }) === "gone" && verdict({ code: 200, home: true }) === "gone" && verdict({ code: 200 }) === "open"],
+    ["a site that asks for fewer requests gets no more", await site([{ code: 200 }, { code: 429 }, { code: 200 }]) === "2 200,429,0"],
+    ["a site that does not answer three times in a row gets no more", await site([dead, dead, { code: 404 }, dead, dead, dead, dead]) === "6 0,0,404,0,0,0,0"],
+    ["a run of a pull request never counts, and a failed one stops", newest([run({ event: "pull_request" }), run({ head_repository: { full_name: "x/portfolio" } }), run({ id: 7 })]).id === 7 && throws(() => newest([run({ conclusion: "failure" }), run()])) && throws(() => newest([run({ event: "pull_request" })]))],
     ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
     ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
     ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
@@ -130,7 +165,7 @@ function selfTest() {
 }
 
 async function main(argv) {
-  if (argv[0] === "--self-test") return selfTest();
+  if (argv[0] === "--self-test") return await selfTest();
   const out = argv.find((a) => a.endsWith(".json")), few = argv.includes("--few") ? Number(argv[argv.indexOf("--few") + 1]) : Infinity;
   if (!out || Number.isNaN(few)) { console.error("usage: node refresh/links.js [--latest] <out.json> [--few N]"); return 2; }
   if (argv.includes("--latest")) latest(out);

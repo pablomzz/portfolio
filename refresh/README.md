@@ -15,7 +15,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 
 | When, in Córdoba | Where | What |
 |---|---|---|
-| Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project. The result is in the log of the run |
+| Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run |
 | Sundays, 20:23 | GitHub Actions, in the owner's private repository | `jobs/collect.py` collects job postings |
 | Mondays, in the morning | Duet | The four parts, one after the other, and one report |
 | Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |
@@ -40,7 +40,7 @@ No secret is needed. The link job can only read this repository.
 
 ## Turn it on or off
 
-The owner does that in Duet, for the whole run or for one part. A part that stops for the same reason three weeks in a row waits until the owner says to go on. GitHub turns a schedule off after 60 days without a commit in a public repository. The report then says that the links are too old.
+The owner does that in Duet, for the whole run or for one part. A part that stops for the same reason three weeks in a row waits until the owner says to go on. GitHub turns a schedule off after 60 days without a commit in a public repository. The report then says that nobody checked the links.
 
 ## Test without touching a page
 
