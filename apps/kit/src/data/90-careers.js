@@ -6,7 +6,7 @@
    words, not copied), skills (ids of that card's pack skills, C1 to C8). Postings close without notice: check the page. */
 const CAREER_ROLES = [
  {id:"ai-servicenow", goal:"ai", t:"Senior AI Engineering Enablement Lead", co:"ServiceNow, listed on Zapply", where:"California, full-time",
-  url:"https://zapply.jobs/jobs/69bc05ec-a02a-469d-8c9b-b53ff6083db1/", read:"2026-10-13", posted:"2026-09-09", open:"open",
+  url:"https://zapply.jobs/jobs/69bc05ec-a02a-469d-8c9b-b53ff6083db1/", read:"2026-12-05", posted:"2026-09-09", open:"unconfirmed",
   asks:["About seven years of software engineering, ideally as a tech lead or engineering manager.",
    "Two or more years training engineers or running technical enablement.",
    "A role-based AI engineering curriculum, with bootcamps, labs and a skills assessment to find the gaps.",

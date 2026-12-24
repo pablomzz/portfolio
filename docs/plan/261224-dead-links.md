@@ -26,10 +26,11 @@ Prompt: "Fix the dead links"
 - Risk: a new source of the guide does not support what the guide says. Test: a reader with a fresh context compares each new source with the text. `node apps/survival-kit/check-library.js` compares both languages.
 - Risk: a new link is dead too. Test: the job `weekly-links.yml`, run by hand on this branch.
 - Risk: a change of data breaks the map or a saved plan. Test: `node tools/project.js noche-de-los-museos`.
+- Risk: `tests/fixtures/v36-data.html` holds the old link, author and title of three Library items (BLD-22, PLR-09, MKT-05), and `expfix-verify` compares them. The suite is red until the owner agrees to update those three lines, because an edit in `tests/` asks the owner first.
 - Removed callers: none
 
 ## Not in this change
-Version bump, Version history entry, artifact publish and visual baseline: none here. The pages that are live change only after the owner says so. Two pages also keep notes in their data that call four of the kit's items gone, and those change at the same time as the pages.
+Version bump, Version history entry, artifact publish and visual baseline: none here. The pages that are live change only after the owner says so. The example posting of ServiceNow gets the state that the data of the live page has since 5 December: not confirmed. Two pages also keep notes in their data that call four of the kit's items gone, and those change at the same time as the pages.
 
 ## How we will know
 - Leading measure (read during the change): the link check on this branch finds no dead link of the 23.
