@@ -250,7 +250,8 @@ const STORIES = [
     const card = await page.locator(".card").first().innerText();
     await page.locator(".card .ttl").first().click();
     const text = await page.innerText("#dlgb");
-    is(/Keywords in this posting/.test(text) && !/fits you|Gaps to check/.test(text) && !/Fits:|Gap:/.test(card) && !errors.length, { text: text.slice(0, 400), card, errors });
+    const marks = await page.locator(".tag.sug").count();
+    is(!marks && /Keywords in this posting/.test(text) && !/fits you|Gaps to check|suggested by/.test(text) && !/Fits:|Gap:/.test(card) && !errors.length, { text: text.slice(0, 400), card, errors });
     await context.close();
   }],
   ["job-funnel", "a search that finds nothing says so, and does not count every role as hidden", async (browser, origin, is) => {
@@ -262,31 +263,36 @@ const STORIES = [
     is(/No role/.test(said) && /zzzz/.test(said) && !/All \d/.test(said), said);
     await context.close();
   }],
-  ["job-funnel", "the board says that it loads, and the details of the roles come when a role opens", async (browser, origin, is) => {
-    const context = await browser.newContext(PHONE), page = await context.newPage(), asked = [];
-    let go;
-    const held = new Promise((ok) => { go = ok; });
-    page.on("request", (r) => asked.push(r.url().split("/").pop()));
+  ["job-funnel", "on a slow network the board says that it loads, and what a person did before the details arrive is put right", async (browser, origin, is) => {
+    const context = await browser.newContext(PHONE), page = await context.newPage(), release = {};
+    const held = (name) => new Promise((ok) => { release[name] = ok; }), core = held("core"), detail = held("detail");
     await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
-    await page.route(/jobs-core\.json$/, async (route) => { await held; await route.continue(); });
+    await page.route(/jobs-core\.json$/, async (route) => { await core; await route.continue(); });
+    await page.route(/jobs-detail\.json$/, async (route) => { await detail; const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[0] = "Unusualmode"; x[2] = "Over 200 applicants"; }); await route.fulfill({ response: r, json: d }); });
     await page.goto(`${origin}/projects/job-funnel/index.html`, { waitUntil: "commit" });
     await page.click('[data-pf="look"]');
-    const box = await page.locator(".loading p").boundingBox();
-    const seen = Boolean(box && box.width > 60 && box.height > 10 && box.y < 640 && box.x >= 0);
-    go();
+    const box = await page.locator(".loading p").boundingBox(), seen = Boolean(box && box.width > 60 && box.height > 10 && box.y < 640 && box.x >= 0);
+    release.core();
     await page.waitForSelector(".card");
-    await page.waitForTimeout(2600);
-    const early = asked.includes("jobs-detail.json");
-    await page.locator(".card .ttl").first().click();
-    await page.waitForFunction(() => !/…/.test(document.querySelector("#dmeta").textContent), null, { timeout: 5000 }).catch(() => {});
-    const late = asked.includes("jobs-detail.json"), meta = await page.innerText("#dmeta");
-    is(seen && !early && late && !/…/.test(meta), { seen, box, early, late, meta });
-    await context.close();
-  }],
-  ["job-funnel", "a saved profile gets the work mode of each role without opening one", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/job-funnel/index.html", {}, () => localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "", city: "Córdoba", accept: "onsite", ba: false, areas: ["Delivery"] })));
-    const got = await page.waitForFunction(() => performance.getEntriesByType("resource").some((r) => r.name.endsWith("jobs-detail.json")), null, { timeout: 5000 }).then(() => true, () => false);
-    is(got, got);
+    await page.fill("#q", "unusualmode");
+    await page.waitForTimeout(900);
+    const none = await page.locator(".card").count();
+    release.detail();
+    await page.waitForSelector(".card");
+    await page.waitForTimeout(900);
+    const told = await page.textContent("#live");
+    // The advice of an open role, on a page of its own because the details are here now.
+    const two = await context.newPage(), late = held("late");
+    await two.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+    await two.route(/jobs-detail\.json$/, async (route) => { await late; const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[2] = "Over 200 applicants"; }); await route.fulfill({ response: r, json: d }); });
+    await two.goto(`${origin}/projects/job-funnel/index.html`);
+    await two.click('[data-pf="look"]');
+    await two.locator(".card .ttl").first().click();
+    const before = await two.innerText("#dlg .coach");
+    release.late();
+    await two.waitForFunction(() => /Over 200/.test(document.querySelector("#dmeta").textContent), null, { timeout: 5000 }).catch(() => {});
+    const after = await two.innerText("#dlg .coach");
+    is(seen && none === 0 && /^[1-9]/.test(told) && !/Referral first/.test(before) && /Referral first/.test(after), { seen, box, none, told, before: before.slice(0, 80), after: after.slice(0, 80) });
     await context.close();
   }],
   ["reinvention-kit", "a new person gets the two quick steps in both languages, and keeps them after a change of language", async (browser, origin, is) => {

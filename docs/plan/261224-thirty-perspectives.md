@@ -10,7 +10,7 @@ Written here, because each change is small:
 3. The front page says what Pablo works on, and links the code. The README links the portfolio, and the story of the SDLC links its records.
 4. The Job Funnel says that a role fits a person, or that it has no gaps, only when it has something to compare it with.
 5. The slide of the Job Funnel names the fields of its roles. A search that finds nothing says so.
-6. The Job Funnel shows that it loads, and reads the details of the roles only when something needs them.
+6. The Job Funnel shows that it loads. When the details of the roles arrive late, it draws again what needs them.
 7. A slide says when its project uses Claude, before a person opens it.
 8. In the list of names, an arrow key goes to the next name from the one that has the focus.
 9. The menu of the kit keeps its names for a reader when it is narrow.
@@ -18,6 +18,7 @@ Written here, because each change is small:
 11. The picture of the kit shows its first screen. In dark mode the pictures are less bright. Clarita la Cuenta says "this device".
 
 - UX: WCAG 2.2, levels A and AA.
+- Withdrawn: "read the details of the roles only when something needs them". It was built, and a fresh reader found five regressions. It saved 1.7 MB of 5, after the board shows.
 - Withdrawn: "a later level of the Roleplay Academy does nothing". The levels are open. The press did nothing because of number 1.
 
 Skills: none
@@ -33,7 +34,7 @@ Prompt: the message of the owner on 24 December, named in the intent
 7. `README.md`, `apps/portfolio/README.md`, `docs/incidents/`, `evals/cases/`, `docs/reviews/`, `docs/project/loop-learnings.md`: the records.
 
 ## Risk and the test that covers it
-- Risk: the repair of Claude breaks a page where `window.claude` can still be defined. Test: `npm run test:portfolio` uses both forms.
+- Risk: the repair of Claude breaks a page where `window.claude` can still be defined. Test: `npm run test:portfolio` uses the form of claude.ai, and `npm run test:quality` has frames with no `window.claude`.
 - Risk: a role has old or missing details, because they load later. Test: `npm run test:funnel`, and the cases of the project.
 - Risk: the front page loses a name or a slide on a small screen. Test: `npm run test:portfolio`, at three widths.
 - Removed callers: none

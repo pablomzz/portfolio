@@ -25,7 +25,7 @@ A visitor can read each emergency step, and can use Claude in each project that 
 
 ## Done when
 - [ ] Each of the two serious problems has a test that was red before the repair.
-- [ ] The first load of the Job Funnel is under 3.5 MB with the real job files, compressed.
+- [ ] The Job Funnel says that it loads, and corrects what a person sees when the details of the roles arrive late.
 - [ ] The published portfolio has the changes, and a session read it back.
 
 ## Status
