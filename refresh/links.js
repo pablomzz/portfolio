@@ -18,8 +18,8 @@ const REPO = "pablomzz/portfolio", WORKFLOW = "weekly-links.yml", MARK = "LINKS-
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const projects = () => JSON.parse(fs.readFileSync(path.join(root, "apps", "projects.json"), "utf8"));
 
-// Addresses that are no link to read: names inside code, made-up sites, fonts, and claude.ai, which refuses every script.
-const NO_LINK = /^(www\.w3\.org|schema\.org|fonts\.(googleapis|gstatic)\.com|claude\.ai|([\w-]+\.)*example(\.\w+)?|localhost)$/;
+// Addresses that are no link to read: names inside code, made-up sites, fonts and code of a library, and claude.ai, which refuses every script.
+const NO_LINK = /^(www\.w3\.org|schema\.org|fonts\.(googleapis|gstatic)\.com|cdnjs\.cloudflare\.com|claude\.ai|([\w-]+\.)*example(\.\w+)?|localhost)$/;
 // Other people's code, and the collected jobs. Each posting there is checked by the job refresh.
 const NOT_OURS = /(^|\/)lib\/|(^|\/)(jobs-core|jobs-detail|companies)\.json$/;
 
@@ -148,7 +148,7 @@ async function selfTest() {
     ["a link in an attribute, in a script and in JSON", linksIn(`<a href="https://a.org/x">, u:'https://b.org/y', {\\"u\\":\\"https://c.org/z\\"}`).join() === "https://a.org/x,https://b.org/y,https://c.org/z"],
     ["an address that the page completes is left out", linksIn("'https://a.org/?q='+x `https://b.org/${id}` 'https://c.org/p/' + id").length === 0],
     ["a sign = at the end of a value, and a space after the quote", linksIn('"https://a.org/?k=ab==" " https://b.org/x"').join() === "https://a.org/?k=ab==,https://b.org/x"],
-    ["a name inside code and a made-up site are left out", linksIn('"http://www.w3.org/2000/svg" "https://example.com/a" "https://jobs.example/a" "https://claude.ai/x"').length === 0],
+    ["a name inside code and a made-up site are left out", linksIn('"http://www.w3.org/2000/svg" "https://example.com/a" "https://jobs.example/a" "https://claude.ai/x" "https://cdnjs.cloudflare.com/ajax/"').length === 0],
     ["the part after # and a sign after the address do not count", linksIn('"https://a.org/x#part" (https://a.org/x.)').join() === "https://a.org/x"],
     ["a closed door is not a missing page", verdict({ code: 403 }) === "unread" && verdict({ code: 0, error: "TimeoutError" }) === "unread" && verdict({ code: 404 }) === "gone" && verdict({ code: 200, home: true }) === "gone" && verdict({ code: 200 }) === "open"],
     ["a site that asks for fewer requests gets no more", await site([{ code: 200 }, { code: 429 }, { code: 200 }]) === "2 200,429,0"],

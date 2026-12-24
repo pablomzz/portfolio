@@ -17,7 +17,7 @@ It says only what is new since the week before. A difference that the owner know
    - A page that gave no answer gets no file. Never write one from an older list.
 3. `node refresh/weekly.js report <work> <state of the last report>`. It builds the portfolio in the work folder, runs the checks of each project, and compares.
 4. Look at each line that says NEW before you tell the owner:
-   - **A link:** open it once more in another way, such as a fetch of the page. When it opens, write its address in `<work>/open.txt`, one in each line. A line that says LOOK AGAIN is such a link from four weeks ago. When it is gone, look for its new address on the same site.
+   - **A link:** open it once more in another way, such as a fetch of the page. A fetch can give a stored copy from weeks ago, and it says so. Such a copy proves nothing, so the link counts as gone. When the page itself opens, or only asks if you are a person, write its address in `<work>/open.txt`, one in each line. A line that says LOOK AGAIN is such a link from four weeks ago. When it is gone, look for its new address on the same site.
    - **A page:** read one of the named files, and compare it with the built one. The kit's page lists the plans in `docs/`, so a new plan alone changes it. That is not worth a word.
    - **A check:** run it again with `node tools/project.js <id>`, and say in plain words what it found.
 5. With an `open.txt`, run step 3 again with the same old state. Then keep `<work>/state.json` as the state for the next report.

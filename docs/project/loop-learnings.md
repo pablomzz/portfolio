@@ -513,5 +513,6 @@ What to do differently:
 - Learned: three scheduled tasks covered three projects, and each new project would have needed a fourth. The list in `apps/projects.json` already said what exists, so the run reads that list.
 - Learned: the tasks read their code from the older private repository. The next good news draft would have started from an older text of the survival guide.
 - Learned: the first comparison of the live pages with the repository found two gaps that nobody had written down. The guide's own page had one corrected number and an old record, and the kit had no record at all.
+- Learned: the first full look covered 956 links, and 23 are gone in four projects. About half of them are in the map of the museums. A fetch of some of these pages gave a copy from before, which looks like a page that works.
 - **Rule or check changed:** `npm run check:refresh` also tests `refresh/links.js` and `refresh/weekly.js`. `.github/workflows/weekly-links.yml` opens the links of every project, with the right to read only. The plan is `docs/plan/261224-weekly-refresh.md`.
 - Open: the collection of job postings still runs in the private repository, with its own copy of `refresh/jobs/`.
