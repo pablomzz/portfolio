@@ -289,6 +289,19 @@ const STORIES = [
     is(got, got);
     await context.close();
   }],
+  ["reinvention-kit", "a new person gets the two quick steps in both languages, and keeps them after a change of language", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/reinvention-kit/index.html"), steps = () => page.locator(".welcome .wl-steps > li:not(.done)").count();
+    const en = await steps();
+    await page.goto(`${origin}/projects/reinvention-kit/es/index.html`);
+    await page.waitForTimeout(500);
+    const es = await steps();
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.waitForTimeout(500);
+    const fresh = await steps();
+    is(en === 2 && es === 2 && fresh === 2 && !errors.length, { en, es, fresh, errors });
+    await context.close();
+  }],
   ["reinvention-kit", "a narrow menu keeps its names for a reader, and the settings can be read in the dark", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { colorScheme: "dark", reducedMotion: "reduce" });
     await page.click("#nav-col");
@@ -304,7 +317,7 @@ const STORIES = [
     const { context, page } = await open(browser, origin, "index.html#roleplay-academy", { reducedMotion: "reduce" });
     const f = await (await page.waitForSelector('#frames iframe[src^="projects/roleplay-academy/"]')).contentFrame();
     await f.click("#t-practice");
-    await f.waitForFunction(() => !document.querySelector("#noAI").matches(".hide") || document.querySelector(".views #noAI"), null, { timeout: 8000 }).catch(() => {});
+    await f.waitForFunction(() => document.querySelector("#noAI").textContent, null, { timeout: 8000 }).catch(() => {});
     const where = await f.evaluate(() => ({ row: [...document.querySelector(".views").children].map((e) => e.id).join(), said: document.querySelector("#noAI").textContent }));
     is(where.row === "t-play,t-practice,t-progress,t-real,t-settings" && /Claude account/.test(where.said), where);
     await context.close();
