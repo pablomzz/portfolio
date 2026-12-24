@@ -141,10 +141,81 @@ const contrast = (selector) => {
   const all = [...document.querySelectorAll(selector)].filter((e) => e.checkVisibility() && e.textContent.trim()).map((e) => [light(getComputedStyle(e).color), light(ground(e))].sort((a, b) => b - a)).map(([a, b]) => (a + 0.05) / (b + 0.05));
   return all.length ? Math.round(Math.min(...all) * 100) / 100 : 0;
 };
+// The ground above can be a light or a drawing, and then only the pixels know its colour. This finds the texts that a person sees on the screen.
+// It leaves out the map, where the marks lie over each other, and a letter that is painted by its ground.
+const textsInSight = () => {
+  const found = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  // A mixed colour comes back as oklab(), so a canvas turns each one into red, green, blue and how solid it is.
+  const pen = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const solid = (c) => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); const d = [...pen.getImageData(0, 0, 1, 1).data]; return [d[0], d[1], d[2], d[3] / 255]; };
+  for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+    const e = node.parentElement, s = getComputedStyle(e);
+    if (!node.data.trim() || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || e.closest("script,style,svg,select,.leaflet-container,[inert],:disabled,[aria-disabled=true]")) continue;
+    const parts = solid(s.webkitTextFillColor);
+    let whole = parts[3];
+    if (!whole) continue;
+    for (let x = e; x; x = x.parentElement) whole *= Number(getComputedStyle(x).opacity);
+    const size = parseFloat(s.fontSize), range = document.createRange();
+    range.selectNodeContents(node);
+    for (const box of range.getClientRects()) {
+      if (box.width < 4 || box.height < 6 || box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight) continue;
+      const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      if (top && (e.contains(top) || top.contains(e))) found.push({ text: node.data.trim().slice(0, 40), color: parts.slice(0, 3), whole, need: size >= 24 || (size >= 18.66 && Number(s.fontWeight) >= 700) ? 3 : 4.5, box: [box.left, box.top + 2, box.width, box.height - 4].map(Math.round) });
+    }
+  }
+  return found;
+};
+// Each text against the pixels behind it (a line of letters is lower than its box, so two pixels at the top and at the bottom stay out), from a picture of the screen with its letters taken away. One pixel in ten may be worse: a line or an edge that crosses the text.
+const hardToRead = async ([picture, texts]) => {
+  const image = new Image();
+  image.src = "data:image/png;base64," + picture;
+  await image.decode();
+  const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height }), pen = canvas.getContext("2d");
+  pen.drawImage(image, 0, 0);
+  const light = (c) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  return texts.map((t) => {
+    const data = pen.getImageData(...t.box).data, all = [];
+    for (let i = 0; i < data.length; i += 4 * 7) {
+      const under = [data[i], data[i + 1], data[i + 2]], pair = [light(under), light(t.color.map((v, k) => v * t.whole + under[k] * (1 - t.whole)))].sort((a, b) => b - a);
+      all.push((pair[0] + 0.05) / (pair[1] + 0.05));
+    }
+    return { text: t.text, box: t.box, need: t.need, got: Math.round(all.sort((a, b) => a - b)[Math.floor(all.length / 10)] * 100) / 100 };
+  }).filter((t) => !(t.got >= t.need));
+};
+async function weakOnItsGround(page, paper) {
+  const texts = await page.evaluate(textsInSight);
+  const veil = await page.addStyleTag({ content: "*:not(#a#b#c),*:not(#a#b#c)::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}" });
+  const picture = (await page.screenshot()).toString("base64");
+  await veil.evaluate((e) => e.remove());
+  return { count: texts.length, weak: await paper.evaluate(hardToRead, [picture, texts]) };
+}
 const PHONE = { viewport: { width: 320, height: 640 } };
 const locks = () => { window.asked = 0; window.freed = 0; Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => { window.asked += 1; return { release: async () => { window.freed += 1; }, addEventListener() {} }; } } }); };
 
+// The screens with a light in the sky, and what a person does to reach the second one.
+const UNDER_THE_LIGHT = {
+  "roleplay-academy": () => { for (const id of ["home", "play"]) document.getElementById(id).classList.toggle("hide", id === "home"); document.getElementById("lvSys").textContent = "Level 1 of 5 · Toon · You play a character"; document.getElementById("lvTitle").textContent = "First scene: the moon is lunch"; document.getElementById("lvGoal").textContent = "Say what your character does, in your own words. Roll two dice."; scrollTo(0, 0); },
+  "job-funnel": () => document.querySelector('[data-pf="look"]').click(),
+};
+
 const STORIES = [
+  // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
+  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+    const weak = [];
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+      const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
+      const paper = await context.newPage();
+      for (const step of [null, UNDER_THE_LIGHT[id]]) {
+        if (step) await page.evaluate(step);
+        else if (step === undefined) continue;
+        await page.waitForTimeout(1200);
+        const seen = await weakOnItsGround(page, paper);
+        if (seen.count < 4 || seen.weak.length) weak.push({ width: viewport.width, second: Boolean(step), ...seen });
+      }
+      await context.close();
+    }
+    is(!weak.length, weak);
+  }]),
   ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/survival-kit/index.html", PHONE);
     await page.locator("[data-sos]:visible").first().click();
