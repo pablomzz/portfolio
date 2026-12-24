@@ -1,4 +1,4 @@
-// node apps/quality-smoke.js [project]   asks the same hard questions of each page of the ten projects, in Chromium
+// node apps/quality-smoke.js [project] ["part of a name"]   asks the same hard questions of each page of the ten projects, in Chromium
 // Each project has its own rules and cases. This asks what every page must do, whoever made it, in both languages:
 //   - it opens with no error, has a language, a title and one main part, and no other site can hold it back;
 //   - it fits a phone of 320 pixels with no sideways scroll (WCAG 2.2, 1.4.10);
@@ -18,7 +18,7 @@ const { build } = require("./portfolio/build.js");
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const AT_ONCE = 4;
 const DAMAGED = ["null", "{", '{"a":1}', '"x"'];
-const only = process.argv[2];
+const [only, story] = process.argv.slice(2);   // with a part of a name, only the stories that have it
 
 const results = new Map();
 function check(id, name, ok, more = "") {
@@ -527,6 +527,117 @@ const STORIES = [
     is(early.join() === "reinvention-kit.es.jpg,job-funnel.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
     await context.close();
   }],
+  // Found by the test with thirty new perspectives, on 24 December 2026.
+  ["job-funnel", "a person in Córdoba gets the same roles in both languages, and none that is out of reach", async (browser, origin, is) => {
+    const seen = [];
+    for (const at of ["projects/job-funnel/index.html", "projects/job-funnel/es/index.html"]) {
+      const { context, page, errors } = await open(browser, origin, at, {}, () => localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "Ana", city: "Córdoba", accept: "hybrid", ba: false, areas: [] })));
+      await page.waitForSelector(".card");
+      await page.waitForTimeout(600);
+      const cards = await page.locator(".card .ttl").allTextContents();
+      await page.click("#fltB");
+      await page.click("#elig");
+      await page.waitForTimeout(600);
+      const tags = await page.locator(".card .tag.no").allTextContents();
+      seen.push({ cards: cards.sort().join(" | "), many: cards.length, tags, errors });
+      await context.close();
+    }
+    const [en, es] = seen;
+    // Of the ten made-up roles, two are hybrid in Buenos Aires, one is in Madrid and one is for the United States only.
+    is(en.many === 6 && es.cards === en.cards && en.tags.includes("Out of reach: hybrid elsewhere") && es.tags.includes("Fuera de alcance: híbrido en otro lugar") && !en.errors.length && !es.errors.length, seen);
+  }],
+  ["job-funnel", "the list of the interview coach has no number for a role that is not ranked", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/job-funnel/index.html#coach", {}, () => localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "Ana", city: "Córdoba", accept: "hybrid", ba: false, areas: [] })));
+    const f = page.frameLocator('iframe[src*="coach.html"]');
+    await f.locator('#tgtSel option[value^="j:"]').first().waitFor({ state: "attached" });
+    const names = await f.locator('#tgtSel option[value^="j:"]').allTextContents();
+    is(names.length > 3 && !names.some((n) => /\(\d+\)$/.test(n)), names.slice(0, 4));
+    await context.close();
+  }],
+  ["reinvention-kit", "the name of the kit never lies under its date", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html"), wrong = [];
+    for (const at of ["projects/reinvention-kit/index.html", "projects/reinvention-kit/es/index.html"]) {
+      await page.goto(`${origin}/${at}`);
+      for (let width = 320; width <= 1280; width += 40) {
+        await page.setViewportSize({ width, height: 700 });
+        const over = await page.evaluate(() => {
+          const box = (q) => { const e = document.querySelector(q), r = document.createRange(); if (!e || !e.checkVisibility()) return null; r.selectNodeContents(e); return r.getBoundingClientRect(); };
+          const a = box(".brand h1"), b = box(".top .when");
+          return Boolean(a && b && a.right > b.left + 1 && a.left < b.right && a.bottom > b.top + 1 && a.top < b.bottom);
+        });
+        if (over) wrong.push(`${at.includes("/es/") ? "es" : "en"} ${width}`);
+      }
+    }
+    is(!wrong.length, wrong);
+    await context.close();
+  }],
+  ["survival-kit", "in English, the search says which cards are in Spanish, and the amounts have a decimal point", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
+    await page.click("#srchB");
+    await page.fill("#srchQ", "insulin");
+    await page.waitForSelector("#srchR button");
+    const told = await page.locator("#srchR button small").allTextContents();
+    await page.fill("#srchQ", "fever");
+    await page.waitForTimeout(400);
+    const own = await page.locator('#srchR button:not(:has([lang])) small').allTextContents();
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => { location.hash = "calculadora"; });
+    await page.waitForSelector("#cTab td.n", { state: "attached" });
+    const amounts = (await page.locator("#cTab tbody td.n:nth-child(2)").allTextContents()).filter((t) => t.trim());
+    is(told.length > 1 && told.every((t) => /in Spanish/.test(t)) && !own.some((t) => /in Spanish/.test(t)) && amounts.length === 9 && amounts.some((t) => /^\d\.\d /.test(t)) && !amounts.some((t) => /,\d /.test(t)), { told: told.slice(0, 3), own: own.slice(0, 3), amounts });
+    await page.goto(`${origin}/projects/survival-kit/index.html#calculadora`);
+    const es = (await page.locator("#cTab tbody td.n:nth-child(2)").allTextContents()).filter((t) => t.trim());
+    is(es.some((t) => /^\d,\d /.test(t)) && !es.some((t) => /\.\d /.test(t)), es);
+    await context.close();
+  }],
+  ["survival-kit", "on a tablet the three parts of the guide have their names in the menu, in one row", async (browser, origin, is) => {
+    const wrong = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) {
+      const { context, page } = await open(browser, origin, at);
+      for (const width of [768, 820, 960, 1024, 1060, 1280]) {
+        await page.setViewportSize({ width, height: 700 });
+        const seen = await page.evaluate(() => {
+          const row = [...document.querySelectorAll(".abar .gnav,.abar .brand,.abar #libA,.abar #srchB")].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+          return { names: [...document.querySelectorAll(".abar .gnav a")].map((a) => a.innerText.trim()), over: row.some((r, i) => i && r.left < row[i - 1].right - 1), wide: document.documentElement.scrollWidth - innerWidth };
+        });
+        if (seen.names.length !== 3 || seen.names.some((n) => !n) || seen.over || seen.wide > 0) wrong.push({ at, width, ...seen });
+      }
+      await context.close();
+    }
+    is(!wrong.length, wrong);
+  }],
+  // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
+  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { forcedColors: "active", colorScheme: "dark" });
+    const seen = await page.evaluate(() => {
+      const all = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility());
+      const drawn = all.map((e) => getComputedStyle(e, "::before")).filter((s) => s.content !== "none" && /svg/.test(s.maskImage) && /contain/.test(s.maskSize));
+      const open = all.filter((e) => e.matches('[role=tab][aria-selected="true"],nav [aria-current]'));
+      return { drawn: drawn.length, lost: drawn.filter((s) => s.forcedColorAdjust !== "none").length, open: open.length, same: open.filter((e) => { const s = getComputedStyle(e); return s.outlineStyle === "none" || !parseFloat(s.outlineWidth); }).length, dots: [...document.querySelectorAll(".legend i,.leaflet-marker-icon .pin")].filter((e) => getComputedStyle(e).forcedColorAdjust !== "none").length };
+    });
+    is(seen.drawn + seen.open > 0 && !seen.lost && !seen.same && !seen.dots, seen);
+    await context.close();
+  }]),
+  ["noche-de-los-museos", "a printed walk has dark letters on white paper", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/noche-de-los-museos/index.html");
+    await page.locator(".cards [data-route]").first().click();
+    await page.emulateMedia({ media: "print" });
+    const low = await page.evaluate(() => {
+      const pen = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+      const light = (c) => { pen.fillStyle = "#fff"; pen.fillRect(0, 0, 1, 1); pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+      const texts = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && !e.closest("#map,script,style") && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()));
+      return { texts: texts.length, weak: texts.filter((e) => 1.05 / (light(getComputedStyle(e).color) + 0.05) < 4.5).map((e) => e.textContent.trim().slice(0, 30)).slice(0, 5) };
+    });
+    is(low.texts > 10 && !low.weak.length, low);
+    await context.close();
+  }],
+  ["portfolio", "on paper the front page has the ten projects, with what each one does", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "index.html");
+    await page.emulateMedia({ media: "print" });
+    const seen = await page.evaluate(() => [...document.querySelectorAll(".slide")].filter((s) => s.checkVisibility() && s.querySelector(".more").checkVisibility()).map((s) => { const r = s.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top) }; }));
+    is(seen.length === 10 && seen.every((r, i) => r.left >= 0 && r.right <= 1281 && (!i || r.top > seen[i - 1].top)), seen);
+    await context.close();
+  }],
 ];
 
 (async () => {
@@ -535,8 +646,8 @@ const STORIES = [
   const server = await serve(path.join(folder, "one")), origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   try {
-    const jobs = pagesOf(path.join(folder, "one")).map((p) => [p.id, p.at, () => ask(browser, origin, p)]);
-    for (const [id, name, story] of STORIES) if (!only || id === only) jobs.push([id, name, () => story(browser, origin, (ok, more) => check(id, name, ok, more))]);
+    const jobs = (story ? [] : pagesOf(path.join(folder, "one"))).map((p) => [p.id, p.at, () => ask(browser, origin, p)]);
+    for (const [id, name, tell] of STORIES) if ((!only || only === "all" || id === only) && (!story || name.includes(story))) jobs.push([id, name, () => tell(browser, origin, (ok, more) => check(id, name, ok, more))]);
     const worker = async () => { for (let job = jobs.shift(); job; job = jobs.shift()) await job[2]().catch((e) => check(job[0], `${job[1]}: the test stopped`, false, e.message.split("\n").slice(0, 3))); };
     await Promise.all(Array.from({ length: AT_ONCE }, worker));
   } finally {

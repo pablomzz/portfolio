@@ -24,7 +24,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run build` | Builds the kit's full page to `../reinvention-kit.html`. `node build.js <file>` builds to another path. |
 | `npm run check` | Runs the 37 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
 | `npm run later` | The same with a clock that is 400 days ahead, to see what turns red by itself. |
-| `npm run test:quality` | Asks each page of the ten projects the same hard questions in Chromium, in both languages: a phone of 320 pixels, axe in light and dark, the Tab key, less motion, no storage, damaged storage, and other sites that never answer. Then it plays a few real mistakes again. `npm run test:quality -- <id>` does one project. |
+| `npm run test:quality` | Asks each page of the ten projects the same hard questions in Chromium, in both languages: a phone of 320 pixels, axe in light and dark, the Tab key, less motion, no storage, damaged storage, and other sites that never answer. Then it plays a few real mistakes again. `npm run test:quality -- <id>` does one project, and `npm run test:quality -- all "part of a name"` runs only the stories with that name. |
 | `npm run check:intent` | Checks each intent's format, that a coach-facing change links an Accepted intent, and the issue form against the template. |
 | `npm run signals` | Lists what waits on GitHub and in the records, the oldest first. It only reads. |
 | `node tools/impact.js --base <folder>` | Says which browser suites a change can affect, against a checkout of the base commit. |
