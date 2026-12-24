@@ -133,6 +133,14 @@ async function ask(browser, origin, { id, at }) {
 }
 
 // Things that only a browser can show. Each one is a real mistake that a reviewer found on 24 December 2026.
+// The lowest contrast of the texts that a selector finds, by the formula of WCAG 2.2. The ground is the nearest one that is not see-through.
+const contrast = (selector) => {
+  const parts = (c) => c.match(/[\d.]+/g).map(Number);
+  const light = (c) => parts(c).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ground = (e) => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor, p = parts(c); if (p.length < 4 || p[3] === 1) return c; } return "rgb(255, 255, 255)"; };
+  const all = [...document.querySelectorAll(selector)].filter((e) => e.checkVisibility() && e.textContent.trim()).map((e) => [light(getComputedStyle(e).color), light(ground(e))].sort((a, b) => b - a)).map(([a, b]) => (a + 0.05) / (b + 0.05));
+  return all.length ? Math.round(Math.min(...all) * 100) / 100 : 0;
+};
 const PHONE = { viewport: { width: 320, height: 640 } };
 const locks = () => { window.asked = 0; window.freed = 0; Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => { window.asked += 1; return { release: async () => { window.freed += 1; }, addEventListener() {} }; } } }); };
 
@@ -143,6 +151,23 @@ const STORIES = [
     const seen = await page.evaluate(() => { const p = document.querySelector("#sosP"), b = p.getBoundingClientRect(); return { text: p.innerText.slice(0, 200), left: b.left, right: b.right, call: Boolean(document.querySelector('#sos a[href="tel:107"]')) }; });
     is(/107/.test(seen.text) && seen.left >= 0 && seen.right <= 320 && seen.call && !errors.length, { seen, errors });
     await context.close();
+  }],
+  // axe skips a text that is below the fold of a panel that scrolls, so this reads the two colours by itself.
+  ["survival-kit", "the steps of each type of emergency can be read, in light and in dark", async (browser, origin, is) => {
+    const weak = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) for (const colorScheme of ["light", "dark"]) {
+      const { context, page } = await open(browser, origin, at, { ...PHONE, colorScheme, reducedMotion: "reduce" });
+      await page.locator("[data-sos]:visible").first().click();
+      const types = await page.locator("#sosTabs button").count();
+      if (types !== 7) weak.push({ types });
+      for (let i = 0; i < types; i += 1) {
+        await page.locator("#sosTabs button").nth(i).click();
+        const low = await page.evaluate(contrast, "#sosL li, #sosL li *");
+        if (!(low >= 4.5)) weak.push({ at, colorScheme, type: i, low });
+      }
+      await context.close();
+    }
+    is(!weak.length, weak);
   }],
   ["survival-kit", "a printed chapter has all of its text, and the first screen prints the phone numbers", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/survival-kit/index.html");
@@ -217,6 +242,90 @@ const STORIES = [
     await page.waitForTimeout(300);
     const back = await page.locator(`.cards [data-route="${id}"]`).count();
     is(walks >= 24 && said === 1 && inside === "#r-" + id && back === 1 && !errors.length, { walks, said, inside, back, errors });
+    await context.close();
+  }],
+  ["job-funnel", "a person with no CV reads what a role asks for, and never that it fits or has no gaps", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/job-funnel/index.html");
+    await page.click('[data-pf="look"]');
+    const card = await page.locator(".card").first().innerText();
+    await page.locator(".card .ttl").first().click();
+    const text = await page.innerText("#dlgb");
+    const marks = await page.locator(".tag.sug").count();
+    is(!marks && /Keywords in this posting/.test(text) && !/fits you|Gaps to check|suggested by/.test(text) && !/Fits:|Gap:/.test(card) && !errors.length, { text: text.slice(0, 400), card, errors });
+    await context.close();
+  }],
+  ["job-funnel", "a search that finds nothing says so, and does not count every role as hidden", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/job-funnel/index.html");
+    await page.click('[data-pf="look"]');
+    await page.fill("#q", "zzzz");
+    await page.waitForTimeout(500);
+    const said = await page.locator(".col .empty").first().innerText();
+    is(/No role/.test(said) && /zzzz/.test(said) && !/All \d/.test(said), said);
+    await context.close();
+  }],
+  ["job-funnel", "on a slow network the board says that it loads, and what a person did before the details arrive is put right", async (browser, origin, is) => {
+    const context = await browser.newContext(PHONE), page = await context.newPage(), release = {};
+    const held = (name) => new Promise((ok) => { release[name] = ok; }), core = held("core"), detail = held("detail");
+    await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+    await page.route(/jobs-core\.json$/, async (route) => { await core; await route.continue(); });
+    await page.route(/jobs-detail\.json$/, async (route) => { await detail; const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[0] = "Unusualmode"; x[2] = "Over 200 applicants"; }); await route.fulfill({ response: r, json: d }); });
+    await page.goto(`${origin}/projects/job-funnel/index.html`, { waitUntil: "commit" });
+    await page.click('[data-pf="look"]');
+    const box = await page.locator(".loading p").boundingBox(), seen = Boolean(box && box.width > 60 && box.height > 10 && box.y < 640 && box.x >= 0);
+    release.core();
+    await page.waitForSelector(".card");
+    await page.fill("#q", "unusualmode");
+    await page.waitForTimeout(900);
+    const none = await page.locator(".card").count();
+    release.detail();
+    await page.waitForSelector(".card");
+    await page.waitForTimeout(900);
+    const told = await page.textContent("#live");
+    // The advice of an open role, on a page of its own because the details are here now.
+    const two = await context.newPage(), late = held("late");
+    await two.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+    await two.route(/jobs-detail\.json$/, async (route) => { await late; const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[2] = "Over 200 applicants"; }); await route.fulfill({ response: r, json: d }); });
+    await two.goto(`${origin}/projects/job-funnel/index.html`);
+    await two.click('[data-pf="look"]');
+    await two.locator(".card .ttl").first().click();
+    const before = await two.innerText("#dlg .coach");
+    release.late();
+    await two.waitForFunction(() => /Over 200/.test(document.querySelector("#dmeta").textContent), null, { timeout: 5000 }).catch(() => {});
+    const after = await two.innerText("#dlg .coach");
+    is(seen && none === 0 && /^[1-9]/.test(told) && !/Referral first/.test(before) && /Referral first/.test(after), { seen, box, none, told, before: before.slice(0, 80), after: after.slice(0, 80) });
+    await context.close();
+  }],
+  ["reinvention-kit", "a new person gets the two quick steps in both languages, and keeps them after a change of language", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/reinvention-kit/index.html"), steps = () => page.locator(".welcome .wl-steps > li:not(.done)").count();
+    const en = await steps();
+    await page.goto(`${origin}/projects/reinvention-kit/es/index.html`);
+    await page.waitForTimeout(500);
+    const es = await steps();
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.waitForTimeout(500);
+    const fresh = await steps();
+    is(en === 2 && es === 2 && fresh === 2 && !errors.length, { en, es, fresh, errors });
+    await context.close();
+  }],
+  ["reinvention-kit", "a narrow menu keeps its names for a reader, and the settings can be read in the dark", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { colorScheme: "dark", reducedMotion: "reduce" });
+    await page.click("#nav-col");
+    await page.evaluate(AXE);
+    const names = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["button-name", "aria-required-children"], resultTypes: ["violations"] })).violations.flatMap((v) => v.nodes.map((n) => n.target.join(" "))));
+    const label = await page.locator('#sidenav [data-tab="first90"]').ariaSnapshot();
+    await page.click("#set-tg");
+    const weak = await page.evaluate(async () => (await window.axe.run(".set-pop", { runOnly: ["color-contrast"], resultTypes: ["violations"] })).violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ") + " " + n.any[0]?.data?.contrastRatio)));
+    is(!names.length && /First 90 days/.test(label) && !weak.length, { names, label, weak });
+    await context.close();
+  }],
+  ["roleplay-academy", "the message about a Claude account never lands between the names of the views", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "index.html#roleplay-academy", { reducedMotion: "reduce" });
+    const f = await (await page.waitForSelector('#frames iframe[src^="projects/roleplay-academy/"]')).contentFrame();
+    await f.click("#t-practice");
+    await f.waitForFunction(() => document.querySelector("#noAI").textContent, null, { timeout: 8000 }).catch(() => {});
+    const where = await f.evaluate(() => ({ row: [...document.querySelector(".views").children].map((e) => e.id).join(), said: document.querySelector("#noAI").textContent }));
+    is(where.row === "t-play,t-practice,t-progress,t-real,t-settings" && /Claude account/.test(where.said), where);
     await context.close();
   }],
   ["job-funnel", "the board fits each width between a phone and a computer", async (browser, origin, is) => {

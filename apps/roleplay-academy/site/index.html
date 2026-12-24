@@ -571,7 +571,7 @@ const call=(p,o,ms=60000)=>Promise.race([sample(p,o),new Promise((_,r)=>setTimeo
 let pressed=null,keys=false;
 addEventListener('click',e=>{pressed=e.target.closest&&e.target.closest('button')},true);
 addEventListener('keydown',()=>{keys=true},true);addEventListener('pointerdown',()=>{keys=false},true);
-function tellAI(text){const box=$('noAI'),near=pressed&&pressed.closest('#home')?pressed.closest('.path5,.due')||pressed:$('demoBtn');
+function tellAI(text){const box=$('noAI'),near=pressed&&pressed.closest('#home')?pressed.closest('.path5,.due,.views')||pressed:$('demoBtn');
   (near.id==='continue'||near.id==='path'||near.closest('#shelf')?$('demoBtn'):near).after(box);box.classList.remove('hide');box.textContent='';
   setTimeout(()=>{box.textContent=text;if(sample===null&&!box.closest('#v-play')){box.insertAdjacentHTML('beforeend','<br><button type="button" class="sm">Read an example scene</button>');box.querySelector('button').onclick=demo}if(pressed)box.scrollIntoView({block:'nearest'})},30)}
 const needClaude=()=>isES()?'Para jugar hace falta una cuenta de Claude. Iniciá sesión y abrí esta página en claude.ai. Mientras tanto, podés leer una escena de ejemplo.':'Playing needs a Claude account. Sign in, and open this page on claude.ai. Until then, you can read an example scene.';

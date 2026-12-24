@@ -257,5 +257,6 @@
  "Now start the meeting.": "Ahora sí, que empiece la reunión.",
  "A whole number from 1 to 10": "Un número entero del 1 al 10",
  "In December the ten projects of this portfolio went through …#ad98867e": "En diciembre, los diez proyectos de este portfolio pasaron por las mismas etapas, con números. Entre un pedido y un cambio listo para revisar pasaban 15 minutos, y un problema conocido esperaba 28 días su arreglo. Por eso el trabajo empezó por la espera. Después, otra sesión de Claude rompió 30 cosas a propósito para probar los controles, y los controles vieron 5. Se escribieron de nuevo.",
- "The others: ${0}": "El resto: ${0}"
+ "The others: ${0}": "El resto: ${0}",
+ "In December the ten projects of this portfolio went through …#166b4fbe": "En diciembre, los diez proyectos de este portfolio pasaron por las mismas etapas, con números. Entre un pedido y un cambio listo para revisar pasaban 15 minutos, y un problema conocido esperaba 28 días su arreglo. Por eso el trabajo empezó por la espera. Después, otra sesión de Claude rompió 30 cosas a propósito para probar los controles, y los controles vieron 5. Se escribieron de nuevo. <1>El repositorio muestra cada número</1>, con un recorrido de cinco minutos."
 }

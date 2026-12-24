@@ -42,3 +42,7 @@ button:not(.spine,.link-btn),.chip{min-width:24px;min-height:24px}
 /* a phone keeps the whole name. The marked week and the label of Today say where the reader is */
 @media (max-width:600px){.top .when,.brand .mark{display:none}}
 .offline-note .link-btn{color:var(--ds-text);text-decoration-color:currentColor}
+/* the narrow menu shows only drawings. Its names stay for a reader, and the title of the pointer stays a title */
+@media (min-width:1240px){.shell.nav-off .sidenav .tab{position:relative}.shell.nav-off .sidenav .tab .lbl,.shell.nav-off .nav-col .lbl{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* the bold red is a ground for white words. As a word on the dark ground it is too weak */
+.set-pop .set-danger{color:var(--ds-danger)}

@@ -60,7 +60,7 @@ function slide(p) {
    <i class="d" aria-hidden="true"></i>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
-   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button></div>
+   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>

@@ -26,7 +26,8 @@ const check = (name, ok, more = "") => {
 
 // A made-up claude.ai for one person. Its account is in this browser, under a name that no project uses.
 function claudeAi() {
-  if (window !== window.top) return;
+  // As on claude.ai: each frame inside the page has a window.claude of its own. It gives nothing, and nobody can define it again.
+  if (window !== window.top) { Object.defineProperty(window, "claude", { value: Object.defineProperty({}, "use", { value: async () => null, writable: true, configurable: true }) }); return; }
   const KEY = "test.account";
   const all = () => JSON.parse(localStorage.getItem(KEY) || "{}");
   const put = (id, v) => { const d = all(); if (v === undefined) delete d[id]; else d[id] = v; localStorage.setItem(KEY, JSON.stringify(d)); };
@@ -186,6 +187,10 @@ async function moves(browser, url, projects) {
   check("the focus goes along to the new slide", await page.evaluate((id) => document.activeElement === document.querySelector(`#${id} .act a`), ids[3]));
   check("a change is told to a person who does not see it", (await page.textContent("#told")) === `${projects[3].name}, 4 of 10`, await page.textContent("#told"));
   await page.focus(`.names [aria-controls="${ids[3]}"]`);
+  // The focus can be on another name than the slide that shows, because the Tab key goes through all of them.
+  await page.focus(`.names [aria-controls="${ids[7]}"]`);
+  await goes("the arrow key, from the name that has the focus", ids[8], () => page.keyboard.press("ArrowDown"));
+  check("the focus goes to the name after it", await page.evaluate((id) => document.activeElement.getAttribute("aria-controls") === id, ids[8]));
   await goes("End, in the names", ids[9], () => page.keyboard.press("End"));
   await goes("no way past the last one", ids[9], () => page.keyboard.press("ArrowRight"));
   check("the arrow says that it is the end", (await page.getAttribute("#next", "aria-disabled")) === "true" && (await page.getAttribute("#prev", "aria-disabled")) === "false");
@@ -365,6 +370,10 @@ async function useProjects(browser, origin) {
   await esContext.addInitScript(claudeAi);
   const es = await openPage(esContext, origin + "/one/index.html", errors);
   const words = () => es.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent, document.querySelector("#survival-kit h2").textContent, [...document.querySelectorAll("[data-es]")].filter((el) => !el.dataset.es).length].join("|"));
+  const uses = await es.evaluate(() => [...document.querySelectorAll(".slide")].filter((x) => [...x.querySelectorAll(".act *")].some((e) => e.textContent === "Usa Claude")).map((x) => x.id).join());
+  check("a slide says before it opens that its project uses Claude", uses === "reinvention-kit,job-funnel,roleplay-academy,coreuta", uses);
+  const who = await es.evaluate(() => [document.querySelector(".here").textContent, [...document.querySelectorAll("footer a")].map((a) => a.href).join(" ")].join(" "));
+  check("the front page says what Pablo works on, and links the code", /productividad/.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
   check("Spanish: the front page", (await words()) === "es-AR|Elegí un proyecto|Guía de Preparación|0", await words());
   await choose(es, "roleplay-academy");
   check("Spanish: the names for a reader", (await es.evaluate(() => [document.querySelector("#next").ariaLabel, document.querySelector("#slides").ariaRoleDescription, document.querySelector("#bar").ariaLabel].join("|"))) === "Proyecto siguiente|carrusel|Proyectos");

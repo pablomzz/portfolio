@@ -2723,5 +2723,6 @@
  "Locations: ${0}": "Lugares: ${0}",
  "In ${7} because:": "En ${7} porque:",
  "The file was not loaded, because this browser has no room fo…#d3b83025": "El archivo no se cargó, porque este navegador no tiene lugar o no guarda datos. Lo que había acá sigue acá.",
- "The file was not loaded, because this browser has no room fo…#219de86a": "El archivo no se cargó, porque este navegador no tiene lugar para guardarlo. Tus últimos cambios están solo en esta pantalla. Guardalos en un archivo antes de cerrar esta página."
+ "The file was not loaded, because this browser has no room fo…#219de86a": "El archivo no se cargó, porque este navegador no tiene lugar para guardarlo. Tus últimos cambios están solo en esta pantalla. Guardalos en un archivo antes de cerrar esta página.",
+ "No role here matches “${0}” with your filters.": "Ningún empleo de acá coincide con “${0}” y tus filtros."
 }

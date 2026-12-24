@@ -15,6 +15,8 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 ## The front page
 
+- **Who and where:** a line under the title says what the owner works on, and the foot links the code.
+- **Uses Claude:** a slide says so when `needs` of its project has `sample`, so a person knows it before the project opens.
 - **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
 - **The ten names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide.
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
@@ -46,6 +48,7 @@ It does not move for a person who asks for less motion.
 - `build.js` puts each project in `projects/<id>/` and adds `inside.js` as the first script of each of its pages. The source of a project never changes for the portfolio.
 - `inside.js` gives each project its own part of what the page saves. In the browser, `x` becomes `<id>/x`. In the database, a person's own document `x` becomes `<id>/own/x`, and a shared collection `x` becomes `<id>-x`. A project still uses the short names.
 - It covers `localStorage`, `sessionStorage` and the database. A project that uses IndexedDB, cookies or `claude.use("room")` needs an addition there first.
+- On claude.ai each frame has a `window.claude` of its own, which gives nothing there and which nobody can define again. `inside.js` replaces its `use`. The made-up claude.ai in `smoke.js` does the same, so a change there shows in the test.
 - A project stays open in the background after a switch, so nothing is lost. It stops speaking and listening.
 - The kit's and the Job Funnel's row of links hides here. The bar does that work.
 - A link from one project to the own address of another one opens it here.
