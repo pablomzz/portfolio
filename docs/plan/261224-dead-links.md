@@ -20,13 +20,14 @@ Prompt: "Fix the dead links"
 4. `apps/job-funnel/site/resources.json`: one course.
 5. `apps/survival-kit/source/library/`: chapters 00, 05 and 27, and the English chapters 00 and 27.
 6. `apps/languages/texts/`: the pairs of each changed text.
-7. `docs/reviews/261224-dead-links.md` and `docs/project/loop-learnings.md`: the records.
+7. `tests/fixtures/v36-data.html`: the three Library items that got a new page.
+8. `docs/reviews/261224-dead-links.md` and `docs/project/loop-learnings.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: a new source of the guide does not support what the guide says. Test: a reader with a fresh context compares each new source with the text. `node apps/survival-kit/check-library.js` compares both languages.
 - Risk: a new link is dead too. Test: the job `weekly-links.yml`, run by hand on this branch.
 - Risk: a change of data breaks the map or a saved plan. Test: `node tools/project.js noche-de-los-museos`.
-- Risk: `tests/fixtures/v36-data.html` holds the old link, author and title of three Library items (BLD-22, PLR-09, MKT-05), and `expfix-verify` compares them. The suite is red until the owner agrees to update those three lines, because an edit in `tests/` asks the owner first.
+- Risk: `tests/fixtures/v36-data.html` holds the old link, author and title of three Library items (BLD-22, PLR-09, MKT-05), and `expfix-verify` compares them. The suite was red until the owner agreed to update those three lines, on 24 December 2026, because an edit in `tests/` asks the owner first.
 - Removed callers: none
 
 ## Not in this change
@@ -37,4 +38,6 @@ Version bump, Version history entry, artifact publish and visual baseline: none 
 - Lagging measure (read after the change lands): the check of Sunday 27 December finds none of them.
 
 ## Status
-Proposed
+Accepted 261224 by owner, PR #9
+
+The owner chose to merge it and to update only the Live portfolio. The own pages of the kit, the Job Funnel, the map and the guide stay as they are.
