@@ -104,4 +104,6 @@ module.exports = [
   [" New items are added after each research run, and each one is checked before it appears. If a run finds nothing new, the list stays as it is.",
     " Each item is checked before it appears."],
   ['$t("New items are added after each research run. Check back after the next one.")', '$t("This page has no news now.")'],
+  // The sample profile is in the language of the page, or of the page where the person started. In both it is not a profile yet.
+  ['function profileBlank(){return String(M().profile).indexOf("Fill this in")===0;}', 'function profileBlank(){return /^(Fill this in|Completá esto) /.test(M().profile);}'],
 ];
