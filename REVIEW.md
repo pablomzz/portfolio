@@ -1,6 +1,6 @@
 # Review rules
 
-Read this before reviewing a pull request. The rules in `CONTRIBUTING.md` and `README.md` still apply. This file lists what a reviewer checks first, and what blocks a merge.
+Read this before reviewing a pull request. The rules in `CONTRIBUTING.md`, `docs/building.md` and `apps/kit/README.md` still apply. This file lists what a reviewer checks first, and what blocks a merge.
 
 ## How a review is requested
 
@@ -28,7 +28,7 @@ These are not blocking, but a reviewer looks for them.
 - **Intent is recorded.** A change that alters what a coach does should link to an accepted file in `docs/intent/`. `check:intent` fails when it does not. The PR description should say what the change is for.
 - **Plan matches the diff.** The plan file linked from the PR description lists the files and the order of work. Anything in the diff that is not in the plan should be explained.
 - **A bug fix has a test that failed first.** The test should fail on the base commit and pass on the fix.
-- **Docs follow the code.** A change to a rule, a script or a release step updates `README.md`, `CONTRIBUTING.md` or `CLAUDE.md` in the same PR.
+- **Docs follow the code.** A change to a rule, a script or a release step updates `docs/building.md`, `CONTRIBUTING.md`, `CLAUDE.md` or the project's own `README.md` in the same PR.
 - **`CLAUDE.md` stays current.** A change that makes `CLAUDE.md` out of date updates it. A mistake a review flags for the second time goes into `CLAUDE.md` under "Mistakes Claude made twice", in that PR.
 - **Version history.** A release PR adds one line to `apps/kit/src/data/87-releases.js`. Other PRs do not.
 - **Hooks keep their contract.** A change to a `tools/hook-*.js` decision changes its case in `tools/check-hook-gate.js`. A change to `.claude/settings.json` does not widen permissions without the owner.
@@ -41,7 +41,7 @@ Run three passes on every change and tag each finding with its pass:
 
 - **Bugs:** logic errors, broken edge cases, subtle regressions.
 - **Security:** injection risks, authentication gaps, personal data in logs.
-- **Compliance:** the change matches the intent, the spec in `docs/spec/`, the plan file linked from the PR description, and the design principles in `README.md`.
+- **Compliance:** the change matches the intent, the spec in `docs/spec/`, the plan file linked from the PR description, and the rules for the app code in `apps/kit/README.md`.
 
 ## Five questions for each change
 

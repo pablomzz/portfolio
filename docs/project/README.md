@@ -25,7 +25,7 @@ Each row names the record a builder reads or writes. The claude.ai Project keeps
 | Version log | `docs/project/version-log.md` | none | one entry per publish |
 | Review rules | `REVIEW.md` | none | read before a review |
 | Latest handoff | newest `docs/project/handoff-*.md` | none | read first in each session |
-| Publishing rules and builder guide | `README.md` (release steps and rollback) | `claude/BUILDING.md`, `claude/reinvention-kit-current.md` | the release steps in `README.md` |
+| Publishing rules and builder guide | `apps/kit/README.md` (release steps and rollback) | `claude/BUILDING.md`, `claude/reinvention-kit-current.md` | the release steps in `apps/kit/README.md` |
 | Live page | the artifact at `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto` | none | generator tag, read by url |
 | Guard baseline | not kept in git; recorded by `./release.sh --after <n>` in the session that publishes | none | the guard report |
 | Incident record | `docs/incidents/` (`TEMPLATE.md`) | none | `check:config` (loop entry and eval named) |

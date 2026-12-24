@@ -33,4 +33,4 @@ It checks the sentence length and contractions in `apps/kit/src/packs/*.json`. I
 
 ## Changing existing copy
 
-A change to pack text alters the built page. Follow the release steps in `README.md`, and check the byte-for-byte rule in `CLAUDE.md` before you commit.
+A change to pack text alters the built page. Follow the release steps in `apps/kit/README.md`, and check the byte-for-byte rule in `CLAUDE.md` before you commit.

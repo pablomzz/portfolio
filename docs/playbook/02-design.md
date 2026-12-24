@@ -14,7 +14,7 @@ Before round 3, the spec was folded into the plan file, in its `## Spec` section
 ### Getting started
 
 - Prerequisites, in the article: an intent.md, and brand, security, compliance and UX policies written as skills.
-- Prerequisites, here: an Accepted intent in `docs/intent/` (Stage 1), and the skills in `.claude/skills/*/SKILL.md` (Stage 3, "Skills as institutional knowledge"). The kit has no separate brand or UX skill yet; those rules are prose in `README.md` and `CONTRIBUTING.md`.
+- Prerequisites, here: an Accepted intent in `docs/intent/` (Stage 1), and the skills in `.claude/skills/*/SKILL.md` (Stage 3, "Skills as institutional knowledge"). The kit has no separate brand or UX skill yet; those rules are prose in `apps/kit/README.md` and `CONTRIBUTING.md`.
 - Infrastructure, in the article: a product owner with Claude access, and no engineering skill.
 - Infrastructure, here: a builder session with the repo checked out, so the skills load. The template is `docs/spec/TEMPLATE.md`, and `docs/spec/README.md` says where the spec sits in the chain.
 

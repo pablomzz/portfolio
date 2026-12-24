@@ -1,0 +1,108 @@
+# Building and checking
+
+This page is for a person or a session that changes something here. `CONTRIBUTING.md` has the steps of a change, and `apps/kit/README.md` the release of the Reinvention Kit.
+
+## Requirements
+
+- Node.js 20 or later (`.nvmrc` pins 22).
+- Chromium for the browser tests. On your own computer, run `npx playwright install chromium` once. A Claude cloud session has it already.
+- Python 3 for the source bundle tools and the job refresh.
+
+## Quick start
+
+```sh
+npm install
+npm run build:out        # the kit's full page, out.html; it must print "(5 packs checked)"
+npm run check            # every check that needs no browser, about a minute
+npm run lint             # ESLint on the build, tools and tests
+```
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the kit's full page to `../reinvention-kit.html`. `node build.js <file>` builds to another path. |
+| `npm run check` | Runs `check:data` (packs, Library ids, counts), `check:scope` (the app files' layering rules), and the process checks: copy, loop entries, hooks, plan order, plan diff, configuration and the secret scan. |
+| `npm run check:intent` | Checks each intent's format, that a coach-facing change links an Accepted intent, and the issue form against the template. |
+| `npm run signals` | Lists what waits on GitHub and in the records, the oldest first. It only reads. |
+| `node tools/impact.js --base <folder>` | Says which browser suites a change can affect, against a checkout of the base commit. |
+| `npm run risk` | Says the risk level of the branch from its paths (`ops/risk.json`), and what it needs before a merge. |
+| `node tools/release-ready.js <commit>` | Says if each check of a commit on GitHub has finished and is green. Exits 1 when one has not. |
+| `npm run check:review-evals` | Checks the record of how many of our own past mistakes a reviewer catches (`evals/reviews/`). |
+| `npm run project -- <id>` | Checks one project of the portfolio alone, in a second: its rules (`apps/<id>/CLAUDE.md`) and its cases (`apps/<id>/cases.json`). `npm run check:cases` does it for all ten. |
+| `node tools/break.js <id> --show` | Makes small mistakes at random places of a project, in a copy, and says which ones its cases miss. `docs/sdlc/breaks.md` has the share for each project. |
+| `npm run check:evals` | Runs the guardrail evals in `evals/cases/` on temp copies of the repo. Exits 1 below 100%. |
+| `npm run test:tools` | Fixture tests for the plan, fix-order, loop and config checks, including merged branches. |
+| `npm run test:release` | Runs `release.sh --dry-run` on a clean copy and on one with a planted data error, which must stop it. |
+| `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier test commit. A warning only. |
+| `npm run check:secrets` | Scans the tracked files for keys and tokens. Exits 1 on a finding. |
+| `npm run measures` | Prints the stage measures read from git (`docs/project/measures.md`). `npm run measures -- --since <yyyy-mm-dd>` reads one release window; `--json` is for scripts. A report; it always exits 0. |
+| `npm run check:funnel` | Checks the Job Funnel's source: no data files, no personal details, and every script parses. |
+| `npm run test:funnel` | Opens the Job Funnel in Chromium with made-up jobs and visits each view. |
+| `npm run check:projects` | Checks the project selector on each page against `apps/projects.json`. |
+| `npm run test:projects` | Opens both pages in Chromium at three widths and checks the selector. |
+| `npm run check:pages` | Checks the survival kit and the Roleplay Academy: no personal details, every script parses, and whether each page is the same as the live one. |
+| `npm run test:portfolio` | Opens the live portfolio in Chromium at three widths, opens each project in it, and checks that what one project saves never touches another one. |
+| `npm run check:languages` | Fails when a text of a project has no translation, or when a translated chapter of the survival kit has other tags or numbers than its source. |
+| `npm run test:kit` | Opens the kit on its own page in Chromium, without the job board. |
+| `npm run check:refresh` | Tests the refresh scripts: the job rules and the merge, the check of new kit items, and the good news list. It reads no site. |
+| `npm run check:private` | Fails when a personal file or a personal address is in the repository. |
+| `npm run check:push` | Reads every commit that is not on a remote yet, and fails on a secret, a personal file or a personal email address in any of them. |
+| `npm run lint` | `lint:tools` (ESLint on the build, tools and tests) and `lint:src` (the page source as the build joins it). Any error or warning fails; prefix a name with `_` to keep it unused on purpose. |
+| `npm test` | All browser suites of the kit's full page and the visual guard, one after another (about 20 minutes). |
+| `npm run test:quick` | The same without the guard. `ONLY="name1 name2" npm test` runs named suites. |
+| `npm run release -- <n> <yymmdd> "<line>"` | Adds the Version history line, bumps, builds `out<n>.html`, checks, and starts the suites. See the release steps in `apps/kit/README.md`. |
+| `npm run pack:source -- <file>` | Packs the source into one text bundle for the project. |
+
+## Layout
+
+```
+apps/kit/src/
+  shell.html             page markup with {{file}} placeholders
+  style0.css style1.css  styles
+  theme-early.js i18n.js small helpers (English only since v60)
+  data/*.js              shared content, joined in name order into the data script
+  packs/<id>.json        one per card: phases, parts, weeks, skills, recall cards, demo
+  app/*.js               the app, one file per area, joined in name order into one IIFE
+apps/<id>/               one folder for each project; apps/portfolio/ puts them on one page
+build.js                 joins apps/kit/src/ into one page and checks every pack
+bump.js                  writes the version number
+release.sh               the release steps in one command
+tools/                   pack checks, scope map, view compare, source bundle pack and restore,
+                         the hooks (hook-*.js), the process checks (check-*.js) and measures.js
+.claude/                 settings.json (hooks), skills/ (policies), agents/ (subagent definitions)
+ops/                     risk levels, limits, runbooks and what each project checks
+evals/                   guardrail eval cases and how to add one
+refresh/                 the scripts and the steps of the three refreshes
+docs/                    intent/, plan/, incidents/, specs/ and project/ (the records; see docs/project/README.md)
+tests/                   browser suites (Playwright), the runner, the guard, the unit data check
+```
+
+## Hooks
+
+`.claude/settings.json` runs these scripts on each agent tool call. Each one logs its decision to `.claude/logs/hook-decisions.jsonl`, which is not kept in git. `npm run check:hooks` runs fixed sample calls through all of them.
+
+| Script | When | Decision |
+|---|---|---|
+| `tools/hook-protect-outputs.js` | before Edit or Write | blocks an edit of a build output |
+| `tools/hook-secrets.js` | before Edit or Write | blocks a key or token in the new text |
+| `tools/hook-gate.js` | before Edit, Write or Bash | asks the owner before an edit in `tests/` or to a guardrail, a release start, a push to `main`, a force push, a merge, `git reset --hard`, or a shell command that holds a secret. `tools/hook-writes.js` reads the shell commands |
+| `tools/hook-push-check.js` | before Bash | blocks a push when one of its new commits holds a secret, a personal file or a personal email address |
+| `tools/hook-lint-src.js` | after Edit or Write | fails when `apps/kit/src/` no longer lints |
+| `tools/hook-after.js` | after Bash | says when the command changed a file in `tests/` or a guardrail, by any way |
+
+## Testing
+
+- `tests/run.sh` lists every suite and prints one line each, then `DONE bad=N`.
+- The guard (`tests/guard/snap.js`) checks 5 cards at 2 widths: text, DOM shape, pixels and page errors. Record its baseline after each publish with `./release.sh --after <n>`. The baseline is not kept in the source.
+- `tests/stub.js` is a Playwright init script, and `tests/simlib.js` is the shared harness. Inside `page.evaluate`, only the data script's globals are visible.
+
+## Continuous integration
+
+- `ci.yml` runs on every push and pull request: lint, the data check and scope map, the build, and a browser smoke set (four suites). It keeps the built page as a download.
+- `ci.yml` also runs the secret scan, and each job has a time limit.
+- `scheduled-scan.yml` runs every week and by hand: a dependency audit, the secret scan and `npm run check`. It is a report, and the run turns red on a secret or a high-severity production advisory. A finding becomes a small fix or an intent file.
+- `config-evals.yml` runs the guardrail evals and the tool tests when `CLAUDE.md`, `REVIEW.md`, `.claude/`, `tools/`, `evals/` or `package.json` change, and weekly.
+- A failed scheduled or hand-started run of `scheduled-scan.yml` or `full-tests.yml` opens one issue labelled `intent` (or comments on the open one), with the run link and never log text. The builder copies it into `docs/intent/`.
+- `.github/CODEOWNERS` names the owner for every path. It blocks nothing by itself. `npm run risk` says what a change needs before its merge.
+- `full-tests.yml` runs the suites on pull requests to `main`, every Monday, and by hand (Actions tab, "Run workflow"). They run in four groups at the same time. On a pull request, `tools/impact.js` says which suites the change can affect. In shadow mode (`ops/impact.json`) all of them still run. The guard records its baseline from the base commit's page, so its report shows only what the change does. The guard is a report, not a gate: read `guard.out` and the `DIFF_*.png` images in the run's `guard` download.
