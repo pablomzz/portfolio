@@ -1163,10 +1163,11 @@
  "\" and \"": null,
  "Never ask for a roll: \"roll\" is null. When a scene that the …#5fab9de6": null,
  "Ask for a roll only when the outcome is uncertain and failur…#ce89a359": null,
- "You run one level of a roleplaying academy that turns a huma…#05737aa0": null,
  "d20 equal to or under a skill, trait or passion. Rolling exa…#12f41e4c": "d20 igual o menor que una habilidad, un rasgo o una pasión. Sacar justo el valor es un crítico; un 20 es una pifia. Con un valor de 20 o más no hay fallo posible: sumale al dado los puntos que pasan de 20, y 20 o más es un crítico. Rasgos opuestos: tirá los dos.",
  "One d20: you cannot fail, and ${0} or more is a critical.": "Un d20: no hay fallo posible, y ${0} o más es un crítico.",
  "Este navegador no guarda tu progreso. Antes de cerrar la página, copiá el código en Progreso.": null,
  "This browser does not keep your progress. Before you close t…#8f00474f": "Este navegador no guarda tu progreso. Antes de cerrar la página, copiá el código en Progreso.",
- "${6}Respond ONLY JSON: {\"crit\":[0-4 per criterion],\"agency\":…#154b5383": null
+ "${6}Respond ONLY JSON: {\"crit\":[0-4 per criterion],\"agency\":…#154b5383": null,
+ "WHO PLAYS: ${0}. Keep the scene right for that age, whatever the game says.": null,
+ "You run one level of a roleplaying academy that turns a huma…#cfcbc2e2": null
 }
