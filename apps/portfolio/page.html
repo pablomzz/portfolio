@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live portfolio</title>
-<meta name="claude:search" content="A project picker by Pablo Mazzeo. Visitors choose one of his projects from a list, see a large picture of it with what it does and who it is for, and use it on the same page, with a bar to switch to another one. Calm serif headings, a strong colour for each project. Also called a portfolio, a showcase or a project gallery.">
+<meta name="claude:search" content="A project picker by Pablo Mazzeo. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
 <meta name="description" content="Projects by Pablo Mazzeo. Choose one, and open it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,71 +13,112 @@
 :root{color-scheme:light dark;
 --ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--soft:light-dark(#44546f,#a9abaf);--line:light-dark(#dfe1e6,#3d3f43);
 --hover:light-dark(#f1f2f4,#2b2c2f);--link:light-dark(#0c66e4,#85b8ff);--focus:light-dark(#0c66e4,#85b8ff);
---serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
+--gutter:max(16px,4vw);--next:28px;--gap:10px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
-h1,h2,p,dl,dd{margin:0}
-h1{font:300 clamp(38px,4.2vw,52px)/1.05 var(--serif);letter-spacing:-.025em}
+h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
-main{display:grid;min-height:100svh}
-.side{display:flex;flex-direction:column;gap:24px;padding:clamp(12px,3vw,40px) max(16px,4vw)}
-.by{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+/* The front page is a carousel. On a phone: who, the title with the two arrows, the slides, the ten names, the foot. */
+main{position:relative;display:grid;grid-template:"by by" "h1 go" "say say" "slides slides" "names names" "foot foot"/minmax(0,1fr) auto;align-items:center}
+.by{grid-area:by;display:flex;justify-content:space-between;align-items:center;padding:4px var(--gutter) 0;font-weight:500}
 .tongue{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--link);font-size:15px;cursor:pointer;white-space:nowrap}
 .by .tongue{margin-right:-12px}
 #bar .tongue{font-size:14px;margin-left:auto}
 .tongue:hover,footer a:hover{text-decoration:underline}
 .tongue:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:3px}
-footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:inline-block;padding:10px 0}
-.top .label{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:20px}
-.top h1{margin-top:10px}
-.top .say{font:italic 400 20px/1.4 var(--serif);color:var(--soft);margin-top:12px;max-width:30ch}
-.item{border-top:1px solid var(--line);scroll-margin-top:8px}
-.item:last-child{border-bottom:1px solid var(--line)}
-.item h2{font:inherit}
-.item h2 button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:36px minmax(0,1fr) 44px;column-gap:4px;align-items:center;width:100%;padding:16px 0;cursor:pointer}
-.item h2 b,.item h2 span{grid-column:2}
-.n{grid-row:1;font:400 13px var(--sans);letter-spacing:.06em;color:var(--soft);font-variant-numeric:tabular-nums}
-.d{grid-column:3;grid-row:1/3;justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklab,var(--own) 12%,var(--ground));transition:background .2s}
-.d::before{content:"";width:22px;height:22px;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff));-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat}
-[aria-expanded=true]>.d{background:var(--own)}[aria-expanded=true]>.d::before{background:#fff}
-.item h2 button:hover b{color:var(--link)}
-.item h2 button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
-.item b{display:block;font:400 25px/1.2 var(--serif);letter-spacing:-.01em}
-.item h2 span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
-.more{padding:0 0 28px 40px}
-.more dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin-top:14px;font-size:15px}
-.more dt{color:var(--soft)}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;align-items:center}
-.act a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);text-decoration:none}
+h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing:-.015em;padding-left:var(--gutter)}
+.here{grid-area:say;padding:0 var(--gutter);color:var(--soft);font:italic 400 17px/1.35 var(--serif)}
+.go{grid-area:go;display:flex;align-items:center;padding-right:calc(var(--gutter) - 8px)}
+.go span{display:none;font-size:14px;font-variant-numeric:tabular-nums}
+.go button{border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+.go button::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
+.go #next::before{rotate:225deg;translate:-2px}
+.go button:hover{background:var(--hover)}
+.go [aria-disabled=true]{opacity:.35;cursor:default}
+
+/* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows. */
+.slides{grid-area:slides;position:relative;display:flex;gap:var(--gap);margin-top:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-inline:var(--gutter);scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
+.slide .d{display:none}
+.slide h2{font:400 clamp(34px,9.6vw,46px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.slide .say{font:italic 400 18px/1.38 var(--serif);margin-top:10px;max-width:32ch;text-wrap:balance}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
+.act a{position:relative;background:var(--own);color:#fff}
 .act a:hover{filter:brightness(.9)}
-.stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vw,56px) 16px}
-.stage a{display:block}
-.stage img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;box-shadow:0 12px 40px #00000033}
-.item .stage{margin:0 0 16px;border-radius:8px;padding:12px}
-.item .stage img{border-radius:4px;box-shadow:none}
-.act a::after{content:"";flex:none;width:7px;height:7px;margin-left:11px;border:solid;border-width:2px 2px 0 0;rotate:45deg}
-footer{color:var(--soft);margin-top:auto;padding-top:20px}
+.act button{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
+.act button:hover{background:var(--ground)}
+
+/* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
+.shot{flex:1;position:relative;display:block;min-height:134px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
+.shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
+@media(max-width:599px){.who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.more{margin:0 0 20px;padding:16px;border-radius:12px;background:var(--ground);font-size:15px}
+.more dl{display:grid;gap:2px;margin-top:12px}
+.more dt{color:var(--soft);font-size:14px}.more dd+dt{margin-top:6px}
+
+/* The ten names. The one that shows is filled with its colour, as the views in the survival kit are. */
+.names{grid-area:names;padding:14px calc(var(--gutter) - 6px) 0}
+.names ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 4px}
+.names button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px 4px 6px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer;text-align:left;font:500 14px/1.2 var(--sans)}
+.names button:not([aria-current]):hover{background:var(--hover)}
+.d{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in oklab,var(--own) 12%,var(--ground))}
+.d::before{content:"";width:18px;height:18px;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff));-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat}
+.names [aria-current]{background:var(--own);color:#fff}
+.names [aria-current] .d{background:none}.names [aria-current] .d::before{background:#fff}
+footer{grid-area:foot;padding:20px var(--gutter) 28px;color:var(--soft)}
 footer span{display:block;font:italic 400 19px/1.4 var(--serif)}
-.sorry a{display:inline-flex}
+footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:inline-block;padding:10px 0}
+
+@media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
+@media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names .d{display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
+
+/* On a computer: the ten names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
- .item{scroll-margin-top:100svh}
- main{grid-template-columns:minmax(340px,5fr) minmax(0,8fr)}
- .side{padding-left:max(32px,4vw);padding-right:clamp(28px,3vw,48px)}
- .stage.light{position:sticky}
- .stage{top:0;height:100svh;padding-left:clamp(28px,4vw,72px);padding-right:0}
- .stage img{border-radius:8px 0 0 8px;object-fit:cover;object-position:left top;height:min(76svh,100%);aspect-ratio:auto}
+ :root{--next:44px;--gap:16px}
+ main{grid-template:"by slides" auto "h1 slides" auto "say slides" auto "names slides" auto "foot slides" 1fr/clamp(270px,24vw,340px) minmax(0,1fr);min-height:100svh;align-items:start}
+ .by{padding:20px 12px 0 32px}.by .tongue{margin-right:0}
+ h1{padding:22px 12px 0 32px;font-size:30px}
+ .here{padding:6px 12px 0 32px}
+ .names{padding:14px 12px 0 22px}
+ .names ul{display:block}
+ .names button{min-height:clamp(44px,6svh,54px);padding:4px 14px 4px 8px;gap:12px;font:400 19px/1.2 var(--serif);letter-spacing:-.005em}
+ .names .d{width:36px;height:36px}.names .d::before{width:20px;height:20px}
+ footer{align-self:end;padding:16px 12px 16px 32px}
+ footer span{font-size:16px}
+ .slides{position:sticky;top:0;height:100svh;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
+ .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
+ .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
+ .slide .d::before{width:26px;height:26px}
+ .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
+ .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}
+ .act{margin:20px 0 clamp(20px,4svh,40px)}
+ .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
+ .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
+ .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
+ .go span{display:block;min-width:52px;text-align:center}
 }
+@media(min-width:900px) and (max-width:1139px){h1{font-size:26px}.names button{font-size:17px;gap:10px;padding-right:8px}}
+@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.slide h2{font-size:56px;padding-right:190px}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}}
 /* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
-   It is behind the picture of a project, and on the screen while a project opens. */
+   It is on each slide, and on the screen while a project opens. A slide has no lines of light, because ten of them slow down a phone. */
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
 isolation:isolate;position:relative;background:radial-gradient(circle at var(--x,72%) var(--y,24%),var(--glow),transparent 46%),linear-gradient(var(--sky),var(--deep))}
 .light::before,.light::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .light::before{background:color-mix(in oklab,var(--own) 62%,light-dark(#fff,#0b0d10));-webkit-mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;opacity:.5}
 .light::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M309 136Q331 146 353 157Q375 168 396 180Q417 191 438 202Q459 214 479 225M23 482Q52 479 82 476Q111 475 141 474Q171 473 201 474Q231 475 261 477Q291 480 320 483Q349 486 378 490Q407 495 436 500M604 819Q634 819 664 819Q694 820 724 821Q754 821 784 823Q814 824 844 825Q874 826 904 827Q934 828 964 829M-17 390Q13 388 43 387Q72 387 102 388Q132 389 162 391Q192 394 221 397M214 496Q244 497 274 498Q304 501 333 503Q363 507 392 510Q421 515 450 519M883 111Q898 125 913 138Q929 151 946 164Q962 177 980 189Q997 202 1016 214Q1035 226 1054 238Q1074 250 1095 261M659 525Q686 532 713 539Q740 546 767 553Q794 560 822 566Q849 573 876 579M598 357Q621 367 644 378Q666 388 690 398Q713 408 736 418Q760 428 784 438Q808 447 832 457Q857 466 882 475M-7 773Q17 763 42 754Q67 745 93 737Q120 730 147 723Q175 717 203 712Q232 707 261 703Q291 700 320 697Q350 695 380 694M418 487Q446 492 474 498Q502 503 530 509Q558 516 585 522Q613 529 640 535Q668 542 695 549Q722 555 750 562Q777 569 804 575M579 614Q608 618 637 622Q665 627 694 631Q723 636 752 641Q781 645 809 650M603 575Q631 580 660 586Q688 591 716 597Q744 603 772 608Q801 614 829 619Q857 624 886 630Q914 635 943 639Q972 644 1001 648M51 641Q79 634 107 629Q135 624 164 619Q193 616 223 613Q253 611 283 609M646 447Q671 456 696 464Q721 473 746 482Q772 490 798 499Q823 507 849 515Q876 523 902 530Q929 537 956 545Q983 551 1011 558Q1039 564 1067 570Q1095 575 1123 580M826 419Q850 429 873 439Q898 448 922 457Q947 466 973 475Q998 483 1024 491Q1051 499 1078 506Q1105 513 1133 519Q1160 525 1189 531Q1217 536 1246 540Q1275 544 1304 548M352 224Q375 234 398 244Q421 254 444 265Q466 276 488 286Q510 297 532 308Q554 318 577 329Q599 340 621 351M737 220Q754 232 772 245Q790 257 808 270Q827 282 846 294Q866 306 886 318Q906 329 927 340Q949 352 971 362Q993 373 1016 383M539 788Q569 787 599 788Q629 788 659 789Q689 790 719 791Q748 793 778 794Q808 796 838 797Q868 799 898 800Q928 802 958 803Q987 804 1017 805Q1047 806 1077 807M268 882Q296 876 325 871Q354 867 383 863Q412 859 441 856Q471 854 501 852M524 148Q541 161 559 174Q577 186 594 199Q612 211 630 224Q648 236 667 249Q685 261 704 273Q723 285 743 297Q762 309 782 321M113 440Q143 440 173 441Q203 442 233 445Q262 447 292 451Q321 455 350 459M1037 70Q1053 83 1071 95Q1088 108 1106 120Q1125 133 1144 145Q1164 156 1185 168Q1206 179 1227 190Q1250 201 1273 211Q1296 221 1320 231M328 315Q354 323 379 332Q405 340 430 349Q455 358 480 367Q505 376 529 385Q554 394 578 403Q603 413 627 422Q652 431 676 441Q701 450 726 459Q751 468 776 477M601 411Q625 420 650 429Q674 438 699 448Q724 457 749 466Q774 475 799 483M1017 427Q1042 436 1067 444Q1093 453 1119 461Q1145 468 1172 475Q1200 482 1228 488M9 631Q36 624 64 618Q92 612 120 607Q149 603 178 599Q208 596 238 594Q268 593 298 593Q328 593 358 593Q388 595 417 597Q447 599 477 602Q506 605 535 608M264 347Q292 353 320 360Q347 367 374 374Q400 381 427 389Q453 397 479 405Q505 413 530 422Q556 430 581 439Q607 447 632 456M-34 416Q-5 413 25 410Q55 409 85 409Q115 409 145 410Q175 412 204 414Q234 417 263 421Q292 425 321 429M636 444Q662 453 687 462Q712 471 737 479Q763 488 788 496Q814 504 840 512Q866 520 893 528Q919 535 946 543M816 116Q831 130 846 143Q861 156 877 169Q893 182 910 195Q927 208 945 220Q963 233 982 245Q1001 257 1021 269M394 825Q423 822 453 820Q483 818 513 817Q542 816 572 815Q602 815 632 815Q662 816 692 816Q722 817 752 818Q782 819 812 820Q842 821 872 823Q902 824 932 825M32 404Q62 403 92 403Q122 404 152 405Q181 407 211 410Q240 413 270 417Q298 421 327 426Q355 431 384 437Q411 443 439 449M947 737Q977 740 1006 742Q1036 744 1066 746Q1096 747 1126 748Q1156 749 1186 750Q1216 750 1246 750Q1276 749 1306 749Q1336 747 1366 746M745 888Q775 888 805 888Q835 889 865 889Q895 889 925 889Q955 890 985 890Q1015 889 1045 889Q1075 889 1105 888Q1135 887 1165 886Q1195 884 1225 882Q1255 880 1284 878M1032 136Q1049 148 1067 161Q1086 173 1105 185Q1125 197 1145 209Q1166 220 1188 231Q1210 242 1233 252Q1257 262 1281 271M112 593Q142 589 171 585Q201 583 230 581Q260 580 290 579Q320 580 350 581M493 530Q521 535 549 541Q578 547 606 552Q633 558 661 564Q689 571 717 577Q745 583 773 589Q800 595 828 601Q856 606 885 612M261 131Q285 141 308 151Q330 162 352 173Q374 183 396 194Q417 206 439 217Q460 228 481 239Q502 251 522 262Q543 273 564 285M635 287Q655 298 676 310Q696 322 717 333Q738 344 759 355Q781 367 802 377Q825 388 847 399Q870 409 894 419M727 464Q752 473 777 481Q803 490 828 498Q854 507 880 515Q907 522 933 530M461 784Q490 783 520 782Q550 782 580 782Q610 782 640 783Q670 784 700 785Q730 787 760 788Q790 790 820 791Q850 793 879 795Q909 796 939 798Q969 799 999 800M394 355Q420 363 445 371Q471 380 496 389Q521 397 546 406Q571 415 596 424Q621 433 645 442Q670 451 695 460Q720 469 746 478Q771 486 797 495Q822 503 848 511M663 56Q677 69 691 83Q706 96 720 110Q735 123 750 136Q765 150 780 163M1063 397Q1087 406 1112 415Q1137 423 1163 431Q1190 439 1217 446Q1244 453 1272 459M328 47Q348 59 368 71Q387 83 406 95Q425 107 444 119Q462 131 481 144M586 483Q613 490 639 498Q666 506 692 513Q719 521 745 528Q772 536 799 543Q826 550 853 557Q880 564 907 570Q935 577 963 583' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;opacity:.8}
 {{shapes}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .light::after{opacity:.2}}:root[data-theme=dark] .light::after{opacity:.2}
+/* On a slide the hills start below the words. */
+.slide.light::before{inset:34% 0 0}.slide.light::after{display:none}
+@media(min-width:900px){.slide.light::before{inset:16% 0 0}}
 /* An open project fills the page under one bar. */
 .open{overflow:hidden}
 .open main{display:none}
@@ -99,38 +140,34 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames i{font:italic 300 clamp(19px,2.2vw,26px)/1.35 var(--serif)}
 #frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
 #note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-/* On a phone the list opens with its own sky. On a wide screen the picture has it. */
-@media(min-width:900px){.top.light{background:none}.top.light::before,.top.light::after{display:none}}
-@media(max-width:899px){.top.light{margin:calc(-1*clamp(12px,3vw,40px)) calc(-1*max(16px,4vw)) 0;padding:clamp(12px,3vw,40px) max(16px,4vw) 104px}.top.light::before,.top.light::after{top:auto;height:92px}.top .say,.top .label{color:var(--ink)}.more{padding-left:0}}
 #frames iframe.coming{opacity:0}
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
-@media print{.stage{display:none}}
+@media print{.shot,.go{display:none}}
 </style>
 </head>
 <body>
 <main>
-<div class="side">
- <header class="top light" style="--own:{{colour}}">
-  <p class="by">Pablo Mazzeo <button type="button" class="tongue" lang="es">Español</button></p>
-  <p class="label" data-es="Proyectos">Projects</p>
-  <h1 data-es="Elegí un proyecto">Choose a project</h1>
-  <p class="say" data-es="Cada uno funciona acá mismo.">Each one works right here.</p>
- </header>
- <div id="list">
-{{items}}
+ <p class="by">Pablo Mazzeo <button type="button" class="tongue" lang="es">Español</button></p>
+ <h1 data-es="Elegí un proyecto">Choose a project</h1>
+ <p class="here" data-es="Cada uno funciona acá mismo.">Each one works right here.</p>
+ <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos"><ul>
+{{names}}
+ </ul></nav>
+ <div class="go">
+  <button type="button" id="prev" aria-label="Previous project" data-es-label="Proyecto anterior"></button><span id="count" aria-hidden="true">1 / {{total}}</span><button type="button" id="next" aria-label="Next project" data-es-label="Proyecto siguiente"></button>
  </div>
+ <section class="slides" id="slides" aria-roledescription="carousel" data-es-role="carrusel" aria-label="Projects" data-es-label="Proyectos">
+{{slides}}
+ </section>
+ <p class="vh" role="status" id="told"></p>
  <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a></footer>
-</div>
-<div class="stage light" id="stage" style="--own:{{colour}}">
- <a id="look" href="#{{first}}" tabindex="-1" aria-hidden="true"><img id="shot" alt="" width="1440" height="900" loading="lazy"></a>
-</div>
 </main>
 <div id="app" hidden>
- <nav id="bar" aria-label="Projects">
+ <nav id="bar" aria-label="Projects" data-es-label="Proyectos">
   <a class="back" href="#projects" data-es="Proyectos">Projects</a>
 {{links}}
-  <select id="pick" aria-label="Open another project">
+  <select id="pick" aria-label="Open another project" data-es-label="Abrir otro proyecto">
 {{options}}
   </select>
   <button type="button" class="tongue" lang="es">Español</button>
@@ -140,27 +177,27 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 <script>
 {
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
-const items=[...document.querySelectorAll('.item')],stage=$('#stage'),shot=$('#shot'),app=$('#app'),frames=$('#frames'),pick=$('#pick');
-const narrow=matchMedia('(max-width:899px)'),byId=id=>items.find(i=>i.id===id),running=new Map(),sounds=new Map();
-let now=null,open=null,part='',lang='en';
+const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),frames=$('#frames'),pick=$('#pick');
+const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
+let now=0,open=null,part='',lang='en',aim=null,tries=0,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
 const LANG='portfolio/lang';
 function speak(l){
  lang=l;root.lang=l==='es'?'es-AR':'en';
  for(const el of document.querySelectorAll('[data-es]')){el.dataset.en??=el.textContent;el.textContent=el.dataset[l]}
+ for(const[key,name]of[['Label','aria-label'],['Role','aria-roledescription']])for(const el of document.querySelectorAll(`[data-es-${key.toLowerCase()}]`)){el.dataset['en'+key]??=el.getAttribute(name);el.setAttribute(name,el.dataset[l+key])}
  for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
  title();
- picture(now||items[0]);
- $('#bar').setAttribute('aria-label',l==='es'?'Proyectos':'Projects');pick.setAttribute('aria-label',l==='es'?'Abrir otro proyecto':'Open another project');
+ pictures();
 }
 function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';document.title=open?`${nameOf(open)} · ${page}`:page}
-const nameOf=item=>$('h2 b',item).textContent;
+const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
  speak(lang==='es'?'en':'es');
  try{localStorage.setItem(LANG,lang)}catch(e){}
- for(const i of items)own(i,true);
+ for(const s of slides)own(s,true);
  if(open)turn(open,running.get(open.id));
 };
 for(const t of document.querySelectorAll('.tongue'))t.addEventListener('click',change);
@@ -178,20 +215,68 @@ function turn(item,f){
 }
 {let l=null;try{l=localStorage.getItem(LANG)}catch(e){}speak(l==='es'||l==='en'?l:/^es\b/i.test(navigator.language)?'es':'en')}
 
-/* ---- the list ---- */
-// The list starts closed, so all projects show at once. On a phone the picture sits inside the chosen project. On a wide screen it fills the right side.
-const place=()=>{stage.hidden=narrow.matches&&!now;const home=narrow.matches&&now?$('.more',now):$('main');if(stage.parentElement!==home){if(narrow.matches)home.prepend(stage);else home.append(stage)}};
-// Only the picture that shows is loaded, in one language: none under a closed list on a phone, and none under an open project.
-function picture(item){shot.src=`pictures/${item.id}.${lang}.jpg`}
-function show(item){
- if(item===now)return;
- now=item;
- for(const i of items){const on=i===item;$('h2 button',i).setAttribute('aria-expanded',on);$('.more',i).hidden=!on}
- if(item){stage.style.setProperty('--own',item.dataset.colour);picture(item);$('#look').href='#'+item.id}
- place();
+/* ---- the slides ---- */
+const at=i=>Math.min(slides[i].offsetLeft-slides[0].offsetLeft,box.scrollWidth-box.clientWidth);
+const off=i=>Math.abs(box.scrollLeft-at(i))>2;
+const nearest=()=>slides.reduce((best,_,i)=>Math.abs(at(i)-box.scrollLeft)<Math.abs(at(best)-box.scrollLeft)?i:best,0);
+// Only the picture that shows and its neighbours load, in one language, and none under an open project.
+function pictures(){if(ready&&!open)for(const i of[now,now+1,now-1]){const img=slides[i]&&$('img',slides[i]);if(!img)continue;const src=`pictures/${slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+function mark(i){
+ now=i;
+ names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ $('#count').textContent=`${i+1} / ${last+1}`;
+ $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
+ pictures();
 }
-$('#list').addEventListener('click',e=>{const b=e.target.closest('h2 button');if(b){const item=b.closest('.item');show(item===now?null:item);if(now&&narrow.matches)now.scrollIntoView()}});
-narrow.addEventListener('change',place);
+// Only the slide that shows takes the focus and is read aloud. The names reach all the others.
+function settle(){
+ clearTimeout(timer);
+ if(open||hand||wide!==box.clientWidth)return;   // behind an open project it has no size, a finger is on it, or the window has a new width: then the observer below puts the slide back
+ if(aim!==null&&off(aim)&&tries++<5){box.scrollTo({left:at(aim),behavior:'instant'});timer=setTimeout(settle,60);return}   // the browser stopped on the way
+ const i=aim!==null&&!off(aim)?aim:nearest(),old=slides.find(s=>!s.inert&&s!==slides[i]),held=old?.contains(document.activeElement);
+ clearTimeout(rest);tries=0;
+ if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},500);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
+ if(i!==now)mark(i);
+ slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
+ if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
+ if(off(i))timer=setTimeout(()=>{if(!open&&!hand&&off(i))show(i,{jump:true})},600);
+ if(old&&begun)$('#told').textContent=`${nameOf(slides[i])}, ${i+1} ${lang==='es'?'de':'of'} ${last+1}`;
+}
+// One step slides. A longer way jumps, so nobody watches eight slides pass.
+function show(i,{jump=false}={}){
+ i=Math.max(0,Math.min(last,i));
+ const smooth=!jump&&!still.matches&&Math.abs(i-now)===1;
+ clearTimeout(rest);aim=i;tries=0;wide=box.clientWidth;mark(i);
+ box.scrollTo({left:at(i),behavior:smooth?'smooth':'instant'});
+ clearTimeout(timer);timer=setTimeout(settle,smooth?700:60);
+}
+box.addEventListener('scroll',()=>{if(open||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
+// A finger or a wheel takes over from a name or an arrow.
+box.addEventListener('wheel',()=>{aim=null},{passive:true});
+box.addEventListener('touchstart',()=>{aim=null;hand=true},{passive:true});
+for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
+// A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
+new ResizeObserver(()=>{if(box.clientWidth>99&&!open)show(now,{jump:true})}).observe(box);
+// A new size of the window can move the slides by itself, also when only the height is new. That is nobody's scroll, so the slide that shows is the aim.
+// A window that is almost nothing for a moment, as when a browser takes a picture of the whole page, is not a size: the aim waits until it is back.
+addEventListener('resize',()=>{if(open||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
+$('#prev').onclick=()=>show(now-1);
+$('#next').onclick=()=>show(now+1);
+names.forEach((b,i)=>b.onclick=()=>{show(i);if(box.getBoundingClientRect().top<0)scrollTo({top:0,behavior:still.matches?'instant':'smooth'})});
+// The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
+box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
+document.addEventListener('keydown',e=>{
+ if(open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const listed=names.includes(document.activeElement);
+ const to={ArrowRight:now+1,ArrowLeft:now-1,...(listed?{ArrowDown:now+1,ArrowUp:now-1,Home:0,End:last}:{})}[e.key];
+ if(to===undefined)return;
+ e.preventDefault();show(to);
+ if(listed)names[now].focus();
+});
+
+/* ---- what a project does, in the place of its picture ---- */
+function details(s,on){$('.act button',s).setAttribute('aria-expanded',on);$('.more',s).hidden=!on;$('.shot',s).hidden=on}
+for(const s of slides){const b=$('.act button',s);b.onclick=()=>details(s,b.getAttribute('aria-expanded')!=='true')}
 
 /* ---- an open project. It stays open behind the others, so a switch loses nothing ---- */
 function start(item){
@@ -221,10 +306,10 @@ function enter(item){
  quiet(item);
  let f=running.get(item.id);
  // While a project opens, its name is on the light of its colour.
- if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('h2 span',item).textContent));f=start(item)}
+ if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('.say',item).textContent));f=start(item)}
  else if(f.dataset.lang!==lang)turn(item,f);
  else if(part){f.contentWindow.location.hash=part;f.contentWindow.location.reload()}
- part='';open=item;show(item);
+ part='';open=item;mark(slides.indexOf(item));
  root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
  for(const[id,x]of running)x.hidden=id!==item.id;
  for(const a of document.querySelectorAll('#bar .to'))a.hash===`#${item.id}`?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
@@ -234,9 +319,9 @@ function enter(item){
 function leave(){
  if(!open)return;
  quiet(null);
- const item=open;open=null;
+ const item=open;open=null;hand=false;
  root.classList.remove('open');app.hidden=true;title();
- item.scrollIntoView({block:'nearest'});$('.act a',item).focus({preventScroll:true});
+ show(slides.indexOf(item),{jump:true});settle();$('.act a',item).focus({preventScroll:true});
 }
 // A project that goes to the back stops speaking and listening.
 function quiet(next){
@@ -257,11 +342,13 @@ pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
 /* What inside.js, in each page of a project, needs from this page. */
 window.PORTFOLIO={
  sounds,
- byAddress:url=>items.find(i=>i.dataset.url===url)?.id||null,
+ byAddress:url=>slides.find(s=>s.dataset.url===url)?.id||null,
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';if(location.hash==='#'+id)go();else location.hash=id},
 };
-place();
+wide=box.clientWidth;settle();
 go();
+ready=true;mark(now);
+setTimeout(()=>{begun=true},200);
 }
 </script>
 </body>

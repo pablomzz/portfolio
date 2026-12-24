@@ -330,18 +330,21 @@ const STORIES = [
     is(kept === "stays" && size > 300, { told, kept, size });
     await context.close();
   }],
-  ["portfolio", "a phone loads no picture that it does not show, and a link of a project opens a new tab", async (browser, origin, is) => {
+  ["portfolio", "a phone loads the picture of its slide and of the edge beside it, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
     await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
     await page.goto(`${origin}/index.html`);
     await page.waitForTimeout(500);
     const early = [...pictures];
+    pictures.length = 0;
+    await page.goto("about:blank");
     await page.goto(`${origin}/index.html#survival-kit`);
     const frame = await (await page.waitForSelector('#frames iframe[src^="projects/survival-kit/"]')).contentFrame();
     await frame.waitForSelector("#libG button", { state: "attached" });
+    const under = [...pictures];
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
-    is(!early.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, tab: Boolean(tab), url: page.url() });
+    is(early.join() === "reinvention-kit.es.jpg,job-funnel.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
     await context.close();
   }],
 ];

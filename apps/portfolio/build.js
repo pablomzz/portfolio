@@ -13,6 +13,7 @@ const drawings = require("./studio/drawings.js");
 const repo = path.join(__dirname, "..", "..");
 const TEXTS = ["id", "name", "url", "folder", "line", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "line", "about", "for", "start", "note"];
+const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const picture = (id, lang = "en") => `pictures/${id}.${lang}.jpg`;
@@ -22,6 +23,9 @@ const readList = () => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "pr
 const JOB_FILES = ["jobs-core.json", "jobs-detail.json", "companies.json"];
 const JOB_READERS = [["job-funnel", "index.html", "../jobs-data/"]];
 
+// The part is about 0.6 as high as it is wide, the shape of the window on a phone.
+const phoneFits = ({ left, top, width }) => [left, top, width].every(Number.isInteger) && left >= 0 && top >= 0 && width >= 400 && left + width <= WIDE && top + width * 0.6 <= HIGH;
+
 function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
@@ -29,6 +33,7 @@ function problems(projects) {
     ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data"].includes(p.id) ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
+    ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
     ...(drawings.D[p.drawing] ? [] : [`${p.name} needs a drawing from studio/drawings.js`]),
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
     ...(p.folder && (source(p, "build.js") || source(p, "site")) ? [] : [`${p.name} needs a folder with a build.js or a site/`]),
@@ -44,15 +49,22 @@ const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.exi
 // The page starts with the English text. page.html puts the Spanish one in its place for a person who reads Spanish.
 const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 
-function item(p, i) {
-  return `  <article class="item" id="${p.id}" style="--own:${p.colour}" data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}>
-   <h2><button type="button" aria-expanded="false" aria-controls="${p.id}-more"><i class="n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</i><b ${es(p, "name")}>${esc(p.name)}</b><span ${es(p, "line")}>${esc(p.line)}</span><i class="d" aria-hidden="true" style='--d:${drawings.url(p.drawing).replace(/'/g, "%27")}'></i></button></h2>
-   <div class="more" id="${p.id}-more" hidden>
-    <div class="act"><a href="#${p.id}" data-es="Abrir ${esc(p.es.name)}">Open ${esc(p.name)}</a></div>
-    <p ${es(p, "about")}>${esc(p.about)}</p>
-    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl>
-   </div>
-  </article>`;
+const mark = (p) => `--own:${p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
+const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span ${es(p, "name")}>${esc(p.name)}</span></button></li>`;
+
+// The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
+const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
+
+function slide(p) {
+  return `  <div class="slide light" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}>
+   <i class="d" aria-hidden="true"></i>
+   <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
+   <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
+   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button></div>
+   <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
+   <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
+    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
+  </div>`;
 }
 
 function page(projects) {
@@ -60,9 +72,9 @@ function page(projects) {
   if (bad.length) throw new Error(bad.join("; "));
   const parts = {
     shapes: studio.shapes(),
-    items: projects.map(item).join("\n"),
-    first: projects[0].id,
-    colour: projects[0].colour,
+    names: projects.map(name).join("\n"),
+    slides: projects.map(slide).join("\n"),
+    total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
   };

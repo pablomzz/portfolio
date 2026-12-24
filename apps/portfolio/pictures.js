@@ -52,6 +52,7 @@ async function main(only) {
         const page = await browser.newPage({ viewport: { width, height: width * 0.625 }, deviceScaleFactor: 1440 / width, colorScheme: "light", reducedMotion: "reduce", locale: lang === "es" ? "es-AR" : "en-US" });
         if (claude) await page.addInitScript(claude, lang);
         await page.goto(`http://127.0.0.1:${server.address().port}/${id}/${lang === own ? "" : lang + "/"}index.html`, { waitUntil: "networkidle" });
+        await page.addStyleTag({ content: "nav.projects{display:none!important}" });   // the portfolio hides this row of links: see inside.js
         if (ready) await ready(page);
         await page.waitForTimeout(1500);
         await page.screenshot({ path: path.join(__dirname, "pictures", `${id}.${lang}.jpg`), type: "jpeg", quality: 82 });
