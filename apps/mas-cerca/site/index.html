@@ -6,7 +6,7 @@
 <title>Vaivén: 36 preguntas</title>
 <meta name="claude:search" content="Una guía interactiva en español para recorrer de a dos las 36 preguntas del estudio de Arthur Aron (1997), una por pantalla, en tres capítulos de intimidad creciente. Pantalla completa con un fondo de colores suaves que fluye y cambia con cada serie, preguntas que aparecen palabra por palabra y un índice para saltar. Termina con un círculo que respira durante cuatro minutos de mirarse a los ojos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: intimate, unhurried, editorial; one thought on screen at a time.
    IDEA: a slow conversation that changes the light in the room as it deepens.
@@ -70,7 +70,7 @@ h1:focus{outline:none}
 .names{display:flex;gap:20px;flex-wrap:wrap;margin:30px 0 0}
 .names label{flex:1 1 220px;font-size:13px;color:var(--soft)}
 .names input{display:block;width:100%;margin-top:4px;background:none;border:0;border-bottom:1.5px solid var(--line);color:var(--ink);font:400 30px/1.3 "Instrument Serif",Georgia,serif;padding:6px 0;min-height:48px;transition:border-color .3s}
-.names input:focus{outline:none;border-color:var(--ink)}
+.names input:focus{border-color:var(--ink)}
 .names input::placeholder{color:color-mix(in srgb,var(--ink) 30%,transparent)}
 footer{display:flex;align-items:center;gap:12px}
 .round{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s;flex:none}
@@ -190,17 +190,24 @@ SETS.forEach((s,si)=>{STEPS.push({k:"set",si});s.qs.forEach((t,j)=>STEPS.push({k
 STEPS.push({k:"end"});
 const LAST=STEPS.length-1,qStep=n=>STEPS.findIndex(s=>s.n===n);
 const KEY="mas-cerca-36";
-let st={p:0,a:"",b:""};
-try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(st,o);
-  if(o.p==null&&o.i)st.p=o.i>36?LAST:qStep(o.i)}catch(e){}   // convierte el formato anterior
-st.p=Math.max(0,Math.min(LAST,st.p|0));if(!(st.r>0&&st.r<=LAST&&!st.p))delete st.r;
+let st,tm={left:240,run:false,id:null},busy=false,done=false;
+// st.t: the seconds that are left of the four minutes, when some of them went by. 0 is the close. Each screen before question 36 drops them, so a new start has four whole minutes.
+function restore(){
+  st={p:0,a:"",b:""};
+  try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(st,o);
+    if(o.p==null&&o.i)st.p=o.i>36?LAST:qStep(o.i)}catch(e){}   // convierte el formato anterior
+  st.p=Math.max(0,Math.min(LAST,st.p|0));if(!(st.r>0&&st.r<=LAST&&!st.p))delete st.r;
+  tm.left=st.t>0&&st.t<240?Math.round(st.t):240;done=st.t===0&&st.p===LAST;
+}
+restore();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nm=k=>esc((st[k]||"").trim()||(k==="a"?"Persona A":"Persona B"));
 const $=id=>document.getElementById(id);
 const stage=$("stage"),root=document.documentElement;
 const words=(t,base=0)=>esc(t).split(" ").map((w,i)=>`<span class="w" style="--d:${base+i*32}ms">${w}</span>`).join(" ");
-let tm={left:240,run:false,id:null},busy=false,done=false;
+
+const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;   // then the circle does not move, and the words do not name it
 
 function view(){
   const s=STEPS[st.p];
@@ -230,7 +237,7 @@ function view(){
     <div class="breath fade paused" id="breath" style="--d:400ms"><div class="orb"></div>
       <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle id="ring" cx="100" cy="100" r="96" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg>
       <div class="tt" id="tt" role="timer">4:00</div></div>
-    <p class="done" id="msg">Dejen que el círculo marque la respiración.</p></div>`;
+    <p class="done" id="msg">${still()?"Respiren sin apuro.":"Dejen que el círculo marque la respiración."} Al final suena una campana suave, así que suban un poco el volumen.</p></div>`;
 }
 // st.r: the place to go back to, after a visit to the start.
 const goOn=()=>{const s=STEPS[st.r];return s.k==="q"?`Seguir en la ${s.n}`:s.k==="set"?`Seguir en la ${SETS[s.si].name}`:"Seguir en el final"};
@@ -245,21 +252,21 @@ function chrome(){
   $("nextl").textContent=s.k==="intro"?(st.r?goOn():"Empezar"):s.k==="set"?"Comenzar":s.k==="end"?(done?"Volver al inicio":tm.run?"Pausa":tm.left<240?"Seguir":"Empezar"):s.n===36?"Último paso":"Siguiente";
 }
 function render(){
-  stopTimer();if(tm.left<=0)tm.left=240;
+  stopTimer();if(tm.left<=0)tm.left=240;delete tm.at;
   stage.innerHTML=view();chrome();
   const na=$("na"),nb=$("nb");
   if(na){const sv=()=>{st.a=na.value;st.b=nb.value;save()};na.oninput=sv;nb.oninput=sv;
     na.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();nb.focus()}};nb.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("next").focus();fwd()}}}
   if($("again"))$("again").onclick=()=>{delete st.r;save();go(1)};
   if($("pickq"))$("pickq").onclick=()=>openIdx();
-  if($("more4"))$("more4").onclick=()=>{done=false;render();toggleTimer();$("next").focus()};
+  if($("more4"))$("more4").onclick=()=>{done=false;delete st.t;save();render();toggleTimer();$("next").focus()};
   if(STEPS[st.p].k==="end"&&!done)drawTimer();
 }
 // focus: the title of the new screen takes it, when the control that a person used is gone. In every case the new text is said once.
 function go(p,back,focus){
   p=Math.max(0,Math.min(LAST,p));if(p===st.p||busy)return;
   busy=true;stage.classList.add("out");stage.classList.toggle("back",!!back);
-  setTimeout(()=>{st.p=p;done=false;if(p)delete st.r;save();const lost=focus||stage.contains(document.activeElement)||document.activeElement===document.body||$("prev").contains(document.activeElement)&&p===0;render();stage.className="stage"+(back?" in-back":"");busy=false;document.querySelector("main").scrollTo(0,0);
+  setTimeout(()=>{st.p=p;done=false;if(p)delete st.r;if(st.t===0||p&&p<LAST-1){delete st.t;tm.left=240}save();const lost=focus||stage.contains(document.activeElement)||document.activeElement===document.body||$("prev").contains(document.activeElement)&&p===0;render();stage.className="stage"+(back?" in-back":"");busy=false;document.querySelector("main").scrollTo(0,0);
     if(lost)stage.querySelector("h1").focus({preventScroll:true});else say([...stage.querySelectorAll("h1,.turn")].map(e=>e.textContent).join(" "))},320);
 }
 const say=t=>{$("say").textContent=t};
@@ -269,19 +276,42 @@ function drawTimer(){
   $("tt").textContent=`${Math.floor(tm.left/60)}:${String(tm.left%60).padStart(2,"0")}`;
 }
 function toggleTimer(){
+  tm.at=Date.now();
   if(tm.run){stopTimer();chrome();return}
   if(tm.left<=0)tm.left=240;
-  tm.run=true;$("breath").classList.remove("paused");$("msg").textContent="Respiren con el círculo. No hace falta decir nada.";say("Empiezan los cuatro minutos.");chrome();
+  ready();tm.run=true;$("breath").classList.remove("paused");$("msg").textContent=`${still()?"Respiren sin apuro.":"Respiren con el círculo."} No hace falta decir nada.`;say("Empiezan los cuatro minutos.");chrome();stayOn();
   const endAt=Date.now()+tm.left*1000;
   tm.id=setInterval(()=>{
-    tm.left=Math.max(0,Math.round((endAt-Date.now())/1000));drawTimer();
-    if(tm.left===0){stopTimer();finish()}
+    if(away())return wait();
+    const left=Math.max(0,Math.round((endAt-Date.now())/1000));
+    if(left===tm.left)return;
+    tm.left=st.t=left;save();drawTimer();
+    if(tm.left===0){stopTimer();ring();finish()}
   },250);
 }
-function finish(){done=true;stage.classList.add("out");setTimeout(()=>{render();stage.className="stage";document.querySelector("main").scrollTo(0,0);stage.querySelector("h1").focus({preventScroll:true})},320)}
-function stopTimer(){clearInterval(tm.id);tm.run=false;$("breath")?.classList.add("paused")}
+function finish(){done=busy=true;stage.classList.add("out");setTimeout(()=>{busy=false;render();stage.className="stage";document.querySelector("main").scrollTo(0,0);stage.querySelector("h1").focus({preventScroll:true})},320)}
+// The end has a soft bell, because the pair looks at each other. A phone lets a page sound only after a press: toggleTimer makes it ready.
+let bell=null;
+function ready(){try{bell||=new AudioContext();bell.resume()}catch(e){}}
+function ring(){
+  try{const t=bell.currentTime;for(const [f,v] of [[528,.22],[794,.09],[1320,.04]]){const o=bell.createOscillator(),g=bell.createGain();o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+4);o.connect(g).connect(bell.destination);o.start(t);o.stop(t+4)}}catch(e){}
+  try{navigator.vibrate?.([180,140,180])}catch(e){}
+}
+// The phone keeps its screen on while the clock runs. A browser can say no, and then the page says that the screen may go dark.
+let awake=null;
+function stayOn(){
+  const no=()=>{if(tm.run)$("msg").textContent+=" La pantalla puede apagarse sola: el tiempo sigue igual."};
+  try{navigator.wakeLock.request("screen").then(l=>{if(!tm.run)return l.release();awake=l;l.onrelease=()=>{if(awake===l&&!document.hidden)awake=null}},no)}catch(e){no()}
+}
+// The pair left the page: for a call, or for another project of the portfolio. The clock waits for them.
+const away=()=>!root.getClientRects().length||!innerWidth;
+function wait(){toggleTimer();const t="El tiempo quedó en pausa porque salieron de esta pantalla.";$("msg").textContent=t;say(t)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&tm.run&&awake)wait()});   // without the lock, it can be only a dark screen
+function stopTimer(){clearInterval(tm.id);tm.run=false;awake?.release();awake=null;$("breath")?.classList.add("paused")}
 const home=()=>{if(!st.p||busy)return;if(!done)st.r=st.p;go(0,true)};
-const fwd=()=>STEPS[st.p].k==="end"?(done?home():toggleTimer()):st.p===0&&st.r?go(st.r):go(st.p+1);
+// A double press is one press: the second one would pause what the first one started.
+const fwd=()=>STEPS[st.p].k==="end"?(done?home():Math.abs(Date.now()-tm.at)<600||toggleTimer()):st.p===0&&st.r?go(st.r):go(st.p+1);
 $("next").onclick=fwd;
 $("prev").onclick=()=>go(st.p-1,true);
 $("home").onclick=home;
@@ -301,12 +331,12 @@ $("open").onclick=openIdx;$("close").onclick=()=>idx.close();
 $("list").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;idx.close();const p=qStep(+b.dataset.n);if(p===st.p)stage.querySelector("h1").focus();else go(p,p<st.p,true)};
 
 document.addEventListener("keydown",e=>{
-  if(e.target.tagName==="INPUT"||idx.open||tm.run)return;   // nothing moves the screen during the four minutes
+  if(e.target.tagName==="INPUT"||idx.open||tm.run||e.altKey||e.ctrlKey||e.metaKey)return;   // nothing moves the screen during the four minutes
   if(e.key==="ArrowRight"&&STEPS[st.p].k!=="end")st.p===0&&st.r?fwd():go(st.p+1);
   if(e.key==="ArrowLeft")go(st.p-1,true);
 });
-let tx=null,ty=null;
-document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+let tx=null,ty=null;   // null: two fingers, or a move on a page that a person made bigger to read it
+document.addEventListener("touchstart",e=>{tx=e.touches.length>1||window.visualViewport?.scale>1.05?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 document.addEventListener("touchend",e=>{if(tx==null||idx.open||tm.run)return;
   const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?(st.p===0&&st.r?fwd():go(st.p+1)):go(st.p-1,true)}},{passive:true});

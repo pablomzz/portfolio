@@ -1,6 +1,6 @@
 # Vaivén: 36 preguntas
 
-One question fills the screen at a time, for two people who want to know each other. It ends with four minutes of looking into each other's eyes. The page is a claude.ai artifact: https://claude.ai/artifact/PQwCrtzJ5JDzMan9ad3jnB. It is private for now, so only the owner can open it.
+One question fills the screen at a time, for two people who want to know each other. It ends with four minutes of looking into each other's eyes. The page is a claude.ai artifact: https://claude.ai/artifact/PQwCrtzJ5JDzMan9ad3jnB. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here
 
@@ -9,7 +9,9 @@ One question fills the screen at a time, for two people who want to know each ot
 | `site/index.html` | The page, in Spanish with "lenguaje inclusivo indirecto": no word says if a person is a woman or a man. |
 | `live.json` | The version and the hash of the live page when it was last read. |
 
-The portfolio has it in English too, from `apps/languages/texts/mas-cerca.en.json`. The names and the place in the questions stay in the person's own browser. A visit to the start keeps the place too (`r` in what it saves).
+The portfolio has it in English too, from `apps/languages/texts/mas-cerca.en.json`. The names and the place in the questions stay in the person's own browser. A visit to the start keeps the place too (`r` in what it saves), and a reload keeps the time that is left of the four minutes (`t`).
+
+In the four minutes the page asks the browser to keep the screen on, and a soft bell says the end. A browser or an app can refuse the first one. Then the screen can go dark, and the bell may wait until somebody turns it on. Nobody has tried it on a real phone yet.
 
 ## The name
 
