@@ -2,6 +2,23 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261225: the second test of the weekly run, and three changes
+
+- **Learned:** a quiet week ended in silence, and silence looks the same as a run that failed. The owner could not tell them apart. Each run now ends with one line, also when nothing is new.
+- **Learned:** a Library item said more than its page. The reason for IDN-08 named a low point in weeks 5 to 8, and the page of William Bridges Associates names no weeks. The weeks came from the kit's own plan. Of the 20 items read that night, 2 said more than their page.
+- **Learned:** the event source "GDG Córdoba" was the group in Córdoba, Spain. Its name had the right city, and nobody had read where the page is.
+- **Learned:** numbers that were said from memory were off. The steps were said to check 10 items a week, and the script took 12; "about 280 waiting" was 287. The work list prints the count, so read it before you say one.
+- **Learned:** two items that no fetch can read come back at the top of each list, because they get no check. With 12 a week they took a sixth of the list.
+- **Rule or check changed:** `refresh/links.js --fresh` starts the link check once and waits for it, and `refresh/weekly.md` says when. `refresh/kit/worklist.js` lists 30 items, and `refresh/kit/check-batch.js` refuses a run of more than 50 writes. `refresh/kit.md` asks where an event source is. The one-line report is in the steps of the scheduled run, which live outside this repository. The plan is `docs/plan/261225-weekly-run-three-changes.md`. The Library item is in `docs/plan/261225-idn-08-source.md`.
+- **Open:** the Library item ENB-14 also says more than its page; closed: the owner has not asked for a repair, and the next check of the item will name it again. The dark contrast check of the survival guide failed once on main, with 4.06 of 4.5 for one label, and passed on its re-run; closed: the cause is not known, and the next red run is its record.
+
+## 261224: a test of the weekly run, before its first Monday
+
+- **Learned:** the run found only a hand run of the link check, from before the dead links were repaired. It would have called 25 links gone that were fixed. "Never use an older result" was written in the steps, and nothing checked it.
+- **Learned:** the session of the run can read the public repository without access, but not the log of a GitHub run. The steps asked for too little access.
+- **Rule or check changed:** `node refresh/links.js --latest` refuses a run of more than eight days, and a run before a change to a project or to the link check. Its self-test has the cases. The plan is `docs/plan/261224-old-link-runs.md`.
+- **Open:** a commit to a project after the Sunday run costs the Monday report its links; closed: the Monday run now starts a new link check once, with `node refresh/links.js --fresh` (entry of 261225).
+
 ## 261224: thirty visitors, and what a page at rest does not show
 
 - **Learned:** the test had its own claude.ai, and it was kinder than the real one. It gave the frames of the projects nothing, so nobody saw that the real one gives each frame a `window.claude` that cannot be defined again. Claude was off in all ten projects, and 941 of 941 questions held.
@@ -535,9 +552,3 @@ What to do differently:
 - Learned: axe has no high contrast mode. A drawing made with a mask disappears there, and so did the colours of the map.
 - **Rule or check changed:** `apps/quality-smoke.js` has 14 more questions, and compares the board in both languages. `apps/portfolio/smoke.js` asks what the owner sees. A list under `saved` in `apps/languages/build.js` keeps the words that the code reads. The plan is `docs/plan/261224-thirty-new-perspectives.md`.
 - Open: a real phone, Safari, a real screen reader, a printer and real answers of Claude. The own pages of the projects do not have these changes.
-
-## 261224: a test of the weekly run, before its first Monday
-- Learned: the run found only a hand run of the link check, from before the dead links were repaired. It would have called 25 links gone that were fixed. "Never use an older result" was written in the steps, and nothing checked it.
-- Learned: the session of the run can read the public repository without access, but not the log of a GitHub run. The steps asked for too little access.
-- **Rule or check changed:** `node refresh/links.js --latest` refuses a run of more than eight days, and a run before a change to a project or to the link check. Its self-test has the cases. The plan is `docs/plan/261224-old-link-runs.md`.
-- Open: a commit to a project after the Sunday run costs the Monday report its links. A new run by hand brings them back.

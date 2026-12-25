@@ -7,7 +7,8 @@ const crypto = require("crypto");
 const fs = require("fs");
 const { kit, rows } = require("./data.js");
 
-const CHECKS = 12, SOURCES = 6, OLD_DAYS = 90;
+// 30 checks a week read the whole Library again in about ten weeks. A run writes them with its other writes in one call of 50.
+const CHECKS = 30, SOURCES = 6, OLD_DAYS = 90;
 
 // Greenhouse shows one board at several addresses, so its host does not count. The mark is link_id in refresh/jobs/rules.py.
 const board = (url) => url.replace(/\/\/(job-)?boards(\.eu)?\.greenhouse\.io\//, "//greenhouse/");

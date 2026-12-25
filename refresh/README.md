@@ -15,7 +15,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 
 | When, in Córdoba | Where | What |
 |---|---|---|
-| Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run. On Monday it counts only when no commit since then changed a project or the link check |
+| Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run. On Monday it counts only when no commit since then changed a project or the link check. When it does not count, the Monday run starts it once more |
 | Sundays, 20:23 | GitHub Actions, in the owner's private repository | `jobs/collect.py` collects job postings |
 | Mondays, in the morning | Duet | The four parts, one after the other, and one report |
 | Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |

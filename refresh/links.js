@@ -1,6 +1,7 @@
 // node refresh/links.js <out.json> [--few N]     opens the links of every project in apps/projects.json; --few takes N of each
 // node refresh/links.js --latest <out.json>      gets the result of the last weekly run on GitHub, from its log
 //                                                 and refuses it when it is too old, or when main changed the links since
+// node refresh/links.js --fresh <out.json>       starts that run on main now, waits for it, and gets its result as --latest does
 // node refresh/links.js --self-test
 // It lists the links that are gone, in three lists: "library" (the kit's Library, with the id of the item), "survival-kit" (the
 // good news, with the title of the item) and "page" (every other link, with the file that has it).
@@ -16,6 +17,8 @@ const { kit } = require("./kit/data.js");
 const root = path.join(__dirname, "..");
 const PAUSE = 1500, AT_ONCE = 12, SILENT = 3, AGENT = "link-check/1.0 (weekly, low volume)";
 const REPO = "pablomzz/portfolio", WORKFLOW = "weekly-links.yml", MARK = "LINKS-JSON ";
+// A run of the check takes about six minutes, and the workflow stops it after 30.
+const WAIT = 35 * 60e3, LOOK = 60e3;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const projects = () => JSON.parse(fs.readFileSync(path.join(root, "apps", "projects.json"), "utf8"));
 
@@ -142,8 +145,28 @@ function fresh(run, compare, now = Date.now()) {
   return run;
 }
 
+const gh = (where, ...more) => execFileSync("gh", ["api", ...more, `repos/${REPO}/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
+
+// The run that a start of the check made: a run by hand on main that began after the start. An older run never counts.
+function startedSince(runs, since) {
+  return runs.filter((r) => r.event === "workflow_dispatch" && r.head_branch === "main" && r.head_repository?.full_name === REPO && Date.parse(r.created_at) >= Date.parse(since)).sort((a, b) => a.created_at.localeCompare(b.created_at))[0];
+}
+
+// Starts the check on main once, waits for that run, and reads its result. It never starts a second run.
+async function startFresh(out) {
+  const since = new Date(Date.now() - 5e3).toISOString();
+  gh(`actions/workflows/${WORKFLOW}/dispatches`, "-X", "POST", "-f", "ref=main");
+  for (const end = Date.now() + WAIT; Date.now() < end;) {
+    await wait(LOOK);
+    const run = startedSince(JSON.parse(gh(`actions/workflows/${WORKFLOW}/runs?branch=main&event=workflow_dispatch&per_page=20`)).workflow_runs, since);
+    if (!run || run.status !== "completed") continue;
+    if (run.conclusion !== "success") throw new Error(`the new run ended with "${run.conclusion}"`);
+    return latest(out);
+  }
+  throw new Error(`the new run did not end within ${WAIT / 60e3} minutes`);
+}
+
 function latest(out) {
-  const gh = (where) => execFileSync("gh", ["api", `repos/${REPO}/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
   const run = newest(JSON.parse(gh(`actions/workflows/${WORKFLOW}/runs?branch=main&per_page=50`)).workflow_runs);
   fresh(run, JSON.parse(gh(`compare/${run.head_sha}...main`)));
   const job = JSON.parse(gh(`actions/runs/${run.id}/jobs`)).jobs.find((j) => j.name === "links");
@@ -174,6 +197,7 @@ async function selfTest() {
     ["a run with nothing newer on main counts, and so does one after a change to docs only", fresh(run({ head_sha: "a1" }), { status: "identical", files: [] }, NOW) && fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: "docs/plan/x.md" }, { filename: "refresh/weekly.md" }] }, NOW)],
     ["a run before a change to a project, to the link check or to the kit's Library does not count", ["apps/noche-de-los-museos/site/index.html", "refresh/links.js", "refresh/kit/data.js"].every((f) => throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: f }] }, NOW))) && throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: "docs/x.md", previous_filename: "apps/x.md" }] }, NOW))],
     ["a run of more than eight days, one with no commit, one that main does not follow, and a list too long to read do not count", throws(() => fresh(run({ head_sha: "a1", created_at: "2026-12-18T22:47:00Z" }), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run(), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "diverged", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: Array.from({ length: 300 }, (_, i) => ({ filename: `docs/${i}.md` })) }, NOW))],
+    ["a start counts only the run by hand on main that began after it", startedSince([run({ id: 1, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:00:00Z" }), run({ id: 2, event: "schedule", head_branch: "main", created_at: "2026-12-28T12:41:00Z" }), run({ id: 3, event: "workflow_dispatch", head_branch: "x", created_at: "2026-12-28T12:41:00Z" }), run({ id: 4, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:42:00Z" }), run({ id: 5, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:41:30Z" })], "2026-12-28T12:40:00Z").id === 5 && startedSince([run({ event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:00:00Z" })], "2026-12-28T12:40:00Z") === undefined],
     ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
     ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
     ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
@@ -187,11 +211,12 @@ async function selfTest() {
 async function main(argv) {
   if (argv[0] === "--self-test") return await selfTest();
   const out = argv.find((a) => a.endsWith(".json")), few = argv.includes("--few") ? Number(argv[argv.indexOf("--few") + 1]) : Infinity;
-  if (!out || Number.isNaN(few)) { console.error("usage: node refresh/links.js [--latest] <out.json> [--few N]"); return 2; }
+  if (!out || Number.isNaN(few)) { console.error("usage: node refresh/links.js [--latest | --fresh] <out.json> [--few N]"); return 2; }
   if (argv.includes("--latest")) latest(out);
+  else if (argv.includes("--fresh")) await startFresh(out);
   else await collect(out, few);
   return 0;
 }
 
-module.exports = { fromLog, fresh, linksIn };
+module.exports = { fromLog, fresh, linksIn, startedSince };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => { console.error("links: " + err.message); process.exitCode = 1; });

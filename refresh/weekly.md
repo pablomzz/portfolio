@@ -10,7 +10,7 @@ It says only what is new since the week before. A difference that the owner know
 
 ## Steps
 
-1. Make a work folder with a folder `live/` in it. Get the links: `node refresh/links.js --latest <work>/links.json`. It stops when the last run failed, never ran, is older than eight days, or ran before main changed a project or the link check. Then go on without the file: the report says that nobody checked the links. Never use an older result.
+1. Make a work folder with a folder `live/` in it. Get the links: `node refresh/links.js --latest <work>/links.json`. It stops when the last run failed, never ran, is older than eight days, or ran before main changed a project or the link check. Then start a new run once: `node refresh/links.js --fresh <work>/links.json`. It waits for that run for at most 35 minutes, so run it in the background. When it stops too, go on without the file: the report says that nobody checked the links. Never use an older result.
 2. `node refresh/weekly.js list` prints the projects and their own pages. Call list_files for each one, and for the Live portfolio. Save each answer as `<work>/live/<id>.txt`, and the last one as `live/portfolio.txt`. The first line is `version <version>`. Then one line for each file: the first 8 letters of its sha256, a space, and its path. Files in `lib/` and `fonts/` can stay out.
    - For a project's own page, the version alone is enough while it is the one in its `live.json`.
    - The Job Funnel gets new job files each week, so it needs its whole list.
