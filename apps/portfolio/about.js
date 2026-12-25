@@ -63,7 +63,7 @@ function view(projects) {
    ${both("p", about.line, ' class="say"')}
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>
-  <section class="shows"><h2 data-es="Quién soy">Who I am</h2>${about.intro.map((x) => both("p", x)).join("")}</section>
+  <section class="shows"><h2 data-es="Quién soy">Who I am</h2><div>${about.intro.map((x) => both("p", x)).join("")}</div></section>
   <section class="ways four"><h2 data-es="Cómo trabajo, de a pasos chicos">How I work, in small steps</h2><div>
 ${blocks(about.steps)}
   </div></section>
