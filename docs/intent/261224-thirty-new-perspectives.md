@@ -4,7 +4,7 @@ Author: Pablo Mazzeo
 Date: 261224
 
 ## Problem
-A session used the published portfolio as thirty other visitors than the first test. It used whole flows: a CV, a full game, a bill for twelve people, a walk, a recording. Two problems are serious, and both are in the Job Funnel. In Spanish, the board shows roles that are out of reach as if a person could apply. For the owner of the page, each role has the score 0, and there is no way to set up a search. Smaller problems make a text wrong, hide a word, or hide a colour that has a meaning.
+A session used the published portfolio as thirty other visitors than the first test. It used whole flows: a CV, a full game, a bill for twelve people, a walk, a recording. Two problems are serious, and both are in the Job Funnel. In Spanish, the board shows roles that are out of reach as if a person could apply, and most areas of work find too few roles or none. For the owner of the page, each role has the score 0, and there is no way to set up a search. Smaller problems make a text wrong, hide a word, or hide a colour that has a meaning.
 
 ## Outcome
 The Job Funnel gives the same roles in both languages, and the owner uses it like any other person. A visitor who reads English knows which cards of the guide are in Spanish before opening one. A table with children gets no game about crime or war, and Claude knows that children play.

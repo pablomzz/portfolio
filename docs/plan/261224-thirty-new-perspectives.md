@@ -5,7 +5,7 @@
 
 ## Spec
 Written here, because each change is small:
-1. The Spanish board of the Job Funnel hides the same roles as the English one, and counts the same number.
+1. The Spanish board of the Job Funnel hides the same roles as the English one, and counts the same number. Each area of work, skill and score is the same too, and a score does not fall by itself. A CV that an older page saved with Spanish names gets the right ones back.
 2. In the portfolio, the owner sets up a search like any other person. No role has a score that nobody gave.
 3. Without Claude, a CV that is read with simple rules keeps its place and its headline, and a range of years is never the phone number. The CV page has no English word left in Spanish.
 4. A role that is not ranked has no number in the list of the interview coach.
@@ -25,7 +25,7 @@ Prompt: the message of the owner on 24 December, named in the intent
 
 ## Files to change, in order
 1. `apps/quality-smoke.js`, `apps/portfolio/smoke.js`, `apps/job-funnel/cases.json`, `apps/roleplay-academy/cases.json`: the tests, red first.
-2. `apps/job-funnel/site/index.html`, `apps/languages/build.js`, `apps/portfolio/build.js`: the two serious repairs.
+2. `apps/job-funnel/site/index.html`, `apps/job-funnel/site/grow.js`, `apps/job-funnel/site/compass.js`, `apps/languages/build.js`, `apps/languages/words.js`, `apps/languages/late.js`, `apps/portfolio/build.js`: the two serious repairs.
 3. `apps/job-funnel/site/cv.js`, `apps/job-funnel/site/coach.js`: the CV and the coach.
 4. `apps/roleplay-academy/site/index.html`: the children.
 5. `apps/survival-kit/source/app.js`, `apps/survival-kit/source/home.js`, `apps/survival-kit/source/styles.css`, `apps/projects.json`: the guide.
