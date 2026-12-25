@@ -1,0 +1,35 @@
+# Intent: a visitor can read how each project was built, before opening it
+
+Author: Pablo Mazzeo
+Date: 261225
+
+## Problem
+Recruiters and hiring managers open the portfolio, and some of them the repository. A slide says what a project does and who it is for. It does not say why the project exists, which choices shaped it, what it is made of, or how the work went. Those answers are spread over the records of this repository, and few visitors go that far.
+
+## Outcome
+From the slide of each project, a visitor reads how it was built in about two minutes: the intent, the choice behind it, the technology, and what happened in each of the six stages of Anthropic's AI-native SDLC. Each stage links to its proof. From there the project opens with one press.
+
+## Who and what it touches
+- Users: recruiters, hiring managers, and people who learn from the repository.
+- Cards and screens: the front page of the portfolio gets one link on each slide and one new view. The ten projects do not change.
+- Data or packs: one new file for each project, `apps/portfolio/stories/<id>.json`.
+- Build, scripts or release steps: `apps/portfolio/build.js` reads the stories, and stops when one has a hole.
+
+## Constraints
+- Only what the records show. A stage with no record says so.
+- No text says or suggests that Anthropic made, reviewed or endorses this work.
+- Both languages. English is plain, and Spanish has "vos" and names no gender.
+- The way to open a project stays one press. The old addresses stay as they are.
+
+## Open questions
+- The first request of most projects is older than this repository. The stories say so. The owner can add it in their own words.
+
+## Done when
+- [ ] Each of the ten slides leads to its story, on a phone and on a computer, in both languages.
+- [ ] The build stops when a story, a stage, a translation or a linked file is missing.
+- [ ] A session looked at each story in a browser, in light and in dark.
+
+## Status
+Accepted 261225 by owner
+
+The owner asked for it in the project chat on 25 December 2026: recruiters and hiring managers "would be interested in knowing the how of each of the projects, how it was built, what was the intent, etc., and the thought process and the technology behind", with "how each stage or step of the AI native SDLC from Anthropic was used in each of the projects". The owner added "Or as part of the overview of each project in the carousel perhaps". That accepts the work on a branch. It does not accept a merge or a publish.
