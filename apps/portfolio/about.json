@@ -1,5 +1,9 @@
 {
  "name": "Pablo Mazzeo",
+ "role": {
+  "en": "Agile coach at Accenture",
+  "es": "Agile coach en Accenture"
+ },
  "label": {
   "en": "AI transformation and enablement",
   "es": "Transformación y adopción de IA"
