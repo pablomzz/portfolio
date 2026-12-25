@@ -63,7 +63,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .me h3{margin:0 0 6px}
 .first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
 .first li+li{border-top:1px solid var(--line)}
-.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 0;color:var(--ink);text-decoration:none;font:400 18px/1.2 var(--serif)}
+.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
 .first a::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
 .first a::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
 .first a:hover span{text-decoration:underline;text-underline-offset:4px}
@@ -125,8 +125,9 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
  .go span{display:block;min-width:52px;text-align:center}.go span:empty{display:none}
 }
-@media(min-width:900px) and (max-width:1139px){.me .facts,.me .first{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me .first a{min-height:0}.me .first a::before{width:20px;margin-top:5px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
-@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .first a{min-height:0}.slide h2{font-size:56px;padding-right:190px}}
+@media(min-width:900px) and (max-width:1139px){.me .facts,.me .first{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}.me .first a{min-height:0;padding:12px 16px}.me .first a::before{width:20px;margin-top:5px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
+@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .first a{min-height:0;padding:12px 16px}.me .first a::before,.me .words{display:none}.act{margin:14px 0 18px}.slide h2{font-size:56px;padding-right:190px}}
+@media(min-width:900px){.slide.me{overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}}
@@ -335,7 +336,7 @@ new ResizeObserver(()=>{if(box.clientWidth>99&&!away())show(now,{jump:true})}).o
 addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
-names.forEach((b,i)=>b.onclick=()=>{show(i);if(box.getBoundingClientRect().top<0)scrollTo({top:0,behavior:still.matches?'instant':'smooth'})});
+names.forEach((b,i)=>b.onclick=()=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})});
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
 document.addEventListener('keydown',e=>{
