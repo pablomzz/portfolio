@@ -889,7 +889,6 @@
  "Think of a workshop or a facilitation flow you designed or a…#98e1d494": "Pensá en un taller o una facilitación que diseñaste o a la que fuiste: público, entradas, salidas, cómo se ve algo bueno. Recordá el error de diseño que vuelve siempre. Hacelo antes de repetirlo al diseñar un agente.",
  "My one-page agent design is reviewed by an engineer: job, us…#945223cb": "Alguien de ingeniería revisó el diseño de mi agente en una página: tarea, quiénes lo usan, entradas, salidas, límites, permisos, y qué números se calculan o se generan. Si nadie de ingeniería puede, hacé una revisión propia con esta lista y marcala como sin revisar.",
  "Design one agent for one job: a coach that reads the Flow Sn…#706ab0f6": "Diseñá un agente para una sola tarea: un coach que lee Flow Snapshot, hace las cinco preguntas de la kata y escribe un borrador para actualizar el storyboard. Solo hace borradores. Publica una persona.",
- "No conversation this week. Expect a low point: weeks 5 to 8 …#3e8d8bb1": "Esta semana no hay conversación. Esperá un punto bajo: las semanas 5 a 8 son la zona neutral. Es normal que esto se sienta peor antes de sentirse mejor.",
  "optional: the full 2.5-hour path, worth it only if you are taking the Fundamentals exam": "opcional: la ruta completa de 2,5 horas, que solo vale la pena si vas a dar el examen Fundamentals",
  "The agent design as a one-page image. Ask people to find the weak points.": "El diseño del agente como imagen de una página. Pedile a la gente que encuentre los puntos débiles.",
  "I wrote down what each first user really did with the output…#db5bfa0c": "Escribí qué hizo de verdad cada primera persona usuaria con el resultado. Publiqué un cambio que salió de ahí.",
@@ -4312,7 +4311,6 @@
  "your change effort stalls and you cannot see which step is blocking you.": "tu cambio se frena y no ves qué paso lo bloquea.",
  "What is transition?": null,
  "William Bridges Associates": null,
- "Change is the outside event. Transition is the inner process…#263351bf": "El cambio es el hecho de afuera. La transición es el proceso de adentro, y empieza con un final. Pone nombre al bajón que podés esperar entre las semanas 5 y 8, para que se sienta normal.",
  "Fill in the Ending, Keeping and Carrying differently lists on the Change tab.": "Completá las listas de lo que termina, lo que conservás y lo que llevás de otra forma en la pestaña Cambio.",
  "the change has happened but you still feel lost inside.": "el cambio ya pasó pero por dentro seguís sin rumbo.",
  "Immunity Map Worksheet": null,
@@ -7904,5 +7902,7 @@
  "Monthly credits per user for Jira or Confluence: 25 on Stand…#1f4cdf53": "Créditos por mes y por persona en Jira o Confluence: 25 en Standard, 70 en Premium y 150 en Enterprise. Teamwork Collection recibe diez veces eso. Una llamada al chat o a un agente cuesta unos 10 créditos. La búsqueda y los resúmenes son gratis. El cobro por uso extra empezó el 3 de diciembre de 2026, a un centavo por crédito. Viene activado, así que poné un límite de gasto.",
  "Stance: Rovo is where the work gets delivered; the judgment …#0838009b": null,
  "The shelves have three levels. Essentials are the items a we…#e8c1042e": "Los estantes tienen tres niveles. Los Esenciales son los que una semana te pide usar. El resto es opcional o de referencia, para cuando lo necesites. Usá los filtros en vez de recorrer todo. Un material no está hecho cuando lo leés. Está hecho cuando terminás su tarea Aplicalo. Cada tarjeta muestra cuándo se comprobó por última vez.",
- "News about AI-native engineering, Atlassian and Rovo work, f…#35384e53": "Noticias sobre ingeniería AI-native, trabajo con Atlassian y Rovo, puestos forward deployed y las herramientas que usás. Cada una se comprueba antes de aparecer."
+ "News about AI-native engineering, Atlassian and Rovo work, f…#35384e53": "Noticias sobre ingeniería AI-native, trabajo con Atlassian y Rovo, puestos forward deployed y las herramientas que usás. Cada una se comprueba antes de aparecer.",
+ "No conversation this week. If this week feels harder, it may…#deb98038": "Esta semana no hay conversación. Si se siente más difícil, puede ser lo que Bridges llama la zona neutral: lo viejo ya se fue, y lo nuevo todavía no funciona.",
+ "Change is the outside event. Transition is the inner process…#991d3a0c": "El cambio es el hecho de afuera. La transición es el proceso de adentro, y empieza con un final. Pone nombre a la etapa del medio, la zona neutral: lo viejo ya se fue, lo nuevo todavía no funciona, y es común sentir confusión ahí."
 }

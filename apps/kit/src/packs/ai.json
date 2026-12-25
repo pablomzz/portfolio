@@ -449,7 +449,7 @@
         "My one-page agent design is reviewed by an engineer: job, users, inputs, outputs, guardrails, permissions, and which numbers are calculated or generated. If no engineer is available, write a self-review against this list and mark it as not reviewed."
       ],
       "build": "Design one agent for one job: a coach that reads the Flow Snapshot, asks the five kata questions and drafts a storyboard update. It only drafts. A person publishes.",
-      "field": "No conversation this week. Expect a low point: weeks 5 to 8 are the neutral zone. It is normal for this to feel worse before it feels better.",
+      "field": "No conversation this week. If this week feels harder, it may be what Bridges calls the neutral zone: the old way is gone, and the new one does not work yet.",
       "learn": [
         [
           "AGT-01"

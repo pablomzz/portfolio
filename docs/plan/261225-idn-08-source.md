@@ -14,9 +14,10 @@ Skills: plain-english@0a3cb8a
 Prompt: "Fix the Library item"
 
 ## Files to change, in order
-1. `apps/kit/src/data/10-library.js`: the reason for IDN-08.
-2. `apps/kit/src/packs/ai.json`: the week 5 field note.
-3. `apps/languages/texts/reinvention-kit.es.json`: the two Spanish texts, through `node apps/languages/build.js --missing` and `--add`.
+1. `docs/intent/261225-idn-08-source.md`: the owner's ask.
+2. `apps/kit/src/data/10-library.js`: the reason for IDN-08.
+3. `apps/kit/src/packs/ai.json`: the week 5 field note.
+4. `apps/languages/texts/reinvention-kit.es.json`: the two Spanish texts, through `node apps/languages/build.js --missing` and `--add`.
 
 ## Risk and the test that covers it
 - Risk: the new text breaks a copy rule. Test: `node tools/check-copy.js`.
