@@ -5,7 +5,7 @@
 
 ## Spec
 Written here, because the change is the front page and one view of it:
-1. The carousel starts with a slide about Pablo: what Pablo does, the name, what drives the work, a button to the page about Pablo, a button to write, and four places to start. Four facts and the tools come after them, as support.
+1. The carousel starts with a slide about Pablo: the role, the name, what Pablo does, what drives the work, a button to the page about Pablo, a button to write, and four places to start. Four facts and the tools come after them, as support.
 2. `#about` opens the page about Pablo. It has who Pablo is, the way of working in four small steps, the work in companies, and the path with its years. Then it shows where each skill is in a project, three numbers that anyone can check in this repository, certificates, talks, studies, tools, and who does what here. A button prints it or saves it as a PDF.
 3. The names are in two groups. "AI at work" has the AugenLoop Toolkit, the Reinvention Kit and the AI-Native SDLC, and "More, in everyday apps" has the other seven. Each name says first what the project shows, and under it how it is called.
 4. Each slide has a label: what its project is an example of.

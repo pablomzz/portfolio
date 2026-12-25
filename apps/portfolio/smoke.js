@@ -596,7 +596,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
       groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
     };
   });
-  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
   check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });

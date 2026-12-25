@@ -22,7 +22,7 @@ function problems(projects, a = about) {
     }
   };
   for (const lang of ["en", "es"]) {
-    for (const k of ["label", "line", "words", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["role", "label", "line", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
@@ -36,7 +36,7 @@ const write = (cls) => `<a class="${cls}" href="${LINKEDIN}" target="_blank" rel
 
 function slide() {
   return `  <div class="slide light me" id="about" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="about-name" style="--own:${COLOUR}" data-colour="${COLOUR}">
-   ${both("p", about.label, ' class="label"')}
+   ${both("p", about.role, ' class="label"')}
    <h2 id="about-name">${esc(about.name)}</h2>
    ${both("p", about.line, ' class="say"')}
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
@@ -59,7 +59,7 @@ function view(projects) {
   return ` <article data-of="about" aria-labelledby="about-how" style="--own:${COLOUR}" hidden>
   <header class="light">
    <p class="top"><a class="back" href="#projects" data-es="Inicio">Home</a><button type="button" class="tongue" lang="es">Español</button></p>
-   <h1 id="about-how" tabindex="-1">${both("span", about.label)}<span class="vh">: </span><b>${esc(about.name)}</b></h1>
+   <h1 id="about-how" tabindex="-1">${both("span", about.role)}<span class="vh">: </span><b>${esc(about.name)}</b></h1>
    ${both("p", about.line, ' class="say"')}
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>
