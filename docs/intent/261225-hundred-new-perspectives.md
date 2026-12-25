@@ -25,11 +25,11 @@ A sum is right or is refused. Each page says what it does not know. In an emerge
 - none
 
 ## Done when
-- [ ] Each repair has a test that was red before it.
-- [ ] The two new safety texts name their source in the guide.
-- [ ] The published portfolio has the changes, and a session read it back.
+- [x] Each repair has a test that was red before it.
+- [x] The two new safety texts name their source in the guide.
+- [x] The published portfolio has the changes, and a session read it back.
 
 ## Status
 Accepted 261225 by owner
 
-The owner asked for it in a chat on 25 December 2026: "I need a full test from 100 new expert perspectives using browser", then "make the improvements" and "Report what was done". That accepts the work on a branch. It does not accept a merge, and the publish waits for a yes of its own.
+The owner asked for it in a chat on 25 December 2026: "I need a full test from 100 new expert perspectives using browser", then "make the improvements" and "Report what was done". That accepts the work on a branch. It does not accept a merge. The owner chose "Publish everything" on 25 December 2026, after a note that no medical person has read the new emergency steps. The 29 changed files went out the same day, and the sha256 of each one was read back and is the one of this branch.
