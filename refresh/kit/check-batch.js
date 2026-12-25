@@ -8,7 +8,9 @@ const os = require("os");
 const path = require("path");
 const { kit, rows, sameUrl, sameText, GOALS } = require("./data.js");
 
-const LIMITS = { news: 5, resources: 3, roles: 3, checks: 12, sources: 6 };
+const LIMITS = { news: 5, resources: 3, roles: 3, checks: 30, sources: 6 };
+// The page takes all the writes of one run in one call, so that a run is written whole or not at all. One call takes 50.
+const ONE_CALL = 50;
 const NEWS_DAYS = 14;
 // The kit's rules for words (CONTRIBUTING.md): no job-search framing, and no sponsor or pilot team, because a coach has neither.
 const WORDS = /\b(offer(s|ed|ing)?|sponsor\w*|pilot\w*|job search\w*|we)\b|\b\w+(n't|'re|'ll|'ve)\b/i;
@@ -28,6 +30,8 @@ function problems(batch, now, today, { tracks, formats, skills, library }) {
   for (const [list, all] of Object.entries({ news: now.news, resources: [...now.resources, ...library.map((r) => ({ id_: r.id, u: r.url, t: r.title }))], roles: now.roles })) {
     for (const r of all) { taken.urls.set(list + sameUrl(r.url || r.u), r.id_); taken.titles.set(list + name(r), r.id_); }
   }
+  const total = Object.values(batch).reduce((n, items) => n + Object.keys(items || {}).length, 0);
+  if (total > ONE_CALL) say("*", "*", `${total} writes, and one call takes ${ONE_CALL}: check fewer Library items`);
   const ahead = (d, n) => (Date.parse(d) - Date.parse(today)) / 864e5 > n;
   for (const [list, items] of Object.entries(batch)) {
     if (!(list in LIMITS)) { say(list, "*", "this refresh does not write there"); continue; }
@@ -126,6 +130,9 @@ function selfTest() {
     ["the same title at another company passes", { roles: { "other-coach": role("Other") } }, null], ["the same role again fails", { roles: { "northwind-coach-2": role("Northwind") } }, /already has it as northwind-coach/],
     ["a check needs a real item", { checks: { "ZZZ-99": { ck: today, ok: true } } }, /no such Library item/],
     ["a check of a real item passes", { checks: { "FND-01": { ck: today, ok: false, note: "The page moved." } } }, null],
+    ["thirty checks pass", { checks: Object.fromEntries(known.library.slice(0, 30).map((r) => [r.id, { ck: today, ok: true }])) }, null],
+    ["thirty-one checks fail", { checks: Object.fromEntries(known.library.slice(0, 31).map((r) => [r.id, { ck: today, ok: true }])) }, /more than 30 in one run/],
+    ["more than 50 writes in one run fail", { checks: Object.fromEntries(known.library.slice(0, 30).map((r) => [r.id, { ck: today, ok: true }])), sources: Object.fromEntries(Array.from({ length: 21 }, (_, i) => ["s" + i, { checked: today }])) }, /one call takes 50/],
   ];
   const bad = cases.filter(([name, batch, want]) => {
     const found = problems(batch, now, today, known);
