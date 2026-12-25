@@ -1,5 +1,6 @@
 // node apps/portfolio/smoke.js [folder for screenshots]
 // Builds the live portfolio with made-up jobs and uses it in Chromium at three widths, in light and dark mode:
+//   - the first slide says who Pablo is, and #about has the page about Pablo, in two languages;
 //   - the carousel: each project has its slide, with its text, its picture and its button, and its name goes straight to it;
 //   - a finger, the arrow keys, the two arrows and the edge of the next slide each move one step;
 //   - each project opens on the same page, with the bar above it; the Back button and the bar go to another one;
@@ -18,6 +19,7 @@ const { serve } = require("../one-page/test-page.js");
 const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build, page: portfolio, readList, needs } = require("./build.js");
 const stories = require("./stories.js");
+const { about, problems: aboutProblems, LINKEDIN } = require("./about.js");
 const { entry: studio } = require("./studio/build.js");
 
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -179,7 +181,12 @@ async function moves(browser, url, projects) {
     await page.waitForTimeout(400);   // the browser brings the slide into its place by itself
   };
   const goes = async (name, id, act) => { await act(); const ok = await stands(page, id).then(() => true, () => false); check(`${name}: ${id}`, ok, ok || await page.evaluate(read)); };
-  await stands(page, ids[0]);
+  const first = () => page.waitForFunction(() => !document.querySelector("#about").inert && document.querySelectorAll(".slide:not([inert])").length === 1 && document.querySelector("#slides").scrollLeft < 2).then(() => true, () => false);
+  check("the page starts with the slide about Pablo", await first() && (await page.textContent("#count")) === "" && (await page.getAttribute("#prev", "aria-disabled")) === "true");
+  await goes("a swipe from the slide about Pablo", ids[0], () => swipe(-230));
+  await swipe(230);
+  check("a swipe back to the slide about Pablo", await first(), await page.evaluate(() => [...document.querySelectorAll(".slide:not([inert])")].map((x) => x.id)));
+  await goes("the arrow from the slide about Pablo", ids[0], () => page.click("#next"));
   await goes("a swipe shows the next one", ids[1], () => swipe(-230));
   await goes("a strong swipe moves one step only", ids[2], () => swipe(-300));
   await goes("a swipe back", ids[1], () => swipe(230));
@@ -391,8 +398,8 @@ async function useProjects(browser, origin) {
   const uses = await es.evaluate(() => [...document.querySelectorAll(".slide")].filter((x) => [...x.querySelectorAll(".act *")].some((e) => e.textContent === "Usa Claude")).map((x) => x.id).join());
   check("a slide says before it opens that its project uses Claude", uses === "reinvention-kit,job-funnel,roleplay-academy,coreuta", uses);
   const who = await es.evaluate(() => [document.querySelector(".here").textContent, [...document.querySelectorAll("footer a")].map((a) => a.href).join(" ")].join(" "));
-  check("the front page says what Pablo works on, and links the code", /productividad/.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
-  check("Spanish: the front page", (await words()) === "es-AR|Elegí un proyecto|Guía de Preparación|0", await words());
+  check("the front page says what Pablo works on, and links the code", /adopción de IA/i.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
+  check("Spanish: the front page", (await words()) === "es-AR|Pablo Mazzeo|Guía de Preparación|0", await words());
   await choose(es, "roleplay-academy");
   check("Spanish: the names for a reader", (await es.evaluate(() => [document.querySelector("#next").ariaLabel, document.querySelector("#slides").ariaRoleDescription, document.querySelector("#bar").ariaLabel].join("|"))) === "Proyecto siguiente|carrusel|Proyectos");
   await es.click("#roleplay-academy .act a");
@@ -400,7 +407,7 @@ async function useProjects(browser, origin) {
   await es.click("#bar .back");
   await es.click(".by .tongue");
   await es.reload();
-  check("English, after a choice and a reload", (await words()) === "en|Choose a project|Survival Kit|0", await words());
+  check("English, after a choice and a reload", (await words()) === "en|Pablo Mazzeo|Survival Kit|0", await words());
   await esContext.close();
   // A project's page also works alone, and then it changes nothing.
   const alone = await openPage(context, origin + "/one/projects/roleplay-academy/index.html", errors);
@@ -544,8 +551,8 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
       };
     });
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
-    check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Pablo decide qué" : "Pablo decides what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
-    check(at + p.name + " says what it shows about Pablo, and has no date", seen.text.includes(es ? "Qué muestra de Pablo" : "What it shows about Pablo") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
+    check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Yo decido qué" : "I decide what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    check(at + p.name + " says what it shows about the work of Pablo, and has no date", seen.text.includes(es ? "Qué muestra de mi trabajo" : "What it shows about my work") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
     check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
     if (shots) await page.screenshot({ path: path.join(shots, `built-${p.id}-${width}-${colorScheme}.png`), fullPage: true });
     await page.click(`#stories [data-of="${p.id}"] .back`);
@@ -562,7 +569,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   await page.click(`#stories [data-of="${one.id}"] footer .how`);
   check(at + "the next story comes after it", await page.waitForFunction((id) => scrollY === 0 && document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), two.id).then(() => true, () => false));
   await page.click(`#stories [data-of="${two.id}"] .tongue`);
-  check(at + "the language changes in place", await page.evaluate(([id, title]) => document.querySelector(`#stories [data-of="${id}"] h2`).innerText === title, [two.id, es ? "Why it exists" : "Para qué existe"]));
+  check(at + "the language changes in place", await page.evaluate(([id, title]) => document.querySelector(`#stories [data-of="${id}"] .why h2`).innerText === title, [two.id, es ? "Why it exists" : "Para qué existe"]));
   await page.setViewportSize({ width: width + 40, height: 700 });
   await page.waitForTimeout(700);
   await page.click(`#stories [data-of="${two.id}"] .back`);
@@ -570,6 +577,45 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   await page.goto("about:blank");
   await page.goto(url + "#" + two.id[0].toUpperCase() + two.id.slice(1) + "-built/");
   check(at + "an address that somebody sent opens the story", await page.locator(`#stories [data-of="${two.id}"]`).isVisible());
+  check(at + "no page errors", !errors.length, errors);
+  await context.close();
+}
+
+// Who is behind the projects: the first slide, and the page about Pablo. The first screen has to say it, with no press.
+async function whoIsBehind(browser, url, { width, height, colorScheme, locale }, shots) {
+  const es = locale.startsWith("es"), at = `about Pablo, ${width}, ${es ? "Spanish" : "English"}: `, errors = [], t = (x) => x[es ? "es" : "en"];
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme, locale });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors);
+  await page.waitForTimeout(400);
+  const seen = await page.evaluate(() => {
+    const slide = document.querySelector("#about"), inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; };
+    return {
+      inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.intro p:first-child")].filter((e) => !inView(e)).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
+      low: [...slide.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, first: [...slide.querySelectorAll(".first a")].map((a) => a.hash), write: slide.querySelector(".how").href, text: slide.innerText,
+      groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
+    };
+  });
+  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
+  check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
+  if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
+  await page.click("#about .act a");
+  await page.waitForSelector('#stories [data-of="about"]');
+  await page.addScriptTag({ content: AXE });
+  const read = await page.evaluate(async () => {
+    const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
+    return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
+  });
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "axe finds nothing", !read.axe.length, read.axe);
+  if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
+  await page.click(`#stories [data-of="about"] .proof a`);
+  check(at + "a proof leads to how its project was built", await page.waitForFunction((id) => scrollY === 0 && document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), about.proof[0].id).then(() => true, () => false));
+  await page.click(`#stories [data-of="${about.proof[0].id}"] footer a[href="#about"]`);
+  await page.waitForSelector('#stories [data-of="about"]');
+  await page.click('#stories [data-of="about"] .back');
+  check(at + "back on the first slide", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#about").inert && document.activeElement === document.querySelector("#about .act a")).then(() => true, () => false));
   check(at + "no page errors", !errors.length, errors);
   await context.close();
 }
@@ -582,6 +628,8 @@ async function main(shots) {
   check("the build stops when a project does not say what a phone shows of its picture", /needs "phone"/.test(stop({ phone: { left: 900, top: 0, width: 800 } })) && /needs "phone"/.test(stop({ phone: undefined })));
   check("the build stops when a project has no source", /needs a folder/.test(stop({ folder: "apps/nothing" })));
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
+  check("the build stops when a project has no group, or stands outside its group", /needs a "group"/.test(stop({ group: "other" })) && (() => { try { portfolio([projects.at(-1), ...projects.slice(0, -1)]); return false; } catch (err) { return /outside its group/.test(err.message); } })());
+  check("the build stops when the page about Pablo misses a text or a project", !aboutProblems(projects).length && /has no text in es/.test(aboutProblems(projects, { ...about, line: { en: "One." } }).join()) && /that is no project/.test(aboutProblems(projects, { ...about, first: [{ id: "nobody", en: "One", es: "Uno" }] }).join()) && /more than 25/.test(aboutProblems(projects, { ...about, line: { en: "word ".repeat(26), es: "x" } }).join()));
   const story = stories.read(projects[0].id), wrong = (change) => stories.problems(projects[0], { ...story, ...change }).join("; ");
   check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
   check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
@@ -599,6 +647,7 @@ async function main(shots) {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1500, "light"]];
     await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.
+    await Promise.all([whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "dark", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "light", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 320, height: 1200, colorScheme: "light", locale: "es-AR" }, shots)]);
     await Promise.all([howBuilt(browser, url, projects, { width: 320, colorScheme: "light", locale: "en-US" }, shots), howBuilt(browser, url, projects, { width: 1280, colorScheme: "dark", locale: "es-AR" }, shots)]);
   } finally {
     await browser.close();

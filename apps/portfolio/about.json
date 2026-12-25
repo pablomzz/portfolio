@@ -1,0 +1,388 @@
+{
+ "name": "Pablo Mazzeo",
+ "role": {
+  "en": "Agile coach at Accenture",
+  "es": "Agile coach en Accenture"
+ },
+ "label": {
+  "en": "AI transformation and enablement",
+  "es": "Transformación y adopción de IA"
+ },
+ "line": {
+  "en": "I am a coach who builds. I help engineering teams make AI part of how they work, and see what really gets better.",
+  "es": "Soy coach y también construyo. Ayudo a los equipos de ingeniería a que la IA sea parte de su forma de trabajar, y a ver qué mejora de verdad."
+ },
+ "intro": [
+  {
+   "en": "I have spent more than 20 years in software, as a developer, Scrum Master, manager and agile coach. One question has stayed with me: how does a team get better at its own work?",
+   "es": "Llevo más de 20 años en software: empecé en desarrollo, fui Scrum Master, después manager y hoy soy agile coach. Siempre me acompañó la misma pregunta: ¿cómo hace un equipo para mejorar su propio trabajo?"
+  },
+  {
+   "en": "Today, AI is part of that question. At Accenture I co-lead an initiative that helps engineers go from trying AI tools on their own to working with them as a team. I coach, I teach, and I build agents and small tools, so people have something real to try.",
+   "es": "Hoy la IA es parte de esa pregunta. En Accenture colidero una iniciativa que ayuda a la gente de ingeniería a pasar de probar herramientas de IA por su cuenta a trabajar con ellas en equipo. Hago coaching, enseño y construyo agentes y herramientas chicas, para que haya algo real que probar."
+  },
+  {
+   "en": "I work in small steps: see where the team is, try one thing, measure it, and learn from it together.",
+   "es": "Trabajo de a pasos chicos: ver dónde está el equipo, probar una sola cosa, medirla y aprender de eso en conjunto."
+  }
+ ],
+ "first": [
+  {
+   "id": "about",
+   "en": "What I do in companies",
+   "es": "Qué hago en las empresas"
+  },
+  {
+   "id": "augenloop-toolkit",
+   "en": "How I measure if AI helps",
+   "es": "Cómo mido si la IA ayuda"
+  },
+  {
+   "id": "reinvention-kit",
+   "en": "How I teach people to use AI",
+   "es": "Cómo enseño a usar la IA"
+  },
+  {
+   "id": "ai-native-sdlc",
+   "en": "How I build with AI agents",
+   "es": "Cómo construyo con agentes"
+  }
+ ],
+ "facts": [
+  {
+   "en": [
+    "AI adoption at Accenture",
+    "Agile coach since 2023, and co-lead of an initiative in internal IT."
+   ],
+   "es": [
+    "IA en Accenture",
+    "Agile coach desde 2023, y colidero una iniciativa en el área interna de IT."
+   ]
+  },
+  {
+   "en": [
+    "1,000+ people",
+    "They came to my AI workshops. I was also in the group of trainers that took Argentina to the highest completion rate in the Americas."
+   ],
+   "es": [
+    "Más de 1.000 personas",
+    "En mis talleres de IA. Y estuve en el grupo de facilitación que llevó a la Argentina a la tasa de finalización más alta de América."
+   ]
+  },
+  {
+   "en": [
+    "18 years at Sovos",
+    "Developer, then Scrum Master, then manager of more than 20 engineers."
+   ],
+   "es": [
+    "18 años en Sovos",
+    "Desarrollo, después Scrum Master y después gerencia de más de 20 personas."
+   ]
+  },
+  {
+   "en": [
+    "Córdoba, Argentina",
+    "Spanish and English (C2), GMT‑3. I coached people in the Americas, Europe and Asia Pacific."
+   ],
+   "es": [
+    "Córdoba, Argentina",
+    "Español e inglés (C2), GMT‑3. Hice coaching con personas de América, Europa y Asia-Pacífico."
+   ]
+  }
+ ],
+ "words": {
+  "en": "I work with GitHub Copilot, Microsoft 365 Copilot, Claude Code and Atlassian Rovo. My methods come from ADKAR, DORA, SPACE, Scrum and Kanban. I hold certificates from Microsoft, OpenAI, Anthropic, ICAgile (ICP-ACC) and SAFe 6.",
+  "es": "Trabajo con GitHub Copilot, Microsoft 365 Copilot, Claude Code y Atlassian Rovo. Mis métodos vienen de ADKAR, DORA, SPACE, Scrum y Kanban. Tengo certificaciones de Microsoft, OpenAI, Anthropic, ICAgile (ICP-ACC) y SAFe 6."
+ },
+ "steps": [
+  {
+   "en": [
+    "See where the team is",
+    "I start with the people who do the work. What takes their time, and where could AI help? The team chooses what matters first."
+   ],
+   "es": [
+    "Ver dónde está el equipo",
+    "Empiezo por quienes hacen el trabajo. ¿Qué les lleva tiempo, y dónde podría ayudar la IA? El equipo elige qué va primero."
+   ]
+  },
+  {
+   "en": [
+    "Try one thing",
+    "It can be an agent, an automation or a new habit, small enough to try soon. I often build the first version, and a person reviews what the AI makes."
+   ],
+   "es": [
+    "Probar una sola cosa",
+    "Puede ser un agente, una automatización o un hábito nuevo, algo chico que se pueda probar pronto. Muchas veces construyo la primera versión, y una persona revisa lo que hace la IA."
+   ]
+  },
+  {
+   "en": [
+    "Measure it",
+    "A team that uses more AI does not always work better. So we compare before and after, and I also say what did not change."
+   ],
+   "es": [
+    "Medirla",
+    "Usar más IA no siempre es trabajar mejor. Por eso comparamos antes y después, y también digo qué no cambió."
+   ]
+  },
+  {
+   "en": [
+    "Learn from it together",
+    "What helps becomes a guide, a workshop or a shared practice, with responsible use inside. I plan the change with ADKAR, because people need a reason before they need a tool."
+   ],
+   "es": [
+    "Aprender en conjunto",
+    "Lo que sirve se vuelve una guía, un taller o una práctica compartida, con el uso responsable adentro. Planifico el cambio con ADKAR, porque antes que una herramienta hace falta un porqué."
+   ]
+  }
+ ],
+ "work": [
+  {
+   "en": [
+    "Accenture: from trying alone to working as a team",
+    "I co-lead an initiative in internal IT. It helps engineering teams turn separate use of AI tools into practices that they share."
+   ],
+   "es": [
+    "Accenture: de probar por separado a trabajar en equipo",
+    "Colidero una iniciativa en el área interna de IT. Ayuda a los equipos de ingeniería a convertir el uso suelto de herramientas de IA en prácticas compartidas."
+   ]
+  },
+  {
+   "en": [
+    "AI training for many people",
+    "More than 1,000 people came to my five workshops. At Accenture, I was also in the group of trainers that took Argentina to the highest completion rate in the Americas, with 11,000+ colleagues trained."
+   ],
+   "es": [
+    "Capacitación en IA para mucha gente",
+    "Más de 1.000 personas vinieron a mis cinco talleres. En Accenture también formé parte del grupo de facilitación que llevó a la Argentina a la tasa de finalización más alta de América, con más de 11.000 colegas con la capacitación hecha."
+   ]
+  },
+  {
+   "en": [
+    "Accenture: two agents to learn from",
+    "I built two AI agents and showed them to leaders. Then I wrote guides, so that other teams could copy them."
+   ],
+   "es": [
+    "Accenture: dos agentes para aprender",
+    "Construí dos agentes de IA y los mostré a la dirección. Después escribí guías, para que otros equipos los pudieran copiar."
+   ]
+  },
+  {
+   "en": [
+    "Accenture: a clear view for leaders",
+    "Use of AI alone says little. I created the way that its leaders see AI adoption beside delivery maturity, and how one changes the other."
+   ],
+   "es": [
+    "Accenture: una mirada clara para la dirección",
+    "Saber cuánto se usa la IA dice poco. Creé la forma en que su dirección ve la adopción de IA junto a la madurez de la entrega, y cómo una cambia a la otra."
+   ]
+  },
+  {
+   "en": [
+    "Coaching in three regions",
+    "I coached people in countries of the Americas, Europe and Asia Pacific. I also ran a community of practice with 80+ members, where people learn from each other."
+   ],
+   "es": [
+    "Coaching en tres regiones",
+    "Hice coaching con personas de países de América, Europa y Asia-Pacífico. También llevé adelante una comunidad de práctica de más de 80 integrantes, donde la gente aprende entre sí."
+   ]
+  },
+  {
+   "en": [
+    "A client in insurance",
+    "I advised the client and built proofs of concept, so there was something real to look at. In them, AI agents write documentation from Jira tickets."
+   ],
+   "es": [
+    "Un cliente de seguros",
+    "Asesoré al cliente y armé pruebas de concepto, para que hubiera algo real que mirar. En ellas, agentes de IA escriben documentación a partir de tickets de Jira."
+   ]
+  },
+  {
+   "en": [
+    "Sovos: a recovery",
+    "A line of business was in trouble. I brought in Kanban to help it recover."
+   ],
+   "es": [
+    "Sovos: una recuperación",
+    "Una línea de negocio estaba en problemas. Incorporé Kanban para ayudar a que se recuperara."
+   ]
+  }
+ ],
+ "path": [
+  {
+   "from": "2023",
+   "to": {
+    "en": "today",
+    "es": "hoy"
+   },
+   "en": [
+    "Agile coach, Accenture",
+    "I help engineering teams work better, with AI as part of it. I coach, give workshops, build agents and look at how teams deliver."
+   ],
+   "es": [
+    "Agile coach, Accenture",
+    "Ayudo a los equipos de ingeniería a trabajar mejor, con la IA como parte de eso. Hago coaching, doy talleres, construyo agentes y miro cómo entregan los equipos."
+   ]
+  },
+  {
+   "from": "2019",
+   "to": {
+    "en": "2023",
+    "es": "2023"
+   },
+   "en": [
+    "Tech manager, Sovos",
+    "I led and coached more than 20 engineers. We moved the development of a product from the USA to Argentina, and the old systems kept running."
+   ],
+   "es": [
+    "Tech manager, Sovos",
+    "Lideré e hice coaching con más de 20 personas de ingeniería. Trajimos el desarrollo de un producto de Estados Unidos a la Argentina, y los sistemas anteriores siguieron en marcha."
+   ]
+  },
+  {
+   "from": "2011",
+   "to": {
+    "en": "2019",
+    "es": "2019"
+   },
+   "en": [
+    "Scrum Master, Sovos",
+    "For eight years I helped three teams through a company-wide agile transformation, with LeSS and Scrum@Scale. I mentored new Scrum Masters, and founded the agile community of practice."
+   ],
+   "es": [
+    "Scrum Master, Sovos",
+    "Durante ocho años acompañé a tres equipos en la transformación ágil de toda la empresa, con LeSS y Scrum@Scale. Acompañé también a Scrum Masters que empezaban, y fundé la comunidad de práctica ágil."
+   ]
+  },
+  {
+   "from": "2005",
+   "to": {
+    "en": "2011",
+    "es": "2011"
+   },
+   "en": [
+    "Developer, QA and process engineer, Sovos",
+    "I started with what helps developers do their work: source control, builds, deploys, the issue tracker and the workflows around them."
+   ],
+   "es": [
+    "Desarrollo, QA e ingeniería de procesos, Sovos",
+    "Empecé por lo que ayuda a desarrollar: el control de código, los builds, los despliegues, el seguimiento de incidencias y los flujos de trabajo alrededor."
+   ]
+  }
+ ],
+ "proof": [
+  {
+   "id": "augenloop-toolkit",
+   "en": "Twenty tools measure a team before and after AI. A result counts as better only when two statistical tests agree.",
+   "es": "Veinte herramientas miden a un equipo antes y después de la IA. Un resultado cuenta como mejora solo si dos pruebas estadísticas coinciden."
+  },
+  {
+   "id": "reinvention-kit",
+   "en": "A learning programme of 36 weeks, one hour a week. Each skill ends with something that a person can show.",
+   "es": "Un programa de 36 semanas, una hora por semana. Cada habilidad termina con algo que se puede mostrar."
+  },
+  {
+   "id": "ai-native-sdlc",
+   "en": "Agents write the code. Hooks ask a person before a risky step, evals test the guardrails, and three checks run before each merge. Written rules say which change is critical, and each incident has a record.",
+   "es": "Los agentes escriben el código. Hay controles que le preguntan a una persona antes de un paso riesgoso, evals que prueban esos límites, y tres revisiones antes de cada cambio. Hay reglas escritas que dicen qué cambio es crítico, y cada incidente tiene su registro."
+  },
+  {
+   "id": "survival-kit",
+   "en": "An emergency guide, where a mistake can hurt someone. It uses official sources, keeps a check beside each safety rule, and names what a person still has to review.",
+   "es": "Una guía para emergencias, donde un error puede lastimar a alguien. Usa fuentes oficiales, tiene una revisión junto a cada regla de seguridad, y dice qué falta que mire una persona."
+  },
+  {
+   "id": "job-funnel",
+   "en": "A CV and a list of applications are private. The public code holds none, and a check stops personal data.",
+   "es": "Un CV y una lista de postulaciones son privados. El código público no tiene ninguno, y una revisión frena los datos personales."
+  }
+ ],
+ "checked": [
+  {
+   "n": "16 → 8 min",
+   "see": "docs/sdlc/README.md#the-rounds",
+   "en": "The tests of a change ran one after the other, with a median of 16 minutes. In four groups the first two runs took 8 and 6. One later run took 23, and the record says why.",
+   "es": "Las pruebas de un cambio corrían una detrás de otra, con una mediana de 16 minutos. En cuatro grupos, las dos primeras corridas tardaron 8 y 6. Una posterior tardó 23, y el registro dice por qué."
+  },
+  {
+   "n": "7 → 12 of 17",
+   "nes": "7 → 12 de 17",
+   "see": "evals/reviews/README.md",
+   "en": "An AI reviewer found 7 of 17 known mistakes. With better questions it found 12. The page also says why the second number is too kind.",
+   "es": "Una IA que revisa encontró 7 de 17 errores conocidos. Con mejores preguntas encontró 12. La página también dice por qué el segundo número es demasiado amable."
+  },
+  {
+   "n": "2 → 31 of 60",
+   "nes": "2 → 31 de 60",
+   "see": "docs/sdlc/breaks.md",
+   "en": "I put 60 small mistakes in the job board on purpose. Its tests caught 2 of them, and after new tests 31. The table shows the weak projects too.",
+   "es": "Puse a propósito 60 errores chicos en el tablero de empleos. Sus pruebas detectaron 2, y después de escribir pruebas nuevas, 31. La tabla también muestra los proyectos flojos."
+  }
+ ],
+ "more": [
+  {
+   "en": [
+    "Learning about AI",
+    "In 2026 I earned Microsoft AI Transformation Leader and AI Business Professional, AI Leadership from OpenAI, and Claude Certified Associate from Anthropic."
+   ],
+   "es": [
+    "Aprender sobre IA",
+    "En 2026 obtuve Microsoft AI Transformation Leader y AI Business Professional, AI Leadership de OpenAI, y Claude Certified Associate de Anthropic."
+   ]
+  },
+  {
+   "en": [
+    "Learning to coach",
+    "I am certified by ICAgile in coaching and facilitation (ICP-ACC, ICP-ATF), and as a SAFe 6 Scrum Master. I am also an Atlassian specialist in Agile DevOps, ITSM and Teamwork Collection."
+   ],
+   "es": [
+    "Aprender a hacer coaching",
+    "Tengo certificaciones de ICAgile en coaching y facilitación (ICP-ACC, ICP-ATF), y de SAFe 6 Scrum Master. También soy especialista de Atlassian en Agile DevOps, ITSM y Teamwork Collection."
+   ]
+  },
+  {
+   "en": [
+    "Talks and writing",
+    "I spoke at the Global Scrum Gathering in Prague, and at regional ones in Ecuador (2015) and Bolivia (2014). On LinkedIn, more than 9,800 people follow me, and I write a series about building with an AI-native SDLC."
+   ],
+   "es": [
+    "Charlas y textos",
+    "Di charlas en el Global Scrum Gathering de Praga, y en los regionales de Ecuador (2015) y Bolivia (2014). En LinkedIn me siguen más de 9.800 personas, y escribo una serie sobre construir con un SDLC nativo de IA."
+   ]
+  },
+  {
+   "en": [
+    "Communities",
+    "I help to organise Ágiles Córdoba, Ágiles Argentina and Ágiles Latinoamérica."
+   ],
+   "es": [
+    "Comunidades",
+    "Ayudo a organizar Ágiles Córdoba, Ágiles Argentina y Ágiles Latinoamérica."
+   ]
+  },
+  {
+   "en": [
+    "Studies and languages",
+    "Computer Engineering, Universidad Nacional de Tucumán (thesis in progress). Spanish is my first language, and my English is C2 (EF SET)."
+   ],
+   "es": [
+    "Estudios e idiomas",
+    "Ingeniería en Computación, Universidad Nacional de Tucumán (tesis en curso). El español es mi lengua materna, y mi inglés es C2 (EF SET)."
+   ]
+  },
+  {
+   "en": [
+    "Tools and methods",
+    "I use GitHub Copilot, Microsoft 365 Copilot, Claude Code, and Atlassian Rovo, Jira, Confluence and Automation. ADKAR helps me with change, and DORA and SPACE with measures."
+   ],
+   "es": [
+    "Herramientas y métodos",
+    "Uso GitHub Copilot, Microsoft 365 Copilot, Claude Code, y Rovo, Jira, Confluence y Automation de Atlassian. ADKAR me ayuda con el cambio, y DORA y SPACE con las medidas."
+   ]
+  }
+ ],
+ "limits": {
+  "en": "I make these ten projects on my own time, so that people have something real to try. I decide what to build, write the rules and approve each publish. Claude writes most of the code and the tests, and I say so. Business figures belong to the companies that I work with, so I share here only what I can.",
+  "es": "Hago estos diez proyectos en mi tiempo, para que haya algo real que probar. Decido qué se construye, escribo las reglas y apruebo cada publicación. Claude escribe la mayor parte del código y las pruebas, y lo digo. Las cifras de negocio son de las empresas con las que trabajo, así que acá comparto solo lo que puedo."
+ }
+}

@@ -1,15 +1,15 @@
 {
  "why": {
-  "en": "Changing career takes structure, not only motivation. Pablo built this kit for agile coaches who move into AI work: 36 weeks, one hour a week, with proof of each skill.",
-  "es": "Cambiar de carrera pide estructura, no solo ganas. Pablo hizo este kit para agile coaches que pasan a trabajar con IA: 36 semanas, una hora por semana, con una prueba de cada habilidad."
+  "en": "Changing career takes structure, not only motivation. I built this kit for agile coaches who move into AI work: 36 weeks, one hour a week, with proof of each skill.",
+  "es": "Cambiar de carrera pide estructura, no solo ganas. Hice este kit para agile coaches que pasan a trabajar con IA: 36 semanas, una hora por semana, con una prueba de cada habilidad."
  },
  "choice": {
-  "en": "The kit and the job search once shared one page, and neither was clear about its purpose. Pablo made them two projects again. The kit teaches and plans, and the Job Funnel holds the search.",
-  "es": "El kit y la búsqueda de empleo compartieron una página, y no quedaba claro para qué servía cada parte. Pablo los volvió a separar. El kit enseña y planifica, y el Job Funnel lleva la búsqueda."
+  "en": "The kit and the job search once shared one page, and neither was clear about its purpose. I made them two projects again. The kit teaches and plans, and the Job Funnel holds the search.",
+  "es": "El kit y la búsqueda de empleo compartieron una página, y no quedaba claro para qué servía cada parte. Los volví a separar. El kit enseña y planifica, y el Job Funnel lleva la búsqueda."
  },
  "shows": {
-  "en": "Pablo can design an AI enablement program that fits a real working week. The kit also ran as a real software product, with more than 230 versions, reviews and a way back.",
-  "es": "Pablo puede diseñar un programa de adopción de IA que entra en una semana real de trabajo. También lo llevó como un producto de software de verdad, con más de 230 versiones, revisiones y una vuelta atrás."
+  "en": "I can design an AI enablement program that fits a real working week. The kit also ran as a real software product, with more than 230 versions, reviews and a way back.",
+  "es": "Puedo diseñar un programa de adopción de IA que entra en una semana real de trabajo. También lo llevé como un producto de software de verdad, con más de 230 versiones, revisiones y una vuelta atrás."
  },
  "with": [
   {
@@ -51,8 +51,8 @@
    "see": "apps/kit/cases.json"
   },
   {
-   "en": "A release has a dry run, a saved copy of the live page, and steps to go back. Claude prepares it, and Pablo approves the publish.",
-   "es": "Cada versión tiene un ensayo, una copia guardada de la página publicada y los pasos para volver atrás. Claude la prepara y Pablo aprueba la publicación.",
+   "en": "A release has a dry run, a saved copy of the live page, and steps to go back. Claude prepares it, and I approve the publish.",
+   "es": "Cada versión tiene un ensayo, una copia guardada de la página publicada y los pasos para volver atrás. Claude la prepara y yo apruebo la publicación.",
    "see": "apps/kit/README.md"
   },
   {

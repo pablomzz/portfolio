@@ -1,15 +1,15 @@
 {
  "why": {
-  "en": "A senior job search means hundreds of roles, in very different job families. Pablo built this board for a personal search, and then opened it to others who work from Argentina.",
-  "es": "Una búsqueda de empleo con experiencia son cientos de puestos, en familias muy distintas. Pablo hizo este tablero para su propia búsqueda, y después lo abrió a quienes trabajan desde Argentina."
+  "en": "A senior job search means hundreds of roles, in very different job families. This board began as a personal tool, and then I opened it to others who work from Argentina.",
+  "es": "Una búsqueda de empleo con experiencia son cientos de puestos, en familias muy distintas. Este tablero empezó como una herramienta personal, y después lo abrí a quienes trabajan desde Argentina."
  },
  "choice": {
   "en": "A CV and a list of applications are private. So the public code holds none, each browser works out its own scores, and a check stops job data, email addresses and phone numbers.",
   "es": "Un CV y una lista de postulaciones son privados. Por eso el código público no tiene ninguno, cada navegador calcula sus propios puntajes, y una revisión frena los datos de empleos, los correos y los teléfonos."
  },
  "shows": {
-  "en": "Pablo turns a personal problem into a product that others can use. Privacy is part of the design, and the advice stays honest even when the answer is \"not this role\".",
-  "es": "Pablo convierte un problema propio en un producto que otras personas pueden usar. La privacidad es parte del diseño, y el consejo es honesto aun cuando la respuesta es \"este puesto no\"."
+  "en": "I turn a personal problem into a product that others can use. Privacy is part of the design, and the advice stays honest even when the answer is \"not this role\".",
+  "es": "Convierto un problema propio en un producto que otras personas pueden usar. La privacidad es parte del diseño, y el consejo es honesto aun cuando la respuesta es \"este puesto no\"."
  },
  "with": [
   {
@@ -31,8 +31,8 @@
  ],
  "stages": [
   {
-   "en": "One page listed what a new reader met: a long form with no explanation, and a score of 50 on every role that compared nothing. Pablo accepted it before the work.",
-   "es": "Una página anotó lo que encontraba alguien que entraba por primera vez: un formulario largo sin explicación, y un puntaje de 50 en cada empleo que no comparaba nada. Pablo la aceptó antes del trabajo.",
+   "en": "One page listed what a new reader met: a long form with no explanation, and a score of 50 on every role that compared nothing. I accepted it before the work.",
+   "es": "Una página anotó lo que encontraba alguien que entraba por primera vez: un formulario largo sin explicación, y un puntaje de 50 en cada empleo que no comparaba nada. La acepté antes del trabajo.",
    "see": "docs/intent/261221-one-journey.md"
   },
   {

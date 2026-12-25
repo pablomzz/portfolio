@@ -1,15 +1,15 @@
 {
  "why": {
-  "en": "Pablo wanted a way to learn to sing for fun, with Claude as a partner. A singer adds a recording, the page draws how close each note is, and a coach gives feedback on it.",
-  "es": "Pablo quería una forma de aprender a cantar por gusto, con Claude de compañía. Quien canta suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."
+  "en": "I wanted a way to learn to sing for fun, with Claude as a partner. A singer adds a recording, the page draws how close each note is, and a coach gives feedback on it.",
+  "es": "Quería una forma de aprender a cantar por gusto, con Claude de compañía. Quien canta suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."
  },
  "choice": {
   "en": "The page was first made for one person. For visitors, the notes about that person's taste went out, and the exercises stay in a middle range until someone measures their own.",
   "es": "La página se hizo primero para una sola persona. Para las visitas, se sacaron las notas sobre sus gustos, y los ejercicios quedan en un rango medio hasta que cada quien mide el suyo."
  },
  "shows": {
-  "en": "Pablo knows how to take a personal AI tool and make it safe for others. The private details went out, the limits of the voice went in, and measured numbers guide the coach.",
-  "es": "Pablo sabe tomar una herramienta personal de IA y hacerla segura para otras personas. Salieron los datos privados, entraron los límites de la voz, y el coach se guía por números medidos."
+  "en": "I know how to take a personal AI tool and make it safe for others. The private details went out, the limits of the voice went in, and measured numbers guide the coach.",
+  "es": "Sé tomar una herramienta personal de IA y hacerla segura para otras personas. Salieron los datos privados, entraron los límites de la voz, y el coach se guía por números medidos."
  },
  "with": [
   {

@@ -4,16 +4,16 @@
   "es": "Caminatas entre 97 museos en una noche de Córdoba."
  },
  "why": {
-  "en": "One night, 97 places in Córdoba, and nobody can see them all. Pablo made a map for the crowd, with 24 ready walks for different kinds of visitors and the times of each door.",
-  "es": "Una noche, 97 lugares en Córdoba, y nadie puede verlos todos. Pablo hizo un mapa para el público, con 24 recorridos listos para distintos tipos de visitas y los horarios de cada puerta."
+  "en": "One night, 97 places in Córdoba, and nobody can see them all. I made a map for the crowd, with 24 ready walks for different kinds of visitors and the times of each door.",
+  "es": "Una noche, 97 lugares en Córdoba, y nadie puede verlos todos. Hice un mapa para el público, con 24 recorridos listos para distintos tipos de visitas y los horarios de cada puerta."
  },
  "choice": {
   "en": "A visitor uses the map at night and on foot. So the places, the streets and the walks are inside the page, and the lists work also when the map does not.",
   "es": "El mapa se usa de noche y caminando. Por eso los lugares, las calles y los recorridos están dentro de la página, y las listas funcionan aunque el mapa no."
  },
  "shows": {
-  "en": "Pablo sees a real problem in the city and ships something useful for it. The page works for a first-time visitor, on foot and at night, and it is clear that it is a fan's map.",
-  "es": "Pablo ve un problema real de la ciudad y publica algo útil para resolverlo. La página sirve a quien va por primera vez, a pie y de noche, y deja claro que es el mapa de un fan."
+  "en": "I see a real problem in the city and ship something useful for it. The page works for a first-time visitor, on foot and at night, and it is clear that it is a fan's map.",
+  "es": "Veo un problema real de la ciudad y publico algo útil para resolverlo. La página sirve a quien va por primera vez, a pie y de noche, y deja claro que es el mapa de un fan."
  },
  "with": [
   {
@@ -55,8 +55,8 @@
    "see": "apps/noche-de-los-museos/cases.json"
   },
   {
-   "en": "Pablo approves each publish, after one command says that every check is green. The version and the fingerprint of the live page stay on record.",
-   "es": "Pablo aprueba cada publicación, después de que un comando dice que todas las revisiones dan bien. La versión y la huella de la página publicada quedan anotadas.",
+   "en": "I approve each publish, after one command says that every check is green. The version and the fingerprint of the live page stay on record.",
+   "es": "Apruebo cada publicación, después de que un comando dice que todas las revisiones dan bien. La versión y la huella de la página publicada quedan anotadas.",
    "see": "apps/noche-de-los-museos/live.json"
   },
   {

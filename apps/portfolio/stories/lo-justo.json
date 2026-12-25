@@ -1,15 +1,15 @@
 {
  "why": {
-  "en": "Friends go out, and not everyone orders the same. Pablo made this page for that moment: each person pays for what they had, with one transfer to an alias, as people do in Argentina.",
-  "es": "Un grupo sale, y no todo el mundo pide lo mismo. Pablo hizo esta página para ese momento: cada persona paga lo que consumió, con una transferencia a un alias, como se hace en Argentina."
+  "en": "Friends go out, and not everyone orders the same. I made this page for that moment: each person pays for what they had, with one transfer to an alias, as people do in Argentina.",
+  "es": "Un grupo sale, y no todo el mundo pide lo mismo. Hice esta página para ese momento: cada persona paga lo que consumió, con una transferencia a un alias, como se hace en Argentina."
  },
  "choice": {
   "en": "A wrong sum makes one person pay for another. So the page counts in whole cents, the parts always add up, and a price that is not clear is refused and never guessed.",
   "es": "Una suma equivocada hace que una persona pague por otra. Por eso la página cuenta en centavos enteros, las partes siempre suman el total, y un precio que no está claro se rechaza y nunca se adivina."
  },
  "shows": {
-  "en": "Pablo designs for how people really behave, and asks for proof when money is involved. Of the ten projects, this one has the tests that catch the most planted mistakes.",
-  "es": "Pablo diseña para lo que la gente hace de verdad, y pide pruebas cuando hay plata de por medio. De los diez proyectos, este tiene las pruebas que detectan más errores puestos a propósito."
+  "en": "I design for how people really behave, and ask for proof when money is involved. Of the ten projects, this one has the tests that catch the most planted mistakes.",
+  "es": "Diseño para lo que la gente hace de verdad, y pido pruebas cuando hay plata de por medio. De los diez proyectos, este tiene las pruebas que detectan más errores puestos a propósito."
  },
  "with": [
   {
@@ -47,8 +47,8 @@
    "see": "docs/sdlc/tour.md"
   },
   {
-   "en": "Another Claude session read that repair and found a second way to lose the same money. That got a case too, and then Pablo approved the publish.",
-   "es": "Otra sesión de Claude leyó ese arreglo y encontró una segunda forma de perder la misma plata. También tuvo su caso, y después Pablo aprobó la publicación.",
+   "en": "Another Claude session read that repair and found a second way to lose the same money. That got a case too, and then I approved the publish.",
+   "es": "Otra sesión de Claude leyó ese arreglo y encontró una segunda forma de perder la misma plata. También tuvo su caso, y después aprobé la publicación.",
    "see": "docs/sdlc/tour.md"
   },
   {

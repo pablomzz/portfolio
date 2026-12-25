@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live portfolio</title>
-<meta name="claude:search" content="A project picker by Pablo Mazzeo. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
-<meta name="description" content="Projects by Pablo Mazzeo. Choose one, and open it.">
+<meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI transformation and enablement. It starts with a short introduction and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
+<meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and ten projects to open and try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -22,17 +22,16 @@ body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--san
 h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
-/* The front page is a carousel. On a phone: who, the title with the two arrows, the slides, the ten names, the foot. */
-main{position:relative;display:grid;grid-template:"by by" "h1 go" "say say" "slides slides" "names names" "foot foot"/minmax(0,1fr) auto;align-items:center}
-.by{grid-area:by;display:flex;justify-content:space-between;align-items:center;padding:4px var(--gutter) 0;font-weight:500}
+/* The front page is a carousel. On a phone: who, the two arrows, the slides, the names, the foot. */
+main{position:relative;display:grid;grid-template:"by go" "slides slides" "names names" "foot foot"/minmax(0,1fr) auto;align-items:center}
+.by{grid-area:by;display:flex;justify-content:space-between;align-items:center;padding:6px 0 0 var(--gutter)}
 .tongue{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;display:flex;align-items:center;color:var(--link);font-size:15px;cursor:pointer;white-space:nowrap}
-.by .tongue{margin-right:-12px}
 #bar .tongue{font-size:14px;margin-left:auto}
 .tongue:hover,footer a:hover{text-decoration:underline}
 .tongue:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:3px}
-h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing:-.015em;padding-left:var(--gutter)}
-.here{grid-area:say;padding:0 var(--gutter);color:var(--soft);font:italic 400 17px/1.35 var(--serif)}
-.go{grid-area:go;display:flex;align-items:center;padding-right:calc(var(--gutter) - 8px)}
+h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
+.here{display:none}
+.go{grid-area:go;display:flex;align-items:center;padding:6px calc(var(--gutter) - 8px) 0 0}
 .go span{display:none;font-size:14px;font-variant-numeric:tabular-nums}
 .go button{border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .go button::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
@@ -45,7 +44,11 @@ h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
+.label,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
+.label{margin-bottom:8px}
 .slide h2{font:400 clamp(34px,9.6vw,46px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.slide.me .say{max-width:44ch;text-wrap:pretty}
+.intro{display:grid;gap:10px;margin-bottom:22px;max-width:62ch;font-size:16px;line-height:1.5}
 .slide .say{font:italic 400 18px/1.38 var(--serif);margin-top:10px;max-width:32ch;text-wrap:balance}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
@@ -55,6 +58,18 @@ h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing
 .act .how{color:var(--ink)}.act button:hover,.act .how:hover{background:var(--ground);filter:none}
 .uses{align-self:center;padding:0 4px;font-size:14px}
 
+/* The first slide is about Pablo: who, four places to start, and the facts that support it. */
+.facts{display:grid;gap:10px;margin-bottom:20px}
+.facts b{display:block;font-weight:600;font-size:15px;line-height:1.35}.facts span{font-size:14px;line-height:1.4;display:block}
+.words{font-size:14px;line-height:1.5;margin-bottom:20px;max-width:92ch}
+.me h3{margin:0 0 6px}
+.first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
+.first li+li{border-top:1px solid var(--line)}
+.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
+.first a::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
+.first a::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
+.first a:hover span{text-decoration:underline;text-underline-offset:4px}
+.slide.me.light::before{inset:70% 0 0}
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
 .shot{flex:1;position:relative;display:block;min-height:134px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
 .shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
@@ -67,6 +82,8 @@ h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing
 
 /* The ten names. The one that shows is filled with its colour, as the views in the survival kit are. */
 .names{grid-area:names;padding:14px calc(var(--gutter) - 6px) 0}
+.names h2{margin:14px 6px 4px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.names small{display:block;margin-top:1px;color:var(--soft);font:400 13px/1.25 var(--sans);letter-spacing:0}.names [aria-current] small{color:#fff}
 .names ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 4px}
 .names button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px 4px 6px;border:0;border-radius:99px;background:none;color:inherit;cursor:pointer;text-align:left;font:500 14px/1.2 var(--sans)}
 .names button:not([aria-current]):hover{background:var(--hover)}
@@ -84,30 +101,37 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 /* On a computer: the ten names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
  :root{--next:44px;--gap:16px}
- main{grid-template:"by slides" auto "h1 slides" auto "say slides" auto "names slides" auto "foot slides" 1fr/clamp(270px,24vw,340px) minmax(0,1fr);min-height:100svh;align-items:start}
- .by{padding:20px 12px 0 32px}.by .tongue{margin-right:0}
- h1{padding:22px 12px 0 32px;font-size:30px}
- .here{padding:6px 12px 0 32px}
- .names{padding:14px 12px 0 22px}
+ main{grid-template:"by slides" auto "here slides" auto "names slides" auto "foot slides" 1fr/clamp(270px,24vw,340px) minmax(0,1fr);min-height:100svh;align-items:start}
+ .by{padding:16px 12px 0 32px}
+ h1{font-size:26px}
+ .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
+ .names{padding:8px 12px 0 22px}.names h2{margin:10px 10px 2px}
  .names ul{display:block}
- .names button{min-height:clamp(44px,6svh,54px);padding:4px 14px 4px 8px;gap:12px;font:400 19px/1.2 var(--serif);letter-spacing:-.005em}
- .names .d{width:36px;height:36px}.names .d::before{width:20px;height:20px}
+ .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:12px;font:400 18px/1.15 var(--serif);letter-spacing:-.005em}
+ .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
  footer{align-self:end;padding:10px 12px 10px 32px}
  footer span{font-size:16px}footer a{padding:4px 0}
  .slides{position:sticky;top:0;height:100svh;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
  .slide .d::before{width:26px;height:26px}
+ .label{margin-bottom:10px}
+ .me{padding-top:clamp(24px,4svh,96px)}.me .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(14px,2.4svh,24px);max-width:1040px}.me .words{margin-bottom:clamp(18px,5svh,56px)}.me .facts li{padding-top:12px;border-top:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
+ .me .intro{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;max-width:1040px;margin-bottom:clamp(16px,3svh,36px)}.me .first{margin-bottom:clamp(16px,3svh,32px)}
+ .me .act{margin:20px 0 24px}.me h3{margin-bottom:8px}.me .first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;max-width:1040px}.me .first li{border:0}.me .first a{align-items:flex-start;flex-wrap:wrap;gap:8px;height:100%;min-height:0;padding:14px 16px;border-radius:14px;background:var(--ground);font-size:19px}.me .first a::before{display:none}.me .first a span{flex:1}.me .first a::after{margin-top:8px}
+ .slide.me.light::before{inset:58% 0 0}
  .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
- .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}
+ .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}.slide.me .say{max-width:52ch}
  .act{margin:20px 0 clamp(20px,4svh,40px)}
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
- .go span{display:block;min-width:52px;text-align:center}
+ .go span{display:block;min-width:52px;text-align:center}.go span:empty{display:none}
 }
-@media(min-width:900px) and (max-width:1139px){h1{font-size:26px}.names button{font-size:17px;gap:10px;padding-right:8px}}
-@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.slide h2{font-size:56px;padding-right:190px}}
+@media(min-width:900px) and (max-width:1139px){.me .facts,.me .first{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}.me .first a{min-height:0;padding:12px 16px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
+@media(min-width:900px) and (max-height:860px){.me .words{display:none}}
+@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .first a{min-height:0;padding:12px 16px}.me .words{display:none}.act{margin:14px 0 18px}.slide h2{font-size:56px;padding-right:190px}}
+@media(min-width:900px){.slide.me{overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}}
@@ -134,15 +158,22 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories .tongue{color:var(--ink)}
 #stories h1{padding:0;margin-top:clamp(20px,5vw,56px);font:500 15px/1.4 var(--sans);letter-spacing:0;outline:0}
 #stories h1 b{display:block;margin-top:6px;font:400 clamp(38px,6.4vw,76px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.shows div{margin-top:12px;padding-left:20px;border-left:4px solid var(--own)}.shows div p{margin:0;padding:0;border:0}.shows div p+p{margin-top:14px}
 #stories .say{margin-top:12px;font:italic 400 clamp(18px,1.8vw,23px)/1.4 var(--serif);max-width:36ch}
 #stories .act{margin:22px 0 0}
 #stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
-.why,.stages,.left,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
-.why{display:grid;gap:32px;padding-top:28px}
+.why,.stages,.left,.ways,.proof,.path,.also,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+.why{display:grid;gap:32px;padding-top:clamp(36px,4vw,52px)}
 .why p,.why ul{margin-top:10px;max-width:62ch}
 .why li{padding:7px 0;border-top:1px solid var(--line)}.why li:first-child{border:0;padding-top:0}
 .shows{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.shows p{margin-top:12px;padding-left:20px;border-left:4px solid var(--own);max-width:52ch;font:400 clamp(19px,1.9vw,24px)/1.45 var(--serif)}
-.stages{padding-top:clamp(48px,7vw,84px)}
+.stages,.ways,.proof,.path,.also{padding-top:clamp(40px,5.5vw,72px)}
+.ways>div,.also dl{display:grid;gap:24px;margin-top:16px}
+#stories h3{font:400 21px/1.2 var(--serif)}.ways h3{margin:0}.ways p{margin-top:8px;max-width:62ch}.ways a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px}.path b span{white-space:nowrap}
+.checked h3{font-size:clamp(26px,2.6vw,34px)!important;letter-spacing:-.02em}
+.proof ul,.path ul{margin-top:16px}.proof li,.path li{display:grid;gap:6px;padding:18px 0;border-top:1px solid var(--line)}
+.proof h3,.path h3{margin:0}.path b{font:400 21px/1.2 var(--serif)}.path p{margin-top:6px}.proof p,.path p{max-width:62ch}
+.also dt{font:400 21px/1.2 var(--serif)}.also dd{margin-top:6px;max-width:62ch}
 .hands{color:var(--soft);margin-top:8px;max-width:62ch}
 .stages ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:stage}
 .stages li{counter-increment:stage;display:grid;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
@@ -150,12 +181,12 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 .stages h3::before{content:counter(stage);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--own);color:#fff;font:600 14px var(--sans)}
 .stages h3+p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
 .stages li>div+div p{max-width:62ch}
-.stages a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
+.stages a,.proof a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
 .left{padding-top:26px}.left p{margin-top:10px;max-width:70ch}
 #stories footer{padding-top:44px;padding-bottom:48px;font-size:15px}
 #stories footer p{max-width:78ch}#stories footer span{display:inline;font:inherit}#stories footer p:not(.act) a{display:inline;padding:0}
 #stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}
-@media(min-width:900px){.why{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.stages li{grid-template-columns:260px minmax(0,1fr);gap:48px;padding:26px 0 20px}.left{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:32px}.left p{margin:0}}
+@media(min-width:900px){.why,.ways>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.four>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.also dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.proof li,.path li{grid-template-columns:260px minmax(0,1fr);gap:48px}.stages li{grid-template-columns:260px minmax(0,1fr);gap:48px;padding:26px 0 20px}.left{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:32px}.left p{margin:0}}
 /* An open project fills the page under one bar. */
 .open{overflow:hidden}
 .open main{display:none}
@@ -186,20 +217,19 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 </head>
 <body>
 <main>
- <p class="by">Pablo Mazzeo <button type="button" class="tongue" lang="es">Español</button></p>
- <h1 data-es="Elegí un proyecto">Choose a project</h1>
- <p class="here" data-es="Trabajo en productividad de desarrollo y adopción de IA.">I work on developer productivity and AI enablement.</p>
- <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos"><ul>
+ <div class="by"><h1>Pablo Mazzeo</h1><button type="button" class="tongue" lang="es">Español</button></div>
+ <p class="here" data-es="Transformación y adopción de IA">AI transformation and enablement</p>
+ <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos">
 {{names}}
- </ul></nav>
+ </nav>
  <div class="go">
-  <button type="button" id="prev" aria-label="Previous project" data-es-label="Proyecto anterior"></button><span id="count" aria-hidden="true">1 / {{total}}</span><button type="button" id="next" aria-label="Next project" data-es-label="Proyecto siguiente"></button>
+  <button type="button" id="prev" aria-label="Previous project" data-es-label="Proyecto anterior"></button><span id="count" aria-hidden="true"></span><button type="button" id="next" aria-label="Next project" data-es-label="Proyecto siguiente"></button>
  </div>
  <section class="slides" id="slides" aria-roledescription="carousel" data-es-role="carrusel" aria-label="Projects" data-es-label="Proyectos">
 {{slides}}
  </section>
  <p class="vh" role="status" id="told"></p>
- <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a></footer>
+ <footer><span data-es="¿Querés hablar sobre la IA en tu equipo, o sobre uno de estos proyectos?">Do you want to talk about AI in your team, or about one of these projects?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a></footer>
 </main>
 <div id="stories" hidden>
 {{stories}}
@@ -234,7 +264,7 @@ function speak(l){
  title();
  pictures();
 }
-function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';const item=open||reading,name=item&&nameOf(item);document.title=open?`${name} · ${page}`:reading?`${lang==='es'?`Cómo se hizo ${name}`:`How ${name} was built`} · ${page}`:page}
+function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';const item=open||reading,name=item&&nameOf(item);if(reading===slides[0]){document.title=`${lang==='es'?'Sobre':'About'} ${name} · ${page}`;return}document.title=open?`${name} · ${page}`:reading?`${lang==='es'?`Cómo se hizo ${name}`:`How ${name} was built`} · ${page}`:page}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
@@ -244,6 +274,7 @@ const change=()=>{
  if(open)turn(open,running.get(open.id));
 };
 for(const t of document.querySelectorAll('.tongue'))t.addEventListener('click',change);
+$('#print').addEventListener('click',()=>window.print());
 // The page of a project: its source has one language, and the other one is a folder in it.
 const pageOf=item=>`projects/${item.id}/${lang===item.dataset.language?'':lang+'/'}index.html`;
 // A project that keeps its own choice of language gets the one of this page: at the first start, and when it changes here.
@@ -267,7 +298,7 @@ function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1]){const img
 function mark(i){
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
- $('#count').textContent=`${i+1} / ${last+1}`;
+ $('#count').textContent=i?`${i} / ${last}`:'';   // the first slide is about Pablo, so it has no number
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
  pictures();
 }
@@ -288,7 +319,7 @@ function settle(){
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
- if(old&&begun)$('#told').textContent=`${nameOf(slides[i])}, ${i+1} ${lang==='es'?'de':'of'} ${last+1}`;
+ if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
 }
 // One step slides. A longer way jumps, so nobody watches eight slides pass.
 function show(i,{jump=false}={}){
@@ -310,7 +341,7 @@ new ResizeObserver(()=>{if(box.clientWidth>99&&!away())show(now,{jump:true})}).o
 addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
-names.forEach((b,i)=>b.onclick=()=>{show(i);if(box.getBoundingClientRect().top<0)scrollTo({top:0,behavior:still.matches?'instant':'smooth'})});
+names.forEach((b,i)=>b.onclick=()=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})});
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
 document.addEventListener('keydown',e=>{
@@ -324,8 +355,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- what a project does, in the place of its picture ---- */
-function details(s,on){$('.act button',s).setAttribute('aria-expanded',on);$('.more',s).hidden=!on;$('.shot',s).hidden=on}
-for(const s of slides){const b=$('.act button',s);b.onclick=()=>details(s,b.getAttribute('aria-expanded')!=='true')}
+function details(s,on){if(s===slides[0])return;   // it has none
+ $('.act button',s).setAttribute('aria-expanded',on);$('.more',s).hidden=!on;$('.shot',s).hidden=on}
+for(const s of slides.slice(1)){const b=$('.act button',s);b.onclick=()=>details(s,b.getAttribute('aria-expanded')!=='true')}
 
 /* ---- an open project. It stays open behind the others, so a switch loses nothing ---- */
 function start(item){
@@ -368,7 +400,7 @@ function enter(item){
 function leave(){
  if(!away())return;
  quiet(null);
- const item=away(),way=reading?'.how':'.act a';open=null;hand=false;
+ const item=away(),way=reading&&reading!==slides[0]?'.how':'.act a';open=null;hand=false;
  if(reading){unread();scrollTo(0,0)}
  root.classList.remove('open');app.hidden=true;title();
  show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
@@ -389,7 +421,7 @@ function quiet(next){
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
-const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(!item)leave();else if(id!==name)read(item);else if(item!==open||part)enter(item)};
+const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item)};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
