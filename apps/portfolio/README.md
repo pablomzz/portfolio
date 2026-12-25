@@ -26,7 +26,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 ## How each project was built
 
-Each slide has a link, "How it was built". It opens a page to read before the project: why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and its known limits. The address is `#coreuta/built`, so a person can send it. `stories.js` makes it.
+Each slide has a link, "How it was built". It opens a page to read before the project: why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and its known limits. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
 
 - `stories/<id>.json` has `why`, `choice`, `with`, six `stages` and `open`, in English and in Spanish.
 - Say only what a record shows. When a stage has no record, say that.

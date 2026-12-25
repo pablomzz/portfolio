@@ -6,7 +6,7 @@
 ## Spec
 Written here, because the change is one view of the front page:
 1. Each slide has a third control, "How it was built". It is a link, beside "Open" and "Details". The story is too long for the place of the picture on a phone, so it has a view of its own.
-2. The view has an address, `#<id>/built`, so a person can send it. The Back button of the browser returns to the slide.
+2. The view has an address, `#<id>-built`, so a person can send it. claude.ai passes on a plain name only, so it has no slash. The Back button of the browser returns to the slide.
 3. The view opens under the sky of its project. It has the name, one sentence, and the button that opens the project. Then it has the intent, the choice, the technology, the six stages, and the known limits.
 4. All six stages show at once. A person who skims reads six names and six short texts, and presses nothing.
 5. Each stage has one link to its proof in this repository.

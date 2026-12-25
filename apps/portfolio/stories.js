@@ -78,7 +78,7 @@ ${s.stages.map(stage).join("\n")}
    </ol></section>
   <section class="left"><h2 data-es="Límites conocidos">Known limits</h2>${both("p", s.open)}</section>
   <footer><p><span data-es="Las etapas son las de">The stages are those of</span> <a href="${PLAYBOOK}" target="_blank" rel="noopener" data-es="la guía de Anthropic para el SDLC nativo de IA">Anthropic's AI-native SDLC playbook</a>. <span data-es="Este trabajo es independiente: Anthropic no lo hizo, no lo revisó ni lo respalda.">This work is independent: Anthropic did not make, review or endorse it.</span> <span data-es="Este repositorio empezó el 23 de diciembre de 2026, y las primeras versiones de los proyectos son anteriores.">This repository began on 23 December 2026, and the first versions of the projects are older.</span> <a href="${CODE}/blob/main/docs/sdlc/tour.md" target="_blank" rel="noopener" data-es="Un recorrido de cinco minutos por todo el trabajo">A tour of the whole work in five minutes</a></p>
-   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}/built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a></p></footer>
+   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a></p></footer>
  </article>`;
 }
 

@@ -552,7 +552,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   }
   // To the project and back with the button of the browser, then to the next story, and an address that somebody sent.
   const [one, two] = projects;
-  await page.evaluate((id) => { location.hash = id + "/built"; }, one.id);
+  await page.evaluate((id) => { location.hash = id + "-built"; }, one.id);
   await page.click(`#stories [data-of="${one.id}"] header .act a`);
   await frameOf(page, one.id);
   check(at + "the project opens from its story", hash() === "#" + one.id && await page.evaluate(() => document.querySelector("#stories").hidden && !document.querySelector("#app").hidden));
@@ -567,7 +567,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   await page.click(`#stories [data-of="${two.id}"] .back`);
   check(at + "a new size of the window in a story keeps the slide", await onSlide(two.id).then(() => true, () => false));
   await page.goto("about:blank");
-  await page.goto(url + "#" + two.id[0].toUpperCase() + two.id.slice(1) + "/built/");
+  await page.goto(url + "#" + two.id[0].toUpperCase() + two.id.slice(1) + "-built/");
   check(at + "an address that somebody sent opens the story", await page.locator(`#stories [data-of="${two.id}"]`).isVisible());
   check(at + "no page errors", !errors.length, errors);
   await context.close();

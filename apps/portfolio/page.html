@@ -200,7 +200,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
  <p class="vh" role="status" id="told"></p>
  <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a></footer>
 </main>
-<div id="stories" role="main" hidden>
+<div id="stories" hidden>
 {{stories}}
 </div>
 <div id="app" hidden>
@@ -377,18 +377,18 @@ function read(item){
  quiet(null);open=null;hand=false;
  root.classList.remove('open');app.hidden=true;
  reading=item;mark(slides.indexOf(item));
- root.classList.add('story');stories.hidden=false;
+ root.classList.add('story');stories.hidden=false;stories.setAttribute('role','main');
  for(const a of stories.children)a.hidden=a.dataset.of!==item.id;
  title();scrollTo(0,0);$('article:not([hidden]) h1',stories).focus({preventScroll:true});
 }
-function unread(){reading=null;root.classList.remove('story');stories.hidden=true}
+function unread(){reading=null;root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
 // A project that goes to the back stops speaking and listening.
 function quiet(next){
  if(!open||open===next)return;
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
-// An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta/built is how it was built.
-const go=()=>{const[,id='',rest='']=/^#\/?([\w-]+)(.*)/.exec(location.hash)||[],item=byId(id.toLowerCase());if(!item)leave();else if(/^\/built\/?$/i.test(rest))read(item);else if(item!==open||part)enter(item)};
+// An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
+const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(!item)leave();else if(id!==name)read(item);else if(item!==open||part)enter(item)};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});

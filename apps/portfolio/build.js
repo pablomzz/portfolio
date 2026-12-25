@@ -31,7 +31,7 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data"].includes(p.id) ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
@@ -62,7 +62,7 @@ function slide(p) {
    <i class="d" aria-hidden="true"></i>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
-   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button><a class="how" href="#${p.id}/built" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
+   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
