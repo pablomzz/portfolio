@@ -1,0 +1,18 @@
+{
+ "why": {"en":"Friends go out, and not everyone orders the same. This page splits the bill, so that each person pays for what they had.","es":"Un grupo sale, y no todo el mundo pide lo mismo. Esta página divide la cuenta, para que cada persona pague lo que consumió."},
+ "choice": {"en":"A wrong sum makes one person pay for another. So the page counts in whole cents, the parts always add up, and a price that is not clear is refused and never guessed.","es":"Una suma equivocada hace que una persona pague por otra. Por eso la página cuenta en centavos enteros, las partes siempre suman el total, y un precio que no está claro se rechaza y nunca se adivina."},
+ "with": [
+  {"en":"One page of plain JavaScript, with no library","es":"Una página de JavaScript simple, sin bibliotecas"},
+  {"en":"Transfers that match the largest debt with the largest credit","es":"Transferencias que unen la deuda más grande con el mayor saldo a favor"},
+  {"en":"Browser storage only: no account, no Claude, nothing sent","es":"Solo el navegador guarda datos: sin cuenta, sin Claude, sin enviar nada"}
+ ],
+ "stages": [
+  {"en":"The first request is older than this repository. A later accepted page named two gaps: a price such as 10.000,555 became ten million, and a late guest joined no expense.","es":"El primer pedido es anterior a este repositorio. Una página aceptada más tarde nombró dos huecos: un precio como 10.000,555 se volvía diez millones, y quien llegaba tarde no entraba en ningún gasto.","see":"docs/intent/261225-hundred-new-perspectives.md"},
+  {"en":"What must always hold is one short list, and each rule names the case that guards it. One says that a deletion can be undone, with its sums.","es":"Lo que siempre tiene que cumplirse es una lista corta, y cada regla nombra el caso que la cuida. Una dice que un borrado se puede deshacer, con sus sumas.","see":"apps/lo-justo/CLAUDE.md"},
+  {"en":"Two open tabs each kept their own bill, and the last one to save removed the work of the other. The repair keeps one bill in both.","es":"Dos pestañas abiertas tenían cada una su cuenta, y la última en guardar borraba lo de la otra. El arreglo mantiene una sola cuenta en las dos.","see":"commit/126d5a6"},
+  {"en":"A case said that a debt that grew must not stay marked as paid. The page said the opposite: one person had sent $ 5,000 and owed $ 20,000.","es":"Un caso decía que una deuda que creció no puede quedar marcada como pagada. La página decía lo contrario: alguien había enviado $ 5.000 y debía $ 20.000.","see":"docs/sdlc/tour.md"},
+  {"en":"Another Claude session read that repair and found a second way to lose the same money. That got a case too, and then Pablo approved the publish.","es":"Otra sesión de Claude leyó ese arreglo y encontró una segunda forma de perder la misma plata. También tuvo su caso, y después Pablo aprobó la publicación.","see":"docs/sdlc/tour.md"},
+  {"en":"The {cases} cases run again each week. A tool also plants 60 small mistakes to test them, and they catch {caught}.","es":"Los {cases} casos vuelven a correr cada semana. Una herramienta también pone 60 errores chicos para probarlos, y detectan {caught}.","see":"docs/sdlc/breaks.md"}
+ ],
+ "open": {"en":"It works in Argentine pesos only. When a person chooses to round the transfers, small debts can remain, and the page names them.","es":"Funciona solo en pesos argentinos. Si alguien elige redondear las transferencias, pueden quedar deudas chicas, y la página las nombra."}
+}

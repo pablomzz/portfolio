@@ -2,13 +2,14 @@
 // Builds the live portfolio from apps/projects.json: index.html, the picture of each project in pictures/, and each
 // project in projects/<id>/. Without a folder of job files the job board has the made-up jobs of apps/job-funnel/sample.
 // Beside the folder it writes <new folder>.needs.json: what the page asks claude.ai for, for the declaration at a publish.
-// It stops when a project has no text, no picture or no source, so a new entry in the list cannot leave a hole in the page.
+// It stops when a project has no text, no picture, no story or no source, so a new entry in the list cannot leave a hole in the page.
 const fs = require("fs");
 const path = require("path");
 const publicData = require("../one-page/public-data.js");
 const languages = require("../languages/build.js");
 const studio = require("./studio/build.js");
 const drawings = require("./studio/drawings.js");
+const stories = require("./stories.js");
 
 const repo = path.join(__dirname, "..", "..");
 const TEXTS = ["id", "name", "url", "folder", "line", "about", "for", "start", "note", "colour"];
@@ -38,6 +39,7 @@ function problems(projects) {
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
     ...(p.folder && (source(p, "build.js") || source(p, "site")) ? [] : [`${p.name} needs a folder with a build.js or a site/`]),
     ...Object.keys(p.needs || {}).filter((k) => !NEEDS.includes(k)).map((k) => `${p.name} needs "${k}", and inside.js does not know it`),
+    ...stories.problems(p),
     ...["en", "es"].map((lang) => picture(p.id, lang)).filter((f) => !fs.existsSync(path.join(__dirname, f))).map((f) => `${p.name} has no picture ${f}; run apps/portfolio/pictures.js`),
   ]);
   const ids = projects.map((p) => p.id);
@@ -60,7 +62,7 @@ function slide(p) {
    <i class="d" aria-hidden="true"></i>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
-   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
+   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button><a class="how" href="#${p.id}/built" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
@@ -74,6 +76,7 @@ function page(projects) {
     shapes: studio.shapes(),
     names: projects.map(name).join("\n"),
     slides: projects.map(slide).join("\n"),
+    stories: stories.views(projects),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),

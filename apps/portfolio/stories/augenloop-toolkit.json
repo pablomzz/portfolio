@@ -1,0 +1,19 @@
+{
+ "why": {"en":"A team that uses AI needs to know if it helps. These 20 small tools go from the numbers of today to a target, and then to experiments.","es":"Un equipo que usa IA necesita saber si le sirve. Estas 20 herramientas chicas van de los números de hoy a un objetivo, y después a los experimentos."},
+ "choice": {"en":"A made-up number can end in a real budget. So a sample keeps its mark until a person types over it, and a result counts as better only when two tests agree.","es":"Un número inventado puede terminar en un presupuesto real. Por eso un ejemplo mantiene su marca hasta que alguien escribe encima, y un resultado cuenta como mejora solo si dos pruebas coinciden."},
+ "with": [
+  {"en":"One plain page for each tool, with one shared script","es":"Una página simple por herramienta, con un script compartido"},
+  {"en":"Two statistical methods: a Mann-Whitney test and a bootstrap interval","es":"Dos métodos estadísticos: una prueba de Mann-Whitney y un intervalo bootstrap"},
+  {"en":"CSV files that are read in the browser","es":"Archivos CSV que se leen en el navegador"},
+  {"en":"No request to Claude and no shared database","es":"Ningún pedido a Claude y ninguna base de datos compartida"}
+ ],
+ "stages": [
+  {"en":"The first request is older than this repository. Before the portfolio became public, an accepted page asked for at least three real improvements in each project.","es":"El primer pedido es anterior a este repositorio. Antes de que el portfolio fuera público, una página aceptada pidió al menos tres mejoras reales en cada proyecto.","see":"docs/intent/261224-ready-for-visitors.md"},
+  {"en":"The rules are about honest numbers. Nothing measured is not zero, no target is worse than today, and an unclear date is left out and counted.","es":"Las reglas hablan de números honestos. No haber medido no es cero, ningún objetivo es peor que lo de hoy, y una fecha dudosa queda afuera y se cuenta.","see":"apps/augenloop-toolkit/CLAUDE.md"},
+  {"en":"The pages have light colours only. The build gives each colour its dark partner, so no tool needs a second design.","es":"Las páginas tienen solo colores claros. El armado le da a cada color su par oscuro, así ninguna herramienta necesita un segundo diseño.","see":"apps/augenloop-toolkit/dark.js"},
+  {"en":"The {cases} cases know the right number before the page runs. One came from a CSV file where 6.5 became 65, with no warning.","es":"Los {cases} casos saben el número correcto antes de que corra la página. Uno salió de un archivo CSV en el que 6.5 se convertía en 65, sin aviso.","see":"apps/augenloop-toolkit/cases.json"},
+  {"en":"A reader who did not write the repairs found that a number could become 1,000 times larger. What stays unclear is now left out and named.","es":"Una sesión que no escribió los arreglos encontró que un número podía volverse 1.000 veces más grande. Lo que queda dudoso ahora se deja afuera y se nombra.","see":"docs/reviews/261223-round-5.md"},
+  {"en":"From nine at night in Argentina, seven tools wrote the date of the next day. A review found it, and a case now keeps the right date.","es":"Desde las nueve de la noche en Argentina, siete herramientas escribían la fecha del día siguiente. Una revisión lo encontró, y ahora un caso cuida la fecha correcta.","see":"commit/3ec7ca0"}
+ ],
+ "open": {"en":"The cases cover the menu and 18 of the 20 tools. The models for money and time are simple, and their starting values are made up.","es":"Los casos cubren el menú y 18 de las 20 herramientas. Los modelos de dinero y de tiempo son simples, y sus valores iniciales son inventados."}
+}

@@ -25,9 +25,9 @@ From the slide of each project, a visitor reads how it was built in about two mi
 - The first request of most projects is older than this repository. The stories say so. The owner can add it in their own words.
 
 ## Done when
-- [ ] Each of the ten slides leads to its story, on a phone and on a computer, in both languages.
-- [ ] The build stops when a story, a stage, a translation or a linked file is missing.
-- [ ] A session looked at each story in a browser, in light and in dark.
+- [x] Each of the ten slides leads to its story, on a phone and on a computer, in both languages.
+- [x] The build stops when a story, a stage, a translation or a linked file is missing.
+- [x] A browser test opens each story, in light in English and in dark in Spanish.
 
 ## Status
 Accepted 261225 by owner

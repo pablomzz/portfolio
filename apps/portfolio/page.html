@@ -51,8 +51,8 @@ h1{grid-area:h1;font:400 clamp(24px,6.6vw,28px)/1.15 var(--serif);letter-spacing
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .act a{position:relative;background:var(--own);color:#fff}
 .act a:hover{filter:brightness(.9)}
-.act button{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
-.act button:hover{background:var(--ground)}
+.act button,.act .how{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
+.act .how{color:var(--ink)}.act button:hover,.act .how:hover{background:var(--ground);filter:none}
 .uses{align-self:center;padding:0 4px;font-size:14px}
 
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
@@ -122,6 +122,39 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 /* On a slide the hills start below the words. */
 .slide.light::before{inset:34% 0 0}.slide.light::after{display:none}
 @media(min-width:900px){.slide.light::before{inset:16% 0 0}}
+/* How a project was built: a page to read, under the light of its project. The hills end before the text begins. */
+.story>body>main{display:none}
+#stories{line-height:1.6}
+#stories .light{padding:4px max(var(--gutter),50% - 560px + var(--gutter)) clamp(90px,14vw,150px)}
+#stories .light::before{inset:auto 0 0;height:clamp(110px,17vw,190px)}#stories .light::after{display:none}
+#stories .top{display:flex;justify-content:space-between;align-items:center;margin:0 -12px}
+#stories .back{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
+#stories .back:hover{text-decoration:underline}
+#stories .back::before{content:"";width:7px;height:7px;margin-right:9px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+#stories .tongue{color:var(--ink)}
+#stories h1{padding:0;margin-top:clamp(20px,5vw,56px);font:500 15px/1.4 var(--sans);letter-spacing:0;outline:0}
+#stories h1 b{display:block;margin-top:6px;font:400 clamp(38px,6.4vw,76px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+#stories .say{margin-top:12px;font:italic 400 clamp(18px,1.8vw,23px)/1.4 var(--serif);max-width:36ch}
+#stories .act{margin:22px 0 0}
+#stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
+.why,.stages,.left,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+.why{display:grid;gap:32px;padding-top:28px}
+.why p,.why ul{margin-top:10px;max-width:62ch}
+.why li{padding:7px 0;border-top:1px solid var(--line)}.why li:first-child{border:0;padding-top:0}
+.stages{padding-top:clamp(48px,7vw,84px)}
+.hands{color:var(--soft);margin-top:8px;max-width:62ch}
+.stages ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:stage}
+.stages li{counter-increment:stage;display:grid;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
+.stages h3{margin:0;display:flex;align-items:center;gap:12px;font:400 21px/1.2 var(--serif)}
+.stages h3::before{content:counter(stage);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--own);color:#fff;font:600 14px var(--sans)}
+.stages h3+p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
+.stages li>div+div p{max-width:62ch}
+.stages a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
+.left{padding-top:26px}.left p{margin-top:10px;max-width:70ch}
+#stories footer{padding-top:44px;padding-bottom:48px;font-size:15px}
+#stories footer p{max-width:78ch}#stories footer span{display:inline;font:inherit}#stories footer p:not(.act) a{display:inline;padding:0}
+#stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}
+@media(min-width:900px){.why{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.stages li{grid-template-columns:260px minmax(0,1fr);gap:48px;padding:26px 0 20px}.left{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:32px}.left p{margin:0}}
 /* An open project fills the page under one bar. */
 .open{overflow:hidden}
 .open main{display:none}
@@ -147,7 +180,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
 /* On paper: the ten projects, one under the other, with what each one does. */
-@media print{.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
+@media print{.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>
 <body>
@@ -167,6 +200,9 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
  <p class="vh" role="status" id="told"></p>
  <footer><span data-es="¿Tenés una idea o algo no anda?">Do you have an idea, or does something not work?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribile a Pablo en LinkedIn">Write to Pablo on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a></footer>
 </main>
+<div id="stories" role="main" hidden>
+{{stories}}
+</div>
 <div id="app" hidden>
  <nav id="bar" aria-label="Projects" data-es-label="Proyectos">
   <a class="back" href="#projects" data-es="Proyectos">Projects</a>
@@ -181,9 +217,11 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 <script>
 {
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
-const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),frames=$('#frames'),pick=$('#pick');
+const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
-let now=0,open=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+// away: the carousel does not show, because a project is open or a person reads how one was built.
+let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
 const LANG='portfolio/lang';
@@ -195,7 +233,7 @@ function speak(l){
  title();
  pictures();
 }
-function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';document.title=open?`${nameOf(open)} · ${page}`:page}
+function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';const item=open||reading,name=item&&nameOf(item);document.title=open?`${name} · ${page}`:reading?`${lang==='es'?`Cómo se hizo ${name}`:`How ${name} was built`} · ${page}`:page}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
@@ -224,7 +262,7 @@ const at=i=>Math.min(slides[i].offsetLeft-slides[0].offsetLeft,box.scrollWidth-b
 const off=i=>Math.abs(box.scrollLeft-at(i))>2;
 const nearest=()=>slides.reduce((best,_,i)=>Math.abs(at(i)-box.scrollLeft)<Math.abs(at(best)-box.scrollLeft)?i:best,0);
 // Only the picture that shows and its neighbours load, in one language, and none under an open project.
-function pictures(){if(ready&&!open)for(const i of[now,now+1,now-1]){const img=slides[i]&&$('img',slides[i]);if(!img)continue;const src=`pictures/${slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1]){const img=slides[i]&&$('img',slides[i]);if(!img)continue;const src=`pictures/${slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
 function mark(i){
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
@@ -235,7 +273,7 @@ function mark(i){
 // Only the slide that shows takes the focus and is read aloud. The names reach all the others.
 function settle(){
  clearTimeout(timer);
- if(open||hand||wide!==box.clientWidth)return;   // behind an open project it has no size, a finger is on it, or the window has a new width: then the observer below puts the slide back
+ if(away()||hand||wide!==box.clientWidth)return;   // behind an open project it has no size, a finger is on it, or the window has a new width: then the observer below puts the slide back
  if(aim!==null&&off(aim)&&tries<5){
   // The browser is late, or stopped on the way. A jump on top of a slide that still runs would carry it one step too far. So wait until it stands, and slide again to the same place.
   const here=box.scrollLeft,runs=here!==seen,smooth=!still.matches&&tries<3;seen=here;
@@ -248,7 +286,7 @@ function settle(){
  if(i!==now)mark(i);
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
- if(off(i))timer=setTimeout(()=>{if(!open&&!hand&&off(i))show(i,{jump:true})},600);
+ if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
  if(old&&begun)$('#told').textContent=`${nameOf(slides[i])}, ${i+1} ${lang==='es'?'de':'of'} ${last+1}`;
 }
 // One step slides. A longer way jumps, so nobody watches eight slides pass.
@@ -259,23 +297,23 @@ function show(i,{jump=false}={}){
  box.scrollTo({left:at(i),behavior:smooth?'smooth':'instant'});
  clearTimeout(timer);timer=setTimeout(settle,smooth?700:60);
 }
-box.addEventListener('scroll',()=>{if(open||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
+box.addEventListener('scroll',()=>{if(away()||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
 // A finger or a wheel takes over from a name or an arrow.
 box.addEventListener('wheel',()=>{aim=null},{passive:true});
 box.addEventListener('touchstart',()=>{aim=null;hand=true},{passive:true});
 for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
 // A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
-new ResizeObserver(()=>{if(box.clientWidth>99&&!open)show(now,{jump:true})}).observe(box);
+new ResizeObserver(()=>{if(box.clientWidth>99&&!away())show(now,{jump:true})}).observe(box);
 // A new size of the window can move the slides by itself, also when only the height is new. That is nobody's scroll, so the slide that shows is the aim.
 // A window that is almost nothing for a moment, as when a browser takes a picture of the whole page, is not a size: the aim waits until it is back.
-addEventListener('resize',()=>{if(open||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
+addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
 names.forEach((b,i)=>b.onclick=()=>{show(i);if(box.getBoundingClientRect().top<0)scrollTo({top:0,behavior:still.matches?'instant':'smooth'})});
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
 document.addEventListener('keydown',e=>{
- if(open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(away()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const listed=names.includes(document.activeElement);
  const from=listed?names.indexOf(document.activeElement):now;   // the Tab key can stand on another name than the slide that shows
  const to={ArrowRight:from+1,ArrowLeft:from-1,...(listed?{ArrowDown:from+1,ArrowUp:from-1,Home:0,End:last}:{})}[e.key];
@@ -313,7 +351,7 @@ function sorry(item,f){
  again.focus();
 }
 function enter(item){
- quiet(item);
+ quiet(item);unread();
  let f=running.get(item.id);
  // While a project opens, its name is on the light of its colour.
  if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('.say',item).textContent));f=start(item)}
@@ -327,19 +365,30 @@ function enter(item){
  f.focus();
 }
 function leave(){
- if(!open)return;
+ if(!away())return;
  quiet(null);
- const item=open;open=null;hand=false;
+ const item=away(),way=reading?'.how':'.act a';open=null;hand=false;
+ if(reading){unread();scrollTo(0,0)}
  root.classList.remove('open');app.hidden=true;title();
- show(slides.indexOf(item),{jump:true});settle();$('.act a',item).focus({preventScroll:true});
+ show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
 }
+/* ---- how a project was built, before it opens. A project behind it stays as it was ---- */
+function read(item){
+ quiet(null);open=null;hand=false;
+ root.classList.remove('open');app.hidden=true;
+ reading=item;mark(slides.indexOf(item));
+ root.classList.add('story');stories.hidden=false;
+ for(const a of stories.children)a.hidden=a.dataset.of!==item.id;
+ title();scrollTo(0,0);$('article:not([hidden]) h1',stories).focus({preventScroll:true});
+}
+function unread(){reading=null;root.classList.remove('story');stories.hidden=true}
 // A project that goes to the back stops speaking and listening.
 function quiet(next){
  if(!open||open===next)return;
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
-// An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1.
-const go=()=>{const item=byId((/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase());if(!item)leave();else if(item!==open||part)enter(item)};
+// An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta/built is how it was built.
+const go=()=>{const[,id='',rest='']=/^#\/?([\w-]+)(.*)/.exec(location.hash)||[],item=byId(id.toLowerCase());if(!item)leave();else if(/^\/built\/?$/i.test(rest))read(item);else if(item!==open||part)enter(item)};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});

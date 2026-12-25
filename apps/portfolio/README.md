@@ -8,8 +8,9 @@ One page that holds the projects of this repository. A visitor swipes from one l
 2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `line` (one short sentence), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same six texts in Spanish of Argentina, with "vos"), `colour`, `phone`, and `needs`. In `phone` goes the part of its picture that a phone shows: the `left`, `top` and `width` in pixels of 1440 by 900. Choose a part of 600 to 800 pixels with the title in it. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
 3. Add the project to `apps/languages/build.js`, and write its texts in the other language. `apps/languages/README.md` says how. The build stops when a text is missing.
 4. Add the project to `apps/portfolio/pictures.js`, and run it. It takes two pictures of 1440 by 900, `apps/portfolio/pictures/<id>.en.jpg` and `<id>.es.jpg`.
-5. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry.
-6. Run `npm run test:portfolio`, then publish the page again.
+5. Write how it was built, in `apps/portfolio/stories/<id>.json`. The part below says how. The build stops without it.
+6. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry.
+7. Run `npm run test:portfolio`, then publish the page again.
 
 Leave out `"selector": true`. It is only for a page that has the row of links at its top, now the kit and the Job Funnel.
 
@@ -22,6 +23,16 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
 - **Addresses:** `#coreuta` opens Coreuta. The bar goes back to its slide.
 - **On paper:** a print has the ten projects one under the other, with what is behind Details.
+
+## How each project was built
+
+Each slide has a link, "How it was built". It opens a page to read before the project: why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and its known limits. The address is `#coreuta/built`, so a person can send it. `stories.js` makes it.
+
+- `stories/<id>.json` has `why`, `choice`, `with`, six `stages` and `open`, in English and in Spanish.
+- Say only what a record shows. When a stage has no record, say that.
+- Each stage has `see`: a file of this repository, or `commit/<id>`. The page links it as the proof.
+- Write `{cases}` for the number of cases of the project, and `{caught}` for the planted mistakes that they catch. The build counts both.
+- The build stops when a text, a stage, a language or a linked file is missing, and when an English sentence has more than 25 words.
 
 ## In two languages
 
