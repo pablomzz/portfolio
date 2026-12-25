@@ -1,6 +1,6 @@
 # Pablo Mazzeo: AI transformation and enablement
 
-I help teams use AI well, and check if it really helps. I am an agile coach at Accenture, and I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
+I help teams use AI well, and check if it really helps. I co-lead AI adoption in the internal IT of Accenture, where I am an agile coach, and I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
 
 This repository has ten projects that I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
 
@@ -30,7 +30,7 @@ Each change goes from an idea to a live page through the same steps, and each st
 
 The way of working follows two public articles: ["The path to an AI-native SDLC"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) and "The AI-native SDLC playbook" (Claude blog, 21 August 2026). This is independent work. Anthropic did not make, review or endorse it. The articles expect a team. Here one owner holds each gate: the owner accepts each intent and spec, and approves each pull request, release and publish.
 
-## Small apps for everyday life
+## More skills, in small everyday apps
 
 | | |
 |---|---|

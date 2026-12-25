@@ -66,6 +66,12 @@ function view(projects) {
   <section class="ways four"><h2 data-es="En las empresas">In companies</h2><div>
 ${blocks(about.work)}
   </div></section>
+  <section class="path"><h2 data-es="El recorrido">The path</h2><ul>
+${about.path.map((t) => `   <li><b>${t.from}${both("span", { en: ` to ${t.to.en}`, es: ` a ${t.to.es}` })}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
+  </ul></section>
+  <section class="also"><h2 data-es="Certificaciones, charlas y estudios">Certificates, talks and studies</h2><dl>
+${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
+  </dl></section>
   <section class="ways four"><h2 data-es="Cómo trabajo, en cuatro pasos">How I work, in four steps</h2><div>
 ${blocks(about.steps)}
   </div></section>
@@ -75,12 +81,6 @@ ${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}
   <section class="proof"><h2 data-es="Dónde verlo">Where to see it</h2><ul>
 ${about.proof.map((t) => { const p = of(t.id); return `   <li><h3>${both("span", { en: p.label, es: p.es.label })}</h3><div>${both("p", t)}<a href="#${p.id}-built">${both("span", { en: p.name, es: p.es.name })}</a></div></li>`; }).join("\n")}
   </ul></section>
-  <section class="path"><h2 data-es="El recorrido">The path</h2><ul>
-${about.path.map((t) => `   <li><b>${t.from}${both("span", { en: ` to ${t.to.en}`, es: ` a ${t.to.es}` })}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
-  </ul></section>
-  <section class="also"><h2 data-es="Y además">Also</h2><dl>
-${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
-  </dl></section>
   <section class="left"><h2 data-es="Quién hace qué">Who does what here</h2>${both("p", about.limits)}</section>
   <footer><p><span data-es="¿Querés hablar sobre la IA en tu equipo?">Do you want to talk about AI in your team?</span> linkedin.com/in/pablomzz</p>
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><a class="how" href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código">See the code</a></p></footer>

@@ -3,12 +3,12 @@
  "label": {"en": "AI transformation and enablement", "es": "Transformación y adopción de IA"},
  "line": {"en": "I help teams use AI well, and check if it really helps.", "es": "Ayudo a los equipos a usar bien la IA, y a comprobar si de verdad sirve."},
  "facts": [
-  {"en": ["Agile coach at Accenture since 2023", "I co-lead an AI adoption initiative for engineering teams"], "es": ["Agile coach en Accenture desde 2023", "Colidero una iniciativa de adopción de IA para equipos de ingeniería"]},
+  {"en": ["Co-lead of AI adoption at Accenture", "In internal IT, with engineering teams. Agile coach there since 2023"], "es": ["Colidero la adopción de IA en Accenture", "En el área interna de IT, con equipos de ingeniería. Agile coach ahí desde 2023"]},
   {"en": ["1,000+ people in AI workshops", "Five workshops on agentic AI, for international audiences"], "es": ["Más de 1.000 personas en talleres de IA", "Cinco talleres de IA agéntica, para públicos internacionales"]},
   {"en": ["20+ years in software", "18 of them at Sovos: developer, Scrum Master, manager of 20+ engineers"], "es": ["Más de 20 años en software", "18 en Sovos: desarrollo, Scrum Master, gerencia de más de 20 personas"]},
   {"en": ["Córdoba, Argentina", "GMT-3. Half the working day in common with Europe. Spanish, and English C2"], "es": ["Córdoba, Argentina", "GMT-3. Media jornada en común con Europa. Español, e inglés C2"]}
  ],
- "words": {"en": "Certified by Microsoft, OpenAI and Anthropic. I use Copilot, Claude Code, Rovo, ADKAR, DORA and SPACE.", "es": "Certificaciones de Microsoft, OpenAI y Anthropic. Uso Copilot, Claude Code, Rovo, ADKAR, DORA y SPACE."},
+ "words": {"en": "Tools: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Methods: ADKAR, DORA, SPACE. Certified by Microsoft, OpenAI, Anthropic, ICAgile and SAFe.", "es": "Herramientas: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Métodos: ADKAR, DORA, SPACE. Certificaciones de Microsoft, OpenAI, Anthropic, ICAgile y SAFe."},
  "first": [
   {
    "id": "about",
@@ -79,8 +79,8 @@
   },
   {
    "id": "ai-native-sdlc",
-   "en": "Agents write the code. Hooks ask a person before a risky step, evals test the guardrails, and three checks run before each merge.",
-   "es": "Los agentes escriben el código. Hay controles que le preguntan a una persona antes de un paso riesgoso, evals que prueban esos límites, y tres revisiones antes de cada cambio."
+   "en": "Agents write the code. Hooks ask a person before a risky step, evals test the guardrails, and three checks run before each merge. Written rules say which change is critical, and each incident has a record.",
+   "es": "Los agentes escriben el código. Hay controles que le preguntan a una persona antes de un paso riesgoso, evals que prueban esos límites, y tres revisiones antes de cada cambio. Hay reglas escritas que dicen qué cambio es crítico, y cada incidente tiene su registro."
   },
   {
    "id": "survival-kit",

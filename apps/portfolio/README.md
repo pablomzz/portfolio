@@ -18,7 +18,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 - **Who:** the first slide and the page `#about` say who Pablo is. The texts are in `about.json`, and `about.js` makes both. Each fact is in the owner's own CV, and the owner reads a new one before a publish. The build stops when a text or its Spanish is missing.
 - **Where to start:** the first slide leads to the page about Pablo and to three projects. The foot, each story and `#about` have a way to write to Pablo.
-- **Two groups:** "AI at work" comes first. Each name has its label under it. Each slide has its label above the title.
+- **Two groups:** "AI at work" comes first. Each name shows the label first and the name of the project under it. Each slide has its label above the title.
 - **Uses Claude:** a slide says so when `needs` of its project has `sample`, so a person knows it before the project opens.
 - **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
 - **The names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide. The count of the slides counts projects, so the slide about Pablo has none.

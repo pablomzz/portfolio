@@ -597,7 +597,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     };
   });
   check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
-  check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Apps para la vida cotidiana 7" : "AI at work 3,Small apps for everyday life 7"), seen.groups);
+  check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More skills, in small everyday apps 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
   await page.click("#about .act a");
