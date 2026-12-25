@@ -533,6 +533,8 @@ const STORIES = [
     for (const at of ["projects/job-funnel/index.html", "projects/job-funnel/es/index.html"]) {
       const { context, page, errors } = await open(browser, origin, at, {}, () => localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "Ana", city: "Córdoba", accept: "hybrid", ba: false, areas: [] })));
       await page.waitForSelector(".card");
+      // The work mode of a role comes with its details, and the board is right after they arrive.
+      await page.waitForFunction(() => document.querySelectorAll(".card").length === 6, null, { timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(600);
       const cards = await page.locator(".card .ttl").allTextContents();
       await page.click("#fltB");
