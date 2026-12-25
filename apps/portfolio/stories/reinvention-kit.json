@@ -1,0 +1,68 @@
+{
+ "why": {
+  "en": "Changing career takes structure, not only motivation. Pablo built this kit for agile coaches who move into AI work: 36 weeks, one hour a week, with proof of each skill.",
+  "es": "Cambiar de carrera pide estructura, no solo ganas. Pablo hizo este kit para agile coaches que pasan a trabajar con IA: 36 semanas, una hora por semana, con una prueba de cada habilidad."
+ },
+ "choice": {
+  "en": "The kit and the job search once shared one page, and neither was clear about its purpose. Pablo made them two projects again. The kit teaches and plans, and the Job Funnel holds the search.",
+  "es": "El kit y la búsqueda de empleo compartieron una página, y no quedaba claro para qué servía cada parte. Pablo los volvió a separar. El kit enseña y planifica, y el Job Funnel lleva la búsqueda."
+ },
+ "shows": {
+  "en": "Pablo can design an AI enablement program that fits a real working week. The kit also ran as a real software product, with more than 230 versions, reviews and a way back.",
+  "es": "Pablo puede diseñar un programa de adopción de IA que entra en una semana real de trabajo. También lo llevó como un producto de software de verdad, con más de 230 versiones, revisiones y una vuelta atrás."
+ },
+ "with": [
+  {
+   "en": "Plain JavaScript and CSS, with no framework",
+   "es": "JavaScript y CSS simples, sin framework"
+  },
+  {
+   "en": "A build script that joins small source files into one page",
+   "es": "Un script que une archivos chicos en una sola página"
+  },
+  {
+   "en": "Five plans kept as data, and checked at each build",
+   "es": "Cinco planes guardados como datos, que se revisan en cada armado"
+  },
+  {
+   "en": "Claude, as an advisory board that answers questions",
+   "es": "Claude, como un grupo de consejeros que responde preguntas"
+  }
+ ],
+ "stages": [
+  {
+   "en": "A change to what a coach sees starts as one page, with the problem and the result. One such page said that many coaches have one hour each weekday, and the plan asked for two.",
+   "es": "Un cambio en lo que se ve en el kit empieza como una página, con el problema y el resultado. Una de esas páginas decía que mucha gente tiene una hora por día, y el plan pedía dos.",
+   "see": "docs/intent/261025-one-hour-weekday.md"
+  },
+  {
+   "en": "The accepted page becomes a spec that also lists its doubts. One spec moved four optional fields out of the main view of the week, so the core work is what a coach sees first.",
+   "es": "La página aceptada se convierte en una especificación que también anota sus dudas. Una movió cuatro campos opcionales fuera de la vista principal de la semana, para que primero se vea el trabajo central.",
+   "see": "docs/spec/261026-optional-under-see-more.md"
+  },
+  {
+   "en": "Claude writes the code from a plan that names the files and the risks. A check fails when a change to the kit has no plan before it.",
+   "es": "Claude escribe el código a partir de un plan que nombra los archivos y los riesgos. Una revisión falla cuando un cambio del kit no tiene un plan antes.",
+   "see": "tools/check-plan-order.js"
+  },
+  {
+   "en": "This project has {cases} cases, and test suites in a real browser. One case came from a review: two open tabs deleted the progress of each other.",
+   "es": "Este proyecto tiene {cases} casos, y pruebas en un navegador real. Un caso salió de una revisión: dos pestañas abiertas se borraban el progreso entre sí.",
+   "see": "apps/kit/cases.json"
+  },
+  {
+   "en": "A release has a dry run, a saved copy of the live page, and steps to go back. Claude prepares it, and Pablo approves the publish.",
+   "es": "Cada versión tiene un ensayo, una copia guardada de la página publicada y los pasos para volver atrás. Claude la prepara y Pablo aprueba la publicación.",
+   "see": "apps/kit/README.md"
+  },
+  {
+   "en": "An alert was going to a place that nobody opened. The tests took 20 minutes to repair, and the process changed too. A list of what waits now opens each work session.",
+   "es": "Un aviso llegaba a un lugar que nadie abría. Arreglar las pruebas llevó 20 minutos, y también cambió el proceso. Ahora cada sesión de trabajo empieza con una lista de lo que espera.",
+   "see": "docs/incidents/261123-weekly-tests-red.md"
+  }
+ ],
+ "open": {
+  "en": "Simulated coaches tested the plan and shaped it. The next step is a group of real coaches, with their feedback in the place of the simulated one.",
+  "es": "El plan se probó con coaches simulados, y eso le dio forma. El próximo paso es un grupo de coaches reales, con su opinión en lugar de la simulada."
+ }
+}

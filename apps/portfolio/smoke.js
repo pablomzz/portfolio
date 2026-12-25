@@ -5,10 +5,11 @@
 //   - each project opens on the same page, with the bar above it; the Back button and the bar go to another one;
 //   - what one project saves, in the browser and in the account, never touches another one, and is there after a reload;
 //   - a change of language changes each project and loses nothing;
+//   - each slide leads to how its project was built, and from there to the project and back;
 //   - a board from another copy of the Job Funnel moves in with its file, and Claude's answers arrive in the Roleplay Academy.
 // claude.ai is made up here, and it refuses an object that another page made, as the real one can.
 // It blocks requests to other sites, so it needs no network. CHROMIUM=<path> uses that browser.
-/* global state, SCENARIOS */
+/* global axe, state, SCENARIOS */
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -16,7 +17,10 @@ const { chromium } = require("playwright");
 const { serve } = require("../one-page/test-page.js");
 const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build, page: portfolio, readList, needs } = require("./build.js");
+const stories = require("./stories.js");
 const { entry: studio } = require("./studio/build.js");
+
+const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 let bad = 0;
 const check = (name, ok, more = "") => {
@@ -515,6 +519,61 @@ async function changeLanguage(browser, url, projects) {
   await context.close();
 }
 
+// How each project was built: from its slide, before it opens. In English in the light on a phone, and in Spanish in the dark on a computer.
+async function howBuilt(browser, url, projects, { width, colorScheme, locale }, shots) {
+  const es = locale.startsWith("es"), at = `how it was built, ${width}, ${es ? "Spanish" : "English"}: `, errors = [];
+  const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme, locale });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors);
+  await page.addScriptTag({ content: AXE });
+  const hash = () => new URL(page.url()).hash, onSlide = (id) => page.waitForFunction((x) => document.querySelector("#stories").hidden && document.querySelector("#app").hidden && !document.getElementById(x).inert && document.activeElement === document.querySelector(`#${x} .how`), id);
+  for (const p of projects) {
+    const name = es ? p.es.name : p.name;
+    await choose(page, p.id);
+    await stands(page, p.id);
+    await page.click(`#${p.id} .how`);
+    await page.waitForSelector(`#stories [data-of="${p.id}"]`);
+    const seen = await page.evaluate(async () => {
+      const here = [...document.querySelectorAll("#stories article")].filter((a) => a.checkVisibility()), [a] = here;
+      const bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
+      return {
+        one: here.length, list: document.querySelector("main").checkVisibility(), top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"),
+        text: a.innerText, stages: a.querySelectorAll(".stages li").length, proofs: [...a.querySelectorAll(".stages a")].every((x) => x.href.startsWith("https://github.com/pablomzz/portfolio/") && x.target === "_blank"),
+        sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.stages a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length,
+        hidden: [...a.querySelectorAll("p,li,h1,h2,h3")].filter((x) => x.innerText.trim() && x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target),
+      };
+    });
+    check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
+    check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Pablo decide qué" : "Pablo decides what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    check(at + p.name + " says what it shows about Pablo, and has no date", seen.text.includes(es ? "Qué muestra de Pablo" : "What it shows about Pablo") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
+    check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
+    if (shots) await page.screenshot({ path: path.join(shots, `built-${p.id}-${width}-${colorScheme}.png`), fullPage: true });
+    await page.click(`#stories [data-of="${p.id}"] .back`);
+    check(at + p.name + " goes back to its slide", await onSlide(p.id).then(() => true, () => false));
+  }
+  // To the project and back with the button of the browser, then to the next story, and an address that somebody sent.
+  const [one, two] = projects;
+  await page.evaluate((id) => { location.hash = id + "-built"; }, one.id);
+  await page.click(`#stories [data-of="${one.id}"] header .act a`);
+  await frameOf(page, one.id);
+  check(at + "the project opens from its story", hash() === "#" + one.id && await page.evaluate(() => document.querySelector("#stories").hidden && !document.querySelector("#app").hidden));
+  await page.goBack();
+  check(at + "Back returns to the story", await page.waitForFunction((id) => document.querySelector("#app").hidden && document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), one.id).then(() => true, () => false));
+  await page.click(`#stories [data-of="${one.id}"] footer .how`);
+  check(at + "the next story comes after it", await page.waitForFunction((id) => scrollY === 0 && document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), two.id).then(() => true, () => false));
+  await page.click(`#stories [data-of="${two.id}"] .tongue`);
+  check(at + "the language changes in place", await page.evaluate(([id, title]) => document.querySelector(`#stories [data-of="${id}"] h2`).innerText === title, [two.id, es ? "Why it exists" : "Para qué existe"]));
+  await page.setViewportSize({ width: width + 40, height: 700 });
+  await page.waitForTimeout(700);
+  await page.click(`#stories [data-of="${two.id}"] .back`);
+  check(at + "a new size of the window in a story keeps the slide", await onSlide(two.id).then(() => true, () => false));
+  await page.goto("about:blank");
+  await page.goto(url + "#" + two.id[0].toUpperCase() + two.id.slice(1) + "-built/");
+  check(at + "an address that somebody sent opens the story", await page.locator(`#stories [data-of="${two.id}"]`).isVisible());
+  check(at + "no page errors", !errors.length, errors);
+  await context.close();
+}
+
 async function main(shots) {
   const projects = readList();
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
@@ -523,6 +582,9 @@ async function main(shots) {
   check("the build stops when a project does not say what a phone shows of its picture", /needs "phone"/.test(stop({ phone: { left: 900, top: 0, width: 800 } })) && /needs "phone"/.test(stop({ phone: undefined })));
   check("the build stops when a project has no source", /needs a folder/.test(stop({ folder: "apps/nothing" })));
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
+  const story = stories.read(projects[0].id), wrong = (change) => stories.problems(projects[0], { ...story, ...change }).join("; ");
+  check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
+  check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
   const rules = needs(projects).db.rules.map((r) => r.path);
   check("each database rule has the project's id", rules.length && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
 
@@ -536,6 +598,8 @@ async function main(shots) {
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1500, "light"]];
     await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
+    // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.
+    await Promise.all([howBuilt(browser, url, projects, { width: 320, colorScheme: "light", locale: "en-US" }, shots), howBuilt(browser, url, projects, { width: 1280, colorScheme: "dark", locale: "es-AR" }, shots)]);
   } finally {
     await browser.close();
     server.close();

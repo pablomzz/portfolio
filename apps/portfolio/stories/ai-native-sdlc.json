@@ -1,0 +1,64 @@
+{
+ "why": {
+  "en": "Meetings start cold, and this game warms them up in 15 minutes. It was also how Pablo practised a new way to build software with AI, one stage at a time.",
+  "es": "Las reuniones arrancan frías, y este juego las entibia en 15 minutos. También fue la forma en que Pablo practicó una manera nueva de construir software con IA, una etapa por vez."
+ },
+ "choice": {
+  "en": "One file and one shared screen won over a version where each person joins from their own phone.",
+  "es": "Un solo archivo y una pantalla compartida le ganaron a una versión en la que cada persona entra desde su teléfono."
+ },
+ "shows": {
+  "en": "Pablo practises a method before teaching it. Each stage was tried on a small, safe project, and the lessons were written down. Then the method went to nine more projects.",
+  "es": "Pablo practica un método antes de enseñarlo. Probó cada etapa en un proyecto chico y seguro, anotó lo que aprendió y después lo llevó a nueve más."
+ },
+ "with": [
+  {
+   "en": "Plain JavaScript in one page, with no library",
+   "es": "JavaScript simple en una página, sin bibliotecas"
+  },
+  {
+   "en": "A small build that joins the game and its story",
+   "es": "Un armado chico que une el juego y su historia"
+  },
+  {
+   "en": "Nothing stays after the game closes",
+   "es": "Nada queda guardado cuando se cierra el juego"
+  }
+ ],
+ "stages": [
+  {
+   "en": "First came one page about the problem: meetings start cold. It said what the game had to do, and it was approved before anyone built anything.",
+   "es": "Primero hubo una página sobre el problema: las reuniones arrancan frías. Decía qué tenía que hacer el juego, y se aprobó antes de construir nada.",
+   "see": "apps/ai-native-sdlc/source/story.html"
+  },
+  {
+   "en": "Each open question got an answer. The choice of one shared screen changed the first page, and the page was corrected.",
+   "es": "Cada pregunta abierta tuvo su respuesta. La decisión de usar una sola pantalla cambió la primera página, y la página se corrigió.",
+   "see": "apps/ai-native-sdlc/source/story.html"
+  },
+  {
+   "en": "The plan for the code was read before the code existed. It had no automatic tests, so they went in while that cost one paragraph.",
+   "es": "El plan del código se leyó antes de que existiera el código. No tenía pruebas automáticas, así que se sumaron cuando todavía costaba un párrafo.",
+   "see": "apps/ai-native-sdlc/source/story.html"
+  },
+  {
+   "en": "Three ways to look found three different faults: a test, screenshots, and playing the game. The project now has {cases} cases.",
+   "es": "Tres formas de mirar encontraron tres fallas distintas: una prueba, las capturas de pantalla y jugar. El proyecto tiene ahora {cases} casos.",
+   "see": "apps/ai-native-sdlc/cases.json"
+  },
+  {
+   "en": "A second review, with no knowledge of the first, found a fault that was marked as solved. A person typed 7.5, and the game kept 7.",
+   "es": "Una segunda revisión, que no conocía la primera, encontró una falla que figuraba como resuelta. Alguien escribía 7,5 y el juego guardaba 7.",
+   "see": "apps/ai-native-sdlc/source/story.html"
+  },
+  {
+   "en": "A reviewer found that a person who left the game and came back could see the secret number on the shared screen. It was repaired, and the repair has its own case.",
+   "es": "Una revisión encontró que, al salir del juego y volver, el número secreto se veía en la pantalla compartida. Se arregló, y el arreglo tiene su propio caso.",
+   "see": "commit/ca90a20"
+  }
+ ],
+ "open": {
+  "en": "The first files are not in this repository. So the first five stages rest on the story that was written from them, and the last one has its commit.",
+  "es": "Los primeros archivos no están en este repositorio. Por eso las primeras cinco etapas se apoyan en la historia que se escribió a partir de ellos, y la última tiene su commit."
+ }
+}

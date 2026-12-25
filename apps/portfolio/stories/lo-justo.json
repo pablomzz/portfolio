@@ -1,0 +1,64 @@
+{
+ "why": {
+  "en": "Friends go out, and not everyone orders the same. Pablo made this page for that moment: each person pays for what they had, with one transfer to an alias, as people do in Argentina.",
+  "es": "Un grupo sale, y no todo el mundo pide lo mismo. Pablo hizo esta página para ese momento: cada persona paga lo que consumió, con una transferencia a un alias, como se hace en Argentina."
+ },
+ "choice": {
+  "en": "A wrong sum makes one person pay for another. So the page counts in whole cents, the parts always add up, and a price that is not clear is refused and never guessed.",
+  "es": "Una suma equivocada hace que una persona pague por otra. Por eso la página cuenta en centavos enteros, las partes siempre suman el total, y un precio que no está claro se rechaza y nunca se adivina."
+ },
+ "shows": {
+  "en": "Pablo designs for how people really behave, and asks for proof when money is involved. Of the ten projects, this one has the tests that catch the most planted mistakes.",
+  "es": "Pablo diseña para lo que la gente hace de verdad, y pide pruebas cuando hay plata de por medio. De los diez proyectos, este tiene las pruebas que detectan más errores puestos a propósito."
+ },
+ "with": [
+  {
+   "en": "One page of plain JavaScript, with no library",
+   "es": "Una página de JavaScript simple, sin bibliotecas"
+  },
+  {
+   "en": "Transfers that match the largest debt with the largest credit",
+   "es": "Transferencias que unen la deuda más grande con el mayor saldo a favor"
+  },
+  {
+   "en": "Browser storage only: no account, no Claude, nothing sent",
+   "es": "Solo el navegador guarda datos: sin cuenta, sin Claude, sin enviar nada"
+  }
+ ],
+ "stages": [
+  {
+   "en": "The idea fits in one line of the first version: each person pays for what they had. The page moves no money. It says how much, and to which alias.",
+   "es": "La idea entra en una línea de la primera versión: cada persona paga lo que consumió. La página no mueve plata. Dice cuánto, y a qué alias.",
+   "see": "apps/lo-justo/README.md"
+  },
+  {
+   "en": "What must always hold is one short list, and each rule names the case that guards it. One says that a deletion can be undone, with its sums.",
+   "es": "Lo que siempre tiene que cumplirse es una lista corta, y cada regla nombra el caso que la cuida. Una dice que un borrado se puede deshacer, con sus sumas.",
+   "see": "apps/lo-justo/CLAUDE.md"
+  },
+  {
+   "en": "Two open tabs each kept their own bill, and the last one to save removed the work of the other. The repair keeps one bill in both.",
+   "es": "Dos pestañas abiertas tenían cada una su cuenta, y la última en guardar borraba lo de la otra. El arreglo mantiene una sola cuenta en las dos.",
+   "see": "commit/126d5a6"
+  },
+  {
+   "en": "A case said that a debt that grew must not stay marked as paid. The page said the opposite: one person had sent $ 5,000 and owed $ 20,000.",
+   "es": "Un caso decía que una deuda que creció no puede quedar marcada como pagada. La página decía lo contrario: alguien había enviado $ 5.000 y debía $ 20.000.",
+   "see": "docs/sdlc/tour.md"
+  },
+  {
+   "en": "Another Claude session read that repair and found a second way to lose the same money. That got a case too, and then Pablo approved the publish.",
+   "es": "Otra sesión de Claude leyó ese arreglo y encontró una segunda forma de perder la misma plata. También tuvo su caso, y después Pablo aprobó la publicación.",
+   "see": "docs/sdlc/tour.md"
+  },
+  {
+   "en": "The {cases} cases run again each week. A tool also plants 60 small mistakes to test them, and they catch {caught}.",
+   "es": "Los {cases} casos vuelven a correr cada semana. Una herramienta también pone 60 errores chicos para probarlos, y detectan {caught}.",
+   "see": "docs/sdlc/breaks.md"
+  }
+ ],
+ "open": {
+  "en": "It works in Argentine pesos. When a person chooses to round the transfers, small debts can remain, and the page names each one.",
+  "es": "Funciona en pesos argentinos. Si alguien elige redondear las transferencias, pueden quedar deudas chicas, y la página nombra cada una."
+ }
+}

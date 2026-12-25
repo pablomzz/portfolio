@@ -1,0 +1,64 @@
+{
+ "why": {
+  "en": "After reading the book Mosaicos, Pablo saw how lonely many people feel today, and wanted to help them connect. Here two people get to know each other in about an hour, one question at a time.",
+  "es": "Después de leer el libro Mosaicos, Pablo vio cuánta soledad siente hoy mucha gente, y quiso ayudar a que las personas se conecten. Acá dos personas se conocen en más o menos una hora, una pregunta por vez."
+ },
+ "choice": {
+  "en": "The questions follow a well-known study by Arthur Aron and others, in the same order and in new words. The names stay in the browser of the pair, and the Spanish names no gender.",
+  "es": "Las preguntas siguen un estudio conocido de Arthur Aron y otras personas, en el mismo orden y con otras palabras. Los nombres quedan en el navegador de la pareja, y el español no nombra el género."
+ },
+ "shows": {
+  "en": "Pablo starts from a human need and then decides where AI belongs. AI helped to build this page, and there is none inside it, because the moment belongs to two people.",
+  "es": "Pablo parte de una necesidad humana y después decide dónde va la IA. La IA ayudó a construir esta página, y adentro no hay nada de IA, porque el momento es de dos personas."
+ },
+ "with": [
+  {
+   "en": "One page of plain JavaScript, with no library",
+   "es": "Una página de JavaScript simple, sin bibliotecas"
+  },
+  {
+   "en": "A request to keep the screen on, a sound and a vibration",
+   "es": "Un pedido para dejar la pantalla prendida, un sonido y una vibración"
+  },
+  {
+   "en": "Browser storage only: no account and no Claude",
+   "es": "Solo el navegador guarda datos: sin cuenta y sin Claude"
+  }
+ ],
+ "stages": [
+  {
+   "en": "The page takes a published study and makes it easy for two people to use, one question at a time. Several rounds of design came next, and then a Spanish that names no gender.",
+   "es": "La página toma un estudio publicado y lo vuelve fácil de usar para dos personas, una pregunta por vez. Después vinieron varias rondas de diseño, y un español que no nombra el género.",
+   "see": "apps/mas-cerca/README.md"
+  },
+  {
+   "en": "The rules protect a private moment. No key and no swipe ends the four minutes, and the page has no code that sends the names.",
+   "es": "Las reglas cuidan un momento privado. Ninguna tecla ni gesto corta los cuatro minutos, y la página no tiene código que envíe los nombres.",
+   "see": "apps/mas-cerca/CLAUDE.md"
+  },
+  {
+   "en": "Pablo changed the name from Más cerca to Vaivén. The folder and the saved data kept the old name on purpose, so nobody lost their place.",
+   "es": "Pablo cambió el nombre de Más cerca a Vaivén. La carpeta y los datos guardados mantienen el nombre viejo a propósito, así nadie perdió su lugar.",
+   "see": "apps/mas-cerca/README.md"
+  },
+  {
+   "en": "The {cases} cases use a made-up screen and clock. One came from a real fault: a reload put the four minutes back at the start.",
+   "es": "Los {cases} casos usan una pantalla y un reloj inventados. Uno salió de una falla real: al recargar, los cuatro minutos volvían a empezar.",
+   "see": "apps/mas-cerca/cases.json"
+  },
+  {
+   "en": "The risk of each project is on record. This one has the lowest level, because it shows questions and saves two names in one browser.",
+   "es": "El riesgo de cada proyecto está anotado. Este tiene el nivel más bajo, porque muestra preguntas y guarda dos nombres en un navegador.",
+   "see": "ops/projects.json"
+  },
+  {
+   "en": "A test with one hundred simulated visitors found a gap. The page asks about death, so it now says that a question can wait.",
+   "es": "Una prueba con cien visitas simuladas encontró un hueco. La página pregunta por la muerte, así que ahora dice que una pregunta puede esperar.",
+   "see": "docs/intent/261225-hundred-new-perspectives.md"
+  }
+ ],
+ "open": {
+  "en": "The next step is a test of the four minutes on real phones, because some can turn off their screen. A person should also compare the Spanish questions with the study.",
+  "es": "El próximo paso es probar los cuatro minutos en teléfonos reales, porque algunos pueden apagar la pantalla. También falta que una persona compare las preguntas en español con el estudio."
+ }
+}

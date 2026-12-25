@@ -1,0 +1,68 @@
+{
+ "why": {
+  "en": "Teams adopt AI tools, and leaders cannot tell if the work got better. These 20 small tools help a team to measure honestly, choose a target and improve with experiments.",
+  "es": "Los equipos adoptan herramientas de IA, y quienes lideran no saben si el trabajo mejoró. Estas 20 herramientas chicas ayudan a medir con honestidad, elegir un objetivo y mejorar con experimentos."
+ },
+ "choice": {
+  "en": "A made-up number can end in a real budget. So a sample keeps its mark until a person types over it, and a result counts as better only when two tests agree.",
+  "es": "Un número inventado puede terminar en un presupuesto real. Por eso un ejemplo mantiene su marca hasta que alguien escribe encima, y un resultado cuenta como mejora solo si dos pruebas coinciden."
+ },
+ "shows": {
+  "en": "The way Pablo works with teams, as tools that anyone can try. Adoption is not impact, teams are measured and not people, and each number has something that keeps it honest.",
+  "es": "La forma en que Pablo trabaja con los equipos, en herramientas que se pueden probar. Adopción no es impacto, se mide a los equipos y no a las personas, y cada número tiene algo que lo mantiene honesto."
+ },
+ "with": [
+  {
+   "en": "One plain page for each tool, with one shared script",
+   "es": "Una página simple por herramienta, con un script compartido"
+  },
+  {
+   "en": "Two statistical methods: a Mann-Whitney test and a bootstrap interval",
+   "es": "Dos métodos estadísticos: una prueba de Mann-Whitney y un intervalo bootstrap"
+  },
+  {
+   "en": "CSV files that are read in the browser",
+   "es": "Archivos CSV que se leen en el navegador"
+  },
+  {
+   "en": "No request to Claude and no shared database",
+   "es": "Ningún pedido a Claude y ninguna base de datos compartida"
+  }
+ ],
+ "stages": [
+  {
+   "en": "The idea was one loop: see, measure, target, experiment and learn. It joins known measures of software teams with Toyota Kata, a routine to improve in small steps.",
+   "es": "La idea fue un solo ciclo: ver, medir, apuntar, experimentar y aprender. Une medidas conocidas de equipos de software con Toyota Kata, una rutina para mejorar de a pasos chicos.",
+   "see": "apps/augenloop-toolkit/source/tools/method.html"
+  },
+  {
+   "en": "The rules are about honest numbers. Nothing measured is not zero, no target is worse than today, and an unclear date is left out and counted.",
+   "es": "Las reglas hablan de números honestos. No haber medido no es cero, ningún objetivo es peor que lo de hoy, y una fecha dudosa queda afuera y se cuenta.",
+   "see": "apps/augenloop-toolkit/CLAUDE.md"
+  },
+  {
+   "en": "The pages have light colours only. The build gives each colour its dark partner, so no tool needs a second design.",
+   "es": "Las páginas tienen solo colores claros. El armado le da a cada color su par oscuro, así ninguna herramienta necesita un segundo diseño.",
+   "see": "apps/augenloop-toolkit/dark.js"
+  },
+  {
+   "en": "The {cases} cases know the right number before the page runs. One came from a CSV file where 6.5 became 65, with no warning.",
+   "es": "Los {cases} casos saben el número correcto antes de que corra la página. Uno salió de un archivo CSV en el que 6.5 se convertía en 65, sin aviso.",
+   "see": "apps/augenloop-toolkit/cases.json"
+  },
+  {
+   "en": "A reader who did not write the repairs found that a number could become 1,000 times larger. What stays unclear is now left out and named.",
+   "es": "Una sesión que no escribió los arreglos encontró que un número podía volverse 1.000 veces más grande. Lo que queda dudoso ahora se deja afuera y se nombra.",
+   "see": "docs/reviews/261223-round-5.md"
+  },
+  {
+   "en": "From nine at night in Argentina, seven tools wrote the date of the next day. A review found it, and a case now keeps the right date.",
+   "es": "Desde las nueve de la noche en Argentina, siete herramientas escribían la fecha del día siguiente. Una revisión lo encontró, y ahora un caso cuida la fecha correcta.",
+   "see": "commit/3ec7ca0"
+  }
+ ],
+ "open": {
+  "en": "The models for money and time are simple, with made-up starting values that say so. The next step is to try them with the numbers of a real team.",
+  "es": "Los modelos de dinero y de tiempo son simples, con valores iniciales inventados que lo dicen. El próximo paso es usarlos con los números de un equipo real."
+ }
+}
