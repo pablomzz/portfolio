@@ -524,7 +524,7 @@ const STORIES = [
     await frame.waitForSelector("#libG button", { state: "attached" });
     const under = [...pictures];
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
-    is(early.join() === "reinvention-kit.es.jpg,job-funnel.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
+    is(early.join() === "augenloop-toolkit.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
     await context.close();
   }],
   // Found by the test with thirty new perspectives, on 24 December 2026.
@@ -670,7 +670,7 @@ const STORIES = [
   ["portfolio", "on paper the front page has the ten projects, with what each one does", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "index.html");
     await page.emulateMedia({ media: "print" });
-    const seen = await page.evaluate(() => [...document.querySelectorAll(".slide")].filter((s) => s.checkVisibility() && s.querySelector(".more").checkVisibility()).map((s) => { const r = s.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top) }; }));
+    const seen = await page.evaluate(() => [...document.querySelectorAll(".slide")].filter((s) => s.checkVisibility() && s.querySelector(".more")?.checkVisibility()).map((s) => { const r = s.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top) }; }));
     is(seen.length === 10 && seen.every((r, i) => r.left >= 0 && r.right <= 1281 && (!i || r.top > seen[i - 1].top)), seen);
     await context.close();
   }],

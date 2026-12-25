@@ -1,0 +1,47 @@
+{
+ "name": "Pablo Mazzeo",
+ "label": {"en": "AI enablement and developer productivity", "es": "Adopción de IA y productividad de desarrollo"},
+ "line": {"en": "I help teams use AI well, and check if it really helps.", "es": "Ayudo a los equipos a usar bien la IA, y a comprobar si de verdad sirve."},
+ "facts": [
+  {"en": ["20+ years in software", "Developer, Scrum Master, manager and agile coach, at Sovos and Accenture"], "es": ["Más de 20 años en software", "Desarrollo, Scrum Master, gerencia y coaching ágil, en Sovos y Accenture"]},
+  {"en": ["1,000+ people in AI workshops", "Coach, founder of a community of practice, speaker in several countries"], "es": ["Más de 1.000 personas en talleres de IA", "Coaching, una comunidad de práctica fundada, charlas en varios países"]},
+  {"en": ["Córdoba, Argentina", "GMT-3. Spanish, and English at level C2"], "es": ["Córdoba, Argentina", "GMT-3. Español, e inglés de nivel C2"]}
+ ],
+ "first": [
+  {"id": "augenloop-toolkit", "en": "See if AI helps a team", "es": "Ver si la IA ayuda a un equipo"},
+  {"id": "reinvention-kit", "en": "Teach people to work with AI", "es": "Enseñar a trabajar con IA"},
+  {"id": "ai-native-sdlc", "en": "Build software with AI agents", "es": "Construir software con agentes de IA"}
+ ],
+ "short": {
+  "en": "Agile coach and hands-on AI enabler in Córdoba, Argentina, with more than 20 years in software delivery. He takes AI from a first use to a measured result: he finds where it helps, builds a small proof, teaches people and measures the change.",
+  "es": "Agile coach que trabaja con IA de forma práctica, en Córdoba, Argentina, con más de 20 años en entrega de software. Lleva la IA desde un primer uso hasta un resultado medido: busca dónde ayuda, arma una prueba chica, enseña y mide el cambio."
+ },
+ "ways": [
+  {"en": ["With people", "I led five workshops on agentic AI for international audiences, with more than 1,000 people. I coach teams, start communities of practice, and teach responsible use of AI. ADKAR is my way to plan a change with the people in it."], "es": ["Con las personas", "Di cinco talleres de IA agéntica para públicos internacionales, con más de 1.000 personas. Hago coaching de equipos, armo comunidades de práctica y enseño el uso responsable de la IA. Uso ADKAR para planificar un cambio con la gente que lo vive."]},
+  {"en": ["With numbers", "Adoption is not impact. A licence in use does not show that the work got better. I use DORA, SPACE and DevEx to look at teams, never to rank people. I bring what I find to teams and to senior leaders."], "es": ["Con los números", "Adopción no es impacto. Una licencia en uso no muestra que el trabajo haya mejorado. Uso DORA, SPACE y DevEx para mirar equipos, nunca para armar un ranking de personas. Llevo lo que encuentro a los equipos y a la dirección."]},
+  {"en": ["With the tools", "Claude Code, GitHub Copilot, Microsoft 365 Copilot, and Atlassian Rovo, Jira and Confluence. I build proofs of concept, agents and automations. Each agent comes with a guide, so that others can adapt it."], "es": ["Con las herramientas", "Claude Code, GitHub Copilot, Microsoft 365 Copilot, y Rovo, Jira y Confluence de Atlassian. Construyo pruebas de concepto, agentes y automatizaciones. Cada agente viene con una guía, para que otras personas lo adapten."]}
+ ],
+ "proof": [
+  {"id": "augenloop-toolkit", "en": "Twenty tools measure a team before and after AI. A result counts as better only when two statistical tests agree.", "es": "Veinte herramientas miden a un equipo antes y después de la IA. Un resultado cuenta como mejora solo si dos pruebas estadísticas coinciden."},
+  {"id": "reinvention-kit", "en": "A learning programme of 36 weeks, one hour a week. Each skill ends with something that a person can show.", "es": "Un programa de 36 semanas, una hora por semana. Cada habilidad termina con algo que se puede mostrar."},
+  {"id": "ai-native-sdlc", "en": "Agents write the code, and rules, tests and reviews stand around them. A person approves what goes out.", "es": "Los agentes escriben el código, con reglas, pruebas y revisiones alrededor. Una persona aprueba lo que sale."},
+  {"id": "survival-kit", "en": "An emergency guide, where a mistake can hurt someone. It uses official sources, and says what a person still has to check.", "es": "Una guía para emergencias, donde un error puede lastimar a alguien. Usa fuentes oficiales, y dice qué falta que revise una persona."},
+  {"id": "job-funnel", "en": "A CV and a list of applications are private. The public code holds none, and a check stops personal data.", "es": "Un CV y una lista de postulaciones son privados. El código público no tiene ninguno, y una revisión frena los datos personales."}
+ ],
+ "path": [
+  {"from": "2023", "en": ["Agile coach, Accenture", "Developer productivity and AI enablement: coaching, workshops, and measures of how teams deliver."], "es": ["Agile coach, Accenture", "Productividad de desarrollo y adopción de IA: coaching, talleres y medición de cómo entregan los equipos."]},
+  {"from": "2019", "en": ["Tech manager, Sovos", "Led and coached more than 20 engineers. Moved the development of a product from the USA to Argentina, with the old systems still running."], "es": ["Tech manager, Sovos", "Liderazgo y coaching de más de 20 personas de ingeniería. Llevó el desarrollo de un producto de Estados Unidos a la Argentina, con los sistemas anteriores en marcha."]},
+  {"from": "2011", "en": ["Scrum Master, Sovos", "Three teams in a company-wide agile transformation, with LeSS and Scrum@Scale. Founded the agile community of practice."], "es": ["Scrum Master, Sovos", "Tres equipos en la transformación ágil de toda la empresa, con LeSS y Scrum@Scale. Fundó la comunidad de práctica ágil."]},
+  {"from": "2005", "en": ["Developer, QA and process engineer, Sovos", "Source control, build and deploy, and the workflows around them."], "es": ["Desarrollo, QA e ingeniería de procesos, Sovos", "Control de código, armado y despliegue, y los flujos de trabajo alrededor."]}
+ ],
+ "more": [
+  {"en": ["Talks and writing", "Global Scrum Gathering in Prague, and regional Scrum Gatherings in Ecuador and Bolivia. On LinkedIn, a series about building with an AI-native SDLC."], "es": ["Charlas y textos", "Global Scrum Gathering en Praga, y Scrum Gatherings regionales en Ecuador y Bolivia. En LinkedIn, una serie sobre construir con un SDLC nativo de IA."]},
+  {"en": ["Communities", "Organiser in Ágiles Córdoba, Ágiles Argentina and Ágiles Latinoamérica."], "es": ["Comunidades", "Parte de la organización de Ágiles Córdoba, Ágiles Argentina y Ágiles Latinoamérica."]},
+  {"en": ["Certificates", "Microsoft AI Transformation Leader, AI Leadership (OpenAI), Claude Certified Associate (Anthropic). ICAgile coaching and facilitation (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, and Atlassian specialist in Agile DevOps, ITSM and Teamwork Collection."], "es": ["Certificaciones", "Microsoft AI Transformation Leader, AI Leadership (OpenAI), Claude Certified Associate (Anthropic). Coaching y facilitación de ICAgile (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, y especialista de Atlassian en Agile DevOps, ITSM y Teamwork Collection."]},
+  {"en": ["Languages", "Spanish is my first language. English C2 (EF SET)."], "es": ["Idiomas", "Español como lengua materna. Inglés C2 (EF SET)."]}
+ ],
+ "limits": {
+  "en": "The ten projects are personal work. I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests. Results from my work in companies are not on this page. Ask me about them.",
+  "es": "Los diez proyectos son trabajo personal. Decido qué se construye, pongo las reglas y apruebo cada publicación. Claude escribe la mayor parte del código y las pruebas. Los resultados de mi trabajo en empresas no están en esta página: preguntame por ellos."
+ }
+}

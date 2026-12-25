@@ -10,10 +10,13 @@ const languages = require("../languages/build.js");
 const studio = require("./studio/build.js");
 const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
+const about = require("./about.js");
 
 const repo = path.join(__dirname, "..", "..");
-const TEXTS = ["id", "name", "url", "folder", "line", "about", "for", "start", "note", "colour"];
-const BOTH = ["name", "line", "about", "for", "start", "note"];
+const TEXTS = ["id", "name", "url", "folder", "label", "line", "about", "for", "start", "note", "colour"];
+const BOTH = ["name", "label", "line", "about", "for", "start", "note"];
+// The two groups of names, in their order. In "work" each name has a few words under it.
+const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "Everyday life", "Vida cotidiana"]];
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -31,9 +34,10 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
+    ...(GROUPS.some(([g]) => g === p.group) ? [] : [`${p.name} needs a "group": ${GROUPS.map(([g]) => g).join(" or ")}`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
     ...(drawings.D[p.drawing] ? [] : [`${p.name} needs a drawing from studio/drawings.js`]),
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
@@ -42,8 +46,9 @@ function problems(projects) {
     ...stories.problems(p),
     ...["en", "es"].map((lang) => picture(p.id, lang)).filter((f) => !fs.existsSync(path.join(__dirname, f))).map((f) => `${p.name} has no picture ${f}; run apps/portfolio/pictures.js`),
   ]);
-  const ids = projects.map((p) => p.id);
-  return found.concat(ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
+  const ids = projects.map((p) => p.id), at = projects.map((p) => GROUPS.findIndex(([g]) => g === p.group));
+  if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides");
+  return found.concat(about.problems(projects), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
 const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.existsSync(f));
@@ -52,7 +57,15 @@ const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.exi
 const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 
 const mark = (p) => `--own:${p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
-const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span ${es(p, "name")}>${esc(p.name)}</span></button></li>`;
+const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i>${p.group === "work" ? `<span><span ${es(p, "name")}>${esc(p.name)}</span><small ${es(p, "label")}>${esc(p.label)}</small></span>` : `<span ${es(p, "name")}>${esc(p.name)}</span>`}</button></li>`;
+const me = `--own:${about.COLOUR};--d:${drawings.url("people").replace(/'/g, "%27")}`;
+const names = (projects) => ` <ul>
+  <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre Pablo">About Pablo</span></button></li>
+ </ul>
+` + GROUPS.map(([g, en, spanish]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
+ <ul aria-labelledby="group-${g}">
+${projects.filter((p) => p.group === g).map(name).join("\n")}
+ </ul>`).join("\n");
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
 const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
@@ -60,9 +73,10 @@ const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${
 function slide(p) {
   return `  <div class="slide light" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}>
    <i class="d" aria-hidden="true"></i>
+   <p class="label" ${es(p, "label")}>${esc(p.label)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
-   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
+   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
@@ -74,9 +88,9 @@ function page(projects) {
   if (bad.length) throw new Error(bad.join("; "));
   const parts = {
     shapes: studio.shapes(),
-    names: projects.map(name).join("\n"),
-    slides: projects.map(slide).join("\n"),
-    stories: stories.views(projects),
+    names: names(projects),
+    slides: [about.slide(), ...projects.map(slide)].join("\n"),
+    stories: about.view(projects) + "\n" + stories.views(projects),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
