@@ -373,7 +373,21 @@ const DATE_RX=new RegExp('('+MRX+'(?:19|20)\\d{2})\\s*(?:-|–|—|to|a|al)\\s*(
 function heuristic(text){
   const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean), d={basics:{},roles:[],lists:{}};
   d.basics.name=lines[0]||''; const em=/[\w.+-]+@[\w-]+\.[\w.]+/.exec(text); if(em)d.basics.email=em[0];
-  const li=/linkedin\.com\/in\/[\w-]+/i.exec(text); if(li)d.basics.linkedin=li[0]; const ph=/\+?\d[\d\s().-]{8,}\d/.exec(text); if(ph)d.basics.phone=ph[0].trim();
+  const li=/linkedin\.com\/in\/[\w-]+/i.exec(text); if(li)d.basics.linkedin=li[0];
+  /* a line with a range of years is a job or a school, and an identity number or a date of birth is no phone */
+  const ph=lines.filter(l=>!DATE_RX.test(l)&&!/\b\d{1,2}[\/.]\d{4}\b|\b(?:19|20)\d{2}[-\/.]\d{1,2}\b/.test(l)).map(l=>(l.replace(/\b(?:dni|cui[lt]|passport|pasaporte|nacimiento|birth|nac)\b[^\d+]{0,12}[\d.\/ -]+/gi,' ').match(/\+?\d[\d\s().-]{8,}\d/g)||[]).find(x=>x.replace(/\D/g,'').length<16)).find(Boolean); if(ph)d.basics.phone=ph.trim();
+  /* Before the first heading. An empty box is better than a wrong word in it, so only two forms count: the part with a comma beside
+     the ways to write, or a line that ends in a country, is the place; a short line of its own is the headline. */
+  const PLACE=/,\s*(?:argentina|uruguay|chile|brasil|brazil|paraguay|bolivia|per[uú]|colombia|ecuador|venezuela|m[eé]xico|espa[nñ]a|spain|portugal|usa|united states|estados unidos|united kingdom|reino unido)\.?$/i,
+    OTHER=/^(?:top skills|aptitudes|contact|datos personales|personal (?:data|details|information)|informaci[oó]n personal|objecti|career objective|professional|perfil|objetivo|curr[ií]culum|resume$|r[eé]sum[eé]$|cv$)/i,
+    label=x=>x.replace(/^(?:location|address|ubicaci[oó]n|domicilio|direcci[oó]n|lugar)\s*:\s*/i,'');
+  for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&(OTHER.test(l)||HEADS.some(x=>x[1].test(l)))))break;
+    const parts=l.split(/\s*[|·•]\s*/).filter(Boolean),plain=parts.filter(x=>!/[@\d]|https?:|www\.|linkedin\.|github\.|\.com\b/i.test(x)).map(label),ways=/@|\+?\d[\d\s().-]{8,}\d|https?:|www\.|linkedin\.|github\./i.test(l);
+    const at=ways?plain.find(x=>PLACE.test(x))||plain.find(x=>/,/.test(x)):parts.length===1&&PLACE.test(l)&&label(l);
+    if(at){if(at.length<60&&!d.basics.location)d.basics.location=at;continue;}
+    if(ways)continue;
+    if(l.length>90||/[.!?:]$/.test(l)||/^[^:]{1,20}:/.test(l))break;
+    if(!d.basics.headline&&/[a-záéíóúñ]/.test(l))d.basics.headline=l;}
   let sec='',role=null,sum=[];
   lines.slice(1).forEach(l=>{
     const h=l.length<40&&HEADS.find(x=>x[1].test(l)); if(h){sec=h[0];role=null;return;}
@@ -856,7 +870,7 @@ function renderVault(){
     '<div class="grid2">'+fld('name','Name')+fld('location','Location')+fld('email','Email','add before sending')+fld('phone','Phone','optional')+fld('linkedin','LinkedIn')+fld('avail','How you can be hired','e.g. Remote, UTC-3, contractor or employee',1)+fld('headline','Headline','',1)+'</div>'+
     '<label class="f"><span>Summary</span><textarea id="f_summary" data-basic="summary" rows="3">'+esc(bx('summary'))+'</textarea></label></div>'+
     sec('exp','Experience','newest first','Add role')+sec('proj','Projects','public work that shows how you think','Add project')+
-    state.lists.map(l=>'<div class="card"><h2>'+esc(l.title)+'</h2>'+l.items.map(i=>'<div class="bul'+(isOn(i.id)?'':' off')+'"><input type="checkbox" aria-label="Include line: '+esc(tx(i).slice(0,60))+'" data-tog="'+i.id+'"'+(isOn(i.id)?' checked':'')+'><input type="text" id="li_'+i.id+'" aria-label="'+esc(l.title)+' line" data-item="'+i.id+'" value="'+esc(tx(i))+'"><button class="ghost" data-act="deli" data-id="'+i.id+'" aria-label="Delete line">Delete</button>'+metaChips(i)+(i.tr?'<div class="chips"><button class="chip warn" data-act="oktr" data-id="'+i.id+'">Translated by Claude: click once checked</button></div>':'')+'</div>').join('')+
+    state.lists.map(l=>'<div class="card"><h2 id="h_'+esc(l.id)+'">'+esc(l.title)+'</h2>'+l.items.map(i=>'<div class="bul'+(isOn(i.id)?'':' off')+'"><input type="checkbox" aria-label="Include line: '+esc(tx(i).slice(0,60))+'" data-tog="'+i.id+'"'+(isOn(i.id)?' checked':'')+'><input type="text" id="li_'+i.id+'" aria-labelledby="h_'+esc(l.id)+'" data-item="'+i.id+'" value="'+esc(tx(i))+'"><button class="ghost" data-act="deli" data-id="'+i.id+'" aria-label="Delete line">Delete</button>'+metaChips(i)+(i.tr?'<div class="chips"><button class="chip warn" data-act="oktr" data-id="'+i.id+'">Translated by Claude: click once checked</button></div>':'')+'</div>').join('')+
       '<div><button data-act="addi" data-id="'+l.id+'">Add line</button></div></div>').join('')+
     renderAngles()+
     '<div class="card"><h2>Layout, backup and your data</h2><div class="row">'+
@@ -972,7 +986,7 @@ function renderPreview(){
   if(odd.length){
     if(uniState==='loading')c.push('<span class="chip none">loading a wider font for the PDF</span>');
     else{const miss=uniState==='ok'?uniMissing:odd;if(miss.length)c.push('<span class="chip bad" title="The PDF font has no shape for these. Replace them, or use the Word file.">PDF cannot print: '+esc(miss.slice(0,8).join(' '))+'</span>');}}
-  if(pages) c.push(pages>cap?'<button class="chip warn" data-x="fit" title="Switches to compact spacing, then switches off lines from the oldest roles first. Nothing is deleted.">'+pages+' pages: fit to '+cap+'</button>':'<span class="chip ok">'+pages+(pages===1?' page':' pages')+'</span>');
+  if(pages) c.push(pages>cap?'<button class="chip warn" data-x="fit" title="Switches to compact spacing, then switches off lines from the oldest roles first. Nothing is deleted.">'+pages+' pages: fit to '+cap+'</button>':'<span class="chip ok">'+(pages===1?'1 page':pages+' pages')+'</span>');
   if(!b.email) c.push('<span class="chip bad">add your email</span>');
   const vis=allBullets().filter(x=>isOn(x.b.id)&&isOn(x.r.id));
   const dr=vis.filter(x=>x.b.draft||x.b.tr).length; if(dr) c.push('<span class="chip warn">'+dr+' bullet'+(dr>1?'s':'')+' to check</span>');

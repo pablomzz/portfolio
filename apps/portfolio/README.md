@@ -21,6 +21,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **The ten names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide.
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
 - **Addresses:** `#coreuta` opens Coreuta. The bar goes back to its slide.
+- **On paper:** a print has the ten projects one under the other, with what is behind Details.
 
 ## In two languages
 
@@ -41,7 +42,7 @@ The projects look like the work of one studio. The look comes from the survival 
 - **On each slide and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
 - **Inside a project:** `studio/`. The build adds it as one style, so no project changes its source.
 
-It does not move for a person who asks for less motion.
+It does not move for a person who asks for less motion. High contrast takes each ground away, so there the drawings get the colour of the text, and an outline shows the view that is open.
 
 ## How it holds a project
 
@@ -54,6 +55,7 @@ It does not move for a person who asks for less motion.
 - A link from one project to the own address of another one opens it here.
 - A link to another site opens in a new tab, also when the project gives it no `target`.
 - Without claude.ai around the page, a project waits for it once, for three seconds. Then each part answers at once that it is not there.
+- The Job Funnel can show the scores of its first reader. The build turns that off, because the job files here have none. So the owner sets up a search like any other person.
 - The Job Funnel's two languages read the same job files, so the page has them once, in `projects/jobs-data/`. The kit has no job files here.
 
 ## Build it and publish it

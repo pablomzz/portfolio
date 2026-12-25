@@ -91,14 +91,17 @@ function whole(node) {
   return { text, values };
 }
 
-// saved: the names of lists whose texts a person picks and the page saves, so they are names too.
+// saved: the names of lists whose texts a person picks and the page saves, or that the code compares, so they are names too.
+// "ROWS.0" is the first text of each row in a list of rows, and a list at that place counts with all of its texts.
 function strings(code, saved = []) {
   const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script" });
   const found = [], names = new Set();
   walk.fullAncestor(ast, (node, _, up) => {
     if (node.type === "ArrayExpression" && saved.length) {
       const over = up[up.length - 2], name = over && (over.type === "Property" ? over.key.name ?? over.key.value : over.type === "VariableDeclarator" ? over.id.name : "");
-      if (saved.includes(name)) node.elements.forEach((e) => e && typeof e.value === "string" && names.add(e.value));
+      const add = (e) => { if (e && e.type === "ArrayExpression") e.elements.forEach(add); else if (e && typeof e.value === "string") names.add(e.value); };
+      if (saved.includes(name)) node.elements.forEach((e) => e && e.type !== "ArrayExpression" && add(e));
+      for (const s of saved) { const [list, place] = s.split("."); if (place && list === name) node.elements.forEach((row) => row && row.type === "ArrayExpression" && add(row.elements[place])); }
     }
     const adds = isSum(node), plain = node.type === "Literal" && typeof node.value === "string";
     if (node.type === "Property" && !node.computed) names.add(node.key.type === "Identifier" ? node.key.name : String(node.key.value));

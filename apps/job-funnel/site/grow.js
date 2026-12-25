@@ -76,7 +76,9 @@ const CAT={
  'Clearance':G('block',0,['Security clearances need sponsorship by the employer and are tied to citizenship.'],['Skip these roles.'],['Look at the same work in the private sector.'])
 };
 const ALIAS={'PMP asked':'PMP','MBA asked':'MBA','Black Belt asked':'Six Sigma','Coding/SQL asked':'Coding','Coding (engineer role)':'Coding','SAP/Salesforce asked':'SAP or Salesforce','PhD asked':'PhD'};
-const canon=t=>{if(ALIAS[t])return ALIAS[t];const m=/^(\d+)\+ yrs/.exec(t);return m?'Experience: '+m[1]+'+ years':t;};
+const canon=t=>{if(ALIAS[t])return ALIAS[t];const m=/^(\d+)\+ yrs/.exec(t);return m?['Experience:',m[1]+'+','years'].join(' '):t;};
+/* the name of a gap is saved, so it is the same in each language. This is how a person reads it */
+const read=t=>{const m=/^Experience: (\d+)\+ years/.exec(t);return m?'Experience: '+m[1]+'+ years':t;};
 const KIND={cert:'Certification',skill:'Skill',exp:'Track record',cred:'Credential',block:'Not closable'};
 let D=null,C=norm(null),R=[],GL=[],store=null,SAMPLE=null,saveT=null,asking=0,tailoring='',practicing='',writing=false;
 const ui={shown:{},hl:''};
@@ -190,15 +192,15 @@ function renderLeft(){const el=$('#left');
     <p class="hint" style="margin-top:10px">Kind of work (none selected = all)</p>
     <div class="chips">${D.umb.map(u=>`<button type="button" class="chip" data-umb="${esc(u.name)}" aria-pressed="${C.ui.umb.includes(u.name)}" title="${esc(u.desc)}">${esc(u.name)}</button>`).join('')}</div></div>`+
    (cb.pick.length?`<div class="card"><h2><span class="dot" style="background:var(--H0)"></span>Close these three first</h2>
-    <p style="margin:0 0 6px;font-size:14px">${cb.pick.map(t=>`<button type="button" class="gc on" data-gap="${esc(t)}">${esc(t)}</button>`).join(' ')}</p>
+    <p style="margin:0 0 6px;font-size:14px">${cb.pick.map(t=>`<button type="button" class="gc on" data-gap="${esc(t)}">${esc(read(t))}</button>`).join(' ')}</p>
     <p class="hint" style="margin:0"><b>${cb.unlocked}</b> more role${cb.unlocked===1?'':'s'} would have nothing left in the way, in ${mos(cb.months)} if you work on them side by side.</p></div>`:'')+
    `<div class="card"><h2>Gaps that bring the most roles within reach <small>${GL.length}</small></h2>
     <div class="seg2" role="group" aria-label="Sort gaps by" style="margin:0 0 8px">${[['roles','Most roles'],['pay','Highest pay'],['fast','Fastest']].map(([v,l])=>`<button type="button" data-sort="${v}" aria-pressed="${C.ui.sort===v}">${l}</button>`).join('')}</div>
-    ${GL.length?`<ol class="gl">${GL.slice(0,12).map(e=>{const i=info(e.t),st=peek(e.t),sel=e.t===selGap();return`<li><button type="button" class="gi" data-gap="${esc(e.t)}" aria-pressed="${sel}"><b>${esc(e.t)}</b><span class="n">${e.n} role${e.n===1?'':'s'}</span>
+    ${GL.length?`<ol class="gl">${GL.slice(0,12).map(e=>{const i=info(e.t),st=peek(e.t),sel=e.t===selGap();return`<li><button type="button" class="gi" data-gap="${esc(e.t)}" aria-pressed="${sel}"><b>${esc(read(e.t))}</b><span class="n">${e.n} role${e.n===1?'':'s'}</span>
       <small><span class="k ${i.kind}">${KIND[i.kind]}</span> ${i.kind==='block'?'':mos(effMo(e.t))+' · '}${C.ui.sort==='pay'&&e.pay?payTxt([e.pay,e.pay]).replace(/^(\$\d+(\.\d)?k)–.*\/mo$/,'up to $1/mo')+' · ':''}${e.solo?`the only gap in ${e.solo}`:'one of several gaps'}${st?' · '+['','planned','in progress','done'][st]:''}</small></button></li>`}).join('')}</ol>`
       :`<p class="hint">${!cnt.far&&cnt.tooFar?'These roles are far from what your CV shows. Add detail to your CV, or start with the eight skills in your plan.':R.length?'Nothing closable in this horizon. Try a longer one.':'No roles to grow into with these filters.'}</p>`}
     ${GL.length>12?`<p class="note">Showing the 12 that bring the most roles within reach. Your targets count triple.</p>`:''}</div>`+
-   (done.length?`<div class="card"><h2>Marked done <small>${done.length}</small></h2><p class="hint">Add each one to your CV when it is true. Until then it only moves roles here, not on the board.</p><div class="chips">${done.map(t=>`<button type="button" class="gc done" data-gap="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+   (done.length?`<div class="card"><h2>Marked done <small>${done.length}</small></h2><p class="hint">Add each one to your CV when it is true. Until then it only moves roles here, not on the board.</p><div class="chips">${done.map(t=>`<button type="button" class="gc done" data-gap="${esc(t)}">${esc(read(t))}</button>`).join('')}</div>
     <p style="margin:8px 0 0"><button type="button" class="btn sm" data-go="cv">Open my CV</button></p></div>`:'');}
 
 function listHTML(a){return a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';}
@@ -208,7 +210,7 @@ function mapCard(){
   return`<div class="card"><h2><span class="dot" style="background:var(--acc)"></span>Your path <small>${esc(m.at||'')}</small></h2>
    ${m.north?`<p style="margin:0 0 4px"><b>${esc(m.north.title)}</b></p><p class="hint" style="margin:0 0 6px">${esc(m.north.why)}</p>`:''}
    <ol class="steps">${(m.stages||[]).map(s=>`<li><b>${esc(s.when)}</b>${esc(s.focus)}
-     ${s.gaps&&s.gaps.length?`<div class="gcs">${s.gaps.map(t=>`<button type="button" class="gc" data-gap="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+     ${s.gaps&&s.gaps.length?`<div class="gcs">${s.gaps.map(t=>`<button type="button" class="gc" data-gap="${esc(t)}">${esc(read(t))}</button>`).join('')}</div>`:''}
      ${listHTML(s.moves||[])}${s.proof?`<p class="note" style="margin-top:4px">Proof to collect: ${esc(s.proof)}</p>`:''}</li>`).join('')}</ol>
    ${m.picks&&m.picks.length?`<p class="hint" style="margin:8px 0 2px">Roles to aim at</p><ul style="margin:0;padding-left:18px;font-size:13px">${m.picks.map(p=>{const r=R.find(x=>x.id===p.id);return r?`<li><button type="button" class="lnk" data-hl="${esc(r.id)}">${esc(r.t)}</button> <span class="rc">${esc(r.c)}</span>: ${esc(p.why)}</li>`:''}).join('')}</ul>`:''}
    ${m.watch?`<p class="note"><b>Watch for:</b> ${esc(m.watch)}</p>`:''}
@@ -220,7 +222,7 @@ function planCard(){
   const q=encodeURIComponent(t.replace(/^Experience: /,''));
   const lll=[['Learning paths and certifications','--G',i.L,`<a href="https://www.coursera.org/search?query=${q}" target="_blank" rel="noopener noreferrer">Search Coursera for “${esc(t)}”<span class="vh"> (opens in a new tab)</span></a>`],['Labs and experiments','--W',i.B,''],['Learning communities and knowledge sharing','--P',i.C,'']];
   const p=g.plan;
-  return`<div class="card" id="plan"><div class="gh"><h2 id="planH" tabindex="-1">${esc(t)}</h2><span class="k ${i.kind}">${KIND[i.kind]}</span>${i.kind==='block'?'':`<span class="hint" style="margin:0">${mos(effMo(t))} at ${C.ui.hrs} h a week</span>`}</div>
+  return`<div class="card" id="plan"><div class="gh"><h2 id="planH" tabindex="-1">${esc(read(t))}</h2><span class="k ${i.kind}">${KIND[i.kind]}</span>${i.kind==='block'?'':`<span class="hint" style="margin:0">${mos(effMo(t))} at ${C.ui.hrs} h a week</span>`}</div>
    <p class="hint" style="margin:6px 0 8px">Named in ${nAll} role${nAll===1?'':'s'} you could grow into${solo?`; it is the only gap in ${solo}`:''}. ${D.cv&&D.cv.skills.length&&!i.kind.match(/block/)?'It is not on your CV today.':''}</p>
    ${evidenceNote(t,i)}${COST[i.kind]?`<p class="note" style="margin:0 0 8px"><b>Cost.</b> ${COST[i.kind]}</p>`:''}${i.kind==='cert'||i.kind==='cred'?`<p class="note" style="margin:0 0 8px"><b>If you would rather prove it than certify it.</b> Many postings accept equivalent experience. A finished piece of work you can show (a measured result, a written method) can carry the same weight. Check each posting's wording.</p>`:''}
    <div class="seg2" role="group" aria-label="Status of this gap">${['Not started','Planned','In progress','Done'].map((l,k)=>`<button type="button" data-st="${k}" aria-pressed="${g.st===k}">${l}</button>`).join('')}</div>
@@ -269,7 +271,7 @@ function renderMid(){const el=$('#mid');if(!D){el.innerHTML='';return;}el.innerH
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function readyBy(mo){const n=D&&D.today?Date.parse(D.today):NaN,d=new Date(isNaN(n)?Date.now():n);const m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+mo,1));return MON[m.getUTCMonth()]+' '+m.getUTCFullYear();}
 function roleCard(r){
-  const ch=r.allGaps.map(g=>`<button type="button" class="gc ${peek(g.t)===3?'done':''} ${g.t===selGap()?'on':''}" data-gap="${esc(g.t)}" title="${esc(KIND[info(g.t).kind])}">${esc(g.t)}</button>`).join('');
+  const ch=r.allGaps.map(g=>`<button type="button" class="gc ${peek(g.t)===3?'done':''} ${g.t===selGap()?'on':''}" data-gap="${esc(g.t)}" title="${esc(KIND[info(g.t).kind])}">${esc(read(g.t))}</button>`).join('');
   const w=r.elig&&r.elig!=='Argentina'?r.elig:'Argentina',pay=payTxt(r.pay);
   return`<li><article class="role ${ui.hl===r.id?'hl':''}" id="r-${esc(r.id)}"><span class="rt">${esc(r.t)}</span>
    <span class="rc">${esc(r.c)} · ${esc(w)}${pay?' · '+esc(pay):''}</span>

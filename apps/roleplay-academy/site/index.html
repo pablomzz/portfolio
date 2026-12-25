@@ -508,7 +508,7 @@ const ROLE_OVER={oracle:{player:'solo',gm:'solo'},fiasco:{player:'shared',gm:'sh
 function levelsFor(sys){const g=SIG[sys];return BASE.map(b=>{const l={...b,id:sys+'-'+b.n,sys};if(b.sig){l.t=g[0];l.tes=g[5];l.crit=[[g[1],g[4]],[g[2],g[4]],[g[3],g[4]]];l.es=g[6];l.teach=FACINFO[sys]}
   const ro=ROLE_OVER[sys];if(ro)l.role=ro[b.role];return l})}
 const ALL=FAC.flatMap(levelsFor);
-const KIDS_HIDE=['cthulhu','storm','cyber','darksun','farwest'];const kids=()=>$('table').value.startsWith('children');
+const KIDS_HIDE=['cthulhu','storm','cyber','darksun','farwest','fiasco','comandos'];const kids=()=>$('table').value.startsWith('children');
 
 const DRILLS=[
  {id:'d1',sk:'describe',t:'Three senses',p:'Describe a forgotten temple in 60 words using at least three senses.'},
@@ -559,7 +559,7 @@ const save=()=>{try{localStorage.setItem('rpa-v2',JSON.stringify(st));keeps=true
 try{const l=localStorage.getItem('rpa-lang');if(l)$('lang').value=l;else if(/^es/.test(document.documentElement.lang))$('lang').value='Spanish'}catch(e){}
 $('lang').onchange=()=>{try{localStorage.setItem('rpa-lang',$('lang').value)}catch(e){};home();if(sample===null){pressed=null;tellAI(needClaude())}};
 try{const tb=localStorage.getItem('rpa-table');if(tb)$('table').value=tb}catch(e){}
-$('table').onchange=()=>{try{localStorage.setItem('rpa-table',$('table').value)}catch(e){};home()};
+$('table').onchange=()=>{try{localStorage.setItem('rpa-table',$('table').value)}catch(e){};sysList('rSys');sysList('fsys');$('fsys').onchange();home()};
 
 try{const pr=JSON.parse(localStorage.getItem('rpa-ui')||'{}');$('calm').checked=!!pr.calm;if(pr.fs)document.documentElement.dataset.fs='lg'}catch(e){}
 const saveUI=()=>{try{localStorage.setItem('rpa-ui',JSON.stringify({calm:$('calm').checked,fs:document.documentElement.dataset.fs==='lg'}))}catch(e){}};
@@ -648,7 +648,9 @@ function moveSkills(i,way){const up=st.real[i].up||{};for(const k in up){const s
 function renderReal(){const R0=st.real||[];$('rHist').innerHTML=R0.length?R0.slice(-5).reverse().map(r=>`<div class="real"><p>${esc(new Date(r.ts).toLocaleDateString())} · want to play again <b>${r.r[4]}</b>/5${r.pre?'':' · <span title="Experiment not written before playing">unregistered</span>'}${r.q?' · “'+esc(r.q)+'”':''}</p><button type="button" class="sm" data-del="${R0.indexOf(r)}">Delete</button></div>`).join(''):'No real sessions logged yet.';
   $('rHist').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del;moveSkills(i,-1);const [gone]=st.real.splice(i,1);st.xp=Math.max(0,st.xp-60);save();home();
     $('rMsg').innerHTML='The log is deleted. <button type="button" class="sm">Undo</button>';const u=$('rMsg').querySelector('button');u.focus();u.onclick=()=>{st.real.splice(i,0,gone);moveSkills(i,1);st.xp+=60;save();home();$('rMsg').textContent='The log is back.';$('rLog').focus()}})}
-$('rSys').innerHTML=Object.entries(SYS).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('');
+/* a table with children finds the same games in each list */
+function sysList(id){const was=$(id).value;$(id).innerHTML=Object.entries(SYS).filter(([k])=>!kids()||!KIDS_HIDE.includes(k)).map(([k,s])=>`<option value="${k}">${esc(s.name)}</option>`).join('');if(was&&(!kids()||!KIDS_HIDE.includes(was)))$(id).value=was}
+sysList('rSys');
 $('rPlan').onclick=async()=>{if(noAI()||busy)return;busy=true;$('rPlan').disabled=true;$('rOut').innerHTML='<p class="mute">Writing your plan…</p>';
   const weak=SK.slice().sort((a,b)=>st.skills[a].m-st.skills[b].m)[0];
   try{const r=await call(`Write in ${LANGP()}. Create a one-page plan for a REAL tabletop session the human will run as game master. System: ${SYS[$('rSys').value].name} (${SYS[$('rSys').value].rule}). Players: <<<${fence($('rPlayers').value)||'3 players'}>>>. Length: ${$('rLen').value}. Table: ${$('table').value}. The GM is practising: ${SKILLS[weak]}${st.kata&&st.kata.kNext?'; their next experiment: '+fence(st.kata.kNext):''}.
@@ -697,12 +699,12 @@ function sheetTxt(){return ch?`${ch.name}: ${ch.concept}. Stats: ${(ch.stats||[]
 function prompt(action){
   const S=SYS[cur.sys],jl=st.journal[st.journal.length-1],focus=jl&&Date.now()-jl.ts<14*DAY?jl.text+' (set after: '+jl.lv+')':'';
   const t=hist.slice(-16).map(h=>`${h.who}${h.chose?' (chose suggestion)':''}: ${fence(h.text)}`).join('\n');
-  return `You run one level of a roleplaying academy that turns a human into a great player and then a great game master. They already narrate Werewolves of Castronegro, so they can hold a group's attention.
+  return `You run one level of a roleplaying academy that turns a human into a great player and then a great game master. Assume nothing about what they have played before.
 Write all story and coaching in ${LANGP()}.
 SYSTEM: ${S.name}. Rules: ${S.rule}
 LORE AND PROCEDURES (use faithfully): ${CODEX[cur.sys]||''}
 SETTING: ${cur.premise||S.setting}${cur.adv?`\nADVENTURE TO RUN (adapt, keep the level goal): "${cur.adv.title}": ${cur.adv.premise}`:''}
-ROLE: ${ROLE[cur.role]}${cur.role==='gm'?`\nTHE TABLE: the AI players behave like ${$('table').value}. Rarely (max once per scene) one player taps the X-card or uses Open Door (saying they need a short break) on uncomfortable content: then set "xcard":true and show it in narration.`:''}
+ROLE: ${ROLE[cur.role]}${cur.role==='gm'?`\nTHE TABLE: the AI players behave like ${$('table').value}. Rarely (max once per scene) one player taps the X-card or uses Open Door (saying they need a short break) on uncomfortable content: then set "xcard":true and show it in narration.`:kids()?`\nWHO PLAYS: ${$('table').value}. Keep the scene right for that age, whatever the game says.`:''}
 ${cur.facts&&cur.facts.length?'ESTABLISHED FACTS (never contradict): '+cur.facts.join('; ')+'\n':''}
 LEVEL GOAL: ${cur.goal}
 CRITERIA (numbered): ${cur.crit.map((c,i)=>i+': '+c[0]).join('; ')}
@@ -949,7 +951,7 @@ ${Array.isArray(x.agendas)&&x.agendas.length?`<p><b>What your players secretly w
 /* ---- One-shots ---- */
 const advOpts=sys=>'<option value="">Improvised by the game master</option><option value="rand">Random one-shot</option>'+ONESHOTS.map((a,i)=>sysOf(a.system).includes(sys)?`<option value="${i}">${esc(a.title)} · ${esc(a.skill)}</option>`:'').join('');
 function pickAdv(v,sys){if(v==='')return null;if(v==='rand'){const l=ONESHOTS.filter(a=>sysOf(a.system).includes(sys));return l[d(l.length)-1]||null}return ONESHOTS[+v]||null}
-$('fsys').innerHTML=Object.entries(SYS).map(([k,s])=>`<option value="${k}">${esc(s.name)}</option>`).join('');
+sysList('fsys');
 $('fsys').onchange=()=>{$('fadv').innerHTML=advOpts($('fsys').value);$('frole').disabled=!!ROLE_BY_SYS[$('fsys').value]};$('fsys').onchange();
 $('restartAdv').onclick=()=>{if(!cur||noAI())return;persist();start(cur,{fresh:true,adv:pickAdv($('ladv').value,cur.sys)})};
 $('free').onclick=()=>{const p=$('fset').value.trim(),fs=$('fsys').value;start({id:'free',t:'Free play',sys:fs,role:ROLE_BY_SYS[fs]||$('frole').value,premise:p,veils:cur&&cur.id==='free'?cur.veils:[],goal:'Play freely and practise whatever you like.',crit:[['Have fun','improv'],['Try one technique you learned','framing']]},{fresh:true,adv:p?null:pickAdv($('fadv').value,$('fsys').value)})};

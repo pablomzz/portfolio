@@ -2997,7 +2997,7 @@
   },
   {
    "name": "the interview list has the roles in play first, then the best matches, each one once",
-   "run": "(()=>{fresh([{id:'a',s:10},{id:'b',s:90},{id:'c',s:50},{id:'d',s:60},{id:'e',s:99,elig:'Restricted: US only'},{id:'f',s:80},{id:'g',s:70}],{state:{a:'interview',c:'applied',d:'applied',f:'passed',g:'short'}});PASTE.b='Pasted';const x=JFB.role('b');delete PASTE.b;return [coachRoles().map((r)=>r.id+' '+r.g+' '+r.m),x.posting,x.stage,x.version,JFB.role('zz')]})()",
+   "run": "(()=>{fresh([{id:'a',s:10},{id:'b',s:90},{id:'c',s:50},{id:'d',s:60},{id:'e',s:99,elig:'Restricted: US only'},{id:'f',s:80},{id:'g',s:70}],{state:{a:'interview',c:'applied',d:'applied',f:'passed',g:'short'}});PASTE.b='Pasted';const x=JFB.role('b');delete PASTE.b;const list=()=>coachRoles().map((r)=>r.id+' '+r.g+' '+r.m),was=PROF;PROF={kind:'original'};const first=list();PROF=was;const nobody=list();return [first,x.posting,x.stage,x.version,JFB.role('zz'),nobody.at(-1)]})()",
    "want": [
     [
      "a Interviewing 10",
@@ -3009,7 +3009,8 @@
     "Pasted",
     "Sourced",
     "",
-    null
+    null,
+    "b Open roles "
    ],
    "source": "An interview is the nearest thing to practise for. A passed role, or one that cannot hire the person, needs no practice."
   },
@@ -3396,7 +3397,7 @@
   },
   {
    "name": "the words that a person types in the first form make their profile, and a hole in it is said",
-   "run": "(()=>{fresh([{id:'a'}]);const go=(city,areas,pf)=>asked(areas,city,{acc:'remote',ba:true,go:()=>{el('#pferr').textContent=el('#pfcerr').textContent='';tap({pf},{},'click','#profd');return [el('#pfcerr').textContent,el('#pferr').textContent,PROF&&PROF.name+' '+PROF.city+' '+PROF.ba,[...filt.cats].length]}}),r=[go(' ',['Delivery'],'save'),go('Salta',[],'later'),go(' Salta ',['Enablement'],'later')];PROF=null;filt.cats.clear();return [...r,normProf({kind:'own',accept:'x',areas:[1,'a']}),normProf({kind:'no'})]})()",
+   "run": "(()=>{fresh([{id:'a'}]);const go=(city,areas,pf)=>asked(areas,city,{acc:'remote',ba:true,go:()=>{el('#pferr').textContent=el('#pfcerr').textContent='';tap({pf},{},'click','#profd');return [el('#pfcerr').textContent,el('#pferr').textContent,PROF&&PROF.name+' '+PROF.city+' '+PROF.ba,[...filt.cats].length]}}),r=[go(' ',['Delivery'],'save'),go('Salta',[],'later'),go(' Salta ',['Enablement'],'later')];PROF=null;filt.cats.clear();return [...r,normProf({kind:'own',accept:'x',areas:[1,'a','Delivery']}),normProf({kind:'no'})]})()",
    "want": [
     [
      "Add your city.",
@@ -3423,7 +3424,7 @@
      "name": "",
      "ba": true,
      "areas": [
-      "a"
+      "Delivery"
      ],
      "accept": "hybrid"
     },
@@ -3983,6 +3984,101 @@
    ],
    "source": "By hand. The board of the account can come from a page that did not know titles.",
    "from": "Part of the repair above: the file is how a person takes the board to another browser."
+  },
+  {
+   "name": "a resume that is read with simple rules keeps the headline and the place, and a range of years is no phone",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=(...l)=>{const b=heuristic(l.join('\\n')).basics;return [b.name,b.headline||'',b.location||'',b.phone||'',b.email||'']};return [f('Ana Muestra','Agile Coach and AI Lead','Córdoba, Argentina | ana@example.com | +54 351 555 0000','Summary','Coach.','Education','Sample University, 2010 - 2015'),f('Ana Muestra','Coach ágil','Córdoba, Argentina · ana@example.com','Perfil','Coach.','Educación','Universidad Muestra, 2010 - 2015'),f('Ana Muestra','ana@example.com','Experience','Coach, Uno, 03/2018 - 12/2020'),f('Ana Muestra','I am a coach who helped many teams to work better in the last ten years, in three countries.','Experience','Coach, Uno, 2018 - 2020'),f('Ana Muestra','Scrum Master | 10+ years in Agile | PSM I','ana@example.com | Portfolio','Experience'),f('Ana Muestra','Córdoba, Argentina','Experience'),f('Ana Muestra','Top Skills','Scrum','Experience'),f('Ana Muestra','PROFESSIONAL PROFILE','Coach.','Experience'),f('Ana Muestra','Domicilio: Rosario, Argentina | DNI 30.111.222 | ana@example.com','Experiencia','Uno, 2018-03 - 2020-12')]})()",
+   "want": [
+    [
+     "Ana Muestra",
+     "Agile Coach and AI Lead",
+     "Córdoba, Argentina",
+     "+54 351 555 0000",
+     "ana@example.com"
+    ],
+    [
+     "Ana Muestra",
+     "Coach ágil",
+     "Córdoba, Argentina",
+     "",
+     "ana@example.com"
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     "ana@example.com"
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "Scrum Master | 10+ years in Agile | PSM I",
+     "",
+     "",
+     "ana@example.com"
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "Córdoba, Argentina",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "Rosario, Argentina",
+     "",
+     "ana@example.com"
+    ]
+   ],
+   "source": "By hand: the first lines of a resume are the name, the headline, and the place with the ways to write. The years of a school are no phone number.",
+   "from": "A test with thirty new perspectives, 24 December 2026: a resume in Spanish got \"2010 - 2015\" as its phone, and lost its headline and its city."
+  },
+  {
+   "name": "each word that the board gives to a role by itself is in ELIGS, which a translation leaves alone",
+   "run": "(()=>{const was=PROF;setProf({kind:'own',city:'Córdoba',accept:'hybrid',ba:false});const f=(elig0,mode,...ls)=>eligFor({elig0,mode,ls});const own=[f('Argentina','Hybrid','Buenos Aires'),f('Argentina','On-site','Rosario'),f('Argentina','','Rosario'),f('On-site abroad','On-site','Córdoba, Spain'),norm({id:'x'}).elig];setProf(was);return [own.map((e)=>ELIGS.includes(e)),own.map((elig)=>okElig({elig})),new Set(own).size]})()",
+   "want": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    5
+   ],
+   "source": "By hand: hybrid or on-site work in another city is out of reach for a person in Córdoba, and a role with no work mode stays with a question.",
+   "from": "A test with thirty new perspectives, 24 December 2026: the Spanish build translated these words, and the board then showed 525 roles that are out of reach."
   }
  ],
  "known": []

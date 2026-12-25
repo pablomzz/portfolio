@@ -1533,7 +1533,7 @@
  "\" value=\"": null,
  "\" data-role=\"": null,
  "Where": "Dónde",
- "Mon YYYY": null,
+ "Mon YYYY": "mes y año",
  "\" aria-label=\"Delete role": null,
  "\" aria-label=\"Scope line for": null,
  "Scope in one line: what the company does, its size, your teams and people, who you reported to": "Alcance en una línea: qué hace la empresa, su tamaño, tus equipos y tu gente, a quién respondías",
@@ -2289,7 +2289,6 @@
  "Link for ${27}": "Enlace de ${27}",
  "Translate ${0} line${1} into ${2} with Claude": "Traducir ${0} línea${1} a ${2} con Claude",
  "Include line: ${1}": "Incluir línea: ${1}",
- "${5} line": "Línea de ${5}",
  "The checkboxes decide what appears in ${1}. Text edits apply…#e36bcfe8": "Las casillas deciden qué aparece en ${1}. Los cambios de texto valen para todas las versiones. Apuntá cada punto a un alcance y un resultado medido.${2}",
  "Standard": "Normal",
  "Compact": "Compacto",
@@ -2724,5 +2723,14 @@
  "In ${7} because:": "En ${7} porque:",
  "The file was not loaded, because this browser has no room fo…#d3b83025": "El archivo no se cargó, porque este navegador no tiene lugar o no guarda datos. Lo que había acá sigue acá.",
  "The file was not loaded, because this browser has no room fo…#219de86a": "El archivo no se cargó, porque este navegador no tiene lugar para guardarlo. Tus últimos cambios están solo en esta pantalla. Guardalos en un archivo antes de cerrar esta página.",
- "No role here matches “${0}” with your filters.": "Ningún empleo de acá coincide con “${0}” y tus filtros."
+ "No role here matches “${0}” with your filters.": "Ningún empleo de acá coincide con “${0}” y tus filtros.",
+ "1 page": "1 página",
+ "${0} pages": "${0} páginas",
+ "Open roles": "Empleos abiertos",
+ "yrs asked": "años pedidos",
+ "screen: Effectiveness: *": "Efectividad: *",
+ "screen: Operating Model: *": "Modelo operativo: *",
+ "screen: Strategy: *": "Estrategia: *",
+ "screen: Delivery: *": "Entrega: *",
+ "screen: Process: *": "Procesos: *"
 }

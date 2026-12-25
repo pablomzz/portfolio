@@ -525,3 +525,13 @@ What to do differently:
 - Learned: the official page itself had links with a broken form, and the map had copied them.
 - **Rule or check changed:** a case of the map fails for a link that is not the address of a site. The plan is `docs/plan/261224-dead-links.md`.
 - Open: example postings close every few months. The weekly check finds them, and a person or a session looks for a new one.
+
+## 261224: thirty new visitors, who finish what they start
+- Learned: the first test opened each project, and this one finished things: a CV, a whole game, a bill for twelve people, a walk on paper. Each of the two serious problems was behind a form that the first test did not fill in.
+- Learned: the Spanish board showed 525 roles that were out of reach, on the day of the test. The build had translated a text that the code also reads. The text looked right on each card, so no reader of the page could see it. The two languages had never been compared by their numbers.
+- Learned: the first repair covered three words, and the reader with a fresh context found the same mistake in the areas of work and the skills. With the live jobs, the area Delivery had 842 roles in English and 19 in Spanish. After the first word of a kind, look for the rest of the kind.
+- Learned: the made-up person of the browser test owns the page, and that hid a problem of the owner. Each score was a made-up one there, and 0 on the live page.
+- Learned: a prompt can say something false about a person, and no screen shows it. The Roleplay Academy told Claude that each person already runs another game. That was true for its first player only.
+- Learned: axe has no high contrast mode. A drawing made with a mask disappears there, and so did the colours of the map.
+- **Rule or check changed:** `apps/quality-smoke.js` has 14 more questions, and compares the board in both languages. `apps/portfolio/smoke.js` asks what the owner sees. A list under `saved` in `apps/languages/build.js` keeps the words that the code reads. The plan is `docs/plan/261224-thirty-new-perspectives.md`.
+- Open: a real phone, Safari, a real screen reader, a printer and real answers of Claude. The own pages of the projects do not have these changes.

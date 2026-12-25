@@ -203,7 +203,7 @@ function storyText(s){return [s.title,s.s&&'Situation: '+s.s,s.t&&'Task: '+s.t,s
 function render(){document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));renderLeft();renderRight();}
 function targetOptions(){const g={};ROLES.forEach(r=>{(g[r.g]=g[r.g]||[]).push(r);});
   return `<option value="">Choose a role or an umbrella</option><optgroup label="Umbrellas (your CV versions)">${UMBS.map(u=>`<option value="u:${esc(u.name)}"${sel.target==='u:'+u.name?' selected':''}>${esc(u.name)}: ${esc(u.desc)}</option>`).join('')}</optgroup>`+
-    Object.entries(g).map(([k,list])=>`<optgroup label="${esc(k)}">${list.map(r=>`<option value="j:${esc(r.id)}"${sel.target==='j:'+r.id?' selected':''}>${esc(r.t)} · ${esc(r.c)} (${r.m})</option>`).join('')}</optgroup>`).join('');}
+    Object.entries(g).map(([k,list])=>`<optgroup label="${esc(k)}">${list.map(r=>`<option value="j:${esc(r.id)}"${sel.target==='j:'+r.id?' selected':''}>${esc(r.t)} · ${esc(r.c)}${r.m===''?'':` (${r.m})`}</option>`).join('')}</optgroup>`).join('');}
 function renderLeft(){const L=$('#left');
   if(tab==='studio'){const ctx=sel.target?targetCtx(sel.target):null;
     L.innerHTML=`<div class="card"><h2>Practise for</h2>

@@ -403,7 +403,7 @@ function calc(){
    '<div class="kpi"><span>Value · expected</span><b style="color:var(--sage)">'+money(e.value)+'</b><span style="text-transform:none">net '+money(e.net)+'</span></div>'+
    '<div class="kpi"><span>Pays back</span><b>'+payTxt(e.pay)+'</b><span style="text-transform:none">conservative: '+payTxt(c.pay)+'. First month where value so far exceeds spend so far.</span></div>'+
   '</div>'+
-  '<p style="font-size:.95rem"><b>The ask in one line:</b> invest '+money(e.invest)+' over '+S.horizon+' months to free up '+S.pLo+'–'+S.pHi+'% of working time (about '+hWk(S.pLo)+'–'+hWk(S.pHi)+' h/week) for the '+Math.round(S.head*S.adopt/100)+' people we expect to adopt — worth '+money(c.value)+' to '+money(e.value)+' in time back, after a '+S.real+'% realisation factor.</p>'+
+  '<p style="font-size:.95rem"><b>The ask in one line:</b> invest '+money(e.invest)+' over '+S.horizon+' months to free up '+S.pLo+'–'+S.pHi+'% of working time (about '+hWk(S.pLo)+'–'+hWk(S.pHi)+' h/week) for the '+Math.round(S.head*S.adopt/100)+' people we expect to adopt — worth '+money(c.value)+' to '+money(e.value)+' in time back, after a realisation factor of '+S.real+'%.</p>'+
   '<p class="small" style="margin-top:4px">'+nAss+' of '+nTot+' inputs are <b>assumptions</b> — this is a plan to test, not a promise. Value = time freed × loaded cost × realisation; it is capacity, not cash, unless redeployed. Year-2 run-rate (expected, no new training): '+money(e.runRate)+' net / year.</p>'+
   '<h3>What moves the answer most</h3><div class="tsvg">'+tornadoSVG(t)+'</div><div class="tlist">'+tornadoList(t)+'</div>'+
    '<p class="small">Each bar shows expected net value if that one input is 30% lower or higher.</p>'+

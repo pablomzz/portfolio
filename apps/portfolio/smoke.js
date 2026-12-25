@@ -296,6 +296,10 @@ async function keepApart(browser, url, projects, oldUrl) {
   check("a project that clears its storage leaves the others", await page.evaluate((all) => all.every((id) => localStorage.getItem(id + "/same-name") === (id === "survival-kit" ? null : id)), ids));
 
   const funnel = await open("job-funnel");
+  // The made-up person owns the page. The job files here have no scores for anybody, so the owner sets up a search too.
+  await funnel.waitForSelector("#profd[open]", { timeout: 6000 }).catch(() => {});
+  const mine = await funnel.evaluate(() => ({ asked: Boolean(document.querySelector("#profd[open]")), score: document.querySelector(".card").innerText, kept: localStorage.getItem("jf-profile") }));
+  check("the owner of the page sets up a search in the Job Funnel, and no role has a score that nobody gave", mine.asked && /Not ranked yet/.test(mine.score) && !/original/.test(String(mine.kept)), mine);
   if (await funnel.isVisible("#profd")) await funnel.evaluate(() => document.querySelector("#profd").close());
   check("the row of links in a project hides", !(await funnel.isVisible("nav.projects")));
   await funnel.evaluate(() => document.querySelector(".card .star, .card [data-a=star], .card [aria-label^=Star]").click());

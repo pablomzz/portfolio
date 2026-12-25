@@ -23,3 +23,5 @@
 .st-row::before{content:counter(st,decimal-leading-zero);font:500 12px/1 var(--st-num,inherit);letter-spacing:.14em;color:var(--st-soft)}
 /* One quiet place at the end of a page. */
 .st-close{font-family:var(--st-serif)!important;font-style:italic!important;color:var(--st-soft)!important}
+/* High contrast takes each ground away, and with it the view that is open. An outline shows it. */
+@media(forced-colors:active){:is([role=tab][aria-selected=true],nav [aria-current],button[aria-pressed=true]):not(:focus-visible){outline:2px solid Highlight!important;outline-offset:-2px!important}}
