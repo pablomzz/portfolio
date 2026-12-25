@@ -619,8 +619,8 @@ const EMPTY={short:'Nothing shortlisted. Press S on a card or drag it here.',app
 const PAGE=40;
 const $=s=>document.querySelector(s);
 // Some postings come with HTML codes in their words: "Trust &amp; Safety". Read once, as text: esc() still writes every one.
-const CODES={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
-const unCode=s=>String(s??'').replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));/gi,(all,d,h,n)=>{if(n)return CODES[n.toLowerCase()];const c=d?+d:parseInt(h,16);return c>31&&c<0x110000&&!(c>=0xd800&&c<0xe000)?String.fromCodePoint(c):all});
+const CODES={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—'};
+const unCode=s=>String(s??'').replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(amp|lt|gt|quot|apos|nbsp|[lr][sd]quo|[nm]dash));/gi,(all,d,h,n)=>{if(n)return CODES[n.toLowerCase()];const c=d?+d:parseInt(h,16);return c>31&&c<0x110000&&!(c>=0xd800&&c<0xe000)?String.fromCodePoint(c):all});
 // "Remote (remote)" and "Canada, Remote, Remote" say one thing twice.
 const placeOf=s=>{let seen=false;return unCode(s).replace(/^(remote|remoto) \(\1\)$/i,'$1').split(', ').filter(x=>!/\bremote$/i.test(x)||!(seen&&/^remote$/i.test(x))&&(seen=true)).join(', ')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1519,7 +1519,7 @@ const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);retu
 /* On a slow network a person can act before the details arrive. So what was drawn without them is drawn again: the match, the order, the search and the advice. */
 function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then(d=>{
     if(!d||d.gen!==g||!Array.isArray(d.r))throw new Error('detail does not match core');
-    for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=S(x[3])}}
+    for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=unCode(S(x[3]))}}
     DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn())adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
     const dl=$('#dlg');if(dl.dataset.cv){const t=$('#tops');if(t&&CV)t.innerHTML=tops()}else if(dl.classList.contains('on')){const j=byId(dl.dataset.id),c=$('#dlg .coach');fillDetail(j);if(j&&c&&!c.contains(document.activeElement))c.outerHTML=coachHTML(j,stageOf(j));refreshOpen()}}).catch(()=>{detailP=null}))}
 function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();JOBS=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!JOBS.length)throw new Error('empty');BYID=new Map(JOBS.map(j=>[j.id,j]));NELIG=JOBS.filter(okElig).length;adapt();keepRoles();findGone();rekeyStars();

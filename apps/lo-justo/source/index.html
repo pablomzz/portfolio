@@ -358,7 +358,7 @@ function renderPeople(){
       '<button type="button" class="ghost" data-act="pdel" aria-label="Quitar a '+esc(p.name)+'">✕</button>'+
       '<p class="hint">Un alias tiene entre 6 y 20 caracteres: letras, números, punto o guion. Un CBU o CVU tiene 22 números.</p>'+
       '<p class="hint twin"'+(twin(p)?'':' hidden')+'>'+TWIN+'</p>'+
-      '<p class="hint left"'+(left(p)?'':' hidden')+'>No está en ningún gasto, así que no paga nada. <button type="button" class="ghost" data-act="pall">Sumar a todos los gastos</button></p></div>'}).join('')
+      '<p class="hint left"'+(left(p)?'':' hidden')+'>No está en ningún gasto. <button type="button" class="ghost" data-act="pall">Sumar a todos los gastos</button></p></div>'}).join('')
     :'<p class="empty">Sumá a las personas que fueron. El alias solo hace falta para quien tiene que recibir plata.</p>';
 }
 function renderGastos(){
@@ -482,7 +482,7 @@ function renderResults(){
   var was=[].map.call(document.querySelectorAll('#results details'),function(d){return d.open});
   $('results').innerHTML=h;
   document.querySelectorAll('#results details').forEach(function(d,i){d.open=!!was[i]});
-  save();
+  lefts();save();
 }
 function refreshSubs(){
   S.gastos.forEach(function(g){

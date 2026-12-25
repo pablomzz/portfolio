@@ -135,7 +135,7 @@ input[type=range]{min-height:24px}
   <div class="toolbar" style="justify-content:space-between"><h2 style="font-size:20px" id="edTitle">Edit metrics</h2>
     <div class="toolbar"><label class="mono" for="qPrev">Prev Q</label><input id="qPrev" style="width:90px"><label class="mono" for="qCur">Current Q</label><input id="qCur" style="width:90px"></div></div>
   <div class="tabs" id="tabs" role="group" aria-label="Surface"></div>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Tags</th><th>Baseline</th><th>Target</th><th id="thPrev">Prev</th><th id="thCur">Current</th><th>Progress</th><th>Trend</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Tags</th><th>Baseline</th><th>Target value</th><th id="thPrev">Prev</th><th id="thCur">Current</th><th>Progress</th><th>Trend</th></tr></thead><tbody id="tbody"></tbody></table></div>
 </section>
 
 <section class="card">
@@ -274,7 +274,7 @@ function tags(M){return '<span class="pill '+(M.lead?"lead":"lag")+'">'+(M.lead?
 function table(){var s=SURF.filter(function(x){return x.id===st.sel;})[0]||SURF[0],h="";
  s.m.forEach(function(r){var id=r[0],M=META[id],v=st.vals[id],k=mScore(id,"c");
   h+='<tr><td class="name"><strong>'+esc(M.name)+'</strong><br><span class="muted small">'+esc(M.unit)+' · '+(M.dir>0?"higher is better":"lower is better")+'</span></td><td class="tagc">'+tags(M)+'</td>'+
-  ["b","t","p","c"].map(function(f){return '<td data-l="'+{b:"Baseline",t:"Target",p:esc(st.qp),c:esc(st.qc)}[f]+'"><input type="number" step="any" inputmode="decimal" aria-label="'+esc(M.name)+': '+{b:"the baseline",t:"the target",p:"previous period",c:"current period"}[f]+'" data-id="'+id+'" data-f="'+f+'" value="'+(num(v[f])?v[f]:"")+'"></td>';}).join("")+
+  ["b","t","p","c"].map(function(f){return '<td data-l="'+{b:"Baseline",t:"Target value",p:esc(st.qp),c:esc(st.qc)}[f]+'"><input type="number" step="any" inputmode="decimal" aria-label="'+esc(M.name)+': '+{b:"the baseline",t:"the target",p:"previous period",c:"current period"}[f]+'" data-id="'+id+'" data-f="'+f+'" value="'+(num(v[f])?v[f]:"")+'"></td>';}).join("")+
   '<td data-l="Progress"><div class="bar" title="'+fmt(k)+'%"><i style="width:'+(k||0)+'%"></i></div><span class="mono">'+(mRaw(id)!==null&&(mRaw(id)<0||mRaw(id)>100)?Math.round(mRaw(id))+'% (raw)':fmt(k)+'%')+'</span>'+(wrongWay(id)?'<br><span class="small" style="color:#A84928">No score: the target is worse than the baseline.</span>':'')+'</td><td data-l="Trend">'+spark(mScore(id,"p"),k)+'</td></tr>';});
  $("tbody").innerHTML=h;
  Array.prototype.forEach.call($("tbody").querySelectorAll("input"),function(inp){inp.onchange=function(){var x=parseFloat(String(inp.value).replace(",","."));st.vals[inp.getAttribute("data-id")][inp.getAttribute("data-f")]=isFinite(x)?x:null;own(inp.getAttribute("data-id"),inp.getAttribute("data-f"));save();render();};

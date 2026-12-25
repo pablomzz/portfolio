@@ -86,7 +86,7 @@ input[type=range]{min-height:24px}
   <div class="full"><label for="ed_tc">Target condition</label><textarea id="ed_tc" name="tc" rows="2"></textarea></div>
   <div><label for="ed_metric">Metric</label><input id="ed_metric" name="metric"></div><div><label for="ed_unit">Unit</label><input id="ed_unit" name="unit"></div>
   <div><label for="ed_base">Baseline</label><input id="ed_base" name="base" type="number" step="any"></div><div><label for="ed_cur">Current</label><input id="ed_cur" name="cur" type="number" step="any"></div>
-  <div><label for="ed_target">Target</label><input id="ed_target" name="target" type="number" step="any"></div><div><label for="ed_due">Target date</label><input id="ed_due" name="due" type="date"></div>
+  <div><label for="ed_target">Target value</label><input id="ed_target" name="target" type="number" step="any"></div><div><label for="ed_due">Target date</label><input id="ed_due" name="due" type="date"></div>
   <div class="full"><label for="ed_obstacle">Obstacle being worked</label><input id="ed_obstacle" name="obstacle"></div>
   <div class="full"><label for="ed_exp">Current experiment (expect / learned)</label><textarea id="ed_exp" name="exp" rows="2"></textarea></div>
   <div class="full"><label for="ed_cands">Candidate obstacles (one per line; the learner picks one)</label><textarea id="ed_cands" name="cands" rows="2"></textarea></div>
@@ -205,7 +205,7 @@ function showTeam(){var t=find(R.ids[R.i]);R.sec=0;R.typed=false;hideToast();var
  R.ans=[t.tc?t.tc+(t.target!=null?" ("+(t.metric||"metric")+" "+t.target+" "+(t.unit||"")+(t.due?" by "+t.due:"")+")":""):"",num(t.cur)!=null?(t.metric||"Current")+": "+t.cur+" "+(t.unit||""):"",t.obstacle?"Working on: "+t.obstacle:"","",""];
  if(R.refl)R.r=[t.exp,(t.exp.match(/expect[^.]*\.?/i)||[""])[0],"",""];R.run=true;$("rPause").textContent="Pause";
  $("rPos").textContent="Team "+(R.i+1)+" of "+R.ids.length+(t.sample?" · sample":"");$("rName").textContent=t.name;
- var s=status(t);$("rCtx").innerHTML='<span class="pill '+s[0]+'">'+esc(s[1])+'</span><span class="pill">'+esc(t.metric||"metric")+': '+fmt(t.cur,t.unit)+' → '+fmt(t.target,t.unit)+'</span><div class="f"><b>Target condition</b>'+esc(t.tc||"—")+'</div><div class="f"><b>Obstacle</b>'+esc(t.obstacle||"not chosen yet")+' &nbsp;<b style="display:inline">Experiment</b> '+esc(t.exp||"none yet")+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles</b>'+t.cands.map(esc).join(" · ")+'</div>':'');
+ var s=status(t);$("rCtx").innerHTML='<span class="pill '+s[0]+'">'+esc(s[1])+'</span><span class="pill">'+esc(t.metric||"metric")+': '+fmt(t.cur,t.unit)+' → '+fmt(t.target,t.unit)+'</span><div class="f"><b>Target condition</b>'+esc(t.tc||"—")+'</div><div class="f"><b>Obstacle</b>'+esc(t.obstacle||"not chosen yet")+' &nbsp;<b style="display:inline">The experiment</b> '+esc(t.exp||"none yet")+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles</b>'+t.cands.map(esc).join(" · ")+'</div>':'');
  function qli(q,i){return '<li'+(i===0?' class="cur"':'')+'><strong id="ql'+i+'">'+esc(q)+'</strong><textarea data-q="'+i+'" aria-labelledby="ql'+i+'">'+esc(R.ans[i])+'</textarea>'+(last&&last.a&&last.a[i]?'<div class="prev">Last round ('+esc(last.date)+'): '+esc(last.a[i])+'</div>':'')+'</li>'}
  var h=qli(QS[0],0)+qli(QS[1],1);
  if(R.refl)h+=RQ.map(function(q,j){return '<li class="refl"><strong id="rl'+j+'">Reflect: '+esc(q)+'</strong><textarea data-r="'+j+'" aria-labelledby="rl'+j+'">'+esc(R.r[j])+'</textarea></li>'}).join("");

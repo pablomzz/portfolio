@@ -22,14 +22,14 @@ Skills: plain-english@1a7189f
 Prompt: the message of the owner on 25 December, named in the intent
 
 ## Files to change, in order
-1. `apps/portfolio/smoke.js`, `apps/lo-justo/cases.json`, `apps/mas-cerca/cases.json`, `apps/ai-native-sdlc/cases.json`, `apps/augenloop-toolkit/cases.json`, `apps/coreuta/cases.json`, `apps/survival-kit/cases.json`, `apps/job-funnel/cases.json`, `apps/noche-de-los-museos/cases.json`: the tests, red first.
+1. `apps/portfolio/smoke.js`, `apps/quality-smoke.js` (one test waits for the details of the roles), `apps/lo-justo/cases.json`, `apps/mas-cerca/cases.json`, `apps/ai-native-sdlc/cases.json`, `apps/augenloop-toolkit/cases.json`, `apps/coreuta/cases.json`, `apps/survival-kit/cases.json`, `apps/job-funnel/cases.json`, `apps/noche-de-los-museos/cases.json`: the tests, red first.
 2. `apps/portfolio/page.html`, `apps/lo-justo/source/index.html`, `apps/mas-cerca/site/index.html`, `apps/ai-native-sdlc/source/game.html`.
-3. `apps/augenloop-toolkit/source/tools/current-condition.html`, `apps/augenloop-toolkit/source/tools/first-90-days.html`, `apps/coreuta/site/index.html`, `apps/noche-de-los-museos/site/index.html`.
+3. `apps/augenloop-toolkit/source/tools/first-90-days.html`, `apps/augenloop-toolkit/source/tools/devex-radar.html`, `apps/augenloop-toolkit/source/tools/kata-board.html`, `apps/augenloop-toolkit/source/tools/kata-copilot.html`, `apps/coreuta/site/index.html`, `apps/noche-de-los-museos/site/index.html`.
 4. `apps/survival-kit/source/emergency.js`, `apps/survival-kit/source/library/15-defensa-y-cuidado-mutuo.html`.
 5. `apps/job-funnel/site/index.html`, `apps/job-funnel/site/compass.js`.
 6. `apps/languages/texts/`: the other language of each one.
 7. `apps/lo-justo/CLAUDE.md`, `apps/survival-kit/CLAUDE.md`, `apps/job-funnel/CLAUDE.md`, `docs/`: the records.
-8. `apps/survival-kit/source/page.html`: the source of the new step.
+8. `apps/survival-kit/source/page.html`: the source of the new step. `apps/survival-kit/source/library/12-clima-y-orientacion.html`, `apps/survival-kit/source/library/20-lo-humano.html`: the same help in two more chapters.
 
 ## Risk and the test that covers it
 - Risk: a new safety step is wrong. It says what the Ministry of Health says and no more, 107 stays first, and a case holds the order. No person with medical training has read it.

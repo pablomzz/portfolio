@@ -3325,7 +3325,7 @@
   },
   {
    "name": "the details of a job list go to their own role, and those of another list are refused",
-   "run": "(()=>{fresh([{id:'a'},{id:'b',mode:'Old'}]);JOBS.forEach((j,i)=>{j._i=i});const go=(d)=>{detailP=null;DETAIL=false;let bad=false;const getJSON=()=>({then(f){try{f(d)}catch(e){bad=true}return {catch(){}}}});eval('('+loadDetail.toString()+')')('g1');detailP=null;return [bad,DETAIL]};const r=[go({gen:'g2',r:[['No']]}),byId('a').mode,go({gen:'g1',r:[['Remote','5k','9 applied','Text'],null]}),byId('a').mode+byId('a').ap+byId('a').snip,byId('b').mode];DETAIL=false;return r})()",
+   "run": "(()=>{fresh([{id:'a'},{id:'b',mode:'Old'}]);JOBS.forEach((j,i)=>{j._i=i});const go=(d)=>{detailP=null;DETAIL=false;let bad=false;const getJSON=()=>({then(f){try{f(d)}catch(e){bad=true}return {catch(){}}}});eval('('+loadDetail.toString()+')')('g1');detailP=null;return [bad,DETAIL]};const r=[go({gen:'g2',r:[['No']]}),byId('a').mode,go({gen:'g1',r:[['Remote','5k','9 applied','Q&amp;A'],null]}),byId('a').mode+byId('a').ap+byId('a').snip,byId('b').mode];DETAIL=false;return r})()",
    "want": [
     [
      true,
@@ -3336,7 +3336,7 @@
      false,
      true
     ],
-    "Remote9 appliedText",
+    "Remote9 appliedQ&A",
     "Old"
    ],
    "source": "Each list has a name of its own, and the details carry the same one. A role with no details keeps what it had."
@@ -4080,7 +4080,8 @@
    "source": "By hand: hybrid or on-site work in another city is out of reach for a person in Córdoba, and a role with no work mode stays with a question.",
    "from": "A test with thirty new perspectives, 24 December 2026: the Spanish build translated these words, and the board then showed 525 roles that are out of reach."
   },
-  {"name": "a title with an HTML code is shown and found as a person reads it, once and never as code", "run": "(()=>{const j=norm({id:'x1',t:'Trust &amp; Safety &lt;b&gt; Lead',c:'Mom&#8217;s Meals',ls:['Remote (remote)','United States - Remote, Remote, Remote','Buenos Aires, Buenos Aires Province']});return [j.t,j.c,hay(j).includes('trust & safety'),esc(j.t).includes('<b>'),j.ls,norm({id:'x2',t:'A &amp;amp; B',c:'C & D'}).t,norm({id:'x3',t:'AT&T',c:'x'}).t,starKey('Trust &amp; Safety','A')===starKey('Trust & Safety','A')]})()", "want": ["Trust & Safety <b> Lead", "Mom’s Meals", true, false, ["Remote", "United States - Remote", "Buenos Aires, Buenos Aires Province"], "A &amp; B", "AT&T", true], "source": "HTML Living Standard, named character references: &amp; is &, &#8217; is ’. A place is written once.", "from": "48 of the 53,625 live roles showed a code such as \"Trust &amp; Safety\", and a search for the words found nothing. Found on 25 December 2026, in the test with one hundred new perspectives."}
+  {"name": "a title with an HTML code is shown and found as a person reads it, once and never as code", "run": "(()=>{const j=norm({id:'x1',t:'Trust &amp; Safety &lt;b&gt; Lead',c:'Mom&#8217;s Meals',ls:['Remote (remote)','United States - Remote, Remote, Remote','Buenos Aires, Buenos Aires Province']});return [j.t,j.c,hay(j).includes('trust & safety'),esc(j.t).includes('<b>'),j.ls,norm({id:'x2',t:'A &amp;amp; B',c:'C & D'}).t,norm({id:'x3',t:'AT&T',c:'x'}).t,starKey('Trust &amp; Safety','A')===starKey('Trust & Safety','A')]})()", "want": ["Trust & Safety <b> Lead", "Mom’s Meals", true, false, ["Remote", "United States - Remote", "Buenos Aires, Buenos Aires Province"], "A &amp; B", "AT&T", true], "source": "HTML Living Standard, named character references: &amp; is &, &#8217; is ’. A place is written once.", "from": "48 of the 53,625 live roles showed a code such as \"Trust &amp; Safety\", and a search for the words found nothing. Found on 25 December 2026, in the test with one hundred new perspectives."},
+  {"name": "without a CV the Compass gives no number for what a person is good at, and never calls it the weakest", "page": "site/compass.js", "run": "(()=>{const umb=[{name:'Enablement',desc:'',fams:['AI Enablement']}],role=(id,o)=>({id,t:'AI Coach',fam:['AI Enablement'],you:null,s:0,pay:[5000,6000,0],...o}),prof={energy:{},acts:{},themes:[],floor:3000},see=()=>R.map(r=>[r.id,r.blind,r.weak==='G',r.I===Math.round(Math.cbrt(r.sc.L*r.sc.W*r.sc.P)),/Good at \\?</.test(roleHTML(r))]);circles([role('a')],{umb},prof);const none=see();circles([role('a'),role('b',{s:60})],{umb},prof);return [none,R.map(r=>r.blind)]})()", "want": [[["a", true, false, true, true]], [false, false]], "source": "The ring is the root of the circles that are known: the cube root of three of them. When one role has a fit score, a 0 is a real score.", "from": "The page said \"Good at 0\" and \"Weakest: what you are good at\" to a person who gave no CV. Found on 25 December 2026, in the test with one hundred new perspectives."}
  ],
  "known": []
 }
