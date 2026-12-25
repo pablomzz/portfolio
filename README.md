@@ -1,8 +1,12 @@
 # Pablo Mazzeo: AI transformation and enablement
 
-I help teams use AI well, and check if it really helps. I am an agile coach at Accenture, where I co-lead an AI adoption initiative in internal IT. I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
+I am a coach who builds. I help engineering teams make AI part of how they work, and see what really gets better.
 
-This repository has ten projects that I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
+I have spent more than 20 years in software, as a developer, Scrum Master, manager and agile coach. One question has stayed with me: how does a team get better at its own work?
+
+Today, AI is part of that question. At Accenture I co-lead an initiative that helps engineers go from trying AI tools on their own to working with them as a team. I coach, I teach, and I build agents and small tools, so people have something real to try. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
+
+This repository has ten of those small tools, which I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
 
 - **[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all ten on one page, in English and in Spanish.
 - **[About me](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#about)**: what I do in companies, how I work, my path, talks and certificates.

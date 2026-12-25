@@ -591,12 +591,12 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const seen = await page.evaluate(() => {
     const slide = document.querySelector("#about"), inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; };
     return {
-      inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.facts li")].filter((e) => !inView(e)).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
+      inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.intro p:first-child")].filter((e) => !inView(e)).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
       low: [...slide.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, first: [...slide.querySelectorAll(".first a")].map((a) => a.hash), write: slide.querySelector(".how").href, text: slide.innerText,
       groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
     };
   });
-  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
   check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
@@ -607,7 +607,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
     return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
   });
-  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.short), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
   check(at + "axe finds nothing", !read.axe.length, read.axe);
   if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
   await page.click(`#stories [data-of="about"] .proof a`);
