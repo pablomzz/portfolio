@@ -1,6 +1,6 @@
 # Pablo Mazzeo: AI transformation and enablement
 
-I help teams use AI well, and check if it really helps. I co-lead AI adoption in the internal IT of Accenture, where I am an agile coach, and I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
+I help teams use AI well, and check if it really helps. I am an agile coach at Accenture, where I co-lead an AI adoption initiative in internal IT. I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
 
 This repository has ten projects that I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
 
@@ -30,7 +30,7 @@ Each change goes from an idea to a live page through the same steps, and each st
 
 The way of working follows two public articles: ["The path to an AI-native SDLC"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) and "The AI-native SDLC playbook" (Claude blog, 21 August 2026). This is independent work. Anthropic did not make, review or endorse it. The articles expect a team. Here one owner holds each gate: the owner accepts each intent and spec, and approves each pull request, release and publish.
 
-## More skills, in small everyday apps
+## More, in everyday apps
 
 | | |
 |---|---|
@@ -39,7 +39,7 @@ The way of working follows two public articles: ["The path to an AI-native SDLC"
 | <img src="apps/portfolio/pictures/roleplay-academy.en.jpg" width="260" alt="Roleplay Academy, its first screen"> | **Roleplay Academy** · Practise with AI as a coach<br>Learn to play and to run tabletop roleplaying games, with 17 of them.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#roleplay-academy) · [Code](apps/roleplay-academy/README.md) |
 | <img src="apps/portfolio/pictures/noche-de-los-museos.en.jpg" width="260" alt="Noche de los Museos, its first screen"> | **Noche de los Museos** · A useful tool for a city<br>Walks between 97 places of the museum night in Córdoba. The night was 13 November 2026.<br>[Open, in Spanish](https://claude.ai/artifact/BiNdEGuEgUV9A6jJALNcNY) · [Code](apps/noche-de-los-museos/README.md) |
 | <img src="apps/portfolio/pictures/mas-cerca.en.jpg" width="260" alt="Vaivén, its first screen"> | **Vaivén** · Know when to leave AI out<br>36 questions for two people who want to know each other.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#mas-cerca) · [Code](apps/mas-cerca/README.md) |
-| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta** · Feedback from real measures<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
+| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta** · Feedback from real data<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
 | <img src="apps/portfolio/pictures/lo-justo.en.jpg" width="260" alt="Clarita la Cuenta, its first screen"> | **Clarita la Cuenta** · Numbers that add up<br>Split a bar bill so that each person pays for what they had.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#lo-justo) · [Code](apps/lo-justo/README.md) |
 
 The code builds each project in English and in Spanish, except chapters 01 to 23 of the guide, which are only in Spanish. The portfolio has both languages, and a page that belongs to one project has one. [How they fit together](apps/README.md).
