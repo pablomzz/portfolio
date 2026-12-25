@@ -8,8 +8,8 @@
   "es": "Claude cuenta la historia y la página cuida las reglas. La página tira los dados, y un nivel cuenta solo con una cita exacta de lo que dijo la persona para cada objetivo."
  },
  "shows": {
-  "en": "Pablo designs learning by practice, with AI as a coach. Each score needs evidence, and the goal is a better session with real people, not more time with the AI.",
-  "es": "Pablo diseña aprendizaje a través de la práctica, con la IA como coach. Cada puntaje necesita evidencia, y la meta es una mejor partida con personas reales, no más tiempo con la IA."
+  "en": "I design learning by practice, with AI as a coach. Each score needs evidence, and the goal is a better session with real people, not more time with the AI.",
+  "es": "Diseño aprendizaje a través de la práctica, con la IA como coach. Cada puntaje necesita evidencia, y la meta es una mejor partida con personas reales, no más tiempo con la IA."
  },
  "with": [
   {
@@ -51,8 +51,8 @@
    "see": "apps/roleplay-academy/cases.json"
   },
   {
-   "en": "After a publish, simulated visitors found that Claude did not answer inside any project. The test was kinder than the real page. Both were repaired, and then Pablo tried it on a phone.",
-   "es": "Después de una publicación, visitas simuladas encontraron que Claude no respondía dentro de ningún proyecto. La prueba era más amable que la página real. Se arreglaron las dos, y después Pablo lo probó en un teléfono.",
+   "en": "After a publish, simulated visitors found that Claude did not answer inside any project. The test was kinder than the real page. Both were repaired, and then I tried it on a phone.",
+   "es": "Después de una publicación, visitas simuladas encontraron que Claude no respondía dentro de ningún proyecto. La prueba era más amable que la página real. Se arreglaron las dos, y después lo probé en un teléfono.",
    "see": "docs/plan/261224-thirty-perspectives.md"
   },
   {

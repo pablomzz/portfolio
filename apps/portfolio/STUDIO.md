@@ -39,7 +39,7 @@ A text on the sky, on a hill or on `deep` needs a contrast of 4.5 to 1. When the
 
 ## The front page
 
-Each slide of the front page is a place, as the home of the survival kit is: a sky, hills, one light title, one quiet sentence and one main button. Its title is the title of the screen, so "Choose a project" is smaller and stays outside the slide. The slide leaves out the lines of light, because ten of them slow down a phone. The name that shows is filled with its colour, as `now` is.
+Each slide of the front page is a place, as the home of the survival kit is: a sky, hills, one light title, one quiet sentence and one main button. Its title is the title of the screen, and a `label` above it says what the project is an example of. The first slide is about Pablo: it takes `title`, `line`, `label` and `rows`, in the blue of the page. The slide leaves out the lines of light, because ten of them slow down a phone. The name that shows is filled with its colour, as `now` is.
 
 ## Where each one stands
 

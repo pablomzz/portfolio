@@ -1,25 +1,26 @@
-# Ten small projects, built with Claude
+# Pablo Mazzeo: AI transformation and enablement
 
-I am Pablo Mazzeo. I work on developer productivity and AI enablement, and these are small things that I build. Claude writes most of the code, and I decide what goes in.
+I help teams use AI well, and check if it really helps. I am an agile coach at Accenture, where I co-lead an AI adoption initiative in internal IT. I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
 
-**[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all ten on one page, in English and in Spanish.
+This repository has ten projects that I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
+
+- **[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all ten on one page, in English and in Spanish.
+- **[About me](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#about)**: what I do in companies, how I work, my path, talks and certificates.
+- **[Write to me on LinkedIn](https://www.linkedin.com/in/pablomzz/)**
+
+## AI at work
 
 | | |
 |---|---|
-| <img src="apps/portfolio/pictures/augenloop-toolkit.en.jpg" width="260" alt="AugenLoop Toolkit, its first screen"> | **AugenLoop Toolkit**<br>Twenty small tools for engineering leaders: see if AI helps a team, and improve one step at a time.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#augenloop-toolkit) · [Code](apps/augenloop-toolkit/README.md) |
-| <img src="apps/portfolio/pictures/reinvention-kit.en.jpg" width="260" alt="Reinvention Kit, its first screen"> | **Reinvention Kit**<br>A plan to move into AI work, one hour a week, for agile coaches.<br>[Open](https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto) · [Code](apps/kit/README.md) |
-| <img src="apps/portfolio/pictures/job-funnel.en.jpg" width="260" alt="Job Funnel, its first screen"> | **Job Funnel**<br>A board that follows each job application, with a coach for the CV and the interviews. The jobs in this code are made up.<br>[Open](https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm) · [Code](apps/job-funnel/README.md) |
-| <img src="apps/portfolio/pictures/ai-native-sdlc.en.jpg" width="260" alt="AI-Native SDLC, its first screen"> | **AI-Native SDLC**<br>A meeting game called Tanteo, and the six stages that built it with AI.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-native-sdlc) · [Code](apps/ai-native-sdlc/README.md) |
-| <img src="apps/portfolio/pictures/survival-kit.en.jpg" width="260" alt="Survival guide, its first screen"> | **Survival guide**<br>A community guide for emergencies in Córdoba, Argentina. Each chapter lists its sources, and no person with first aid training has read it yet.<br>[Open, in Spanish](https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk) · [Code](apps/survival-kit/README.md) |
-| <img src="apps/portfolio/pictures/noche-de-los-museos.en.jpg" width="260" alt="Noche de los Museos, its first screen"> | **Noche de los Museos**<br>Walks between 97 places of the museum night in Córdoba. The night was 13 November 2026.<br>[Open, in Spanish](https://claude.ai/artifact/BiNdEGuEgUV9A6jJALNcNY) · [Code](apps/noche-de-los-museos/README.md) |
-| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta**<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
-| <img src="apps/portfolio/pictures/mas-cerca.en.jpg" width="260" alt="Vaivén, its first screen"> | **Vaivén**<br>36 questions for two people who want to know each other.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#mas-cerca) · [Code](apps/mas-cerca/README.md) |
-| <img src="apps/portfolio/pictures/lo-justo.en.jpg" width="260" alt="Clarita la Cuenta, its first screen"> | **Clarita la Cuenta**<br>Split a bar bill so that each person pays for what they had.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#lo-justo) · [Code](apps/lo-justo/README.md) |
-| <img src="apps/portfolio/pictures/roleplay-academy.en.jpg" width="260" alt="Roleplay Academy, its first screen"> | **Roleplay Academy**<br>Learn to play and to run tabletop roleplaying games, with 17 of them.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#roleplay-academy) · [Code](apps/roleplay-academy/README.md) |
-
-The code builds each project in English and in Spanish, except chapters 01 to 23 of the guide, which are only in Spanish. The portfolio has both languages, and a page that belongs to one project has one. [How they fit together](apps/README.md).
+| <img src="apps/portfolio/pictures/augenloop-toolkit.en.jpg" width="260" alt="AugenLoop Toolkit, its first screen"> | **AugenLoop Toolkit** · Measure if AI helps<br>Twenty small tools for engineering leaders: see if AI helps a team, with measures from DORA, SPACE and DevEx, and improve one step at a time.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#augenloop-toolkit) · [Code](apps/augenloop-toolkit/README.md) |
+| <img src="apps/portfolio/pictures/reinvention-kit.en.jpg" width="260" alt="Reinvention Kit, its first screen"> | **Reinvention Kit** · Teach people to use AI<br>36 weeks to learn to work with AI, one hour a week, with proof of each skill. For agile coaches.<br>[Open](https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto) · [Code](apps/kit/README.md) |
+| <img src="apps/portfolio/pictures/ai-native-sdlc.en.jpg" width="260" alt="AI-Native SDLC, its first screen"> | **AI-Native SDLC** · Build with AI agents<br>The six stages of building with AI agents, on Tanteo, one small game for meetings.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-native-sdlc) · [Code](apps/ai-native-sdlc/README.md) |
 
 ## How they are built
+
+**Who does what.** I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests, and a second session of Claude looks for mistakes.
+
+**What it is made of.** Plain JavaScript, HTML and CSS, with Node.js for the build. Playwright and axe test the pages in a browser. GitHub Actions runs the checks. Claude Code works inside [hooks that ask a person first](tools/hook-gate.js), with [evals](evals/README.md) for its reviews and its rules.
 
 Each change goes from an idea to a live page through the same steps, and each step leaves a file that you can read. This repository shows that work too, with what does not work yet.
 
@@ -28,6 +29,20 @@ Each change goes from an idea to a live page through the same steps, and each st
 - **The method:** [each play of the playbook, and the file that shows it](docs/playbook/README.md), with [one change through every stage](docs/playbook/walkthrough.md).
 
 The way of working follows two public articles: ["The path to an AI-native SDLC"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) and "The AI-native SDLC playbook" (Claude blog, 21 August 2026). This is independent work. Anthropic did not make, review or endorse it. The articles expect a team. Here one owner holds each gate: the owner accepts each intent and spec, and approves each pull request, release and publish.
+
+## More, in everyday apps
+
+| | |
+|---|---|
+| <img src="apps/portfolio/pictures/survival-kit.en.jpg" width="260" alt="Survival Kit, its first screen"> | **Survival Kit** · Responsible use of AI<br>A community guide for emergencies in Córdoba, Argentina. Each chapter lists its sources, and no person with first aid training has read it yet.<br>[Open, in Spanish](https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk) · [Code](apps/survival-kit/README.md) |
+| <img src="apps/portfolio/pictures/job-funnel.en.jpg" width="260" alt="Job Funnel, its first screen"> | **Job Funnel** · Private data stays private<br>A board that follows each job application, with a coach for the CV and the interviews. The jobs in this code are made up.<br>[Open](https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm) · [Code](apps/job-funnel/README.md) |
+| <img src="apps/portfolio/pictures/roleplay-academy.en.jpg" width="260" alt="Roleplay Academy, its first screen"> | **Roleplay Academy** · Practise with AI as a coach<br>Learn to play and to run tabletop roleplaying games, with 17 of them.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#roleplay-academy) · [Code](apps/roleplay-academy/README.md) |
+| <img src="apps/portfolio/pictures/noche-de-los-museos.en.jpg" width="260" alt="Noche de los Museos, its first screen"> | **Noche de los Museos** · A useful tool for a city<br>Walks between 97 places of the museum night in Córdoba. The night was 13 November 2026.<br>[Open, in Spanish](https://claude.ai/artifact/BiNdEGuEgUV9A6jJALNcNY) · [Code](apps/noche-de-los-museos/README.md) |
+| <img src="apps/portfolio/pictures/mas-cerca.en.jpg" width="260" alt="Vaivén, its first screen"> | **Vaivén** · Know when to leave AI out<br>36 questions for two people who want to know each other.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#mas-cerca) · [Code](apps/mas-cerca/README.md) |
+| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta** · Feedback from real data<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
+| <img src="apps/portfolio/pictures/lo-justo.en.jpg" width="260" alt="Clarita la Cuenta, its first screen"> | **Clarita la Cuenta** · Numbers that add up<br>Split a bar bill so that each person pays for what they had.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#lo-justo) · [Code](apps/lo-justo/README.md) |
+
+The code builds each project in English and in Spanish, except chapters 01 to 23 of the guide, which are only in Spanish. The portfolio has both languages, and a page that belongs to one project has one. [How they fit together](apps/README.md).
 
 ## Try it
 
