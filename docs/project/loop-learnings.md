@@ -535,3 +535,9 @@ What to do differently:
 - Learned: axe has no high contrast mode. A drawing made with a mask disappears there, and so did the colours of the map.
 - **Rule or check changed:** `apps/quality-smoke.js` has 14 more questions, and compares the board in both languages. `apps/portfolio/smoke.js` asks what the owner sees. A list under `saved` in `apps/languages/build.js` keeps the words that the code reads. The plan is `docs/plan/261224-thirty-new-perspectives.md`.
 - Open: a real phone, Safari, a real screen reader, a printer and real answers of Claude. The own pages of the projects do not have these changes.
+
+## 261224: a test of the weekly run, before its first Monday
+- Learned: the run found only a hand run of the link check, from before the dead links were repaired. It would have called 25 links gone that were fixed. "Never use an older result" was written in the steps, and nothing checked it.
+- Learned: the session of the run can read the public repository without access, but not the log of a GitHub run. The steps asked for too little access.
+- **Rule or check changed:** `node refresh/links.js --latest` refuses a run of more than eight days, and a run before a change to a project or to the link check. Its self-test has the cases. The plan is `docs/plan/261224-old-link-runs.md`.
+- Open: a commit to a project after the Sunday run costs the Monday report its links. A new run by hand brings them back.

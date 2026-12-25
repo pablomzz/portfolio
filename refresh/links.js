@@ -1,5 +1,6 @@
 // node refresh/links.js <out.json> [--few N]     opens the links of every project in apps/projects.json; --few takes N of each
 // node refresh/links.js --latest <out.json>      gets the result of the last weekly run on GitHub, from its log
+//                                                 and refuses it when it is too old, or when main changed the links since
 // node refresh/links.js --self-test
 // It lists the links that are gone, in three lists: "library" (the kit's Library, with the id of the item), "survival-kit" (the
 // good news, with the title of the item) and "page" (every other link, with the file that has it).
@@ -127,11 +128,26 @@ function newest(runs) {
   return own[0];
 }
 
+// A result is this week's only when nothing that the links come from changed after its run. Otherwise a repaired link comes back
+// as gone, and a new link is not read. A commit on main that changes only docs or tests changes no link, so it keeps the result.
+const SOURCES = /^(apps\/|refresh\/links\.js$|refresh\/kit\/data\.js$)/, OLD_DAYS = 8, MAX_FILES = 300;
+function fresh(run, compare, now = Date.now()) {
+  const when = Date.parse(run.created_at);
+  if (!run.head_sha || !(when <= now)) throw new Error(`the run of ${run.created_at} names no commit or no day`);
+  if ((now - when) / 864e5 > OLD_DAYS) throw new Error(`the run of ${run.created_at} is older than ${OLD_DAYS} days`);
+  if (!["identical", "ahead"].includes(compare.status)) throw new Error(`main does not start from the commit of the run of ${run.created_at}`);
+  const files = compare.files || [], changed = files.flatMap((f) => [f.filename, f.previous_filename]).filter((f) => f && SOURCES.test(f));
+  // GitHub lists at most 300 files, so a longer list may hide a change.
+  if (changed.length || files.length >= MAX_FILES) throw new Error(`main changed what the links come from after the run of ${run.created_at} (${changed.slice(0, 3).join(", ") || "too many files to tell"}): a new run is needed`);
+  return run;
+}
+
 function latest(out) {
-  const gh = (where) => execFileSync("gh", ["api", `repos/${REPO}/actions/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
-  const run = newest(JSON.parse(gh(`workflows/${WORKFLOW}/runs?branch=main&per_page=50`)).workflow_runs);
-  const job = JSON.parse(gh(`runs/${run.id}/jobs`)).jobs.find((j) => j.name === "links");
-  const got = fromLog(gh(`jobs/${job.id}/logs`));
+  const gh = (where) => execFileSync("gh", ["api", `repos/${REPO}/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
+  const run = newest(JSON.parse(gh(`actions/workflows/${WORKFLOW}/runs?branch=main&per_page=50`)).workflow_runs);
+  fresh(run, JSON.parse(gh(`compare/${run.head_sha}...main`)));
+  const job = JSON.parse(gh(`actions/runs/${run.id}/jobs`)).jobs.find((j) => j.name === "links");
+  const got = fromLog(gh(`actions/jobs/${job.id}/logs`));
   fs.writeFileSync(out, JSON.stringify(got, null, 1) + "\n");
   console.log(`links of ${got.day}: ${got.ok} open, ${got.bad.length} gone, ${got.unread.length} not read`);
 }
@@ -143,6 +159,7 @@ async function selfTest() {
   const result = { day: "2026-12-27", few: 0, ok: 1, projects: { a: { open: 1, gone: 1, unread: 0 } }, bad: [{ url: "https://a.org/x" }], unread: [] };
   const log = ["2026-12-27T23:50:00.1Z a: 1 open", ...JSON.stringify(result, null, 1).split("\n").map((l) => `2026-12-27T23:50:00.1Z ${MARK}${l}`), "2026-12-27T23:50:01.1Z the end"].join("\n");
   const throws = (f) => { try { f(); return false; } catch { return true; } };
+  const NOW = Date.parse("2026-12-28T12:37:00Z");   // a Monday, the morning after the run of the Sunday
   const ids = new Set(everyLink(1).map((l) => l.project));
   const tests = [
     ["a link in an attribute, in a script and in JSON", linksIn(`<a href="https://a.org/x">, u:'https://b.org/y', {\\"u\\":\\"https://c.org/z\\"}`).join() === "https://a.org/x,https://b.org/y,https://c.org/z"],
@@ -154,6 +171,9 @@ async function selfTest() {
     ["a site that asks for fewer requests gets no more", await site([{ code: 200 }, { code: 429 }, { code: 200 }]) === "2 200,429,0"],
     ["a site that does not answer three times in a row gets no more", await site([dead, dead, { code: 404 }, dead, dead, dead, dead]) === "6 0,0,404,0,0,0,0"],
     ["a run of a pull request never counts, and a failed one stops", newest([run({ event: "pull_request" }), run({ head_repository: { full_name: "x/portfolio" } }), run({ id: 7 })]).id === 7 && throws(() => newest([run({ conclusion: "failure" }), run()])) && throws(() => newest([run({ event: "pull_request" })]))],
+    ["a run with nothing newer on main counts, and so does one after a change to docs only", fresh(run({ head_sha: "a1" }), { status: "identical", files: [] }, NOW) && fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: "docs/plan/x.md" }, { filename: "refresh/weekly.md" }] }, NOW)],
+    ["a run before a change to a project, to the link check or to the kit's Library does not count", ["apps/noche-de-los-museos/site/index.html", "refresh/links.js", "refresh/kit/data.js"].every((f) => throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: f }] }, NOW))) && throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: [{ filename: "docs/x.md", previous_filename: "apps/x.md" }] }, NOW))],
+    ["a run of more than eight days, one with no commit, one that main does not follow, and a list too long to read do not count", throws(() => fresh(run({ head_sha: "a1", created_at: "2026-12-18T22:47:00Z" }), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run(), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "diverged", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: Array.from({ length: 300 }, (_, i) => ({ filename: `docs/${i}.md` })) }, NOW))],
     ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
     ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
     ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
@@ -173,5 +193,5 @@ async function main(argv) {
   return 0;
 }
 
-module.exports = { fromLog, linksIn };
+module.exports = { fromLog, fresh, linksIn };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => { console.error("links: " + err.message); process.exitCode = 1; });
