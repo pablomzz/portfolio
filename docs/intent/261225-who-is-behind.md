@@ -16,7 +16,7 @@ In the first screen, on a phone and on a computer, a visitor reads who Pablo is,
 - Build, scripts or release steps: `apps/portfolio/build.js` stops when a text or a group is missing.
 
 ## Constraints
-- A fact about Pablo comes from the owner's own CV, offered for this on 25 December 2026. No client and no internal tool of a company is named, and the owner approved the one number and the three lines about work there.
+- A fact about Pablo comes from the owner's own CV, offered for this on 25 December 2026. No client and no internal tool of a company is named, and the owner approved the one number and the four lines about work.
 - Both languages. English is plain, and Spanish has "vos" and names no gender.
 - The old addresses stay as they are.
 - The look follows `apps/portfolio/STUDIO.md`.

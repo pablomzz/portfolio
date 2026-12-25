@@ -1,5 +1,5 @@
 // Who is behind the projects: apps/portfolio/about.json, for the first slide and for the view #about.
-// Each fact is in the owner's own CV. No client and no internal tool of a company is named. The owner approved each line in "work", and the one number from work.
+// Each fact is in the owner's own CV. No client and no internal tool of a company is named here. The owner approved each line in "work", and the one number from work.
 const fs = require("fs");
 const path = require("path");
 const about = require("./about.json");
@@ -63,7 +63,7 @@ function view(projects) {
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>
   <section class="shows"><h2 data-es="En pocas palabras">In short</h2>${both("p", about.short)}</section>
-  <section class="ways"><h2 data-es="En las empresas">In companies</h2><div>
+  <section class="ways four"><h2 data-es="En las empresas">In companies</h2><div>
 ${blocks(about.work)}
   </div></section>
   <section class="ways four"><h2 data-es="Cómo trabajo, en cuatro pasos">How I work, in four steps</h2><div>
