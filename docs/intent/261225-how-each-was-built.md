@@ -16,13 +16,15 @@ From the slide of each project, a visitor reads how it was built in about two mi
 - Build, scripts or release steps: `apps/portfolio/build.js` reads the stories, and stops when one has a hole.
 
 ## Constraints
-- Only what the records show. A stage with no record says so.
+- Only what the records show.
+- No dates. Candid and positive, for readers who hire for AI champion, enablement and transformation roles (the owner, 261225).
 - No text says or suggests that Anthropic made, reviewed or endorses this work.
 - Both languages. English is plain, and Spanish has "vos" and names no gender.
 - The way to open a project stays one press. The old addresses stay as they are.
 
 ## Open questions
-- The first request of most projects is older than this repository. The stories say so. The owner can add it in their own words.
+- Settled 261225: the first request of most projects is older than this repository. The owner asked for the idea "from the earlier versions I did in claude". It comes from the first pages, an earlier portfolio and the first repository of the kit. Nothing private from there is in a story.
+- The owner confirms two claims that rest on the earlier portfolio alone: the organisers of the museum night liked the map and asked for it, and the Job Funnel began as a personal board.
 
 ## Done when
 - [x] Each of the ten slides leads to its story, on a phone and on a computer, in both languages.

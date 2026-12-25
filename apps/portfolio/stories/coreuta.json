@@ -1,19 +1,68 @@
 {
- "why": {"en":"It helps a person who sings in a choir or at home. They add a recording, and the page draws how close each note is.","es":"Ayuda a quien canta en un coro o en su casa. La persona suma una grabación, y la página dibuja qué tan cerca está cada nota."},
- "choice": {"en":"The page was first made for one person. For visitors, the notes about that person's taste went out, and the exercises stay in a middle range until someone measures their own.","es":"La página se hizo primero para una sola persona. Para las visitas, se sacaron las notas sobre sus gustos, y los ejercicios quedan en un rango medio hasta que cada quien mide el suyo."},
+ "why": {
+  "en": "A singer who practises alone cannot always hear what to improve. They add a recording, the page draws how close each note is, and a coach gives feedback on it.",
+  "es": "Quien practica canto en soledad no siempre escucha qué puede mejorar. Suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."
+ },
+ "choice": {
+  "en": "The page was first made for one person. For visitors, the notes about that person's taste went out, and the exercises stay in a middle range until someone measures their own.",
+  "es": "La página se hizo primero para una sola persona. Para las visitas, se sacaron las notas sobre sus gustos, y los ejercicios quedan en un rango medio hasta que cada quien mide el suyo."
+ },
+ "shows": {
+  "en": "Pablo knows how to take a personal AI tool and make it safe for others. The private details went out, the limits of the voice went in, and measured numbers guide the coach.",
+  "es": "Pablo sabe tomar una herramienta personal de IA y hacerla segura para otras personas. Salieron los datos privados, entraron los límites de la voz, y el coach se guía por números medidos."
+ },
  "with": [
-  {"en":"YIN, a method that finds the pitch of a voice, in plain JavaScript","es":"YIN, un método que encuentra la altura de una voz, en JavaScript simple"},
-  {"en":"The audio tools of the browser, to read a recording and play notes","es":"Las herramientas de audio del navegador, para leer una grabación y tocar notas"},
-  {"en":"Claude, as a coach that gets the numbers and never the recording","es":"Claude, como coach que recibe los números y nunca la grabación"},
-  {"en":"The person's own part of the account, to keep the progress","es":"La parte propia de la cuenta, para guardar el progreso"}
+  {
+   "en": "YIN, a method that finds the pitch of a voice, in plain JavaScript",
+   "es": "YIN, un método que encuentra la altura de una voz, en JavaScript simple"
+  },
+  {
+   "en": "The audio tools of the browser, to read a recording and play notes",
+   "es": "Las herramientas de audio del navegador, para leer una grabación y tocar notas"
+  },
+  {
+   "en": "Claude, as a coach that gets the numbers and never the recording",
+   "es": "Claude, como coach que recibe los números y nunca la grabación"
+  },
+  {
+   "en": "The person's own part of the account, to keep the progress",
+   "es": "La parte propia de la cuenta, para guardar el progreso"
+  }
  ],
  "stages": [
-  {"en":"The first request is older than this repository. A later accepted page named a gap: the coach asks for a voice every day, and it never said when to stop.","es":"El primer pedido es anterior a este repositorio. Una página aceptada más tarde nombró un hueco: la app pide la voz todos los días, y nunca decía cuándo parar.","see":"docs/intent/261225-hundred-new-perspectives.md"},
-  {"en":"A range that is too high can tire a voice. So an exercise that does not fit the range does not play, and the page says why.","es":"Un rango demasiado agudo puede cansar una voz. Por eso un ejercicio que no entra en el rango no suena, y la página dice por qué.","see":"apps/coreuta/CLAUDE.md"},
-  {"en":"Nobody copies the older personal page into this one. Each change comes in alone, so nothing private comes along.","es":"Nadie copia acá la página personal anterior. Cada cambio entra solo, así no viene nada privado.","see":"apps/coreuta/README.md"},
-  {"en":"The {cases} cases play clear tones, from a low bass to a high soprano, and compare the note that the page reads. They catch {caught} of 60 planted mistakes.","es":"Los {cases} casos usan tonos claros, de una voz muy grave a una muy aguda, y comparan la nota que lee la página. Detectan {caught} de 60 errores puestos a propósito.","see":"apps/coreuta/cases.json"},
-  {"en":"A reader who did not write the repairs found a wrong sentence. For some ranges, the page gave a false reason why an exercise did not play. It has a case now.","es":"Una sesión que no escribió los arreglos encontró una frase equivocada. En algunos rangos, la página daba una razón falsa de por qué un ejercicio no sonaba. Ahora tiene un caso.","see":"apps/coreuta/cases.json"},
-  {"en":"The song of the day changed at nine in the evening in Argentina, and not at midnight. The repair has a case, and the cases of every project run each week.","es":"La canción del día cambiaba a las nueve de la noche en Argentina, y no a medianoche. El arreglo tiene un caso, y los casos de cada proyecto corren todas las semanas.","see":"commit/0469c6f"}
+  {
+   "en": "It began as a voice coach for one person, with their songs and their range. The idea grew: any singer should be able to start, with nothing of that first person inside.",
+   "es": "Empezó como coach de voz para una sola persona, con sus canciones y su rango. La idea creció: cualquiera que cante tiene que poder empezar, sin nada de esa primera persona adentro.",
+   "see": "apps/coreuta/README.md"
+  },
+  {
+   "en": "A range that is too high can tire a voice. So an exercise that does not fit the range does not play, and the page says why.",
+   "es": "Un rango demasiado agudo puede cansar una voz. Por eso un ejercicio que no entra en el rango no suena, y la página dice por qué.",
+   "see": "apps/coreuta/CLAUDE.md"
+  },
+  {
+   "en": "Nobody copies the older personal page into this one. Each change comes in alone, so nothing private comes along.",
+   "es": "Nadie copia acá la página personal anterior. Cada cambio entra solo, así no viene nada privado.",
+   "see": "apps/coreuta/README.md"
+  },
+  {
+   "en": "The {cases} cases play clear tones, from a low bass to a high soprano, and compare the note that the page reads. They catch {caught} of 60 planted mistakes.",
+   "es": "Los {cases} casos usan tonos claros, de una voz muy grave a una muy aguda, y comparan la nota que lee la página. Detectan {caught} de 60 errores puestos a propósito.",
+   "see": "apps/coreuta/cases.json"
+  },
+  {
+   "en": "A reader who did not write the repairs found a wrong sentence. For some ranges, the page gave a false reason why an exercise did not play. It has a case now.",
+   "es": "Una sesión que no escribió los arreglos encontró una frase equivocada. En algunos rangos, la página daba una razón falsa de por qué un ejercicio no sonaba. Ahora tiene un caso.",
+   "see": "apps/coreuta/cases.json"
+  },
+  {
+   "en": "The song of the day changed at nine in the evening in Argentina, and not at midnight. The repair has a case, and the cases of every project run each week.",
+   "es": "La canción del día cambiaba a las nueve de la noche en Argentina, y no a medianoche. El arreglo tiene un caso, y los casos de cada proyecto corren todas las semanas.",
+   "see": "commit/0469c6f"
+  }
  ],
- "open": {"en":"It reads one voice at a time, so music or more voices give wrong notes. The page cannot use the microphone, so a person records with another app.","es":"Lee una voz por vez, así que la música u otras voces dan notas equivocadas. La página no puede usar el micrófono, así que hay que grabar con otra app."}
+ "open": {
+  "en": "It reads one voice at a time, from a recording made with another app. Singers and a voice teacher are the right people to try it next.",
+  "es": "Lee una voz por vez, de una grabación hecha con otra app. Quienes cantan y alguien que enseñe canto son las personas indicadas para probarla ahora."
+ }
 }

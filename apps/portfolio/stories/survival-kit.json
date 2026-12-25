@@ -1,19 +1,68 @@
 {
- "why": {"en":"In an emergency in Córdoba, a family needs the right number and the first step. This guide gives both, and a library to prepare before that day.","es":"En una emergencia en Córdoba, una familia necesita el número correcto y el primer paso. Esta guía da las dos cosas, y una biblioteca para prepararse antes de ese día."},
- "choice": {"en":"A tired person can follow a step word for word, so a wrong step can hurt someone. That decided the order: the emergency panel loads first, and the call to 107 comes before other help.","es":"Una persona cansada puede seguir un paso al pie de la letra, así que un paso equivocado puede lastimar a alguien. Eso decidió el orden: el panel de emergencia carga primero, y la llamada al 107 va antes que otra ayuda."},
+ "why": {
+  "en": "Nobody gets through a crisis alone. Pablo made this free guide so that families and neighbours in Córdoba can prepare together for heat, fires, power cuts and hard times.",
+  "es": "Nadie se salva en soledad. Pablo hizo esta guía gratuita para que familias y vecindades de Córdoba se preparen en comunidad para el calor, los incendios, los cortes de luz y los tiempos difíciles."
+ },
+ "choice": {
+  "en": "A tired person can follow a step word for word, so a wrong step can hurt someone. That decided the order: the emergency panel loads first, and the call to 107 comes before other help.",
+  "es": "Una persona cansada puede seguir un paso al pie de la letra, así que un paso equivocado puede lastimar a alguien. Eso decidió el orden: el panel de emergencia carga primero, y la llamada al 107 va antes que otra ayuda."
+ },
+ "shows": {
+  "en": "Responsible use of AI where a mistake can hurt someone. Pablo set clear limits: official sources, a check beside each safety rule, and a person for what no check can judge.",
+  "es": "Uso responsable de la IA donde un error puede lastimar a alguien. Pablo puso límites claros: fuentes oficiales, una revisión junto a cada regla de seguridad, y una persona para lo que ninguna revisión puede juzgar."
+ },
  "with": [
-  {"en":"Plain JavaScript and CSS, joined into one page","es":"JavaScript y CSS simples, unidos en una sola página"},
-  {"en":"A library of 29 chapters, one file for each","es":"Una biblioteca de 29 capítulos, con un archivo para cada uno"},
-  {"en":"A script that compares each number in both languages","es":"Un script que compara cada número en los dos idiomas"},
-  {"en":"No request to Claude: the text is the same for everyone","es":"Ningún pedido a Claude: el texto es igual para todas las personas"}
+  {
+   "en": "Plain JavaScript and CSS, joined into one page",
+   "es": "JavaScript y CSS simples, unidos en una sola página"
+  },
+  {
+   "en": "A library of 29 chapters, one file for each",
+   "es": "Una biblioteca de 29 capítulos, con un archivo para cada uno"
+  },
+  {
+   "en": "A script that compares each number in both languages",
+   "es": "Un script que compara cada número en los dos idiomas"
+  },
+  {
+   "en": "No request to Claude: the text is the same for everyone",
+   "es": "Ningún pedido a Claude: el texto es igual para todas las personas"
+  }
  ],
  "stages": [
-  {"en":"The first request is older than this repository, so it is not here. The accepted page that brought the guide in set a limit: its words and its look stay as they are.","es":"El primer pedido es anterior a este repositorio, así que no está acá. La página aceptada que trajo la guía puso un límite: sus palabras y su aspecto quedan como están.","see":"docs/intent/261222-live-portfolio.md"},
-  {"en":"Each safety rule stands beside the check that guards it. Two rules say that no check is enough: a person must read each source, and a person with medical training each new step.","es":"Cada regla de seguridad está junto a la revisión que la cuida. Dos reglas dicen que ninguna revisión alcanza: una persona tiene que leer cada fuente, y alguien con formación médica cada paso nuevo.","see":"apps/survival-kit/CLAUDE.md"},
-  {"en":"The emergency panel has its own script. It runs before the drawings and the library, so a slow connection does not hold back the first steps.","es":"El panel de emergencia tiene su propio script. Corre antes que los dibujos y la biblioteca, así una conexión lenta no demora los primeros pasos.","see":"apps/survival-kit/source/emergency.js"},
-  {"en":"The {cases} cases check the texts, and many of them come from a real mistake. One asks for the same amount of bleach for safe water in every chapter.","es":"Los {cases} casos revisan los textos, y muchos salen de un error real. Uno pide la misma cantidad de lavandina para el agua segura en todos los capítulos.","see":"apps/survival-kit/cases.json"},
-  {"en":"A reader who did not write the changes found that a new first aid step could leave a person on their back. The repair came before the pull request.","es":"Una sesión que no escribió los cambios encontró que un paso nuevo de primeros auxilios podía dejar a una persona boca arriba. El arreglo llegó antes del pull request.","see":"docs/reviews/261224-ready-for-visitors.md"},
-  {"en":"Two scenes named the emergency number too late. The first correction was live in 8 minutes and the last one in five and a half hours. Each has a case now.","es":"Dos escenas nombraban tarde el número de emergencia. La primera corrección se publicó en 8 minutos y la última en cinco horas y media. Cada una tiene su caso.","see":"docs/incidents/261223-late-emergency-call.md"}
+  {
+   "en": "The idea was a guide that starts from community and not from fear. It joins practical skills with twelve thinkers on the climate crisis, and it says where they disagree.",
+   "es": "La idea fue una guía que parte de la comunidad y no del miedo. Une saberes prácticos con doce voces que piensan la crisis climática, y dice en qué no coinciden.",
+   "see": "apps/survival-kit/source/page.html"
+  },
+  {
+   "en": "Each safety rule stands beside the check that guards it. Two rules say that no check is enough: a person must read each source, and a person with medical training each new step.",
+   "es": "Cada regla de seguridad está junto a la revisión que la cuida. Dos reglas dicen que ninguna revisión alcanza: una persona tiene que leer cada fuente, y alguien con formación médica cada paso nuevo.",
+   "see": "apps/survival-kit/CLAUDE.md"
+  },
+  {
+   "en": "The emergency panel has its own script. It runs before the drawings and the library, so a slow connection does not hold back the first steps.",
+   "es": "El panel de emergencia tiene su propio script. Corre antes que los dibujos y la biblioteca, así una conexión lenta no demora los primeros pasos.",
+   "see": "apps/survival-kit/source/emergency.js"
+  },
+  {
+   "en": "The {cases} cases check the texts, and many of them come from a real mistake. One asks for the same amount of bleach for safe water in every chapter.",
+   "es": "Los {cases} casos revisan los textos, y muchos salen de un error real. Uno pide la misma cantidad de lavandina para el agua segura en todos los capítulos.",
+   "see": "apps/survival-kit/cases.json"
+  },
+  {
+   "en": "A reader who did not write the changes found that a new first aid step could leave a person on their back. The repair came before the pull request.",
+   "es": "Una sesión que no escribió los cambios encontró que un paso nuevo de primeros auxilios podía dejar a una persona boca arriba. El arreglo llegó antes del pull request.",
+   "see": "docs/reviews/261224-ready-for-visitors.md"
+  },
+  {
+   "en": "A review found two scenes that named the emergency number too late. The first correction was live in 8 minutes, and the last one in less than six hours. Each has a case that protects it.",
+   "es": "Una revisión encontró dos escenas que nombraban tarde el número de emergencia. La primera corrección se publicó en 8 minutos, y la última en menos de seis horas. Cada una tiene un caso que la cuida.",
+   "see": "docs/incidents/261223-late-emergency-call.md"
+  }
  ],
- "open": {"en":"On 25 December 2026, no person with medical training had read the guide. The cases read texts and not code, so they catch {caught} of 60 mistakes planted in it.","es":"Al 25 de diciembre de 2026, ninguna persona con formación médica había leído la guía. Los casos leen textos y no código, así que detectan {caught} de 60 errores puestos a propósito."}
+ "open": {
+  "en": "The guide uses official sources, and no person with medical training has read it. That reader is the next step, and the project says so in its own rules.",
+  "es": "La guía usa fuentes oficiales, y ninguna persona con formación médica la leyó. Esa lectura es el próximo paso, y el proyecto lo dice en sus propias reglas."
+ }
 }

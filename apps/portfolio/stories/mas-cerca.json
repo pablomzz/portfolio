@@ -1,18 +1,64 @@
 {
- "why": {"en":"It helps two people to know each other in about an hour. One question fills the screen at a time, and the end is four minutes of looking into each other's eyes.","es":"Ayuda a dos personas a conocerse en más o menos una hora. Una pregunta por vez ocupa la pantalla, y el final son cuatro minutos de mirarse a los ojos."},
- "choice": {"en":"The questions follow a study of 1997, in the same order and in new words. The names stay in the browser of the pair, and no Spanish word says if a person is a woman or a man.","es":"Las preguntas siguen un estudio de 1997, en el mismo orden y con otras palabras. Los nombres quedan en el navegador de la pareja, y ninguna palabra en español dice si una persona es mujer o varón."},
+ "why": {
+  "en": "Two people can know each other better in about an hour, with the right questions. One question fills the screen at a time, and the end is four minutes of eye contact.",
+  "es": "Dos personas pueden conocerse mejor en más o menos una hora, con las preguntas adecuadas. Una pregunta por vez ocupa la pantalla, y el final son cuatro minutos de mirarse a los ojos."
+ },
+ "choice": {
+  "en": "The questions follow a well-known study by Arthur Aron and others, in the same order and in new words. The names stay in the browser of the pair, and the Spanish names no gender.",
+  "es": "Las preguntas siguen un estudio conocido de Arthur Aron y otras personas, en el mismo orden y con otras palabras. Los nombres quedan en el navegador de la pareja, y el español no nombra el género."
+ },
+ "shows": {
+  "en": "Good judgement about where AI belongs. AI helped to build this page, and there is none inside it, because the moment belongs to two people.",
+  "es": "Buen criterio sobre dónde va la IA. La IA ayudó a construir esta página, y adentro no hay nada de IA, porque el momento es de dos personas."
+ },
  "with": [
-  {"en":"One page of plain JavaScript, with no library","es":"Una página de JavaScript simple, sin bibliotecas"},
-  {"en":"A request to keep the screen on, a sound and a vibration","es":"Un pedido para dejar la pantalla prendida, un sonido y una vibración"},
-  {"en":"Browser storage only: no account and no Claude","es":"Solo el navegador guarda datos: sin cuenta y sin Claude"}
+  {
+   "en": "One page of plain JavaScript, with no library",
+   "es": "Una página de JavaScript simple, sin bibliotecas"
+  },
+  {
+   "en": "A request to keep the screen on, a sound and a vibration",
+   "es": "Un pedido para dejar la pantalla prendida, un sonido y una vibración"
+  },
+  {
+   "en": "Browser storage only: no account and no Claude",
+   "es": "Solo el navegador guarda datos: sin cuenta y sin Claude"
+  }
  ],
  "stages": [
-  {"en":"The first request is older than this repository. A later page, accepted before the work, named this project: the shared look of the portfolio was hard to see in it.","es":"El primer pedido es anterior a este repositorio. Una página posterior, aceptada antes del trabajo, nombró este proyecto: el aspecto común del portfolio casi no se notaba.","see":"docs/intent/261223-ux-pass.md"},
-  {"en":"The rules protect a private moment. No key and no swipe ends the four minutes, and the page has no code that sends the names.","es":"Las reglas cuidan un momento privado. Ninguna tecla ni gesto corta los cuatro minutos, y la página no tiene código que envíe los nombres.","see":"apps/mas-cerca/CLAUDE.md"},
-  {"en":"Pablo changed the name from Más cerca to Vaivén. The folder and the saved data kept the old name on purpose, so nobody lost their place.","es":"Pablo cambió el nombre de Más cerca a Vaivén. La carpeta y los datos guardados mantienen el nombre viejo a propósito, así nadie perdió su lugar.","see":"apps/mas-cerca/README.md"},
-  {"en":"The {cases} cases use a made-up screen and clock. One came from a real fault: a reload put the four minutes back at the start.","es":"Los {cases} casos usan una pantalla y un reloj inventados. Uno salió de una falla real: al recargar, los cuatro minutos volvían a empezar.","see":"apps/mas-cerca/cases.json"},
-  {"en":"The risk of each project is on record. This one has the lowest level, because it shows questions and saves two names in one browser.","es":"El riesgo de cada proyecto está anotado. Este tiene el nivel más bajo, porque muestra preguntas y guarda dos nombres en un navegador.","see":"ops/projects.json"},
-  {"en":"A test with one hundred simulated visitors found a gap. The page asks about death, and it never said that a question can wait. Now it does.","es":"Una prueba con cien visitas simuladas encontró un hueco. La página pregunta por la muerte, y nunca decía que una pregunta puede esperar. Ahora lo dice.","see":"docs/intent/261225-hundred-new-perspectives.md"}
+  {
+   "en": "The page takes a published study and makes it easy for two people to use. It shows one question at a time, and nothing else asks for attention.",
+   "es": "La página toma un estudio publicado y lo vuelve fácil de usar para dos personas. Muestra una pregunta por vez, y nada más pide atención.",
+   "see": "apps/mas-cerca/README.md"
+  },
+  {
+   "en": "The rules protect a private moment. No key and no swipe ends the four minutes, and the page has no code that sends the names.",
+   "es": "Las reglas cuidan un momento privado. Ninguna tecla ni gesto corta los cuatro minutos, y la página no tiene código que envíe los nombres.",
+   "see": "apps/mas-cerca/CLAUDE.md"
+  },
+  {
+   "en": "Pablo changed the name from Más cerca to Vaivén. The folder and the saved data kept the old name on purpose, so nobody lost their place.",
+   "es": "Pablo cambió el nombre de Más cerca a Vaivén. La carpeta y los datos guardados mantienen el nombre viejo a propósito, así nadie perdió su lugar.",
+   "see": "apps/mas-cerca/README.md"
+  },
+  {
+   "en": "The {cases} cases use a made-up screen and clock. One came from a real fault: a reload put the four minutes back at the start.",
+   "es": "Los {cases} casos usan una pantalla y un reloj inventados. Uno salió de una falla real: al recargar, los cuatro minutos volvían a empezar.",
+   "see": "apps/mas-cerca/cases.json"
+  },
+  {
+   "en": "The risk of each project is on record. This one has the lowest level, because it shows questions and saves two names in one browser.",
+   "es": "El riesgo de cada proyecto está anotado. Este tiene el nivel más bajo, porque muestra preguntas y guarda dos nombres en un navegador.",
+   "see": "ops/projects.json"
+  },
+  {
+   "en": "A test with one hundred simulated visitors found a gap. The page asks about death, so it now says that a question can wait.",
+   "es": "Una prueba con cien visitas simuladas encontró un hueco. La página pregunta por la muerte, así que ahora dice que una pregunta puede esperar.",
+   "see": "docs/intent/261225-hundred-new-perspectives.md"
+  }
  ],
- "open": {"en":"On 25 December 2026, nobody had tried the four minutes on a real phone, which can refuse to keep its screen on. No person had compared the Spanish questions with the study.","es":"Al 25 de diciembre de 2026, nadie había probado los cuatro minutos en un teléfono real, que puede negarse a dejar la pantalla prendida. Ninguna persona había comparado las preguntas en español con el estudio."}
+ "open": {
+  "en": "The next step is a test of the four minutes on real phones, because some can turn off their screen. A person should also compare the Spanish questions with the study.",
+  "es": "El próximo paso es probar los cuatro minutos en teléfonos reales, porque algunos pueden apagar la pantalla. También falta que una persona compare las preguntas en español con el estudio."
+ }
 }

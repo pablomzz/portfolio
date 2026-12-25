@@ -1,19 +1,68 @@
 {
- "why": {"en":"To learn a tabletop roleplaying game, a person needs a table to practise at. Here Claude is that table, and five short levels lead from player to game master.","es":"Para aprender un juego de rol de mesa hace falta una mesa donde practicar. Acá esa mesa es Claude, y cinco niveles cortos llevan de jugar a dirigir."},
- "choice": {"en":"Claude tells the story, and the page keeps the rules. The page rolls the dice, and a level counts only with an exact quote of what the person said for each goal.","es":"Claude cuenta la historia y la página cuida las reglas. La página tira los dados, y un nivel cuenta solo con una cita exacta de lo que dijo la persona para cada objetivo."},
+ "why": {
+  "en": "People learn to lead a table by leading one, and a safe place to practise is hard to find. Here Claude is that table, and five short levels lead from player to game master.",
+  "es": "A dirigir una mesa se aprende dirigiendo, y cuesta encontrar un lugar seguro para practicar. Acá esa mesa es Claude, y cinco niveles cortos llevan de jugar a dirigir."
+ },
+ "choice": {
+  "en": "Claude tells the story, and the page keeps the rules. The page rolls the dice, and a level counts only with an exact quote of what the person said for each goal.",
+  "es": "Claude cuenta la historia y la página cuida las reglas. La página tira los dados, y un nivel cuenta solo con una cita exacta de lo que dijo la persona para cada objetivo."
+ },
+ "shows": {
+  "en": "Pablo designs learning by practice, with AI as a coach. Each score needs evidence, and the goal is a better session with real people, not more time with the AI.",
+  "es": "Pablo diseña aprendizaje a través de la práctica, con la IA como coach. Cada puntaje necesita evidencia, y la meta es una mejor partida con personas reales, no más tiempo con la IA."
+ },
  "with": [
-  {"en":"One page of plain JavaScript, with no build step","es":"Una página de JavaScript simple, sin armado"},
-  {"en":"Claude, as game master, the other players and the coach","es":"Claude, que dirige, juega los otros personajes y hace de coach"},
-  {"en":"Three separate readings of each level, and the middle score counts","es":"Tres lecturas separadas de cada nivel, y cuenta el puntaje del medio"},
-  {"en":"Browser storage, and a code that moves the progress","es":"El navegador guarda el progreso, y un código lo lleva a otro lado"}
+  {
+   "en": "One page of plain JavaScript, with no build step",
+   "es": "Una página de JavaScript simple, sin armado"
+  },
+  {
+   "en": "Claude, as game master, the other players and the coach",
+   "es": "Claude, que dirige, juega los otros personajes y hace de coach"
+  },
+  {
+   "en": "Three separate readings of each level, and the middle score counts",
+   "es": "Tres lecturas separadas de cada nivel, y cuenta el puntaje del medio"
+  },
+  {
+   "en": "Browser storage, and a code that moves the progress",
+   "es": "El navegador guarda el progreso, y un código lo lleva a otro lado"
+  }
  ],
  "stages": [
-  {"en":"The first request is older than this repository. A later page, accepted before the work, named one serious problem here: one press deleted a scene for good.","es":"El primer pedido es anterior a este repositorio. Una página posterior, aceptada antes del trabajo, nombró un problema serio: un solo toque borraba una escena para siempre.","see":"docs/intent/261223-ux-pass.md"},
-  {"en":"The page teaches 17 games, so a wrong rule teaches a wrong game. Each rule for the dice names the case that guards it, also at the edges.","es":"La página enseña 17 juegos, así que una regla equivocada enseña otro juego. Cada regla de los dados nombra el caso que la cuida, también en los extremos.","see":"apps/roleplay-academy/CLAUDE.md"},
-  {"en":"To improve can mean to remove. The change that corrected the rules of three games also took out four features that nobody could reach.","es":"Mejorar también puede ser sacar. El cambio que corrigió las reglas de tres juegos también quitó cuatro funciones a las que nadie podía llegar.","see":"commit/a62f782"},
-  {"en":"One of the {cases} cases had itself asked for a wrong rule of Dungeons & Dragons. The case and the page were corrected together, from the rules of the game.","es":"Uno de los {cases} casos pedía él mismo una regla equivocada de Dungeons & Dragons. El caso y la página se corrigieron juntos, a partir de las reglas del juego.","see":"apps/roleplay-academy/cases.json"},
-  {"en":"After a publish, simulated visitors found that Claude did not answer inside any project. The test was kinder than the real page. Both were repaired, and then Pablo tried it on a phone.","es":"Después de una publicación, visitas simuladas encontraron que Claude no respondía dentro de ningún proyecto. La prueba era más amable que la página real. Se arreglaron las dos, y después Pablo lo probó en un teléfono.","see":"docs/plan/261224-thirty-perspectives.md"},
-  {"en":"A second test with simulated visitors found that Claude did not always know when children play. Now it does, and that table no longer offers a game about crime or war.","es":"Una segunda prueba con visitas simuladas encontró que Claude no siempre sabía cuándo juegan chicos y chicas. Ahora lo sabe, y esa mesa ya no ofrece juegos de crimen ni de guerra.","see":"commit/788da36"}
+  {
+   "en": "The idea is written in the page itself: the academy only matters if it changes your real sessions. So a person sets a target, runs a session with real people, and logs what the players say.",
+   "es": "La idea está escrita en la propia página: la academia solo importa si cambia tus partidas reales. Por eso la persona fija un objetivo, dirige con gente real y anota lo que dicen quienes jugaron.",
+   "see": "apps/roleplay-academy/site/index.html"
+  },
+  {
+   "en": "The page teaches 17 games, so a wrong rule teaches a wrong game. Each rule for the dice names the case that guards it, also at the edges.",
+   "es": "La página enseña 17 juegos, así que una regla equivocada enseña otro juego. Cada regla de los dados nombra el caso que la cuida, también en los extremos.",
+   "see": "apps/roleplay-academy/CLAUDE.md"
+  },
+  {
+   "en": "To improve can mean to remove. The change that corrected the rules of three games also took out four features that nobody could reach.",
+   "es": "Mejorar también puede ser sacar. El cambio que corrigió las reglas de tres juegos también quitó cuatro funciones a las que nadie podía llegar.",
+   "see": "commit/a62f782"
+  },
+  {
+   "en": "One of the {cases} cases had itself asked for a wrong rule of Dungeons & Dragons. The case and the page were corrected together, from the rules of the game.",
+   "es": "Uno de los {cases} casos pedía él mismo una regla equivocada de Dungeons & Dragons. El caso y la página se corrigieron juntos, a partir de las reglas del juego.",
+   "see": "apps/roleplay-academy/cases.json"
+  },
+  {
+   "en": "After a publish, simulated visitors found that Claude did not answer inside any project. The test was kinder than the real page. Both were repaired, and then Pablo tried it on a phone.",
+   "es": "Después de una publicación, visitas simuladas encontraron que Claude no respondía dentro de ningún proyecto. La prueba era más amable que la página real. Se arreglaron las dos, y después Pablo lo probó en un teléfono.",
+   "see": "docs/plan/261224-thirty-perspectives.md"
+  },
+  {
+   "en": "A second test with simulated visitors found that Claude did not always know when children play. Now it does, and that table no longer offers a game about crime or war.",
+   "es": "Una segunda prueba con visitas simuladas encontró que Claude no siempre sabía cuándo juegan chicos y chicas. Ahora lo sabe, y esa mesa ya no ofrece juegos de crimen ni de guerra.",
+   "see": "commit/788da36"
+  }
  ],
- "open": {"en":"Nobody compared the rules of five games with their books: Far West, Hitos, Comandos, Stormbringer, and Lasers & Feelings. No case tests what Claude answers.","es":"Nadie comparó las reglas de cinco juegos con sus libros: Far West, Hitos, Comandos, Stormbringer, y Lasers & Feelings. Ningún caso prueba lo que responde Claude."}
+ "open": {
+  "en": "The rules of five games still need a comparison with their books. The next step is also to test the answers of Claude, and not only the page around them.",
+  "es": "Falta comparar las reglas de cinco juegos con sus libros. El próximo paso es también probar las respuestas de Claude, y no solo la página que las rodea."
+ }
 }

@@ -26,10 +26,12 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 ## How each project was built
 
-Each slide has a link, "How it was built". It opens a page to read before the project: why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and its known limits. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
+Each slide has a link, "How it was built". It opens a page to read before the project: why it exists, the choice behind it, what it is made of, what it shows about Pablo, the six stages of the AI-native SDLC, and what comes next. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
 
-- `stories/<id>.json` has `why`, `choice`, `with`, six `stages` and `open`, in English and in Spanish.
-- Say only what a record shows. When a stage has no record, say that.
+- `stories/<id>.json` has `why`, `choice`, `shows`, `with`, six `stages` and `open`, in English and in Spanish.
+- The readers are recruiters and hiring managers for AI champion, enablement and transformation roles. Be candid and positive: say what a mistake taught, and what comes next.
+- Say only what a record shows. A claim that rests on the word of the owner alone waits for the owner to confirm it.
+- No text has a date. The build stops on one. `say` replaces the line of the slide when that line has one.
 - Each stage has `see`: a file of this repository, or `commit/<id>`. The page links it as the proof.
 - Write `{cases}` for the number of cases of the project, and `{caught}` for the planted mistakes that they catch. The build counts both.
 - The build stops when a text, a stage, a language or a linked file is missing, and when an English sentence has more than 25 words.

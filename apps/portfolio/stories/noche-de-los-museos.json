@@ -1,19 +1,72 @@
 {
- "why": {"en":"The night had 97 places in Córdoba, and nobody can see them all. This map gives 24 ready walks, with the times of each door.","es":"La noche tuvo 97 lugares en Córdoba, y nadie puede verlos todos. Este mapa da 24 recorridos listos, con los horarios de cada puerta."},
- "choice": {"en":"A visitor uses the map at night and on foot. So the places, the streets and the walks are inside the page, and the lists work also when the map does not.","es":"El mapa se usa de noche y caminando. Por eso los lugares, las calles y los recorridos están dentro de la página, y las listas funcionan aunque el mapa no."},
+ "say": {
+  "en": "Walks between 97 museums on one night in Córdoba.",
+  "es": "Caminatas entre 97 museos en una noche de Córdoba."
+ },
+ "why": {
+  "en": "One night, 97 places in Córdoba, and nobody can see them all. Pablo made a map for the crowd, with 24 ready walks for different kinds of visitors and the times of each door.",
+  "es": "Una noche, 97 lugares en Córdoba, y nadie puede verlos todos. Pablo hizo un mapa para el público, con 24 recorridos listos para distintos tipos de visitas y los horarios de cada puerta."
+ },
+ "choice": {
+  "en": "A visitor uses the map at night and on foot. So the places, the streets and the walks are inside the page, and the lists work also when the map does not.",
+  "es": "El mapa se usa de noche y caminando. Por eso los lugares, las calles y los recorridos están dentro de la página, y las listas funcionan aunque el mapa no."
+ },
+ "shows": {
+  "en": "Pablo sees a real problem in the city and ships something useful for it. The organisers liked the map, and asked to add it to the official page as a fan resource.",
+  "es": "Pablo ve un problema real de su ciudad y publica algo útil para resolverlo. A la organización le gustó el mapa, y pidió sumarlo a la página oficial como recurso de un fan."
+ },
  "with": [
-  {"en":"Plain JavaScript, with no build step","es":"JavaScript simple, sin armado"},
-  {"en":"Leaflet for the map, kept inside the project","es":"Leaflet para el mapa, guardado dentro del proyecto"},
-  {"en":"Streets from OpenStreetMap","es":"Calles de OpenStreetMap"},
-  {"en":"A table with the distance between every two places","es":"Una tabla con la distancia entre cada par de lugares"}
+  {
+   "en": "Plain JavaScript, with no build step",
+   "es": "JavaScript simple, sin armado"
+  },
+  {
+   "en": "Leaflet for the map, kept inside the project",
+   "es": "Leaflet para el mapa, guardado dentro del proyecto"
+  },
+  {
+   "en": "Streets from OpenStreetMap",
+   "es": "Calles de OpenStreetMap"
+  },
+  {
+   "en": "A table with the distance between every two places",
+   "es": "Una tabla con la distancia entre cada par de lugares"
+  }
  ],
  "stages": [
-  {"en":"The first request is older than this repository. The accepted page that brought the map into the portfolio asked for two languages, with nothing that a person saved lost.","es":"El primer pedido es anterior a este repositorio. La página aceptada que trajo el mapa al portfolio pedía dos idiomas, sin perder nada de lo que alguien había guardado.","see":"docs/intent/261222-two-languages-one-studio.md"},
-  {"en":"A wrong time sends a person to a closed door. So an arrival in the last ten minutes has a warning, and the clock is the one of Córdoba, also after midnight.","es":"Un horario equivocado manda a una persona a una puerta cerrada. Por eso una llegada en los últimos diez minutos tiene un aviso, y el reloj es el de Córdoba, también después de medianoche.","see":"apps/noche-de-los-museos/CLAUDE.md"},
-  {"en":"When the map library did not load, the whole page stayed empty. A small stand-in now takes its place, so the walks and the lists still work.","es":"Cuando la biblioteca del mapa no cargaba, toda la página quedaba vacía. Ahora un reemplazo chico toma su lugar, y los recorridos y las listas siguen funcionando.","see":"commit/bc32ff9"},
-  {"en":"A button for a shorter walk made two of the ready walks longer, by up to 208 metres. That mistake is now one of the {cases} cases.","es":"Un botón para acortar el recorrido alargaba dos de los recorridos listos, hasta 208 metros. Ese error es ahora uno de los {cases} casos.","see":"apps/noche-de-los-museos/cases.json"},
-  {"en":"Pablo approves each publish, after one command says that every check is green. The version and the fingerprint of the live page stay on record.","es":"Pablo aprueba cada publicación, después de que un comando dice que todas las revisiones dan bien. La versión y la huella de la página publicada quedan anotadas.","see":"apps/noche-de-los-museos/live.json"},
-  {"en":"The night is over, and the page says so. A first look at 956 links of the portfolio found 23 that were gone, about half of them in this map. All were repaired.","es":"La noche ya pasó, y la página lo dice. Una primera revisión de 956 enlaces del portfolio encontró 23 que ya no abrían, cerca de la mitad en este mapa. Se arreglaron todos.","see":"docs/intent/261224-dead-links.md"}
+  {
+   "en": "The map starts from one known point, Patio Olmos, and goes on foot. A first-time visitor picks a ready walk, and a curious one builds their own.",
+   "es": "El mapa sale de un punto conocido, Patio Olmos, y va a pie. Quien va por primera vez elige un recorrido listo, y quien quiere explorar arma el suyo.",
+   "see": "apps/noche-de-los-museos/README.md"
+  },
+  {
+   "en": "A wrong time sends a person to a closed door. So an arrival in the last ten minutes has a warning, and the clock is the one of Córdoba, also after midnight.",
+   "es": "Un horario equivocado manda a una persona a una puerta cerrada. Por eso una llegada en los últimos diez minutos tiene un aviso, y el reloj es el de Córdoba, también después de medianoche.",
+   "see": "apps/noche-de-los-museos/CLAUDE.md"
+  },
+  {
+   "en": "When the map library did not load, the whole page stayed empty. A small stand-in now takes its place, so the walks and the lists still work.",
+   "es": "Cuando la biblioteca del mapa no cargaba, toda la página quedaba vacía. Ahora un reemplazo chico toma su lugar, y los recorridos y las listas siguen funcionando.",
+   "see": "commit/bc32ff9"
+  },
+  {
+   "en": "A button for a shorter walk made two of the ready walks longer, by up to 208 metres. That mistake is now one of the {cases} cases.",
+   "es": "Un botón para acortar el recorrido alargaba dos de los recorridos listos, hasta 208 metros. Ese error es ahora uno de los {cases} casos.",
+   "see": "apps/noche-de-los-museos/cases.json"
+  },
+  {
+   "en": "Pablo approves each publish, after one command says that every check is green. The version and the fingerprint of the live page stay on record.",
+   "es": "Pablo aprueba cada publicación, después de que un comando dice que todas las revisiones dan bien. La versión y la huella de la página publicada quedan anotadas.",
+   "see": "apps/noche-de-los-museos/live.json"
+  },
+  {
+   "en": "The night is over, and the page says so. A first look at 956 links of the portfolio found 23 that were gone, about half of them in this map. All were repaired.",
+   "es": "La noche ya pasó, y la página lo dice. Una primera revisión de 956 enlaces del portfolio encontró 23 que ya no abrían, cerca de la mitad en este mapa. Se arreglaron todos.",
+   "see": "docs/intent/261224-dead-links.md"
+  }
  ],
- "open": {"en":"The times and places come from the official programme. No check can compare them with it, so that needs a person.","es":"Los horarios y los lugares vienen del programa oficial. Ninguna revisión puede compararlos con él, así que eso necesita una persona."}
+ "open": {
+  "en": "The times and places come from the official programme. A person has to compare them, so the next edition would start with that check.",
+  "es": "Los horarios y los lugares vienen del programa oficial. Una persona tiene que compararlos, así que la próxima edición empezaría por esa revisión."
+ }
 }

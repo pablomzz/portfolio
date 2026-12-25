@@ -7,11 +7,12 @@
 Written here, because the change is one view of the front page:
 1. Each slide has a third control, "How it was built". It is a link, beside "Open" and "Details". The story is too long for the place of the picture on a phone, so it has a view of its own.
 2. The view has an address, `#<id>-built`, so a person can send it. claude.ai passes on a plain name only, so it has no slash. The Back button of the browser returns to the slide.
-3. The view opens under the sky of its project. It has the name, one sentence, and the button that opens the project. Then it has the intent, the choice, the technology, the six stages, and the known limits.
+3. The view opens under the sky of its project. It has the name, one sentence, and the button that opens the project. Then it has the intent, the choice, the technology, the six stages, what the project shows about Pablo, and what comes next.
 4. All six stages show at once. A person who skims reads six names and six short texts, and presses nothing.
 5. Each stage has one link to its proof in this repository.
 6. The counts of cases and of caught mistakes come from `cases.json` and `docs/sdlc/breaks.md` at the build, so no text carries an old number.
-7. A line at the end says where the stages come from, that Anthropic has no part in this, and that the first versions are older than this repository.
+7. A line at the end says where the stages come from, and that Anthropic has no part in this.
+8. Second round, after the owner read the first: each story starts with the original idea, and says what the project shows about Pablo. No text has a date, and the build stops on one. The limits stay, as what comes next.
 
 - Content: only facts with a record. Plain English, 25 words or fewer in a sentence.
 - UX: WCAG 2.2, levels A and AA, and `apps/portfolio/STUDIO.md`.

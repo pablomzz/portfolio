@@ -545,6 +545,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
     });
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
     check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Pablo decide qué" : "Pablo decides what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    check(at + p.name + " says what it shows about Pablo, and has no date", seen.text.includes(es ? "Qué muestra de Pablo" : "What it shows about Pablo") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
     check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
     if (shots) await page.screenshot({ path: path.join(shots, `built-${p.id}-${width}-${colorScheme}.png`), fullPage: true });
     await page.click(`#stories [data-of="${p.id}"] .back`);
@@ -583,7 +584,7 @@ async function main(shots) {
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
   const story = stories.read(projects[0].id), wrong = (change) => stories.problems(projects[0], { ...story, ...change }).join("; ");
   check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
-  check("the build stops when a story misses a stage, a language or a proof, or has a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
+  check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
   const rules = needs(projects).db.rules.map((r) => r.path);
   check("each database rule has the project's id", rules.length && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
 
