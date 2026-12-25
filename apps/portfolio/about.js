@@ -1,5 +1,5 @@
 // Who is behind the projects: apps/portfolio/about.json, for the first slide and for the view #about.
-// Each fact is in the owner's own CV. No client and no internal tool of a company is named, and the one number from his work there is one that he approved for this page.
+// Each fact is in the owner's own CV. No client and no internal tool of a company is named, and the owner approved the one number from work there.
 const about = require("./about.json");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

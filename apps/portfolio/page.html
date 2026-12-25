@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live portfolio</title>
-<meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI enablement and developer productivity. It starts with who he is and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
-<meta name="description" content="Pablo Mazzeo works on AI enablement and developer productivity. Who he is, and ten projects to open and try.">
+<meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI enablement and developer productivity. It starts with a short introduction and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
+<meta name="description" content="Pablo Mazzeo works on AI enablement and developer productivity. A short introduction, and ten projects to open and try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -62,9 +62,9 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .me h3{margin:0 0 6px}
 .first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
 .first li+li{border-top:1px solid var(--line)}
-.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;color:var(--ink);text-decoration:none;font:400 18px/1.2 var(--serif)}
-.first a::before{content:counter(first,decimal-leading-zero);font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
-.first a::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
+.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 0;color:var(--ink);text-decoration:none;font:400 18px/1.2 var(--serif)}
+.first a::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
+.first a::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
 .first a:hover span{text-decoration:underline;text-underline-offset:4px}
 .slide.me.light::before{inset:70% 0 0}
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
@@ -156,7 +156,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories .act{margin:22px 0 0}
 #stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
 .why,.stages,.left,.ways,.proof,.path,.also,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
-.why{display:grid;gap:32px;padding-top:28px}
+.why{display:grid;gap:32px;padding-top:clamp(36px,4vw,52px)}
 .why p,.why ul{margin-top:10px;max-width:62ch}
 .why li{padding:7px 0;border-top:1px solid var(--line)}.why li:first-child{border:0;padding-top:0}
 .shows{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.shows p{margin-top:12px;padding-left:20px;border-left:4px solid var(--own);max-width:52ch;font:400 clamp(19px,1.9vw,24px)/1.45 var(--serif)}

@@ -1,6 +1,6 @@
 // node apps/portfolio/smoke.js [folder for screenshots]
 // Builds the live portfolio with made-up jobs and uses it in Chromium at three widths, in light and dark mode:
-//   - the first slide says who Pablo is, and #about has the page about him, in two languages;
+//   - the first slide says who Pablo is, and #about has the page about Pablo, in two languages;
 //   - the carousel: each project has its slide, with its text, its picture and its button, and its name goes straight to it;
 //   - a finger, the arrow keys, the two arrows and the edge of the next slide each move one step;
 //   - each project opens on the same page, with the bar above it; the Back button and the bar go to another one;
@@ -569,7 +569,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   await page.click(`#stories [data-of="${one.id}"] footer .how`);
   check(at + "the next story comes after it", await page.waitForFunction((id) => scrollY === 0 && document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), two.id).then(() => true, () => false));
   await page.click(`#stories [data-of="${two.id}"] .tongue`);
-  check(at + "the language changes in place", await page.evaluate(([id, title]) => document.querySelector(`#stories [data-of="${id}"] h2`).innerText === title, [two.id, es ? "Why it exists" : "Para qué existe"]));
+  check(at + "the language changes in place", await page.evaluate(([id, title]) => document.querySelector(`#stories [data-of="${id}"] .why h2`).innerText === title, [two.id, es ? "Why it exists" : "Para qué existe"]));
   await page.setViewportSize({ width: width + 40, height: 700 });
   await page.waitForTimeout(700);
   await page.click(`#stories [data-of="${two.id}"] .back`);
@@ -596,7 +596,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
       groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
     };
   });
-  check(at + "the first screen says who he is, what he does and where, and how to write to him", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
   check(at + "three places to start, and the names in two groups", seen.first.join() === about.first.map((f) => `#${f.id}-built`).join() && seen.groups === (es ? "IA en el trabajo 3,Vida cotidiana 7" : "AI at work 3,Everyday life 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
@@ -607,7 +607,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
     return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
   });
-  check(at + "the page about him", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.short), t(about.limits), ...about.path.map((p) => p.from)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.short), t(about.limits), ...about.path.map((p) => p.from)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
   check(at + "axe finds nothing", !read.axe.length, read.axe);
   if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
   await page.click(`#stories [data-of="about"] .proof a`);
