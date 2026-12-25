@@ -10,7 +10,7 @@ const nth = (t, i) => ({ en: t.en[i], es: t.es[i] });
 const LINKEDIN = "https://www.linkedin.com/in/pablomzz/";
 const CODE = "https://github.com/pablomzz/portfolio/blob/main/";
 const COLOUR = "#1868db";
-const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["first", "checked", "proof"];
+const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof"];
 
 // What is wrong with the texts, in words. The build stops on the first list that is not empty.
 function problems(projects, a = about) {
@@ -22,7 +22,7 @@ function problems(projects, a = about) {
     }
   };
   for (const lang of ["en", "es"]) {
-    for (const k of ["label", "line", "words", "short", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["label", "line", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
@@ -40,14 +40,15 @@ function slide() {
    <h2 id="about-name">${esc(about.name)}</h2>
    ${both("p", about.line, ' class="say"')}
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
-   <ul class="facts">
-${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
-   </ul>
-   ${both("p", about.words, ' class="words"')}
+   <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
    <h3 data-es="Para empezar">Start here</h3>
    <ol class="first">
 ${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
    </ol>
+   <ul class="facts">
+${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
+   </ul>
+   ${both("p", about.words, ' class="words"')}
   </div>`;
 }
 
@@ -62,25 +63,25 @@ function view(projects) {
    ${both("p", about.line, ' class="say"')}
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>
-  <section class="shows"><h2 data-es="En pocas palabras">In short</h2>${both("p", about.short)}</section>
-  <section class="ways four"><h2 data-es="En las empresas">In companies</h2><div>
-${blocks(about.work)}
-  </div></section>
-  <section class="path"><h2 data-es="El recorrido">The path</h2><ul>
-${about.path.map((t) => `   <li><b>${t.from}${both("span", { en: ` to ${t.to.en}`, es: ` a ${t.to.es}` })}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
-  </ul></section>
-  <section class="also"><h2 data-es="Certificaciones, charlas y estudios">Certificates, talks and studies</h2><dl>
-${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
-  </dl></section>
-  <section class="ways four"><h2 data-es="Cómo trabajo, en cuatro pasos">How I work, in four steps</h2><div>
+  <section class="shows"><h2 data-es="Quién soy">Who I am</h2>${about.intro.map((x) => both("p", x)).join("")}</section>
+  <section class="ways four"><h2 data-es="Cómo trabajo, de a pasos chicos">How I work, in small steps</h2><div>
 ${blocks(about.steps)}
   </div></section>
-  <section class="ways checked"><h2 data-es="Números que se pueden revisar, de mis propios proyectos">Numbers that you can check, from my own projects</h2><div>
-${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}${both("p", t)}<a href="${CODE}${t.see}" target="_blank" rel="noopener"><span data-es="Ver el registro">See the record</span><span class="vh">: ${both("span", { en: t.n, es: t.nes || t.n })}</span></a></div>`).join("\n")}
+  <section class="ways four"><h2 data-es="Qué hago en las empresas">What I do in companies</h2><div>
+${blocks(about.work)}
   </div></section>
+  <section class="path"><h2 data-es="Cómo llegué hasta acá">How I got here</h2><ul>
+${about.path.map((t) => `   <li><b>${t.from}${both("span", { en: ` to ${t.to.en}`, es: ` a ${t.to.es}` })}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
+  </ul></section>
   <section class="proof"><h2 data-es="Dónde verlo">Where to see it</h2><ul>
 ${about.proof.map((t) => { const p = of(t.id); return `   <li><h3>${both("span", { en: p.label, es: p.es.label })}</h3><div>${both("p", t)}<a href="#${p.id}-built">${both("span", { en: p.name, es: p.es.name })}</a></div></li>`; }).join("\n")}
   </ul></section>
+  <section class="ways checked"><h2 data-es="Números que se pueden revisar, de mis propios proyectos">Numbers that you can check, from my own projects</h2><div>
+${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}${both("p", t)}<a href="${CODE}${t.see}" target="_blank" rel="noopener"><span data-es="Ver el registro">See the record</span><span class="vh">: ${both("span", { en: t.n, es: t.nes || t.n })}</span></a></div>`).join("\n")}
+  </div></section>
+  <section class="also"><h2 data-es="Lo que aprendí y comparto">What I learned, and what I share</h2><dl>
+${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
+  </dl></section>
   <section class="left"><h2 data-es="Quién hace qué">Who does what here</h2>${both("p", about.limits)}</section>
   <footer><p><span data-es="¿Querés hablar sobre la IA en tu equipo?">Do you want to talk about AI in your team?</span> linkedin.com/in/pablomzz</p>
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><a class="how" href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código">See the code</a></p></footer>
