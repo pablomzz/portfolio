@@ -17,6 +17,7 @@ A board that ranks open roles against a CV and tracks each application. A mistak
 - An application keeps its day when the role moves on. Check: `the day of an application stays through an interview and a rejection, and the week counts it`
 - The advice never says to apply for a weak match, or for a role that cannot hire the person. Check: `the advice goes with the match, and says when a role cannot hire the person, or may not`
 - A backup file holds each saved part that the views have today. Check: `a backup file brings back each saved part, takes the newer copy, and refuses a damaged file`
+- A title, a company and a place are shown without HTML codes. Check: `a title with an HTML code is shown and found as a person reads it, once and never as code`
 
 ## Commands
 - `node tools/project.js job-funnel`: the checks of this project, in seconds.

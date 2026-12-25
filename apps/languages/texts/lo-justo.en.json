@@ -128,5 +128,9 @@
  "Este navegador no puede guardar la cuenta. Mandá o copiá el resumen antes de cerrar la página.": "This browser cannot save the bill. Send or copy the summary before you close the page.",
  "Solo quedan deudas de menos de ${0}, y el redondeo las deja afuera.": "Only debts under ${0} are left, and the rounding leaves them out.",
  "El redondeo deja afuera deudas de menos de ${0}.": "The rounding leaves out debts under ${0}.",
- "Para dejar un gasto afuera, como un taxi, abrilo en la lista y destildá «Lleva propina».": "To leave an expense out, such as a taxi, open it in the list and untick “The tip includes this”."
+ "Para dejar un gasto afuera, como un taxi, abrilo en la lista y destildá «Lleva propina».": "To leave an expense out, such as a taxi, open it in the list and untick “The tip includes this”.",
+ "Sumar a todos los gastos": "Add to all expenses",
+ "${0} no está en ningún gasto.": "${0} is not in any expense.",
+ "${0} está en todos los gastos.": "${0} is in all expenses.",
+ "No está en ningún gasto.": "Not in any expense."
 }

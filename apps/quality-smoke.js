@@ -560,6 +560,8 @@ const STORIES = [
       await page.route(/jobs-core\.json$/, async (route) => { const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[16] = 12; }); await route.fulfill({ response: r, json: d }); });
       await page.goto(`${origin}/projects/job-funnel/${at}index.html`);
       await page.waitForSelector(".card .ms, .card [class*=ring], .card");
+      // The first count is after the details arrive: on a busy machine that takes more than 900 ms, and eight roles are still there.
+      await page.waitForFunction(() => document.querySelectorAll(".card").length === 6, null, { timeout: 15000 }).catch(() => {});
       await page.waitForTimeout(900);
       const scores = () => page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => c.querySelector(".ttl").textContent.trim() + " " + (c.innerText.match(/\d+/) || [])[0]).sort());
       const first = await scores();

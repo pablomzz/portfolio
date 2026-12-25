@@ -2732,5 +2732,7 @@
  "screen: Operating Model: *": "Modelo operativo: *",
  "screen: Strategy: *": "Estrategia: *",
  "screen: Delivery: *": "Entrega: *",
- "screen: Process: *": "Procesos: *"
+ "screen: Process: *": "Procesos: *",
+ "Ikigai ${0}: the meeting point of three circles, because there is no CV": "Ikigai ${0}: el punto de encuentro de tres círculos, porque no hay CV",
+ "Ikigai ${0}: the meeting point of the four circles": "Ikigai ${0}: el punto de encuentro de los cuatro círculos"
 }

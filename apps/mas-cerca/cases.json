@@ -124,6 +124,7 @@
   { "name": "a person who asked for less motion is not told to breathe with a circle that stands still",
     "run": "(()=>{const el=SCREEN.el,text=()=>SCREEN.text('stage'),names=(a,b)=>{go(1);go(0);el('na').value=a;el('nb').value=b;el('na').oninput()};try{const real=matchMedia,see=less=>{matchMedia=()=>({matches:less});CLOCK.now=0;go(39);go(40);const a=text();SCREEN.press('next');const b=el('msg').textContent;CLOCK.at(240);return [/círculo/.test(a),/círculo/.test(b),/campana/.test(a),b.length>20]};try{return [see(false),see(true)]}finally{matchMedia=real}}finally{CLOCK.end();names('','');go(0);stopTimer()}})()",
     "want": [[true,true,true,true],[false,false,true,true]],
-    "source": "The style of the page stops the circle for prefers-reduced-motion. Then the words cannot ask for its rhythm. The bell and a word of calm stay." }
+    "source": "The style of the page stops the circle for prefers-reduced-motion. Then the words cannot ask for its rhythm. The bell and a word of calm stay." },
+  {"name": "the start says that a question can wait, and the source says that the four minutes of looking are from another experiment", "file": "site/index.html", "order": ["Los cuatro minutos mirándose no son de ese estudio", "Si una pregunta no es para hoy, sigan con la próxima"], "source": "Arthur Aron in an interview with RNZ, Afternoons: the look was part of an earlier test, and is not part of the 36 questions. Read on 25 December 2026.", "from": "The page asks about death and about crying, and never said that a person may skip. Found on 25 December 2026, in the test with one hundred new perspectives."}
  ]
 }

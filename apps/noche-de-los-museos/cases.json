@@ -100,6 +100,7 @@
     "run": "(()=>{const real=document,made={click(){this.pressed=true}},files=[];globalThis.Blob=class{constructor(x,o){files.push(x[0]===KML,o.type)}};const url=URL.createObjectURL;URL.createObjectURL=()=>'blob:1';document=new Proxy(real,{get:(t,k)=>k==='createElement'?()=>made:t[k]});try{saveKml()}finally{document=real;URL.createObjectURL=url}return [made.pressed,made.download,files]})()",
     "want": [true,"noche-de-los-museos-2026.kml",[true,"application/vnd.google-earth.kml+xml"]],
     "source": "A browser downloads the file of a link with the attribute download. The type is the one that Google registered for KML.",
-    "from": "The button was hidden outside claude.ai, and a person had to copy 170 KB of text by hand. Found on 24 December 2026." }
+    "from": "The button was hidden outside claude.ai, and a person had to copy 170 KB of text by hand. Found on 24 December 2026." },
+  {"name": "the buttons of the map have Spanish names, and no walk names its public in the masculine", "file": "site/index.html", "find": "zoomInTitle:\"Acercar\",zoomOutTitle:\"Alejar\"", "never": "\"who\":\"[^\"]*(Arquitectos|fotógrafos|Lectores|[Cc]uriosos|[Cc]aminadores|corredores|Fanáticos|Melómanos|interesados|amigos|egresados)", "source": "The rule of this repository: words that name no gender. WCAG 2.2, 3.1.2: a name in another language needs its language.", "from": "A screen reader said \"Zoom in\" on a Spanish page. Found on 25 December 2026, in the test with one hundred new perspectives."}
  ]
 }

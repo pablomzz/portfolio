@@ -28,7 +28,6 @@
  "You just took a sip of coffee that's way too hot. React.": "Acabás de tomar un sorbo de café demasiado caliente. Reaccioná.",
  "POKER FACE": "CARA DE PÓKER",
  "FULL DRAMA": "DRAMA TOTAL",
- "You're giving a toast at a wedding and just blanked on the name of the groom's new partner.": "Estás haciendo un brindis en un casamiento y se te borró el nombre de la nueva pareja del novio.",
  "SMOOTH RECOVERY": "LO REMONTO CON ESTILO",
  "AWKWARD SILENCE": "SILENCIO INCÓMODO",
  "You open your suitcase at the hotel and realize you packed one shoe from two different pairs.": "Abrís la valija en el hotel y ves que trajiste un zapato de cada par.",
@@ -124,7 +123,6 @@
  "You're put in charge of picking the music for a long team road trip.": "Te toca elegir la música para un viaje largo en auto con el equipo.",
  "PLAY IT SAFE": "VOY A LO SEGURO",
  "CHAOTIC PLAYLIST": "LISTA CAÓTICA",
- "Someone asks you to guess their age and you have to answer out loud right now.": "Te piden que adivines una edad y tenés que contestar en voz alta ya mismo.",
  "DODGE THE QUESTION": "ESQUIVO LA PREGUNTA",
  "BLURT OUT A GUESS": "TIRO UN NÚMERO",
  "You're asked to describe your job to a five-year-old in one sentence.": "Tenés que explicarle tu trabajo a alguien de cinco años en una sola frase.",
@@ -259,5 +257,7 @@
  "In December the ten projects of this portfolio went through …#ad98867e": "En diciembre, los diez proyectos de este portfolio pasaron por las mismas etapas, con números. Entre un pedido y un cambio listo para revisar pasaban 15 minutos, y un problema conocido esperaba 28 días su arreglo. Por eso el trabajo empezó por la espera. Después, otra sesión de Claude rompió 30 cosas a propósito para probar los controles, y los controles vieron 5. Se escribieron de nuevo.",
  "The others: ${0}": "El resto: ${0}",
  "In December the ten projects of this portfolio went through …#166b4fbe": "En diciembre, los diez proyectos de este portfolio pasaron por las mismas etapas, con números. Entre un pedido y un cambio listo para revisar pasaban 15 minutos, y un problema conocido esperaba 28 días su arreglo. Por eso el trabajo empezó por la espera. Después, otra sesión de Claude rompió 30 cosas a propósito para probar los controles, y los controles vieron 5. Se escribieron de nuevo. <1>El repositorio muestra cada número</1>, con un recorrido de cinco minutos.",
- "In a video call everyone sees the shared screen. Stop sharin…#96aaaed8": "En una videollamada todo el mundo ve la pantalla compartida. Dejá de compartir mientras se elige el número: la persona te lo manda en privado, y vos no adivinás en esa ronda."
+ "In a video call everyone sees the shared screen. Stop sharin…#96aaaed8": "En una videollamada todo el mundo ve la pantalla compartida. Dejá de compartir mientras se elige el número: la persona te lo manda en privado, y vos no adivinás en esa ronda.",
+ "You're giving a toast at a wedding and just blanked on the name of one of the couple.": "Estás haciendo un brindis en un casamiento y se te borró el nombre de una de las dos personas que se casan.",
+ "Someone asks you to guess how many coffees they had today and you have to answer out loud right now.": "Te piden que adivines cuántos cafés tomó hoy una persona, y tenés que contestar en voz alta ya mismo."
 }
