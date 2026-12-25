@@ -4,11 +4,11 @@
  "line": {"en": "I help teams use AI well, and check if it really helps.", "es": "Ayudo a los equipos a usar bien la IA, y a comprobar si de verdad sirve."},
  "facts": [
   {"en": ["Co-lead of an AI adoption initiative", "In the internal IT of Accenture, as an agile coach since 2023"], "es": ["Colidero una iniciativa de adopción de IA", "En el área interna de IT de Accenture, donde soy agile coach desde 2023"]},
-  {"en": ["1,000+ people in AI workshops", "Five workshops on agentic AI, for international audiences"], "es": ["Más de 1.000 personas en talleres de IA", "Cinco talleres de IA agéntica, para públicos internacionales"]},
+  {"en": ["1,000+ people in AI workshops", "Five workshops for international audiences. Founder of a community of practice"], "es": ["Más de 1.000 personas en talleres de IA", "Cinco talleres para públicos internacionales. Fundé una comunidad de práctica"]},
   {"en": ["20+ years in software", "18 of them at Sovos: developer, Scrum Master, manager of 20+ engineers"], "es": ["Más de 20 años en software", "18 en Sovos: desarrollo, Scrum Master, gerencia de más de 20 personas"]},
   {"en": ["Córdoba, Argentina", "GMT-3. Half the working day in common with Europe. Spanish, and English C2"], "es": ["Córdoba, Argentina", "GMT-3. Media jornada en común con Europa. Español, e inglés C2"]}
  ],
- "words": {"en": "Tools: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Methods: ADKAR, DORA, SPACE. Certified by Microsoft, OpenAI, Anthropic, ICAgile and SAFe.", "es": "Herramientas: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Métodos: ADKAR, DORA, SPACE. Certificaciones de Microsoft, OpenAI, Anthropic, ICAgile y SAFe."},
+ "words": {"en": "Tools: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Methods: ADKAR, DORA, SPACE, Scrum, Kanban. Certificates: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6, ISO 27001.", "es": "Herramientas: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Métodos: ADKAR, DORA, SPACE, Scrum, Kanban. Certificaciones: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6, ISO 27001."},
  "first": [
   {
    "id": "about",
