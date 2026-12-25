@@ -3,8 +3,7 @@
    (learnings practice 28). */
 const {chromium}=require("playwright");let bad=0;
 const check=(n,c,d)=>{if(c){console.log("  ok "+n);}else{bad++;console.log("  FAIL "+n+"  "+JSON.stringify(d===undefined?"":d).slice(0,300));}};
-const url="file://"+process.cwd()+"/reinvention-kit.html";
-(async()=>{const b=await chromium.launch();
+(async()=>{const url=await require("./serve")("reinvention-kit.html"),b=await chromium.launch();
 const c=await b.newContext({viewport:{width:1200,height:900}});const p=await c.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));
 await p.addInitScript(()=>{if(sessionStorage.getItem("v154init"))return;sessionStorage.setItem("v154init","1");localStorage.setItem("rs2.goal","ai");localStorage.setItem("rs2.how","1");localStorage.setItem("rs2.lang","en");localStorage.setItem("rs2.solo","0");});
 await p.goto(url);await p.waitForTimeout(1300);
