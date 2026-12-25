@@ -44,7 +44,7 @@ Version bump, Version history entry and visual baseline: none. The own pages of 
 
 ## How we will know
 - Leading measure (read during the change): the new checks are red before the repairs and hold after them.
-- Lagging measure (read after the change lands): the live page has the files of this branch, by their sha256.
+- Lagging measure (read after the change lands): the live page has the files of this branch, by their sha256. Read on 24 December 2026 at 21:29: yes, version `1798158435-48a2`. Nobody has clicked through the page on claude.ai itself.
 
 ## Status
 Accepted 261224 by owner

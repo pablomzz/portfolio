@@ -25,9 +25,9 @@ The Job Funnel gives the same roles in both languages, and the owner uses it lik
 - none
 
 ## Done when
-- [ ] Each of the two serious problems has a test that was red before the repair.
-- [ ] The number of roles that a person can apply to is the same in English and in Spanish.
-- [ ] The published portfolio has the changes, and a session read it back.
+- [x] Each of the two serious problems has a test that was red before the repair.
+- [x] The number of roles that a person can apply to is the same in English and in Spanish.
+- [x] The published portfolio has the changes, and a session read it back.
 
 ## Status
 Accepted 261224 by owner
