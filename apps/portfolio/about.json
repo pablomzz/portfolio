@@ -8,7 +8,7 @@
   {"en": ["20+ years in software", "18 of them at Sovos: developer, Scrum Master, manager of 20+ engineers"], "es": ["Más de 20 años en software", "18 en Sovos: desarrollo, Scrum Master, gerencia de más de 20 personas"]},
   {"en": ["Córdoba, Argentina", "GMT-3. Half the working day in common with Europe. Spanish, and English C2"], "es": ["Córdoba, Argentina", "GMT-3. Media jornada en común con Europa. Español, e inglés C2"]}
  ],
- "words": {"en": "Tools: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Methods: ADKAR, DORA, SPACE, Scrum, Kanban. Certificates: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6, ISO 27001.", "es": "Herramientas: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Métodos: ADKAR, DORA, SPACE, Scrum, Kanban. Certificaciones: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6, ISO 27001."},
+ "words": {"en": "Tools: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Methods: ADKAR, DORA, SPACE, Scrum, Kanban. Certificates: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6.", "es": "Herramientas: GitHub Copilot, Microsoft 365 Copilot, Claude Code, Atlassian Rovo. Métodos: ADKAR, DORA, SPACE, Scrum, Kanban. Certificaciones: Microsoft, OpenAI, Anthropic, ICP-ACC, SAFe 6."},
  "first": [
   {
    "id": "about",
@@ -121,7 +121,7 @@
  ],
  "more": [
   {"en": ["Certificates in AI, 2026", "Microsoft AI Transformation Leader and AI Business Professional. AI Leadership (OpenAI). Claude Certified Associate (Anthropic)."], "es": ["Certificaciones en IA, 2026", "Microsoft AI Transformation Leader y AI Business Professional. AI Leadership (OpenAI). Claude Certified Associate (Anthropic)."]},
-  {"en": ["Certificates in coaching and delivery", "ICAgile coaching and facilitation (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, and Atlassian specialist in Agile DevOps, ITSM and Teamwork Collection. ISO 27001 Lead Implementer, for information security."], "es": ["Certificaciones en coaching y entrega", "Coaching y facilitación de ICAgile (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, y especialista de Atlassian en Agile DevOps, ITSM y Teamwork Collection. ISO 27001 Lead Implementer, en seguridad de la información."]},
+  {"en": ["Certificates in coaching and delivery", "ICAgile coaching and facilitation (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, and Atlassian specialist in Agile DevOps, ITSM and Teamwork Collection."], "es": ["Certificaciones en coaching y entrega", "Coaching y facilitación de ICAgile (ICP-ACC, ICP-ATF), SAFe 6 Scrum Master, y especialista de Atlassian en Agile DevOps, ITSM y Teamwork Collection."]},
   {"en": ["Talks and writing", "Global Scrum Gathering in Prague, and regional Scrum Gatherings in Ecuador (2015) and Bolivia (2014). On LinkedIn, a series on building with an AI-native SDLC, for more than 9,800 followers."], "es": ["Charlas y textos", "Global Scrum Gathering en Praga, y Scrum Gatherings regionales en Ecuador (2015) y Bolivia (2014). En LinkedIn, una serie sobre construir con un SDLC nativo de IA, para más de 9.800 seguidores."]},
   {"en": ["Communities", "Organiser in Ágiles Córdoba, Ágiles Argentina and Ágiles Latinoamérica."], "es": ["Comunidades", "Parte de la organización de Ágiles Córdoba, Ágiles Argentina y Ágiles Latinoamérica."]},
   {"en": ["Studies and languages", "Computer Engineering, Universidad Nacional de Tucumán. Spanish is my first language, and my English is C2 (EF SET)."], "es": ["Estudios e idiomas", "Ingeniería en Computación, Universidad Nacional de Tucumán. Español como lengua materna, e inglés C2 (EF SET)."]},
