@@ -11,6 +11,7 @@ A guide in Spanish for emergencies in Córdoba, Argentina. A tired person can fo
 - English has each number of the Spanish text, and the same order of steps. Check: `node apps/survival-kit/check-library.js`, `the brazier, in English: open air and 107 are the first answer of the scene`, `a baby who breathes fast, in English: 107 comes before any other help`, `a person whose oxygen stops, in English: 107 comes before any other solution`
 - Each amount, time, temperature, and each "never", has an official source at the end of its chapter. Check: none, a person reads the source.
 - A person with medical training reads each new safety step. Check: none, nobody has done it yet, and the owner looks for that person.
+- The panel names the defibrillator after 107 and the compressions, and has a step for a person who talks about suicide. Check: `with a defibrillator at hand, the panel and the card of chapter 15 say to turn it on, after 107 and the compressions`, `the panel says what to do for a person who talks about suicide: the danger first, then company, then the line`
 
 ## Commands
 - `node tools/project.js survival-kit`: the checks of this project, in seconds.

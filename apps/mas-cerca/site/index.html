@@ -139,7 +139,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
   <div class="top"><h2 id="idxt">Las 36 preguntas</h2><button class="pill" id="close">Cerrar</button></div>
   <div class="parts" role="tablist" aria-label="Las tres partes" id="parts"></div>
   <div id="list"></div>
-  <p class="src">Las preguntas salen de este estudio, acá con nuestras propias palabras: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D. y Bator, R. J. (1997), “The Experimental Generation of Interpersonal Closeness”, <i>Personality and Social Psychology Bulletin</i>, 23(4), 363–377.</p>
+  <p class="src">Las preguntas salen de este estudio, acá con nuestras propias palabras: Aron, A., Melinat, E., Aron, E. N., Vallone, R. D. y Bator, R. J. (1997), “The Experimental Generation of Interpersonal Closeness”, <i>Personality and Social Psychology Bulletin</i>, 23(4), 363–377. Los cuatro minutos mirándose no son de ese estudio: Aron contó en una entrevista con RNZ que vienen de una prueba anterior.</p>
 </div></dialog>
 
 <script>
@@ -217,6 +217,7 @@ function view(){
     ${st.r?`<p class="more fade"><button class="pill" id="again">Empezar desde la primera</button></p>`:""}
     <p class="lede fade" style="--d:200ms">En 1997, el psicólogo Arthur Aron sentó frente a frente a personas que no se conocían y les dio preguntas como estas. Van de lo liviano a lo íntimo.</p>
     <p class="body fade" style="--d:350ms">Una persona lee, las dos responden, y cada vez empieza alguien distinto. Calculen una hora. Al final, cuatro minutos mirándose a los ojos.</p>
+    <p class="body fade" style="--d:425ms">Si una pregunta no es para hoy, sigan con la próxima. No hace falta explicar por qué.</p>
     <div class="names fade" style="--d:500ms">
       <label>Una persona<input id="na" maxlength="24" value="${esc(st.a)}" placeholder="Nombre" autocomplete="off"></label>
       <label>La otra<input id="nb" maxlength="24" value="${esc(st.b)}" placeholder="Nombre" autocomplete="off"></label>

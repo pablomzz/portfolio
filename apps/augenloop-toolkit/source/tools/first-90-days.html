@@ -144,7 +144,7 @@ input[type=range]{min-height:24px}
 (function(){
 'use strict';
 var OPTS={
-  size:[['30','Under 50'],['50','50–99'],['150','100–300'],['500','300–1,000'],['2000','1,000+']],
+  size:[['30','Under 50'],['50','50–99'],['150','100–300'],['500','300–'+(1000).toLocaleString('en-US')],['2000',(1000).toLocaleString('en-US')+'+']],
   maturity:[['curious','Curious'],['assisted','Assisted'],['fluent','Fluent'],['building','Building'],['native','Native']],
   mandate:[['speed',' Speed'.trim()],['quality',' Quality'.trim()],['ai','AI adoption'],['retention','Retention']]
 };
@@ -197,7 +197,7 @@ function build(){
     ['skill','Map current AI maturity per team: '+label('maturity',m)+' overall, but expect wide variation']]);
   wk(3,'Baseline the current condition','Numbers plus narratives, never one without the other.',[
     ['people','Finish interviews; cluster themes into a friction map (top 5)'],
-    ['metrics','Pull DORA four keys (the standard delivery metrics) for the last 90 days (deploy freq, lead time, change failure rate, time to restore)'],
+    ['metrics','Pull the DORA metrics (the standard delivery metrics) for the last 90 days (deployment frequency, change lead time, change fail rate, failed deployment recovery time, deployment rework rate)'],
     ['metrics','Run a short developer experience survey (aligned to SPACE and DX Core 4, two published productivity frameworks; ≤12 questions'+(n<=50?', expect near-full response':', target ≥60% response')+')'],
     ['metrics','Capture AI measurement baseline: adoption (weekly active), depth of use, perceived time saved, quality guardrails']]);
   wk(4,'Share what you heard','Mirror back before proposing. Earn the right to change things.',[
@@ -266,7 +266,7 @@ function build(){
   W.forEach(function(x){x.tasks=x.tasks.map(function(t){return{k:t[0],t:t[1],id:hash(x.w+'|'+t[1])};});});
 
   var success={
-    30:['Completed '+interviews+' interviews and shared a "what I heard" readout','Baseline captured: DORA four keys, DX survey, AI usage — with agreed definitions','Leadership agrees on the challenge and '+pilotTeams+' pilot team'+(pilotTeams>1?'s':''),'Update cadence running: '+cadence],
+    30:['Completed '+interviews+' interviews and shared a "what I heard" readout','Baseline captured: DORA metrics, DX survey, AI usage — with agreed definitions','Leadership agrees on the challenge and '+pilotTeams+' pilot team'+(pilotTeams>1?'s':''),'Update cadence running: '+cadence],
     60:['Pilot target condition defined, owned by teams, and reviewed','At least 3 documented experiments (expected vs actual)','Cohort #1 ('+cohort+' engineers) completed Learn → Lab → Lead','Guardrail metrics stable (no quality or burnout regression)'],
     90:['~'+scaleTeams+' teams running their own improvement loop','Coaching Kata run by '+Math.max(2,pilotTeams)+'+ internal coaches, not just you','Scorecard of ≤6 metrics automated and visible','6-month strategy approved with clear asks'+(c.budget?' (low/no-cost path included)':'')]
   };
@@ -315,7 +315,7 @@ function render(){
   }).join('');
   document.getElementById('successCard').innerHTML='<h2 style="font-size:20px">What success looks like at <em>day 30 / 60 / 90</em></h2><div class="lll">'+
     [30,60,90].map(function(d){return '<div style="background:var(--panel);border:1px solid var(--line)"><p class="day">Day '+d+'</p><ul class="crit">'+P.success[d].map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div>';
-  var met=[['DORA (delivery)','Deploy frequency, lead time for changes, change failure rate, time to restore'],['SPACE (5 dimensions)','Satisfaction, Performance, Activity, Communication, Efficiency — pick 1 per dimension, never Activity alone'],['DX Core 4 (4 outcomes)','Speed, Effectiveness (developer experience), Quality, Impact'],['AI measurement','Utilization (weekly active, depth), Impact (time saved, cycle time), Cost/guardrails (rework, defects, security findings)']];
+  var met=[['DORA (delivery)','Deployment frequency, change lead time, change fail rate, failed deployment recovery time, deployment rework rate'],['SPACE (5 dimensions)','Satisfaction, Performance, Activity, Communication, Efficiency — pick 1 per dimension, never Activity alone'],['DX Core 4 (4 outcomes)','Speed, Effectiveness (developer experience), Quality, Impact'],['AI measurement','Utilization (weekly active, depth), Impact (time saved, cycle time), Cost/guardrails (rework, defects, security findings)']];
   document.getElementById('metricsCard').innerHTML='<h2 style="font-size:20px">Baseline <em>metrics</em></h2><p class="focus" style="color:var(--muted);font-size:14px">Concept set for weeks 2-3. Mandate focus: <b>'+label('mandate',st.mandate)+'</b>.'+(P.mi>=2?' At your maturity, emphasise AI impact over usage.':' At your maturity, start with usage + perceived value.')+'</p><table><tr><th>Framework</th><th>What to capture</th></tr>'+met.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
   document.getElementById('risksCard').innerHTML='<h2 style="font-size:20px">Risks <em>&amp; counters</em></h2>'+P.risks.map(function(r){return '<div class="risk"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span><span style="color:var(--sage)">→ '+esc(r[2])+'</span></div>';}).join('');
   document.getElementById('skillCard').innerHTML='<h2 style="font-size:20px">Skilling cohort · <em>Learn → Lab → Lead</em></h2><p class="focus" style="color:var(--muted);font-size:14px">Cohort #1: '+esc(P.cohortTxt)+', weeks 5-9; cohort #2 from week 10, co-led by graduates. Tool: '+esc(P.aiTool)+'.</p><div class="lll"><div><b>Learn</b><br>Hands-on fundamentals on real work: prompting, context, review of AI output, limits.</div><div><b>Lab</b><br>Pairs apply AI to one painful workflow; measure before/after with the pilot indicators.</div><div><b>Lead</b><br>Share a reusable pattern, coach the next cohort, contribute to the playbook.</div></div>';

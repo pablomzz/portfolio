@@ -28,7 +28,8 @@ Prompt: the message of the owner on 25 December, named in the intent
 4. `apps/survival-kit/source/emergency.js`, `apps/survival-kit/source/library/15-defensa-y-cuidado-mutuo.html`.
 5. `apps/job-funnel/site/index.html`, `apps/job-funnel/site/compass.js`.
 6. `apps/languages/texts/`: the other language of each one.
-7. `docs/` and the `CLAUDE.md` of the projects: the records.
+7. `apps/lo-justo/CLAUDE.md`, `apps/survival-kit/CLAUDE.md`, `apps/job-funnel/CLAUDE.md`, `docs/`: the records.
+8. `apps/survival-kit/source/page.html`: the source of the new step.
 
 ## Risk and the test that covers it
 - Risk: a new safety step is wrong. It says what the Ministry of Health says and no more, 107 stays first, and a case holds the order. No person with medical training has read it.

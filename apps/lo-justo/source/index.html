@@ -74,7 +74,7 @@ button,.btn{font:inherit;font-weight:600;border-radius:999px;border:1px solid va
 .full{width:100%}
 .person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;align-items:center}
 .person .hint{grid-column:1/-1;font-size:13px;color:var(--warn);display:none}
-.person.bad .hint,.person .twin{display:block}
+.person.bad .hint,.person .twin,.person .left{display:block}
 #pErr:empty{display:none}
 .person.bad .palias{border-color:var(--warn)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -251,7 +251,8 @@ function compute(s){
 // Anything else gives 0, because "2 x 4500" without its other signs is 24500.
 function oneNumber(str){
   var t=String(str).trim().replace(/^(ars|\$)\s*/i,'').replace(/\s*(ars|pesos?|\$)$/i,'').replace(/[.,]?\s*-*$/,'');
-  return /^(\d+|\d{1,3}([., ]\d{3})+)([.,]\d{1,2})?$/.test(t.replace(/\s/g,' '))?t.replace(/\s/g,''):'';
+  var m=/^(?:\d+|\d{1,3}(?:([., ])\d{3}(?:\1\d{3})*))(?:([.,])\d{1,2})?$/.exec(t.replace(/\s/g,' '));   // one mark for the thousands, the other one for the cents
+  return m&&!(m[1]&&m[1]===m[2])?t.replace(/\s/g,''):'';
 }
 function parseMoney(str){
   var t=oneNumber(str);
@@ -345,6 +346,9 @@ function chipsHtml(act,on){
 // The second person with a name. Without an initial, nobody knows who pays whom.
 var TWIN='Ya hay otra persona con este nombre. Agregale una inicial, así se entiende quién paga.';
 function twin(p){var key=function(x){return x.name.trim().toLowerCase()};return !!key(p)&&S.people.slice(0,S.people.indexOf(p)).some(function(x){return key(x)===key(p)})}
+// Who came after the expenses: in none of them, and paid none.
+function left(p){return S.gastos.length>0&&!S.gastos.some(function(g){return g.payer===p.id||g.parts.indexOf(p.id)>=0})}
+function lefts(){document.querySelectorAll('.person').forEach(function(el){el.querySelector('.left').hidden=!left(person(el.dataset.id))})}
 function renderPeople(){
   $('people').innerHTML=S.people.length?S.people.map(function(p){
     var bad=p.alias&&!aliasOk(p.alias);
@@ -353,7 +357,8 @@ function renderPeople(){
       '<input type="text" id="pa-'+p.id+'" class="palias mono" data-act="palias" value="'+esc(p.alias)+'" aria-label="Alias de '+esc(p.name)+'" placeholder="alias CBU/CVU" autocapitalize="none" spellcheck="false">'+
       '<button type="button" class="ghost" data-act="pdel" aria-label="Quitar a '+esc(p.name)+'">✕</button>'+
       '<p class="hint">Un alias tiene entre 6 y 20 caracteres: letras, números, punto o guion. Un CBU o CVU tiene 22 números.</p>'+
-      '<p class="hint twin"'+(twin(p)?'':' hidden')+'>'+TWIN+'</p></div>'}).join('')
+      '<p class="hint twin"'+(twin(p)?'':' hidden')+'>'+TWIN+'</p>'+
+      '<p class="hint left"'+(left(p)?'':' hidden')+'>No está en ningún gasto, así que no paga nada. <button type="button" class="ghost" data-act="pall">Sumar a todos los gastos</button></p></div>'}).join('')
     :'<p class="empty">Sumá a las personas que fueron. El alias solo hace falta para quien tiene que recibir plata.</p>';
 }
 function renderGastos(){
@@ -522,7 +527,7 @@ document.addEventListener('submit',function(e){
     if(draft.parts)draft.parts.push(id);
     if(S.people.length===1)S.tipPayer=id;
     $('newName').value='';$('newAlias').value='';draft.name=draft.alias='';keepDraft();touched();
-    renderPeople();renderGastos();renderAdd();renderTip();renderResults();$('newName').focus();if(twin(person(id)))say(TWIN);
+    renderPeople();renderGastos();renderAdd();renderTip();renderResults();$('newName').focus();if(twin(person(id)))say(TWIN);else if(left(person(id)))say(n+' no está en ningún gasto.');
   }
   if(e.target.id==='gForm'){
     var amt=parseMoney($('na').value),err=$('gErr'),msg='';
@@ -585,6 +590,12 @@ function pressed(e){
     var lost=S.gastos.filter(function(g){return !person(g.payer)||!g.parts.length}).length;
     var tip=compute(S).tipMissing?' Falta elegir quién puso la propina.':'';
     gone((lost>1?'Se quitó a '+who+'. Hay '+lost+' gastos sin completar.':lost?'Se quitó a '+who+'. Hay un gasto sin completar.':'Se quitó a '+who+'.')+tip,old,'.person',at,'#pn-'+id);
+  }
+  else if(act==='pall'){
+    var prev=copy(),who2=pname(id);
+    S.gastos.forEach(function(g){if(g.parts.indexOf(id)<0)g.parts.push(id)});
+    touched();renderPeople();renderGastos();renderResults();
+    gone(who2+' está en todos los gastos.',prev,'.person',S.people.indexOf(person(id)),'#pn-'+id);
   }
   else if(act==='gpart'||act==='dpart'){
     var list=act==='gpart'?gasto(id).parts:draft.parts,pid=t.dataset.pid,i=list.indexOf(pid);

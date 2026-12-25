@@ -179,6 +179,7 @@
   { "name": "the words that explain the drawing stay under it",
     "file": "site/index.html",
     "find": "Línea gruesa y verde: diste la nota\\. Línea fina: te fuiste un poco\\.",
-    "source": "The two kinds of line." }
+    "source": "The two kinds of line." },
+  {"name": "the warm-up says when to stop, and when to see a doctor", "file": "site/index.html", "order": ["Calentamiento para cantar encima", "Si te duele, pará", "no susurres", "dos semanas", "respirar o tragar", "NHS, Laryngitis"], "source": "NHS, Laryngitis: speak as little as possible, do not whisper, see a doctor when it does not improve after 2 weeks or keeps coming back, urgent help for trouble with breathing. Read on 25 December 2026.", "from": "The page asks for a voice every day and had no word about pain or a hoarse voice. Found on 25 December 2026, in the test with one hundred new perspectives."}
  ]
 }

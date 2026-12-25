@@ -4079,7 +4079,8 @@
    ],
    "source": "By hand: hybrid or on-site work in another city is out of reach for a person in Córdoba, and a role with no work mode stays with a question.",
    "from": "A test with thirty new perspectives, 24 December 2026: the Spanish build translated these words, and the board then showed 525 roles that are out of reach."
-  }
+  },
+  {"name": "a title with an HTML code is shown and found as a person reads it, once and never as code", "run": "(()=>{const j=norm({id:'x1',t:'Trust &amp; Safety &lt;b&gt; Lead',c:'Mom&#8217;s Meals',ls:['Remote (remote)','United States - Remote, Remote, Remote','Buenos Aires, Buenos Aires Province']});return [j.t,j.c,hay(j).includes('trust & safety'),esc(j.t).includes('<b>'),j.ls,norm({id:'x2',t:'A &amp;amp; B',c:'C & D'}).t,norm({id:'x3',t:'AT&T',c:'x'}).t,starKey('Trust &amp; Safety','A')===starKey('Trust & Safety','A')]})()", "want": ["Trust & Safety <b> Lead", "Mom’s Meals", true, false, ["Remote", "United States - Remote", "Buenos Aires, Buenos Aires Province"], "A &amp; B", "AT&T", true], "source": "HTML Living Standard, named character references: &amp; is &, &#8217; is ’. A place is written once.", "from": "48 of the 53,625 live roles showed a code such as \"Trust &amp; Safety\", and a search for the words found nothing. Found on 25 December 2026, in the test with one hundred new perspectives."}
  ],
  "known": []
 }

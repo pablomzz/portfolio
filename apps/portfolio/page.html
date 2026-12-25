@@ -338,7 +338,8 @@ function quiet(next){
  if(!open||open===next)return;
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
-const go=()=>{const item=byId(location.hash.slice(1));if(!item)leave();else if(item!==open||part)enter(item)};
+// An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1.
+const go=()=>{const item=byId((/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase());if(!item)leave();else if(item!==open||part)enter(item)};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});

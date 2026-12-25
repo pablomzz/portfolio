@@ -14,6 +14,8 @@ It splits the bill of a night out, in Argentine pesos. A wrong sum makes one per
 - Nobody becomes a payer without a word when the payer leaves, for an expense, the tip or the form. Check: `a tip whose payer leaves the bill has no payer`, `a form whose payer leaves the bill asks who paid, and an undo gives the payer back`
 - A bill that the browser cannot save is never lost without a word, and two tabs hold one bill. Check: `a browser that cannot save the bill says so, and the promise at the foot goes`, `a bill that is open in two tabs is one bill`
 - A name that a person types never becomes code in the page. Check: `a name cannot break the page`
+- A price with marks that do not agree is refused. Check: `a price whose marks do not agree is refused, and is never a thousand times more`
+- A person who is in no expense is told so. Check: `a person who comes after the first expense is told that they share none, and one press adds them to all`
 
 ## Commands
 - `node tools/project.js lo-justo`: the checks of this project, in seconds.

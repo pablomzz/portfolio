@@ -254,6 +254,16 @@ async function staysOpen(browser, url, projects) {
     const seen = await page.evaluate((id) => ({ frame: Boolean(document.querySelector(`#frames iframe[src^="projects/${id}/"]:not(.coming):not([hidden])`)), note: document.querySelector("#note").textContent, title: document.title }), p.id);
     check(p.name + " stays open, and the tab has its name", seen.frame && !seen.note && seen.title.startsWith(p.name), seen);
   }
+  // An address that a person types or that an app changes on the way. Found on 25 December 2026.
+  const [one, two] = projects, typed = [];
+  for (const [address, p] of [[one.id[0].toUpperCase() + one.id.slice(1), one], [two.id + "/", two], [one.id + "?x=1", one], [two.id + "/cv", two]]) {
+    await page.evaluate((x) => { location.hash = x; }, address);
+    await page.waitForTimeout(300);
+    if (!await page.evaluate((id) => document.querySelector("#pick").value === id && document.documentElement.classList.contains("open"), p.id)) typed.push(address);
+  }
+  check("an address with a capital letter, a last slash or more words opens its project", !typed.length, typed);
+  await page.evaluate((id) => { location.hash = id; }, last.id);
+  await page.waitForTimeout(300);
   await page.focus("#pick");
   await page.keyboard.press("ArrowUp");
   await page.waitForTimeout(200);

@@ -618,6 +618,11 @@ const CATS=[['AI Enablement','--c2'],['Tech Strategy','--c1'],['Agile Delivery',
 const EMPTY={short:'Nothing shortlisted. Press S on a card or drag it here.',apply:'Pick 3–5 roles for this week. Press A on a card or drag it here.',applied:'Drop roles here once you apply.',interview:'Roles with an interview booked.',offer:'Offers land here.',passed:'Roles you skipped, or that said no.'};
 const PAGE=40;
 const $=s=>document.querySelector(s);
+// Some postings come with HTML codes in their words: "Trust &amp; Safety". Read once, as text: esc() still writes every one.
+const CODES={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
+const unCode=s=>String(s??'').replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));/gi,(all,d,h,n)=>{if(n)return CODES[n.toLowerCase()];const c=d?+d:parseInt(h,16);return c>31&&c<0x110000&&!(c>=0xd800&&c<0xe000)?String.fromCodePoint(c):all});
+// "Remote (remote)" and "Canada, Remote, Remote" say one thing twice.
+const placeOf=s=>{let seen=false;return unCode(s).replace(/^(remote|remoto) \(\1\)$/i,'$1').split(', ').filter(x=>!/\bremote$/i.test(x)||!(seen&&/^remote$/i.test(x))&&(seen=true)).join(', ')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let JOBS=[],BYID=new Map(),state={},notes={},filt={q:'',cats:new Set(),src:'',where:'',elig:true,sort:'s',min:0,age:0,paid:false,coT:'',noLay:false,star:false,rec:false},shown={};
 let VIS={},ALL={},NELIG=0,DETAIL=false,detailP=null,GEN='';
@@ -637,7 +642,7 @@ let undo=[],moved={},nexts={},stars={};
 let roles={},GONE=[];const onBoard=()=>GONE.length?JOBS.concat(GONE):JOBS;
 /* stars: {id:{t,c,at}}. Title and company are kept so a star can follow its role if a data refresh gives it a new id */
 const saveStar=()=>{put('jf-star',stars);boardChanged()};
-const starKey=(t,c)=>fold(String(t||'')+' | '+String(c||'')).replace(/\s+/g,' ').trim();
+const starKey=(t,c)=>fold(unCode(t)+' | '+unCode(c)).replace(/\s+/g,' ').trim();
 const starTitle=on=>(on?'Starred. Press to remove the star':'Star this role')+' (*)';
 function starCount(){let n=0,m=0;for(const id in stars)BYID.has(id)?n++:m++;return[n,m]}
 function syncStarUI(){const b=$('#starF');if(!b)return;const[n,m]=starCount();$('#starN').textContent=num(n);b.setAttribute('aria-pressed',!!filt.star);
@@ -1473,9 +1478,9 @@ const A=v=>(Array.isArray(v)?v:v==null||v===''?[]:[v]).map(S).filter(Boolean);
 const safeUrl=u=>{u=S(u);return /^https?:\/\/\S/i.test(u)?u:''};   // never javascript:/data: in href
 const isoDate=d=>{d=S(d);let m=d.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];m=d.match(/^(\d\d)[-/](\d\d)[-/](\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:''};
 function norm(r,i){if(!r||typeof r!=='object')return null;const id=S(r.id);if(!id)return null;
-  const j={id,t:S(r.t)||'Untitled role',c:S(r.c)||'Unknown company',ls:A(r.ls),url:safeUrl(r.url),d:isoDate(r.d),
+  const j={id,t:S(unCode(S(r.t)))||'Untitled role',c:S(unCode(S(r.c)))||'Unknown company',ls:A(r.ls).map(placeOf),url:safeUrl(r.url),d:isoDate(r.d),
     s:Math.max(0,Math.min(100,Math.round(+r.s)||0)),fam:A(r.fam),why:A(r.why),gaps:A(r.gaps),elig:S(r.elig)||ELIGS[4],
-    src:A(r.src),st:STAGE_NAME[r.st]?r.st:'sourced',desc:!!r.desc,pay:Array.isArray(r.pay)&&r.pay.length===3&&r.pay.every(Number.isFinite)&&r.pay[0]>0?r.pay:null,mode:S(r.mode),sal:S(r.sal),ap:S(r.ap),snip:S(r.snip),kw:A(r.kw),yrs:+r.yrs>0?Math.round(+r.yrs):0,_i:i};
+    src:A(r.src),st:STAGE_NAME[r.st]?r.st:'sourced',desc:!!r.desc,pay:Array.isArray(r.pay)&&r.pay.length===3&&r.pay.every(Number.isFinite)&&r.pay[0]>0?r.pay:null,mode:S(r.mode),sal:S(r.sal),ap:S(r.ap),snip:unCode(S(r.snip)),kw:A(r.kw),yrs:+r.yrs>0?Math.round(+r.yrs):0,_i:i};
   if(!j.ls.length)j.ls=['—'];if(!j.src.length)j.src=['Web'];if(!j.fam.length)j.fam=['Other'];return j}
 function decodeCore(d){if(d&&d.fx&&+d.fx.mep>0)FX={mep:+d.fx.mep,date:S(d.fx.date)};const K=d.k||{},base=Date.parse(d.base),DM={},day=n=>DM[n]||(DM[n]=new Date(base-n*864e5).toISOString().slice(0,10)),
     pick=(n,x)=>(K[n]||[])[x],many=(n,a)=>Array.isArray(a)?a.map(x=>pick(n,x)):[];
@@ -1506,7 +1511,7 @@ function coBlock(j){if(!CO)return'';const c=coOf(j),q=encodeURIComponent(c&&c.n|
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
   <p class="kv">${c.b==='checked'?'Check more':'News and rating not checked yet'}: ${links}</p>
   <small>${c.b==='checked'?`News and rating checked on the web on ${esc(CO.asof)}. Type, size, HQ and AI maturity are from general knowledge, not verified.`:'Type, size, HQ and AI maturity are from general knowledge, not verified.'}</small></div>`}
-function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');CO=d;
+function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;
     const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}
     Object.keys(CO.T).filter(t=>cnt[t]).forEach(t=>sel.add(new Option(`${CO.T[t]} (${num(cnt[t])})`,t)));sel.value=filt.coT;if(sel.value!==filt.coT)filt.coT='';
     if(JOBS.length)render();const dl=$('#dlg');if(dl.classList.contains('on')&&dl.dataset.id){const x=$('#dco');const j=byId(dl.dataset.id);if(x&&!(j.gone&&!j.named))x.innerHTML=coBlock(j)}}).catch(()=>{coP=null}))}
