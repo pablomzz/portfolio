@@ -1,7 +1,7 @@
 {
  "why": {
-  "en": "A singer who practises alone cannot always hear what to improve. They add a recording, the page draws how close each note is, and a coach gives feedback on it.",
-  "es": "Quien practica canto en soledad no siempre escucha qué puede mejorar. Suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."
+  "en": "Pablo wanted a way to learn to sing for fun, with Claude as a partner. A singer adds a recording, the page draws how close each note is, and a coach gives feedback on it.",
+  "es": "Pablo quería una forma de aprender a cantar por gusto, con Claude de compañía. Quien canta suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."
  },
  "choice": {
   "en": "The page was first made for one person. For visitors, the notes about that person's taste went out, and the exercises stay in a middle range until someone measures their own.",
@@ -31,8 +31,8 @@
  ],
  "stages": [
   {
-   "en": "It began as a voice coach for one person, with their songs and their range. The idea grew: any singer should be able to start, with nothing of that first person inside.",
-   "es": "Empezó como coach de voz para una sola persona, con sus canciones y su rango. La idea creció: cualquiera que cante tiene que poder empezar, sin nada de esa primera persona adentro.",
+   "en": "The first idea was live singing, and the page could not use the microphone. So the plan changed to a recording. The page began for one person, and then opened to any singer.",
+   "es": "La primera idea era cantar en vivo, y la página no podía usar el micrófono. Por eso el plan cambió a una grabación. La página empezó para una sola persona, y después se abrió a cualquiera que cante.",
    "see": "apps/coreuta/README.md"
   },
   {

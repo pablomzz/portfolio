@@ -27,8 +27,8 @@
  ],
  "stages": [
   {
-   "en": "The page takes a published study and makes it easy for two people to use. It shows one question at a time, and nothing else asks for attention.",
-   "es": "La página toma un estudio publicado y lo vuelve fácil de usar para dos personas. Muestra una pregunta por vez, y nada más pide atención.",
+   "en": "The page takes a published study and makes it easy for two people to use, one question at a time. Several rounds of design came next, and then a Spanish that names no gender.",
+   "es": "La página toma un estudio publicado y lo vuelve fácil de usar para dos personas, una pregunta por vez. Después vinieron varias rondas de diseño, y un español que no nombra el género.",
    "see": "apps/mas-cerca/README.md"
   },
   {

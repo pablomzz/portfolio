@@ -23,7 +23,7 @@ From the slide of each project, a visitor reads how it was built in about two mi
 - The way to open a project stays one press. The old addresses stay as they are.
 
 ## Open questions
-- Settled 261225: the first request of most projects is older than this repository. The owner asked for the idea "from the earlier versions I did in claude". It comes from the first pages, an earlier portfolio and the first repository of the kit. Nothing private from there is in a story.
+- Settled 261225: the first request of most projects is older than this repository. The owner asked for the idea "from the earlier versions I did in claude". It comes from the first pages, an earlier portfolio, the first repository of the kit, and the first chats of three projects, as the coordinator of the project summed them up. Nothing private from there is in a story.
 - The owner confirms two claims that rest on the earlier portfolio alone: the organisers of the museum night liked the map and asked for it, and the Job Funnel began as a personal board.
 
 ## Done when
