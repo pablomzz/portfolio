@@ -373,15 +373,21 @@ const DATE_RX=new RegExp('('+MRX+'(?:19|20)\\d{2})\\s*(?:-|–|—|to|a|al)\\s*(
 function heuristic(text){
   const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean), d={basics:{},roles:[],lists:{}};
   d.basics.name=lines[0]||''; const em=/[\w.+-]+@[\w-]+\.[\w.]+/.exec(text); if(em)d.basics.email=em[0];
-  const li=/linkedin\.com\/in\/[\w-]+/i.exec(text); if(li)d.basics.linkedin=li[0]; /* a line with a range of years is a job or a school, never a phone */
-  const ph=lines.filter(l=>!DATE_RX.test(l)&&!/\b\d{1,2}[\/.]\d{4}\b/.test(l)).map(l=>(l.match(/\+?\d[\d\s().-]{8,}\d/g)||[]).find(x=>x.replace(/\D/g,'').length<16)).find(Boolean); if(ph)d.basics.phone=ph.trim();
-  /* before the first heading: a line in parts has the place and the ways to write, and a short line on its own is the headline */
-  for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&HEADS.some(x=>x[1].test(l))))break;
-    const parts=l.split(/\s*[|·•]\s*/).filter(Boolean),plain=parts.filter(x=>!/[@\d]|https?:|www\.|linkedin|github/i.test(x));
-    if(parts.length>plain.length){const at=plain.find(x=>/,/.test(x))||plain[0];if(at&&at.length<60&&!d.basics.location)d.basics.location=at;}
-    else if(l.length>90||/[.!?]$/.test(l))break;
-    else if(!d.basics.headline)d.basics.headline=l;
-    else if(!d.basics.location&&l.length<60&&/,/.test(l))d.basics.location=l;}
+  const li=/linkedin\.com\/in\/[\w-]+/i.exec(text); if(li)d.basics.linkedin=li[0];
+  /* a line with a range of years is a job or a school, and an identity number or a date of birth is no phone */
+  const ph=lines.filter(l=>!DATE_RX.test(l)&&!/\b\d{1,2}[\/.]\d{4}\b|\b(?:19|20)\d{2}[-\/.]\d{1,2}\b/.test(l)).map(l=>(l.replace(/\b(?:dni|cui[lt]|passport|pasaporte|nacimiento|birth|nac)\b[^\d+]{0,12}[\d.\/ -]+/gi,' ').match(/\+?\d[\d\s().-]{8,}\d/g)||[]).find(x=>x.replace(/\D/g,'').length<16)).find(Boolean); if(ph)d.basics.phone=ph.trim();
+  /* Before the first heading. An empty box is better than a wrong word in it, so only two forms count: the part with a comma beside
+     the ways to write, or a line that ends in a country, is the place; a short line of its own is the headline. */
+  const PLACE=/,\s*(?:argentina|uruguay|chile|brasil|brazil|paraguay|bolivia|per[uú]|colombia|ecuador|venezuela|m[eé]xico|espa[nñ]a|spain|portugal|usa|united states|estados unidos|united kingdom|reino unido)\.?$/i,
+    OTHER=/^(?:top skills|aptitudes|contact|datos personales|personal (?:data|details|information)|informaci[oó]n personal|objecti|career objective|professional|perfil|objetivo|curr[ií]culum|resume$|r[eé]sum[eé]$|cv$)/i,
+    label=x=>x.replace(/^(?:location|address|ubicaci[oó]n|domicilio|direcci[oó]n|lugar)\s*:\s*/i,'');
+  for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&(OTHER.test(l)||HEADS.some(x=>x[1].test(l)))))break;
+    const parts=l.split(/\s*[|·•]\s*/).filter(Boolean),plain=parts.filter(x=>!/[@\d]|https?:|www\.|linkedin\.|github\.|\.com\b/i.test(x)).map(label),ways=/@|\+?\d[\d\s().-]{8,}\d|https?:|www\.|linkedin\.|github\./i.test(l);
+    const at=ways?plain.find(x=>PLACE.test(x))||plain.find(x=>/,/.test(x)):parts.length===1&&PLACE.test(l)&&label(l);
+    if(at){if(at.length<60&&!d.basics.location)d.basics.location=at;continue;}
+    if(ways)continue;
+    if(l.length>90||/[.!?:]$/.test(l)||/^[^:]{1,20}:/.test(l))break;
+    if(!d.basics.headline&&/[a-záéíóúñ]/.test(l))d.basics.headline=l;}
   let sec='',role=null,sum=[];
   lines.slice(1).forEach(l=>{
     const h=l.length<40&&HEADS.find(x=>x[1].test(l)); if(h){sec=h[0];role=null;return;}

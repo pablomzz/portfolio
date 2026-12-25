@@ -311,7 +311,7 @@ function roleHTML(r){const pet=Object.keys(CIRC).map(k=>`<div class="pt${k===r.w
   const zones=['passion','mission','vocation','profession'].filter(z=>zoneHas(r,z));
   return`<li class="role${ui.hl===r.id?' hl':''}" id="r-${esc(r.id)}" data-id="${esc(r.id)}">
     <div class="rh"><span class="ik" style="--v:${r.I}" title="Ikigai ${r.I}: the meeting point of the four circles"><i>${r.I}</i></span>
-      <div><span class="rt">${esc(r.t)}</span><span class="rc">${esc(r.c)} · ${esc(r.elig)}${pay?' · '+pay+'/mo':''}${r.co&&r.co.tn?' · '+esc(r.co.tn):''}</span></div>
+      <div><span class="rt">${esc(r.t)}</span><span class="rc" data-list>${esc(r.c)} · ${esc(r.elig)}${pay?' · '+pay+'/mo':''}${r.co&&r.co.tn?' · '+esc(r.co.tn):''}</span></div>
       <span class="tag${INPLAY.has(r.stage)?' acc':''}">${esc(STN[r.stage]||r.stage)}</span></div>
     <div class="petals">${pet}</div>
     <div class="row">${zoneHas(r,'center')?'<span class="tag ok">All four circles</span>':zones.map(z=>`<span class="tag">${ZONES[z][0]}</span>`).join('')}${r.sc[r.weak]<STRONG?`<span class="hint" style="margin:0">Weakest: ${esc(CIRC[r.weak][0].toLowerCase())}</span>`:''}${r.tail?'<span class="tag acc">CV tailored</span>':''}</div>

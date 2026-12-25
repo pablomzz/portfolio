@@ -546,6 +546,37 @@ const STORIES = [
     // Of the ten made-up roles, two are hybrid in Buenos Aires, one is in Madrid and one is for the United States only.
     is(en.many === 6 && es.cards === en.cards && en.tags.includes("Out of reach: hybrid elsewhere") && es.tags.includes("Fuera de alcance: híbrido en otro lugar") && !en.errors.length && !es.errors.length, seen);
   }],
+  // The names of the areas and the skills are in the job files, in English. A translation of them in the code matched nothing.
+  ["job-funnel", "each area, skill and score is the same in both languages, and a score does not fall by itself", async (browser, origin, is) => {
+    const seen = [], text = "Ana Muestra\nExperience\nScrum Master, Uno, 2022 - Present\nScrum, Kanban, Jira, coaching, facilitation, continuous improvement, stakeholders, change management, generative AI";
+    for (const [at, names] of [["", { skills: ["Change mgmt", "Coaching", "Continuous improvement", "Facilitation", "GenAI", "Jira", "Kanban", "Scrum", "Scrum Master", "Stakeholders"], fams: ["Agile Delivery", "Process & BA"] }], ["es/", { skills: ["Scrum", "Mejora continua"], fams: ["Entrega ágil"] }]]) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await context.newPage(), errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      // The Spanish names are the ones that an older page saved. The page finds the right ones in the text of the CV.
+      await context.addInitScript(([cv, own]) => { localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "Ana", city: "Córdoba", accept: "hybrid", ba: false, areas: [] })); if (!localStorage.getItem("jf-cv")) localStorage.setItem("jf-cv", JSON.stringify({ skills: own.skills, custom: [], yrs: 4, fams: own.fams, text: cv, label: "CV", date: "2026-12-24", prefs: { fams: own.fams, floor: 0, mode: "" }, drop: [] })); }, [text, names]);
+      await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
+      await page.route(/jobs-core\.json$/, async (route) => { const r = await route.fetch(), d = await r.json(); d.r.forEach((x) => { x[16] = 12; }); await route.fulfill({ response: r, json: d }); });
+      await page.goto(`${origin}/projects/job-funnel/${at}index.html`);
+      await page.waitForSelector(".card .ms, .card [class*=ring], .card");
+      await page.waitForTimeout(900);
+      const scores = () => page.evaluate(() => [...document.querySelectorAll(".card")].map((c) => c.querySelector(".ttl").textContent.trim() + " " + (c.innerText.match(/\d+/) || [])[0]).sort());
+      const first = await scores();
+      await page.click("#fltB");
+      for (let i = 0; i < 4; i += 1) { await page.click("#elig"); await page.waitForTimeout(250); }
+      const later = await scores(), areas = [];
+      for (const q of ["#umb [data-umb]", "#cats [data-cat]", "#umb [data-cat]"]) for (let i = 0, n = await page.locator(q).count(); i < n; i += 1) {
+        await page.locator(q).nth(i).click();
+        await page.waitForTimeout(60);
+        areas.push(await page.locator(".card").count());
+        await page.locator(q).nth(i).click();
+      }
+      const kept = await page.evaluate(() => { const c = JSON.parse(localStorage.getItem("jf-cv")); return [c.skills.sort(), c.fams, c.prefs.fams]; });
+      seen.push({ first, later, areas, kept, errors });
+      await context.close();
+    }
+    const [en, es] = seen.map((x) => ({ ...x, areas: x.areas.join() })), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    is(en.first.length > 3 && same(en.first, en.later) && same(es.first, es.later) && same(en.first, es.first) && en.areas === es.areas && /[1-9]/.test(en.areas) && es.kept[0].includes("Continuous improvement") && es.kept[1].length > 0 && !en.errors.length && !es.errors.length, [en, es]);
+  }],
   ["job-funnel", "the list of the interview coach has no number for a role that is not ranked", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/job-funnel/index.html#coach", {}, () => localStorage.setItem("jf-profile", JSON.stringify({ v: 1, kind: "own", name: "Ana", city: "Córdoba", accept: "hybrid", ba: false, areas: [] })));
     const f = page.frameLocator('iframe[src*="coach.html"]');

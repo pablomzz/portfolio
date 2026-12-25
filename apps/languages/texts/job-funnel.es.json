@@ -2726,5 +2726,11 @@
  "No role here matches “${0}” with your filters.": "Ningún empleo de acá coincide con “${0}” y tus filtros.",
  "1 page": "1 página",
  "${0} pages": "${0} páginas",
- "Open roles": "Empleos abiertos"
+ "Open roles": "Empleos abiertos",
+ "yrs asked": "años pedidos",
+ "screen: Effectiveness: *": "Efectividad: *",
+ "screen: Operating Model: *": "Modelo operativo: *",
+ "screen: Strategy: *": "Estrategia: *",
+ "screen: Delivery: *": "Entrega: *",
+ "screen: Process: *": "Procesos: *"
 }

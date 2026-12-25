@@ -3397,7 +3397,7 @@
   },
   {
    "name": "the words that a person types in the first form make their profile, and a hole in it is said",
-   "run": "(()=>{fresh([{id:'a'}]);const go=(city,areas,pf)=>asked(areas,city,{acc:'remote',ba:true,go:()=>{el('#pferr').textContent=el('#pfcerr').textContent='';tap({pf},{},'click','#profd');return [el('#pfcerr').textContent,el('#pferr').textContent,PROF&&PROF.name+' '+PROF.city+' '+PROF.ba,[...filt.cats].length]}}),r=[go(' ',['Delivery'],'save'),go('Salta',[],'later'),go(' Salta ',['Enablement'],'later')];PROF=null;filt.cats.clear();return [...r,normProf({kind:'own',accept:'x',areas:[1,'a']}),normProf({kind:'no'})]})()",
+   "run": "(()=>{fresh([{id:'a'}]);const go=(city,areas,pf)=>asked(areas,city,{acc:'remote',ba:true,go:()=>{el('#pferr').textContent=el('#pfcerr').textContent='';tap({pf},{},'click','#profd');return [el('#pfcerr').textContent,el('#pferr').textContent,PROF&&PROF.name+' '+PROF.city+' '+PROF.ba,[...filt.cats].length]}}),r=[go(' ',['Delivery'],'save'),go('Salta',[],'later'),go(' Salta ',['Enablement'],'later')];PROF=null;filt.cats.clear();return [...r,normProf({kind:'own',accept:'x',areas:[1,'a','Delivery']}),normProf({kind:'no'})]})()",
    "want": [
     [
      "Add your city.",
@@ -3424,7 +3424,7 @@
      "name": "",
      "ba": true,
      "areas": [
-      "a"
+      "Delivery"
      ],
      "accept": "hybrid"
     },
@@ -3988,7 +3988,7 @@
   {
    "name": "a resume that is read with simple rules keeps the headline and the place, and a range of years is no phone",
    "page": "site/cv.js",
-   "run": "(()=>{const f=(...l)=>{const b=heuristic(l.join('\\n')).basics;return [b.name,b.headline||'',b.location||'',b.phone||'',b.email||'']};return [f('Ana Muestra','Agile Coach and AI Lead','Córdoba, Argentina | ana@example.com | +54 351 555 0000','Summary','Coach.','Education','Sample University, 2010 - 2015'),f('Ana Muestra','Coach ágil','Córdoba, Argentina · ana@example.com','Perfil','Coach.','Educación','Universidad Muestra, 2010 - 2015'),f('Ana Muestra','ana@example.com','Experience','Coach, Uno, 03/2018 - 12/2020'),f('Ana Muestra','I am a coach who helped many teams to work better in the last ten years, in three countries.','Experience','Coach, Uno, 2018 - 2020')]})()",
+   "run": "(()=>{const f=(...l)=>{const b=heuristic(l.join('\\n')).basics;return [b.name,b.headline||'',b.location||'',b.phone||'',b.email||'']};return [f('Ana Muestra','Agile Coach and AI Lead','Córdoba, Argentina | ana@example.com | +54 351 555 0000','Summary','Coach.','Education','Sample University, 2010 - 2015'),f('Ana Muestra','Coach ágil','Córdoba, Argentina · ana@example.com','Perfil','Coach.','Educación','Universidad Muestra, 2010 - 2015'),f('Ana Muestra','ana@example.com','Experience','Coach, Uno, 03/2018 - 12/2020'),f('Ana Muestra','I am a coach who helped many teams to work better in the last ten years, in three countries.','Experience','Coach, Uno, 2018 - 2020'),f('Ana Muestra','Scrum Master | 10+ years in Agile | PSM I','ana@example.com | Portfolio','Experience'),f('Ana Muestra','Córdoba, Argentina','Experience'),f('Ana Muestra','Top Skills','Scrum','Experience'),f('Ana Muestra','PROFESSIONAL PROFILE','Coach.','Experience'),f('Ana Muestra','Domicilio: Rosario, Argentina | DNI 30.111.222 | ana@example.com','Experiencia','Uno, 2018-03 - 2020-12')]})()",
    "want": [
     [
      "Ana Muestra",
@@ -4017,6 +4017,41 @@
      "",
      "",
      ""
+    ],
+    [
+     "Ana Muestra",
+     "Scrum Master | 10+ years in Agile | PSM I",
+     "",
+     "",
+     "ana@example.com"
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "Córdoba, Argentina",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Ana Muestra",
+     "",
+     "Rosario, Argentina",
+     "",
+     "ana@example.com"
     ]
    ],
    "source": "By hand: the first lines of a resume are the name, the headline, and the place with the ways to write. The years of a school are no phone number.",

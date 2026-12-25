@@ -672,6 +672,8 @@ function record(id,to){const j=byId(id),pa=chk[id]&&chk[id].ap,had=appliedOn(id)
 const filtersOn=()=>!!(filt.q||filt.cats.size||filt.src||filt.where||!filt.elig||filt.min||filt.age||filt.paid||filt.coT||filt.noLay||filt.star||filt.rec);
 /* The words of eligFor and of a role with no word. The board reads their first words, so they are names: a translation changes them on the screen only. */
 const ELIGS=['In your city','Out of reach: hybrid elsewhere','Out of reach: on-site','Maybe: check work mode','Maybe: not stated'];
+/* The years that a posting asks for, as one of its gaps: "5+ yrs asked". */
+const ASKED=['yrs asked'],yrsGap=n=>n+'+ '+ASKED[0];
 const okElig=j=>!/^(Restricted|On-site abroad|LATAM on-site|Other country|Out of reach|Unclear)/.test(j.elig);
 const maybe=j=>/^Maybe/.test(j.elig);
 const age=d=>{if(!d)return'';const n=Math.round(daysAgo(d));return isNaN(n)?'':n<1?'today':n<31?n+'d ago':Math.round(n/30)+'mo ago'};
@@ -1042,7 +1044,7 @@ function cvPanel(){const d=$('#dlg');const on=d.classList.contains('on');d.datas
   <div class="row">${SAMPLE?'<button type="button" class="btn" id="cvRefine">Refine the profile with Claude</button>':''}<button type="button" class="btn" id="cvForget">Forget my CV</button><button type="button" class="btn" id="cls">Close</button></div>`
   :`<div class="row"><button type="button" class="btn" id="cls">Close</button></div>`}`;
   if(!on){lastFocus=document.activeElement;d.classList.add('on');$('#scrim').classList.add('on');setInert(true);d.scrollTop=0;d.focus()}}
-function tops(){return topList().map(j=>{const r=matchOf(j);return`<li><b class="ms">${r.m}</b><span><button type="button" class="lnk" data-open="${esc(j.id)}">${esc(j.t)}</button><br><small>${esc(j.c)} · ${esc(j.elig)} · ${esc(r.rec)}</small></span>${stageOf(j)==='short'||stageOf(j)==='apply'?`<small class="ok">${esc(stName(stageOf(j)))}</small>`:`<button type="button" class="chip" data-sl="${esc(j.id)}" aria-label="Shortlist ${esc(j.t)}">Shortlist</button>`}</li>`}).join('')}
+function tops(){return topList().map(j=>{const r=matchOf(j);return`<li><b class="ms">${r.m}</b><span><button type="button" class="lnk" data-open="${esc(j.id)}">${esc(j.t)}</button><br><small data-list>${esc(j.c)} · ${esc(j.elig)} · ${esc(r.rec)}</small></span>${stageOf(j)==='short'||stageOf(j)==='apply'?`<small class="ok">${esc(stName(stageOf(j)))}</small>`:`<button type="button" class="chip" data-sl="${esc(j.id)}" aria-label="Shortlist ${esc(j.t)}">Shortlist</button>`}</li>`}).join('')}
 function reportHTML(j){if(!CV)return`<div class="rep"><p class="kv"><b>Two-sided match:</b> <button type="button" class="lnk" id="cvOpen">upload your CV</button> to see how you cover this role and how it covers what you want.</p></div>`;
   const r=matchOf(j);return`<div class="rep" id="rep"><p class="kv"><b>Mutual match ${r.m}</b> · you for them ${r.you} · them for you ${r.them}</p>
   <div class="bars" aria-hidden="true"><span style="width:${r.you}%"></span><span style="width:${r.them}%"></span></div>
@@ -1089,7 +1091,9 @@ $('#dlg').addEventListener('click',async e=>{const t=e.target,d=$('#dlg');
   if(t.id==='jdUse'){const v=$('#jdt').value.trim();if(v)PASTE[j.id]=v.slice(0,20000);else delete PASTE[j.id];MT.delete(j.id);refreshOpen();$('#jdUse')?.focus();toast(v?'Matched against the pasted posting':'Back to the board data');return}
   if(t.id==='dmBtn'){const v=$('#jdt').value.trim();if(v)PASTE[j.id]=v.slice(0,20000);return deepMatch(j)}
   if(t.id==='dmCopy'){try{await navigator.clipboard.writeText($('#dm')._copy||'');toast('Copied')}catch(err){toast('Copy was blocked: select the text instead')}}});
-try{const S=v=>typeof v==='string'?v.trim():v==null?'':String(v),c=JSON.parse(localStorage.getItem(CVK)||'null');if(c&&typeof c==='object'&&Array.isArray(c.skills)&&typeof c.text==='string'){CV={skills:c.skills.filter(s=>TAXN.has(s)),custom:Array.isArray(c.custom)?c.custom.map(S).filter(Boolean).slice(0,40):[],yrs:+c.yrs||0,fams:Array.isArray(c.fams)?c.fams.filter(f=>CATS.some(x=>x[0]===f)):[],text:c.text,label:S(c.label)||'Your CV',date:S(c.date),prefs:{fams:Array.isArray(c.prefs?.fams)?c.prefs.fams.filter(f=>CATS.some(x=>x[0]===f)):[],floor:+c.prefs?.floor||0,mode:['remote','hybrid','onsite'].includes(c.prefs?.mode)?c.prefs.mode:''},src:S(c.src),sig:S(c.sig),drop:Array.isArray(c.drop)?c.drop.filter(x=>TAXN.has(x)):[]}}}catch(e){CV=null}
+try{const S=v=>typeof v==='string'?v.trim():v==null?'':String(v),c=JSON.parse(localStorage.getItem(CVK)||'null');if(c&&typeof c==='object'&&Array.isArray(c.skills)&&typeof c.text==='string'){CV={skills:c.skills.filter(s=>TAXN.has(s)),custom:Array.isArray(c.custom)?c.custom.map(S).filter(Boolean).slice(0,40):[],yrs:+c.yrs||0,fams:Array.isArray(c.fams)?c.fams.filter(f=>CATS.some(x=>x[0]===f)):[],text:c.text,label:S(c.label)||'Your CV',date:S(c.date),prefs:{fams:Array.isArray(c.prefs?.fams)?c.prefs.fams.filter(f=>CATS.some(x=>x[0]===f)):[],floor:+c.prefs?.floor||0,mode:['remote','hybrid','onsite'].includes(c.prefs?.mode)?c.prefs.mode:''},src:S(c.src),sig:S(c.sig),drop:Array.isArray(c.drop)?c.drop.filter(x=>TAXN.has(x)):[]};
+  /* An older page in Spanish saved these names in Spanish. The CV itself says them again. */
+  const lost=(l,ok)=>Array.isArray(l)&&l.some(x=>!ok(x)),fam=f=>CATS.some(x=>x[0]===f);if(lost(c.skills,x=>TAXN.has(x))||lost(c.fams,fam)||lost(c.prefs?.fams,fam)){const p=profileFrom(CV.text),had=CV.prefs.fams.length;CV.skills=[...new Set([...CV.skills,...p.skills])].filter(x=>!CV.drop.includes(x));if(lost(c.fams,fam))CV.fams=p.fams;if(!had&&lost(c.prefs?.fams,fam))CV.prefs.fams=p.fams.slice();saveCV()}}}catch(e){CV=null}
 $('#cvB').textContent=CV?'CV match on':'Match my CV';$('#cvB').setAttribute('aria-pressed',!!CV);$('#sort option[value=m]').disabled=!CV;
 (window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{SAMPLE=s||null;if(SAMPLE)refreshOpen()}).catch(()=>{});
 /* ---- CV view (v39): cv.html, the CV editor, runs in a same-origin frame under the header. The board owns the CV
@@ -1359,12 +1363,12 @@ let PROF=null;try{PROF=normProf(JSON.parse(localStorage.getItem('jf-profile')||'
 /* with no Claude account in reach, the first visit starts here at once; otherwise the account gets a moment to answer */
 if(!PROF)setTimeout(welcome,window.claude&&window.claude.use?2500:0);
 try{if(sessionStorage.getItem('jf-back')){sessionStorage.removeItem('jf-back');if(location.hash.length<2)setTimeout(()=>B.focus({preventScroll:true}),0)}}catch(e){}
-function normProf(p){return p&&(ORIGINAL&&p.kind==='original'||p.kind==='own')?{v:1,kind:p.kind,city:String(p.city||'').slice(0,60),name:String(p.name||'').slice(0,30),ba:typeof p.ba==='boolean'?p.ba:p.accept!=='remote',areas:Array.isArray(p.areas)?p.areas.filter(a=>typeof a==='string').slice(0,8):[],accept:['remote','hybrid','onsite'].includes(p.accept)?p.accept:'hybrid'}:null}
+function normProf(p){return p&&(ORIGINAL&&p.kind==='original'||p.kind==='own')?{v:1,kind:p.kind,city:String(p.city||'').slice(0,60),name:String(p.name||'').slice(0,30),ba:typeof p.ba==='boolean'?p.ba:p.accept!=='remote',areas:Array.isArray(p.areas)?p.areas.filter(a=>UMB.some(u=>u[0]===a)):[],accept:['remote','hybrid','onsite'].includes(p.accept)?p.accept:'hybrid'}:null}
 function isOwn(){return!!(PROF&&PROF.kind==='own')}
 /* Only the list that was made for its first reader says why a role fits. Without a profile, nobody knows who reads. */
 function fitsKnown(){return!!PROF&&!isOwn()}
 /* The gaps of the list belong to that reader too. For another person the CV can only tell the years of work here; the match lists the rest. */
-function gapsOf(j){return fitsKnown()?j.gaps:CV&&j.yrs&&CV.yrs<j.yrs?[j.yrs+'+ yrs asked']:[]}
+function gapsOf(j){return fitsKnown()?j.gaps:CV&&j.yrs&&CV.yrs<j.yrs?[yrsGap(j.yrs)]:[]}
 {const l=recAtLocal();if(l)useRecAt(l)}
 getRef().then(async ref=>{if(!ref)return;try{const sn=await ref.get();if(sn.exists){const d=sn.data()||{},js=docJson(d);if(js)useRecAt(js,+d.updatedAt||0)}}catch(e){}});
 if(/^#(cv|coach|compass|grow)$/.test(location.hash))setView(location.hash.slice(1));
@@ -1452,7 +1456,7 @@ function eligFor(j){const e=j.elig0,loc=fold(j.ls.join(' | ')),mode=fold(j.mode|
 const noVia=c=>c.replace(/\s*\((?:[^()]*\bvia\b[^()]*|[^()]*1st[- ]degree[^()]*)\)/gi,'').trim()||c;
 const noNote=t=>/^Note:[\s\S]*?(1st[- ]degree|Founder is)/i.test(t)?t.replace(/^Note:[\s\S]*?(?=Hiring post by|$)/i,''):t;
 function neutralise(j){if(j.c0===undefined)j.c0=j.c;j.c=noVia(j.c0);j.snip=noNote(j.snip||'');if(j.kw.length)j.why=j.kw;
-  if(j.yrs&&CV&&CV.yrs<j.yrs&&!j.gaps.some(g=>/yrs asked/.test(g)))j.gaps=j.gaps.concat(j.yrs+'+ yrs asked')}
+  if(j.yrs&&CV&&CV.yrs<j.yrs&&!j.gaps.some(g=>/yrs asked/.test(g)))j.gaps=j.gaps.concat(yrsGap(j.yrs))}
 function adapt(){if(!isOwn()||!JOBS.length)return;MT.clear();
   for(const j of JOBS){if(j.elig0===undefined){j.elig0=j.elig;j.s0=j.s}neutralise(j);j.elig=eligFor(j);j._h='';j.s=CV?filt.elig&&!okElig(j)?0:Math.max(0,Math.min(100,Math.round(matchOf(j).you))):50;j.st='sourced'}
   if(CV)JOBS.filter(okElig).sort((a,b)=>b.s-a.s).slice(0,300).forEach((j,i)=>j.st=i<10&&j.s>=60&&!maybe(j)?'apply':j.s>=50?'short':'sourced');
