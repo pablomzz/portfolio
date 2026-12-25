@@ -16,7 +16,7 @@ const repo = path.join(__dirname, "..", "..");
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "label", "line", "about", "for", "start", "note"];
 // The two groups of names, in their order.
-const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "Small apps for everyday life", "Apps chicas para la vida cotidiana"]];
+const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "Small apps for everyday life", "Apps para la vida cotidiana"]];
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
