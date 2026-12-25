@@ -1,5 +1,5 @@
 // Who is behind the projects: apps/portfolio/about.json, for the first slide and for the view #about.
-// Each fact is in the owner's own CV. No client and no internal tool of a company is named here. The owner approved each line in "work", and the one number from work.
+// Each fact is in the owner's own CV. No client and no internal tool of a company is named here. The owner approved each line in "work", and each number from work.
 const fs = require("fs");
 const path = require("path");
 const about = require("./about.json");
