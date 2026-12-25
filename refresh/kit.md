@@ -7,8 +7,10 @@ It keeps the Reinvention Kit's news, Library, example postings and event sources
 | `news` | add an item | 5 |
 | `resources` | add a Library item | 3 |
 | `roles` | change the status of a posting, add a posting | all, and 3 new |
-| `checks` | write the result of a check of a Library item | 12 |
+| `checks` | write the result of a check of a Library item | 30 |
 | `sources` | set the day an event source was checked | 6 |
+
+All the writes of one run go to the kit's page in one call, and one call takes 50. When a batch has more, check fewer Library items: `check-batch.js` says so.
 
 It deletes nothing, and it does not touch `cohort` or `backlog`.
 
@@ -18,8 +20,8 @@ It deletes nothing, and it does not touch `cohort` or `backlog`.
 2. Get the collected files. `node refresh/links.js --latest links.json` gives the links. `harvest.json` is in the private repository: `git fetch origin refresh-data`, then `git show origin/refresh-data:harvest.json > harvest.json`. The refresh also works without them.
 3. Print the work list: `node refresh/kit/worklist.js db links.json harvest.json`.
 4. **Postings.** `onBoard: true` means open today. `onBoard: false` means closed. Without a value, open the page. A copy that is older than seven days proves nothing: write `unconfirmed`.
-5. **Library items.** Open each one, and compare it with its `why`. Write `ok: true`, or `ok: false` with a note on what changed. An item with `broken: true` is gone: say so, and name where to look.
-6. **Event sources.** Open each one, and look for events that are still ahead. Set `checked` only for a page that you could read today.
+5. **Library items.** Open each one, and compare it with its `why`. Read slowly: open the items of one site with others in between, and stop that site at its first "too many requests". An item that you could not read gets no check, and it comes back at the top of the next list. Write `ok: true`, or `ok: false` with a note on what changed. An item with `broken: true` is gone: say so, and name where to look.
+6. **Event sources.** Open each one, and look for events that are still ahead. Check that the page is in the place that the source names: two cities can share a name. Set `checked` only for a page that you could read today.
 7. **News.** Search with the web search in its "extended" mode. The standard mode gives old pages. Look for the last 14 days on: teams that adopt AI agents, Atlassian and Rovo, forward deployed roles, AI safety and evaluations, and AI enablement. Open each page before you use it.
 8. **Library.** Look for at most three items for the cards, first for the tracks with few items. Skip a page that mainly sells a product.
 9. **New postings.** Only when a card has fewer than two open ones. Take them first from `openPostings` in the work list: those were on the company's own board when the harvest ran. Open the page for `asks`. A posting found anywhere else is `unconfirmed`.
