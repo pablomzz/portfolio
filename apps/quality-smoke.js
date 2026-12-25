@@ -596,6 +596,7 @@ const STORIES = [
       const { context, page } = await open(browser, origin, at);
       for (const width of [768, 820, 960, 1024, 1060, 1280]) {
         await page.setViewportSize({ width, height: 700 });
+        await page.waitForTimeout(500);   // a script of the page puts the row in its place after a new size
         const seen = await page.evaluate(() => {
           const row = [...document.querySelectorAll(".abar .gnav,.abar .brand,.abar #libA,.abar #srchB")].filter((e) => e.checkVisibility()).map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
           return { names: [...document.querySelectorAll(".abar .gnav a")].map((a) => a.innerText.trim()), over: row.some((r, i) => i && r.left < row[i - 1].right - 1), wide: document.documentElement.scrollWidth - innerWidth };

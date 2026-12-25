@@ -24,14 +24,14 @@ Skills: plain-english@d4bad49
 Prompt: the message of the owner on 24 December, named in the intent
 
 ## Files to change, in order
-1. `apps/quality-smoke.js`, and `cases.json` of the Job Funnel and the Roleplay Academy: the tests, red first.
+1. `apps/quality-smoke.js`, `apps/portfolio/smoke.js`, `apps/job-funnel/cases.json`, `apps/roleplay-academy/cases.json`: the tests, red first.
 2. `apps/job-funnel/site/index.html`, `apps/languages/build.js`, `apps/portfolio/build.js`: the two serious repairs.
 3. `apps/job-funnel/site/cv.js`, `apps/job-funnel/site/coach.js`: the CV and the coach.
 4. `apps/roleplay-academy/site/index.html`: the children.
-5. `apps/survival-kit/source/app.js`, `home.js`, `styles.css`, `apps/projects.json`: the guide.
-6. `apps/kit/page.css`, `apps/portfolio/studio/`, `apps/portfolio/page.html`: the header, high contrast and paper.
-7. `apps/ai-native-sdlc/source/game.html`, `apps/augenloop-toolkit/source/tools/budget-case.html`, and the translations.
-8. `docs/`: the records.
+5. `apps/survival-kit/source/app.js`, `apps/survival-kit/source/home.js`, `apps/survival-kit/source/styles.css`, `apps/projects.json`: the guide.
+6. `apps/kit/page.css`, `apps/portfolio/studio/build.js`, `apps/portfolio/studio/parts.css`, `apps/portfolio/page.html`, `apps/noche-de-los-museos/site/index.html`: the header, high contrast and paper.
+7. `apps/ai-native-sdlc/source/game.html`, `apps/augenloop-toolkit/source/tools/budget-case.html`, and the translations: `apps/languages/texts/ai-native-sdlc.es.json`, `apps/languages/texts/augenloop-toolkit.es.json`, `apps/languages/texts/job-funnel.es.json`, `apps/languages/texts/roleplay-academy.es.json`, `apps/languages/texts/survival-kit.en.json`.
+8. `apps/portfolio/README.md`, `apps/languages/README.md`, `apps/job-funnel/CLAUDE.md`, `apps/roleplay-academy/CLAUDE.md`, `docs/`: the records.
 
 ## Risk and the test that covers it
 - Risk: a role that a person can apply to disappears from the board. Test: the new story compares both languages, and `npm run test:funnel` counts the board.

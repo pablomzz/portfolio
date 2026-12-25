@@ -4021,6 +4021,29 @@
    ],
    "source": "By hand: the first lines of a resume are the name, the headline, and the place with the ways to write. The years of a school are no phone number.",
    "from": "A test with thirty new perspectives, 24 December 2026: a resume in Spanish got \"2010 - 2015\" as its phone, and lost its headline and its city."
+  },
+  {
+   "name": "each word that the board gives to a role by itself is in ELIGS, which a translation leaves alone",
+   "run": "(()=>{const was=PROF;setProf({kind:'own',city:'Córdoba',accept:'hybrid',ba:false});const f=(elig0,mode,...ls)=>eligFor({elig0,mode,ls});const own=[f('Argentina','Hybrid','Buenos Aires'),f('Argentina','On-site','Rosario'),f('Argentina','','Rosario'),f('On-site abroad','On-site','Córdoba, Spain'),norm({id:'x'}).elig];setProf(was);return [own.map((e)=>ELIGS.includes(e)),own.map((elig)=>okElig({elig})),new Set(own).size]})()",
+   "want": [
+    [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    5
+   ],
+   "source": "By hand: hybrid or on-site work in another city is out of reach for a person in Córdoba, and a role with no work mode stays with a question.",
+   "from": "A test with thirty new perspectives, 24 December 2026: the Spanish build translated these words, and the board then showed 525 roles that are out of reach."
   }
  ],
  "known": []
