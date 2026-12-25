@@ -1,13 +1,16 @@
 // Who is behind the projects: apps/portfolio/about.json, for the first slide and for the view #about.
-// Each fact is in the owner's own CV. No client and no internal tool of a company is named, and the owner approved the one number from work there.
+// Each fact is in the owner's own CV. No client and no internal tool of a company is named. The owner approved each line in "work", and the one number from work.
+const fs = require("fs");
+const path = require("path");
 const about = require("./about.json");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const both = (tag, t, more = "") => `<${tag}${more} data-es="${esc(t.es)}">${esc(t.en)}</${tag}>`;
 const nth = (t, i) => ({ en: t.en[i], es: t.es[i] });
 const LINKEDIN = "https://www.linkedin.com/in/pablomzz/";
+const CODE = "https://github.com/pablomzz/portfolio/blob/main/";
 const COLOUR = "#1868db";
-const PAIRS = ["facts", "ways", "path", "more"], LINES = ["first", "proof"];
+const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["first", "checked", "proof"];
 
 // What is wrong with the texts, in words. The build stops on the first list that is not empty.
 function problems(projects, a = about) {
@@ -19,12 +22,13 @@ function problems(projects, a = about) {
     }
   };
   for (const lang of ["en", "es"]) {
-    for (const k of ["label", "line", "short", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["label", "line", "words", "short", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
   for (const k of [...PAIRS, ...LINES]) if (!a[k]?.length) found.push(`the page about Pablo has no "${k}"`);
-  for (const { id } of LINES.flatMap((k) => a[k] || [])) if (!projects.some((p) => p.id === id)) found.push(`the page about Pablo points at ${id}, and that is no project`);
+  for (const { id } of [...(a.first || []), ...(a.proof || [])]) if (id !== "about" && !projects.some((p) => p.id === id)) found.push(`the page about Pablo points at ${id}, and that is no project`);
+  for (const { see } of a.checked || []) if (!fs.existsSync(path.join(__dirname, "..", "..", String(see).split("#")[0]))) found.push(`the page about Pablo points at ${see}, and that file is not here`);
   return found;
 }
 
@@ -39,12 +43,15 @@ function slide() {
    <ul class="facts">
 ${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
    </ul>
+   ${both("p", about.words, ' class="words"')}
    <h3 data-es="Para empezar">Start here</h3>
    <ol class="first">
-${about.first.map((t) => `    <li><a href="#${t.id}-built">${both("span", t)}</a></li>`).join("\n")}
+${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
    </ol>
   </div>`;
 }
+
+const blocks = (list) => list.map((t) => `   <div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div>`).join("\n");
 
 function view(projects) {
   const of = (id) => projects.find((p) => p.id === id);
@@ -53,17 +60,23 @@ function view(projects) {
    <p class="top"><a class="back" href="#projects" data-es="Inicio">Home</a><button type="button" class="tongue" lang="es">Español</button></p>
    <h1 id="about-how" tabindex="-1">${both("span", about.label)}<span class="vh">: </span><b>${esc(about.name)}</b></h1>
    ${both("p", about.line, ' class="say"')}
-   <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a></p>
+   <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>
   <section class="shows"><h2 data-es="En pocas palabras">In short</h2>${both("p", about.short)}</section>
-  <section class="ways"><h2 data-es="Cómo trabajo">How I work</h2><div>
-${about.ways.map((t) => `   <div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div>`).join("\n")}
+  <section class="ways"><h2 data-es="En las empresas">In companies</h2><div>
+${blocks(about.work)}
+  </div></section>
+  <section class="ways four"><h2 data-es="Cómo trabajo, en cuatro pasos">How I work, in four steps</h2><div>
+${blocks(about.steps)}
+  </div></section>
+  <section class="ways checked"><h2 data-es="Números que se pueden revisar, de mis propios proyectos">Numbers that you can check, from my own projects</h2><div>
+${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}${both("p", t)}<a href="${CODE}${t.see}" target="_blank" rel="noopener"><span data-es="Ver el registro">See the record</span><span class="vh">: ${both("span", { en: t.n, es: t.nes || t.n })}</span></a></div>`).join("\n")}
   </div></section>
   <section class="proof"><h2 data-es="Dónde verlo">Where to see it</h2><ul>
 ${about.proof.map((t) => { const p = of(t.id); return `   <li><h3>${both("span", { en: p.label, es: p.es.label })}</h3><div>${both("p", t)}<a href="#${p.id}-built">${both("span", { en: p.name, es: p.es.name })}</a></div></li>`; }).join("\n")}
   </ul></section>
   <section class="path"><h2 data-es="El recorrido">The path</h2><ul>
-${about.path.map((t) => `   <li><b>${t.from}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
+${about.path.map((t) => `   <li><b>${t.from}${both("span", { en: ` to ${t.to.en}`, es: ` a ${t.to.es}` })}</b><div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div></li>`).join("\n")}
   </ul></section>
   <section class="also"><h2 data-es="Y además">Also</h2><dl>
 ${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}

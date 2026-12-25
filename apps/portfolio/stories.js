@@ -15,7 +15,7 @@ const STAGES = [
   { en: ["Design", "The rules and the limits come before the code."], es: ["Diseñar", "Las reglas y los límites van antes que el código."] },
   { en: ["Build", "Claude works from a plan, inside fixed rules."], es: ["Construir", "Claude trabaja desde un plan, dentro de reglas fijas."] },
   { en: ["Test", "The work is checked before a person reviews it."], es: ["Probar", "El trabajo se revisa antes de que lo mire una persona."] },
-  { en: ["Deploy", "A fresh reader looks for mistakes, and a person approves."], es: ["Publicar", "Alguien que no lo hizo busca errores, y una persona aprueba."] },
+  { en: ["Deploy", "A second session of Claude looks for mistakes, and a person approves."], es: ["Publicar", "Otra sesión de Claude busca errores, y una persona aprueba."] },
   { en: ["Maintain", "A problem becomes new work, and leaves a test."], es: ["Mantener", "Un problema se vuelve trabajo nuevo, y deja una prueba."] },
 ];
 const PLAYBOOK = "https://claude.com/blog/the-ai-native-sdlc-playbook";
@@ -78,20 +78,20 @@ function view(p, next) {
    ${both("p", line(p, s), ' class="say"')}
    <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a></p>
   </header>
-  <section class="shows"><h2 data-es="Qué muestra de Pablo">What it shows about Pablo</h2>${both("p", s.shows)}</section>
+  <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>${both("p", s.shows)}</section>
   <div class="why">
    <section><h2 data-es="Para qué existe">Why it exists</h2>${both("p", s.why)}</section>
    <section><h2 data-es="La decisión de fondo">The choice behind it</h2>${both("p", s.choice)}</section>
    <section><h2 data-es="Con qué está hecho">What it is made of</h2><ul>${s.with.map((t) => both("li", t)).join("")}</ul></section>
   </div>
   <section class="stages"><h2 data-es="El SDLC nativo de IA, etapa por etapa">The AI-native SDLC, stage by stage</h2>
-   <p class="hands" data-es="Las seis etapas de construir software con agentes de IA. Pablo decide qué se construye, pone las reglas y aprueba cada publicación. Claude escribe el código y las pruebas.">The six stages of building software with AI agents. Pablo decides what to build, sets the rules and approves each publish. Claude writes the code and the tests.</p>
+   <p class="hands" data-es="Las seis etapas de construir software con agentes de IA. Yo decido qué se construye, pongo las reglas y apruebo cada publicación. Claude escribe la mayor parte del código y las pruebas.">The six stages of building software with AI agents. I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests.</p>
    <ol>
 ${s.stages.map(stage).join("\n")}
    </ol></section>
   <section class="left"><h2 data-es="Lo que sigue">What comes next</h2>${both("p", s.open)}</section>
   <footer><p><span data-es="Las etapas son las de">The stages are those of</span> <a href="${PLAYBOOK}" target="_blank" rel="noopener" data-es="la guía de Anthropic para el SDLC nativo de IA">Anthropic's AI-native SDLC playbook</a>. <span data-es="Este trabajo es independiente: Anthropic no lo hizo, no lo revisó ni lo respalda.">This work is independent: Anthropic did not make, review or endorse it.</span> <a href="${CODE}/blob/main/docs/sdlc/tour.md" target="_blank" rel="noopener" data-es="Un recorrido de cinco minutos por todo el trabajo">A tour of the whole work in five minutes</a></p>
-   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre Pablo">About Pablo</a></p></footer>
+   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre mí">About me</a></p></footer>
  </article>`;
 }
 

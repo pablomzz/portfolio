@@ -5,11 +5,11 @@
 
 ## Spec
 Written here, because the change is the front page and one view of it:
-1. The carousel starts with a slide about Pablo: what Pablo does, the name, one sentence, three facts, a button to the page about Pablo, a button to write, and three places to start.
-2. `#about` opens the page about Pablo: the work with people, with numbers and with the tools, where each of these shows in a project, the path, talks, certificates, languages, and who does what here.
-3. The names are in two groups. "AI at work" has the AugenLoop Toolkit, the Reinvention Kit and the AI-Native SDLC, each with a few words under its name. "Everyday life" has the other seven.
+1. The carousel starts with a slide about Pablo: what Pablo does, the name, one sentence, four facts, a line with tools and methods, a button to the page about Pablo, a button to write, and four places to start.
+2. `#about` opens the page about Pablo. It has the work in companies, the way of working in four steps, and three numbers that anyone can check in this repository. Then it shows where each skill is in a project, the path with its years, certificates, talks, studies, tools, and who does what here. A button prints it or saves it as a PDF.
+3. The names are in two groups. "AI at work" has the AugenLoop Toolkit, the Reinvention Kit and the AI-Native SDLC, and "Small apps for everyday life" has the other seven. Each name has a few words under it.
 4. Each slide has a label: what its project is an example of.
-5. The view "How it was built" starts with what the project shows, and ends with a way to the page about Pablo and to write.
+5. The page and the stories speak as "I". The view "How it was built" starts with what the project shows, and ends with a way to the page about Pablo and to write.
 6. The foot invites a person to talk, and no longer only to report a problem.
 7. Each button says its project to a person who hears the page. The main heading is the name of Pablo.
 8. The count of the slides counts projects: the slide about Pablo has no number.

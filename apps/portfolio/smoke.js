@@ -398,7 +398,7 @@ async function useProjects(browser, origin) {
   const uses = await es.evaluate(() => [...document.querySelectorAll(".slide")].filter((x) => [...x.querySelectorAll(".act *")].some((e) => e.textContent === "Usa Claude")).map((x) => x.id).join());
   check("a slide says before it opens that its project uses Claude", uses === "reinvention-kit,job-funnel,roleplay-academy,coreuta", uses);
   const who = await es.evaluate(() => [document.querySelector(".here").textContent, [...document.querySelectorAll("footer a")].map((a) => a.href).join(" ")].join(" "));
-  check("the front page says what Pablo works on, and links the code", /productividad/.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
+  check("the front page says what Pablo works on, and links the code", /adopción de IA/i.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
   check("Spanish: the front page", (await words()) === "es-AR|Pablo Mazzeo|Guía de Preparación|0", await words());
   await choose(es, "roleplay-academy");
   check("Spanish: the names for a reader", (await es.evaluate(() => [document.querySelector("#next").ariaLabel, document.querySelector("#slides").ariaRoleDescription, document.querySelector("#bar").ariaLabel].join("|"))) === "Proyecto siguiente|carrusel|Proyectos");
@@ -551,8 +551,8 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
       };
     });
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
-    check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Pablo decide qué" : "Pablo decides what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
-    check(at + p.name + " says what it shows about Pablo, and has no date", seen.text.includes(es ? "Qué muestra de Pablo" : "What it shows about Pablo") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
+    check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Yo decido qué" : "I decide what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    check(at + p.name + " says what it shows about the work of Pablo, and has no date", seen.text.includes(es ? "Qué muestra de mi trabajo" : "What it shows about my work") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
     check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
     if (shots) await page.screenshot({ path: path.join(shots, `built-${p.id}-${width}-${colorScheme}.png`), fullPage: true });
     await page.click(`#stories [data-of="${p.id}"] .back`);
@@ -597,7 +597,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     };
   });
   check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.label), t(about.line), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
-  check(at + "three places to start, and the names in two groups", seen.first.join() === about.first.map((f) => `#${f.id}-built`).join() && seen.groups === (es ? "IA en el trabajo 3,Vida cotidiana 7" : "AI at work 3,Everyday life 7"), seen.groups);
+  check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Apps chicas para la vida cotidiana 7" : "AI at work 3,Small apps for everyday life 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
   await page.click("#about .act a");
@@ -607,7 +607,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
     return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
   });
-  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.short), t(about.limits), ...about.path.map((p) => p.from)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.short), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
   check(at + "axe finds nothing", !read.axe.length, read.axe);
   if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
   await page.click(`#stories [data-of="about"] .proof a`);

@@ -1,11 +1,11 @@
-# Pablo Mazzeo: AI enablement and developer productivity
+# Pablo Mazzeo: AI transformation and enablement
 
-I help teams use AI well, and check if it really helps. I am an agile coach with more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. I live in Córdoba, Argentina, and work in Spanish and English.
+I help teams use AI well, and check if it really helps. I am an agile coach at Accenture, and I have more than 20 years in software: developer, QA and process engineer, Scrum Master, and manager of more than 20 engineers. More than 1,000 people came to my workshops on agentic AI. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
 
-This repository has ten projects that I build with AI agents, and the way they are built.
+This repository has ten projects that I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
 
 - **[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all ten on one page, in English and in Spanish.
-- **[About me](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#about)**: how I work, my path, talks and certificates.
+- **[About me](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#about)**: what I do in companies, how I work, my path, talks and certificates.
 - **[Write to me on LinkedIn](https://www.linkedin.com/in/pablomzz/)**
 
 ## AI at work
@@ -30,11 +30,11 @@ Each change goes from an idea to a live page through the same steps, and each st
 
 The way of working follows two public articles: ["The path to an AI-native SDLC"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) and "The AI-native SDLC playbook" (Claude blog, 21 August 2026). This is independent work. Anthropic did not make, review or endorse it. The articles expect a team. Here one owner holds each gate: the owner accepts each intent and spec, and approves each pull request, release and publish.
 
-## Everyday life
+## Small apps for everyday life
 
 | | |
 |---|---|
-| <img src="apps/portfolio/pictures/survival-kit.en.jpg" width="260" alt="Survival guide, its first screen"> | **Survival guide** · Responsible use of AI<br>A community guide for emergencies in Córdoba, Argentina. Each chapter lists its sources, and no person with first aid training has read it yet.<br>[Open, in Spanish](https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk) · [Code](apps/survival-kit/README.md) |
+| <img src="apps/portfolio/pictures/survival-kit.en.jpg" width="260" alt="Survival Kit, its first screen"> | **Survival Kit** · Responsible use of AI<br>A community guide for emergencies in Córdoba, Argentina. Each chapter lists its sources, and no person with first aid training has read it yet.<br>[Open, in Spanish](https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk) · [Code](apps/survival-kit/README.md) |
 | <img src="apps/portfolio/pictures/job-funnel.en.jpg" width="260" alt="Job Funnel, its first screen"> | **Job Funnel** · Private data stays private<br>A board that follows each job application, with a coach for the CV and the interviews. The jobs in this code are made up.<br>[Open](https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm) · [Code](apps/job-funnel/README.md) |
 | <img src="apps/portfolio/pictures/roleplay-academy.en.jpg" width="260" alt="Roleplay Academy, its first screen"> | **Roleplay Academy** · Practise with AI as a coach<br>Learn to play and to run tabletop roleplaying games, with 17 of them.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#roleplay-academy) · [Code](apps/roleplay-academy/README.md) |
 | <img src="apps/portfolio/pictures/noche-de-los-museos.en.jpg" width="260" alt="Noche de los Museos, its first screen"> | **Noche de los Museos** · A useful tool for a city<br>Walks between 97 places of the museum night in Córdoba. The night was 13 November 2026.<br>[Open, in Spanish](https://claude.ai/artifact/BiNdEGuEgUV9A6jJALNcNY) · [Code](apps/noche-de-los-museos/README.md) |

@@ -15,8 +15,8 @@ const about = require("./about.js");
 const repo = path.join(__dirname, "..", "..");
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "label", "line", "about", "for", "start", "note"];
-// The two groups of names, in their order. In "work" each name has a few words under it.
-const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "Everyday life", "Vida cotidiana"]];
+// The two groups of names, in their order.
+const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "Small apps for everyday life", "Apps chicas para la vida cotidiana"]];
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -57,10 +57,10 @@ const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.exi
 const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 
 const mark = (p) => `--own:${p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
-const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i>${p.group === "work" ? `<span><span ${es(p, "name")}>${esc(p.name)}</span><small ${es(p, "label")}>${esc(p.label)}</small></span>` : `<span ${es(p, "name")}>${esc(p.name)}</span>`}</button></li>`;
+const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span><span ${es(p, "name")}>${esc(p.name)}</span><small ${es(p, "label")}>${esc(p.label)}</small></span></button></li>`;
 const me = `--own:${about.COLOUR};--d:${drawings.url("people").replace(/'/g, "%27")}`;
 const names = (projects) => ` <ul>
-  <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre Pablo">About Pablo</span></button></li>
+  <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre mí">About me</span></button></li>
  </ul>
 ` + GROUPS.map(([g, en, spanish]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
  <ul aria-labelledby="group-${g}">
