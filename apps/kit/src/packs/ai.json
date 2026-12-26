@@ -395,11 +395,11 @@
       "cr": "BLD-27",
       "t": "Ship build one",
       "connect": "Think of a diff that got a harsh review in front of the person who wrote it, or picture one. Remember what the useful feedback in that room really sounded like. Do this before anyone reviews your own work.",
-      "checkpoint": "Checkpoint 1, 40 minutes. Answer ten Recall questions from memory, with no notes. Then do the performance task and record it: fix a failing test and explain the diff. Score the recording yourself on the skills profile, or ask a friend to watch it. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope.",
+      "checkpoint": "Checkpoint 1, 40 minutes. First 7 minutes: Answer ten Recall questions from memory, with no notes. Next 18 minutes: Fix a failing test. Stop after ten minutes, and record yourself explaining the diff, or what blocks you, for five minutes. Next 5 minutes: Score the recording yourself on the skills profile, or ask a friend to watch it. Last 10 minutes: Run the ADKAR scan again, update your skill levels, and decide whether to cut scope or add scope.",
       "target": [
         "Flow Snapshot is live at a private share link, or at a public URL using sample data only. Both first users have run it and told me what broke."
       ],
-      "build": "In this week, the checkpoint is the build. Ship what is ready from week 3. Before the merge, predict the diff from plan.md, then read all of it. The failing test in the checkpoint is your work with no agent: fix or explain it by hand.",
+      "build": "In this week, the checkpoint is the build. The failing test in it is your work with no agent: fix it, or explain it by hand. In the time left, ship what is ready from week 3. Before the merge, predict the diff from plan.md, then read all of it.",
       "field": "Second conversation, if possible with someone who runs enablement. Bring the rubric as a contribution, not a request. If no one is free, move it to next week.",
       "learn": [
         [
@@ -437,7 +437,7 @@
         "In a diff I can read YAML, a CI workflow and a test file.",
         "The decision on my headline is made from the experiment log: change it now, or not yet."
       ],
-      "checkpointSolo": "Checkpoint 1, 40 minutes. Answer ten Recall questions from memory, with no notes. Then do the performance task and record it: fix a failing test and explain the diff. Score the recording yourself on the skills profile against a written list, and mark it as not reviewed. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope."
+      "checkpointSolo": "Checkpoint 1, 40 minutes. First 7 minutes: Answer ten Recall questions from memory, with no notes. Next 18 minutes: Fix a failing test. Stop after ten minutes, and record yourself explaining the diff, or what blocks you, for five minutes. Next 5 minutes: Score the recording yourself on the skills profile against a written list, and mark it as not reviewed. Last 10 minutes: Run the ADKAR scan again, update your skill levels, and decide whether to cut scope or add scope."
     },
     {
       "n": 5,
@@ -559,11 +559,11 @@
       "cr": "EVL-03",
       "t": "Find out where it fails",
       "connect": "Think of a retro on a failure that you ran or took part in. Remember the difference between the retro that named the real failure mode and the one that stayed comfortable.",
-      "checkpoint": "Checkpoint 2, 40 minutes. Answer ten questions from memory, with no notes. Then record yourself doing live error analysis on ten outputs you have not seen. Then update your skill levels, and decide whether to cut scope or add scope.",
+      "checkpoint": "Checkpoint 2, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 18 minutes: Record yourself doing live error analysis on ten outputs you have not seen, and name the top three failure modes. Next 8 minutes: Change one instruction, and run the same ten again. Write down the pass rate before and after. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels.",
       "target": [
         "I named the top three failure modes. One fix is shipped, with the pass rate before and after it."
       ],
-      "build": "In this week, the checkpoint is the build. Its error analysis on ten outputs names your failure categories. In the time left, ship one fix and measure again. One good fix is a reviewer subagent for the week 6 skill: it asks whether each target condition is measurable.",
+      "build": "In this week, the checkpoint is the build. Its error analysis on ten outputs names your failure categories, and its one fix is measured again. If there is time, add a reviewer subagent to the week 6 skill: it asks whether each target condition is measurable.",
       "field": "No conversation this week. Recorded conference talks can take its place (SIG-12 has some). If you have time, watch one about evals.",
       "learn": [
         [
@@ -719,11 +719,11 @@
       "cr": "MKT-15",
       "t": "Result, position, next step",
       "connect": "Before you defend the portfolio, read the challenge sentence at the top of Path again. Read it as it is, without editing it. Remember what you meant by it in week 1. Notice what you would say differently now.",
-      "checkpoint": "Checkpoint 3, 40 minutes. Answer ten questions from memory, with no notes. Then run the 20-minute session again, improved since week 7. Defend the portfolio to an engineering leader, or record the defence and send it to one. Last, update your skill levels one final time and do a last ADKAR scan.",
+      "checkpoint": "Checkpoint 3, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: With a small group, run the 20-minute session again, improved since week 7. Next 5 minutes: Record a three-minute defence of the portfolio, and send it to an engineering leader. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time.",
       "target": [
         "My portfolio page is live, in my audience's language: a positioning sentence, three cases, a catalog sample, talks, and one quote from someone who used my work."
       ],
-      "build": "In this week, the checkpoint is the build. In the time left, make one change to the portfolio page from week 11: add three one-sentence descriptions of work you could do, each with what would show it works. No certification wall.",
+      "build": "In this week, the checkpoint is the build. In the time left, make the portfolio page from week 11 live. One-sentence descriptions of work you could do, each with what would show it works, are optional. No certification wall.",
       "field": "No conversation this week. Send the portfolio page to the first of the three people on your list.",
       "learn": [
         [
@@ -754,7 +754,7 @@
         "Reinforcement is in place: a regular engineer reviewer, a monthly demo slot I run, the next challenge drafted, and 30, 60 and 90-day check-ins.",
         "A talk is proposed to an Atlassian Community Events chapter or to another event."
       ],
-      "checkpointSolo": "Checkpoint 3, 40 minutes. Answer ten questions from memory, with no notes. Then run the 20-minute session again, improved since week 7. Record the defence of the portfolio, and write a one-page memo for an engineering leader, marked as not reviewed. Last, update your skill levels one final time and do a last ADKAR scan."
+      "checkpointSolo": "Checkpoint 3, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: Record yourself while you run the 20-minute session again, improved since week 7. Next 5 minutes: Record a three-minute defence of the portfolio, and mark it as not reviewed. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time."
     },
     {
       "n": 13,
@@ -878,11 +878,11 @@
       "c": 0,
       "cr": "ATL-34",
       "connect": "Think of a time someone said custom code was not needed, and was right. Remember how they knew. The same judgment decides when a Forge app is worth it.",
-      "checkpoint": "Checkpoint 4, 40 minutes. Answer ten questions on the platform from memory, with no notes. Then record yourself extending a Rovo agent you did not build, such as a published sample. Read its instructions, predict three failures, run them and fix one. Then update your skill levels and run the ADKAR scan again. Last, decide about the specialist exams: take them, book them or drop them.",
+      "checkpoint": "Checkpoint 4, 40 minutes. First 7 minutes: Answer ten questions on the platform from memory, with no notes. Next 22 minutes: Record yourself extending a Rovo agent you did not build, such as a published sample. Read its instructions, predict three failures, run them and fix one. Next 3 minutes: Decide about the specialist exams: take them, book them or drop them. Last 8 minutes: Run the ADKAR scan again, and update your skill levels.",
       "target": [
         "One Rovo agent with one action is deployed as a Forge app on my sandbox. I built it with a coding agent, and I can explain every line of the manifest."
       ],
-      "build": "In this week, the checkpoint is the build. In the time left, package a small agent as a Forge app: a rovo:agent with a single GET action. Your coding agent writes it, and you read every line. Running Rovo Dev on one work item is optional.",
+      "build": "In this week, the checkpoint is the build. The Forge app does not fit beside it, so give it a session of its own. Package a small agent as a Forge app: a rovo:agent with a single GET action. Your coding agent writes it, and you read every line. Running Rovo Dev on one work item is optional.",
       "field": "Fourth conversation. Ask an engineer to review the Forge manifest and the action code. If none is free, check them yourself against the Forge rules and mark it as not reviewed. Write down the objections.",
       "learn": [
         [
@@ -1004,11 +1004,11 @@
       "c": 0,
       "cr": "EVL-17",
       "connect": "In Part 1 you ran error analysis on your own agent. Remember how it felt to read failures you caused. This week, the failures affect people you know.",
-      "checkpoint": "Checkpoint 5, 40 minutes. Record yourself running error analysis on twenty of the agent's outputs. Send the recording to one engineer you trust, or score it yourself. Then update your skill levels, and decide whether the agent stays, changes or stops.",
+      "checkpoint": "Checkpoint 5, 40 minutes. First 20 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 8 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Send the recording to one engineer you trust, or score it yourself. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels.",
       "target": [
-        "Twenty of the agent's outputs are reviewed, and the top three failure modes are named. One fix is released, with the pass rate before and after."
+        "Ten of the agent's outputs are reviewed, and the top three failure modes are named. One fix is released, with the pass rate before and after."
       ],
-      "build": "In this week, the checkpoint is the build: its error analysis is the work. In the time left, run Rovo Studio Evaluations on the same cases, inside your free credit allowance. Compare its results with your own labels.",
+      "build": "In this week, the checkpoint is the build: its error analysis is the work. If there is time, run Rovo Studio Evaluations on the same cases, inside your free credit allowance. Compare its results with your own labels.",
       "field": "Eighth conversation. Show the agent to someone who would not use it, and ask why not. Write down their words.",
       "learn": [
         [
@@ -1027,7 +1027,7 @@
         "I decided, in writing, whether the agent stays, changes or stops.",
         "Checkpoint 5 is done and my skill levels are updated."
       ],
-      "checkpointSolo": "Checkpoint 5, 40 minutes. Record yourself running error analysis on twenty of the agent's outputs. Score the recording yourself against a written list, and mark it as not reviewed. Then update your skill levels, and decide whether the agent stays, changes or stops."
+      "checkpointSolo": "Checkpoint 5, 40 minutes. First 20 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 8 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Score the recording yourself against a written list, and mark it as not reviewed. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels."
     },
     {
       "n": 21,
@@ -1130,11 +1130,11 @@
       "c": 0,
       "cr": "ATL-25",
       "connect": "Before you defend the Part 2 challenge, read it again at the top of Path. Remember what the word specialist meant to you in the first week of this part. Notice what you would say now.",
-      "checkpoint": "Checkpoint 6, 40 minutes. Answer ten questions from memory, with no notes. Then defend the specialist case to an Atlassian practitioner, or record it and send it to one. The case covers the sandbox work, the pattern library and the governance note. Last, update your skill levels one final time for Part 2 and do a last ADKAR scan.",
+      "checkpoint": "Checkpoint 6, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 18 minutes: Write the specialist case on one page: the sandbox work, the pattern library, the governance note, and who used what. Next 7 minutes: Defend the case to an Atlassian practitioner, or record five minutes and send them. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time for Part 2.",
       "target": [
         "The specialist case is written. It has the sandbox story, the pattern library, the governance note, and who used what."
       ],
-      "build": "In this week, the checkpoint is the build. In the time left, add the case to the portfolio page. Scoring yourself again against a current role description is optional.",
+      "build": "In this week, the checkpoint is the build: it writes the specialist case and defends it. If there is time, add the case to the portfolio page. Scoring yourself again against a current role description is optional.",
       "field": "Another conversation. Show the case to the first person on your list who works with Atlassian clients.",
       "learn": [
         [
@@ -1152,7 +1152,7 @@
         "Part 3 is decided and written down with the reason. The decision is a start date, a pause first, or not yet.",
         "Close-out is done: the sandbox is archived, a one-page handover is written for my future self, and the working agreement is closed."
       ],
-      "checkpointSolo": "Checkpoint 6, 40 minutes. Answer ten questions from memory, with no notes. Then record the specialist case and write it up as a one-page memo, marked as not reviewed. The case covers the sandbox work, the pattern library and the governance note. Last, update your skill levels one final time for Part 2 and do a last ADKAR scan."
+      "checkpointSolo": "Checkpoint 6, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 18 minutes: Write the specialist case on one page: the sandbox work, the pattern library, the governance note, and who used what. Next 7 minutes: Defend the case in a five-minute recording, and mark it as not reviewed. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time for Part 2."
     },
     {
       "n": 25,
@@ -1248,11 +1248,11 @@
       "c": 0,
       "cr": "EVL-30",
       "connect": "In Part 2 you wrote a governance note for one agent in your sandbox. Remember which clause mattered most. It will matter more when strangers use your work.",
-      "checkpoint": "Checkpoint 7, 40 minutes. Answer ten questions on strategy, measurement and governance from memory, with no notes. Then defend the strategy and the draft policy to an engineer and a security person, live or recorded. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope.",
+      "checkpoint": "Checkpoint 7, 40 minutes. First 7 minutes: Answer ten questions on strategy, measurement and governance from memory, with no notes. Next 16 minutes: Write the draft policy on one page, from the Part 1 review policy and the Part 2 governance note. Next 7 minutes: Defend the strategy and the draft policy to an engineer and a security person, live or recorded. Last 10 minutes: Run the ADKAR scan again, update your skill levels, and decide whether to cut scope or add scope.",
       "target": [
         "A draft AI usage policy template covers data, tools, agents, review tiers and what happens when something goes wrong. A security person and one engineer have challenged it."
       ],
-      "build": "In this week, the checkpoint is the build. In the time left, write the policy, starting from the Part 1 review policy and the Part 2 governance note. Link each clause to one function of the NIST framework: govern, map, measure or manage.",
+      "build": "In this week, the checkpoint is the build: it writes the draft policy and defends it. If there is time, link each clause to one function of the NIST framework: govern, map, measure or manage.",
       "field": "Fourth conversation, with a security leader. Ask which clause they would enforce first and which they would never enforce.",
       "learn": [
         [
@@ -1275,7 +1275,7 @@
         "Checkpoint 7 is done and my skill levels are updated.",
         "A third project is in the sample, or I have written down why two are enough for this part."
       ],
-      "checkpointSolo": "Checkpoint 7, 40 minutes. Answer ten questions on strategy, measurement and governance from memory, with no notes. Then record the defence of the strategy and the draft policy, and write a one-page memo marked as not reviewed. Then update your skill levels, run the ADKAR scan again, and decide whether to cut scope or add scope."
+      "checkpointSolo": "Checkpoint 7, 40 minutes. First 7 minutes: Answer ten questions on strategy, measurement and governance from memory, with no notes. Next 16 minutes: Write the draft policy on one page, from the Part 1 review policy and the Part 2 governance note. Next 7 minutes: Defend the strategy and the draft policy in a five-minute recording, and mark it as not reviewed. Last 10 minutes: Run the ADKAR scan again, update your skill levels, and decide whether to cut scope or add scope."
     },
     {
       "n": 29,
@@ -1380,11 +1380,11 @@
       "c": 0,
       "cr": "PLR-02",
       "connect": "Think of someone you helped who later helped others. Remember what had to stop being done for them before they could do it alone.",
-      "checkpoint": "Checkpoint 8, 40 minutes. Answer ten questions from memory, with no notes. Then watch a volunteer run your session while you stay silent. Afterwards, give them feedback using the SBI model. Then update your skill levels, and decide whether to cut scope or add scope.",
+      "checkpoint": "Checkpoint 8, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: Watch a volunteer run 20 minutes of your session, while you stay silent. Next 6 minutes: Give the volunteer feedback, using the SBI model. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels.",
       "target": [
         "Two champions ran a session from the program without me in the room. The attendees' conclusions match the goal of the session."
       ],
-      "build": "In this week, the checkpoint is the build. In the time left, write the facilitator guide: timings, the four Cs, one Liberating Structure per block, and what to do when the demo fails.",
+      "build": "In this week, the checkpoint is the build. In the time left, start the facilitator guide: the timings, and what to do when the demo fails. The four Cs, and one Liberating Structure per block, can wait.",
       "field": "Eighth conversation. Ask someone who attended a session you ran what they did differently the next week. If no one attended, write what you would ask them and mark it as not reviewed.",
       "learn": [
         [
@@ -1402,7 +1402,7 @@
         "A volunteer has run the session without me. I review it instead of running it.",
         "Checkpoint 8 is done and my skill levels are updated."
       ],
-      "checkpointSolo": "Checkpoint 8, 40 minutes. Answer ten questions from memory, with no notes. Then record yourself running your session with no one watching, and score it against the SBI model in writing. Then update your skill levels, and decide whether to cut scope or add scope."
+      "checkpointSolo": "Checkpoint 8, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: Record yourself running 20 minutes of your session, with no one watching. Next 6 minutes: Score the recording against the SBI model, in writing. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels."
     },
     {
       "n": 33,
@@ -1496,7 +1496,7 @@
       "c": 0,
       "cr": "MKT-05",
       "connect": "Before you defend anything, read the Part 1 and Part 3 challenges again, side by side. Remember who you thought you were becoming in week 1. Then notice who you actually became.",
-      "checkpoint": "Checkpoint 9, 40 minutes. Answer ten questions from memory, with no notes, across all three parts. Then defend the roadmap and the case to a panel: an engineer, a security person and someone from finance. Live or recorded both count. Last, update your skill levels one final time and do a last ADKAR scan.",
+      "checkpoint": "Checkpoint 9, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes, across all three parts. Next 17 minutes: Defend the roadmap and the case to a panel: an engineer, a security person and someone from finance. Live or recorded both count. Next 8 minutes: Write down what each of them would do next. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time.",
       "target": [
         "The case and the roadmap are defended to a panel of three. I wrote down what each panel member would do next."
       ],
@@ -1521,7 +1521,7 @@
         "The new work I am ready to lead is written down. It has one sentence, the experiments behind it, and three people I will show it to.",
         "Every piece of work from this part is closed out: an owner or an archive note for each, and nothing left running in my name without a reason."
       ],
-      "checkpointSolo": "Checkpoint 9, 40 minutes. Answer ten questions from memory, with no notes, across all three parts. Then record the defence of the roadmap and the case. Write a one-page memo for a panel of an engineer, a security person and someone from finance, marked as not reviewed. Last, update your skill levels one final time and do a last ADKAR scan."
+      "checkpointSolo": "Checkpoint 9, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes, across all three parts. Next 17 minutes: Record the defence of the roadmap and the case, in ten minutes or less. Next 8 minutes: Write what an engineer, a security person and someone from finance would each do next, and mark it as not reviewed. Last 8 minutes: Do a last ADKAR scan, and update your skill levels one final time."
     }
   ],
   "cards": [
