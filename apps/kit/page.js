@@ -3,7 +3,7 @@
 /* The eight steps: short name, title, what to do, and the views that help. The reader picks the step they are on, and
    this browser keeps it (rs2.step). Nothing counts or scores it. */
 const JOURNEY=[
-  ["Choose","Choose a direction","Read what real roles ask for, and pick the direction that is closest to what you like doing. Then open a plan.",[["careers","Example roles"]]],
+  ["Choose","Choose a direction","Read what real roles ask for, and pick the direction that is closest to what you like doing. Then open a plan below.",[["careers","Example roles"]]],
   ["Gaps","Know your gaps","Set your level in each skill, and see where your plan starts.",[["skills","Skills"]]],
   ["Test","Test it small","Try the work inside your current job before you commit to it.",[["proof","Experiments"]]],
   ["Learn","Build the skill","Practise about one hour a week. Do more than you read.",[["path","Path"],["library","Learn"]]],
@@ -15,26 +15,7 @@ const JOURNEY=[
 const jnStep=()=>{const v=LS.get("rs2.step"),n=+v;if(v&&n>=0&&n<JOURNEY.length)return Math.floor(n);return LS.get("rs2.goal")&&cardWeeksFor(GOAL).some(w=>w.dn||w.hrs>0)?3:0;};
 function stepHTML(){const n=jnStep(),[,name,line,links]=JOURNEY[n];
   return String(html`<h4>${$f($t("Step {n}. {name}"),{n:n+1,name:$t(name)})}</h4><p>${$t(line)}</p><p class="jn-a">${links.map(([id,label],i)=>id==="roles"?html`<a class="btn sm" href="${FUNNEL_URL}#${CARD_SLUG[GOAL]}" target="_blank" rel="noopener noreferrer">${$t(label)}<span class="sr"> ${$t("(opens in a new tab)")}</span></a>`:html`<button class="btn sm${i?" ghost":""}" type="button" data-one-go="${id}">${$t(label)}</button>`)}</p>`);}
-function journeyHTML(){const n=jnStep();return String(html`<section class="jn" aria-labelledby="jn-h"><h3 id="jn-h">${$t("Where are you now?")}</h3><div class="jn-r" role="group" aria-labelledby="jn-h">${JOURNEY.map(([short,name],i)=>html`<button type="button" data-jn="${i}" aria-pressed="${i===n}" aria-label="${$f($t("{n} {short}. {name}"),{n:i+1,short:$t(short),name:$t(name)})}"><b>${i+1}</b> <span>${$t(short)}</span></button>`)}</div><div class="jn-b" id="jn-b" aria-live="polite">${trusted(stepHTML())}</div></section>`);}
-const plansTitle=()=>String(html`<h3 class="jn-p">${$t("Two plans for AI transformation and enablement")}</h3>`);
-/* A person with no plan and nothing begun. The page then starts with the plans, and leaves out the weeks of a plan that nobody chose. */
-/* The page itself fills in these parts of the main store: the date moves with the day, and the profile and the plan of the week start as samples. */
-const bare=d=>{const{startDate,play,profile,kata,persona,...rest}=d;return rest;};
-/* A first visit has the store as the page first makes it, and a later one the store as it was read back. Both take the same shape here, and an empty part says nothing. */
-const lean=v=>v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,lean(v[k])]).filter(([,x])=>x&&(typeof x!=="object"||Object.keys(x).length))):v;
-const same=(a,b)=>JSON.stringify(lean(a))===JSON.stringify(lean(b));
-const untouched=k=>{const now=S[k].norm(S[k].data),none=S[k].norm(null);return k==="main"?same(bare(now),bare(none))&&profileBlank():same(now,none);};
-function fresh(){return!LS.get("rs2.goal")&&!LS.get("rs2.wl1")&&Object.keys(S).every(untouched)&&!OV_SESSION.some(g=>cardWeeksFor(g).some(w=>w.dn||w.hrs>0));}
-/* The mark changes with each redraw of the top, with each save, and after the start, because a link can open a plan there. */
-const markNew=()=>document.documentElement.classList.toggle("kit-new",fresh());
-beforeTop.add(markNew);setTimeout(markNew,0);
-/* What the first twelve weeks of each plan aim for. Each line says less than its source: the challenge of Part 1 in the pack, and "What this kit is for" for the plan ai. */
-const FIRST12={
-  ai:"Three things that you built and other people use, and three engineers who reviewed your work.",
-  aen:"Ten uses of AI scored, and the first workflow of your own to redesign.",
-  atl:"One agent that someone else uses every week, and numbers that show what changed.",
-  fdpm:"The basics of an AI workflow that you can run and explain, and one deployment case with a named reviewer.",
-  safety:"One evaluation that you ran yourself, and a test set with expected answers."};
+function journeyHTML(){const n=jnStep();return String(html`<section class="jn" aria-labelledby="jn-h"><h3 id="jn-h">${$t("Where are you now?")}</h3><div class="jn-r" role="group" aria-labelledby="jn-h">${JOURNEY.map(([short,name],i)=>html`<button type="button" data-jn="${i}" aria-pressed="${i===n}" aria-label="${$f($t("{n} {short}. {name}"),{n:i+1,short:$t(short),name:$t(name)})}"><b>${i+1}</b> <span>${$t(short)}</span></button>`)}</div><div class="jn-b" id="jn-b" aria-live="polite">${trusted(stepHTML())}</div></section><h3 class="jn-p">${$t("Two plans for AI transformation and enablement")}</h3>`);}
 /* The kit's focus is the work of AI transformation and enablement. Its two plans come first, and the other three are one click away. */
 const MAIN_PLANS=["aen","ai"];
 function manyPlans(){return OV_SESSION.filter(g=>cardWeeksFor(g).some(w=>w.dn||w.hrs>0)).length>1;}
@@ -78,7 +59,7 @@ const F90=[
 const normF90=raw=>{const s=po(raw),done={};F90.forEach(([,L],b)=>L.forEach((x,i)=>{if(po(s.done)[b+"-"+i]===true)done[b+"-"+i]=true;}));return{start:/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:"",done,note:str(s.note,8000)};};
 S.first90=makeStore("first90",()=>({start:"",done:{},note:""}),normF90,true);BACKUP_STORES.push("first90");
 /* A save to the account waits a moment. The mark keeps the change if the page closes before that: the next visit sends it. */
-Object.keys(S).forEach(k=>{const s=S[k],save=s.save;s.save=function(){if(s.ref)LS.set("rs2."+s.name+".dirty","1");save();markNew();};});
+Object.keys(S).forEach(k=>{const s=S[k],save=s.save;s.save=function(){if(s.ref)LS.set("rs2."+s.name+".dirty","1");save();};});
 function renderFirst90(){
   const d=S.first90.data,all=F90.reduce((n,b)=>n+b[1].length,0),n=Object.keys(d.done).length;
   const day=d.start?Math.round((parseD(isoToday())-parseD(d.start))/864e5)+1:0;

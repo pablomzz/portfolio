@@ -4,12 +4,16 @@
 `docs/intent/261225-why-each-project.md`
 
 ## Spec
-Written here, because the change is one text on each slide and the order of the list:
+Written here, because the change is one view, the front page:
 1. Each project has `idea` in `apps/projects.json`, in English and in Spanish: one or two sentences, taken from its story. The slide shows it under the line, also on a phone.
 2. The build stops when an idea is missing, or has more than 30 words.
 3. The first slide says, above "Start here", that every project can be opened and that each one shows how it was built.
 4. Noche de los Museos is the last project, here and in the README.
 5. A printed page has the ideas too.
+6. Below 900 pixels, the row of slides is as high as the slide that shows. The picture of a project keeps the part that `phone` names, at its own size.
+7. After a swipe from far down the first slide, the page goes up to the new slide. A person who walks along the names stays there.
+8. Below 900 pixels, "Start here" has one more line, "All the projects". It goes to the names.
+9. The line of the Reinvention Kit names its readers, and its first step is the choice of a plan. Nothing inside the kit changes.
 
 - Content: plain English. Spanish has "vos" and names no gender.
 - UX: WCAG 2.2, levels A and AA, and `apps/portfolio/STUDIO.md`.
@@ -25,6 +29,7 @@ Prompt: the two messages of the owner on 25 December, named in the intent
 
 ## Risk and the test that covers it
 - Risk: one more text pushes the picture off a small screen. Test: the pictures in `apps/portfolio/smoke.js`, at each width, and the new test of the ideas.
+- Risk: the row changes its height in the middle of a swipe, and the slide jumps. Test: the swipes, turns and sizes in `apps/portfolio/smoke.js`, which stay as they are.
 - Risk: an idea says more than its story. A reader with a fresh context compares each one.
 - Removed callers: none
 
