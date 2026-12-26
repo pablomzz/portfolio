@@ -16,7 +16,7 @@ Skills: none
 Prompt: none
 
 ## Files to change, in order
-1. `refresh/jobs/fields-check.js`, `package.json`, `tools/check-all.js`: the test, and its place in `npm run check`.
+1. `refresh/jobs/fields-check.js`, `package.json`, `tools/check-all.js`, `docs/building.md`: the test, and its place in `npm run check`.
 
 ## Risk and the test that covers it
 - Risk: the test passes when a place is wrong. Test: change two places in each of the five files, one file after the other. The test must be red each time.

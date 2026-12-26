@@ -55,6 +55,7 @@
     "lint:src": "node tools/lint-src.js --max-warnings 0",
     "check:dates": "node tools/check-dates.js",
     "check:funnel": "node apps/job-funnel/check.js --self-test && node apps/job-funnel/check.js && node apps/job-funnel/owner-check.js",
+    "check:job-files": "node refresh/jobs/fields-check.js",
     "test:funnel": "node apps/job-funnel/smoke.js",
     "check:projects": "node tools/check-projects.js --self-test && node tools/check-projects.js",
     "check:pages": "node apps/check-pages.js --self-test && node apps/check-pages.js",
