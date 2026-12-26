@@ -96,6 +96,8 @@ const read = () => {
     filled: pic.left <= box.left + 1 && pic.top <= box.top + 1 && pic.right >= box.right - 1 && pic.bottom >= box.bottom - 1,
     top: view.top >= 0, whole: frame.left >= view.left && frame.right <= view.right + 1, edge: Math.round(Math.min(view.right, beside.right) - Math.max(view.left, beside.left)),
     cut: [...slide.querySelectorAll("h2,.say,.act a,.act button"), ...names.map((b) => b.lastElementChild), document.querySelector("h1")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent),
+    // 1 is the size that "phone" in projects.json asks for. More is a picture that a high slide has enlarged. Then its title is cut.
+    zoom: innerWidth < 900 && img.naturalWidth ? +(Math.max(pic.width / img.naturalWidth, pic.height / img.naturalHeight) / (pic.width / img.naturalWidth)).toFixed(2) : 1, empty: innerWidth < 900 ? Math.round(view.bottom - frame.bottom) : 0,
     away: innerWidth < 900 ? [] : names.filter((b) => b.getBoundingClientRect().bottom > innerHeight).map((b) => b.textContent),
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     low: [...document.querySelectorAll("button,.act a,#bar a,#bar select")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length,
@@ -133,6 +135,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     const got = await page.evaluate(read);
     check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
     check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all ten names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
     const f = await frameOf(page, p.id);
@@ -186,6 +189,22 @@ async function moves(browser, url, projects) {
   await goes("a swipe from the slide about Pablo", ids[0], () => swipe(-230));
   await swipe(230);
   check("a swipe back to the slide about Pablo", await first(), await page.evaluate(() => [...document.querySelectorAll(".slide:not([inert])")].map((x) => x.id)));
+  // From far down the long first slide, a swipe goes to the start of the next one, and not to what stands below it.
+  await page.evaluate(() => scrollTo(0, 700));
+  const low = await page.evaluate(() => scrollY);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 340, y: 300 }] });
+  for (let i = 1; i <= 10; i += 1) { await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 340 - 23 * i, y: 300 }] }); await page.waitForTimeout(12); }
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await goes("a swipe from far down the first slide", ids[0], async () => {});
+  await page.waitForTimeout(700);
+  const title = await page.evaluate((id) => { const r = document.querySelector(`#${id} h2`).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, ids[0]);
+  check("the title of the new slide is in view after it", low > 300 && title, { low, title });
+  await page.click("#prev");
+  await first();
+  await page.click("#all");
+  await page.waitForTimeout(700);
+  check("All the projects goes to the names, and the focus goes along", await page.evaluate(() => { const b = document.querySelector(".names [aria-controls]:not([aria-controls=about])"), r = b.getBoundingClientRect(); return document.activeElement === b && r.top >= 0 && r.bottom <= innerHeight; }));
+  await page.evaluate(() => scrollTo(0, 0));
   await goes("the arrow from the slide about Pablo", ids[0], () => page.click("#next"));
   await goes("a swipe shows the next one", ids[1], () => swipe(-230));
   await goes("a strong swipe moves one step only", ids[2], () => swipe(-300));
