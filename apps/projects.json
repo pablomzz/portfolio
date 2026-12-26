@@ -31,7 +31,7 @@
   "for": "Agile coaches, and people who help teams to change",
   "start": "Choose a plan, then follow the two quick steps.",
   "note": "The advisors need a Claude account. The job search is in the Job Funnel.",
-  "es": {"name": "Reinvention Kit", "label": "Enseñar a usar la IA", "line": "36 semanas para que agile coaches aprendan a trabajar con IA, una hora por semana, con prueba de cada habilidad.", "about": "Elegís una de cinco direcciones y seguís sus 36 semanas de lectura, práctica y pruebas. Después planeás los primeros 90 días en el puesto nuevo.", "for": "Agile coaches y personas que ayudan a los equipos a cambiar", "start": "Elegí un plan y seguí los dos pasos cortos.", "note": "Los consejeros necesitan una cuenta de Claude. La búsqueda de empleo está en el Job Funnel."},
+  "es": {"name": "Reinvention Kit", "label": "Enseñar a usar la IA", "line": "36 semanas para que agile coaches aprendan a trabajar con IA, una hora por semana, con una prueba de cada habilidad.", "about": "Elegís una de cinco direcciones y seguís sus 36 semanas de lectura, práctica y pruebas. Después planeás los primeros 90 días en el puesto nuevo.", "for": "Agile coaches y personas que ayudan a los equipos a cambiar", "start": "Elegí un plan y seguí los dos pasos cortos.", "note": "Los consejeros necesitan una cuenta de Claude. La búsqueda de empleo está en el Job Funnel."},
   "drawing": "rocket",
     "colour": "#1868db",
   "phone": {"left": 224, "top": 60, "width": 700},

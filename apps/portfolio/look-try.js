@@ -10,7 +10,7 @@ for (const [n, v] of [["phone", phone], ["desk", desk]]) for (const l of ["en", 
   SHOTS.push([`${n}-${l}-kit`, v, l, "#reinvention-kit", {}]);
   SHOTS.push([`${n}-${l}-over`, v, l, "#reinvention-kit", { tab: "overview", full: true }]);
 }
-SHOTS.push(["desk-en-kitfull", { width: 1366, height: 2600 }, "en", "#reinvention-kit", {}], ["desk-en-path", { width: 1366, height: 1800 }, "en", "#reinvention-kit", { tab: "path" }], ["desk-en-how", { width: 1366, height: 1600 }, "en", "#reinvention-kit", { tab: "how" }], ["desk-en-1", desk, "en", "", {}], ["desk-es-1", desk, "es", "", {}], ["phone-en-1", phone, "en", "", {}], ["phone-es-1", phone, "es", "", {}],
+SHOTS.push(["desk-en-kitfull", { width: 1366, height: 2600 }, "en", "#reinvention-kit", {}], ["phone-en-top",{width:390,height:1500},"en","",{}],["phone-en-all",phone,"en","",{press:"#all",wait:1200}],["phone-en-details",phone,"en","",{press:['.names [aria-controls="reinvention-kit"]',"#reinvention-kit .act button"],wait:900}],["desk-en-path", { width: 1366, height: 1800 }, "en", "#reinvention-kit", { tab: "path" }], ["desk-en-how", { width: 1366, height: 1600 }, "en", "#reinvention-kit", { tab: "how" }], ["desk-en-1", desk, "en", "", {}], ["desk-es-1", desk, "es", "", {}], ["phone-en-1", phone, "en", "", {}], ["phone-es-1", phone, "es", "", {}],
 ["phone-en-augen",phone,"en","",{press:'.names [aria-controls="augenloop-toolkit"]'}],["phone-es-guide",phone,"es","",{press:'.names [aria-controls="survival-kit"]'}],["phone-en-museums",phone,"en","",{press:'.names [aria-controls="noche-de-los-museos"]'}],["tablet-en-slide",{width:768,height:1024},"en","",{press:'.names [aria-controls="reinvention-kit"]'}],["phone-en-dark",phone,"en","#reinvention-kit",{dark:true}],["desk-en-picked",desk,"en","#reinvention-kit",{click:'#sec-overview .pick-card[data-goal="ai"]'}],["phone-es-picked",phone,"es","#reinvention-kit",{click:'#sec-overview .pick-card[data-goal="aen"]',wait:3500}]);
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "look-"));
@@ -26,7 +26,7 @@ SHOTS.push(["desk-en-kitfull", { width: 1366, height: 2600 }, "en", "#reinventio
       await context.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));const page = await context.newPage(); page.setDefaultTimeout(15000);
       try {
         await page.goto(url + hash, { waitUntil: "networkidle" });
-        if (press) await page.click(press);
+        for (const one of [press || []].flat()) { await page.waitForTimeout(400); await page.click(one); }
         if (hash) {
           await page.waitForTimeout(4500);
           const f = page.frames().find((x) => x.url().includes("projects/reinvention-kit"));

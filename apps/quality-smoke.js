@@ -388,7 +388,7 @@ const STORIES = [
       const head = await page.innerText("#sec-overview .sec-h"), plans = await page.$$eval("#sec-overview .pick-card", (all) => all.map((c) => c.querySelector(".ov-get")?.textContent || ""));
       const order = await page.evaluate(() => document.querySelector("#sec-overview .pick-grid").getBoundingClientRect().top < document.querySelector("#sec-overview .jn").getBoundingClientRect().top), before = await top();
       await page.click('#sec-overview .pick-card[data-goal="aen"]');
-      await page.waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && document.querySelector("#sec-today")?.checkVisibility());
+      await page.waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && document.querySelector("#sec-today .welcome")?.checkVisibility());
       const after = await top(), steps = await page.locator(".welcome .wl-steps > li:not(.done)").count();
       seen.push({ at, title: head.includes(title), who: who.test(head), plans: plans.length === 5 && plans.every((x) => gets.test(x)), order, before, after: after > 0, steps, errors });
       await context.close();
