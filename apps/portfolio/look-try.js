@@ -29,10 +29,10 @@ SHOTS.push(["desk-en-kitfull", { width: 1366, height: 2600 }, "en", "#reinventio
         if (press) await page.click(press);
         if (hash) {
           await page.waitForTimeout(4500);
-          const f = page.frames().find((x) => x.url().includes("reinvention-kit"));
+          const f = page.frames().find((x) => x.url().includes("projects/reinvention-kit"));
           if (tab) await f.evaluate((t) => document.querySelector(`[data-tab="${t}"]`).click(), tab);
           if (click) await f.evaluate((t) => document.querySelector(t).click(), click);
-          if (demo) await f.evaluate(() => { const b = document.querySelector("[data-demo-on],[data-demo]"); if (b) b.click(); console.log(!!b); });
+          if (demo) await f.evaluate(() => { const b = document.querySelector("[data-demo-week1]"); if (b) b.click(); console.log(!!b); });
           if (full || tab || click) console.log("TEXT " + name + " " + JSON.stringify(await f.evaluate(() => [...document.querySelectorAll("main section")].filter((s) => s.checkVisibility()).map((s) => s.innerText).join("\n").slice(0, 6000))).slice(0, 6500));
         }
         await page.mouse.move(2, 2);
