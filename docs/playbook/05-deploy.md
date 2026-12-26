@@ -72,7 +72,7 @@ Before, the release rule was a line in a document, and the agent had to remember
 
 ### What it looks like here
 
-- `.claude/settings.json` runs `tools/hook-gate.js` before each Edit, Write, Bash and `Artifact` call. The command starts from `$CLAUDE_PROJECT_DIR`, so the gate still runs after Claude changes folder. The `Artifact` matcher is the regex `.*Artifact`, so an MCP-prefixed name runs the gate too. Its deny list stops the file tools, such as Read, from opening a .env file, a .env.<x> file, a .pem key or a .key file in any folder of the repo:
+- `.claude/settings.json` runs `tools/hook-gate.js` before each Edit, Write, Bash and `Artifact` call, and before each call of an artifact connector. The command starts from `$CLAUDE_PROJECT_DIR`, so the gate still runs after Claude changes folder. The last matcher is the regex `.*Artifact|mcp__.*artifacts__.*`, so an MCP-prefixed name and a connector run the gate too. Its deny list stops the file tools, such as Read, from opening a .env file, a .env.<x> file, a .pem key or a .key file in any folder of the repo:
 
   ```json
   "deny": ["Read(./**/.env)", "Read(./**/.env.*)", "Read(./**/*.pem)", "Read(./**/*.key)"]
@@ -80,19 +80,19 @@ Before, the release rule was a line in a document, and the agent had to remember
 
   These Read rules do not cover the shell, so the gate asks the owner before a shell command reads a .env file: `cat`, `less`, `head`, `tail`, `grep`, `source`, `.` or an input redirect on a path that ends in .env or .env.<x>. A .env.example file passes. Neither is a sandbox. The Read rules bind the file tools only, and the ask is a pattern match: a command it does not recognize, such as a script that opens the file, can still read it. Only a sandbox with no access to the file would stop that, and this repo runs none.
 
-- `tools/hook-gate.js` asks before a release start in any form, a push to `main` and a write into `tests/`. A bare `git push` while on `main` counts as a push to `main`. The gate asks before a merge, a force push and `git reset --hard`. It asks before an edit to a guardrail, so an agent cannot switch one off. It also asks before an `Artifact` publish to the live artifact, a rollback included. It fails closed: any action but `read` or `list` counts as a publish, and any url that holds the live id, in any case, counts as live. A tool name that ends in `Artifact`, such as an MCP-prefixed one, is gated the same way. A read, a list, or a publish to another url passes:
+- `tools/hook-gate.js` asks before a release start in any form, a push to `main` and a write into `tests/`. A bare `git push` while on `main` counts as a push to `main`. The gate asks before a merge, a force push and `git reset --hard`. It asks before an edit to a guardrail, so an agent cannot switch one off. It also asks before a publish to any page that exists, a rollback, a delete or a new permission included. The gate cannot see who may open a page, so it asks for each one. It fails closed: any action of `Artifact` but `read` or `list` counts as a publish. A tool of an artifact connector counts as one too, unless its name says that it only reads, comments or sorts. A read, a list, or the first publish of a new page, which is private, passes:
 
   ```js
   const action = typeof input.action === "string" ? input.action.trim().toLowerCase() : "";
-  const isPublish = action !== "read" && action !== "list";
-  if (isArtifact && isPublish && url.toLowerCase().includes(liveId)) {
-    askOwner("This publishes to the live artifact. The owner approves each publish, including a rollback (apps/kit/README.md, Release steps).");
+  const onlyReads = connector ? /^(read|list|get|describe| … )(_|$)/.test(connector[1]) : action === "read" || action === "list";
+  if ((isArtifact || connector) && !onlyReads && address) {
+    askOwner("This changes a page that exists on claude.ai, and it may be public. …");
   }
   ```
 
 - `tools/hook-secrets.js` and `tools/hook-protect-outputs.js` block, with no human in the path: a key in an edit, or an edit of a build output.
 - `tools/check-settings.js` fails when a tool loses one of its hooks, when a hook command does not start from `$CLAUDE_PROJECT_DIR`, when a deny rule is missing (including the `./**/` form of the .env rules), or when the default mode is `bypassPermissions`. It prints `settings check: ok`.
-- `tools/check-hook-gate.js` holds more than 450 cases. `evals/cases/publish-live-asks.json` and its twin `evals/cases/publish-read-silent.json` cover the publish gate, and `evals/cases/publish-variant-asks.json` and its twin `evals/cases/publish-variant-read-silent.json` cover a misspelt action, another url form and an MCP-prefixed tool name.
+- `tools/check-hook-gate.js` holds more than 500 cases. `evals/cases/publish-live-asks.json` and its twin `evals/cases/publish-read-silent.json` cover the publish gate, and `evals/cases/publish-variant-asks.json` and its twin `evals/cases/publish-variant-read-silent.json` cover a misspelt action, another url form and an MCP-prefixed tool name. `evals/cases/publish-other-page-asks.json` and its twin `evals/cases/publish-new-page-silent.json` cover an artifact connector.
 - `docs/playbook/examples/managed-settings.json` is the article's worked example, tailored to this repo. It is an example, and nothing applies it. `docs/playbook/examples/README.md` says what each part buys:
   - The `deny` list under `permissions` stops the file tools reading secret files: .env files at the repo root, and .pem and .key files in any folder. Like the project rules, it does not cover the shell. There is no allow list.
   - `disableBypassPermissionsMode` under `permissions` means no flag or settings file can start a session that skips the prompts.
