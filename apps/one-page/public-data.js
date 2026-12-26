@@ -1,9 +1,10 @@
 // node apps/one-page/public-data.js --self-test
-// node apps/one-page/public-data.js <folder of a built page>   fails when the page's job files hold something personal
+// node apps/one-page/public-data.js <folder of a built page>   fails when the page's job files hold something that a public page leaves out
 //
 // Job files can be made for one reader: then the fit scores, the reasons, the gaps and the suggested stages come from
 // that reader's CV, and a row can name a contact. clean() makes the files that anyone may read. It keeps each
-// posting's own facts. A visitor's scores then come only from the visitor's own CV, in the visitor's browser.
+// posting's own facts, when the role was seen in more places than LinkedIn. About a company it keeps the kind, the size,
+// the place and the news with a source: no rating and no guess. A visitor's scores then come only from the visitor's own CV, in the visitor's browser.
 const fs = require("fs");
 const path = require("path");
 
@@ -12,22 +13,36 @@ const FILES = ["jobs-core.json", "jobs-detail.json", "companies.json"];
 const [ID, , COMPANY, , URL_AT, DAYS, SCORE, , WHY, GAPS, ELIG, SRC, STAGE, , , WORDS] = Array(17).keys();
 const TEXT = 3;
 
-const PERSON_PAGE = /linkedin\.com\/(in|posts|feed)\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
+const PERSON_PAGE = /linkedin\.com\/(in|pub|posts|feed|mwlite)\/|lnkd\.in\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
 const PERSON_POST = /hiring post by|1st[- ]degree/i;
 const VIA = /\s*\((?:[^()]*\bv[ií]a\b[^()]*|[^()]*1st[- ]degree[^()]*|founder [^()]*)\)/gi;
+const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:linkedin\.com\/(?:in|pub|posts|feed|mwlite)\/|lnkd\.in\/)[^\s"'<>()[\],;]+/gi;
+// The owner of the board works or worked here, so the board adds no news about it, and says so ("own" in the board).
+const OWNERS = /\b(accenture|sovos)\b/i;
+// A role that was seen only on LinkedIn: by its sources, or by its link when it names none. A link of 0 is a number of LinkedIn.
+const onlyLinkedIn = (r, has) => (r[SRC].length ? r[SRC].every(has) : r[URL_AT] === 0 || /linkedin\.com/i.test(String(r[URL_AT])));
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const OWN_PLACE = /from Córdoba/i;
 const noPerson = (name) => name.replace(VIA, "").trim();
 
+function company(key, all) {
+  const co = { ...all };
+  delete co.ai;
+  delete co.gd;
+  if (OWNERS.test(key)) { delete co.news; co.b = "own"; }
+  return co;
+}
+
 function clean({ core, detail, companies }) {
   const src = core.k.src || [], elig = core.k.elig || [];
   const postSources = new Set(["LinkedIn post", "Instagram"].map((s) => src.indexOf(s)).filter((i) => i >= 0));
+  const linkedIn = new Set([...postSources, src.indexOf("LinkedIn")].filter((i) => i >= 0));
   const home = elig.indexOf("Córdoba"), country = elig.indexOf("Argentina");
   const rows = [];
   core.r.forEach((row, i) => {
     const more = detail.r[i] || ["", "", "", ""], text = String(more[TEXT] || "");
     // A post by a private person: the link opens that person's profile, so the whole row stays out.
-    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => postSources.has(s)))) return;
+    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || onlyLinkedIn(row, (s) => linkedIn.has(s))) return;
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
@@ -36,7 +51,7 @@ function clean({ core, detail, companies }) {
     r[STAGE] = 0;
     if (r[ELIG] === home && country >= 0) r[ELIG] = country;
     const m = more.slice();
-    m[TEXT] = OWN_PLACE.test(text) ? "" : text.replace(EMAIL, "[address removed]");
+    m[TEXT] = OWN_PLACE.test(text) ? "" : text.replace(EMAIL, "[address removed]").replace(PROFILE, "[profile removed]");
     rows.push([r, m]);
   });
   // The harvest is in the order of the scores. The newest posting comes first here, and then the id, so the order says nothing.
@@ -44,7 +59,7 @@ function clean({ core, detail, companies }) {
   rows.sort(([a], [b]) => day(a) - day(b) || (String(a[ID]) < String(b[ID]) ? -1 : 1));
   const k = { ...core.k, gaps: [], st: ["sourced"], src: src.map((s, i) => (postSources.has(i) ? "Other" : s)), elig: elig.map((e, i) => (i === home && country >= 0 ? "Argentina" : e)) };
   const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name);
-  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, co.n && !noPerson(co.n) ? null : { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) }]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
+  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, co.n && !noPerson(co.n) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
   return {
     core: { ...core, k, r: rows.map(([r]) => r) },
     detail: { ...detail, r: rows.map(([, m]) => m) },
@@ -53,7 +68,7 @@ function clean({ core, detail, companies }) {
   };
 }
 
-// What is still personal in a set of job files. An empty list means that anyone may read them.
+// What a public page leaves out and a set of job files still has. An empty list means that anyone may read them.
 function problems({ core, detail, companies }) {
   const out = [], count = (name, n) => n && out.push(`${n} ${name}`);
   count("rows with a fit score", core.r.filter((r) => r[SCORE] !== 0).length);
@@ -63,6 +78,11 @@ function problems({ core, detail, companies }) {
   count("links to a private person's page", core.r.filter((r) => PERSON_PAGE.test(String(r[URL_AT]))).length);
   count("company names with a private contact", core.r.filter((r) => noPerson(r[COMPANY]) !== r[COMPANY].trim()).length + Object.keys(companies.a || {}).filter((n) => noPerson(n) !== n.trim()).length + Object.values(companies.c || {}).filter((co) => co.n && noPerson(co.n) !== co.n.trim()).length);
   count("texts with a private contact or an email address", detail.r.filter((m) => PERSON_POST.test(m[TEXT]) || new RegExp(EMAIL.source).test(m[TEXT]) || OWN_PLACE.test(m[TEXT])).length);
+  const only = core.k.src.indexOf("LinkedIn");
+  count("roles that were seen only on LinkedIn", core.r.filter((r) => onlyLinkedIn(r, (s) => s === only)).length);
+  count("links to a person's profile in a text", detail.r.filter((m) => new RegExp(PROFILE.source, "i").test(m[TEXT])).length);
+  count("companies with a rating or a guess about their AI", Object.values(companies.c || {}).filter((co) => co.gd || co.ai).length);
+  count("companies of the owner with news", Object.entries(companies.c || {}).filter(([key, co]) => OWNERS.test(key) && (co.news || co.b !== "own")).length);
   count("rows out of order, which shows the old ranking", core.r.filter((r, i, all) => i && Number.isFinite(all[i - 1][DAYS]) && Number.isFinite(r[DAYS]) && all[i - 1][DAYS] > r[DAYS]).length);
   if (core.r.length !== detail.r.length) out.push("the two job files have different lengths");
   return out;
@@ -76,22 +96,28 @@ function write(dir, files) {
 function selfTest() {
   const row = (id, company, url, days, score, extra = {}) => [id, "Coach", company, [0], url, days, score, [0], extra.why || [0, 1], extra.gaps || [0], extra.elig || 0, extra.src || [0], 1, 1, 0, [1], 0];
   const files = {
-    core: { v: 2, base: "2026-12-21", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["25+ yrs asked"], elig: ["Argentina", "Córdoba"], src: ["Company site", "LinkedIn post"], st: ["sourced", "apply"] },
+    core: { v: 2, base: "2026-12-21", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["25+ yrs asked"], elig: ["Argentina", "Córdoba"], src: ["Company site", "LinkedIn post", "LinkedIn"], st: ["sourced", "apply"] },
       r: [row("a", "Northwind Example (via Ana Example, Recruiter)", "https://example.com/1", 9, 80), row("b", "Contoso Example", "https://www.linkedin.com/in/ana-example/", 2, 70),
-        row("c", "Fabrikam Example (an Adatum company)", "https://example.com/3", 2, 60, { elig: 1 }), row("d", "Wingtip Example", "https://example.com/4", 5, 50), row("e", "Tailspin Example", "https://example.com/5", 1, 40, { src: [1] })] },
-    detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"]] },
-    companies: { c: { northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", n: "Fabrikam Example" } }, a: { "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam" } },
+        row("c", "Fabrikam Example (an Adatum company)", "https://example.com/3", 2, 60, { elig: 1 }), row("d", "Wingtip Example", "https://example.com/4", 5, 50), row("e", "Tailspin Example", "https://example.com/5", 1, 40, { src: [1] }),
+        row("f", "Litware Example", 0, 3, 30, { src: [2] }), row("g", "Proseware Example", 0, 12, 20, { src: [2, 0] }),
+        row("h", "Trey Example", "https://www.linkedin.com/jobs/view/1/", 13, 10, { src: [] })] },
+    detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"], ["", "", "", "z"], ["", "", "", "Ask https://ar.linkedin.com/in/ana-example-1b2/?x=1, https://www.linkedin.com/feed/update/urn:li:activity:1/ or https://lnkd.in/abc, or see linkedin.com/company/proseware."], ["", "", "", ""]] },
+    companies: { c: { northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam" } },
   };
   const before = problems(files), out = clean(files), after = problems(out), text = JSON.stringify(out);
   const cases = [
-    ["the made-up files start with each kind of problem", before.length === 8],
+    ["the made-up files start with each kind of problem", before.length === 12],
     ["the clean files have none", !after.length],
-    ["a post by a private person stays out", out.left === 3 && out.core.r.length === 2],
-    ["the newest posting comes first", out.core.r.map((r) => r[ID]).join() === "c,a"],
+    ["a post by a private person stays out", !/"[bde]"/.test(JSON.stringify(out.core.r))],
+    ["the newest posting comes first", out.core.r.map((r) => r[ID]).join() === "c,a,g"],
     ["the texts stay with their rows", out.detail.r[1][TEXT] === "Write to [address removed]"],
     ["no private name is left", !/Ana Example|ana@/.test(text)],
     ["a company's own name in brackets stays", text.includes("Fabrikam Example (an Adatum company)")],
-    ["the first files did not change", problems(files).length === 8],
+    ["a role seen only on LinkedIn stays out, and one that was also seen on the company's site stays", out.left === 5 && !/"[fh]"/.test(JSON.stringify(out.core.r)) && out.core.r.some((r) => r[ID] === "g")],
+    ["the link to a person's profile is gone, and the one to a company stays", out.detail.r[2][TEXT] === "Ask [profile removed], [profile removed] or [profile removed], or see linkedin.com/company/proseware."],
+    ["a company has no rating and no guess about its AI, and keeps its news", !("gd" in out.companies.c.fabrikam) && !("ai" in out.companies.c.fabrikam) && out.companies.c.fabrikam.news.length === 1],
+    ["a company of the owner has no news, and the board says why", !("news" in out.companies.c["accenture example"]) && out.companies.c["accenture example"].b === "own"],
+    ["the first files did not change", problems(files).length === 12],
   ];
   const bad = cases.filter(([, ok]) => !ok);
   bad.forEach(([name]) => console.log("FAIL " + name));

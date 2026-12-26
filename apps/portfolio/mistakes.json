@@ -1,0 +1,102 @@
+{
+ "label": { "en": "From the records of this portfolio", "es": "De los registros de este portfolio" },
+ "title": { "en": "What AI got wrong here", "es": "En qué se equivocó la IA acá" },
+ "line": {
+  "en": "I am a coach who builds, and Claude writes most of the code. These are mistakes it made, or let pass, and what changed after each one.",
+  "es": "Soy coach y también construyo, y Claude escribe la mayor parte del código. Estos son errores que cometió, o que dejó pasar, y qué cambió después de cada uno."
+ },
+ "list": [
+  {
+   "name": { "en": "The emergency number came too late", "es": "El número de emergencia llegaba tarde" },
+   "what": {
+    "en": "In two scenes, the survival guide gave other advice before the call to 107. One was a baby who breathes fast. No check had read the steps for that.",
+    "es": "En dos situaciones, la guía de supervivencia daba otros consejos antes de la llamada al 107. Una era un bebé que respira rápido. Ninguna revisión había leído los pasos con esa pregunta."
+   },
+   "then": {
+    "en": "Claude found it while it translated the guide. The order was corrected, and a test now reads those steps. The first repair missed another danger in the same scene.",
+    "es": "Claude lo encontró mientras traducía la guía. El orden se corrigió, y ahora una prueba lee esos pasos. El primer arreglo no vio otro peligro en la misma situación."
+   },
+   "see": "docs/incidents/261223-late-emergency-call.md"
+  },
+  {
+   "name": { "en": "First aid in white on white", "es": "Primeros auxilios en blanco sobre blanco" },
+   "what": {
+    "en": "A change of style made the steps for an emergency almost invisible in light mode. The tests were green, because they read the words and not the colours.",
+    "es": "Un cambio de estilo dejó casi invisibles los pasos para una emergencia en modo claro. Las pruebas estaban en verde, porque leían las palabras y no los colores."
+   },
+   "then": {
+    "en": "A session that used the page as a neighbour in an emergency found it. A test now opens each type of emergency, in light and in dark.",
+    "es": "Lo encontró una sesión que usó la página como alguien del barrio en una emergencia. Ahora una prueba abre cada tipo de emergencia, en claro y en oscuro."
+   },
+   "see": "docs/incidents/261224-first-aid-white-on-white.md"
+  },
+  {
+   "name": { "en": "Tests that were too kind", "es": "Pruebas demasiado amables" },
+   "what": {
+    "en": "The sessions that wrote the tests broke 294 things to try them, and the tests caught all of them. Another session broke 30 other things. The tests caught 5.",
+    "es": "Las sesiones que escribieron las pruebas rompieron 294 cosas para probarlas, y las pruebas detectaron todas. Otra sesión rompió otras 30. Las pruebas detectaron 5."
+   },
+   "then": {
+    "en": "The tests were made stronger. A public table now shows how many planted mistakes each project catches, and some projects are still weak.",
+    "es": "Las pruebas se reforzaron. Una tabla pública muestra cuántos errores puestos a propósito detecta cada proyecto, y algunos siguen flojos."
+   },
+   "see": "docs/reviews/261223-round-4.md"
+  },
+  {
+   "name": { "en": "One job board, two answers", "es": "Un tablero de empleos, dos respuestas" },
+   "what": {
+    "en": "The translation changed a text that the code also reads. One area of work had 842 roles in English and 19 in Spanish. Each card looked right.",
+    "es": "La traducción cambió un texto que el código también lee. Un área de trabajo tenía 842 empleos en inglés y 19 en español. Cada tarjeta se veía bien."
+   },
+   "then": {
+    "en": "A session that did not write the change found it. A test now compares the two languages by their numbers.",
+    "es": "Lo encontró una sesión que no había escrito el cambio. Ahora una prueba compara los dos idiomas por sus números."
+   },
+   "see": "docs/project/loop-learnings.md"
+  },
+  {
+   "name": { "en": "A review that never happened", "es": "Una revisión que nunca ocurrió" },
+   "what": {
+    "en": "The process asked for a second reader, and nobody answered. After the first sign of it, the process asked 22 more times. I believed that someone had looked.",
+    "es": "El proceso pedía una segunda lectura, y no contestaba nadie. Después de la primera señal, la pidió 22 veces más. Yo creía que alguien había mirado."
+   },
+   "then": {
+    "en": "Each session now starts with a list of what waits, and a request with no answer is on it. That does not answer it: the record of this problem is still open.",
+    "es": "Ahora cada sesión empieza con una lista de lo que espera, y un pedido sin respuesta aparece ahí. Eso no lo contesta: el registro de este problema sigue abierto."
+   },
+   "see": "docs/incidents/261024-reviews-without-an-answer.md"
+  },
+  {
+   "name": { "en": "Fast to build, slow to repair", "es": "Rápido para construir, lento para arreglar" },
+   "what": {
+    "en": "From a request to a proposed change took 15 minutes, as a median of six. A known problem waited 28 days for its repair, as a median of five.",
+    "es": "De un pedido a un cambio propuesto pasaban 15 minutos, como mediana de seis. Un problema conocido esperaba 28 días su arreglo, como mediana de cinco."
+   },
+   "then": {
+    "en": "Three times, the sign went to a place that nobody opens. Known problems are on that same list now. So few cases show no trend yet.",
+    "es": "Tres veces, la señal fue a un lugar que no abre nadie. Ahora los problemas conocidos están en esa misma lista. Con tan pocos casos todavía no se ve una tendencia."
+   },
+   "see": "docs/sdlc/README.md"
+  },
+  {
+   "name": { "en": "One word, taken for the whole", "es": "Una palabra, tomada por el todo" },
+   "what": {
+    "en": "I asked for a look at the whole portfolio, and wrote \"the kit\" once. Claude gave most of the work to that one project of ten.",
+    "es": "Pedí una mirada sobre todo el portfolio, y escribí «el kit» una vez. Claude le dedicó la mayor parte del trabajo a ese proyecto, uno de diez."
+   },
+   "then": {
+    "en": "The lesson is written down: when a word can mean a part or the whole, take the whole, or ask first.",
+    "es": "La lección quedó escrita: cuando una palabra puede ser una parte o el todo, tomar el todo, o preguntar antes."
+   },
+   "see": "docs/project/loop-learnings.md"
+  }
+ ],
+ "helped": {
+  "en": "A translation found the first one. The second came from a session that used the page as a visitor. The next two came from a reader who did not write the change.",
+  "es": "El primero lo encontró una traducción. El segundo, una sesión que usó la página como visitante. Los dos siguientes, una lectura de quien no había escrito el cambio."
+ },
+ "missing": {
+  "en": "Those readers were other sessions of Claude. This list has only what the records show, and it is not all of them. The records do not say which changes I refused, or what this work cost.",
+  "es": "Esas lecturas las hicieron otras sesiones de Claude. Esta lista tiene solo lo que muestran los registros, y no están todos. Los registros no dicen qué cambios rechacé, ni cuánto costó este trabajo."
+ }
+}

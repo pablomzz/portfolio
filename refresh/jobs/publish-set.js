@@ -1,8 +1,8 @@
 // node refresh/jobs/publish-set.js <merged folder> <new folder>
 // Makes the two sets of job files that a refresh may publish, from the files that merge.py wrote:
 //   own/     the files as they are, with one person's scores: for a page that only its reader can open
-//   public/  the same roles without scores, private contacts and addresses: for the pages that anyone can open
-// It fails when the public set still holds something personal. It publishes nothing.
+//   public/  the same roles without scores, private contacts, addresses, ratings, and roles seen only on LinkedIn: for the pages that anyone can open
+// It fails when the public set still holds one of these. It publishes nothing.
 const fs = require("fs");
 const path = require("path");
 const publicData = require("../../apps/one-page/public-data.js");

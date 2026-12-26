@@ -105,12 +105,11 @@ function score(r){
   if(r.open.length)rs.G.push('Open requirements: '+r.open.join(', '));else if(r.gaps.length&&r.you==null)rs.G.push('Asked: '+r.gaps.join(', '));
   if(r.miss.length)rs.G.push('Keywords not on your CV: '+r.miss.slice(0,4).join(', '));
   /* world needs */
-  const co=r.co,ctxt=fold(r.t+' '+r.c+' '+r.snip+' '+(co?co.ai+' '+co.tn:''));const hit=[];
+  const co=r.co,ctxt=fold(r.t+' '+r.c+' '+r.snip+' '+(co?co.tn:''));const hit=[];
   C.prof.themes.forEach(t=>{const th=THEMES.find(x=>x[0]===t);if(!th)return;const city=fold(OWN?PF.city:'Córdoba'),ok=t==='local'?(r.elig==='Córdoba'&&!OWN||fold(co&&co.hq).includes(city)):(th[2].test(ctxt)||r.fam.some(f=>th[3].includes(f))||(t==='public'&&co&&co.t==='G'));if(ok)hit.push(th[1]);});
   let W=C.prof.themes.length?30+25*Math.min(2,hit.length):50;
   if(hit.length)rs.W.push('Serves: '+hit.join('; '));else if(C.prof.themes.length)rs.W.push('No sign of your causes in the title, snippet or company');
-  if(co){if(co.gd>=4){W+=10;rs.W.push(`People like working there: Glassdoor ${co.gd}`);}else if(co.gd&&co.gd<3.4){W-=10;rs.W.push(`Glassdoor ${co.gd}: check the culture`);}
-    if(co.neg){W-=10;rs.W.push('Recent layoffs in the news');}if(co.t==='S'||co.t==='H'){W-=5;rs.W.push('Staffing firm or hidden employer: the mission is unclear');}if(co.t==='G'&&!hit.length){W+=10;rs.W.push(co.tn);}}
+  if(co){if(co.neg){W-=10;rs.W.push('Recent layoffs in the news');}if(co.t==='S'||co.t==='H'){W-=5;rs.W.push('Staffing firm or hidden employer: the mission is unclear');}if(co.t==='G'&&!hit.length){W+=10;rs.W.push(co.tn);}}
   if(!hit.length&&W>=STRONG){W=STRONG-1;rs.W.push('Not counted as strong: none of your causes show up');}
   W=clamp(W);
   /* pays a good living */

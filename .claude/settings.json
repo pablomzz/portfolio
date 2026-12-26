@@ -57,7 +57,7 @@
         ]
       },
       {
-        "matcher": ".*Artifact",
+        "matcher": ".*Artifact|mcp__.*[Aa]rtifact.*__.*",
         "hooks": [
           {
             "type": "command",

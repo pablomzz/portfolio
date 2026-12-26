@@ -22,6 +22,8 @@ const tempLog = path.join(tmp, "hook-decisions.jsonl");
 const plantedKey = "sk-" + "ant-" + "api03-" + "Zq7x".repeat(10);
 // The live artifact (CLAUDE.md).
 const liveUrl = "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto";
+// A made-up page, for the tools that name a page by its slug.
+const pageSlug = "00000000-1111-4222-8333-444444444444";
 
 const gateCases = [
   // Writes into tests/: an inline script, a shell redirect or sed -i asks; a suite run or a file run does not.
@@ -224,12 +226,13 @@ const gateCases = [
   ["silent: cat of the settings", { command: "cat .claude/settings.json" }, "silent"],
   ["silent: run of the hook check into a file", { command: "node tools/check-hook-gate.js > /tmp/out.txt" }, "silent"],
   // A publish to the live artifact (the Artifact tool; no action means publish) asks; a read, a list,
-  // a publish to another url or a new artifact (no url) does not. The fourth item is the tool name.
+  // or a new artifact (no url) does not. The fourth item is the tool name.
+  // A publish to any page that exists asks, because the gate cannot see who may open it.
   ["asks: Artifact publish to the live url", { url: liveUrl, file_path: "out232.html" }, "ask", "Artifact"],
   ["asks: Artifact action publish to the live url", { action: "publish", url: liveUrl, file_path: "out232.html" }, "ask", "Artifact"],
   ["silent: Artifact read of the live url", { action: "read", url: liveUrl }, "silent", "Artifact"],
   ["silent: Artifact list", { action: "list" }, "silent", "Artifact"],
-  ["silent: Artifact publish to another url", { url: "https://claude.ai/artifact/AnotherArtifact01", file_path: "x.html" }, "silent", "Artifact"],
+  ["asks: Artifact publish to another url", { url: "https://claude.ai/artifact/AnotherArtifact01", file_path: "x.html" }, "ask", "Artifact"],
   ["silent: Artifact publish of a new artifact", { file_path: "x.html" }, "silent", "Artifact"],
   // The gate fails closed: any action but read or list (trimmed, any case) is a publish, and a url is
   // live when the live id appears anywhere in it, in any case.
@@ -252,10 +255,35 @@ const gateCases = [
   ["silent: Artifact action read with spaces", { action: "  read ", url: liveUrl }, "silent", "Artifact"],
   ["silent: Artifact action LIST", { action: "LIST", url: liveUrl }, "silent", "Artifact"],
   ["silent: an MCP-prefixed Artifact tool reads the live url", { action: "read", url: liveUrl }, "silent", "mcp__claude-ai__Artifact"],
-  ["silent: Artifact action update to another url", { action: "update", url: "https://claude.ai/artifact/AnotherArtifact01", file_path: "x.html" }, "silent", "Artifact"],
+  ["asks: Artifact action update to another url", { action: "update", url: "https://claude.ai/artifact/AnotherArtifact01", file_path: "x.html" }, "ask", "Artifact"],
   ["silent: Artifact action Publish with no url", { action: "Publish", file_path: "x.html" }, "silent", "Artifact"],
   ["silent: Artifact publish with a null url", { url: null, file_path: "x.html" }, "silent", "Artifact"],
   ["silent: a tool named ArtifactComments", { url: liveUrl }, "silent", "ArtifactComments"],
+  ["silent: Artifact publish with an empty url", { url: " ", file_path: "x.html" }, "silent", "Artifact"],
+  // The artifact connector does the same with one tool for each act, and it names a page by its slug.
+  ["asks: publish_files to a page", { slug: pageSlug, files: [{ as: "index.html", path: "x.html" }] }, "ask", "mcp__claude-artifacts__publish_files"],
+  ["asks: publish_version to a page", { slug: pageSlug, content: "x" }, "ask", "mcp__claude-artifacts__publish_version"],
+  ["asks: edit_version of a page", { slug: pageSlug, edits: [] }, "ask", "mcp__claude-artifacts__edit_version"],
+  ["asks: declare_capabilities of a page", { slug: pageSlug }, "ask", "mcp__claude-artifacts__declare_capabilities"],
+  ["asks: delete_artifact", { slug: pageSlug }, "ask", "mcp__claude-artifacts__delete_artifact"],
+  ["asks: db_write to a page", { slug: pageSlug }, "ask", "mcp__claude-artifacts__db_write"],
+  ["asks: a connector tool that the gate does not know", { slug: pageSlug }, "ask", "mcp__claude-artifacts__send_live"],
+  ["asks: publish_files from a connector with another name", { slug: pageSlug }, "ask", "mcp__my_artifacts__publish_files"],
+  ["asks: publish_files with a slug that is not a string", { slug: [pageSlug] }, "ask", "mcp__claude-artifacts__publish_files"],
+  ["asks: a connector with capital letters", { slug: pageSlug }, "ask", "mcp__Claude_Artifacts__publish_files"],
+  ["asks: a connector named for one artifact", { slug: pageSlug }, "ask", "mcp__claude-artifact__publish_files"],
+  ["asks: a tool name with a hyphen", { slug: pageSlug }, "ask", "mcp__claude-artifacts__publish-files"],
+  ["asks: publish_files with the page in another field", { artifact_id: pageSlug, files: [] }, "ask", "mcp__claude-artifacts__publish_files"],
+  ["asks: publish_files that names only the version it replaces", { base_version: "1-a", files: [] }, "ask", "mcp__claude-artifacts__publish_files"],
+  ["asks: an unknown name that starts as a read does", { slug: pageSlug }, "ask", "mcp__claude-artifacts__get_and_replace"],
+  ["asks: a comment on a page that is shared", { slug: pageSlug }, "ask", "mcp__claude-artifacts__reply_shared_comment"],
+  ["silent: create_from_type, because it makes a new page", { slug: pageSlug, title: "New" }, "silent", "mcp__claude-artifacts__create_from_type"],
+  ["silent: publish_files of a new page", { title: "New", files: [] }, "silent", "mcp__claude-artifacts__publish_files"],
+  ["silent: read_file of a page", { slug: pageSlug, path: "index.html" }, "silent", "mcp__claude-artifacts__read_file"],
+  ["silent: list_files of a page", { slug: pageSlug }, "silent", "mcp__claude-artifacts__list_files"],
+  ["silent: get_artifact", { slug: pageSlug }, "silent", "mcp__claude-artifacts__get_artifact"],
+  ["silent: db_get from a page", { slug: pageSlug }, "silent", "mcp__claude-artifacts__db_get"],
+  ["silent: db_rules_get from a page", { slug: pageSlug }, "silent", "mcp__claude-artifacts__db_rules_get"],
   // A shell read of a .env file asks (the Read deny rules cover the file tools only); .env.example is
   // a template with no secrets, and a command that names no .env file stays silent.
   ["asks: cat .env", { command: "cat .env" }, "ask"],

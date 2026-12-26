@@ -308,7 +308,7 @@ The build guardrails are `tools/hook-protect-outputs.js`, `tools/hook-secrets.js
 
 Each hook logs its allow, ask or block decision to the hook decision log, through `tools/hook-log.js`. That log stays in the session and is not kept in git. A decision that matters goes into the loop entry. `CLAUDE.md` requires that a change to a hook's decision changes its case in `tools/check-hook-gate.js` in the same pull request. `tools/check-config.js` fails when `.claude/settings.json` names a hook script that does not exist.
 
-`tools/check-settings.js`, run by `npm run check:settings`, fails when a tool loses a hook it must run. Edit and Write must run the output guard, the secret scan and the gate before the call, and the lint after it. Bash and `Artifact` must run the gate. The check also fails when a deny rule for secret files is gone.
+`tools/check-settings.js`, run by `npm run check:settings`, fails when a tool loses a hook it must run. Edit and Write must run the output guard, the secret scan and the gate before the call, and the lint after it. Bash, `Artifact` and the tools of an artifact connector must run the gate. The check also fails when a deny rule for secret files is gone.
 
 ### How to measure it
 

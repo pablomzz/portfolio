@@ -10,17 +10,20 @@ const nth = (t, i) => ({ en: t.en[i], es: t.es[i] });
 const LINKEDIN = "https://www.linkedin.com/in/pablomzz/";
 const CODE = "https://github.com/pablomzz/portfolio/blob/main/";
 const COLOUR = "#1868db";
-const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof"];
+const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof", "data"];
+
+// What is wrong with one text: it is not there, or it is not plain English.
+function plain(page, at, t, lang) {
+  if (!String(t || "").trim()) return [`${page}: "${at}" has no text in ${lang}`];
+  if (lang !== "en") return [];
+  const found = t.split(/(?<=[.?!:])\s+/).filter((s) => s.split(/\s+/).length > 25).map((s) => `${page}: a sentence of "${at}" has more than 25 words: ${s}`);
+  if (/\b\w+n't\b|\b(it|that|there|what)'s\b|\w'(re|ve|ll)\b/i.test(t)) found.push(`${page}: "${at}" has a contraction`);
+  return found;
+}
 
 // What is wrong with the texts, in words. The build stops on the first list that is not empty.
 function problems(projects, a = about) {
-  const found = [], text = (at, t, lang) => {
-    if (!String(t || "").trim()) found.push(`the page about Pablo: "${at}" has no text in ${lang}`);
-    else if (lang === "en") {
-      for (const s of t.split(/(?<=[.?!:])\s+/)) if (s.split(/\s+/).length > 25) found.push(`the page about Pablo: a sentence of "${at}" has more than 25 words: ${s}`);
-      if (/\b\w+n't\b|\b(it|that|there|what)'s\b|\w'(re|ve|ll)\b/i.test(t)) found.push(`the page about Pablo: "${at}" has a contraction`);
-    }
-  };
+  const found = [], text = (at, t, lang) => found.push(...plain("the page about Pablo", at, t, lang));
   for (const lang of ["en", "es"]) {
     for (const k of ["role", "label", "line", "here", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
@@ -80,14 +83,15 @@ ${about.proof.map((t) => { const p = of(t.id); return `   <li><h3>${both("span",
   </ul></section>
   <section class="ways checked"><h2 data-es="Números que se pueden revisar, de mis propios proyectos">Numbers that you can check, from my own projects</h2><div>
 ${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}${both("p", t)}<a href="${CODE}${t.see}" target="_blank" rel="noopener"><span data-es="Ver el registro">See the record</span><span class="vh">: ${both("span", { en: t.n, es: t.nes || t.n })}</span></a></div>`).join("\n")}
-  </div></section>
+  </div><p class="act"><a class="how" href="#mistakes" data-es="En qué se equivocó la IA acá">What AI got wrong here</a></p></section>
   <section class="also"><h2 data-es="Lo que aprendí y comparto">What I learned, and what I share</h2><dl>
 ${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
   </dl></section>
   <section class="left"><h2 data-es="Quién hace qué">Who does what here</h2>${both("p", about.limits)}</section>
+  <section class="left"><h2 id="your-data" tabindex="-1" data-es="Qué pasa con tus datos">What happens with your data</h2><div>${about.data.map((x) => both("p", x)).join("")}</div></section>
   <footer><p><span data-es="¿Querés hablar sobre la IA en tu equipo?">Do you want to talk about AI in your team?</span> linkedin.com/in/pablomzz</p>
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><a class="how" href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código">See the code</a></p></footer>
  </article>`;
 }
 
-module.exports = { problems, slide, view, about, COLOUR, LINKEDIN };
+module.exports = { problems, slide, view, about, both, plain, CODE, COLOUR, LINKEDIN };

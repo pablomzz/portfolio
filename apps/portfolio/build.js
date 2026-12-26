@@ -11,6 +11,7 @@ const studio = require("./studio/build.js");
 const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
 const about = require("./about.js");
+const mistakes = require("./mistakes.js");
 
 const repo = path.join(__dirname, "..", "..");
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", "for", "start", "note", "colour"];
@@ -36,7 +37,7 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about", "mistakes", "your-data"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
@@ -51,7 +52,7 @@ function problems(projects) {
   ]);
   const ids = projects.map((p) => p.id), at = projects.map((p) => GROUPS.findIndex(([g]) => g === p.group));
   if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides");
-  return found.concat(about.problems(projects), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
+  return found.concat(about.problems(projects), mistakes.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
 const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.existsSync(f));
@@ -94,7 +95,7 @@ function page(projects) {
     shapes: studio.shapes(),
     names: names(projects),
     slides: [about.slide(), ...projects.map(slide)].join("\n"),
-    stories: about.view(projects) + "\n" + stories.views(projects),
+    stories: about.view(projects) + "\n" + mistakes.view() + "\n" + stories.views(projects),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),

@@ -21,10 +21,6 @@
    "b": "checked",
    "s": 3,
    "hq": "Example City",
-   "ai": [
-    "H",
-    "Made-up example"
-   ],
    "n": "Northwind Example",
    "news": [
     [
@@ -40,10 +36,6 @@
    "b": "checked",
    "s": 4,
    "hq": "Example City",
-   "ai": [
-    "M",
-    "Made-up example"
-   ],
    "n": "Contoso Example",
    "news": [
     [

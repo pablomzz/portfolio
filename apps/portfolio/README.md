@@ -24,6 +24,8 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
 - **The names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide. The count of the slides counts projects, so the slide about Pablo has none.
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Below 900 pixels the row is as high as the slide that shows (`fit` in `page.html`). With one height for all, the longest slide enlarged and cut each picture. Only the slide that shows and its neighbours load theirs.
+- **What went wrong:** `#mistakes` says what the AI got wrong here. The texts are in `mistakes.json`, and `mistakes.js` makes the view. Each one links to its record, and says no more than it. The build stops when a record is missing.
+- **Data and credits:** `#your-data` is the part of the page about Pablo that says what happens with the data of a visitor (`data` in `about.json`). Read it again when a project gets a new entry in `needs`. The foot leads to it, to the mistakes and to `THIRD-PARTY.md`.
 - **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. The bar goes back to its slide.
 - **On paper:** a print has the ten projects one under the other, with what is behind Details.
 
