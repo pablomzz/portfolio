@@ -16,7 +16,7 @@ Read on 25 December 2026, before the pull request.
 - Not changed: a coach who typed something in Field and cleared it is no longer new. That is the safe side.
 
 ## The blind comparison
-The new version answered more: for whom it is and what to do next, for each of the four simulated visitors, at least in part. The old one answered neither on a phone. What still weighs on the new one: it says nothing about the end of the 36 weeks, and it shows no example of the evidence.
+The new version answered more: for whom the kit is and what to do next, for each of the four simulated visitors, at least in part. On a phone, the old one did not say for whom it is, and the next step was only half clear. What still weighs on the new one: it says nothing about the end of the 36 weeks, and it shows no example of the evidence.
 
 ## What held
 Each promise says no more than its source in the packs or in "How it works". The turns of a phone, print, an open project and back, demo mode, and progress that arrives late. No older test was weakened.
