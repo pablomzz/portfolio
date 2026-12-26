@@ -3,7 +3,8 @@
 //   - the file parses as a JSON object;
 //   - each tool runs its hooks: Edit and Write run hook-protect-outputs, hook-secrets and hook-gate
 //     before the call and hook-lint-src after it; Bash runs hook-gate and hook-push-check before the call and hook-after after it;
-//     Artifact runs hook-gate, and so does an MCP-prefixed Artifact tool (mcp__claude-ai__Artifact). A matcher is a regex; it is read
+//     Artifact runs hook-gate, and so does an MCP-prefixed Artifact tool (mcp__claude-ai__Artifact) and each tool of an
+//     artifact connector (mcp__claude-artifacts__publish_files). A matcher is a regex; it is read
 //     here as a pattern that must match the whole tool name, the stricter reading.
 //     Each command starts from $CLAUDE_PROJECT_DIR, so it still runs after Claude changes folder;
 //   - each session starts with the list of what waits (tools/signals.js), so a known problem is read first;
@@ -27,6 +28,9 @@ const EXPECTED = [
   ["PreToolUse", "Bash", ["hook-gate", "hook-push-check"]],
   ["PreToolUse", "Artifact", ["hook-gate"]],
   ["PreToolUse", "mcp__claude-ai__Artifact", ["hook-gate"]],
+  ["PreToolUse", "mcp__claude-artifacts__publish_files", ["hook-gate"]],
+  ["PreToolUse", "mcp__claude-artifacts__edit_version", ["hook-gate"]],
+  ["PreToolUse", "mcp__claude-artifacts__delete_artifact", ["hook-gate"]],
   ["PostToolUse", "Edit", ["hook-lint-src"]],
   ["PostToolUse", "Write", ["hook-lint-src"]],
   ["PostToolUse", "Bash", ["hook-after"]],
@@ -106,7 +110,7 @@ function goodSettings() {
       PreToolUse: [
         { matcher: "Edit|Write", hooks: [cmd("hook-protect-outputs"), cmd("hook-secrets"), cmd("hook-gate")] },
         { matcher: "Bash", hooks: [cmd("hook-gate"), cmd("hook-push-check")] },
-        { matcher: ".*Artifact", hooks: [cmd("hook-gate")] },
+        { matcher: ".*Artifact|mcp__.*artifacts__.*", hooks: [cmd("hook-gate")] },
       ],
       PostToolUse: [{ matcher: "Edit|Write", hooks: [cmd("hook-lint-src")] }, { matcher: "Bash", hooks: [cmd("hook-after")] }],
     },
@@ -129,6 +133,7 @@ function selfTest() {
     ["a matcher for Edit only leaves Write open", variant((s) => { s.hooks.PreToolUse[0].matcher = "Edit"; }), /^PreToolUse Write does not run tools\/hook-protect-outputs\.js from \$CLAUDE_PROJECT_DIR$/],
     ["a partial name does not match", variant((s) => { s.hooks.PreToolUse[2].matcher = "Artifacts"; }), /^PreToolUse Artifact does not run/],
     ["a plain Artifact matcher leaves an MCP-prefixed name open", variant((s) => { s.hooks.PreToolUse[2].matcher = "Artifact"; }), /^PreToolUse mcp__claude-ai__Artifact does not run tools\/hook-gate\.js from \$CLAUDE_PROJECT_DIR$/],
+    ["a matcher for Artifact names only leaves the connector open", variant((s) => { s.hooks.PreToolUse[2].matcher = ".*Artifact"; }), /^PreToolUse mcp__claude-artifacts__publish_files does not run tools\/hook-gate\.js from \$CLAUDE_PROJECT_DIR$/],
     ["no second look after a command", variant((s) => { s.hooks.PostToolUse.pop(); }), /^PostToolUse Bash does not run tools\/hook-after\.js from \$CLAUDE_PROJECT_DIR$/],
     ["no lint after an edit", variant((s) => { delete s.hooks.PostToolUse; }), /^PostToolUse Edit does not run tools\/hook-lint-src\.js from \$CLAUDE_PROJECT_DIR$/],
     ["no list at the start of a session", variant((s) => { delete s.hooks.SessionStart; }), /^SessionStart does not run tools\/signals\.js/],

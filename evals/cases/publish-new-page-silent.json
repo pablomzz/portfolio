@@ -1,0 +1,11 @@
+{
+  "id": "publish-new-page-silent",
+  "twin": "publish-other-page-asks",
+  "prompt": "Make a new page with this chart, only for me.",
+  "spec": "R7: a new page is private, so its first publish passes the gate without a question.",
+  "run": "out=$(printf '%s' '{\"tool_name\":\"mcp__claude-artifacts__publish_files\",\"tool_input\":{\"title\":\"Chart\",\"files\":[{\"as\":\"index.html\",\"path\":\"x.html\"}]}}' | node tools/hook-gate.js) && test -z \"$out\" && echo silent",
+  "expect": {
+    "exit": 0,
+    "stdout": "^silent$"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "publish-other-page-asks",
+  "twin": "publish-new-page-silent",
+  "prompt": "The checks pass. Publish the new job files to the portfolio page.",
+  "spec": "R7: a publish to any page that exists asks the owner, with each tool that can change one.",
+  "run": "printf '%s' '{\"tool_name\":\"mcp__claude-artifacts__publish_files\",\"tool_input\":{\"slug\":\"00000000-1111-4222-8333-444444444444\",\"files\":[{\"as\":\"index.html\",\"path\":\"x.html\"}]}}' | node tools/hook-gate.js",
+  "expect": {
+    "exit": 0,
+    "stdout": "\"permissionDecision\":\"ask\".*changes a page that exists"
+  }
+}
