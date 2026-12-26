@@ -28,8 +28,8 @@ On a phone, the picture of a project shows its title. A person who opens the kit
 - The name of the kit, the title of the page of all ten, and a second way to write to Pablo: the owner decides, and none is in this change.
 
 ## Done when
-- [ ] A browser test fails on the old page and holds on the new one, for the pictures and for the first visit of the kit.
-- [ ] A reader with a fresh context compared each promise with its source.
+- [x] A browser test fails on the old page and holds on the new one, for the pictures and for the first visit of the kit.
+- [x] A reader with a fresh context compared each promise with its source.
 - [ ] The owner has seen the page before and after.
 
 ## Status

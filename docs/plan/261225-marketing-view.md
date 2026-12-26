@@ -26,7 +26,7 @@ Prompt: the message of the owner on 25 December, named in the intent
 3. `apps/kit/build.js`, `apps/kit/texts.js`, `apps/kit/page.js`, `apps/kit/page.css`, `apps/portfolio/studio/projects/reinvention-kit.js`: the first visit of the kit.
 4. `apps/projects.json`, `README.md`, `apps/languages/texts/reinvention-kit.es.json`: the texts.
 5. `apps/portfolio/pictures.js`, `apps/portfolio/pictures/`: the picture of the kit in two languages.
-6. `apps/kit/CLAUDE.md`, `apps/portfolio/README.md`, `docs/project/loop-learnings.md`, `docs/reviews/`: the records.
+6. `apps/kit/CLAUDE.md`, `apps/portfolio/README.md`, `docs/project/loop-learnings.md`, `docs/reviews/261225-marketing-view.md`, `docs/intent/261225-marketing-view.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: a coach with progress is taken for a new one. Test: a case of the kit with a plan, a tick, a typed profile and a chosen date.
