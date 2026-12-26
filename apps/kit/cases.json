@@ -732,6 +732,25 @@
    "find": "started on December 3, 2026",
    "source": "https://support.atlassian.com/rovo/docs/rovo-usage-limits/ read on 24 December 2026: \"On December 3, 2026, pay-as-you-go billing takes effect for Rovo credits.\"",
    "from": "A recall card asked what changes in December 2026, after the day had passed. Found by a fresh reader, 24 December 2026, before the page became public."
+  },
+  {
+   "name": "each link from the kit to a repository of its owner goes to this one",
+   "file": "src",
+   "never": "github\\.com/pablomzz/(?!portfolio[/\"'])",
+   "gone": "A visitor could not open the other address.",
+   "source": "The address of this repository, in README.md.",
+   "from": "The ideas board linked pull request numbers to a place that only the owner can open. Found by a search of the public code, 26 December 2026."
+  },
+  {
+   "name": "a pull request number on the ideas board is text, and it counts as reached",
+   "run": "(()=>{const r=toIdea({id:'t1',data:()=>({title:'T',col:'deploy',pr:'12'})}),cell=String(bkCellHTML(r,BK_STAGES.find((c)=>c[0]==='deploy')));return [/PR #12/.test(cell),/<a /.test(cell),/not reached/.test(cell)]})()",
+   "want": [
+    true,
+    false,
+    false
+   ],
+   "source": "The intent docs/intent/261226-ideas-board-links.md. The owner saves the number on the card, so the pull request exists.",
+   "from": "The number was a link to a place that only the owner can open. Found by a search of the public code, 26 December 2026."
   }
  ],
  "known": []
