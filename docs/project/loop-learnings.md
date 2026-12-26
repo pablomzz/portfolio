@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: a part of the job board that only its owner sees
+- Learned: a second list beside the public one broke a rule that nobody had written down. The board forgot a role that it had just got, because the card of the role that "left the list" was cleared after the new list was made. The new case found it before a person could.
+- Learned: the question "is this the owner" on the page only saves a request. The rule of the database is what keeps others out, so the self-test looks for the rule, and the steps read the live rule before any data goes in.
+- Learned: a list of names beside the rows still tells what was in the rows. The reader with a fresh context found companies in the public file that only a role outside it has.
+- Learned: an empty collection gives the right answer to everyone, so a check of a rule needs a document. The steps try the rule with a made-up one first.
+- Learned: a case that looks for a line of code passes while the line does harm somewhere else. `apps/job-funnel/owner-check.js` runs the start of the page and counts the reads. Ten mistakes made on purpose each turned a test red.
+- **Rule or check changed:** `npm run check:public` also fails when the page does not declare the rule of the owner's part. `npm run check:funnel` counts who asks for it. The plan is `docs/plan/261226-owner-layer.md`.
+- Open: the real page with a second account. The tests use a made-up claude.ai.
+
 ## 261226: what the page says about itself
 
 - **Learned:** the records of what went wrong were public, and no page led to them. A visitor sees a page, and not a folder.

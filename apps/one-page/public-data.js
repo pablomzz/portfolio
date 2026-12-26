@@ -10,7 +10,7 @@ const path = require("path");
 
 const FILES = ["jobs-core.json", "jobs-detail.json", "companies.json"];
 // The place of each field in a row of jobs-core.json (decodeCore() in the board's index.html reads the same order).
-const [ID, , COMPANY, , URL_AT, DAYS, SCORE, , WHY, GAPS, ELIG, SRC, STAGE, , , WORDS] = Array(17).keys();
+const [ID, , COMPANY, LOC, URL_AT, DAYS, SCORE, , WHY, GAPS, ELIG, SRC, STAGE, , , WORDS] = Array(17).keys();
 const TEXT = 3;
 
 const PERSON_PAGE = /linkedin\.com\/(in|pub|posts|feed|mwlite)\/|lnkd\.in\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
@@ -33,7 +33,9 @@ function company(key, all) {
   return co;
 }
 
-function clean({ core, detail, companies }) {
+// The files that anyone may read. With "owner" it gives the roles that the public files leave out, for owner-data.js: the same
+// cleaning, and no row about a private person either.
+function clean({ core, detail, companies }, reader = "everyone") {
   const src = core.k.src || [], elig = core.k.elig || [];
   const postSources = new Set(["LinkedIn post", "Instagram"].map((s) => src.indexOf(s)).filter((i) => i >= 0));
   const linkedIn = new Set([...postSources, src.indexOf("LinkedIn")].filter((i) => i >= 0));
@@ -42,7 +44,8 @@ function clean({ core, detail, companies }) {
   core.r.forEach((row, i) => {
     const more = detail.r[i] || ["", "", "", ""], text = String(more[TEXT] || "");
     // A post by a private person: the link opens that person's profile, so the whole row stays out.
-    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || onlyLinkedIn(row, (s) => linkedIn.has(s))) return;
+    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => postSources.has(s)))) return;
+    if (onlyLinkedIn(row, (s) => linkedIn.has(s)) !== (reader === "owner")) return;
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
@@ -58,8 +61,14 @@ function clean({ core, detail, companies }) {
   const day = (r) => (Number.isFinite(r[DAYS]) ? r[DAYS] : 1e9);
   rows.sort(([a], [b]) => day(a) - day(b) || (String(a[ID]) < String(b[ID]) ? -1 : 1));
   const k = { ...core.k, gaps: [], st: ["sourced"], src: src.map((s, i) => (postSources.has(i) ? "Other" : s)), elig: elig.map((e, i) => (i === home && country >= 0 ? "Argentina" : e)) };
-  const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name);
-  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, co.n && !noPerson(co.n) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
+  // A company, a place or a limit that only a role outside these files has stays out as well.
+  const inFile = new Set(rows.map(([r]) => r[COMPANY])), away = new Set(core.r.map((r) => noPerson(r[COMPANY])).filter((n) => !inFile.has(n)));
+  const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name && (reader === "owner" || !away.has(name)));
+  const named = new Set(names.map(([, key]) => key)), left = new Set(Object.entries(companies.a || {}).filter(([, key]) => !named.has(key)).map(([, key]) => key));
+  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, left.has(key) || (co.n && !noPerson(co.n)) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
+  const places = new Set(rows.flatMap(([r]) => r[LOC])), limits = new Set(rows.map(([r]) => r[ELIG]));
+  k.loc = core.k.loc.map((x, i) => (places.has(i) ? x : ""));
+  k.elig = k.elig.map((x, i) => (limits.has(i) ? x : ""));
   return {
     core: { ...core, k, r: rows.map(([r]) => r) },
     detail: { ...detail, r: rows.map(([, m]) => m) },
@@ -94,15 +103,15 @@ function write(dir, files) {
 }
 
 function selfTest() {
-  const row = (id, company, url, days, score, extra = {}) => [id, "Coach", company, [0], url, days, score, [0], extra.why || [0, 1], extra.gaps || [0], extra.elig || 0, extra.src || [0], 1, 1, 0, [1], 0];
+  const row = (id, company, url, days, score, extra = {}) => [id, "Coach", company, [extra.loc || 0], url, days, score, [0], extra.why || [0, 1], extra.gaps || [0], extra.elig || 0, extra.src || [0], 1, 1, 0, [1], 0];
   const files = {
-    core: { v: 2, base: "2026-12-21", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["25+ yrs asked"], elig: ["Argentina", "Córdoba"], src: ["Company site", "LinkedIn post", "LinkedIn"], st: ["sourced", "apply"] },
+    core: { v: 2, base: "2026-12-21", k: { loc: ["Argentina", "Other City"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["25+ yrs asked"], elig: ["Argentina", "Córdoba"], src: ["Company site", "LinkedIn post", "LinkedIn"], st: ["sourced", "apply"] },
       r: [row("a", "Northwind Example (via Ana Example, Recruiter)", "https://example.com/1", 9, 80), row("b", "Contoso Example", "https://www.linkedin.com/in/ana-example/", 2, 70),
         row("c", "Fabrikam Example (an Adatum company)", "https://example.com/3", 2, 60, { elig: 1 }), row("d", "Wingtip Example", "https://example.com/4", 5, 50), row("e", "Tailspin Example", "https://example.com/5", 1, 40, { src: [1] }),
-        row("f", "Litware Example", 0, 3, 30, { src: [2] }), row("g", "Proseware Example", 0, 12, 20, { src: [2, 0] }),
+        row("f", "Litware Example", 0, 3, 30, { src: [2], loc: 1 }), row("g", "Proseware Example", 0, 12, 20, { src: [2, 0] }),
         row("h", "Trey Example", "https://www.linkedin.com/jobs/view/1/", 13, 10, { src: [] })] },
     detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"], ["", "", "", "z"], ["", "", "", "Ask https://ar.linkedin.com/in/ana-example-1b2/?x=1, https://www.linkedin.com/feed/update/urn:li:activity:1/ or https://lnkd.in/abc, or see linkedin.com/company/proseware."], ["", "", "", ""]] },
-    companies: { c: { northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam" } },
+    companies: { c: { litware: { t: "P", n: "Litware Example" }, northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Litware Example": "litware", "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam" } },
   };
   const before = problems(files), out = clean(files), after = problems(out), text = JSON.stringify(out);
   const cases = [
@@ -117,6 +126,7 @@ function selfTest() {
     ["the link to a person's profile is gone, and the one to a company stays", out.detail.r[2][TEXT] === "Ask [profile removed], [profile removed] or [profile removed], or see linkedin.com/company/proseware."],
     ["a company has no rating and no guess about its AI, and keeps its news", !("gd" in out.companies.c.fabrikam) && !("ai" in out.companies.c.fabrikam) && out.companies.c.fabrikam.news.length === 1],
     ["a company of the owner has no news, and the board says why", !("news" in out.companies.c["accenture example"]) && out.companies.c["accenture example"].b === "own"],
+    ["a company, a place or a limit that only a role outside the files has is not in them", !/Litware|Wingtip|"litware"/.test(text) && !out.core.k.loc.includes("Other City") && out.core.k.loc[0] === "Argentina" && "fabrikam" in out.companies.c],
     ["the first files did not change", problems(files).length === 12],
   ];
   const bad = cases.filter(([, ok]) => !ok);

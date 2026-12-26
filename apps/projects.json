@@ -96,7 +96,7 @@
   "drawing": "bag",
     "colour": "#6e5dc6",
   "phone": {"left": 30, "top": 0, "width": 760},
-  "needs": {"db": {}, "user": {}, "sample": {}, "downloads": {}, "dictation": {}, "tts": {}}
+  "needs": {"db": {"rules": [{"path": "owner", "read": "owner", "write": "owner"}]}, "user": {}, "sample": {}, "downloads": {}, "dictation": {}, "tts": {}}
  },
  {
   "id": "roleplay-academy",
