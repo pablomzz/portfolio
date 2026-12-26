@@ -1,6 +1,6 @@
 // node tools/test-tools.js
 // Fixture tests for the builder checks that had none: check-plan-order, check-fix-order, check-plan-diff,
-// check-loop and check-config. Each test builds a small temp repo or folder, runs the check there, and
+// check-loop, check-config and lib. Each test builds a small temp repo or folder, runs the check there, and
 // compares the exit code and output. The git checks run from a copy of the script and tools/lib.js
 // inside the temp repo, because they read the repo that holds them. Prints PASS or FAIL per test, then
 // "tool tests: N/M ok", and exits 1 on any failure. It lives in tools/, not tests/ (the owner gate).
@@ -73,8 +73,8 @@ function mergedRepo(tools, side, after) {
   return dir;
 }
 
-function run(dir, script, extraEnv = {}) {
-  const res = spawnSync("node", [path.join(dir, "tools", script)], { cwd: dir, env: { ...env, ...extraEnv }, encoding: "utf8" });
+function run(dir, script, extraEnv = {}, args = []) {
+  const res = spawnSync("node", [path.join(dir, "tools", script), ...args], { cwd: dir, env: { ...env, ...extraEnv }, encoding: "utf8" });
   return { status: res.status, out: res.stdout || "" };
 }
 
@@ -214,6 +214,14 @@ const tests = [
     fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/^## Passes$/m, "## Review passes").split("Findings: important=").join("Tally:"));
     const r = run(root, "check-config.js", { CONFIG_ROOT: dir, CONFIG_TODAY: today });
     return r.status === 1 && /^CONFIG REVIEW\.md has no "## Passes" section$/m.test(r.out) && /^CONFIG REVIEW\.md has no tally rule/m.test(r.out) && /^config check: 2 problem\(s\)$/m.test(r.out);
+  }],
+  ["a self-test inside a git hook leaves the repository of the hook alone", () => {
+    const real = repo([], []), head = () => execFileSync("git", ["log", "--all", "--format=%H"], { cwd: real, env, encoding: "utf8" });
+    const before = head();
+    // The names of this file's own commits would win over the ones that the self-test chooses.
+    const names = Object.fromEntries(["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"].map((k) => [k, undefined]));
+    const r = run(root, "check-push.js", { ...names, GIT_DIR: path.join(real, ".git"), GIT_INDEX_FILE: path.join(real, ".git", "index") }, ["--self-test"]);
+    return r.status === 0 && head() === before;
   }],
 ];
 
