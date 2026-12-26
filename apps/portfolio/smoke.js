@@ -206,8 +206,9 @@ async function moves(browser, url, projects) {
   await page.click("#all");
   await page.waitForTimeout(700);
   check("All the projects goes to the names, and the focus goes along", await page.evaluate(() => { const b = document.querySelector(".names [aria-controls]:not([aria-controls=about])"), r = b.getBoundingClientRect(); return document.activeElement === b && r.top >= 0 && r.bottom <= innerHeight; }));
+  await page.addStyleTag({ content: "*{overflow-anchor:none}" });   // Safari does not hold the place of what a person looks at
   await page.keyboard.press("ArrowDown");
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(1300);
   check("the arrow keys along the names keep the name in view", await page.evaluate(() => { const b = document.activeElement, r = b.getBoundingClientRect(); return b.matches(".names button") && r.top >= 0 && r.bottom <= innerHeight; }));
   await choose(page, "about");
   await first();

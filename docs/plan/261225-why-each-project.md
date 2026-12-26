@@ -7,7 +7,7 @@
 Written here, because the change is one view, the front page:
 1. Each project has `idea` in `apps/projects.json`, in English and in Spanish: one or two sentences, taken from its story. The slide shows it under the line, also on a phone.
 2. The build stops when an idea is missing, or has more than 30 words.
-3. The first slide says, above "Start here", that every project can be opened and that each one shows how it was built.
+3. The first slide says, after the introduction and above "Start here", that every project can be opened and that each one shows how it was built.
 4. Noche de los Museos is the last project, here and in the README.
 5. A printed page has the ideas too.
 6. Below 900 pixels, the row of slides is as high as the slide that shows. The picture of a project keeps the part that `phone` names, at its own size.

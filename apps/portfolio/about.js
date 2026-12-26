@@ -41,8 +41,8 @@ function slide() {
    ${both("p", about.line, ' class="say"')}
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
    <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
-   <h3 data-es="Para empezar">Start here</h3>
    ${both("p", about.here, ' class="can"')}
+   <h3 data-es="Para empezar">Start here</h3>
    <ol class="first">
 ${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
     <li class="all"><button type="button" id="all">${both("span", about.all)}</button></li>
