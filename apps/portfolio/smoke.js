@@ -96,6 +96,8 @@ const read = () => {
     filled: pic.left <= box.left + 1 && pic.top <= box.top + 1 && pic.right >= box.right - 1 && pic.bottom >= box.bottom - 1,
     top: view.top >= 0, whole: frame.left >= view.left && frame.right <= view.right + 1, edge: Math.round(Math.min(view.right, beside.right) - Math.max(view.left, beside.left)),
     cut: [...slide.querySelectorAll("h2,.say,.act a,.act button"), ...names.map((b) => b.lastElementChild), document.querySelector("h1")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent),
+    // 1 is the size that "phone" in projects.json asks for. More is a picture that a high slide has enlarged. Then its title is cut.
+    zoom: innerWidth < 900 && img.naturalWidth ? +(Math.max(pic.width / img.naturalWidth, pic.height / img.naturalHeight) / (pic.width / img.naturalWidth)).toFixed(2) : 1, empty: innerWidth < 900 ? Math.round(view.bottom - frame.bottom) : 0,
     away: innerWidth < 900 ? [] : names.filter((b) => b.getBoundingClientRect().bottom > innerHeight).map((b) => b.textContent),
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     low: [...document.querySelectorAll("button,.act a,#bar a,#bar select")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length,
@@ -130,9 +132,12 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   for (const p of projects) {
     await choose(page, p.id);
     await stands(page, p.id);
+    // Below 900 pixels the row takes a moment to get the height of the slide.
+    await page.waitForFunction((id) => innerWidth >= 900 || Math.abs(document.querySelector("#slides").getBoundingClientRect().bottom - document.getElementById(id).getBoundingClientRect().bottom) <= 1, p.id, { timeout: 3000 }).catch(() => {});
     const got = await page.evaluate(read);
     check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
     check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all ten names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
     const f = await frameOf(page, p.id);
@@ -186,6 +191,28 @@ async function moves(browser, url, projects) {
   await goes("a swipe from the slide about Pablo", ids[0], () => swipe(-230));
   await swipe(230);
   check("a swipe back to the slide about Pablo", await first(), await page.evaluate(() => [...document.querySelectorAll(".slide:not([inert])")].map((x) => x.id)));
+  // From far down the long first slide, a swipe goes to the start of the next one, and not to what stands below it.
+  await page.evaluate(() => scrollTo(0, 700));
+  const low = await page.evaluate(() => scrollY);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 340, y: 300 }] });
+  for (let i = 1; i <= 10; i += 1) { await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 340 - 23 * i, y: 300 }] }); await page.waitForTimeout(12); }
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await goes("a swipe from far down the first slide", ids[0], async () => {});
+  await page.waitForTimeout(700);
+  const title = await page.evaluate((id) => { const r = document.querySelector(`#${id} h2`).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }, ids[0]);
+  check("the title of the new slide is in view after it", low > 300 && title, { low, title });
+  await page.click("#prev");
+  await first();
+  await page.click("#all");
+  await page.waitForTimeout(700);
+  check("All the projects goes to the names, and the focus goes along", await page.evaluate(() => { const b = document.querySelector(".names [aria-controls]:not([aria-controls=about])"), r = b.getBoundingClientRect(); return document.activeElement === b && r.top >= 0 && r.bottom <= innerHeight; }));
+  await page.addStyleTag({ content: "*{overflow-anchor:none}" });   // Safari does not hold the place of what a person looks at
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(1300);
+  check("the arrow keys along the names keep the name in view", await page.evaluate(() => { const b = document.activeElement, r = b.getBoundingClientRect(); return b.matches(".names button") && r.top >= 0 && r.bottom <= innerHeight; }));
+  await choose(page, "about");
+  await first();
+  await page.evaluate(() => scrollTo(0, 0));
   await goes("the arrow from the slide about Pablo", ids[0], () => page.click("#next"));
   await goes("a swipe shows the next one", ids[1], () => swipe(-230));
   await goes("a strong swipe moves one step only", ids[2], () => swipe(-300));
@@ -597,6 +624,9 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     };
   });
   check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide:not(.me)")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
+  check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
+  check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
   check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
@@ -624,6 +654,7 @@ async function main(shots) {
   const projects = readList();
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
   check("the build stops when a project has no text", /has no "about"/.test(stop({ about: "" })));
+  check("the build stops when a project has no idea, or a long one", /has no "idea"/.test(stop({ idea: "" })) && /has no "idea" in Spanish/.test(stop({ es: { ...projects[0].es, idea: "" } })) && /idea of more than 30/.test(stop({ idea: "Ten words are in this one, and it is short. ".repeat(4) })));
   check("the build stops when a project has no Spanish text", /has no "about" in Spanish/.test(stop({ es: { ...projects[0].es, about: "" } })));
   check("the build stops when a project does not say what a phone shows of its picture", /needs "phone"/.test(stop({ phone: { left: 900, top: 0, width: 800 } })) && /needs "phone"/.test(stop({ phone: undefined })));
   check("the build stops when a project has no source", /needs a folder/.test(stop({ folder: "apps/nothing" })));
