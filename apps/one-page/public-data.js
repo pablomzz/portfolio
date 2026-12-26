@@ -133,7 +133,7 @@ if (require.main === module) {
     const found = problems(read(dir));
     const board = path.join(dir, "index.html");
     if (fs.existsSync(board) && !fs.readFileSync(board, "utf8").includes("const ORIGINAL=false;")) found.push("the page still offers one person's own scores");
-    found.forEach((p) => console.log("NOT PUBLIC " + p));
+    found.forEach((p) => console.log("PERSONAL " + p));
     console.log(found.length ? "public data check: do not publish this page" : "public data check: ok");
     process.exitCode = found.length ? 1 : 0;
   }

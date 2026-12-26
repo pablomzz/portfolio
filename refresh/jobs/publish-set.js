@@ -17,7 +17,7 @@ const own = publicData.read(from);
 const clean = publicData.clean(own);
 const found = publicData.problems(clean);
 if (found.length) {
-  found.forEach((p) => console.log("NOT PUBLIC " + p));
+  found.forEach((p) => console.log("PERSONAL " + p));
   console.log("publish set: stopped, nothing was written");
   process.exit(1);
 }
@@ -25,4 +25,4 @@ for (const [name, files] of Object.entries({ own, public: clean })) {
   fs.mkdirSync(path.join(to, name), { recursive: true });
   publicData.write(path.join(to, name), files);
 }
-console.log(`publish set: ${own.core.r.length} roles in own/, ${clean.core.r.length} in public/, public/ is ready for anyone`);
+console.log(`publish set: ${own.core.r.length} roles in own/, ${clean.core.r.length} in public/, nothing personal in public/`);
