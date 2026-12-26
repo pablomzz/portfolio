@@ -28,6 +28,12 @@
 .ov-grid .pick-card strong{white-space:normal;overflow:visible}
 .ov-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));grid-auto-flow:row;overflow:visible}
 .ov-more{margin-top:var(--s-150)}
+.ov-get{font-size:14px;line-height:1.45;color:var(--ds-text-subtle)}
+#sec-overview .sec-h p{text-wrap:balance}
+.ov-more+.jn{margin-top:var(--s-300,24px)}
+.ov-get b{display:block;font-size:12px;font-weight:600;color:var(--ds-text)}
+/* with no plan chosen, the top of the page has no week, no date and no count */
+.kit-new :is(.top .shelf-box,.brand .tagline,.sp-t small,.n[data-n="rc"]){display:none!important}
 .focus3~.cols>.block:has(>.today-see)>:is(ul.checks,h3+p){display:none}
 .one-undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;gap:var(--s-150);align-items:center;padding:10px 16px;background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:var(--r-200);box-shadow:var(--ds-shadow-raised)}
 .one-undo[hidden]{display:none}
