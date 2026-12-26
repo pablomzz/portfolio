@@ -1,19 +1,17 @@
-// Temporary: pictures of the front page for a person to look at. They go to the log as text.
+// Temporary: pictures of the kit and its slide for a person to look at. They go to the log as text.
 const fs = require("fs"), os = require("os"), path = require("path");
 const { chromium } = require("playwright");
 const { serve } = require("../one-page/test-page.js");
 const { build } = require("./build.js");
 const phone = { width: 390, height: 760 }, desk = { width: 1366, height: 768 };
-const go = (id) => ({ press: `.names [aria-controls="${id}"]` });
-const SHOTS = [
-  ["phone-en-1", phone, "en", "light", ""], ["phone-es-1", phone, "es", "light", ""], ["desk-en-1", desk, "en", "light", ""], ["desk-es-1", desk, "es", "light", ""], ["desk-en-dark", desk, "en", "dark", ""], ["phone-es-dark", phone, "es", "dark", ""],
-  ["phone-en-full", phone, "en", "light", "", { full: true }], ["phone-320-es", { width: 320, height: 640 }, "es", "light", "", { full: true }], ["desk-1024-es", { width: 1024, height: 768 }, "es", "light", ""], ["desk-1920-en", { width: 1920, height: 1080 }, "en", "light", ""], ["desk-1280x600-es", { width: 1280, height: 600 }, "es", "light", ""], ["tablet-768-en", { width: 768, height: 1024 }, "en", "light", ""],
-  ["phone-en-2", phone, "en", "light", "", go("augenloop-toolkit")], ["phone-es-kit", phone, "es", "light", "", go("reinvention-kit")], ["desk-en-augen", desk, "en", "light", "", go("augenloop-toolkit")], ["desk-es-kit", desk, "es", "light", "", go("reinvention-kit")], ["desk-en-sdlc", desk, "en", "light", "", go("ai-native-sdlc")], ["desk-en-funnel", desk, "en", "light", "", go("job-funnel")],
-  ["desk-en-details", desk, "en", "light", "", { press: ['.names [aria-controls="augenloop-toolkit"]', "#augenloop-toolkit .act button"] }],
-  ["phone-en-about", phone, "en", "light", "#about", { full: true }], ["desk-en-about", desk, "en", "light", "#about", { full: true }], ["desk-es-about", desk, "es", "dark", "#about", { full: true }],
-  ["phone-en-story", phone, "en", "light", "#reinvention-kit-built", { full: true }], ["desk-en-story", desk, "en", "light", "#augenloop-toolkit-built", { full: true }], ["desk-es-story", desk, "es", "light", "#ai-native-sdlc-built"],
-  ["desk-en-open-augen", desk, "en", "light", "#augenloop-toolkit", { wait: 2500 }], ["desk-en-open-kit", desk, "en", "light", "#reinvention-kit", { wait: 3500 }], ["phone-en-open-augen", phone, "en", "light", "#augenloop-toolkit", { wait: 2500 }],
-];
+const SHOTS = [];
+for (const [n, v] of [["phone", phone], ["desk", desk]]) for (const l of ["en", "es"]) {
+  SHOTS.push([`${n}-${l}-slide`, v, l, "", { press: '.names [aria-controls="reinvention-kit"]' }]);
+  SHOTS.push([`${n}-${l}-kit`, v, l, "#reinvention-kit", {}]);
+  SHOTS.push([`${n}-${l}-over`, v, l, "#reinvention-kit", { tab: "overview", full: true }]);
+}
+SHOTS.push(["desk-en-kitfull", { width: 1366, height: 2600 }, "en", "#reinvention-kit", {}], ["desk-en-path", { width: 1366, height: 1800 }, "en", "#reinvention-kit", { tab: "path" }], ["desk-en-how", { width: 1366, height: 1600 }, "en", "#reinvention-kit", { tab: "how" }], ["desk-en-1", desk, "en", "", {}], ["desk-es-1", desk, "es", "", {}], ["phone-en-1", phone, "en", "", {}], ["phone-es-1", phone, "es", "", {}],
+["desk-en-demo", desk, "en", "#reinvention-kit", { demo: true }],["desk-en-week1", { width: 1366, height: 1600 }, "en", "#reinvention-kit", { click: "[data-demo-week1]" }]);
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "look-"));
   build(path.join(dir, "one"));
@@ -22,15 +20,24 @@ const SHOTS = [
   const left = [...SHOTS];
   await Promise.all([0, 1, 2, 3].map(async () => {
     while (left.length) {
-      const [name, viewport, lang, colorScheme, hash, { press, full = false, wait = 500 } = {}] = left.shift();
-      const context = await browser.newContext({ viewport, colorScheme, locale: lang === "es" ? "es-AR" : "en-US", deviceScaleFactor: viewport.width < 600 ? 1.5 : 1, reducedMotion: "reduce" });
-      const page = await context.newPage();
+      const [name, viewport, lang, hash, { press, tab, click, demo, full = false } = {}] = left.shift();
+      const vp = full ? { width: viewport.width, height: viewport.width < 600 ? 2600 : 1500 } : viewport;
+      const context = await browser.newContext({ viewport: vp, locale: lang === "es" ? "es-AR" : "en-US", deviceScaleFactor: viewport.width < 600 ? 1.5 : 1, reducedMotion: "reduce" });
+      const page = await context.newPage(); page.setDefaultTimeout(15000);
       try {
         await page.goto(url + hash, { waitUntil: "networkidle" });
-        for (const one of [press || []].flat()) await page.click(one);
+        if (press) await page.click(press);
+        if (hash) {
+          await page.waitForTimeout(4500);
+          const f = page.frames().find((x) => x.url().includes("reinvention-kit"));
+          if (tab) await f.evaluate((t) => document.querySelector(`[data-tab="${t}"]`).click(), tab);
+          if (click) await f.evaluate((t) => document.querySelector(t).click(), click);
+          if (demo) await f.evaluate(() => { const b = document.querySelector("[data-demo-on],[data-demo]"); if (b) b.click(); console.log(!!b); });
+          if (full || tab || click) console.log("TEXT " + name + " " + JSON.stringify(await f.evaluate(() => [...document.querySelectorAll("main section")].filter((s) => s.checkVisibility()).map((s) => s.innerText).join("\n").slice(0, 6000))).slice(0, 6500));
+        }
         await page.mouse.move(2, 2);
-        await page.waitForTimeout(wait);
-        const shot = await page.screenshot({ type: "jpeg", quality: 68, fullPage: full });
+        await page.waitForTimeout(700);
+        const shot = await page.screenshot({ type: "jpeg", quality: 68 });
         console.log(`PIC ${name} ${shot.toString("base64")}`);
       } catch (e) { console.log(`FAIL ${name} ${e.message.split("\n")[0]}`); }
       await context.close();
