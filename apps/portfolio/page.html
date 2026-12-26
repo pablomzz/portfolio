@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live portfolio</title>
+<title>Pablo Mazzeo: AI transformation and enablement</title>
 <meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI transformation and enablement. It starts with a short introduction and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
 <meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and ten projects to open and try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +270,8 @@ function speak(l){
  title();
  pictures();
 }
-function title(){const page=lang==='es'?'Portfolio en vivo':'Live portfolio';const item=open||reading,name=item&&nameOf(item);if(reading===slides[0]){document.title=`${lang==='es'?'Sobre':'About'} ${name} · ${page}`;return}document.title=open?`${name} · ${page}`:reading?`${lang==='es'?`Cómo se hizo ${name}`:`How ${name} was built`} · ${page}`:page}
+// The first page has the whole title, because that is what a shared link shows. A project, or how it was built, comes before the name of its author.
+function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{

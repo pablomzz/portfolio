@@ -629,6 +629,8 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
   check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
+  const tab = await page.title();
+  check(at + "the title says who and what, for a tab and for a link that somebody shares", tab === (es ? "Pablo Mazzeo: transformación y adopción de IA" : "Pablo Mazzeo: AI transformation and enablement"), tab);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
   await page.click("#about .act a");
   await page.waitForSelector('#stories [data-of="about"]');
@@ -637,7 +639,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
     return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
   });
-  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title.startsWith(es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title === (es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
   check(at + "axe finds nothing", !read.axe.length, read.axe);
   if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
   await page.click(`#stories [data-of="about"] .proof a`);
