@@ -39,9 +39,8 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .go button:hover{background:var(--hover)}
 .go [aria-disabled=true]{opacity:.35;cursor:default}
 
-/* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows.
-   Below 900 pixels the row is as high as the slide that shows (fit), so a long slide does not enlarge the pictures of the others. */
-.slides{grid-area:slides;position:relative;display:flex;align-items:flex-start;transition:height .25s;gap:var(--gap);margin-top:10px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-inline:var(--gutter);scrollbar-width:none}
+/* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows. */
+.slides{grid-area:slides;position:relative;display:flex;gap:var(--gap);margin-top:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-inline:var(--gutter);scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
@@ -51,8 +50,6 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .slide.me .say{max-width:44ch;text-wrap:pretty}
 .intro{display:grid;gap:10px;margin-bottom:22px;max-width:62ch;font-size:16px;line-height:1.5}
 .slide .say{font:italic 400 18px/1.38 var(--serif);margin-top:10px;max-width:32ch;text-wrap:balance}
-.idea{margin-top:10px;max-width:46ch;font-size:16px;line-height:1.45;text-wrap:pretty}
-.can{margin:0 0 22px;max-width:62ch;font-size:16px;line-height:1.5}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .act a{position:relative;background:var(--own);color:#fff}
@@ -68,15 +65,13 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .me h3{margin:0 0 6px}
 .first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
 .first li+li{border-top:1px solid var(--line)}
-.first button{width:100%;border:0;background:none;text-align:left;cursor:pointer}
-.first :is(a,button){counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
-.first :is(a,button)::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
-.first :is(a,button)::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
-.first button::after{rotate:135deg}
-.first :is(a,button):hover span{text-decoration:underline;text-underline-offset:4px}
+.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
+.first a::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
+.first a::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
+.first a:hover span{text-decoration:underline;text-underline-offset:4px}
 .slide.me.light::before{inset:70% 0 0}
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
-.shot{flex:1;position:relative;display:block;min-height:190px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
+.shot{flex:1;position:relative;display:block;min-height:134px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
 .shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
 /* In the dark a picture of a light page is too bright beside the rest. */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shot img{filter:brightness(.8)}}:root[data-theme=dark] .shot img{filter:brightness(.8)}
@@ -116,7 +111,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
  footer{align-self:end;padding:10px 12px 10px 32px}
  footer span{font-size:16px}footer a{padding:4px 0}
- .slides{position:sticky;top:0;height:100svh!important;align-items:stretch;transition:none;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
+ .slides{position:sticky;top:0;height:100svh;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
  .slide .d::before{width:26px;height:26px}
@@ -128,7 +123,6 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
  .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}.slide.me .say{max-width:52ch}
  .act{margin:20px 0 clamp(20px,4svh,40px)}
- .first .all{display:none}
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
@@ -137,7 +131,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 @media(min-width:900px) and (max-width:1139px){.me .facts,.me .first{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}.me .first a{min-height:0;padding:12px 16px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
 @media(min-width:900px) and (max-height:860px){.me .words{display:none}}
 @media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .first a{min-height:0;padding:12px 16px}.me .words{display:none}.act{margin:14px 0 18px}.slide h2{font-size:56px;padding-right:190px}}
-@media(min-width:900px){.can{max-width:1040px}.slide.me{overflow:hidden auto;scrollbar-width:thin}}
+@media(min-width:900px){.slide.me{overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}}
@@ -146,7 +140,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
 isolation:isolate;position:relative;background:radial-gradient(circle at var(--x,72%) var(--y,24%),var(--glow),transparent 46%),linear-gradient(var(--sky),var(--deep))}
 .light::before,.light::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.light::before{background:color-mix(in oklab,var(--own) 62%,light-dark(#fff,#0b0d10));-webkit-mask:var(--h1) center/100% 100% no-repeat,var(--h2) center/100% 100% no-repeat;mask:var(--h1) center/100% 100% no-repeat,var(--h2) center/100% 100% no-repeat;opacity:.5}
+.light::before{background:color-mix(in oklab,var(--own) 62%,light-dark(#fff,#0b0d10));-webkit-mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;mask:var(--h1) center/100% 100%,var(--h2) center/100% 100%;opacity:.5}
 .light::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M309 136Q331 146 353 157Q375 168 396 180Q417 191 438 202Q459 214 479 225M23 482Q52 479 82 476Q111 475 141 474Q171 473 201 474Q231 475 261 477Q291 480 320 483Q349 486 378 490Q407 495 436 500M604 819Q634 819 664 819Q694 820 724 821Q754 821 784 823Q814 824 844 825Q874 826 904 827Q934 828 964 829M-17 390Q13 388 43 387Q72 387 102 388Q132 389 162 391Q192 394 221 397M214 496Q244 497 274 498Q304 501 333 503Q363 507 392 510Q421 515 450 519M883 111Q898 125 913 138Q929 151 946 164Q962 177 980 189Q997 202 1016 214Q1035 226 1054 238Q1074 250 1095 261M659 525Q686 532 713 539Q740 546 767 553Q794 560 822 566Q849 573 876 579M598 357Q621 367 644 378Q666 388 690 398Q713 408 736 418Q760 428 784 438Q808 447 832 457Q857 466 882 475M-7 773Q17 763 42 754Q67 745 93 737Q120 730 147 723Q175 717 203 712Q232 707 261 703Q291 700 320 697Q350 695 380 694M418 487Q446 492 474 498Q502 503 530 509Q558 516 585 522Q613 529 640 535Q668 542 695 549Q722 555 750 562Q777 569 804 575M579 614Q608 618 637 622Q665 627 694 631Q723 636 752 641Q781 645 809 650M603 575Q631 580 660 586Q688 591 716 597Q744 603 772 608Q801 614 829 619Q857 624 886 630Q914 635 943 639Q972 644 1001 648M51 641Q79 634 107 629Q135 624 164 619Q193 616 223 613Q253 611 283 609M646 447Q671 456 696 464Q721 473 746 482Q772 490 798 499Q823 507 849 515Q876 523 902 530Q929 537 956 545Q983 551 1011 558Q1039 564 1067 570Q1095 575 1123 580M826 419Q850 429 873 439Q898 448 922 457Q947 466 973 475Q998 483 1024 491Q1051 499 1078 506Q1105 513 1133 519Q1160 525 1189 531Q1217 536 1246 540Q1275 544 1304 548M352 224Q375 234 398 244Q421 254 444 265Q466 276 488 286Q510 297 532 308Q554 318 577 329Q599 340 621 351M737 220Q754 232 772 245Q790 257 808 270Q827 282 846 294Q866 306 886 318Q906 329 927 340Q949 352 971 362Q993 373 1016 383M539 788Q569 787 599 788Q629 788 659 789Q689 790 719 791Q748 793 778 794Q808 796 838 797Q868 799 898 800Q928 802 958 803Q987 804 1017 805Q1047 806 1077 807M268 882Q296 876 325 871Q354 867 383 863Q412 859 441 856Q471 854 501 852M524 148Q541 161 559 174Q577 186 594 199Q612 211 630 224Q648 236 667 249Q685 261 704 273Q723 285 743 297Q762 309 782 321M113 440Q143 440 173 441Q203 442 233 445Q262 447 292 451Q321 455 350 459M1037 70Q1053 83 1071 95Q1088 108 1106 120Q1125 133 1144 145Q1164 156 1185 168Q1206 179 1227 190Q1250 201 1273 211Q1296 221 1320 231M328 315Q354 323 379 332Q405 340 430 349Q455 358 480 367Q505 376 529 385Q554 394 578 403Q603 413 627 422Q652 431 676 441Q701 450 726 459Q751 468 776 477M601 411Q625 420 650 429Q674 438 699 448Q724 457 749 466Q774 475 799 483M1017 427Q1042 436 1067 444Q1093 453 1119 461Q1145 468 1172 475Q1200 482 1228 488M9 631Q36 624 64 618Q92 612 120 607Q149 603 178 599Q208 596 238 594Q268 593 298 593Q328 593 358 593Q388 595 417 597Q447 599 477 602Q506 605 535 608M264 347Q292 353 320 360Q347 367 374 374Q400 381 427 389Q453 397 479 405Q505 413 530 422Q556 430 581 439Q607 447 632 456M-34 416Q-5 413 25 410Q55 409 85 409Q115 409 145 410Q175 412 204 414Q234 417 263 421Q292 425 321 429M636 444Q662 453 687 462Q712 471 737 479Q763 488 788 496Q814 504 840 512Q866 520 893 528Q919 535 946 543M816 116Q831 130 846 143Q861 156 877 169Q893 182 910 195Q927 208 945 220Q963 233 982 245Q1001 257 1021 269M394 825Q423 822 453 820Q483 818 513 817Q542 816 572 815Q602 815 632 815Q662 816 692 816Q722 817 752 818Q782 819 812 820Q842 821 872 823Q902 824 932 825M32 404Q62 403 92 403Q122 404 152 405Q181 407 211 410Q240 413 270 417Q298 421 327 426Q355 431 384 437Q411 443 439 449M947 737Q977 740 1006 742Q1036 744 1066 746Q1096 747 1126 748Q1156 749 1186 750Q1216 750 1246 750Q1276 749 1306 749Q1336 747 1366 746M745 888Q775 888 805 888Q835 889 865 889Q895 889 925 889Q955 890 985 890Q1015 889 1045 889Q1075 889 1105 888Q1135 887 1165 886Q1195 884 1225 882Q1255 880 1284 878M1032 136Q1049 148 1067 161Q1086 173 1105 185Q1125 197 1145 209Q1166 220 1188 231Q1210 242 1233 252Q1257 262 1281 271M112 593Q142 589 171 585Q201 583 230 581Q260 580 290 579Q320 580 350 581M493 530Q521 535 549 541Q578 547 606 552Q633 558 661 564Q689 571 717 577Q745 583 773 589Q800 595 828 601Q856 606 885 612M261 131Q285 141 308 151Q330 162 352 173Q374 183 396 194Q417 206 439 217Q460 228 481 239Q502 251 522 262Q543 273 564 285M635 287Q655 298 676 310Q696 322 717 333Q738 344 759 355Q781 367 802 377Q825 388 847 399Q870 409 894 419M727 464Q752 473 777 481Q803 490 828 498Q854 507 880 515Q907 522 933 530M461 784Q490 783 520 782Q550 782 580 782Q610 782 640 783Q670 784 700 785Q730 787 760 788Q790 790 820 791Q850 793 879 795Q909 796 939 798Q969 799 999 800M394 355Q420 363 445 371Q471 380 496 389Q521 397 546 406Q571 415 596 424Q621 433 645 442Q670 451 695 460Q720 469 746 478Q771 486 797 495Q822 503 848 511M663 56Q677 69 691 83Q706 96 720 110Q735 123 750 136Q765 150 780 163M1063 397Q1087 406 1112 415Q1137 423 1163 431Q1190 439 1217 446Q1244 453 1272 459M328 47Q348 59 368 71Q387 83 406 95Q425 107 444 119Q462 131 481 144M586 483Q613 490 639 498Q666 506 692 513Q719 521 745 528Q772 536 799 543Q826 550 853 557Q880 564 907 570Q935 577 963 583' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") center/cover;opacity:.8}
 {{shapes}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .light::after{opacity:.2}}:root[data-theme=dark] .light::after{opacity:.2}
 /* On a slide the hills start below the words. */
@@ -218,7 +212,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
 /* On paper: the ten projects, one under the other, with what each one does. */
-@media print{.how,.first .all,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
+@media print{.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>
 <body>
@@ -257,7 +251,7 @@ const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
-let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
@@ -306,11 +300,8 @@ function mark(i){
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('#count').textContent=i?`${i} / ${last}`:'';   // the first slide is about Pablo, so it has no number
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
- pictures();fit(true);
+ pictures();
 }
-// On a phone the row takes the height of the slide that shows. During a swipe it only grows, from the middle of the way on.
-const desk=matchMedia('(min-width:900px)');
-function fit(grow){if(desk.matches||away())return;const high=slides[now].offsetHeight,was=parseFloat(box.style.height)||0;if(high)box.style.height=(grow?Math.max(high,was):high)+'px'}
 // Only the slide that shows takes the focus and is read aloud. The names reach all the others.
 function settle(){
  clearTimeout(timer);
@@ -323,14 +314,9 @@ function settle(){
  }
  const i=aim!==null&&!off(aim)?aim:nearest(),old=slides.find(s=>!s.inert&&s!==slides[i]),held=old?.contains(document.activeElement);
  clearTimeout(rest);tries=0;
- if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null;fit()},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
+ if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
  if(i!==now)mark(i);
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
- fit();
- // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it. A person who walks along the names stays there.
- if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40&&(swiped||!names.includes(document.activeElement)))scrollTo({top:0,behavior:'instant'});
- if(old)swiped=false;
- if(keyed){keyed=false;if(!desk.matches)setTimeout(()=>{if(names.includes(document.activeElement))document.activeElement.scrollIntoView({block:'nearest'})},300)}   // the row has its new height, and the names below it moved
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
  if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
@@ -339,25 +325,22 @@ function settle(){
 function show(i,{jump=false}={}){
  i=Math.max(0,Math.min(last,i));
  const smooth=!jump&&!still.matches&&Math.abs(i-now)===1;
- clearTimeout(rest);aim=i;tries=0;swiped=false;wide=box.clientWidth;mark(i);
+ clearTimeout(rest);aim=i;tries=0;wide=box.clientWidth;mark(i);
  box.scrollTo({left:at(i),behavior:smooth?'smooth':'instant'});
  clearTimeout(timer);timer=setTimeout(settle,smooth?700:60);
 }
 box.addEventListener('scroll',()=>{if(away()||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
 // A finger or a wheel takes over from a name or an arrow.
-box.addEventListener('wheel',()=>{aim=null;swiped=true},{passive:true});
-box.addEventListener('touchstart',()=>{clearTimeout(rest);aim=null;hand=swiped=true},{passive:true});
+box.addEventListener('wheel',()=>{aim=null},{passive:true});
+box.addEventListener('touchstart',()=>{aim=null;hand=true},{passive:true});
 for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
 // A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
-new ResizeObserver(()=>{if(box.clientWidth>99&&!away()&&(desk.matches||box.clientWidth!==wide))show(now,{jump:true})}).observe(box);
-// The details and a font that arrives late change the height of a slide, and the row follows.
-{const high=new ResizeObserver(()=>fit(aim!==null||hand));for(const s of slides)high.observe(s)}
+new ResizeObserver(()=>{if(box.clientWidth>99&&!away())show(now,{jump:true})}).observe(box);
 // A new size of the window can move the slides by itself, also when only the height is new. That is nobody's scroll, so the slide that shows is the aim.
 // A window that is almost nothing for a moment, as when a browser takes a picture of the whole page, is not a size: the aim waits until it is back.
 addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
-$('#all').onclick=()=>{names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
 names.forEach((b,i)=>b.onclick=()=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})});
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
@@ -368,7 +351,7 @@ document.addEventListener('keydown',e=>{
  const to={ArrowRight:from+1,ArrowLeft:from-1,...(listed?{ArrowDown:from+1,ArrowUp:from-1,Home:0,End:last}:{})}[e.key];
  if(to===undefined)return;
  e.preventDefault();show(to);
- if(listed){keyed=true;names[now].focus()}
+ if(listed)names[now].focus();
 });
 
 /* ---- what a project does, in the place of its picture ---- */

@@ -5,7 +5,7 @@ One page that holds the projects of this repository. It starts with a slide abou
 ## Add a project
 
 1. Put its source in a new folder in `apps/`, with a short `README.md`. The folder has a `site/` with the finished page, or a `build.js` with `build(<new folder>)`.
-2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `group` (`work` or `life`), `label` (a few words: what the project is an example of), `line` (one short sentence), `idea` (why it is here, in one or two sentences from its story, 30 words at most), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same eight texts in Spanish of Argentina, with "vos"). The projects of one group stand together in the file, `work` first. Then come `colour`, `phone` and `needs`. In `phone` goes the part of its picture that a phone shows: the `left`, `top` and `width` in pixels of 1440 by 900. Choose a part of 600 to 800 pixels with the title in it. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
+2. Add an entry to `apps/projects.json`: `id`, `name`, `url` (its own address, if it has one), `folder`, `group` (`work` or `life`), `label` (a few words: what the project is an example of), `line` (one short sentence), `about`, `for`, `start` (the first thing to do), `note` (its language, and if it needs a Claude account), `es` (the same seven texts in Spanish of Argentina, with "vos"). The projects of one group stand together in the file, `work` first. Then come `colour`, `phone` and `needs`. In `phone` goes the part of its picture that a phone shows: the `left`, `top` and `width` in pixels of 1440 by 900. Choose a part of 600 to 800 pixels with the title in it. In `needs` goes what the project asks claude.ai for, such as `{"sample": {}}`, or `{}` for nothing.
 3. Add the project to `apps/languages/build.js`, and write its texts in the other language. `apps/languages/README.md` says how. The build stops when a text is missing.
 4. Add the project to `apps/portfolio/pictures.js`, and run it. It takes two pictures of 1440 by 900, `apps/portfolio/pictures/<id>.en.jpg` and `<id>.es.jpg`.
 5. Write how it was built, in `apps/portfolio/stories/<id>.json`. The part below says how. The build stops without it.
@@ -17,13 +17,12 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 ## The front page
 
 - **Who:** the first slide and the page `#about` say who Pablo is. The texts are in `about.json`, and `about.js` makes both. Each fact is in the owner's own CV, and the owner reads a new one before a publish. The build stops when a text or its Spanish is missing.
-- **Where to start:** the first slide leads to the page about Pablo and to three projects. On a phone it also leads to the names, which stand below it. The foot, each story and `#about` have a way to write to Pablo.
-- **The idea:** under its line, each slide says the idea behind the project, in the words of its story. The line says what it does, and the idea says why it is in this portfolio. The first slide says what a person can do here (`here` in `about.json`).
+- **Where to start:** the first slide leads to the page about Pablo and to three projects. The foot, each story and `#about` have a way to write to Pablo.
 - **Two groups:** "AI at work" comes first. Each name shows the label first and the name of the project under it. Each slide has its label above the title.
 - **Uses Claude:** a slide says so when `needs` of its project has `sample`, so a person knows it before the project opens.
 - **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
 - **The names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide. The count of the slides counts projects, so the slide about Pablo has none.
-- **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Below 900 pixels the row is as high as the slide that shows (`fit` in `page.html`). With one height for all, the longest slide enlarged and cut each picture. Only the slide that shows and its neighbours load theirs.
+- **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
 - **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. The bar goes back to its slide.
 - **On paper:** a print has the ten projects one under the other, with what is behind Details.
 

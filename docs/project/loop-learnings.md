@@ -2,14 +2,6 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
-## 261225: the portfolio, as a marketing and branding studio reads it
-
-- **Learned:** the owner asked about the portfolio and wrote "the kit" once. The session read that as the Reinvention Kit, and gave most of the work to one project of ten. When one word of an ask can mean a part or the whole, take the whole, or ask before the work.
-- **Learned:** each slide said what a project does, and none said why it is in the portfolio. The reason was written long ago, in "How it was built". Before you write a new promise, look for the one that is already there.
-- **Learned:** a longer first slide enlarged and cut the picture of all ten projects on a phone. All suites were green, because they asked if the picture fills its frame, and an enlarged picture does. No case asked if a person can read it.
-- **Rule or check changed:** the build stops when a project has no `idea`, or a long one. `apps/portfolio/smoke.js` reads the idea on each slide, and measures how much a picture is enlarged, at 320 and 720 pixels. The plan is `docs/plan/261225-why-each-project.md`.
-- **Open:** the readers of this studio are simulated. No visitor has said why a project is in the portfolio after one look; closed: the owner can ask one, and nobody else can.
-
 ## 261225: the second test of the weekly run, and three changes
 
 - **Learned:** a quiet week ended in silence, and silence looks the same as a run that failed. The owner could not tell them apart. Each run now ends with one line, also when nothing is new.

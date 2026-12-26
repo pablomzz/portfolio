@@ -13,8 +13,8 @@ const stories = require("./stories.js");
 const about = require("./about.js");
 
 const repo = path.join(__dirname, "..", "..");
-const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", "for", "start", "note", "colour"];
-const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
+const TEXTS = ["id", "name", "url", "folder", "label", "line", "about", "for", "start", "note", "colour"];
+const BOTH = ["name", "label", "line", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
 const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "More, in everyday apps", "Más, en apps cotidianas"]];
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
@@ -30,15 +30,12 @@ const JOB_READERS = [["job-funnel", "index.html", "../jobs-data/"]];
 // The part is about 0.6 as high as it is wide, the shape of the window on a phone.
 const phoneFits = ({ left, top, width }) => [left, top, width].every(Number.isInteger) && left >= 0 && top >= 0 && width >= 400 && left + width <= WIDE && top + width * 0.6 <= HIGH;
 
-const words = (t) => String(t || "").split(/\s+/).filter(Boolean).length;
-
 function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
     ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
-    ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
     ...(GROUPS.some(([g]) => g === p.group) ? [] : [`${p.name} needs a "group": ${GROUPS.map(([g]) => g).join(" or ")}`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
@@ -79,7 +76,6 @@ function slide(p) {
    <p class="label" ${es(p, "label")}>${esc(p.label)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
-   <p class="idea" ${es(p, "idea")}>${esc(p.idea)}</p>
    <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
