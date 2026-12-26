@@ -379,22 +379,6 @@ const STORIES = [
     is(en === 2 && es === 2 && fresh === 2 && !errors.length, { en, es, fresh, errors });
     await context.close();
   }],
-  ["reinvention-kit", "a person who comes for the first time reads for whom the kit is, chooses a plan first, and finds no week of a plan that nobody chose", async (browser, origin, is) => {
-    const seen = [];
-    for (const [at, title, who, gets, width] of [["projects/reinvention-kit/index.html", "Choose your plan", /36 weeks for agile coaches/, /Aim of the first 12 weeks/, 1280], ["projects/reinvention-kit/es/index.html", "Elegí tu plan", /36 semanas para que agile coaches/, /Meta de las primeras 12 semanas/, 390]]) {
-      // A test browser says that a program drives it, and then the kit opens on Today. A person starts on the Overview.
-      const { context, page, errors } = await open(browser, origin, at, { viewport: { width, height: 760 } }, () => Object.defineProperty(navigator, "webdriver", { get: () => false }));
-      const top = () => page.evaluate(() => [...document.querySelectorAll(".shelf,.when,.tagline,.sp-t small,.n[data-n=rc]")].filter((e) => e.checkVisibility() && e.textContent.trim()).length);
-      const head = await page.innerText("#sec-overview .sec-h"), plans = await page.$$eval("#sec-overview .pick-card", (all) => all.map((c) => c.querySelector(".ov-get")?.textContent || ""));
-      const order = await page.evaluate(() => document.querySelector("#sec-overview .pick-grid").getBoundingClientRect().top < document.querySelector("#sec-overview .jn").getBoundingClientRect().top), before = await top();
-      await page.click('#sec-overview .pick-card[data-goal="aen"]');
-      await page.waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && document.querySelector("#sec-today .welcome")?.checkVisibility());
-      const after = await top(), steps = await page.locator(".welcome .wl-steps > li:not(.done)").count();
-      seen.push({ at, title: head.includes(title), who: who.test(head), plans: plans.length === 5 && plans.every((x) => gets.test(x)), order, before, after: after > 0, steps, errors });
-      await context.close();
-    }
-    is(seen.every((x) => x.title && x.who && x.plans && x.order && x.before === 0 && x.after && x.steps === 2 && !x.errors.length), seen);
-  }],
   ["reinvention-kit", "a narrow menu keeps its names for a reader, and the settings can be read in the dark", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { colorScheme: "dark", reducedMotion: "reduce" });
     await page.click("#nav-col");
@@ -606,7 +590,7 @@ const STORIES = [
     await context.close();
   }],
   ["reinvention-kit", "the name of the kit never lies under its date", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", {}, () => localStorage.setItem("rs2.goal", "ai")), wrong = [];   // the date shows with a plan
+    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html"), wrong = [];
     for (const at of ["projects/reinvention-kit/index.html", "projects/reinvention-kit/es/index.html"]) {
       await page.goto(`${origin}/${at}`);
       for (let width = 320; width <= 1280; width += 40) {

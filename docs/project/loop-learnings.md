@@ -2,15 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
-## 261225: the first look, as a marketing and branding studio reads it
+## 261225: the portfolio, as a marketing and branding studio reads it
 
+- **Learned:** the owner asked about the portfolio and wrote "the kit" once. The session read that as the Reinvention Kit, and gave most of the work to one project of ten. When one word of an ask can mean a part or the whole, take the whole, or ask before the work.
+- **Learned:** each slide said what a project does, and none said why it is in the portfolio. The reason was written long ago, in "How it was built". Before you write a new promise, look for the one that is already there.
 - **Learned:** a longer first slide enlarged and cut the picture of all ten projects on a phone. All suites were green, because they asked if the picture fills its frame, and an enlarged picture does. No case asked if a person can read it.
-- **Learned:** the picture of the kit showed a screen that no visitor gets. The kit opens on Today in a browser that a program drives, and on the Overview for a person. The first step on its slide had the same mistake.
-- **Learned:** nine of ten projects open with a name and a promise. The kit opened with "Overview", and what a person has after twelve weeks was only in "How it works". Nobody had read the ten first screens side by side.
-- **Learned:** the first reading of the studio was wrong too. It blamed the kit for a form on its first screen, and that was the screen of the test browser. Look as a person before you judge.
-- **Learned:** a repair after the review undid the change itself. Its case in Node held, because the case built its own start and never used the one of a real first visit. Only the browser test saw it. After the last repair, run the browser test again, and look at the pictures.
-- **Rule or check changed:** `apps/portfolio/smoke.js` measures how much a picture is enlarged, at 320 and 720 pixels. `apps/quality-smoke.js` opens the kit as a person does, in both languages. `apps/portfolio/pictures.js` does the same. The plan is `docs/plan/261225-marketing-view.md`.
-- **Open:** the readers of this studio are simulated. No coach has said what the kit is after one look; closed: the owner can ask one, and nobody else can.
+- **Rule or check changed:** the build stops when a project has no `idea`, or a long one. `apps/portfolio/smoke.js` reads the idea on each slide, and measures how much a picture is enlarged, at 320 and 720 pixels. The plan is `docs/plan/261225-why-each-project.md`.
+- **Open:** the readers of this studio are simulated. No visitor has said why a project is in the portfolio after one look; closed: the owner can ask one, and nobody else can.
 
 ## 261225: the second test of the weekly run, and three changes
 

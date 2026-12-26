@@ -60,19 +60,10 @@ function kit() {
     ["careers:renderCareers,", 'careers:renderCareers,"first90":renderFirst90,'],
     [row, tabRow(row)],
     ['<section id="sec-careers"', '<section id="sec-first90" aria-labelledby="tab-first90" hidden></section>\n      <section id="sec-careers"'],
-    // A new person finds the plans first, and the eight steps after them.
-    [`'<div class="pick-grid ov-grid">'+(src?src.innerHTML:"")+'</div>';`, `leaveHTML()+(fresh()?"":journeyHTML())+plansTitle()+'<div class="pick-grid ov-grid">'+(src?src.innerHTML:"")+'</div>'+(fresh()?journeyHTML():"");`],
-    [`'</p><h2>'+$t("Overview")+'</h2>`, `'</p><h2>'+(fresh()?$t("Choose your plan"):$t("Overview"))+'</h2>`],
-    // Each plan says what its first twelve weeks aim for, in place of the names of its parts.
-    [`const d=c.querySelector(".pick-desc");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-parts">'+esc(pk.parts.map(x=>OV_PART_SHORT[x.name]||x.name).join(" · "))+'</span>`, `const d=c.querySelector(".pick-fit");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-get"><b>'+$t("Aim of the first 12 weeks")+'</b> '+esc($t(FIRST12[g]))+'</span>`],
-    // The first plan opens on Today, where the two quick steps are. The top of the page then has its weeks.
-    [`tb=di>=0&&OV_SESSION[di]===g?"today":"path";`, `tb=fresh()||di>=0&&OV_SESSION[di]===g?"today":"path";`],
-    ["  setTab(tb);focusTitle();\n});", "  renderTop();setTab(tb);focusTitle();\n});"],
+    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+journeyHTML()+'<div class="pick-grid ov-grid">'`],
     // A person whose last view was a job view starts on the Overview, because the note about the move is there.
     ['setTab(RENDER[savedTab]?savedTab:"today",true);', 'setTab(RENDER[savedTab]?savedTab:/^jf-/.test(savedTab||"")?"overview":"today",true);'],
     ...require("./texts.js"),
-    // The same sentence as on the slide of the portfolio, so a person who comes from there is in the right place.
-    [`$t("Choose the step you are on. Then open one plan. It takes about one hour a week.")`, `(fresh()?$t("36 weeks for agile coaches to learn to work with AI, one hour a week, with proof of each skill."):$t("Choose the step you are on. Then open one plan. It takes about one hour a week."))`],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
     ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script id="theme-early">`],
   ]);
