@@ -16,7 +16,7 @@ const TEXT = 3;
 const PERSON_PAGE = /linkedin\.com\/(in|pub|posts|feed|mwlite)\/|lnkd\.in\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
 const PERSON_POST = /hiring post by|1st[- ]degree/i;
 const VIA = /\s*\((?:[^()]*\bv[ií]a\b[^()]*|[^()]*1st[- ]degree[^()]*|founder [^()]*)\)/gi;
-const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:linkedin\.com\/(?:in|pub|posts|feed|mwlite)\/|lnkd\.in\/)[^\s"'<>()\[\],;]+/gi;
+const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:linkedin\.com\/(?:in|pub|posts|feed|mwlite)\/|lnkd\.in\/)[^\s"'<>()[\],;]+/gi;
 // The owner of the board works or worked here, so the board adds no news about it, and says so ("own" in the board).
 const OWNERS = /\b(accenture|sovos)\b/i;
 // A role that was seen only on LinkedIn: by its sources, or by its link when it names none. A link of 0 is a number of LinkedIn.
