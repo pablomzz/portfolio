@@ -4,10 +4,10 @@
 none: a repair of a report for the builder. No page changes.
 
 ## Spec
-Written here, because the change is small. `npm run measures` said "not merged by a PR" for 45 plans, and that was wrong in two ways:
+Written here, because the change is small. `npm run measures` said "not merged by a PR" for 44 plans, and that was wrong for 43 of them:
 
 - A pull request that GitHub squashes leaves one ordinary commit that ends in "(#N)", and no merge commit. The report did not see it, so #15 was missing, and the plan in it too.
-- 43 plans came in with the first commit of this repository, because their history is older. Nobody can say here how they were merged. The report now says "older than this history". It also leaves them out of the medians, because every file of that commit has the same time.
+- 42 plans came in with the first commit of this repository, because their history is older. Nobody can say here how they were merged. The report now says "older than this history". It also leaves them out of the medians, because every file of that commit has the same time.
 
 The report also asked git twice for each plan and each merge. It now reads the commits of each merge once.
 

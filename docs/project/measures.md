@@ -22,6 +22,10 @@ Each stage has one leading and one lagging indicator (S-00.5 in `docs/specs/ai-n
 
 The fix-commit count in Test is a rough signal. It reads the order of commits. It does not show that a test failed before the fix.
 
+A merged pull request is a "Merge pull request #N" commit, or an ordinary commit on `main` that ends in "(#N)", which is what GitHub leaves after a squash. After a squash, the minutes from the plan to the merge are lost.
+
+Files that came in with the first commit of this repository are older than its history. The report says so, and leaves their times and merges out.
+
 On a shallow clone, the history is cut off. The command then skips the measures that need history and says so. Run `git fetch --unshallow` to read them all.
 
 ## How to read it
