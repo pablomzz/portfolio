@@ -37,7 +37,7 @@
   "drawing": "rocket",
     "colour": "#1868db",
   "phone": {"left": 224, "top": 60, "width": 700},
-  "needs": {"db": {"rules": [{"path": "cohort", "read": "view", "write": "admin"}, {"path": "cohort/{self}", "write": "interact"}, {"path": "checks", "read": "view", "write": "admin"}, {"path": "sources", "read": "view", "write": "owner"}, {"path": "backlog", "read": "owner", "write": "owner"}]}, "user": {"scopes": ["profile"]}, "sample": {}, "downloads": {}}
+  "needs": {"db": {"rules": [{"path": "checks", "read": "view", "write": "admin"}, {"path": "sources", "read": "view", "write": "owner"}, {"path": "backlog", "read": "owner", "write": "owner"}]}, "user": {}, "sample": {}, "downloads": {}}
  },
  {
   "id": "ai-native-sdlc",

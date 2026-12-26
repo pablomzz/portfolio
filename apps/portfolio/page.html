@@ -100,6 +100,8 @@ footer{grid-area:foot;padding:20px var(--gutter) 28px;color:var(--soft)}
 footer span{display:block;font:italic 400 19px/1.4 var(--serif)}
 footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:table;padding:10px 0}
 
+footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}
+
 @media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
 @media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names .d{display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
 
@@ -115,7 +117,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:12px;font:400 18px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
  footer{align-self:end;padding:10px 12px 10px 32px}
- footer span{font-size:16px}footer a{padding:4px 0}
+ footer span{font-size:16px}footer a{padding:4px 0}footer .fine{margin-top:0}footer .fine a{min-height:26px;font-size:13px}
  .slides{position:sticky;top:0;height:100svh!important;align-items:stretch;transition:none;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
@@ -166,6 +168,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories h1 b{display:block;margin-top:6px;font:400 clamp(38px,6.4vw,76px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
 .shows div{margin-top:12px;padding-left:20px;border-left:4px solid var(--own)}.shows div p{margin:0;padding:0;border:0}.shows div p+p{margin-top:14px}
 #stories .say{margin-top:12px;font:italic 400 clamp(18px,1.8vw,23px)/1.4 var(--serif);max-width:36ch}
+#stories .say.wide{max-width:62ch}
 #stories .act{margin:22px 0 0}
 #stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
 .why,.stages,.left,.ways,.proof,.path,.also,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
@@ -188,7 +191,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 .stages h3+p{margin-top:6px;color:var(--soft);font-size:15px;line-height:1.45}
 .stages li>div+div p{max-width:62ch}
 .stages a,.proof a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
-.left{padding-top:26px}.left p{margin-top:10px;max-width:70ch}
+.left{padding-top:26px}.left p{margin-top:10px;max-width:70ch}.left div p+p{margin-top:12px!important}.proof p+p{margin-top:8px}#stories h2:focus{outline:0}
 #stories footer{padding-top:44px;padding-bottom:48px;font-size:15px}
 #stories footer p{max-width:78ch}#stories footer span{display:inline;font:inherit}#stories footer p:not(.act) a{display:inline;padding:0}
 #stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}
@@ -235,7 +238,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 {{slides}}
  </section>
  <p class="vh" role="status" id="told"></p>
- <footer><span data-es="¿Querés hablar sobre la IA en tu equipo, o sobre uno de estos proyectos?">Do you want to talk about AI in your team, or about one of these projects?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a></footer>
+ <footer><span data-es="¿Querés hablar sobre la IA en tu equipo, o sobre uno de estos proyectos?">Do you want to talk about AI in your team, or about one of these projects?</span> <a href="https://www.linkedin.com/in/pablomzz/" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a> <a href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código y cómo se hizo">See the code, and how it is built</a>
+  <p class="fine"><a href="#mistakes" data-es="En qué se equivocó la IA acá">What AI got wrong here</a> <a href="#your-data" data-es="Qué pasa con tus datos">What happens with your data</a> <a href="https://github.com/pablomzz/portfolio/blob/main/THIRD-PARTY.md" target="_blank" rel="noopener" data-es="Licencias y créditos">Licences and credits</a></p></footer>
 </main>
 <div id="stories" hidden>
 {{stories}}
@@ -257,7 +261,7 @@ const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
-let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
@@ -271,7 +275,7 @@ function speak(l){
  pictures();
 }
 // The first page has the whole title, because that is what a shared link shows. A project, or how it was built, comes before the name of its author.
-function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
+function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':view==='mistakes'?`${$('[data-of=mistakes] h1 b').textContent} · Pablo Mazzeo`:item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
@@ -424,22 +428,24 @@ function leave(){
  show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
 }
 /* ---- how a project was built, before it opens. A project behind it stays as it was ---- */
-function read(item){
+// The view is the item's own, or another one that starts from the same slide. A spot is a title inside it.
+function read(item,which=item.id,spot=''){
  quiet(null);open=null;hand=false;
  root.classList.remove('open');app.hidden=true;
- reading=item;mark(slides.indexOf(item));
+ reading=item;view=which;mark(slides.indexOf(item));
  root.classList.add('story');stories.hidden=false;stories.setAttribute('role','main');
- for(const a of stories.children)a.hidden=a.dataset.of!==item.id;
- title();scrollTo(0,0);$('article:not([hidden]) h1',stories).focus({preventScroll:true});
+ for(const a of stories.children)a.hidden=a.dataset.of!==which;
+ title();scrollTo(0,0);const start=spot?byName(spot):$('article:not([hidden]) h1',stories);start.focus({preventScroll:true});if(spot)start.scrollIntoView({behavior:'instant'});
 }
-function unread(){reading=null;root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
+function unread(){reading=null;view='';root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
 // A project that goes to the back stops speaking and listening.
 function quiet(next){
  if(!open||open===next)return;
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
-const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item)};
+const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data']};   // views that no slide has
+const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item)};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});

@@ -25,7 +25,7 @@ None of these files was changed.
 | The topics of chapters 01 to 23 | `apps/survival-kit/source/library/` | They follow *The Book: The Ultimate Guide to Rebuilding Civilization* (Hungry Minds, all rights reserved). The words are the guide's own, and nothing of the book is here. The guide has no connection with it |
 | The names and values of the kit's colours | `apps/kit/src/style1.css` | They follow the Atlassian Design System. The styles were written for this project, no file of Atlassian is here, and Atlassian does not take part in it |
 | The 36 questions | `apps/mas-cerca/` | The idea and the order are from Aron, Melinat, Aron, Vallone and Bator (1997). The words are this project's own |
-| Games and worlds | `apps/roleplay-academy/` | The names belong to their publishers. The page has short summaries in its own words, and no art, logo or page of a game. It is an unofficial fan tool |
+| Games and worlds | `apps/roleplay-academy/` | The names belong to their publishers. The page has short summaries in its own words, and no art, logo or page of a game. It is an unofficial fan tool, and its footer has the notices that Wizards of the Coast and Chaosium ask for |
 | Quotes, news, books and linked resources | The kit's Library and packs, and the survival guide | Each belongs to its author or its site. A quote is short and names its source |
 | Names and logos of companies and products | Everywhere | They belong to their owners, and naming them does not mean that they take part in this |
 

@@ -23,4 +23,4 @@ Before a publish, `node tools/release-ready.js` must say that each check of the 
 
 ## Other people's games
 
-This is an unofficial fan tool. The names of the games, worlds and adventures belong to their publishers, and the MIT and CC BY licences of this repository do not cover them. The page holds short summaries of rules and adventures in its own words. It has no art, logo or page from a published game. The numbers of a game's tables stay in its book.
+This is an unofficial fan tool. The names of the games, worlds and adventures belong to their publishers, and the MIT and CC BY licences of this repository do not cover them. The page holds short summaries of rules and adventures in its own words. Its footer has the notices of [Wizards of the Coast](https://company.wizards.com/en/legal/fancontentpolicy) and [Chaosium](https://www.chaosium.com/fan-material-policy/), word for word. It has no art, logo or page from a published game. The numbers of a game's tables stay in its book.
