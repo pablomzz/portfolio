@@ -33,7 +33,7 @@ function bkArtifacts(r){
   const docs=typeof REPO_DOCS==="object"?REPO_DOCS:{};
   const out=BK_ARTIFACTS.map(a=>{const kind=a[0],reached=!!r.ref&&(docs[kind]||[]).indexOf(r.ref)>=0;
     return{kind:kind,stage:a[1],label:a[3],href:reached?BK_REPO+a[2]+r.ref+".md":"",reached:reached};});
-  if(r.pr)out.push({kind:"pr",stage:"deploy",label:"PR #"+r.pr,href:"https://github.com/pablomzz/reinvention-kit/pull/"+r.pr,reached:true});
+  if(r.pr)out.push({kind:"pr",stage:"deploy",label:"PR #"+r.pr,href:"",reached:true});
   return out;}
 function bkSizeOpts(cur){return BK_SIZES.map(s=>'<option value="'+s+'"'+(s===cur?" selected":"")+">"+(s||esc($t("Not set")))+"</option>").join("");}
 /* v149: the board is a grid. Each column is one of the four latest ideas; each row is one stage, from Idea at the top to Maintain at the bottom.
@@ -64,9 +64,9 @@ function bkRowHead(c){
   const link=c[3]?html` <a href="${BK_REPO+c[3]}" target="_blank" rel="noopener" class="bk-stage-link">${$t("Playbook")}</a>`:"";
   return html`<div class="bk-rowhead"><h3>${$t(c[1])}${link}</h3><p class="small bk-stage-line">${$t(c[2])}</p></div>`;}
 function bkCellHTML(r,c){
-  const arts=bkArtifacts(r).filter(a=>a.stage===c[0]).map(a=>a.reached
+  const arts=bkArtifacts(r).filter(a=>a.stage===c[0]).map(a=>a.href
     ?html`<a class="bk-art bk-art-on" href="${a.href}" target="_blank" rel="noopener">${a.label}</a>`
-    :html`<span class="bk-art">${a.label} · ${$t("not reached")}</span>`);
+    :html`<span class="bk-art">${a.label}${a.reached?"":" · "+$t("not reached")}</span>`);
   const narr=r.stages[c[0]];
   return html`<div class="bk-cell${r.col===c[0]?" bk-cell-now":""}" data-bk-cell="${c[0]}">${narr?html`<p class="bk-narr">${narr}</p>`:""}${arts.length?html`<p class="bk-arts">${arts}</p>`:""}</div>`;}
 function bkBoardHTML(){
