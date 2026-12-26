@@ -24,3 +24,16 @@ It keeps the job board current: it adds new roles, closes the ones that left the
 6. Report: how many roles are new, closed and dropped, how many are open to Argentina, and which sites refused or changed.
 
 To go back, publish the files from `page/` again.
+
+## The part that only the owner sees
+
+The owner of the Live portfolio sees more roles on the job board, and ratings of companies. They are in the page's database, in the collection `job-funnel-owner`, and in no file. A refresh does not read, write or delete that collection. A role there stops showing when it is older than 120 days.
+
+Put a new set in only when the owner asks for it, and in this order:
+1. Read the live rule with db_rules_get. The collection `job-funnel-owner` must say read "owner" and write "owner", and no other rule may name it or a document in it. When it says anything else, stop.
+2. `node apps/one-page/owner-data.js <folder with the job files from before the cleaning> <new folder outside this repository>`. It prints counts only.
+3. Send the list in `writes.json` with db_write_files, at most 900 KiB in one call. The document `head` goes last. When it exists already, read it first and pass its version.
+4. Read `job-funnel-owner/head` and one part again with db_get, as each lower role: view, interact and admin. Each answer must say that nothing exists.
+5. Delete the parts of the set before, which `head` does not name any more. Then delete the local folder.
+
+To take the part away, delete `job-funnel-owner/head`. The board then looks the same for everyone.

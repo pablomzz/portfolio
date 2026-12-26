@@ -16,6 +16,7 @@ A board for a job search. It ranks open roles against a CV, tracks each applicat
 
 - **The job list and the company data.** They are large, they change with each refresh, and they come from job sites. Scores are made for one reader's CV, so each reader gets their own in the browser.
 - **CVs, stars, notes and application stages.** The page keeps them in the browser and in private storage of the signed-in account.
+- **The part that only the owner of the page sees.** More roles, and ratings of companies, are in the page's database, under a rule that refuses everyone else. `apps/one-page/owner-data.js` makes them, and `refresh/jobs.md` has the steps.
 - **A scoring profile.** It belongs to the person who uses the board. `npm run check:private` stops one that enters this repository.
 
 `node apps/job-funnel/check.js` fails when a data file, an email address or a phone number enters `site/`. So this repository holds no personal data from the funnel.

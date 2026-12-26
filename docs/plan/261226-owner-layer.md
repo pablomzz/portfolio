@@ -27,8 +27,8 @@ Prompt: the words of the owner on 26 December, named in the intent
 ## Files to change, in order
 1. `apps/job-funnel/cases.json`, `apps/one-page/owner-data.js`, `apps/portfolio/smoke.js`, `package.json`: the tests.
 2. `apps/projects.json`, `apps/one-page/public-data.js`, `apps/one-page/owner-data.js`, `apps/job-funnel/site/index.html`, `apps/languages/texts/job-funnel.es.json`: the rule, the script and the board.
-3. `apps/job-funnel/CLAUDE.md`, `apps/job-funnel/README.md`, `apps/portfolio/README.md`, `refresh/jobs.md`: how it works, and how the data gets in.
-4. `docs/project/loop-learnings.md`, `docs/reviews/261226-owner-layer.md`: the records.
+3. `apps/job-funnel/CLAUDE.md`, `apps/job-funnel/README.md`, `ops/projects.json`, `refresh/jobs.md`: how it works, and how the data gets in.
+4. `docs/project/loop-learnings.md`, `docs/reviews/261226-owner-layer.md`, `docs/intent/261226-owner-layer.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: another person reads the owner's part. Test: the self-test of `owner-data.js` looks for the rule. `apps/portfolio/smoke.js` opens the board as a visitor and as a person with no account, and counts the requests. After the publish, `db_get` as each lower role.

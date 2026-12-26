@@ -7,8 +7,8 @@
  },
  "job-funnel": {
   "risk": "critical", "why": "It holds a CV and the state of each application.",
-  "checks": ["node tools/cases.js apps/job-funnel", "node apps/job-funnel/check.js"],
-  "browser": ["npm run test:funnel"],
+  "checks": ["node tools/cases.js apps/job-funnel", "node apps/job-funnel/check.js", "node apps/one-page/owner-data.js --self-test"],
+  "browser": ["npm run test:funnel", "npm run test:portfolio"],
   "refresh": ["refresh/jobs.md"], "refreshSeen": null
  },
  "survival-kit": {
