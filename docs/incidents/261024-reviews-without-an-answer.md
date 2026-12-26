@@ -13,7 +13,7 @@ This is not a published page. It is a step of the process that looked done and n
 - Signal went to: a line in a handoff note
 
 ## Detected by
-The builder session. `docs/project/handoff-2026-10-24.md` says that the review did not reply on #11. The process then asked for a review 22 more times.
+The builder session. Its handoff note of 24 October (since 261226 only in the Git history) says that the review did not reply on #11. The process then asked for a review 22 more times.
 
 ## Rollback
 - Tag after the rollback: none needed

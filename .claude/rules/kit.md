@@ -15,7 +15,7 @@ These load only when a session works on the kit. `apps/kit/README.md` has the re
 ## Before an edit
 - Take the baseline first: `node build.js dummy.html` prints `built dummy.html <bytes> bytes (5 packs checked)`. The built page stays byte for byte the same, unless the change is meant to alter it: `node build.js x.html && cmp x.html dummy.html`.
 - A change that alters what a coach does needs an intent from `docs/intent/TEMPLATE.md` with the status Accepted, then a spec, then a plan whose `## Intent` names it. `check:intent` fails without it. A small fix needs only the plan.
-- The newest `docs/project/handoff-*.md` has the open items of the kit.
+- The open items of the kit are the later decisions in `docs/project/coach-panel-261025-findings.md`, and the end of `docs/project/coach-panel-261025-rerun.md`.
 
 ## The source
 - `apps/kit/src/` is compact on purpose. Never reformat it: its bytes go into the published page.

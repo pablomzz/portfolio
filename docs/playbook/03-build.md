@@ -119,7 +119,7 @@ The article's sidebar is about tools that already hold the record, such as a tra
 ### Getting started
 
 - Prerequisites, in the article: none named; it applies to every artifact the process produces.
-- Prerequisites, here: the list of artifacts in the chain: intent, spec, plan, loop entries, version log, review rules, handoff, live page, incidents and evals.
+- Prerequisites, here: the list of artifacts in the chain: intent, spec, plan, loop entries, version log, review rules, live page, incidents and evals.
 - Infrastructure, in the article: either the legacy tool as the record with a connector, or linkage both ways as the minimum bar.
 - Infrastructure, here: the repo is the record. The claude.ai Project keeps copies only. The live page is the artifact, read by its url.
 
