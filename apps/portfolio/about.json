@@ -395,12 +395,12 @@
  },
  "data": [
   {
-   "en": "What you write in a project stays in your browser. In the Reinvention Kit, the Job Funnel and Coreuta, with a Claude account, it is also saved in a private part of this page. That part is yours, and I cannot open it.",
-   "es": "Lo que escribís en un proyecto queda en tu navegador. En el Reinvention Kit, el Job Funnel y Coreuta, si tenés cuenta de Claude, también se guarda en una parte privada de esta página. Esa parte es tuya, y yo no la puedo abrir."
+   "en": "What you write in a project stays in your browser. In the Reinvention Kit, the Job Funnel and Coreuta, claude.ai can also save it in a private part of this page. That part is yours, and I cannot open it. It does not work for every account, so keep a copy of what matters.",
+   "es": "Lo que escribís en un proyecto queda en tu navegador. En el Reinvention Kit, el Job Funnel y Coreuta, claude.ai también puede guardarlo en una parte privada de esta página. Esa parte es tuya, y yo no la puedo abrir. No funciona con todas las cuentas, así que guardá una copia de lo que te importe."
   },
   {
-   "en": "Your text goes to Claude only when you ask it something. If you dictate an answer, claude.ai turns your voice into text. A song that you record for Coreuta never leaves your device. I add no trackers. The letters come from Google Fonts, and claude.ai, which shows this page, has its own privacy policy.",
-   "es": "Tu texto le llega a Claude solo cuando le pedís algo. Si dictás una respuesta, claude.ai pasa tu voz a texto. Lo que grabás cantando para Coreuta no sale de tu dispositivo. No agrego rastreadores. Las letras vienen de Google Fonts, y claude.ai, que muestra esta página, tiene su propia política de privacidad."
+   "en": "A text or a CV goes to Claude only when you press a button that sends it. If you dictate an answer, claude.ai turns your voice into text. A song that you record for Coreuta never leaves your device. I add no trackers. The letters come from Google Fonts, and the tool that opens a PDF can come from cdnjs. claude.ai, which shows this page, has its own privacy policy.",
+   "es": "Un texto o un CV le llega a Claude solo cuando tocás un botón que lo manda. Si dictás una respuesta, claude.ai pasa tu voz a texto. Lo que grabás cantando para Coreuta no sale de tu dispositivo. No agrego rastreadores. Las letras vienen de Google Fonts, y la herramienta que abre un PDF puede venir de cdnjs. claude.ai, que muestra esta página, tiene su propia política de privacidad."
   }
  ]
 }

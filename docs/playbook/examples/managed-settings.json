@@ -46,7 +46,7 @@
         ]
       },
       {
-        "matcher": ".*Artifact|mcp__.*artifacts__.*",
+        "matcher": ".*Artifact|mcp__.*[Aa]rtifact.*__.*",
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/hook-gate.js\"", "timeout": 10 }
         ]

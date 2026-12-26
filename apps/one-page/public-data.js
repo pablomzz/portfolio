@@ -13,12 +13,14 @@ const FILES = ["jobs-core.json", "jobs-detail.json", "companies.json"];
 const [ID, , COMPANY, , URL_AT, DAYS, SCORE, , WHY, GAPS, ELIG, SRC, STAGE, , , WORDS] = Array(17).keys();
 const TEXT = 3;
 
-const PERSON_PAGE = /linkedin\.com\/(in|posts|feed)\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
+const PERSON_PAGE = /linkedin\.com\/(in|pub|posts|feed|mwlite)\/|lnkd\.in\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
 const PERSON_POST = /hiring post by|1st[- ]degree/i;
 const VIA = /\s*\((?:[^()]*\bv[ií]a\b[^()]*|[^()]*1st[- ]degree[^()]*|founder [^()]*)\)/gi;
-const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*linkedin\.com\/(?:in|pub)\/[^\s"'<>()\[\],;]+/gi;
+const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*(?:linkedin\.com\/(?:in|pub|posts|feed|mwlite)\/|lnkd\.in\/)[^\s"'<>()\[\],;]+/gi;
 // The owner of the board works or worked here, so the board adds no news about it, and says so ("own" in the board).
-const OWNERS = /^(accenture|sovos)\b/i;
+const OWNERS = /\b(accenture|sovos)\b/i;
+// A role that was seen only on LinkedIn: by its sources, or by its link when it names none. A link of 0 is a number of LinkedIn.
+const onlyLinkedIn = (r, has) => (r[SRC].length ? r[SRC].every(has) : r[URL_AT] === 0 || /linkedin\.com/i.test(String(r[URL_AT])));
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const OWN_PLACE = /from Córdoba/i;
 const noPerson = (name) => name.replace(VIA, "").trim();
@@ -40,7 +42,7 @@ function clean({ core, detail, companies }) {
   core.r.forEach((row, i) => {
     const more = detail.r[i] || ["", "", "", ""], text = String(more[TEXT] || "");
     // A post by a private person: the link opens that person's profile, so the whole row stays out.
-    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => linkedIn.has(s)))) return;
+    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || onlyLinkedIn(row, (s) => linkedIn.has(s))) return;
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
@@ -77,7 +79,7 @@ function problems({ core, detail, companies }) {
   count("company names with a private contact", core.r.filter((r) => noPerson(r[COMPANY]) !== r[COMPANY].trim()).length + Object.keys(companies.a || {}).filter((n) => noPerson(n) !== n.trim()).length + Object.values(companies.c || {}).filter((co) => co.n && noPerson(co.n) !== co.n.trim()).length);
   count("texts with a private contact or an email address", detail.r.filter((m) => PERSON_POST.test(m[TEXT]) || new RegExp(EMAIL.source).test(m[TEXT]) || OWN_PLACE.test(m[TEXT])).length);
   const only = core.k.src.indexOf("LinkedIn");
-  count("roles that were seen only on LinkedIn", core.r.filter((r) => r[SRC].length && r[SRC].every((s) => s === only)).length);
+  count("roles that were seen only on LinkedIn", core.r.filter((r) => onlyLinkedIn(r, (s) => s === only)).length);
   count("links to a person's profile in a text", detail.r.filter((m) => new RegExp(PROFILE.source, "i").test(m[TEXT])).length);
   count("companies with a rating or a guess about their AI", Object.values(companies.c || {}).filter((co) => co.gd || co.ai).length);
   count("companies of the owner with news", Object.entries(companies.c || {}).filter(([key, co]) => OWNERS.test(key) && (co.news || co.b !== "own")).length);

@@ -57,12 +57,12 @@
   {
    "name": { "en": "A review that never happened", "es": "Una revisión que nunca ocurrió" },
    "what": {
-    "en": "The process asked for a second reader on each change, and nobody answered. After the first sign of it, the process asked 22 more times. I believed that someone had looked.",
-    "es": "El proceso pedía una segunda lectura de cada cambio, y no contestaba nadie. Después de la primera señal, la pidió 22 veces más. Yo creía que alguien había mirado."
+    "en": "The process asked for a second reader, and nobody answered. After the first sign of it, the process asked 22 more times. I believed that someone had looked.",
+    "es": "El proceso pedía una segunda lectura, y no contestaba nadie. Después de la primera señal, la pidió 22 veces más. Yo creía que alguien había mirado."
    },
    "then": {
-    "en": "Each session now starts with a list of what waits, and a request with no answer is on it. The record says if the problem is still open.",
-    "es": "Ahora cada sesión empieza con una lista de lo que espera, y un pedido sin respuesta aparece ahí. El registro dice si el problema sigue abierto."
+    "en": "Each session now starts with a list of what waits, and a request with no answer is on it. That does not answer it: the record of this problem is still open.",
+    "es": "Ahora cada sesión empieza con una lista de lo que espera, y un pedido sin respuesta aparece ahí. Eso no lo contesta: el registro de este problema sigue abierto."
    },
    "see": "docs/incidents/261024-reviews-without-an-answer.md"
   },
@@ -73,8 +73,8 @@
     "es": "De un pedido a un cambio propuesto pasaban 15 minutos, como mediana de seis. Un problema conocido esperaba 28 días su arreglo, como mediana de cinco."
    },
    "then": {
-    "en": "The signs went to places that nobody opens. They are on that same list now. So few cases show no trend yet.",
-    "es": "Las señales iban a lugares que no abre nadie. Ahora están en esa misma lista. Con tan pocos casos todavía no se ve una tendencia."
+    "en": "Three times, the sign went to a place that nobody opens. Known problems are on that same list now. So few cases show no trend yet.",
+    "es": "Tres veces, la señal fue a un lugar que no abre nadie. Ahora los problemas conocidos están en esa misma lista. Con tan pocos casos todavía no se ve una tendencia."
    },
    "see": "docs/sdlc/README.md"
   },
@@ -92,8 +92,8 @@
   }
  ],
  "helped": {
-  "en": "Three things found most of these: a reader who did not write the change, mistakes planted on purpose, and numbers beside the screen.",
-  "es": "Tres cosas encontraron la mayoría: una lectura de quien no escribió el cambio, errores puestos a propósito, y números al lado de la pantalla."
+  "en": "A translation found the first one. The second came from a session that used the page as a visitor. The next two came from a reader who did not write the change.",
+  "es": "El primero lo encontró una traducción. El segundo, una sesión que usó la página como visitante. Los dos siguientes, una lectura de quien no había escrito el cambio."
  },
  "missing": {
   "en": "Those readers were other sessions of Claude. This list has only what the records show, and it is not all of them. The records do not say which changes I refused, or what this work cost.",

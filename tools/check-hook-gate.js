@@ -227,7 +227,7 @@ const gateCases = [
   ["silent: run of the hook check into a file", { command: "node tools/check-hook-gate.js > /tmp/out.txt" }, "silent"],
   // A publish to the live artifact (the Artifact tool; no action means publish) asks; a read, a list,
   // or a new artifact (no url) does not. The fourth item is the tool name.
-  // 261226: the portfolio has more pages than the kit, so a publish to any page that exists asks (it was silent).
+  // A publish to any page that exists asks, because the gate cannot see who may open it.
   ["asks: Artifact publish to the live url", { url: liveUrl, file_path: "out232.html" }, "ask", "Artifact"],
   ["asks: Artifact action publish to the live url", { action: "publish", url: liveUrl, file_path: "out232.html" }, "ask", "Artifact"],
   ["silent: Artifact read of the live url", { action: "read", url: liveUrl }, "silent", "Artifact"],

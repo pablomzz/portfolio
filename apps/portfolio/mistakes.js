@@ -27,7 +27,7 @@ function view() {
   <section class="proof"><h2 data-es="Qué pasó, y qué cambió">What happened, and what changed</h2><ul>
 ${mistakes.list.map((x) => `   <li>${both("h3", x.name)}<div>${both("p", x.what)}${both("p", x.then)}<a href="${CODE}${x.see}" target="_blank" rel="noopener"><span data-es="Ver el registro">See the record</span><span class="vh">: ${both("span", x.name)}</span></a></div></li>`).join("\n")}
   </ul></section>
-  <section class="left"><h2 data-es="Qué los encontró">What found them</h2>${both("p", mistakes.helped)}</section>
+  <section class="left"><h2 data-es="Cómo se encontraron">How they were found</h2>${both("p", mistakes.helped)}</section>
   <section class="left"><h2 data-es="Qué falta acá">What is missing here</h2>${both("p", mistakes.missing)}</section>
   <footer><p class="act"><a href="#about" data-es="Sobre mí">About me</a><a class="how" href="${CODE}docs/incidents/README.md" target="_blank" rel="noopener" data-es="Mirá todos los registros">See all the records</a></p></footer>
  </article>`;

@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: what the page says about itself
+
+- **Learned:** the records of what went wrong were public, and no page led to them. A visitor sees a page, and not a folder.
+- **Learned:** the first text about a visitor's data was written from the code of each project. The reader with a fresh context compared it with the guide of claude.ai, and found that the saved part does not work for every account. A promise about data needs both.
+- **Learned:** each weekly merge set a new day for "news checked", and nobody had checked the news. A date on a page has to come from the act that it names.
+- **Learned:** a rule that lists the names to stop misses the next name. The reader found eight. The gate now lists what passes, and asks for the rest.
+- **Rule or check changed:** `apps/one-page/public-data.js` names what a public job file leaves out, and stops a refresh that brings it back. `tools/hook-gate.js` asks before a change of any page that exists. The build stops when a mistake on the page has no record. The plan is `docs/plan/261226-what-the-page-says.md`.
+
 ## 261225: the portfolio, as a marketing and branding studio reads it
 
 - **Learned:** the owner asked about the portfolio and wrote "the kit" once. The session read that as the Reinvention Kit, and gave most of the work to one project of ten. When one word of an ask can mean a part or the whole, take the whole, or ask before the work.

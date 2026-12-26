@@ -164,8 +164,9 @@ def merge(prior, harvest, today, fx, profile=None, base=None):
     return [j for j in rows if j['id'] not in leaving], n
 
 
-def add_companies(companies, rows, day):
-    """A company with an open role and no entry gets one that says it is not researched yet."""
+def add_companies(companies, rows):
+    """A company with an open role and no entry gets one that says it is not researched yet.
+    "asof" stays, because it is the day when a person or a session last checked the news."""
     strip = lambda c: re.sub(r'\b(inc|llc|s a|sa|srl|ltd|corp|corporation|group)\b', '', rules.norm(c)).strip()
     added = 0
     for c in sorted({j['c'] for j in rows if rules.open_here(j['elig'])}):
@@ -173,7 +174,6 @@ def add_companies(companies, rows, day):
         if c in companies['a'] or not key: continue
         if key not in companies['c']: companies['c'][key] = {'t': 'U', 'b': 'none', 'n': c}; added += 1
         companies['a'][c] = key
-    companies['asof'] = day
     return added
 
 
@@ -205,7 +205,7 @@ def main(argv):
         n['left for size'] += len(out); rows = [j for j in rows if j['id'] not in out]
         made, detail = pack(rows, today, fx)
     if len(rows) < .9 * len(prior): sys.exit(f'STOP: the new list has {len(rows)} roles, and the page has {len(prior)}')
-    n['companies added'] = add_companies(companies, rows, today.isoformat())
+    n['companies added'] = add_companies(companies, rows)
     n['after'], n['open'] = len(rows), sum(rules.open_here(j['elig']) for j in rows)
     os.makedirs(args[2], exist_ok=True)
     for name, data in zip(FILES, (made, detail, companies)):

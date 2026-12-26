@@ -15,7 +15,7 @@
 //     and pass, as does a command that only reads release.sh (cat, grep, git log);
 //   - a change of a page that exists on claude.ai: a publish, a rollback, a delete, new permissions or new data. With
 //     the Artifact tool, that is any action but read or list, to any url. With an artifact connector, it is any tool
-//     that is not known to only read, on any slug. A read, a list, or the first publish of a new page, which is
+//     that is not on the list of the ones that pass. A read, a list, or the first publish of a new page, which is
 //     private, passes. A tool name ending in Artifact (an MCP prefix) counts too;
 //   - a shell read of a .env file (cat, less, head, tail, grep, source, . or a < redirect on a path
 //     ending in .env or .env.<x>). .env.example passes. The Read deny rules cover the file tools only.
@@ -99,19 +99,23 @@ const readsEnv = cmd.split(/[;&|\n()]+/).some((part) => {
 if (readsEnv) {
   askOwner("This reads a .env file through the shell. A secret never goes into a file or the agent's context (CLAUDE.md, the secrets rule): read it from an environment variable. The owner decides.");
 }
-// A change of a page that exists. The gate cannot see who may open a page, so it asks for each one (until 261226 it asked
-// for the kit alone). It fails closed: with the Artifact tool, every action but read or list (trimmed, any case) is a
-// publish, a missing, null or misspelt one included. With a connector (mcp__claude-artifacts__publish_files), every tool
-// is a change unless its name says that it only reads, comments or sorts. An address that is not a string is read as its
-// JSON text. No address means a new page, and that one passes.
+// A change of a page that exists. The gate cannot see who may open a page, so it asks for each one. It fails closed: with
+// the Artifact tool, every action but read or list (trimmed, any case) is a publish, a missing, null or misspelt one
+// included. With a connector (mcp__claude-artifacts__publish_files), only the names in PASS pass. The first publish of a
+// page passes too, and that is a call where no field names a page or a version. A field that is not a string is read as
+// its JSON text.
 const liveId = "hxssyty4ivv8kg5gsuqmto";
-const connector = /^mcp__.*artifacts__(\w+)$/.exec(tool);
+const PASS = new Set(["guide", "read_artifact", "read_shared_artifact", "read_file", "read_asset", "read_declaration", "read_comments", "read_all_comments", "list_artifacts", "list_files", "list_assets", "list_folders", "list_types",
+  "get_artifact", "describe_capabilities", "describe_type", "db_get", "db_list", "db_query", "db_profiles", "db_rules_get", "db_usage", "db_whoami", "emulator_files", "emulator_type_files", "emulator_caller_answers",
+  "watch", "unwatch", "pin_artifact", "unpin_artifact", "create_folder", "move_to_folder", "create_from_type"]);
+const connector = /^mcp__.*artifact.*__(.+)$/i.exec(tool);
 const isArtifact = /Artifact$/.test(tool);
 const action = typeof input.action === "string" ? input.action.trim().toLowerCase() : "";
-const onlyReads = connector ? /^(read|list|get|describe|guide|emulator|watch|unwatch|pin|unpin|reply|resolve|create_folder|move_to_folder|db_(get|list|query|profiles|rules_get|usage|whoami))(_|$)/.test(connector[1]) : action === "read" || action === "list";
+const onlyReads = connector ? PASS.has(connector[1].toLowerCase()) : action === "read" || action === "list";
 const asText = (x) => (x === undefined || x === null ? "" : typeof x === "string" ? x.trim() : JSON.stringify(x));
-const address = asText(input.url) || asText(input.slug);
-if ((isArtifact || connector) && !onlyReads && address) {
+const address = ["url", "slug", "artifact", "artifact_id", "artifact_url", "id", "base_version"].map((k) => asText(input[k])).filter(Boolean).join(" ");
+const isNew = !address && (isArtifact || /^publish_(files|version)$/i.test(connector?.[1] || ""));
+if ((isArtifact || connector) && !onlyReads && !isNew) {
   askOwner(address.toLowerCase().includes(liveId)
     ? "This publishes to the live artifact. The owner approves each publish, including a rollback (apps/kit/README.md, Release steps)."
     : "This changes a page that exists on claude.ai, and it may be public. The owner approves each publish, each delete and each new permission.");
