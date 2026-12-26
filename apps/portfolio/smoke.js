@@ -681,7 +681,7 @@ async function whatItSays(browser, url, { width, height, colorScheme, locale }, 
   check(at + "Home goes back to the first slide", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#about").inert).then(() => true, () => false));
   await page.click('main footer a[href="#your-data"]');
   const data = await page.waitForFunction(() => { const h = document.querySelector("#your-data"), r = h?.getBoundingClientRect(); return h && document.activeElement === h && r.top >= 0 && r.bottom <= innerHeight && h.parentElement.innerText; }).then((x) => x.jsonValue(), () => "");
-  check(at + "the foot opens what happens with the data, at its place", about.data.every((x) => data.includes(t(x))), data);
+  check(at + "the foot opens what happens with the data, at its place", about.data.every((x) => data.includes(t(x))), data || await page.evaluate(() => { const h = document.querySelector("#your-data"), r = h.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, high: innerHeight, focus: document.activeElement.id || document.activeElement.tagName }; }));
   check(at + "no page errors", !errors.length, errors);
   await context.close();
 }
