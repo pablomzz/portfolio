@@ -6,6 +6,10 @@ const path = require("path");
 
 const root = path.join(__dirname, "..");
 
+// Git gives a hook these variables, and they win over the folder in which a command runs. A self-test that makes a repository
+// of its own would then write to the real one. The tools find their repository by their own place, so the variables go.
+for (const name of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_PREFIX", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"]) delete process.env[name];
+
 // git with the given arguments, run in `cwd` (the repo root by default). Throws when git fails.
 const git = (args, cwd = root) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
 // The same, but an empty string when git fails.

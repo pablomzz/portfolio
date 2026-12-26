@@ -19,6 +19,11 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** a rule that lists the names to stop misses the next name. The reader found eight. The gate now lists what passes, and asks for the rest.
 - **Rule or check changed:** `apps/one-page/public-data.js` names what a public job file leaves out, and stops a refresh that brings it back. `tools/hook-gate.js` asks before a change of any page that exists. The build stops when a mistake on the page has no record. The plan is `docs/plan/261226-what-the-page-says.md`.
 
+## 261226: a test inside a git hook
+
+- **Learned:** git tells a hook which repository it works for, and that wins over the folder of a command. A self-test that made a small repository of its own put its made-up commits on the real one. A reader with a fresh context found it in a copy, before anyone used the check in a hook.
+- **Rule or check changed:** `tools/lib.js` takes these variables away, and `npm run test:tools` runs a self-test with them set. The plan is `docs/plan/261226-tests-in-a-git-hook.md`.
+
 ## 261225: the portfolio, as a marketing and branding studio reads it
 
 - **Learned:** the owner asked about the portfolio and wrote "the kit" once. The session read that as the Reinvention Kit, and gave most of the work to one project of ten. When one word of an ask can mean a part or the whole, take the whole, or ask before the work.
