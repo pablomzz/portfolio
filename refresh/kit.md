@@ -17,7 +17,7 @@ It deletes nothing, and it does not touch `cohort` or `backlog`.
 ## Steps
 
 1. Save the five collections with db_list and `as_file`, in a folder `db/`, as `news.txt`, `resources.txt`, `roles.txt`, `checks.txt` and `sources.txt`.
-2. Get the collected files. `node refresh/links.js --latest links.json` gives the links. `harvest.json` is in the private repository: `git fetch origin refresh-data`, then `git show origin/refresh-data:harvest.json > harvest.json`. The refresh also works without them.
+2. Get the collected files. `node refresh/links.js --latest links.json` gives the links. `harvest.json` is the harvest of the jobs part. The refresh also works without them.
 3. Print the work list: `node refresh/kit/worklist.js db links.json harvest.json`.
 4. **Postings.** `onBoard: true` means open today. `onBoard: false` means closed. Without a value, open the page. A copy that is older than seven days proves nothing: write `unconfirmed`.
 5. **Library items.** Open each one, and compare it with its `why`. Read slowly: open the items of one site with others in between, and stop that site at its first "too many requests". An item that you could not read gets no check, and it comes back at the top of the next list. Write `ok: true`, or `ok: false` with a note on what changed. An item with `broken: true` is gone: say so, and name where to look.

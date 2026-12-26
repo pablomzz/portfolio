@@ -16,15 +16,31 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | When, in Córdoba | Where | What |
 |---|---|---|
 | Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run. On Monday it counts only when no commit since then changed a project or the link check. When it does not count, the Monday run starts it once more |
-| Sundays, 20:23 | GitHub Actions, in the owner's private repository | `jobs/collect.py` collects job postings |
+| Before the jobs part | Any computer that reaches the job sites | `jobs/collect.py` collects job postings in one file, the harvest |
 | Mondays, in the morning | Duet | The four parts, one after the other, and one report |
 | Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |
 
 GitHub's runners reach the job sites and most of the linked pages. Duet's own computer does not. But GitHub cannot write to a claude.ai page, and it cannot judge a text. So GitHub collects, and Duet reads, judges and publishes.
 
-The collected postings are not in this repository. They stay in the private one, in the branch `refresh-data`, with the steps for a page that only the owner can open. The collection there runs the newest `jobs/` of this repository, so a change is made here only. Everything else runs from here.
+The harvest is not in this repository. The steps take the file, and do not ask where it was made or kept. So each person can run them with a harvest, a profile and pages of their own.
 
 No secret is needed. The link job can only read this repository.
+
+## What another program may rely on
+
+These command lines are the border of the refresh. A change of a name, of an argument or of the last line here is a change for whoever runs it, so it needs a word in the pull request. `check-steps.js` fails when a file of this table is gone.
+
+| Command | Takes | Gives |
+|---|---|---|
+| `python3 jobs/collect.py <harvest>` | the network | one harvest file |
+| `python3 jobs/merge.py <page> <harvest> <merged> [--also <folder>] [--profile <file>]` | the job files that a page has, a harvest, and one person's profile when there is one | the new job files of that page |
+| `node jobs/publish-set.js <merged> <set>` | the files of `jobs/merge.py` | `public/`: the files that everyone may read |
+| `node links.js --latest <links>`, or `--fresh` | GitHub's weekly link check | the links that are gone |
+| `node weekly.js list`, `node weekly.js report <work> <state>` | the lists of the live files, the links, and the state of the last report | what is new |
+| `node kit/worklist.js <db> [links] [harvest]` | the saved collections of the kit | what to look at this week |
+| `node kit/check-batch.js <db> <batch> <writes>` | what a run wants to save | a list for db_write, or the reasons why not |
+| `node kit/portfolio.js <kit> <portfolio> <writes> [spanish]` | the collections of both pages | a list for db_write, and the texts with no Spanish |
+| `node survival-kit/news.js --add <file>`, or `--drop <title>` | news items | the changed list and page of the guide |
 
 ## Rules for all parts
 
@@ -45,7 +61,7 @@ The owner does that in Duet, for the whole run or for one part. A part that stop
 ## Test without touching a page
 
 ```sh
-npm run check:refresh                                  # the tests of every script
+npm run check:refresh                                  # the tests of every script and of these texts
 python3 refresh/jobs/collect.py /tmp/h.json --few 2    # two boards for each system, two searches for each site
 node refresh/links.js /tmp/links.json --few 1          # one link of each project
 node refresh/weekly.js report <work folder> <state>    # reads, compares and prints; it writes only in the work folder
