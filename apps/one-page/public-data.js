@@ -1,9 +1,10 @@
 // node apps/one-page/public-data.js --self-test
-// node apps/one-page/public-data.js <folder of a built page>   fails when the page's job files hold something personal
+// node apps/one-page/public-data.js <folder of a built page>   fails when the page's job files hold something that a public page leaves out
 //
 // Job files can be made for one reader: then the fit scores, the reasons, the gaps and the suggested stages come from
 // that reader's CV, and a row can name a contact. clean() makes the files that anyone may read. It keeps each
-// posting's own facts. A visitor's scores then come only from the visitor's own CV, in the visitor's browser.
+// posting's own facts, when the role was seen in more places than LinkedIn. About a company it keeps the kind, the size,
+// the place and the news with a source: no rating and no guess. A visitor's scores then come only from the visitor's own CV, in the visitor's browser.
 const fs = require("fs");
 const path = require("path");
 
@@ -15,19 +16,31 @@ const TEXT = 3;
 const PERSON_PAGE = /linkedin\.com\/(in|posts|feed)\/|instagram\.com|facebook\.com|\bt\.me\/|wa\.me\//i;
 const PERSON_POST = /hiring post by|1st[- ]degree/i;
 const VIA = /\s*\((?:[^()]*\bv[ií]a\b[^()]*|[^()]*1st[- ]degree[^()]*|founder [^()]*)\)/gi;
+const PROFILE = /(?:https?:\/\/)?(?:[\w-]+\.)*linkedin\.com\/(?:in|pub)\/[^\s"'<>()\[\],;]+/gi;
+// The owner of the board works or worked here, so the board adds no news about it, and says so ("own" in the board).
+const OWNERS = /^(accenture|sovos)\b/i;
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 const OWN_PLACE = /from Córdoba/i;
 const noPerson = (name) => name.replace(VIA, "").trim();
 
+function company(key, all) {
+  const co = { ...all };
+  delete co.ai;
+  delete co.gd;
+  if (OWNERS.test(key)) { delete co.news; co.b = "own"; }
+  return co;
+}
+
 function clean({ core, detail, companies }) {
   const src = core.k.src || [], elig = core.k.elig || [];
   const postSources = new Set(["LinkedIn post", "Instagram"].map((s) => src.indexOf(s)).filter((i) => i >= 0));
+  const linkedIn = new Set([...postSources, src.indexOf("LinkedIn")].filter((i) => i >= 0));
   const home = elig.indexOf("Córdoba"), country = elig.indexOf("Argentina");
   const rows = [];
   core.r.forEach((row, i) => {
     const more = detail.r[i] || ["", "", "", ""], text = String(more[TEXT] || "");
     // A post by a private person: the link opens that person's profile, so the whole row stays out.
-    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => postSources.has(s)))) return;
+    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => linkedIn.has(s)))) return;
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
@@ -36,7 +49,7 @@ function clean({ core, detail, companies }) {
     r[STAGE] = 0;
     if (r[ELIG] === home && country >= 0) r[ELIG] = country;
     const m = more.slice();
-    m[TEXT] = OWN_PLACE.test(text) ? "" : text.replace(EMAIL, "[address removed]");
+    m[TEXT] = OWN_PLACE.test(text) ? "" : text.replace(EMAIL, "[address removed]").replace(PROFILE, "[profile removed]");
     rows.push([r, m]);
   });
   // The harvest is in the order of the scores. The newest posting comes first here, and then the id, so the order says nothing.
@@ -44,7 +57,7 @@ function clean({ core, detail, companies }) {
   rows.sort(([a], [b]) => day(a) - day(b) || (String(a[ID]) < String(b[ID]) ? -1 : 1));
   const k = { ...core.k, gaps: [], st: ["sourced"], src: src.map((s, i) => (postSources.has(i) ? "Other" : s)), elig: elig.map((e, i) => (i === home && country >= 0 ? "Argentina" : e)) };
   const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name);
-  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, co.n && !noPerson(co.n) ? null : { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) }]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
+  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, co.n && !noPerson(co.n) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
   return {
     core: { ...core, k, r: rows.map(([r]) => r) },
     detail: { ...detail, r: rows.map(([, m]) => m) },
@@ -53,7 +66,7 @@ function clean({ core, detail, companies }) {
   };
 }
 
-// What is still personal in a set of job files. An empty list means that anyone may read them.
+// What a public page leaves out and a set of job files still has. An empty list means that anyone may read them.
 function problems({ core, detail, companies }) {
   const out = [], count = (name, n) => n && out.push(`${n} ${name}`);
   count("rows with a fit score", core.r.filter((r) => r[SCORE] !== 0).length);
@@ -63,6 +76,11 @@ function problems({ core, detail, companies }) {
   count("links to a private person's page", core.r.filter((r) => PERSON_PAGE.test(String(r[URL_AT]))).length);
   count("company names with a private contact", core.r.filter((r) => noPerson(r[COMPANY]) !== r[COMPANY].trim()).length + Object.keys(companies.a || {}).filter((n) => noPerson(n) !== n.trim()).length + Object.values(companies.c || {}).filter((co) => co.n && noPerson(co.n) !== co.n.trim()).length);
   count("texts with a private contact or an email address", detail.r.filter((m) => PERSON_POST.test(m[TEXT]) || new RegExp(EMAIL.source).test(m[TEXT]) || OWN_PLACE.test(m[TEXT])).length);
+  const only = core.k.src.indexOf("LinkedIn");
+  count("roles that were seen only on LinkedIn", core.r.filter((r) => r[SRC].length && r[SRC].every((s) => s === only)).length);
+  count("links to a person's profile in a text", detail.r.filter((m) => new RegExp(PROFILE.source, "i").test(m[TEXT])).length);
+  count("companies with a rating or a guess about their AI", Object.values(companies.c || {}).filter((co) => co.gd || co.ai).length);
+  count("companies of the owner with news", Object.entries(companies.c || {}).filter(([key, co]) => OWNERS.test(key) && (co.news || co.b !== "own")).length);
   count("rows out of order, which shows the old ranking", core.r.filter((r, i, all) => i && Number.isFinite(all[i - 1][DAYS]) && Number.isFinite(r[DAYS]) && all[i - 1][DAYS] > r[DAYS]).length);
   if (core.r.length !== detail.r.length) out.push("the two job files have different lengths");
   return out;
@@ -112,7 +130,7 @@ if (require.main === module) {
     const found = problems(read(dir));
     const board = path.join(dir, "index.html");
     if (fs.existsSync(board) && !fs.readFileSync(board, "utf8").includes("const ORIGINAL=false;")) found.push("the page still offers one person's own scores");
-    found.forEach((p) => console.log("PERSONAL " + p));
+    found.forEach((p) => console.log("NOT PUBLIC " + p));
     console.log(found.length ? "public data check: do not publish this page" : "public data check: ok");
     process.exitCode = found.length ? 1 : 0;
   }

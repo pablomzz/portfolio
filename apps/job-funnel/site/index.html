@@ -591,11 +591,11 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <section class="cvv" id="coachv" aria-label="Interview coach" hidden></section>
 <section class="cvv" id="compassv" aria-label="Compass" hidden></section>
 <section class="cvv" id="growv" aria-label="Grow" hidden></section>
-<footer hidden><p class="src" id="foot0">Fit score (0–100) weighs the role family in the title, overlap between the posting and your CV (LeSS, SAFe, Kanban, Flight Levels, coaching, AI enablement, process and BA work…), seniority, whether you can be hired from Argentina, missing requirements, and recency. "Title only" means the posting text could not be read, so the score is rougher. Company details (type, size, HQ, AI maturity) come from general knowledge and are unverified; news and Glassdoor ratings were checked on the web for a first set of companies. Your moves, notes and any CV you upload are saved in this browser and, when you are signed in to Claude, in your own account. A CV is sent to Claude only when you press a Claude button.</p></footer>
+<footer hidden><p class="src" id="foot0">Fit score (0–100) weighs the role family in the title, overlap between the posting and your CV (LeSS, SAFe, Kanban, Flight Levels, coaching, AI enablement, process and BA work…), seniority, whether you can be hired from Argentina, missing requirements, and recency. "Title only" means the posting text could not be read, so the score is rougher. Company details (type, size, HQ) come from general knowledge and are unverified; news was checked on the web for a first set of companies. Your moves, notes and any CV you upload are saved in this browser and, when you are signed in to Claude, in your own account. A CV is sent to Claude only when you press a Claude button.</p></footer>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" tabindex="-1"><button type="button" id="xcls" aria-label="Close details">×</button><div class="dlg" id="dlgb"></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="vh" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" hidden><div class="helpb"><h2 id="helpT">How this board works</h2><p class="kv" id="sub">Roles in AI enablement, tech strategy (incl. forward deployed PM), agile delivery and process/BA work, plus newer AI roles (agent operations, AI product and solutions, AI training and evaluation) and engineering management, pulled from LinkedIn, company career boards, remote boards, LATAM boards and Hacker News. Each one is scored against your CV and checked for whether it hires from Argentina. Drag cards between lists, use → and ✕ on a card to triage fast, or open a card for details and notes. Moving a role to Applied sets a follow-up date one week out; the line under the counts lists your next actions. Every move can be undone from the message at the bottom of the screen or with <kbd>Z</kbd>. Press <b>Match my CV</b> to upload any CV: the board then ranks roles by a two-sided match, what the role asks for against the CV and what you want against what the role offers.</p><h3 class="h3">Keyboard shortcuts</h3><dl>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" hidden><div class="helpb"><h2 id="helpT">How this board works</h2><p class="kv" id="sub">Roles in AI enablement, tech strategy (incl. forward deployed PM), agile delivery and process/BA work, plus newer AI roles (agent operations, AI product and solutions, AI training and evaluation) and engineering management, pulled from company career boards, remote boards, LATAM boards and Hacker News. Each one is scored against your CV and checked for whether it hires from Argentina. Drag cards between lists, use → and ✕ on a card to triage fast, or open a card for details and notes. Moving a role to Applied sets a follow-up date one week out; the line under the counts lists your next actions. Every move can be undone from the message at the bottom of the screen or with <kbd>Z</kbd>. Press <b>Match my CV</b> to upload any CV: the board then ranks roles by a two-sided match, what the role asks for against the CV and what you want against what the role offers.</p><h3 class="h3">Keyboard shortcuts</h3><dl>
 <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous card in a list</dd>
 <dt><kbd>H</kbd> <kbd>L</kbd></dt><dd>Previous / next list</dd>
 <dt><kbd>O</kbd> or <kbd>Enter</kbd></dt><dd>Open card details</dd>
@@ -1302,7 +1302,7 @@ async function compassData(){await jobsReady();if(!JOBS.length)return null;await
   const roles=JOBS.filter(j=>okElig(j)).map(j=>{const r=CV?matchOf(j):null,c=coOf(j);
     return{id:j.id,t:j.t,c:j.c,fam:j.fam.slice(),why:j.why.slice(),gaps:j.gaps.slice(),elig:j.elig,unsure:maybe(j)||j.elig==='Remote (check)',pay:j.pay?j.pay.slice():null,s:j.s,d:j.d,src:j.src.slice(),snip:(j.snip||'').slice(0,600),mode:j.mode||'',
       stage:stageOf(j),next:nexts[j.id]||'',tail:TAIL.has(j.id),you:r?r.you:null,m:r?r.m:null,open:r?r.open.slice():[],miss:r?r.miss.slice(0,6):[],
-      co:c?{t:c.t,tn:CO.T[c.t]||'',n:c.n||j.c,gd:c.gd?+c.gd[0]:0,neg:coNeg(c),ai:c.ai?c.ai[1]:'',hq:c.hq||''}:null}});
+      co:c?{t:c.t,tn:CO.T[c.t]||'',n:c.n||j.c,neg:coNeg(c),hq:c.hq||''}:null}});
   return{today:T,cv:CV?{skills:CV.skills.concat(CV.custom),yrs:CV.yrs,floor:+(CV.prefs&&CV.prefs.floor)||0,mode:(CV.prefs&&CV.prefs.mode)||''}:null,rec:!!REC,plans:KIT_ROUTES,
     umb:UMB.map(([n,d,f])=>({name:n,desc:d,fams:f.slice()})),counts:cnt,week,weekly:WEEKLY,follow,interview,roles,fx:FX||null}}
 /* Claude for the frames: the call is re-made in this page so options are this page's own objects; streaming and JSON both pass through */
@@ -1491,12 +1491,11 @@ function decodeCore(d){if(d&&d.fx&&+d.fx.mep>0)FX={mep:+d.fx.mep,date:S(d.fx.dat
 let CO=null,coP=null;
 const coOf=j=>{if(!CO)return null;const k=CO.a[j.c0||j.c];return k!=null?CO.c[k]||null:null};
 const coNeg=c=>!!(c&&Array.isArray(c.news)&&c.news.some(n=>n[1]==='neg'));
-const AIL={H:'high',M:'medium',L:'low'};
 const mon=d=>{const m=/^(\d{4})-(\d\d)/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]:''};
 function coLine(j){const c=coOf(j);if(!c)return'';const T=CO.T[c.t]||'';
   if(c.t==='U')return`<p class="cosig"><b>Company:</b> not researched yet</p>`;
   if(c.t==='S'||c.t==='H')return`<p class="cosig"><b>Company:</b> ${esc(T)}${c.t==='H'?'':' (the real employer may not be named)'}</p>`;
-  const bits=[T,CO.S[c.s]||'',c.ai?'AI '+AIL[c.ai[0]]:'',c.gd?'Glassdoor '+c.gd[0]:''].filter(Boolean),neg=(c.news||[]).find(n=>n[1]==='neg');
+  const bits=[T,CO.S[c.s]||''].filter(Boolean),neg=(c.news||[]).find(n=>n[1]==='neg');
   return`<p class="cosig"><b>Company:</b> ${esc(bits.join(' · '))}${neg?` · <span class="neg">Cuts ${esc(mon(neg[0]))}</span>`:''}</p>`}
 function coBlock(j){if(!CO)return'';const c=coOf(j),q=encodeURIComponent(c&&c.n||j.c);
   const links=`<a href="https://www.glassdoor.com/Search/results.htm?keyword=${q}" target="_blank" rel="noopener noreferrer">Glassdoor<span class="vh"> (opens in a new tab)</span></a> · <a href="https://news.google.com/search?q=${q}%20when%3A1y" target="_blank" rel="noopener noreferrer">News, last 12 months<span class="vh"> (opens in a new tab)</span></a>`;
@@ -1504,13 +1503,11 @@ function coBlock(j){if(!CO)return'';const c=coOf(j),q=encodeURIComponent(c&&c.n|
   if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p><p class="kv">Check: ${links}</p></div>`;
   const row=(k,v)=>v?`<p class="kv"><b>${k}:</b> ${v}</p>`:'';
   const news=(c.news||[]).map(n=>{const u=safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
-  const gd=c.gd?`${esc(c.gd[0])} / 5 from ${num(c.gd[1])} reviews${safeUrl(c.gd[2])?` (<a href="${esc(c.gd[2])}" target="_blank" rel="noopener noreferrer">Glassdoor<span class="vh"> reviews, opens in a new tab</span></a>)`:''}`:'';
   return`<div class="coblk"><h3>Company: ${esc(c.n)}</h3>
   ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}
-  ${row('AI maturity',c.ai?esc(AIL[c.ai[0]]+' — '+c.ai[1]):'')}${row('Glassdoor',gd)}
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
-  <p class="kv">${c.b==='checked'?'Check more':'News and rating not checked yet'}: ${links}</p>
-  <small>${c.b==='checked'?`News and rating checked on the web on ${esc(CO.asof)}. Type, size, HQ and AI maturity are from general knowledge, not verified.`:'Type, size, HQ and AI maturity are from general knowledge, not verified.'}</small></div>`}
+  <p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>
+  <small>${c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
 function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;
     const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}
     Object.keys(CO.T).filter(t=>cnt[t]).forEach(t=>sel.add(new Option(`${CO.T[t]} (${num(cnt[t])})`,t)));sel.value=filt.coT;if(sel.value!==filt.coT)filt.coT='';
