@@ -22,7 +22,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 
 GitHub's runners reach the job sites and most of the linked pages. Duet's own computer does not. But GitHub cannot write to a claude.ai page, and it cannot judge a text. So GitHub collects, and Duet reads, judges and publishes.
 
-The collected postings are not in this repository. They stay in the private one, in the branch `refresh-data`, with the steps for a page that only the owner can open. The collection there uses its own copy of `jobs/`, so a change to `jobs/` here must reach the private repository too. Everything else runs from here.
+The collected postings are not in this repository. They stay in the private one, in the branch `refresh-data`, with the steps for a page that only the owner can open. The collection there runs the newest `jobs/` of this repository, so a change is made here only. Everything else runs from here.
 
 No secret is needed. The link job can only read this repository.
 
