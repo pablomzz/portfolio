@@ -1068,12 +1068,12 @@
    "page": "site/compass.js",
    "run": "(()=>{const co=(o)=>({t:'P',tn:'',gd:0,neg:false,ai:'',hq:'',...o}),umb=[{name:'Enablement',desc:'',fams:['AI Enablement']},{name:'Delivery',desc:'',fams:['Agile Delivery']}],snip='continuous improvement';circles([{id:'top',t:'AI Coach',fam:['AI Enablement'],snip,you:80,s:60,pay:[5000,6000,0],co:co({gd:4})},{id:'mid',t:'Team Manager',fam:['Agile Delivery'],snip:'coach',you:60,s:40,pay:[3400,4400,1],co:co({neg:true})},{id:'low',you:null,s:30,pay:[1000,2000,0],co:co({t:'S',gd:3.3})},{id:'cv',snip,you:0,s:0,unsure:true}],{umb},{energy:{Delivery:2},acts:{coach:1,ai:1,people:-1},themes:['people_ai','humane'],floor:3000});return R.map((r)=>[r.id,...'LGWP'.split('').map((k)=>r.sc[k]),r.I,r.weak].join(' '))})()",
    "want": [
-    "top 100 75 90 95 89 G",
+    "top 100 75 80 95 87 G",
     "mid 45 55 20 66 43 W",
-    "cv 20 0 55 37 21 G",
-    "low 20 30 15 15 19 W"
+    "low 20 30 25 15 22 P",
+    "cv 20 0 55 37 21 G"
    ],
-   "source": "By hand from the weights in score(). For mid: energy 2 gives 40, one thing they love 20, one that drains 15 less. 45 + 10 for the CV. 30 less 10 for layoffs. The pay of 3,900 is halfway from 3,000 to 4,800, so 77.5, then 71.9 as an estimate, less 6."
+   "source": "By hand from the weights in score(). For mid: energy 2 gives 40, one thing they love 20, one that drains 15 less. 45 + 10 for the CV. 30 less 10 for layoffs. The pay of 3,900 is halfway from 3,000 to 4,800, so 77.5, then 71.9 as an estimate, less 6. A rating of a company changes nothing: the fourth root of 100 x 75 x 80 x 95 is 87."
   },
   {
    "name": "a role never counts as strong on a cause or on pay that it does not have",
@@ -1084,13 +1084,13 @@
     54,
     95,
     85,
-    65,
+    55,
     55,
     55,
     30,
     80
    ],
-   "source": "By hand. The floor itself gives 60. One dollar below it stays under 55, which is the bar. 0.75 x 95 + 13.75 = 85. A public body serves the cause of the public good, so 30 + 25, and 10 more for its rating. Two causes give 80, and a third adds nothing."
+   "source": "By hand. The floor itself gives 60. One dollar below it stays under 55, which is the bar. 0.75 x 95 + 13.75 = 85. A public body serves the cause of the public good, so 30 + 25, and its rating of 4.5 adds nothing. Two causes give 80, and a third adds nothing."
   },
   {
    "name": "the suggestions of today go in order: the interview, the late answers, then only as many applications as the week needs",
@@ -3016,19 +3016,28 @@
   },
   {
    "name": "the company of a role shows what is known, warns of cuts, and says who is only a recruiter",
-   "run": "(()=>{CO=firms;fresh(['Uno','Dos','Tres','Cuatro'].map((c)=>({id:c,c})));const r=JOBS.map((j)=>coLine(j).replace(/<[^>]*>/g,'')),b=coBlock(byId('Uno')),n=coBlock(byId('Cuatro'));CO=null;return [...r,/javascript|data:/.test(b),b.includes('from 1,200 reviews'),b.includes('Oct 2026: Grew'),n.includes('Not researched yet'),coLine(byId('Uno'))]})()",
+   "run": "(()=>{CO=firms;fresh(['Uno','Dos','Tres','Cuatro'].map((c)=>({id:c,c})));const r=JOBS.map((j)=>coLine(j).replace(/<[^>]*>/g,'')),b=coBlock(byId('Uno')),n=coBlock(byId('Cuatro'));CO=null;return [...r,/javascript|data:/.test(b),/AI maturity|1,200 reviews/.test(b),b.includes('Oct 2026: Grew'),n.includes('Not researched yet'),coLine(byId('Uno'))]})()",
    "want": [
-    "Company: Product · &lt;50 · AI high · Glassdoor 4.1 · Cuts Sep 2026",
+    "Company: Product · &lt;50 · Cuts Sep 2026",
     "Company: Staffing firm (the real employer may not be named)",
     "Company: not researched yet",
     "",
     false,
-    true,
+    false,
     true,
     true,
     ""
    ],
-   "source": "By hand from the made-up companies in firms. A link that is no web address does not open. With no list of companies the card says nothing."
+   "source": "By hand from the made-up companies in firms. They have a rating and a guess about their AI, and the board shows neither. A link that is no web address does not open. With no list of companies the card says nothing."
+  },
+  {
+   "name": "about a company where the owner works or worked, the board shows no news and says why",
+   "run": "(()=>{CO=structuredClone(firms);CO.c.u={t:'P',n:'Uno',s:1,b:'own'};fresh(['Uno'].map((c)=>({id:c,c})));const b=coBlock(byId('Uno'));CO=null;return [/works or worked here/.test(b),/No layoffs|News not checked yet|checked on the web/.test(b)]})()",
+   "want": [
+    true,
+    false
+   ],
+   "source": "Decided with the owner on 26 December 2026. A board that says nothing was found would say something false."
   },
   {
    "name": "the filters for the company keep one kind of company, or hide the ones with cuts",
