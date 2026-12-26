@@ -52,7 +52,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .intro{display:grid;gap:10px;margin-bottom:22px;max-width:62ch;font-size:16px;line-height:1.5}
 .slide .say{font:italic 400 18px/1.38 var(--serif);margin-top:10px;max-width:32ch;text-wrap:balance}
 .idea{margin-top:10px;max-width:46ch;font-size:16px;line-height:1.45;text-wrap:pretty}
-.can{margin:0 0 12px;max-width:62ch;font-size:16px;line-height:1.5}
+.can{margin:0 0 22px;max-width:62ch;font-size:16px;line-height:1.5}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .act a{position:relative;background:var(--own);color:#fff}
@@ -257,7 +257,7 @@ const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
-let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
@@ -308,7 +308,7 @@ function mark(i){
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
  pictures();fit(true);
 }
-// On a phone the row takes the height of the slide that shows. During a swipe it only grows, so neither slide is cut.
+// On a phone the row takes the height of the slide that shows. During a swipe it only grows, from the middle of the way on.
 const desk=matchMedia('(min-width:900px)');
 function fit(grow){if(desk.matches||away())return;const high=slides[now].offsetHeight,was=parseFloat(box.style.height)||0;if(high)box.style.height=(grow?Math.max(high,was):high)+'px'}
 // Only the slide that shows takes the focus and is read aloud. The names reach all the others.
@@ -330,6 +330,7 @@ function settle(){
  // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it. A person who walks along the names stays there.
  if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40&&(swiped||!names.includes(document.activeElement)))scrollTo({top:0,behavior:'instant'});
  if(old)swiped=false;
+ if(keyed){keyed=false;if(!desk.matches)setTimeout(()=>{if(names.includes(document.activeElement))document.activeElement.scrollIntoView({block:'nearest'})},300)}   // the row has its new height, and the names below it moved
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
  if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
@@ -367,7 +368,7 @@ document.addEventListener('keydown',e=>{
  const to={ArrowRight:from+1,ArrowLeft:from-1,...(listed?{ArrowDown:from+1,ArrowUp:from-1,Home:0,End:last}:{})}[e.key];
  if(to===undefined)return;
  e.preventDefault();show(to);
- if(listed)names[now].focus();
+ if(listed){keyed=true;names[now].focus()}
 });
 
 /* ---- what a project does, in the place of its picture ---- */

@@ -32,8 +32,8 @@ On each slide, a person reads what the project does and the idea behind it, in t
 - The first visit of the Reinvention Kit: the first reading gave too much attention to it. That work is on the branch `claude/kit-first-visit`, and it is not part of this change.
 
 ## Done when
-- [ ] A browser test fails on the old page and holds on the new one, on a phone and on a computer, in the two languages.
-- [ ] A reader with a fresh context compared each idea with its story.
+- [x] A browser test fails on the old page and holds on the new one, on a phone and on a computer, in the two languages.
+- [x] A reader with a fresh context compared each idea with its story.
 - [ ] The owner has seen the page before and after.
 
 ## Status
