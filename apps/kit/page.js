@@ -18,7 +18,9 @@ function stepHTML(){const n=jnStep(),[,name,line,links]=JOURNEY[n];
 function journeyHTML(){const n=jnStep();return String(html`<section class="jn" aria-labelledby="jn-h"><h3 id="jn-h">${$t("Where are you now?")}</h3><div class="jn-r" role="group" aria-labelledby="jn-h">${JOURNEY.map(([short,name],i)=>html`<button type="button" data-jn="${i}" aria-pressed="${i===n}" aria-label="${$f($t("{n} {short}. {name}"),{n:i+1,short:$t(short),name:$t(name)})}"><b>${i+1}</b> <span>${$t(short)}</span></button>`)}</div><div class="jn-b" id="jn-b" aria-live="polite">${trusted(stepHTML())}</div></section>`);}
 const plansTitle=()=>String(html`<h3 class="jn-p">${$t("Two plans for AI transformation and enablement")}</h3>`);
 /* A person with no plan and nothing begun. The page then starts with the plans, and leaves out the weeks of a plan that nobody chose. */
-const untouched=k=>{const d=S[k].data;return k==="main"?!mainActive(d)&&!d.startPicked&&!d.kataEdited&&!d.why&&!d.exps.length&&!Object.keys(d.ownBuild).length&&profileBlank():JSON.stringify(d)===JSON.stringify(S[k].norm(null));};
+/* The page itself fills in these parts of the main store: the date moves with the day, and the profile and the plan of the week start as samples. */
+const bare=d=>{const{startDate,play,profile,kata,persona,...rest}=d;return JSON.stringify(rest);};
+const untouched=k=>{const d=S[k].data,empty=S[k].norm(null);return k==="main"?bare(d)===bare(empty)&&profileBlank():JSON.stringify(d)===JSON.stringify(empty);};
 function fresh(){return!LS.get("rs2.goal")&&!LS.get("rs2.wl1")&&Object.keys(S).every(untouched)&&!OV_SESSION.some(g=>cardWeeksFor(g).some(w=>w.dn||w.hrs>0));}
 /* The mark changes with each redraw of the top, with each save, and after the start, because a link can open a plan there. */
 const markNew=()=>document.documentElement.classList.toggle("kit-new",fresh());
@@ -26,7 +28,7 @@ beforeTop.add(markNew);setTimeout(markNew,0);
 /* What the first twelve weeks of each plan aim for. Each line says less than its source: the challenge of Part 1 in the pack, and "What this kit is for" for the plan ai. */
 const FIRST12={
   ai:"Three things that you built and other people use, and three engineers who reviewed your work.",
-  aen:"Ten uses of AI compared, and the first workflow of your own to redesign.",
+  aen:"Ten uses of AI scored, and the first workflow of your own to redesign.",
   atl:"One agent that someone else uses every week, and numbers that show what changed.",
   fdpm:"The basics of an AI workflow that you can run and explain, and one deployment case with a named reviewer.",
   safety:"One evaluation that you ran yourself, and a test set with expected answers."};

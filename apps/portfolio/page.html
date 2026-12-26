@@ -343,7 +343,7 @@ function show(i,{jump=false}={}){
 box.addEventListener('scroll',()=>{if(away()||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
 // A finger or a wheel takes over from a name or an arrow.
 box.addEventListener('wheel',()=>{aim=null;swiped=true},{passive:true});
-box.addEventListener('touchstart',()=>{aim=null;hand=swiped=true},{passive:true});
+box.addEventListener('touchstart',()=>{clearTimeout(rest);aim=null;hand=swiped=true},{passive:true});
 for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
 // A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
 new ResizeObserver(()=>{if(box.clientWidth>99&&!away()&&(desk.matches||box.clientWidth!==wide))show(now,{jump:true})}).observe(box);
