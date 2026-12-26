@@ -192,6 +192,10 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 .stages li>div+div p{max-width:62ch}
 .stages a,.proof a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:14px;text-underline-offset:4px;overflow-wrap:anywhere}
 .left{padding-top:26px}.left p{margin-top:10px;max-width:70ch}.left div p+p{margin-top:12px!important}.proof p+p{margin-top:8px}#stories h2:focus{outline:0}#your-data{scroll-margin-top:20px}
+.bring-steps{margin:10px 0 0;padding-left:22px}.bring-steps li{padding:4px 0;max-width:62ch}
+.bring textarea{display:block;width:100%;max-width:70ch;padding:12px 14px;border:1px solid var(--soft);border-radius:12px;background:var(--ground);color:var(--ink);font:16px/1.5 var(--sans);resize:vertical}
+.bring .act{margin-top:14px!important}.bring .act:empty{display:none}.bring label{position:relative;overflow:hidden}.bring label input{position:absolute;inset:0;opacity:0;cursor:pointer}.bring label:focus-within{outline:2px solid var(--focus);outline-offset:3px}
+#bring-take,#bring-yes{background:var(--own);color:#fff}#bring-say{min-height:1.6em}
 #stories footer{padding-top:44px;padding-bottom:48px;font-size:15px}
 #stories footer p{max-width:78ch}#stories footer span{display:inline;font:inherit}#stories footer p:not(.act) a{display:inline;padding:0}
 #stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}
@@ -256,6 +260,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
  <div id="frames" class="light"><p role="status" id="note"></p></div>
 </div>
 <script>
+{{saved}}
+{{bring}}
 {
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
@@ -273,9 +279,10 @@ function speak(l){
  for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
  title();
  pictures();
+ if(begun)bring.show();
 }
 // The first page has the whole title, because that is what a shared link shows. A project, or how it was built, comes before the name of its author.
-function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':view==='mistakes'?`${$('[data-of=mistakes] h1 b').textContent} · Pablo Mazzeo`:item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
+function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':view!==item.id&&item===slides[0]?`${$(`[data-of=${view}] h1 b`).textContent} · Pablo Mazzeo`:item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
@@ -435,7 +442,7 @@ function read(item,which=item.id,spot=''){
  reading=item;view=which;mark(slides.indexOf(item));
  root.classList.add('story');stories.hidden=false;stories.setAttribute('role','main');
  for(const a of stories.children)a.hidden=a.dataset.of!==which;
- title();scrollTo(0,0);const start=spot?byName(spot):$('article:not([hidden]) h1',stories);start.focus({preventScroll:true});if(spot)start.scrollIntoView({behavior:'instant'});
+ title();if(which==='progress')bring.show();scrollTo(0,0);const start=spot?byName(spot):$('article:not([hidden]) h1',stories);start.focus({preventScroll:true});if(spot)start.scrollIntoView({behavior:'instant'});
 }
 function unread(){reading=null;view='';root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
 // A project that goes to the back stops speaking and listening.
@@ -444,8 +451,9 @@ function quiet(next){
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
-const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data']};   // views that no slide has
-const go=()=>{const name=(/^#\/?([\w-]+)/.exec(location.hash)?.[1]||'').toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item)};
+const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],progress:['progress']};   // views that no slide has
+// #reinvention-kit--team-champion is a project and a part of it, the name that an old address had after its #.
+const go=()=>{const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(location.hash)||[],name=all.toLowerCase(),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item);part=''};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
@@ -459,9 +467,13 @@ pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
 /* What inside.js, in each page of a project, needs from this page. */
 window.PORTFOLIO={
  sounds,
- byAddress:url=>slides.find(s=>s.dataset.url===url)?.id||null,
+ hub:HUB,
+ // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
+ byAddress(url){const[at,hash='']=String(url).split('#'),[id,spot='']=at===HUB?hash.split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash];return id&&byId(id)?.dataset.url?{id,part:spot}:null},
+ brought:id=>bring.give(id),
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';if(location.hash==='#'+id)go();else location.hash=id},
 };
+const HUB='{{hub}}',bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 wide=box.clientWidth;settle();
 go();
 ready=true;mark(now);

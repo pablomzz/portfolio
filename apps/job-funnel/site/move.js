@@ -87,6 +87,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='open')show(true);else if(a==='pick')$('#mvFile').click();else if(a==='no'){$('#mvO').hidden=true;try{localStorage.setItem('jf-offer','no')}catch(x){}}});
 {let r=null;try{r=sessionStorage.getItem('jf-loaded');sessionStorage.removeItem('jf-loaded')}catch(e){}
   if(r){const[how,what]=r.split('|');say({all:`Your data is here: ${what}.`,here:`Your data is here: ${what}. It is in this browser only, because this page cannot use your Claude account.`,part:`Your data is in this browser: ${what}. Your account did not answer. Load the file again later to save it there.`,none:'The file was not loaded, because this browser has no room for it or keeps no data. What was here is still here.'}[how]||'')}}
+/* In the portfolio, a person can bring the data from the old page of this board. It comes as a file does, with the same question */
+{const text=window.PORTFOLIO_BRINGS&&window.PORTFOLIO_BRINGS();if(text){H.asking=true;pick({size:text.length,text:async()=>text}).then(()=>{if(!waiting)H.asking=false})}}
 if(inKit){
   const empty=()=>!['jf-stage','jf-star','jf-notes'].some(k=>size(parse(get(k)||'')))&&!get('jf-cvrec');
   if(get('jf-offer')!=='no'&&empty())Promise.all(['board','cv'].map(async n=>{const st=await H.doc(n);return st&&await st.load()})).then(d=>{$('#mvO').hidden=d.some(x=>x&&x.json)||!empty()},()=>{})}

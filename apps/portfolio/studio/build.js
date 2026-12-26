@@ -22,6 +22,8 @@ function entry(id) {
 
 const plain = (css) => css.replace(/\/\*[\s\S]*?\*\/\n?/g, "");
 const shapes = () => plain(read("shapes.css"));
+// The landscape alone, for a page of the portfolio that is one card (moved/). Its body has the class st-ground.
+const ground = () => plain(read("light.css")).split("\n").filter((l) => /st-ground/.test(l) && !/^@media/.test(l)).join("\n") + "\n";
 
 // A mark is a small drawing before the text of an element, in the colour of the project. --st-mark is its size.
 function marks(list = {}) {
@@ -43,4 +45,4 @@ function layer(id, colour) {
   return (SERIF.some((k) => p[k]) ? FONT : "") + `<style id="studio">${used}</style>`;
 }
 
-module.exports = { entry, shapes, layer };
+module.exports = { entry, shapes, ground, layer };
