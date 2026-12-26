@@ -218,7 +218,9 @@ const tests = [
   ["a self-test inside a git hook leaves the repository of the hook alone", () => {
     const real = repo([], []), head = () => execFileSync("git", ["log", "--all", "--format=%H"], { cwd: real, env, encoding: "utf8" });
     const before = head();
-    const r = run(root, "check-push.js", { GIT_DIR: path.join(real, ".git"), GIT_INDEX_FILE: path.join(real, ".git", "index") }, ["--self-test"]);
+    // The names of this file's own commits would win over the ones that the self-test chooses.
+    const names = Object.fromEntries(["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"].map((k) => [k, undefined]));
+    const r = run(root, "check-push.js", { ...names, GIT_DIR: path.join(real, ".git"), GIT_INDEX_FILE: path.join(real, ".git", "index") }, ["--self-test"]);
     return r.status === 0 && head() === before;
   }],
 ];
