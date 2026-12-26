@@ -1,6 +1,7 @@
 // node apps/portfolio/smoke.js [folder for screenshots]
 // Builds the live portfolio with made-up jobs and uses it in Chromium at three widths, in light and dark mode:
 //   - the first slide says who Pablo is, and #about has the page about Pablo, in two languages;
+//   - #mistakes says what the AI got wrong here, #your-data says what happens with a visitor's data, and the foot leads to both;
 //   - the carousel: each project has its slide, with its text, its picture and its button, and its name goes straight to it;
 //   - a finger, the arrow keys, the two arrows and the edge of the next slide each move one step;
 //   - each project opens on the same page, with the bar above it; the Back button and the bar go to another one;
@@ -20,6 +21,7 @@ const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build, page: portfolio, readList, needs } = require("./build.js");
 const stories = require("./stories.js");
 const { about, problems: aboutProblems, LINKEDIN } = require("./about.js");
+const { mistakes, problems: mistakeProblems } = require("./mistakes.js");
 const { entry: studio } = require("./studio/build.js");
 
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -652,6 +654,38 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   await context.close();
 }
 
+// What went wrong here, what happens with a visitor's data, and whose work is in the page: each is one press from the foot of the front page.
+async function whatItSays(browser, url, { width, height, colorScheme, locale }, shots) {
+  const es = locale.startsWith("es"), at = `what the page says, ${width}, ${es ? "Spanish" : "English"}: `, errors = [], t = (x) => x[es ? "es" : "en"];
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme, locale });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors);
+  const foot = await page.evaluate(() => [...document.querySelectorAll("main footer .fine a")].map((a) => ({ to: a.getAttribute("href"), text: a.innerText, high: a.getBoundingClientRect().height })));
+  check(at + "the foot leads to the mistakes, to the data and to the licences", foot.map((a) => a.to).join() === "#mistakes,#your-data,https://github.com/pablomzz/portfolio/blob/main/THIRD-PARTY.md" && foot[2].text === (es ? "Licencias y créditos" : "Licences and credits") && foot.every((a) => a.high >= 24), foot);
+  if (shots) await page.screenshot({ path: path.join(shots, `foot-${width}-${colorScheme}.png`), fullPage: true });
+  await page.click('main footer a[href="#mistakes"]');
+  await page.waitForSelector('#stories [data-of="mistakes"]');
+  await page.addScriptTag({ content: AXE });
+  const read = await page.evaluate(async () => {
+    const a = document.querySelector('#stories [data-of="mistakes"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
+    return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), others: [...document.querySelectorAll("#stories > article")].filter((x) => x !== a && x.checkVisibility()).length, sideways: document.documentElement.scrollWidth - innerWidth, links: [...a.querySelectorAll("li a")].map((x) => x.href), axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
+  });
+  check(at + "the view of the mistakes is whole", read.top === 0 && read.focus && !read.others && read.sideways <= 0 && read.title === `${t(mistakes.title)} · Pablo Mazzeo` && [mistakes.line, mistakes.helped, mistakes.missing, ...mistakes.list.flatMap((m) => [m.name, m.what, m.then])].every((x) => read.text.includes(t(x))) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "each mistake leads to its record", read.links.join() === mistakes.list.map((m) => "https://github.com/pablomzz/portfolio/blob/main/" + m.see).join(), read.links);
+  check(at + "axe finds nothing in it", !read.axe.length, read.axe);
+  if (shots) await page.screenshot({ path: path.join(shots, `mistakes-${width}-${colorScheme}.png`), fullPage: true });
+  await page.click('#stories [data-of="mistakes"] .tongue');
+  check(at + "the language changes in place", (await page.innerText('#stories [data-of="mistakes"] h1 b')) === mistakes.title[es ? "en" : "es"] && (await page.title()).startsWith(mistakes.title[es ? "en" : "es"]));
+  await page.click('#stories [data-of="mistakes"] .tongue');
+  await page.click('#stories [data-of="mistakes"] .back');
+  check(at + "Home goes back to the first slide", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#about").inert).then(() => true, () => false));
+  await page.click('main footer a[href="#your-data"]');
+  const data = await page.waitForFunction(() => { const h = document.querySelector("#your-data"), r = h?.getBoundingClientRect(); return h && document.activeElement === h && r.top >= 0 && r.bottom <= innerHeight && h.parentElement.innerText; }).then((x) => x.jsonValue(), () => "");
+  check(at + "the foot opens what happens with the data, at its place", about.data.every((x) => data.includes(t(x))), data);
+  check(at + "no page errors", !errors.length, errors);
+  await context.close();
+}
+
 async function main(shots) {
   const projects = readList();
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
@@ -663,11 +697,13 @@ async function main(shots) {
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
   check("the build stops when a project has no group, or stands outside its group", /needs a "group"/.test(stop({ group: "other" })) && (() => { try { portfolio([projects.at(-1), ...projects.slice(0, -1)]); return false; } catch (err) { return /outside its group/.test(err.message); } })());
   check("the build stops when the page about Pablo misses a text or a project", !aboutProblems(projects).length && /has no text in es/.test(aboutProblems(projects, { ...about, line: { en: "One." } }).join()) && /that is no project/.test(aboutProblems(projects, { ...about, first: [{ id: "nobody", en: "One", es: "Uno" }] }).join()) && /more than 25/.test(aboutProblems(projects, { ...about, line: { en: "word ".repeat(26), es: "x" } }).join()));
+  check("the build stops when a mistake misses a text or its record", !mistakeProblems().length && /has no text in es/.test(mistakeProblems({ ...mistakes, line: { en: "One." } }).join()) && /not here/.test(mistakeProblems({ ...mistakes, list: [{ ...mistakes.list[0], see: "docs/nothing.md" }] }).join()) && /more than 25/.test(mistakeProblems({ ...mistakes, helped: { en: "word ".repeat(26), es: "x" } }).join()));
+  check("the page asks for no name and no address of a visitor", !needs(projects).user.scopes, needs(projects).user);
   const story = stories.read(projects[0].id), wrong = (change) => stories.problems(projects[0], { ...story, ...change }).join("; ");
   check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
   check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
   const rules = needs(projects).db.rules.map((r) => r.path);
-  check("each database rule has the project's id", rules.length && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
+  check("each database rule has the project's id, and none is for a collection that nothing reads", rules.length && !rules.some((r) => /cohort/.test(r)) && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-"));
   build(path.join(dir, "one"));
@@ -681,6 +717,7 @@ async function main(shots) {
     await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.
     await Promise.all([whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "dark", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "light", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 320, height: 1200, colorScheme: "light", locale: "es-AR" }, shots)]);
+    await Promise.all([whatItSays(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "es-AR" }, shots), whatItSays(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whatItSays(browser, url, { width: 320, height: 700, colorScheme: "dark", locale: "en-US" }, shots)]);
     await Promise.all([howBuilt(browser, url, projects, { width: 320, colorScheme: "light", locale: "en-US" }, shots), howBuilt(browser, url, projects, { width: 1280, colorScheme: "dark", locale: "es-AR" }, shots)]);
   } finally {
     await browser.close();
