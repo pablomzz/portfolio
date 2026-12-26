@@ -11,6 +11,8 @@ Read on 25 December 2026, before the pull request.
 | A coach with an experiment, a conversation or a reading, and no plan, was taken for a new one | Fixed: each saved part counts. The case has nine ways to begin |
 | The arrow keys along the names moved the page to its top, away from the name | Fixed: only a swipe goes up. A test walks along the names on a phone |
 
+**A repair that broke the change:** the second of these repairs compared a first visit with a store of another shape, so nobody counted as new, and the kit opened on its old first screen. The 43 cases in Node held, because they never began from the store of a real first visit. The browser test found it before the pull request. The case has that first visit now, and the comparison gives both sides the same shape.
+
 ## Small findings
 - Fixed: "First 12 weeks" read as a result, so it says "Aim of the first 12 weeks". "Con una prueba" could mean an exam. "All the projects" no longer prints. The row fits again after a press on Details. A reading saved for later and a date for Part 2 count as begun. "Compared" was looser than the source, so it says "scored". A touch stops a late change of the height.
 - Not changed: a coach who typed something in Field and cleared it is no longer new. That is the safe side.

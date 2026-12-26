@@ -19,8 +19,11 @@ function journeyHTML(){const n=jnStep();return String(html`<section class="jn" a
 const plansTitle=()=>String(html`<h3 class="jn-p">${$t("Two plans for AI transformation and enablement")}</h3>`);
 /* A person with no plan and nothing begun. The page then starts with the plans, and leaves out the weeks of a plan that nobody chose. */
 /* The page itself fills in these parts of the main store: the date moves with the day, and the profile and the plan of the week start as samples. */
-const bare=d=>{const{startDate,play,profile,kata,persona,...rest}=d;return JSON.stringify(rest);};
-const untouched=k=>{const d=S[k].data,empty=S[k].norm(null);return k==="main"?bare(d)===bare(empty)&&profileBlank():JSON.stringify(d)===JSON.stringify(empty);};
+const bare=d=>{const{startDate,play,profile,kata,persona,...rest}=d;return rest;};
+/* A first visit has the store as the page first makes it, and a later one the store as it was read back. Both take the same shape here, and an empty part says nothing. */
+const lean=v=>v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,lean(v[k])]).filter(([,x])=>x&&(typeof x!=="object"||Object.keys(x).length))):v;
+const same=(a,b)=>JSON.stringify(lean(a))===JSON.stringify(lean(b));
+const untouched=k=>{const now=S[k].norm(S[k].data),none=S[k].norm(null);return k==="main"?same(bare(now),bare(none))&&profileBlank():same(now,none);};
 function fresh(){return!LS.get("rs2.goal")&&!LS.get("rs2.wl1")&&Object.keys(S).every(untouched)&&!OV_SESSION.some(g=>cardWeeksFor(g).some(w=>w.dn||w.hrs>0));}
 /* The mark changes with each redraw of the top, with each save, and after the start, because a link can open a plan there. */
 const markNew=()=>document.documentElement.classList.toggle("kit-new",fresh());
