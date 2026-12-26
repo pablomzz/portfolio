@@ -18,6 +18,7 @@
   - the second recording. The recording of the checkpoint is also its demo (`DEMO_SOLO` in `apps/kit/src/data/20-parts.js`);
   - ten of the twenty outputs in week 20, as week 8 already does. The core target of that week says ten too;
   - in weeks 8, 20, 24 and 28, the work that stood beside the checkpoint moves into it, and the extra work becomes optional.
+- **Two texts around the checkpoints** asked for the same work again: the line on How it works (`apps/kit/src/app/17-how-it-works.js`), and the one for a coach with no reviewer (`apps/kit/src/app/05-today.js`). They now name what the checkpoint makes. The reading of week 20 says ten outputs too.
 - **R3:** the Build line of the same weeks, except week 36, which already fits. Week 16 is the exception: its core target is a Forge app, and no version of it fits beside a checkpoint. The line says that it needs a session of its own.
 - **R5:** `apps/languages/texts/reinvention-kit.es.json`.
 - **R6:** two cases in `apps/kit/cases.json`. The first adds the minutes in the built page. The second compares the Spanish texts with the English ones.
@@ -30,7 +31,7 @@ Prompt: "Make the nine checkpoints of the AI enablement card fit the 40 minutes 
 
 ## Flagged concerns
 1. The minutes are an estimate. No coach has timed a checkpoint. The record says so, and it asks for a real time.
-2. Week 20 reviews ten outputs and not twenty. A pass rate on ten moves by ten points with each output. The text asks for the rate before and after on the same ten, and claims nothing more.
+2. Week 20 reviews ten outputs and not twenty. A pass rate on ten moves by ten points with each output. The text asks for the rate before and after on the same ten, and claims nothing more. Week 8 runs again only the ones that failed, so a change that breaks another one is not seen there. The Build line says so, and asks for all ten when there is time.
 3. The core target of week 16 does not fit in its hour. The target stays, because the targets are a choice of the owner (the first open question of the intent). The Build line says it openly.
 
 ## Out of scope

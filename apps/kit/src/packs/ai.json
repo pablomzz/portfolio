@@ -399,7 +399,7 @@
       "target": [
         "Flow Snapshot is live at a private share link, or at a public URL using sample data only. Both first users have run it and told me what broke."
       ],
-      "build": "In this week, the checkpoint is the build. The failing test in it is your work with no agent: fix it, or explain it by hand. In the time left, ship what is ready from week 3. Before the merge, predict the diff from plan.md, then read all of it.",
+      "build": "In this week, the checkpoint is the build. The failing test in it is your work with no agent: fix it, or explain it by hand. If there is time, ship what is ready from week 3. A merge takes longer: predict the diff from plan.md first, then read all of it.",
       "field": "Second conversation, if possible with someone who runs enablement. Bring the rubric as a contribution, not a request. If no one is free, move it to next week.",
       "learn": [
         [
@@ -559,11 +559,11 @@
       "cr": "EVL-03",
       "t": "Find out where it fails",
       "connect": "Think of a retro on a failure that you ran or took part in. Remember the difference between the retro that named the real failure mode and the one that stayed comfortable.",
-      "checkpoint": "Checkpoint 2, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 18 minutes: Record yourself doing live error analysis on ten outputs you have not seen, and name the top three failure modes. Next 8 minutes: Change one instruction, and run the same ten again. Write down the pass rate before and after. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels.",
+      "checkpoint": "Checkpoint 2, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 18 minutes: Record yourself doing live error analysis on ten outputs you have not seen, and name the top three failure modes. Next 8 minutes: Change one instruction, and run again the ones that failed. Write down the pass rate before and after. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels.",
       "target": [
         "I named the top three failure modes. One fix is shipped, with the pass rate before and after it."
       ],
-      "build": "In this week, the checkpoint is the build. Its error analysis on ten outputs names your failure categories, and its one fix is measured again. If there is time, add a reviewer subagent to the week 6 skill: it asks whether each target condition is measurable.",
+      "build": "In this week, the checkpoint is the build. Its error analysis on ten outputs names your failure categories, and its one fix is measured again. If there is time, run all ten again, because a change can break what worked. Then add a reviewer subagent to the week 6 skill: it asks whether each target condition is measurable.",
       "field": "No conversation this week. Recorded conference talks can take its place (SIG-12 has some). If you have time, watch one about evals.",
       "learn": [
         [
@@ -1004,7 +1004,7 @@
       "c": 0,
       "cr": "EVL-17",
       "connect": "In Part 1 you ran error analysis on your own agent. Remember how it felt to read failures you caused. This week, the failures affect people you know.",
-      "checkpoint": "Checkpoint 5, 40 minutes. First 20 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 8 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Send the recording to one engineer you trust, or score it yourself. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels.",
+      "checkpoint": "Checkpoint 5, 40 minutes. First 18 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 10 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Send the recording to one engineer you trust, or score your notes yourself. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels.",
       "target": [
         "Ten of the agent's outputs are reviewed, and the top three failure modes are named. One fix is released, with the pass rate before and after."
       ],
@@ -1027,7 +1027,7 @@
         "I decided, in writing, whether the agent stays, changes or stops.",
         "Checkpoint 5 is done and my skill levels are updated."
       ],
-      "checkpointSolo": "Checkpoint 5, 40 minutes. First 20 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 8 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Score the recording yourself against a written list, and mark it as not reviewed. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels."
+      "checkpointSolo": "Checkpoint 5, 40 minutes. First 18 minutes: Record yourself running error analysis on ten of the agent's outputs, and name the top three failure modes. Next 10 minutes: Fix one of them, and run the same ten again. Write down the pass rate before and after. Next 5 minutes: Score your notes against a written list, and mark them as not reviewed. Last 7 minutes: Decide whether the agent stays, changes or stops, and update your skill levels."
     },
     {
       "n": 21,
@@ -1402,7 +1402,7 @@
         "A volunteer has run the session without me. I review it instead of running it.",
         "Checkpoint 8 is done and my skill levels are updated."
       ],
-      "checkpointSolo": "Checkpoint 8, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: Record yourself running 20 minutes of your session, with no one watching. Next 6 minutes: Score the recording against the SBI model, in writing. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels."
+      "checkpointSolo": "Checkpoint 8, 40 minutes. First 7 minutes: Answer ten questions from memory, with no notes. Next 20 minutes: Record yourself running 20 minutes of your session, with no one watching. Next 6 minutes: Give yourself feedback in writing, using the SBI model. Last 7 minutes: Decide whether to cut scope or add scope, and update your skill levels."
     },
     {
       "n": 33,

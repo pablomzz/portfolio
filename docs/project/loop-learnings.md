@@ -7,7 +7,8 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** in October the label of nine checkpoints went from 90 to 40 minutes, and the tasks stayed. A label is a promise, and nothing compared it with the tasks. Each step now says its own minutes, so the text itself can be added up.
 - **Learned:** the same work was asked for twice: a recording and a page about the same defence, and a demo beside the recording. Before you cut a task, look for one that is there two times.
 - **Learned:** "in the time left" stood in weeks with two minutes left. A phrase like that needs a number behind it.
-- **Rule or check changed:** a case in `apps/kit/cases.json` adds the steps of each checkpoint and the reading of its week. A second one compares the Spanish minutes. The rates are in `docs/project/checkpoint-minutes.md`. The plan is `docs/plan/261226-checkpoints-that-fit.md`.
+- **Learned:** the first version of the new texts gave five minutes to score a recording of twenty. The table of rates made that easy to find for a reader with a fresh context, and the writer had not used it on that step.
+- **Rule or check changed:** a case in `apps/kit/cases.json` adds the steps of each checkpoint. A second one compares the Spanish minutes. The rates are in `docs/project/checkpoint-minutes.md`. The plan is `docs/plan/261226-checkpoints-that-fit.md`.
 - **Open:** no coach has timed a checkpoint; closed: the record has a table for real times, and only a coach can fill it.
 
 ## 261226: the handovers between sessions leave
