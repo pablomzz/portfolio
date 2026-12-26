@@ -24,7 +24,7 @@ Each row names the record a builder reads or writes. The claude.ai Project keeps
 | Loop entries | `docs/project/loop-learnings.md` | `claude/learnings.md` | `npm run check` (`check:loop`) |
 | Version log | `docs/project/version-log.md` | none | one entry per publish |
 | Review rules | `REVIEW.md` | none | read before a review |
-| Latest handoff | newest `docs/project/handoff-*.md` | none | read first in each session |
+| Open items of the kit | the decision for each theme in `docs/project/coach-panel-261025-findings.md`, the end of `docs/project/coach-panel-261025-rerun.md`, and the `Open` lines of the loop entries | none | read before a change to the kit |
 | Publishing rules and builder guide | `apps/kit/README.md` (release steps and rollback) | `claude/BUILDING.md`, `claude/reinvention-kit-current.md` | the release steps in `apps/kit/README.md` |
 | Live page | the artifact at `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto` | none | generator tag, read by url |
 | Guard baseline | not kept in git; recorded by `./release.sh --after <n>` in the session that publishes | none | the guard report |
@@ -35,6 +35,8 @@ Each row names the record a builder reads or writes. The claude.ai Project keeps
 | Guardrail evals | `evals/cases/` | none | `npm run check:evals` |
 | Coach panel (simulated coaches, one hour each weekday) | `docs/project/coach-panel.md`, with each run's findings in `docs/project/coach-panel-<yymmdd>-*.md` | none | `npm run check:hours` keeps the hour |
 | Rollback backup | not kept in git; `live-v<n-1>.html` in the session's scratchpad | none | `tools/rehearse-rollback.sh` |
+
+Until 261226, `docs/project/handoff-*.md` told the next session where the last one stopped. Older plans still name these files. The Git history has them.
 
 ## Gates and who approves them
 

@@ -2,6 +2,12 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: the handovers between sessions leave
+
+- **Learned:** ten of the eleven handovers of October say "read this first". For two months nobody wrote a new one, and the rules of the kit still sent each session to the newest. Most of their open items were closed, and no line said so. A list of open items needs one place, and a note for one session is not it.
+- **Rule or check changed:** `.claude/rules/kit.md` and `docs/project/README.md` name the records that hold the open items of the kit. The plan is `docs/plan/261226-handovers-leave.md`.
+- **Open:** none.
+
 ## 261226: the refresh takes files, and does not say where they come from
 
 - **Learned:** the steps of the refresh named the place where one person keeps the collected postings. So nobody else could follow them, and a move of that place would have made this text wrong. A step asks for a file, and the person who runs it knows where the file is.
@@ -210,7 +216,7 @@ What to do differently:
 
 - **Learned:** the entries for rounds 1, 2 and 3 say "Pull request: none yet", because each was written before its pull request opened. They merged as #27, #28 and #29. Old entries are not edited, so this entry names them.
 - **Learned:** a plan's Status stayed Proposed after its merge, so the record lagged the decision. The three round plans and the round-3 spec now say Accepted, with the pull request.
-- **Rule or check changed:** none; records only. Plan: `docs/plan/261025-handoff-close.md`. The handoff is `docs/project/handoff-2026-10-25-round-3.md`.
+- **Rule or check changed:** none; records only. Plan: `docs/plan/261025-handoff-close.md`. The handoff of round 3 is in the Git history since 261226.
 - **Open:** older plan files still say Proposed after their merges; closed: listed in the handoff as a records change for later. Setting a Status at merge is not checked by a tool; closed: a note for now, since only the owner merges.
 
 ## 261025: round 3 makes the repo a worked example of the AI-native SDLC playbook
