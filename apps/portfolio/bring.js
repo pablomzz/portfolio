@@ -19,9 +19,9 @@ function takesProgress({ $, language, nameOf, close }) {
   async function here(id) {
     const store = stored(id);
     if (!SAVED.LIST[id].account || !window.claude?.use) return store;
-    let db = null, me = "";
-    try { db = await soon(window.claude.use("db"), 8000); const user = db && await soon(window.claude.use("user"), 8000); me = user && await soon(user.id(), 8000); } catch (e) { db = null; }
-    if (!db || !me) return store;
+    // No database, or no account, is an answer. An error is none: then the view changes nothing (look).
+    const db = await soon(window.claude.use("db"), 8000), user = db && await soon(window.claude.use("user"), 8000), me = user && await soon(user.id(), 8000);
+    if (!me) return store;
     const list = await soon(db.collection(`data/users/${me}/${id}/own`).get(), 12000);
     for (const d of list.docs) {
       const k = SAVED.inAccount(id, d.id), data = d.data();
