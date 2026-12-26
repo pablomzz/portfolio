@@ -3032,8 +3032,9 @@
   },
   {
    "name": "about a company where the owner works or worked, the board shows no news and says why",
-   "run": "(()=>{CO=structuredClone(firms);CO.c.u={t:'P',n:'Uno',s:1,b:'own'};fresh(['Uno'].map((c)=>({id:c,c})));const b=coBlock(byId('Uno'));CO=null;return [/works or worked here/.test(b),/No layoffs|News not checked yet|checked on the web/.test(b)]})()",
+   "run": "(()=>{CO=structuredClone(firms);CO.c.u={t:'P',n:'Uno',s:1,b:'own'};CO.c.t={t:'U',n:'Tres',b:'own'};fresh(['Uno','Tres'].map((c)=>({id:c,c})));const r=['Uno','Tres'].map((c)=>coBlock(byId(c))),said=r.map((b)=>/works or worked here/.test(b)),wrong=r.some((b)=>/No layoffs|News not checked yet|checked on the web|undefined/.test(b));CO=null;return [...said,wrong]})()",
    "want": [
+    true,
     true,
     false
    ],

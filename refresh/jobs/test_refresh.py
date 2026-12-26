@@ -23,6 +23,9 @@ def cases():
     yield 'two boards of one company at one address stay apart', rules.folder('https://example.com/careers/job?1&board=a&gh_jid=1') != rules.folder('https://example.com/careers/job?2&board=ab&gh_jid=2')
     yield 'one Greenhouse board has one folder at both its addresses', rules.folder('https://job-boards.greenhouse.io/north/jobs/12') == rules.folder('https://boards.greenhouse.io/north/jobs/34?gh_jid=34')
     yield 'a remote role for one far country is not open here', elig('Jordan (remote)').startswith('Restricted') and elig('Noida', text='We hire in LATAM') == 'On-site abroad'
+    firms = {'v': 1, 'asof': '2026-12-01', 'a': {}, 'c': {}}
+    merge.add_companies(firms, [page('x5', 'Agile Coach', A)])
+    yield 'a refresh adds companies, and does not say that it checked the news again', firms['asof'] == '2026-12-01' and firms['c']['northwind example']['b'] == 'none'
     yield 'one posting has one mark, however its address is written', rules.link_id('https://example.com/careers/6270914004/job') == rules.link_id('https://example.com/careers/6270914004/job?gh_jid=6270914004') != rules.link_id('https://example.com/careers/6270914005/job')
     feed = lambda n: '<rss>' + ''.join(f'<item><title>Agile Coach</title><link>https://north.example.com/jobs/{i}</link></item>' for i in range(n)) + '</rss>'
     full = {}

@@ -97,8 +97,9 @@ function selfTest() {
     core: { v: 2, base: "2026-12-21", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["25+ yrs asked"], elig: ["Argentina", "Córdoba"], src: ["Company site", "LinkedIn post", "LinkedIn"], st: ["sourced", "apply"] },
       r: [row("a", "Northwind Example (via Ana Example, Recruiter)", "https://example.com/1", 9, 80), row("b", "Contoso Example", "https://www.linkedin.com/in/ana-example/", 2, 70),
         row("c", "Fabrikam Example (an Adatum company)", "https://example.com/3", 2, 60, { elig: 1 }), row("d", "Wingtip Example", "https://example.com/4", 5, 50), row("e", "Tailspin Example", "https://example.com/5", 1, 40, { src: [1] }),
-        row("f", "Litware Example", 0, 3, 30, { src: [2] }), row("g", "Proseware Example", 0, 12, 20, { src: [2, 0] })] },
-    detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"], ["", "", "", "z"], ["", "", "", "Ask https://ar.linkedin.com/in/ana-example-1b2/?x=1, or see linkedin.com/company/proseware."]] },
+        row("f", "Litware Example", 0, 3, 30, { src: [2] }), row("g", "Proseware Example", 0, 12, 20, { src: [2, 0] }),
+        row("h", "Trey Example", "https://www.linkedin.com/jobs/view/1/", 13, 10, { src: [] })] },
+    detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"], ["", "", "", "z"], ["", "", "", "Ask https://ar.linkedin.com/in/ana-example-1b2/?x=1, https://www.linkedin.com/feed/update/urn:li:activity:1/ or https://lnkd.in/abc, or see linkedin.com/company/proseware."], ["", "", "", ""]] },
     companies: { c: { northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam" } },
   };
   const before = problems(files), out = clean(files), after = problems(out), text = JSON.stringify(out);
@@ -110,8 +111,8 @@ function selfTest() {
     ["the texts stay with their rows", out.detail.r[1][TEXT] === "Write to [address removed]"],
     ["no private name is left", !/Ana Example|ana@/.test(text)],
     ["a company's own name in brackets stays", text.includes("Fabrikam Example (an Adatum company)")],
-    ["a role seen only on LinkedIn stays out, and one that was also seen on the company's site stays", out.left === 4 && !/"f"/.test(JSON.stringify(out.core.r)) && out.core.r.some((r) => r[ID] === "g")],
-    ["the link to a person's profile is gone, and the one to a company stays", out.detail.r[2][TEXT] === "Ask [profile removed], or see linkedin.com/company/proseware."],
+    ["a role seen only on LinkedIn stays out, and one that was also seen on the company's site stays", out.left === 5 && !/"[fh]"/.test(JSON.stringify(out.core.r)) && out.core.r.some((r) => r[ID] === "g")],
+    ["the link to a person's profile is gone, and the one to a company stays", out.detail.r[2][TEXT] === "Ask [profile removed], [profile removed] or [profile removed], or see linkedin.com/company/proseware."],
     ["a company has no rating and no guess about its AI, and keeps its news", !("gd" in out.companies.c.fabrikam) && !("ai" in out.companies.c.fabrikam) && out.companies.c.fabrikam.news.length === 1],
     ["a company of the owner has no news, and the board says why", !("news" in out.companies.c["accenture example"]) && out.companies.c["accenture example"].b === "own"],
     ["the first files did not change", problems(files).length === 12],

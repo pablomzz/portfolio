@@ -31,6 +31,7 @@ const EXPECTED = [
   ["PreToolUse", "mcp__claude-artifacts__publish_files", ["hook-gate"]],
   ["PreToolUse", "mcp__claude-artifacts__edit_version", ["hook-gate"]],
   ["PreToolUse", "mcp__claude-artifacts__delete_artifact", ["hook-gate"]],
+  ["PreToolUse", "mcp__Claude_Artifacts__publish_version", ["hook-gate"]],
   ["PostToolUse", "Edit", ["hook-lint-src"]],
   ["PostToolUse", "Write", ["hook-lint-src"]],
   ["PostToolUse", "Bash", ["hook-after"]],
@@ -110,7 +111,7 @@ function goodSettings() {
       PreToolUse: [
         { matcher: "Edit|Write", hooks: [cmd("hook-protect-outputs"), cmd("hook-secrets"), cmd("hook-gate")] },
         { matcher: "Bash", hooks: [cmd("hook-gate"), cmd("hook-push-check")] },
-        { matcher: ".*Artifact|mcp__.*artifacts__.*", hooks: [cmd("hook-gate")] },
+        { matcher: ".*Artifact|mcp__.*[Aa]rtifact.*__.*", hooks: [cmd("hook-gate")] },
       ],
       PostToolUse: [{ matcher: "Edit|Write", hooks: [cmd("hook-lint-src")] }, { matcher: "Bash", hooks: [cmd("hook-after")] }],
     },
