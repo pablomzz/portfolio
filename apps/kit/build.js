@@ -64,7 +64,7 @@ function kit() {
     [`'<div class="pick-grid ov-grid">'+(src?src.innerHTML:"")+'</div>';`, `leaveHTML()+(fresh()?"":journeyHTML())+plansTitle()+'<div class="pick-grid ov-grid">'+(src?src.innerHTML:"")+'</div>'+(fresh()?journeyHTML():"");`],
     [`'</p><h2>'+$t("Overview")+'</h2>`, `'</p><h2>'+(fresh()?$t("Choose your plan"):$t("Overview"))+'</h2>`],
     // Each plan says what its first twelve weeks aim for, in place of the names of its parts.
-    [`const d=c.querySelector(".pick-desc");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-parts">'+esc(pk.parts.map(x=>OV_PART_SHORT[x.name]||x.name).join(" · "))+'</span>`, `const d=c.querySelector(".pick-fit");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-get"><b>'+$t("First 12 weeks")+'</b> '+esc($t(FIRST12[g]))+'</span>`],
+    [`const d=c.querySelector(".pick-desc");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-parts">'+esc(pk.parts.map(x=>OV_PART_SHORT[x.name]||x.name).join(" · "))+'</span>`, `const d=c.querySelector(".pick-fit");if(d)d.insertAdjacentHTML("afterend",'<span class="ov-get"><b>'+$t("Aim of the first 12 weeks")+'</b> '+esc($t(FIRST12[g]))+'</span>`],
     // The first plan opens on Today, where the two quick steps are. The top of the page then has its weeks.
     [`tb=di>=0&&OV_SESSION[di]===g?"today":"path";`, `tb=fresh()||di>=0&&OV_SESSION[di]===g?"today":"path";`],
     ["  setTab(tb);focusTitle();\n});", "  renderTop();setTab(tb);focusTitle();\n});"],
