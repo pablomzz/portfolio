@@ -1,7 +1,8 @@
 // node tools/check-hours.js [--self-test]
 // The coach panel's guardrail (docs/project/coach-panel-261025-findings.md): each card gets one hour a week,
-// one hour each weekday. This fails when coach-facing text still promises a session longer than that, in the
-// words the panel found: "two hours", "three hours", "two sessions", "two-hour", "90 minutes", "1.5 hours".
+// one hour each weekday. This fails when coach-facing text still promises a session longer than that. It reads
+// each number with its unit, in digits or in words ("two hours", "2-hour", "75 minutes", "seventy-five minutes"),
+// and a few lengths with no number ("two sessions", "an hour and a half", "half a day").
 // It reads every string in apps/kit/src/packs/*.json, and the code (comments removed) of every app and data file. It skips what has a real length of its own: the Library, the recall cards (facts from
 // a source), the demo coach, the profile template, a reading note that starts with "optional", and the
 // description of a reading slice (crs.sec), which names its source's own length.
@@ -10,16 +11,14 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const PATTERNS = [
-  /\b(two|three|four) hours\b/i,
-  /\btwo sessions\b/i,
-  /\btwo-hour\b/i,
-  /\b(45 to )?90 minutes\b/i,
-  /\b90-minute\b/i,
-  /\b(1[2-9]\d|[2-9]\d\d) minutes\b/,
-  /\b[2-9] hours\b/,
-  /\b1\.5 hours\b/,
-];
+const HOUR = 60;
+const ONES = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+// A number as people write it, in digits or in words up to ninety-nine, and then its unit: "2-hour", "75 minutes", "seventy-five min".
+// A length that somebody saved is a result, and not a session.
+const LENGTH = new RegExp(`(?<![\\w.])(\\d+(?:\\.\\d+)?|(?:${TENS.join("|")})(?:-(?:${ONES.slice(0, 9).join("|")}))?|${[...ONES].sort((a, b) => b.length - a.length).join("|")})[ -](hour|hr|minute|min)s?\\b(?! saved)`, "gi");
+const IN_WORDS = /\b(an hour and a (half|quarter)|half a day|a (full|whole) day|two sessions)\b/i;
+const numberOf = (w) => (/^\d/.test(w) ? Number(w) : w.toLowerCase().split("-").reduce((n, x) => n + (ONES.indexOf(x) + 1 || (TENS.indexOf(x) + 2) * 10), 0));
 // Top-level pack keys that hold real lengths or templates, not the plan's time.
 const SKIP_KEYS = new Set(["library", "cards", "demo", "profile"]);
 // Every app and data file, except the ones that hold real lengths or history: the Library, the goal Library,
@@ -27,7 +26,11 @@ const SKIP_KEYS = new Set(["library", "cards", "demo", "profile"]);
 const SKIP_CODE = new Set(["apps/kit/src/data/10-library.js", "apps/kit/src/data/11-goal-library.js", "apps/kit/src/data/80-demo.js", "apps/kit/src/data/87-releases.js", "apps/kit/src/app/20d-demo.js"]);
 const CODE_FILES = ["apps/kit/src/app", "apps/kit/src/data"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith(".js")).sort().map((f) => d + "/" + f)).filter((f) => !SKIP_CODE.has(f));
 
-const hit = (text) => PATTERNS.find((p) => p.test(text));
+// The words that promise more than one hour, or "".
+function hit(text) {
+  for (const m of text.matchAll(LENGTH)) if (numberOf(m[1]) * (/^h/i.test(m[2]) ? HOUR : 1) > HOUR) return m[0];
+  return (text.match(IN_WORDS) || [""])[0];
+}
 
 function packFindings(name, pack) {
   const out = [];
@@ -36,7 +39,7 @@ function packFindings(name, pack) {
       if (/\.learn\[\d+\]\[1\]$/.test(where) && /^optional/i.test(v)) return;
       if (/\.crs\.sec$/.test(where)) return;
       const p = hit(v);
-      if (p) out.push(`${name}${where}: "${v.match(p)[0]}"`);
+      if (p) out.push(`${name}${where}: "${p}"`);
     } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
     else if (v && typeof v === "object") for (const k of Object.keys(v)) walk(v[k], `${where}.${k}`);
   };
@@ -50,7 +53,7 @@ function codeFindings(name, code) {
   const stripped = code.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/(^|[^:"'\\])\/\/[^\n]*/g, "$1");
   stripped.split("\n").forEach((line, i) => {
     const p = hit(line);
-    if (p) out.push(`${name}:${i + 1}: "${line.match(p)[0]}"`);
+    if (p) out.push(`${name}:${i + 1}: "${p}"`);
   });
   return out;
 }
