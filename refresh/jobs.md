@@ -16,7 +16,7 @@ It keeps the job board current: it adds new roles, closes the ones that left the
 
 ## Steps
 
-1. Get the harvest, in the private repository: `git fetch origin refresh-data && git show origin/refresh-data:harvest.json > harvest.json`. Stop when its `day` is more than 8 days ago, or when `few` is not 0.
+1. Take a harvest: the file that `python3 refresh/jobs/collect.py harvest.json` made. Stop when its `day` is more than 8 days ago, or when `few` is not 0.
 2. Save the three job files of the Job Funnel page with read_file, one `paths` call for each file, in a folder `page/`.
 3. Merge: `python3 refresh/jobs/merge.py page harvest.json merged`. It stops by itself when more than a third of the roles would leave. Then stop too, and report.
 4. Make the files to publish: `node refresh/jobs/publish-set.js merged set`. It fails when the public files still have something that a public page leaves out. Then stop, and report.

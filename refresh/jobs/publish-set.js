@@ -1,9 +1,8 @@
 // node refresh/jobs/publish-set.js <merged folder> <new folder>
 // node refresh/jobs/publish-set.js --self-test
-// Makes the two sets of job files that a refresh may publish, from the files that merge.py wrote:
-//   own/     the files as they are, with one person's scores: for a page that only its reader can open
-//   public/  the same roles without scores, private contacts, addresses, ratings, and roles seen only on LinkedIn: for the pages that anyone can open
-// It fails when the public set still holds one of these. It publishes nothing.
+// Makes the job files that everyone may read, from the files that merge.py wrote: public/ has the same roles without scores, private
+// contacts, addresses, ratings, and roles seen only on LinkedIn. A page for one reader takes the files of merge.py as they are.
+// It fails when the set still holds one of these. It publishes nothing.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -14,10 +13,8 @@ function make(from, to) {
   if (fs.existsSync(to) && fs.readdirSync(to).length) throw new Error(to + " is not empty; give a new folder");
   const own = publicData.read(from), clean = publicData.clean(own), found = publicData.problems(clean);
   if (!found.length) {
-    for (const [name, files] of Object.entries({ own, public: clean })) {
-      fs.mkdirSync(path.join(to, name), { recursive: true });
-      publicData.write(path.join(to, name), files);
-    }
+    fs.mkdirSync(path.join(to, "public"), { recursive: true });
+    publicData.write(path.join(to, "public"), clean);
   }
   return { found, before: own.core.r.length, after: clean.core.r.length };
 }
@@ -54,7 +51,7 @@ function main([from, to]) {
   if (!from || !to) { console.error("usage: node refresh/jobs/publish-set.js <merged folder> <new folder>"); return 2; }
   const { found, before, after } = make(from, to);
   found.forEach((p) => console.log("PERSONAL " + p));
-  console.log(found.length ? "publish set: stopped, nothing was written" : `publish set: ${before} roles in own/, ${after} in public/, nothing personal in public/`);
+  console.log(found.length ? "publish set: stopped, nothing was written" : `publish set: ${after} of ${before} roles in public/, nothing personal in public/`);
   return found.length ? 1 : 0;
 }
 

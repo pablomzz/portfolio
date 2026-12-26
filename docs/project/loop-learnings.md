@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: the refresh takes files, and does not say where they come from
+
+- **Learned:** the steps of the refresh named the place where one person keeps the collected postings. So nobody else could follow them, and a move of that place would have made this text wrong. A step asks for a file, and the person who runs it knows where the file is.
+- **Learned:** one script made the files for everyone and a copy for one reader side by side. The copy was the same as the input, byte for byte. A script that makes one thing cannot mix up two.
+- **Learned:** when the files for everyone are made from the files of one reader, a role that only the reader has can push a public one out as a double. With the postings of 26 December that was 10 roles. Each page now has a merge of its own.
+- **Learned:** the steps are texts, and no test read them. A file with a new name would have stopped a Monday run with nobody there.
+- **Rule or check changed:** `refresh/check-steps.js` fails when a step names a file that is not here, or a place outside this repository. `refresh/jobs/publish-set.js` has a test. `refresh/README.md` lists the command lines that others may rely on. The plan is `docs/plan/261226-refresh-takes-files.md`.
+- **Open:** whether a person who is not the owner can run the refresh with these steps alone. Nobody has tried.
+
 ## 261226: a part of the job board that only its owner sees
 - Learned: a second list beside the public one broke a rule that nobody had written down. The board forgot a role that it had just got, because the card of the role that "left the list" was cleared after the new list was made. The new case found it before a person could.
 - Learned: the question "is this the owner" on the page only saves a request. The rule of the database is what keeps others out, so the self-test looks for the rule, and the steps read the live rule before any data goes in.
