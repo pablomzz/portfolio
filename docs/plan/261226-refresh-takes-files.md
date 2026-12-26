@@ -19,6 +19,7 @@ Prompt: none
 ## Files to change, in order
 1. `refresh/check-steps.js`, `refresh/jobs/publish-set.js` (its self-test), `package.json`: the tests.
 2. `refresh/jobs/publish-set.js`, `refresh/README.md`, `refresh/jobs.md`, `refresh/kit.md`: the change.
+3. `docs/project/loop-learnings.md`: the record.
 
 ## Risk and the test that covers it
 - Risk: a Monday run waits for the second set, or for a step that moved. Test: `node refresh/check-steps.js`, and one whole run with the postings of 26 December that publishes nothing.
