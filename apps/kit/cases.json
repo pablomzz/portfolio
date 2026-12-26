@@ -735,7 +735,7 @@
   },
   {
    "name": "only a person with no plan and nothing begun is new",
-   "run": "(()=>{day('2026-12-25');const was=LS.get('rs2.goal'),r=[],see=(o,goal)=>{start('main',o);if(goal)LS.set('rs2.goal',goal);else localStorage.removeItem('rs2.goal');r.push(fresh());};see({});see({},'aen');see({profile:'I coach two teams.'});see({startPicked:true,startDate:'2027-01-04'});see({tracks:{ai:{checks2:{1:{t0:true}}}}});start('main',{});if(was)LS.set('rs2.goal',was);else localStorage.removeItem('rs2.goal');return r})()",
+   "run": "(()=>{day('2026-12-25');const was=LS.get('rs2.goal'),r=[],see=(o,goal)=>{localStorage.removeItem('rs2.wl1');start('main',o);if(goal)LS.set('rs2.goal',goal);else localStorage.removeItem('rs2.goal');r.push(fresh());};see({});see({},'aen');see({profile:'I coach two teams.'});see({startPicked:true,startDate:'2027-01-04'});see({tracks:{ai:{checks2:{1:{t0:true}}}}});start('main',{});if(was)LS.set('rs2.goal',was);else localStorage.removeItem('rs2.goal');return r})()",
    "want": [
     true,
     false,

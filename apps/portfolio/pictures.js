@@ -20,7 +20,7 @@ const { build: loJusto } = require("../lo-justo/build.js");
 // The width is for a page that needs a wider screen to show its cards well.
 const site = (id) => (dest) => fs.cpSync(path.join(__dirname, "..", id, "site"), dest, { recursive: true });
 const PROJECTS = {
-  "reinvention-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; } },   // without claude.ai a line says that the advisors are off
+  "reinvention-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; Object.defineProperty(navigator, "webdriver", { get: () => false }); } },   // without claude.ai a line says that the advisors are off. A person starts on the plans, and a browser that a program drives starts on Today
   "job-funnel": { build: jobFunnel, width: 1920, shared: ["jobs-core.json", "jobs-detail.json", "companies.json"], ready: async (page) => { await page.waitForSelector(".card", { state: "attached" }); await page.click('[data-pf="look"]'); } },
   "survival-kit": { build: survivalKit },
   "roleplay-academy": { build: site("roleplay-academy"),

@@ -39,8 +39,9 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .go button:hover{background:var(--hover)}
 .go [aria-disabled=true]{opacity:.35;cursor:default}
 
-/* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows. */
-.slides{grid-area:slides;position:relative;display:flex;gap:var(--gap);margin-top:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-inline:var(--gutter);scrollbar-width:none}
+/* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows.
+   Below 900 pixels the row is as high as the slide that shows (fit), so a long slide does not enlarge the pictures of the others. */
+.slides{grid-area:slides;position:relative;display:flex;align-items:flex-start;transition:height .25s;gap:var(--gap);margin-top:10px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);padding-inline:var(--gutter);scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
@@ -65,13 +66,15 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .me h3{margin:0 0 6px}
 .first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
 .first li+li{border-top:1px solid var(--line)}
-.first a{counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
-.first a::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
-.first a::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
-.first a:hover span{text-decoration:underline;text-underline-offset:4px}
+.first button{width:100%;border:0;background:none;text-align:left;cursor:pointer}
+.first :is(a,button){counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
+.first :is(a,button)::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
+.first :is(a,button)::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
+.first button::after{rotate:135deg}
+.first :is(a,button):hover span{text-decoration:underline;text-underline-offset:4px}
 .slide.me.light::before{inset:70% 0 0}
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
-.shot{flex:1;position:relative;display:block;min-height:134px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
+.shot{flex:1;position:relative;display:block;min-height:190px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
 .shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
 /* In the dark a picture of a light page is too bright beside the rest. */
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shot img{filter:brightness(.8)}}:root[data-theme=dark] .shot img{filter:brightness(.8)}
@@ -111,7 +114,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
  footer{align-self:end;padding:10px 12px 10px 32px}
  footer span{font-size:16px}footer a{padding:4px 0}
- .slides{position:sticky;top:0;height:100svh;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
+ .slides{position:sticky;top:0;height:100svh!important;align-items:stretch;transition:none;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
  .slide .d::before{width:26px;height:26px}
@@ -123,6 +126,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
  .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
  .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}.slide.me .say{max-width:52ch}
  .act{margin:20px 0 clamp(20px,4svh,40px)}
+ .first .all{display:none}
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
@@ -212,7 +216,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
 /* On paper: the ten projects, one under the other, with what each one does. */
-@media print{.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
+@media print{.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>
 <body>
@@ -300,8 +304,11 @@ function mark(i){
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('#count').textContent=i?`${i} / ${last}`:'';   // the first slide is about Pablo, so it has no number
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
- pictures();
+ pictures();fit(true);
 }
+// On a phone the row takes the height of the slide that shows. During a swipe it only grows, so neither slide is cut.
+const desk=matchMedia('(min-width:900px)');
+function fit(grow){if(desk.matches||away())return;const high=slides[now].offsetHeight,was=parseFloat(box.style.height)||0;if(high)box.style.height=(grow?Math.max(high,was):high)+'px'}
 // Only the slide that shows takes the focus and is read aloud. The names reach all the others.
 function settle(){
  clearTimeout(timer);
@@ -317,6 +324,9 @@ function settle(){
  if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
  if(i!==now)mark(i);
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
+ fit();
+ // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it.
+ if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40)scrollTo({top:0,behavior:'instant'});
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
  if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
@@ -335,12 +345,15 @@ box.addEventListener('wheel',()=>{aim=null},{passive:true});
 box.addEventListener('touchstart',()=>{aim=null;hand=true},{passive:true});
 for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
 // A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
-new ResizeObserver(()=>{if(box.clientWidth>99&&!away())show(now,{jump:true})}).observe(box);
+new ResizeObserver(()=>{if(box.clientWidth>99&&!away()&&(desk.matches||box.clientWidth!==wide))show(now,{jump:true})}).observe(box);
+// The details and a font that arrives late change the height of a slide, and the row follows.
+{const high=new ResizeObserver(()=>fit(aim!==null||hand));for(const s of slides)high.observe(s)}
 // A new size of the window can move the slides by itself, also when only the height is new. That is nobody's scroll, so the slide that shows is the aim.
 // A window that is almost nothing for a moment, as when a browser takes a picture of the whole page, is not a size: the aim waits until it is back.
 addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
+$('#all').onclick=()=>{names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
 names.forEach((b,i)=>b.onclick=()=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})});
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
