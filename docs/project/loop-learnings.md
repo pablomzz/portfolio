@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261225: the first look, as a marketing and branding studio reads it
+
+- **Learned:** a longer first slide enlarged and cut the picture of all ten projects on a phone. All suites were green, because they asked if the picture fills its frame, and an enlarged picture does. No case asked if a person can read it.
+- **Learned:** the picture of the kit showed a screen that no visitor gets. The kit opens on Today in a browser that a program drives, and on the Overview for a person. The first step on its slide had the same mistake.
+- **Learned:** nine of ten projects open with a name and a promise. The kit opened with "Overview", and what a person has after twelve weeks was only in "How it works". Nobody had read the ten first screens side by side.
+- **Learned:** the first reading of the studio was wrong too. It blamed the kit for a form on its first screen, and that was the screen of the test browser. Look as a person before you judge.
+- **Rule or check changed:** `apps/portfolio/smoke.js` measures how much a picture is enlarged, at 320 and 720 pixels. `apps/quality-smoke.js` opens the kit as a person does, in both languages. `apps/portfolio/pictures.js` does the same. The plan is `docs/plan/261225-marketing-view.md`.
+- **Open:** the readers of this studio are simulated. No coach has said what the kit is after one look; closed: the owner can ask one, and nobody else can.
+
 ## 261225: the second test of the weekly run, and three changes
 
 - **Learned:** a quiet week ended in silence, and silence looks the same as a run that failed. The owner could not tell them apart. Each run now ends with one line, also when nothing is new.

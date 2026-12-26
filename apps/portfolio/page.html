@@ -216,7 +216,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
 /* On paper: the ten projects, one under the other, with what each one does. */
-@media print{.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
+@media print{.how,.first .all,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>
 <body>
@@ -255,7 +255,7 @@ const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
-let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,reading=null,part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,ready=false,begun=false,timer=0,rest=0,wide=0;
 const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
@@ -321,12 +321,13 @@ function settle(){
  }
  const i=aim!==null&&!off(aim)?aim:nearest(),old=slides.find(s=>!s.inert&&s!==slides[i]),held=old?.contains(document.activeElement);
  clearTimeout(rest);tries=0;
- if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
+ if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null;fit()},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
  if(i!==now)mark(i);
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  fit();
- // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it.
- if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40)scrollTo({top:0,behavior:'instant'});
+ // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it. A person who walks along the names stays there.
+ if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40&&(swiped||!names.includes(document.activeElement)))scrollTo({top:0,behavior:'instant'});
+ if(old)swiped=false;
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
  if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
@@ -335,14 +336,14 @@ function settle(){
 function show(i,{jump=false}={}){
  i=Math.max(0,Math.min(last,i));
  const smooth=!jump&&!still.matches&&Math.abs(i-now)===1;
- clearTimeout(rest);aim=i;tries=0;wide=box.clientWidth;mark(i);
+ clearTimeout(rest);aim=i;tries=0;swiped=false;wide=box.clientWidth;mark(i);
  box.scrollTo({left:at(i),behavior:smooth?'smooth':'instant'});
  clearTimeout(timer);timer=setTimeout(settle,smooth?700:60);
 }
 box.addEventListener('scroll',()=>{if(away()||wide!==box.clientWidth)return;if(aim===null){const i=nearest();if(i!==now)mark(i)}clearTimeout(timer);timer=setTimeout(settle,140)},{passive:true});
 // A finger or a wheel takes over from a name or an arrow.
-box.addEventListener('wheel',()=>{aim=null},{passive:true});
-box.addEventListener('touchstart',()=>{aim=null;hand=true},{passive:true});
+box.addEventListener('wheel',()=>{aim=null;swiped=true},{passive:true});
+box.addEventListener('touchstart',()=>{aim=null;hand=swiped=true},{passive:true});
 for(const t of['touchend','touchcancel'])box.addEventListener(t,()=>{hand=false;clearTimeout(timer);timer=setTimeout(settle,200)},{passive:true});
 // A turn of the phone, or the details of a project, change the size of the slides. The one that shows stays.
 new ResizeObserver(()=>{if(box.clientWidth>99&&!away()&&(desk.matches||box.clientWidth!==wide))show(now,{jump:true})}).observe(box);

@@ -17,12 +17,12 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 ## The front page
 
 - **Who:** the first slide and the page `#about` say who Pablo is. The texts are in `about.json`, and `about.js` makes both. Each fact is in the owner's own CV, and the owner reads a new one before a publish. The build stops when a text or its Spanish is missing.
-- **Where to start:** the first slide leads to the page about Pablo and to three projects. The foot, each story and `#about` have a way to write to Pablo.
+- **Where to start:** the first slide leads to the page about Pablo and to three projects. On a phone it also leads to the names, which stand below it. The foot, each story and `#about` have a way to write to Pablo.
 - **Two groups:** "AI at work" comes first. Each name shows the label first and the name of the project under it. Each slide has its label above the title.
 - **Uses Claude:** a slide says so when `needs` of its project has `sample`, so a person knows it before the project opens.
 - **Moving:** the slides are a native scroller, so a finger, a trackpad and the arrow keys work without code. The script marks the slide that shows, and makes the others inert. Nothing moves by itself.
 - **The names:** they are always on the page, because people reach few slides of a long carousel. A name goes straight to its slide. The count of the slides counts projects, so the slide about Pablo has none.
-- **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Only the slide that shows and its neighbours load theirs.
+- **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Below 900 pixels the row is as high as the slide that shows (`fit` in `page.html`). With one height for all, the longest slide enlarged and cut each picture. Only the slide that shows and its neighbours load theirs.
 - **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. The bar goes back to its slide.
 - **On paper:** a print has the ten projects one under the other, with what is behind Details.
 

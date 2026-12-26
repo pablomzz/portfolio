@@ -381,9 +381,9 @@ const STORIES = [
   }],
   ["reinvention-kit", "a person who comes for the first time reads for whom the kit is, chooses a plan first, and finds no week of a plan that nobody chose", async (browser, origin, is) => {
     const seen = [];
-    for (const [at, title, who, gets] of [["projects/reinvention-kit/index.html", "Choose your plan", /36 weeks for agile coaches/, /First 12 weeks/], ["projects/reinvention-kit/es/index.html", "Elegí tu plan", /36 semanas para que agile coaches/, /Primeras 12 semanas/]]) {
+    for (const [at, title, who, gets, width] of [["projects/reinvention-kit/index.html", "Choose your plan", /36 weeks for agile coaches/, /Aim of the first 12 weeks/, 1280], ["projects/reinvention-kit/es/index.html", "Elegí tu plan", /36 semanas para que agile coaches/, /Meta de las primeras 12 semanas/, 390]]) {
       // A test browser says that a program drives it, and then the kit opens on Today. A person starts on the Overview.
-      const { context, page, errors } = await open(browser, origin, at, { viewport: { width: 390, height: 760 } }, () => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+      const { context, page, errors } = await open(browser, origin, at, { viewport: { width, height: 760 } }, () => Object.defineProperty(navigator, "webdriver", { get: () => false }));
       const top = () => page.evaluate(() => [...document.querySelectorAll(".shelf,.when,.tagline,.sp-t small,.n[data-n=rc]")].filter((e) => e.checkVisibility() && e.textContent.trim()).length);
       const head = await page.innerText("#sec-overview .sec-h"), plans = await page.$$eval("#sec-overview .pick-card", (all) => all.map((c) => c.querySelector(".ov-get")?.textContent || ""));
       const order = await page.evaluate(() => document.querySelector("#sec-overview .pick-grid").getBoundingClientRect().top < document.querySelector("#sec-overview .jn").getBoundingClientRect().top), before = await top();
