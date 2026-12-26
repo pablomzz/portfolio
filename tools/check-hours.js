@@ -75,8 +75,18 @@ function selfTest() {
     "The checkpoint adds about 1.5 hours.",
     "one 90-minute build slice",
     "about 180 minutes in all",
+    "one 2-hour session",
+    "Checkpoint 1, 75 minutes.",
+    "a 75-minute build",
+    "seventy-five minutes of reading",
+    "about 90 min",
+    "1.5-hour blocks",
+    "a 12-hour week",
+    "an hour and a half",
+    "half a day for the build",
   ];
-  const clean = ["Optional: one session of about one hour.", "Checkpoint 1, 40 minutes.", "about 15 minutes a week"];
+  const clean = ["Optional: one session of about one hour.", "Checkpoint 1, 40 minutes.", "about 15 minutes a week",
+    "a 60-minute kickoff", "one 1-hour session", "sixty minutes", "0.5 hours", "week 12, hours later", "the first 90 days", "Next 18 minutes: read it", "twenty-four cards in five minutes", "four to six hours saved a week"];
   const bad = [];
   let n = 0;
   const ok = (c, msg) => { n++; if (!c) bad.push(msg); };
