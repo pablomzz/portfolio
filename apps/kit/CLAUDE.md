@@ -14,6 +14,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - A date that a person types moves the plan only when they leave the box or press Enter. Check: `a date that a person types counts when they leave the box or press Enter, and a pick in the calendar counts at once`
 - A person who comes back after months loses nothing, and gets a new start date first. Check: `a person who comes back a year later reads that the twelve weeks are over, with the year, and gets a new start date first`
 - The page never says that it keeps what the browser refuses to keep. Check: `the page says so when this browser keeps nothing, and does not say that the progress is kept`
+- A person with no plan and nothing begun finds the plans first, and no week or date of a plan that they did not choose. Anyone who began sees the Overview with the eight steps first. Check: `only a person with no plan and nothing begun is new`
 - The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
 - The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`
 

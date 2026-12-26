@@ -384,7 +384,7 @@ const STORIES = [
     for (const [at, title, who, gets] of [["projects/reinvention-kit/index.html", "Choose your plan", /36 weeks for agile coaches/, /First 12 weeks/], ["projects/reinvention-kit/es/index.html", "Elegí tu plan", /36 semanas para que agile coaches/, /Primeras 12 semanas/]]) {
       // A test browser says that a program drives it, and then the kit opens on Today. A person starts on the Overview.
       const { context, page, errors } = await open(browser, origin, at, { viewport: { width: 390, height: 760 } }, () => Object.defineProperty(navigator, "webdriver", { get: () => false }));
-      const top = () => page.evaluate(() => [...document.querySelectorAll(".shelf-box,.tagline,.sp-t small,.n[data-n=rc]")].filter((e) => e.checkVisibility() && e.textContent.trim()).length);
+      const top = () => page.evaluate(() => [...document.querySelectorAll(".shelf,.when,.tagline,.sp-t small,.n[data-n=rc]")].filter((e) => e.checkVisibility() && e.textContent.trim()).length);
       const head = await page.innerText("#sec-overview .sec-h"), plans = await page.$$eval("#sec-overview .pick-card", (all) => all.map((c) => c.querySelector(".ov-get")?.textContent || ""));
       const order = await page.evaluate(() => document.querySelector("#sec-overview .pick-grid").getBoundingClientRect().top < document.querySelector("#sec-overview .jn").getBoundingClientRect().top), before = await top();
       await page.click('#sec-overview .pick-card[data-goal="aen"]');
