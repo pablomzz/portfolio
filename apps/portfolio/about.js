@@ -22,7 +22,7 @@ function problems(projects, a = about) {
     }
   };
   for (const lang of ["en", "es"]) {
-    for (const k of ["role", "label", "line", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["role", "label", "line", "here", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
@@ -42,6 +42,7 @@ function slide() {
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
    <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
    <h3 data-es="Para empezar">Start here</h3>
+   ${both("p", about.here, ' class="can"')}
    <ol class="first">
 ${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
     <li class="all"><button type="button" id="all">${both("span", about.all)}</button></li>

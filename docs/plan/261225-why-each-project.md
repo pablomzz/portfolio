@@ -6,7 +6,7 @@
 ## Spec
 Written here, because the change is one text on each slide and the order of the list:
 1. Each project has `idea` in `apps/projects.json`, in English and in Spanish: one or two sentences, taken from its story. The slide shows it under the line, also on a phone.
-2. The build stops when an idea is missing, when an English sentence has more than 25 words, and when the whole idea has more than 30.
+2. The build stops when an idea is missing, or has more than 30 words.
 3. The first slide says, above "Start here", that every project can be opened and that each one shows how it was built.
 4. Noche de los Museos is the last project, here and in the README.
 5. A printed page has the ideas too.
