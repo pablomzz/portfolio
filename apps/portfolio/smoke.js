@@ -8,6 +8,7 @@
 //   - what one project saves, in the browser and in the account, never touches another one, and is there after a reload;
 //   - a change of language changes each project and loses nothing;
 //   - each slide leads to how its project was built, and from there to the project and back;
+//   - the part of the job board that only the owner sees is there for the owner, and leaves no trace for anyone else;
 //   - a board from another copy of the Job Funnel moves in with its file, and Claude's answers arrive in the Roleplay Academy.
 // claude.ai is made up here, and it refuses an object that another page made, as the real one can.
 // It blocks requests to other sites, so it needs no network. CHROMIUM=<path> uses that browser.
@@ -32,11 +33,15 @@ const check = (name, ok, more = "") => {
   console.log(`${ok ? "  ok " : "FAIL "}${name}${ok ? "" : " " + JSON.stringify(more)}`);
 };
 
-// A made-up claude.ai for one person. Its account is in this browser, under a name that no project uses.
-function claudeAi() {
+// A made-up claude.ai for one person. Its account is in this browser, under a name that no project uses. The person owns the
+// page, unless "who" says { owner: false }, or { out: true } for a person with no account.
+function claudeAi(who) {
+  const owns = !who || who.owner !== false;
   // As on claude.ai: each frame inside the page has a window.claude of its own. It gives nothing, and nobody can define it again.
   if (window !== window.top) { Object.defineProperty(window, "claude", { value: Object.defineProperty({}, "use", { value: async () => null, writable: true, configurable: true }) }); return; }
   const KEY = "test.account";
+  if (who && who.docs && !localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(who.docs));
+  if (who && who.out) { window.claude = { use: async () => null }; return; }
   const all = () => JSON.parse(localStorage.getItem(KEY) || "{}");
   const put = (id, v) => { const d = all(); if (v === undefined) delete d[id]; else d[id] = v; localStorage.setItem(KEY, JSON.stringify(d)); };
   const mine = (x) => {
@@ -51,10 +56,10 @@ function claudeAi() {
     if (s[0] === "data" && s[1] === "users" && s[2] !== "tester") throw new TypeError("not this person: " + at);
     return at;
   };
-  class Snap { constructor(id) { this.id = id.split("/").pop(); this.at = id; Object.freeze(this); } get exists() { return this.at in all(); } get metadata() { return { fromCache: false, hasPendingWrites: false }; } data() { return Object.freeze(all()[this.at]); } }
+  class Snap { constructor(id) { this.id = id.split("/").pop(); this.at = id; Object.freeze(this); } get exists() { return this.at in all() && (owns || !this.at.startsWith("job-funnel-owner/")); } get metadata() { return { fromCache: false, hasPendingWrites: false }; } data() { return this.exists ? Object.freeze(all()[this.at]) : undefined; } }
   class Doc {
     constructor(at) { this.path = right(at, true); }
-    async get() { return new Snap(this.path); }
+    async get() { (window.reads ||= []).push(this.path); if (who && who.down && !sessionStorage.up && this.path.startsWith("job-funnel-owner/")) throw Object.assign(new Error("no answer"), { code: "unavailable" }); return new Snap(this.path); }
     async set(v) { mine(v); put(this.path, v); }
     async update(v) { mine(v); if (!(this.path in all())) throw Object.assign(new Error("no document"), { code: "invalid_argument" }); put(this.path, { ...all()[this.path], ...v }); }
     async delete() { put(this.path); }
@@ -79,7 +84,7 @@ function claudeAi() {
   const quiet = { stop: async () => { window.stopped = (window.stopped || 0) + 1; }, onState: () => () => {}, onFinal: () => () => {}, onPartial: () => () => {} };
   const parts = {
     db: { doc: (p) => new Doc(p), collection: (p) => new List(p) },
-    user: { id: async () => "tester", isOwner: async () => true, canEdit: async () => true, can: async () => true, profile: async () => ({ name: "Ana Example" }) },
+    user: { id: async () => "tester", isOwner: async () => owns, canEdit: async () => owns, can: async () => true, profile: async () => ({ name: "Ana Example" }) },
     downloads: { save: async (o) => { mine(o); window.saved = { filename: o.filename, text: typeof o.data === "string" ? o.data : new TextDecoder().decode(o.data) }; return { status: "saved" }; } },
     // This one does not list the names of what it can do.
     sample, tts: new Proxy({}, { get: (t, k) => ({ ...quiet, speak: async () => ({ playedMs: 1 }) })[k] }), dictation: { ...quiet, start: async () => {} },
@@ -686,6 +691,55 @@ async function whatItSays(browser, url, { width, height, colorScheme, locale }, 
   await context.close();
 }
 
+// The part of the job board that only the owner of the page sees: for the owner, for a signed-in person who does not own
+// the page, and for a person with no account. The roles, the companies and the ratings are made up.
+async function ownerPart(browser, url, locale, shots) {
+  const day = new Date().toISOString().slice(0, 10), said = locale === "es-AR" ? "Solo vos ves esto" : "Only you see this";
+  const docs = {
+    "job-funnel-owner/head": { v: 1, gen: "madeup", parts: 1, gd: { contoso: [3.6, 1200, "https://example.com/reviews"] } },
+    "job-funnel-owner/madeup-1": { v: 2, base: day, li: "https://example.com/{}", k: { loc: ["Example City"], fam: ["AI Enablement"], why: [], gaps: [], elig: ["Argentina"], src: ["Example board"], st: ["sourced"] }, r: [["own-1", "A made-up role for the owner", "Fabrikam Example", [0], "https://example.com/own-1", 1, 0, [0], [], [], 0, [0], 0, 0, 0, [], 0]], d: [["Remote", "", "", "A made-up text"]] },
+  };
+  const seen = {};
+  for (const [name, who] of Object.entries({ owner: {}, late: { down: true }, visitor: { owner: false }, out: { out: true } })) {
+    const errors = [], context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale });
+    await context.addInitScript(claudeAi, { ...who, docs });
+    const page = await openPage(context, url + "#job-funnel", errors), board = await frameOf(page, "job-funnel");
+    const look = () => board.evaluate(() => ({ count: document.querySelector("#ttl").textContent, line: document.querySelector("#mine")?.textContent || "", card: document.querySelector('.card[data-id="own-1"]')?.textContent || "", rated: [...document.querySelectorAll(".cosig")].filter((x) => /Glassdoor/.test(x.textContent)).map((x) => x.textContent), high: document.querySelector("#mine button")?.getBoundingClientRect().height, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    await board.waitForFunction(() => document.querySelector(".cosig"), null, { timeout: 8000 });
+    if (name === "owner") {
+      await board.waitForSelector('.card[data-id="own-1"]', { state: "attached", timeout: 8000 }).catch(() => {});
+      const mine = await look();
+      check(`${locale}: the owner sees a role and a rating of their own, and each one says so`, mine.card.includes(said) && mine.rated.length > 0 && mine.rated.every((t) => /3[.,]6/.test(t) && t.toLowerCase().includes(said.toLowerCase())) && mine.line.includes(said) && mine.high >= 24 && mine.wide <= 0, mine);
+      if (await board.isVisible("#profd")) await board.evaluate(() => document.querySelector("#profd").close());
+      if (shots) await page.screenshot({ path: path.join(shots, `owner-part-${locale}.png`) });
+      await board.evaluate(() => document.querySelector("#mine button")?.click());
+      const other = await look();
+      check(`${locale}: the button shows the board of a visitor`, !other.card && !other.rated.length && other.count !== mine.count, other);
+      await page.reload();
+      const later = await frameOf(page, "job-funnel");
+      await later.waitForSelector("#mine", { state: "attached", timeout: 8000 }).catch(() => {});
+      check(`${locale}: the choice stays after a reload, and the button brings the role back`, await later.evaluate(() => { const was = document.querySelector('.card[data-id="own-1"]'); document.querySelector("#profd").close(); document.querySelector("#mine button")?.click(); return !was && Boolean(document.querySelector('.card[data-id="own-1"]')); }));
+      seen.count = other.count;
+    } else if (name === "late") {
+      // The database does not answer at first. The line says so, its button keeps the focus, and the second try brings the role.
+      await board.waitForSelector("#mine button", { state: "attached", timeout: 8000 });
+      const first = await look();
+      await page.evaluate(() => { sessionStorage.up = "1"; });
+      const focus = await board.evaluate(() => { document.querySelector("#profd").close(); const b = document.querySelector("#mine button"); b.focus(); b.click(); return document.activeElement === document.querySelector("#mine button"); });
+      await board.waitForSelector('.card[data-id="own-1"]', { state: "attached", timeout: 8000 }).catch(() => {});
+      const second = await look();
+      check(`${locale}: a part that did not load says so, and the button brings it`, !first.card && first.line && focus && second.card.includes(said) && second.line !== first.line && (await board.evaluate(() => document.activeElement === document.querySelector("#mine button"))), { first, focus, second });
+    } else {
+      await page.waitForTimeout(1500);
+      const theirs = await look(), reads = await page.evaluate(() => (window.reads || []).filter((x) => /owner/.test(x)));
+      const trace = await board.evaluate((x) => [...document.querySelectorAll("body *:not(script)")].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.data.includes(x))).length, said);
+      check(`${locale}: ${name === "out" ? "a person with no account" : "a signed-in visitor"} sees the public board and no trace of the owner's part, and nothing is asked for it`, theirs.count === seen.count && !theirs.line && !theirs.card && !theirs.rated.length && !trace && !reads.length, { theirs, reads, trace, public: seen.count });
+    }
+    check(`${locale}: the owner's part, ${name}: no page errors`, !errors.length, errors);
+    await context.close();
+  }
+}
+
 async function main(shots) {
   const projects = readList();
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
@@ -715,6 +769,7 @@ async function main(shots) {
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1500, "light"]];
     await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
+    await Promise.all([ownerPart(browser, url, "en-US", shots), ownerPart(browser, url, "es-AR", shots)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.
     await Promise.all([whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "dark", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "light", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 320, height: 1200, colorScheme: "light", locale: "es-AR" }, shots)]);
     await Promise.all([whatItSays(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "es-AR" }, shots), whatItSays(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whatItSays(browser, url, { width: 320, height: 700, colorScheme: "dark", locale: "en-US" }, shots)]);

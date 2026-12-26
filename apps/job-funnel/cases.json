@@ -3041,6 +3041,157 @@
    "source": "Decided with the owner on 26 December 2026. A board that says nothing was found would say something false."
   },
   {
+   "name": "the owner's part adds its roles to the list: each one says so, one that is public too shows once, and one older than 120 days stays out",
+   "run": "(()=>{const part=(...r)=>({v:2,base:'2026-12-01',li:'https://example.com/{}',k:{loc:['Example City'],fam:['AI Enablement'],why:[],gaps:[],elig:['Argentina'],src:['Example board'],st:['sourced']},r:r.map(([id,t,c,d])=>[id,t,c,[0],0,d,0,[0],[],[],0,[0],0,0,0,[],0]),d:r.map(()=>['Remote','','','Made-up text'])}),head={v:1,gd:{u:[3.6,1200,'https://example.com/r']}};day('2026-12-10');fresh([{id:'p1',t:'Coach',c:'Uno'},{id:'p2',t:'Lead',c:'Dos'}]);takeMine(head,[part(['li1','Owner role','Tres',2],['p2','Lead','Dos',2]),part(['li3','Old role','Tres',112],['li4','coach','UNO',1],['li5','Last day','Tres',111])]);const said=(id)=>/Only you see this/.test(card(byId(id)));open('li1');const r=[shows('sourced'),said('li1'),said('p1'),byId('li1').url,byId('li1').d,/Made-up text/.test(el('#dlgb').innerHTML),/Only you see this/.test(el('#dlgb').innerHTML)];open('p1');r.push(/Only you see this/.test(el('#dlgb').innerHTML));takeMine(null);return [...r,shows('sourced')]})()",
+   "want": [
+    [
+     "p1",
+     "p2",
+     "li1",
+     "li5"
+    ],
+    true,
+    false,
+    "https://example.com/1",
+    "2026-11-29",
+    true,
+    true,
+    false,
+    [
+     "p1",
+     "p2"
+    ]
+   ],
+   "source": "By hand. 1 December less 111 days is 12 August, and that is 120 days before 10 December. One day more is too old. The refresh has the same limit in refresh/jobs/rules.py."
+  },
+  {
+   "name": "the button shows the board as a visitor sees it, and back: no role of the owner's part, no rating, and a saved stage or note comes back",
+   "run": "(()=>{const part=(...r)=>({v:2,base:'2026-12-01',li:'https://example.com/{}',k:{loc:['Example City'],fam:['AI Enablement'],why:[],gaps:[],elig:['Argentina'],src:['Example board'],st:['sourced']},r:r.map(([id,t,c,d])=>[id,t,c,[0],0,d,0,[0],[],[],0,[0],0,0,0,[],0]),d:r.map(()=>['Remote','','','Made-up text'])}),head={v:1,gd:{u:[3.6,1200,'https://example.com/r']}};day('2026-12-10');fresh([{id:'p1',t:'Coach',c:'Uno'}],{state:{li1:'applied'},notes:{li1:'Ask Ana'},stars:{li1:{t:'Owner role',c:'Tres'}},roles:{li1:{t:'Owner role',c:'Tres'}}});CO=firms;const now=()=>[shows('sourced'),shows('applied'),/Glassdoor 3.6/.test(coLine(byId('p1'))),/3.6 .*1,200/.test(coBlock(byId('p1')))],r=[now()];takeMine(head,[part(['li1','Owner role','Tres',2])]);r.push(now());setVisitor(true);r.push(now());setVisitor(false);r.push(now());r.push([saved('stage'),saved('notes'),saved('star').li1.t,saved('role').li1.t]);CO=null;takeMine(null);return r})()",
+   "want": [
+    [
+     [
+      "p1"
+     ],
+     [
+      "li1"
+     ],
+     false,
+     false
+    ],
+    [
+     [
+      "p1"
+     ],
+     [
+      "li1"
+     ],
+     true,
+     true
+    ],
+    [
+     [
+      "p1"
+     ],
+     [],
+     false,
+     false
+    ],
+    [
+     [
+      "p1"
+     ],
+     [
+      "li1"
+     ],
+     true,
+     true
+    ],
+    [
+     {
+      "li1": "applied"
+     },
+     {
+      "li1": "Ask Ana"
+     },
+     "Owner role",
+     "Owner role"
+    ]
+   ],
+   "source": "By hand. Before the owner's part arrives, the saved role is a card that left the list. A visitor has no such card."
+  },
+  {
+   "name": "a role that both lists have shows once, also with another accent, and it stays with its owner while something is saved on it",
+   "run": "(()=>{const part=(...r)=>({v:2,base:'2026-12-01',li:'https://example.com/{}',k:{loc:['Example City'],fam:['AI Enablement'],why:[],gaps:[],elig:['Argentina'],src:['Example board'],st:['sourced']},r:r.map(([id,t,c,d])=>[id,t,c,[0],0,d,0,[0],[],[],0,[0],0,0,0,[],0]),d:r.map(()=>['','','',''])}),head={v:1,gd:{}};day('2026-12-10');const pub=[{id:'p1',t:'Líder Ágil',c:'Uno'},{id:'p2',t:'Coach',c:'Dos'}],mine=[part(['li1','Lider  Agil','Uno',2],['li2','Coach','Dos',2])];fresh(pub,{state:{li2:'applied'},stars:{p1:{t:'Líder Ágil',c:'Uno'}},roles:{li2:{t:'Coach',c:'Dos'}}});takeMine(head,mine);const now=()=>[shows('sourced'),shows('applied'),!!byId('li2')&&!byId('li2').gone,Object.keys(saved('star'))],r=[now()];setVisitor(true);r.push(now());setVisitor(false);r.push(now());takeMine(null);return r})()",
+   "want": [
+    [
+     [
+      "p1",
+      "p2"
+     ],
+     [
+      "li2"
+     ],
+     true,
+     [
+      "p1"
+     ]
+    ],
+    [
+     [
+      "p1",
+      "p2"
+     ],
+     [],
+     false,
+     [
+      "p1"
+     ]
+    ],
+    [
+     [
+      "p1",
+      "p2"
+     ],
+     [
+      "li2"
+     ],
+     true,
+     [
+      "p1"
+     ]
+    ]
+   ],
+   "source": "By hand. An application on a role that is still open must not say that the role left the list."
+  },
+  {
+   "name": "a company that only the owner's part names is known to the owner, and not to a visitor",
+   "run": "(()=>{const part=(...r)=>({v:2,base:'2026-12-01',li:'https://example.com/{}',k:{loc:['Example City'],fam:['AI Enablement'],why:[],gaps:[],elig:['Argentina'],src:['Example board'],st:['sourced']},r:r.map(([id,t,c,d])=>[id,t,c,[0],0,d,0,[0],[],[],0,[0],0,0,0,[],0]),d:r.map(()=>['','','',''])}),head={v:1,gd:{}};day('2026-12-10');fresh([{id:'p1',t:'Coach',c:'Uno'}]);CO=firms;takeMine({v:1,gd:{solo:[4.2,10,'']}},[{...part(['li1','Owner role','Solo & Co',2]),a:{'Solo &amp; Co':'solo'},c:{solo:{t:'P',n:'Solo & Co',s:1}}}]);const j=byId('li1'),r=[/Product .*50 .*Glassdoor 4.2/.test(coLine(j))];setVisitor(true);r.push(coLine(j));setVisitor(false);CO=null;takeMine(null);return r})()",
+   "want": [
+    true,
+    ""
+   ],
+   "source": "By hand, from the made-up company. The names in the files can have HTML codes."
+  },
+  {
+   "name": "the line above the lists counts what only the owner sees, and says it when that part did not arrive",
+   "run": "(()=>{const part=(...r)=>({v:2,base:'2026-12-01',li:'https://example.com/{}',k:{loc:['Example City'],fam:['AI Enablement'],why:[],gaps:[],elig:['Argentina'],src:['Example board'],st:['sourced']},r:r.map(([id,t,c,d])=>[id,t,c,[0],0,d,0,[0],[],[],0,[0],0,0,0,[],0]),d:r.map(()=>['Remote','','','Made-up text'])}),head={v:1,gd:{u:[3.6,1200,'https://example.com/r']}};day('2026-12-10');fresh([{id:'p1',t:'Coach',c:'Uno'}]);const line=()=>onScreen('#mine');takeMine(head,[part(['li1','Owner role','Tres',2])]);const r=[line()];setVisitor(true);r.push(line());setVisitor(false);takeMine({v:1,gd:{}},[null]);r.push(line(),shows('sourced'));takeMine(null);return r})()",
+   "want": [
+    "Only you see this: 1 more role, and the ratings of 1 company. View as a visitor",
+    "This is the board as a visitor sees it. Show what only I see",
+    "The part that only you see did not load. Try again",
+    [
+     "p1"
+    ]
+   ],
+   "source": "By hand, from the plan of 26 December 2026."
+  },
+  {
+   "name": "the board asks for the owner's part after the page says that the owner is there",
+   "file": "site/index.html",
+   "find": "if\\(OWNER\\)loadMine\\(\\)",
+   "source": "The plan of 26 December 2026: no request is made for any other person."
+  },
+  {
    "name": "the filters for the company keep one kind of company, or hide the ones with cuts",
    "run": "(()=>{CO=firms;fresh(['Uno','Dos','Tres','Cuatro'].map((c)=>({id:c,c})));const n=(o)=>{Object.assign(filt,o);applyF();return shows('sourced').join()},r=[n({coT:'P'}),n({coT:'S'}),n({coT:'',noLay:true}),n({noLay:false})];CO=null;return r})()",
    "want": [
