@@ -491,8 +491,9 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
 #profd #pfacc,#profd #pfcity,#profd #pfname{width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:10px}
 #profd [data-pf="save"]{background:var(--grad);color:#fff;border-color:transparent}
 #profd [hidden]{display:none!important}
-#needcv,#nokeep,#untitled{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
-#needcv[hidden],#untitled[hidden],body.cvmode #needcv,body.cvmode #nokeep,body.cvmode #untitled{display:none}
+#needcv,#nokeep,#untitled,#mine{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
+#needcv[hidden],#untitled[hidden],body.cvmode #needcv,body.cvmode #nokeep,body.cvmode #untitled,body.cvmode #mine{display:none}
+.only{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--acc-ink)}
 .mvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
 .mvb p{margin:0;flex:1 1 320px}.mvb a{text-decoration:none}
 .mvb[hidden],body.cvmode .mvb{display:none}
@@ -625,6 +626,11 @@ const unCode=s=>String(s??'').replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(amp|lt|g
 const placeOf=s=>{let seen=false;return unCode(s).replace(/^(remote|remoto) \(\1\)$/i,'$1').split(', ').filter(x=>!/\bremote$/i.test(x)||!(seen&&/^remote$/i.test(x))&&(seen=true)).join(', ')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let JOBS=[],BYID=new Map(),state={},notes={},filt={q:'',cats:new Set(),src:'',where:'',elig:true,sort:'s',min:0,age:0,paid:false,coT:'',noLay:false,star:false,rec:false},shown={};
+/* PUB: the public roles. MINE: the ones that only the owner of the page can read, with their ids and with ratings by company (loadMine) */
+const ONLY_ME='Only you see this',MINE_DAYS=120;
+let PUB=[],MINE=[],MINEIDS=new Set(),MINEGD=null,mineLost=false,asVisitor=false;try{asVisitor=sessionStorage.getItem('jf-visitor')==='1'}catch(e){}
+const mineMark=j=>j.mine?`<p class="only">${ONLY_ME}</p>`:'';
+const gdOf=j=>{const g=!asVisitor&&MINEGD&&CO&&MINEGD[CO.a[j.c0||j.c]];return Array.isArray(g)&&+g[0]>0?g:null};
 let VIS={},ALL={},NELIG=0,DETAIL=false,detailP=null,GEN='';
 const STAGE_NAME=Object.fromEntries(STAGES);
 const byId=id=>BYID.get(id);
@@ -651,8 +657,8 @@ function keepRoles(){if(!JOBS.length)return;const was=JSON.stringify(roles),kept
   for(const id of new Set([state,notes,nexts,chk].flatMap(Object.keys))){const j=byId(id);if(j&&!j.gone)kept[id]={t:j.t,c:j.c0||j.c};else if(roles[id])kept[id]=roles[id]}
   roles=kept;if(JSON.stringify(roles)!==was)put('jf-role',roles)}
 /* a role that was only passed or sorted has nothing to lose, so it goes with the list */
-function findGone(){if(!JOBS.length)return;GONE.forEach(j=>BYID.delete(j.id));const s=x=>typeof x==='string'?x:'';
-  GONE=[...new Set([state,notes,nexts].flatMap(Object.keys))].filter(id=>!BYID.has(id)&&(notes[id]||nexts[id]||STAGE_NAME[state[id]]&&!/^(sourced|passed)$/.test(state[id]))).map(id=>{
+function findGone(){if(!JOBS.length)return;GONE.forEach(j=>{if(BYID.get(j.id)===j)BYID.delete(j.id)});const s=x=>typeof x==='string'?x:'';
+  GONE=[...new Set([state,notes,nexts].flatMap(Object.keys))].filter(id=>!BYID.has(id)&&!(asVisitor&&MINEIDS.has(id))&&(notes[id]||nexts[id]||STAGE_NAME[state[id]]&&!/^(sourced|passed)$/.test(state[id]))).map(id=>{
     const o=[roles[id],stars[id]].find(isMap)||{},t=s(o.t);return{...norm({id,t:t||'Title not saved',c:s(o.c)||'Company not saved',elig:'No longer in the list'}),gone:true,named:!!t}});
   if(isOwn())GONE.forEach(j=>{j.c0=j.c;j.c=noVia(j.c)});GONE.forEach(j=>BYID.set(j.id,j));
   const n=GONE.filter(j=>!j.named).length;$('#untitled').hidden=!n;$('#untitledN').textContent=num(n)}
@@ -730,7 +736,7 @@ function match(j,w=words(),noCat){
   if(!noCat&&filt.cats.size&&!j.fam.some(c=>filt.cats.has(c))&&!(focOn&&(state[j.id]||stars[j.id])))return false;
   if(w.length){const h=hay(j);for(const x of w)if(!h.includes(x))return false}
   return true}
-// one sorted copy of JOBS per sort key (JOBS never changes after load); filtering a sorted list keeps order
+// one sorted copy of JOBS per sort key (joinRoles clears it when the list changes); filtering a sorted list keeps order
 let COLL;const SORTS={d:(x,y)=>x.d<y.d?1:x.d>y.d?-1:0,c:(x,y)=>(COLL||(COLL=new Intl.Collator())).compare(x.c,y.c),s:(x,y)=>y.s-x.s,p:(x,y)=>payMid(y)-payMid(x)||y.s-x.s};
 const sortCache={};const sortedJobs=()=>sortCache[filt.sort]||(sortCache[filt.sort]=JOBS.slice().sort(SORTS[filt.sort]||SORTS.s));
 function eligTag(j){if(j.gone)return'<span class="tag">No longer in the list</span>';const ok=okElig(j);return `<span class="tag ${maybe(j)?'':ok?'ok':'no'}">${esc(j.elig)}</span>`}
@@ -747,7 +753,7 @@ function card(j){if(j.gone)return goneCard(j);
   const ageT=`<span class="age${old(j)?' stale':''}" title="${old(j)?'Posted over 30 days ago: check it is still open':'Posted'}">${esc(age(j.d)||'date n/a')}${old(j)?'<span class="vh"> (over 30 days old, check it is still open)</span>':''}</span>`;
   return `<article class="card${x?' open':''}" draggable="true" data-id="${esc(j.id)}" style="--s:${CV?mt(j):j.s}" aria-label="${esc(j.t)} at ${esc(j.c)}">
   <span class="fit" title="${CV?esc(`Mutual match with your CV (base fit ${j.s})`):unranked()?NORANK:'Fit score'}">${CV?`<span class="vh">CV match </span>${mt(j)}<small aria-hidden="true">match</small>`:unranked()?noRankHTML:`<span class="vh">Fit score </span>${j.s}`}</span>${notes[j.id]?'<span class="note-dot" role="img" aria-label="Has notes" title="Has notes"></span>':''}
-  <h3><button type="button" class="ttl" dir="auto" aria-haspopup="dialog">${esc(j.t)}</button></h3><p class="co" dir="auto">${esc(j.c)} · ${esc(loc)}</p>
+  <h3><button type="button" class="ttl" dir="auto" aria-haspopup="dialog">${esc(j.t)}</button></h3><p class="co" dir="auto">${esc(j.c)} · ${esc(loc)}</p>${mineMark(j)}
   <div class="mi" id="${mid}"><div class="mii">  <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${j.desc?'':'<span class="tag" title="Posting text could not be read, so the score is rougher">Title only</span>'}</div>
   ${j.why.length?`<p class="why"><b>${fitsKnown()?'Fits':'Asks'}:</b> ${esc(j.why.slice(0,3).join(', '))}${gapsOf(j).length?` · <b>Gap:</b> ${esc(gapsOf(j)[0])}`:''}</p>`:''}
   ${j.pay?`<p class="pay${j.pay[2]===0?' posted':''}" title="${esc(payTip(j))}">${esc(payTxt(j))}</p>`:''}
@@ -839,7 +845,7 @@ const snipHTML=j=>j.snip?`<div class="snip">${esc(j.snip)}…</div>`:'';
 function fillDetail(j){if(!j)return;const m=$('#dmeta'),s=$('#dsnip');if(m)m.innerHTML=metaHTML(j);if(s)s.innerHTML=snipHTML(j)}
 function open(id){
   const j=byId(id);if(!j)return;const cur=stageOf(j);
-  $('#dlgb').innerHTML=`${j.gone?'':`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span>`}<h2 id="dlgt">${esc(j.t)}</h2>
+  $('#dlgb').innerHTML=`${j.gone?'':`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span>`}<h2 id="dlgt">${esc(j.t)}</h2>${mineMark(j)}
   <p class="kv" id="dmeta">${metaHTML(j)}</p>
   ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: ${esc(j.ls.join('; '))}</p>
   <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${eligTag(j)}</div>`}
@@ -1290,6 +1296,7 @@ $('#profd').addEventListener('click',e=>{const ar=e.target.dataset&&e.target.dat
   if(remote&&JSON.stringify(remote)!==JSON.stringify(PROF)){const was=PROF;setProf(remote);if(was||remote.kind==='own'){location.reload();return}$('#profd').open&&$('#profd').close()}
   else if(PROF&&!remote)saveProf();
   try{const u=await capW('user');if(u&&u.isOwner)OWNER=!!(await u.isOwner())}catch(e){}
+  if(OWNER)loadMine();
   if(ORIGINAL&&OWNER&&!PROF){setProf({kind:'original'});cardCache.clear();if(JOBS.length)render();saveProf()}
   else if(OWNER===false&&PROF&&PROF.kind==='original')setProf(null);
   profLabel();if(!PROF)welcome();else if($('#profd').open)$('#profd').close();syncBoard()})();
@@ -1493,25 +1500,27 @@ const coOf=j=>{if(!CO)return null;const k=CO.a[j.c0||j.c];return k!=null?CO.c[k]
 const coNeg=c=>!!(c&&Array.isArray(c.news)&&c.news.some(n=>n[1]==='neg'));
 const mon=d=>{const m=/^(\d{4})-(\d\d)/.exec(d||'');return m?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]:''};
 function coLine(j){const c=coOf(j);if(!c)return'';const T=CO.T[c.t]||'';
-  if(c.t==='U')return`<p class="cosig"><b>Company:</b> not researched yet</p>`;
-  if(c.t==='S'||c.t==='H')return`<p class="cosig"><b>Company:</b> ${esc(T)}${c.t==='H'?'':' (the real employer may not be named)'}</p>`;
+  const g=gdOf(j),gd=g?` · Glassdoor ${esc(g[0])} (${ONLY_ME.toLowerCase()})`:'';
+  if(c.t==='U')return`<p class="cosig"><b>Company:</b> not researched yet${gd}</p>`;
+  if(c.t==='S'||c.t==='H')return`<p class="cosig"><b>Company:</b> ${esc(T)}${c.t==='H'?'':' (the real employer may not be named)'}${gd}</p>`;
   const bits=[T,CO.S[c.s]||''].filter(Boolean),neg=(c.news||[]).find(n=>n[1]==='neg');
-  return`<p class="cosig"><b>Company:</b> ${esc(bits.join(' · '))}${neg?` · <span class="neg">Cuts ${esc(mon(neg[0]))}</span>`:''}</p>`}
-function coBlock(j){if(!CO)return'';const c=coOf(j),q=encodeURIComponent(c&&c.n||j.c);
+  return`<p class="cosig"><b>Company:</b> ${esc(bits.join(' · '))}${neg?` · <span class="neg">Cuts ${esc(mon(neg[0]))}</span>`:''}${gd}</p>`}
+function coBlock(j){if(!CO)return'';const c=coOf(j),g=gdOf(j),gd=g?`<p class="kv"><b>Glassdoor:</b> ${esc(g[0])} / 5 from ${num(+g[1]||0)} reviews${safeUrl(g[2])?` (<a href="${esc(g[2])}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for the rating, opens in a new tab</span></a>)`:''} · ${ONLY_ME.toLowerCase()}</p>`:'',q=encodeURIComponent(c&&c.n||j.c);
   const links=`<a href="https://www.glassdoor.com/Search/results.htm?keyword=${q}" target="_blank" rel="noopener noreferrer">Glassdoor<span class="vh"> (opens in a new tab)</span></a> · <a href="https://news.google.com/search?q=${q}%20when%3A1y" target="_blank" rel="noopener noreferrer">News, last 12 months<span class="vh"> (opens in a new tab)</span></a>`;
-  if(!c||c.t==='U'&&c.b!=='own')return`<div class="coblk"><h3>Company</h3><p class="kv">Not researched yet. Check: ${links}</p></div>`;
-  if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p><p class="kv">Check: ${links}</p></div>`;
+  if(!c||c.t==='U'&&c.b!=='own')return`<div class="coblk"><h3>Company</h3><p class="kv">Not researched yet. Check: ${links}</p>${gd}</div>`;
+  if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p>${gd}<p class="kv">Check: ${links}</p></div>`;
   const row=(k,v)=>v?`<p class="kv"><b>${k}:</b> ${v}</p>`:'';
   const news=(c.news||[]).map(n=>{const u=safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
   return`<div class="coblk"><h3>Company: ${esc(c.n)}</h3>
-  ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}
+  ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}${gd}
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
   <p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>
   <small>${c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
-function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;
-    const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}
-    Object.keys(CO.T).filter(t=>cnt[t]).forEach(t=>sel.add(new Option(`${CO.T[t]} (${num(cnt[t])})`,t)));sel.value=filt.coT;if(sel.value!==filt.coT)filt.coT='';
-    if(JOBS.length)render();const dl=$('#dlg');if(dl.classList.contains('on')&&dl.dataset.id){const x=$('#dco');const j=byId(dl.dataset.id);if(x&&!(j.gone&&!j.named))x.innerHTML=coBlock(j)}}).catch(()=>{coP=null}))}
+function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;coTypes();
+    if(JOBS.length)render();coOpen()}).catch(()=>{coP=null}))}
+function coTypes(){if(!CO)return;const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}sel.length=1;
+  Object.keys(CO.T).filter(t=>cnt[t]).forEach(t=>sel.add(new Option(`${CO.T[t]} (${num(cnt[t])})`,t)));sel.value=filt.coT;if(sel.value!==filt.coT)filt.coT=''}
+function coOpen(){const dl=$('#dlg');if(!dl.classList.contains('on')||!dl.dataset.id)return;const x=$('#dco'),j=byId(dl.dataset.id);if(x&&j&&!(j.gone&&!j.named))x.innerHTML=coBlock(j)}
 const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 /* On a slow network a person can act before the details arrive. So what was drawn without them is drawn again: the match, the order, the search and the advice. */
 function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then(d=>{
@@ -1519,11 +1528,39 @@ function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then
     for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=unCode(S(x[3]))}}
     DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn())adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
     const dl=$('#dlg');if(dl.dataset.cv){const t=$('#tops');if(t&&CV)t.innerHTML=tops()}else if(dl.classList.contains('on')){const j=byId(dl.dataset.id),c=$('#dlg .coach');fillDetail(j);if(j&&c&&!c.contains(document.activeElement))c.outerHTML=coachHTML(j,stageOf(j));refreshOpen()}}).catch(()=>{detailP=null}))}
-function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();JOBS=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!JOBS.length)throw new Error('empty');BYID=new Map(JOBS.map(j=>[j.id,j]));NELIG=JOBS.filter(okElig).length;adapt();keepRoles();findGone();rekeyStars();
+function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();PUB=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!PUB.length)throw new Error('empty');joinRoles();
+  buildBoard();render();needCV();mineLine()}
+/* The list of the board: the public roles, and after them the ones that only the owner sees. */
+function joinRoles(){JOBS=PUB.concat(myRoles());BYID=new Map(JOBS.map(j=>[j.id,j]));MT.clear();for(const k in sortCache)delete sortCache[k];cardCache.clear();NELIG=JOBS.filter(okElig).length;adapt();keepRoles();findGone();rekeyStars();
   const cnt={};JOBS.forEach(j=>j.src.forEach(s=>cnt[s]=(cnt[s]||0)+1));const sel=$('#src');sel.length=1;
   Object.entries(cnt).sort((a,b)=>b[1]-a[1]).forEach(([s,n])=>sel.add(new Option(`${s} (${n})`,s)));
-  sel.value=sel.dataset.want||'';if(sel.value!==filt.src)filt.src='';
-  buildBoard();render();needCV()}
+  sel.value=filt.src;if(sel.value!==filt.src)filt.src=''}
+/* ---- the owner's part: more roles, and ratings of companies, that only the owner of this page can read. They are in the page's
+   database under "owner", with a rule that refuses everyone else ("needs" in apps/projects.json), and in no file. For another
+   person nothing here is asked for, waited for or shown. apps/one-page/owner-data.js makes the documents. ---- */
+async function loadMine(){try{const db=await capW('db');if(!db)return;const late=new Promise((_,no)=>setTimeout(()=>no(new Error('late')),20000));
+    const read=async(name,again=true)=>{try{const s=await db.doc('owner/'+name).get();return s.exists?s.data():null}catch(e){if(!again)throw e;await new Promise(r=>setTimeout(r,600));return read(name,false)}};
+    const all=(async()=>{const head=await read('head');return head&&[head,await Promise.all(Array.from({length:Math.min(40,+head.parts||0)},(_,i)=>read(head.gen+'-'+(i+1))))]})(),got=await Promise.race([all,late]);
+    if(got)takeMine(...got)}
+  catch(e){takeMine({v:1,gd:{}},[null])}}
+/* head: the ratings, by the key of a company. parts: job files as in jobs-core.json, each with the details of its roles in "d". */
+function takeMine(head,parts=[]){mineLost=!!head&&(head.v!==1||parts.some(p=>!p||p.v!==2));MINEGD=head&&!mineLost?head.gd||{}:null;
+  MINE=MINEGD?parts.flatMap(p=>decodeCore(p).filter(Boolean).map(j=>{const d=(p.d||[])[j._i]||[];return Object.assign(j,{mode:S(d[0]),sal:S(d[1]),ap:S(d[2]),snip:unCode(S(d[3])),mine:true,_i:-1})})):[];
+  MINEIDS=new Set(MINE.map(j=>j.id));showMine()}
+/* as in the public list, a role leaves when it is older than MINE_DAYS. One that the public list has too shows there */
+const roleKey=j=>(j.t+' | '+(j.c0||j.c)).toLowerCase();
+function myRoles(){if(asVisitor||!MINE.length)return[];const ids=new Set(PUB.map(j=>j.id)),names=new Set(PUB.map(roleKey));return MINE.filter(j=>!(j.d&&daysAgo(j.d)>MINE_DAYS)&&!ids.has(j.id)&&!names.has(roleKey(j)))}
+function showMine(){if(!PUB.length)return;const d=$('#dlg'),id=d.classList.contains('on')?d.dataset.id:'',was=id&&byId(id);joinRoles();coTypes();const n=render();mineLine();
+  if(was&&was.gone&&byId(id)&&!byId(id).gone)open(id);else coOpen();
+  if(VIEW==='compass'||VIEW==='grow')openFrame(VIEW).then(a=>a&&a.refresh&&a.refresh()).catch(()=>{});return n}
+function setVisitor(on){asVisitor=on;try{on?sessionStorage.setItem('jf-visitor','1'):sessionStorage.removeItem('jf-visitor')}catch(e){}shown={};announce(showMine())}
+/* the line is made only for the owner, so the page of a visitor does not have it */
+function mineLine(){let p=$('#mine');if(!MINEGD&&!mineLost){if(p)p.remove();return}
+  if(!p){$('#needcv').insertAdjacentHTML('beforebegin','<p id="mine"></p>');p=$('#mine');p.addEventListener('click',e=>{if(!e.target.closest('button'))return;if(mineLost){mineLost=false;mineLine();loadMine()}else setVisitor(!asVisitor)})}
+  const n=JOBS.filter(j=>j.mine).length,g=Object.keys(MINEGD||{}).length,had=p.contains(document.activeElement);
+  const more=n===1?'1 more role':`${num(n)} more roles`,rated=g===1?'1 company':`${num(g)} companies`;
+  p.innerHTML=`${mineLost?'The part that only you see did not load.':asVisitor?'This is the board as a visitor sees it.':`${ONLY_ME}: ${more}, and the ratings of ${rated}.`} <button type="button" class="chip">${mineLost?'Try again':asVisitor?'Show what only I see':'View as a visitor'}</button>`;
+  if(had)p.querySelector('button').focus()}
 (function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);showAge(S(d.base));boot(decodeCore(d));
     (window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>{loadDetail(GEN);loadCo()},{timeout:2000})})
   .catch(()=>getJSON('jobs.json').then(d=>{if(!Array.isArray(d))throw new Error('format');DETAIL=true;GEN='';boot(d.map(norm));loadCo()}))

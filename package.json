@@ -59,7 +59,7 @@
     "check:projects": "node tools/check-projects.js --self-test && node tools/check-projects.js",
     "check:pages": "node apps/check-pages.js --self-test && node apps/check-pages.js",
     "check:languages": "node apps/languages/self-test.js && node apps/languages/build.js --check && node apps/survival-kit/check-library.js",
-    "check:public": "node apps/one-page/public-data.js --self-test",
+    "check:public": "node apps/one-page/public-data.js --self-test && node apps/one-page/owner-data.js --self-test",
     "check:private": "node tools/check-private.js --self-test && node tools/check-private.js",
     "check:refresh": "python3 refresh/jobs/test_refresh.py && node refresh/links.js --self-test && node refresh/weekly.js --self-test && node refresh/kit/check-batch.js --self-test && node refresh/kit/portfolio.js --self-test && node refresh/survival-kit/news.js --self-test && node refresh/survival-kit/news.js",
     "test:projects": "node apps/projects-smoke.js",

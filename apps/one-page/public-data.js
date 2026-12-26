@@ -33,7 +33,9 @@ function company(key, all) {
   return co;
 }
 
-function clean({ core, detail, companies }) {
+// The files that anyone may read. With "owner" it gives the roles that the public files leave out, for owner-data.js: the same
+// cleaning, and no row about a private person either.
+function clean({ core, detail, companies }, reader = "everyone") {
   const src = core.k.src || [], elig = core.k.elig || [];
   const postSources = new Set(["LinkedIn post", "Instagram"].map((s) => src.indexOf(s)).filter((i) => i >= 0));
   const linkedIn = new Set([...postSources, src.indexOf("LinkedIn")].filter((i) => i >= 0));
@@ -42,7 +44,8 @@ function clean({ core, detail, companies }) {
   core.r.forEach((row, i) => {
     const more = detail.r[i] || ["", "", "", ""], text = String(more[TEXT] || "");
     // A post by a private person: the link opens that person's profile, so the whole row stays out.
-    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || onlyLinkedIn(row, (s) => linkedIn.has(s))) return;
+    if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => postSources.has(s)))) return;
+    if (onlyLinkedIn(row, (s) => linkedIn.has(s)) !== (reader === "owner")) return;
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
