@@ -8,6 +8,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** the picture of the kit showed a screen that no visitor gets. The kit opens on Today in a browser that a program drives, and on the Overview for a person. The first step on its slide had the same mistake.
 - **Learned:** nine of ten projects open with a name and a promise. The kit opened with "Overview", and what a person has after twelve weeks was only in "How it works". Nobody had read the ten first screens side by side.
 - **Learned:** the first reading of the studio was wrong too. It blamed the kit for a form on its first screen, and that was the screen of the test browser. Look as a person before you judge.
+- **Learned:** a repair after the review undid the change itself. Its case in Node held, because the case built its own start and never used the one of a real first visit. Only the browser test saw it. After the last repair, run the browser test again, and look at the pictures.
 - **Rule or check changed:** `apps/portfolio/smoke.js` measures how much a picture is enlarged, at 320 and 720 pixels. `apps/quality-smoke.js` opens the kit as a person does, in both languages. `apps/portfolio/pictures.js` does the same. The plan is `docs/plan/261225-marketing-view.md`.
 - **Open:** the readers of this studio are simulated. No coach has said what the kit is after one look; closed: the owner can ask one, and nobody else can.
 
