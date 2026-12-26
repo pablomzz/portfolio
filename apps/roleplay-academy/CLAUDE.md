@@ -10,7 +10,7 @@ Short levels to learn 17 tabletop games, with Claude at the table. A wrong dice 
 - What the X-card removed never comes back, also on another day. Check: `what the X-card removed stays out when the scene is opened again, and after it starts again`
 - Words from the model in a scene, a sheet or a suggestion never become code in the page. Check: `words of the model are found inside other words, and never become code in the page`
 - A level needs an exact quote for each goal. Without one, a goal gets 1 point of 4 at most, and with a suggestion that the person clicked, 2. Check: `a level is passed only when each goal has an exact quote, and the points follow`
-- No adventure in the list comes from Wizards of the Coast, TSR or Chaosium. An original one has its own title, places, people and plot, and its `source` says so. Check: `no adventure comes from Wizards of the Coast, TSR or Chaosium, and each game keeps its number of adventures and its skills`, `the original adventures have short sentences, and stay away from the worlds of a publisher`
+- No adventure in the list comes from Wizards of the Coast, TSR or Chaosium. An original one has its own title, places, people and plot, and its `source` says so. Check: `no adventure comes from Wizards of the Coast, TSR or Chaosium, and each game keeps its number of adventures and its skills`, `the original adventures have short sentences, and stay away from the worlds of a publisher`, `no adventure uses a name from the worlds of Wizards of the Coast`
 - A saved scene keeps its adventure, also when that adventure leaves the list. Check: `a saved scene keeps its adventure, also when the adventure is no longer in the list`
 
 ## Commands
