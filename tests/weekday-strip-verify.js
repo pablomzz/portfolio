@@ -7,6 +7,8 @@ const atl=JSON.parse(fs.readFileSync("../apps/kit/src/packs/atl.json","utf8"));
 const checks2={};atl.weeks.forEach(w=>{if(w.c!=null)checks2[w.n]={["t"+w.c]:true};});
 (async()=>{const b=await chromium.launch();
   const c=await b.newContext({viewport:{width:1200,height:900}});const p=await c.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));
+  /* 261226: the plan below starts on 5 October 2026, so the clock stays in its second week. Twelve weeks later the strip is gone. */
+  await p.clock.install({time:new Date("2026-10-14T12:00:00")});
   await p.addInitScript((seed)=>{if(sessionStorage.getItem("v171init"))return;sessionStorage.setItem("v171init","1");
     localStorage.setItem("rs2.lang","en");localStorage.setItem("rs2.how","1");localStorage.setItem("rs2.goal","ai");
     /* 261025 (coach panel F1): each card keeps its own store, so the Atlassian ticks live in rs2.atl-main, not in rs2.main.
