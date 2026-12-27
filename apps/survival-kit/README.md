@@ -16,7 +16,7 @@ The live page has had the safety repairs of 23 December 2026 since that day. `ca
 | `source/library.json`, `source/library/` | The 29 chapters of the library, one file each, and their list. |
 | `source/library/en/` | The chapters in English, one file for each, and the names of all chapters. A chapter without a file stays in Spanish on the English page, with a line that says so. |
 | `source/news.json` | The good news list, one item in each line, with its source. |
-| `live.json` | The version and the hash of the live page when it was last read. |
+| `live.json` | The version and the hash of the last page at the older address. That address leads to the portfolio. |
 | `build.js` | Joins the parts into one page. |
 | `check-library.js` | Compares the tags and the numbers of each English chapter with the Spanish one. It also reads the phone links and the style sheets. |
 
@@ -26,12 +26,11 @@ The chapters were first written as Markdown notes. Those notes, their older vers
 
 ```sh
 node apps/survival-kit/build.js /tmp/guide   # a new folder; then open /tmp/guide/index.html
-npm run check:pages                          # personal details, scripts, and the hash of the live page
+npm run check:pages                          # personal details and scripts
 ```
 
-1. Compare the live page with `live.json` first. A different hash means that someone changed the live page outside this repository: bring that change in first.
-2. Change the files in `source/`, and build the page.
-3. After the merge, the owner approves the publish. Then update `live.json`.
+1. Change the files in `source/`, and build the page.
+2. After the merge, the owner approves the publish. Build the portfolio, and publish `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` to it.
 
 Before a publish, `node tools/release-ready.js` must say that each check of the commit is green. `node tools/project.js survival-kit` checks this project alone.
 

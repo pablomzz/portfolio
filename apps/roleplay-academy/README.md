@@ -6,18 +6,17 @@ A practice table for tabletop roleplaying games. A person chooses one of 17 game
 
 | Path | What it holds |
 |---|---|
-| `site/index.html` | The page. `live.json` tells if the live one is older. The first screen and the names of its five parts are in both languages. The rest is in English there, and in both in the portfolio. |
-| `live.json` | The version and the hash of the live page when it was last read. |
+| `site/index.html` | The page. The first screen and the names of its five parts are in both languages. The rest is in English there, and in both in the portfolio. |
+| `live.json` | The version and the hash of the last page at the older address. That address leads to the portfolio. |
 
 There is no saved play here. The page keeps each person's progress in their own browser. "Restart level" keeps the scene before it (`old` in the saved scene), so one press loses nothing. The player names in its examples are made up.
 
-Playing needs Claude. A copy that runs outside claude.ai shows the page and one example scene to read, and no game. `npm run check:pages` checks the page for personal details and compares it with the live one.
+Playing needs Claude. A copy that runs outside claude.ai shows the page and one example scene to read, and no game. `npm run check:pages` checks the page for personal details.
 
 ## Change it and publish it
 
-1. Compare the live page with `live.json` first, and bring in any change that was made there.
-2. Change `site/index.html`. Keep it simple: the owner prefers to remove things rather than add them.
-3. After the merge, the owner approves the publish. Then update `live.json`.
+1. Change `site/index.html`. Keep it simple: the owner prefers to remove things rather than add them.
+2. After the merge, the owner approves the publish of its part of the portfolio.
 
 Before a publish, `node tools/release-ready.js` must say that each check of the commit is green. `node tools/project.js roleplay-academy` checks this project alone.
 

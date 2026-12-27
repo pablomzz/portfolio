@@ -1,6 +1,6 @@
 # Job Funnel
 
-A board for a job search. It ranks open roles against a CV, tracks each application, and has a CV editor, an interview coach and a growth plan. The live page is a claude.ai artifact: https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm
+A board for a job search. It ranks open roles against a CV, tracks each application, and has a CV editor, an interview coach and a growth plan. It is live inside the portfolio: https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#job-funnel
 
 ## What is here
 
@@ -9,7 +9,7 @@ A board for a job search. It ranks open roles against a CV, tracks each applicat
 | `site/` | The code of the page: the board (`index.html`) and its four other views. |
 | `site/lib/`, `site/fonts/` | Third-party libraries and fonts. |
 | `sample/` | Ten made-up jobs and two made-up companies, for running the page from this repository. |
-| `live.json` | The version and the file hashes of the live page when it was last read. |
+| `live.json` | The version and the file hashes of the last page at the older address. That address leads to the portfolio. |
 | `build.js`, `check.js`, `smoke.js` | The build with the made-up jobs, the source check and the browser test. |
 
 ## What is not here, on purpose
@@ -34,12 +34,8 @@ Signing in, saved data and the Claude buttons work only on claude.ai.
 
 ## Change it and publish it
 
-On 23 December 2026 the live page got the repairs of rounds 5 and 6, and nothing else. The look and the other changes of this source are only in the portfolio. `live.json` has the hashes of the live files.
-
-1. Compare the live page with `live.json` first. A different hash means that someone changed the live page outside this repository: bring that change in first.
-2. Change the code in `site/`, and run the check and the browser test.
-3. After the merge, the owner approves the publish. Publish only the changed files from `site/`, with the current version as the base. Leave the data files on the page as they are.
-4. Update `live.json` with the new version and hashes.
+1. Change the code in `site/`, and run the check and the browser test.
+2. After the merge, the owner approves the publish. Build the portfolio, and publish only the changed files of `projects/job-funnel/`, with the current version as the base. Leave the data files in `projects/jobs-data/` as they are.
 
 Before a publish, `node tools/release-ready.js` must say that each check of the commit is green. `node tools/project.js job-funnel` checks this project alone.
 

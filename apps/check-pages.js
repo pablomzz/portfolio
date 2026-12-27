@@ -4,8 +4,8 @@
 //     The map of the museums has the public numbers of the museums;
 //   - the page waits for a style or a script of another site;
 //   - a script does not parse, or a {{part}} of the survival kit is left in the page.
-// It also says whether each page is the same as the live one (live.json). A difference is not an error: a change waits
-// to be published, or someone changed the live page outside this repository.
+// It also says whether each page is the same as the last one at its older address (live.json). A difference is not an error: the
+// project went on in the portfolio.
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -88,7 +88,7 @@ function main(argv) {
     const same = crypto.createHash("sha256").update(html).digest("hex") === live.sha256;
     const problems = check(name, html);
     problems.forEach((p) => console.log("PAGE " + p));
-    console.log(`${name}: ${same ? "same as" : "differs from"} live version ${live.version}`);
+    console.log(`${name}: ${same ? "same as" : "differs from"} the last page at its older address, ${live.version}`);
     bad += problems.length;
   }
   console.log(bad ? `pages check: ${bad} problem(s)` : "pages check: ok");

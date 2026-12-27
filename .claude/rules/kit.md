@@ -32,5 +32,5 @@ These load only when a session works on the kit. `apps/kit/README.md` has the re
 
 ## Release and publish
 - `./release.sh --dry-run <n> <yymmdd> "<line>"` changes nothing and ends `dry run ok`. A real start asks the owner first.
-- Publish `index.html` of `node apps/kit/build.js <new folder>`, with `url` and `file_path` only. Never pass `capabilities` without the full declaration.
-- The live page is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`.
+- The kit is live inside the Live portfolio, `https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#reinvention-kit`. Publish its two pages from `node apps/portfolio/build.js <new folder>`, as the `release` skill says. Never pass `capabilities` without the full declaration.
+- The older address, `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`, leads there. Never publish the kit to it.
