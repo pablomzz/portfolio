@@ -31,6 +31,7 @@ The run found these, and the branch fixed them before the pull request:
 
 ## Still open after this run
 - `ai` fits 2 of 8 walked weeks. Its checkpoints still hold about 60 minutes of tasks under a 40-minute label, and weeks 12, 18 and 30 run 60 to 95 minutes. This is the first item for the next change.
+  - 261226: the nine checkpoints now add up to 40 minutes (`docs/project/checkpoint-minutes.md`), and a case keeps it. Still open: weeks 18 and 30, Week 0 and the closing week, and the core target of week 16, a Forge app that needs a session of its own.
 - `atl` week 3 (a 60-minute exam), week 19 and week 29 run 65 to 80 minutes.
 - Today: the strip pushes "Your hour this week" off the first screen on a phone, and the "Apply it" line of a long Library item can contradict the week's slice.
 - The next run should start from a page that has all the fixes above, and should count the same 44 weeks again.

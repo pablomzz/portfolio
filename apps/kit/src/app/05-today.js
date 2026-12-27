@@ -238,7 +238,7 @@ function backHTML(cw,n){if(cw.paused||cw.after||n<4||n>36||!quietWeek(n)||!quiet
    +"<li>"+$t("Tell your partner you are back. Saying the next step out loud makes it easier to start.")+"</li></ul>"
    +'<div class="fmsg"><p class="fmsg-t">'+esc($t(m[3]))+'</p><button type="button" class="btn ghost sm" data-copy-msg="'+m[0]+'">'+$t("Copy")+"</button></div></div>";}
 /* v136: a live review is not the only way (backlog idea 15). The reviewer still scores the same rubric. */
-function asyncCpHTML(){return'<details class="more cp-async"><summary>'+$t("No reviewer free to watch live?")+"</summary><p class=\"small\">"+$t("Record the performance task as a screen recording of about 10 minutes, talking as you work. Send it with your written answers and ask for a reply within 7 days. The reviewer scores the same rubric. Write \"reviewed from a recording\" next to it in your evidence ledger.")+"</p></details>";}
+function asyncCpHTML(){return'<details class="more cp-async"><summary>'+$t("No reviewer free to watch live?")+"</summary><p class=\"small\">"+$t("Send the recording of the checkpoint with your written answers, and ask for a reply within 7 days. The reviewer scores the same rubric. Write \"reviewed from a recording\" next to it in your evidence ledger.")+"</p></details>";}
 /* v136: what changed in this week's reading since it was added (backlog idea 36), from the daily re-checks */
 function changedHTML(w){const ch=(w.learn||[]).map(l=>findRes(l[0])).filter(r=>r&&changedRes(r));if(!ch.length)return"";
   return'<div class="note-box changed-week"><strong>'+$t("Changed since it was added:")+"</strong> "+ch.map(r=>'<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.id)+"</a> "+esc(changedRes(r))).join(" · ")+"</div>";}
