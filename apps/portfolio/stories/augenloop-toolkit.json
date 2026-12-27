@@ -1,7 +1,21 @@
 {
+ "need": {
+  "job": {
+   "en": "When my team has used AI for some months, I want to see if the work got better, so I can decide the next step.",
+   "es": "Cuando mi equipo lleva unos meses usando IA, quiero ver si el trabajo mejoró, para decidir el próximo paso."
+  },
+  "instead": {
+   "en": "A count of licences, a quick survey, or the strongest opinion in the room.",
+   "es": "Contar licencias, una encuesta rápida o la opinión más fuerte de la reunión."
+  },
+  "doubt": {
+   "en": "People fear that the numbers will judge them. So the tools measure teams and not people, and a made-up number keeps its mark.",
+   "es": "Da miedo que los números juzguen a las personas. Por eso se mide al equipo y no a cada persona, y un número inventado queda marcado."
+  }
+ },
  "why": {
-  "en": "Teams adopt AI tools, and leaders cannot tell if the work got better. These 20 small tools help a team to measure honestly, choose a target and improve with experiments.",
-  "es": "Los equipos adoptan herramientas de IA, y quienes lideran no saben si el trabajo mejoró. Estas 20 herramientas chicas ayudan a medir con honestidad, elegir un objetivo y mejorar con experimentos."
+  "en": "These 20 small tools help a team to measure honestly, choose a target and improve with experiments.",
+  "es": "Estas 20 herramientas chicas ayudan a un equipo a medir con honestidad, elegir un objetivo y mejorar con experimentos."
  },
  "choice": {
   "en": "A made-up number can end in a real budget. So a sample keeps its mark until a person types over it, and a result counts as better only when two tests agree.",

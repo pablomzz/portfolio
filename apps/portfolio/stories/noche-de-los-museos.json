@@ -3,9 +3,23 @@
   "en": "Walks between 97 museums on one night in Córdoba.",
   "es": "Caminatas entre 97 museos en una noche de Córdoba."
  },
+ "need": {
+  "job": {
+   "en": "When I have one night and 97 places, I want a walk that suits me, so I can see museums and not a list.",
+   "es": "Cuando tengo una noche y 97 lugares, quiero un recorrido que vaya conmigo, para ver museos y no una lista."
+  },
+  "instead": {
+   "en": "The full programme, a general map, or following the crowd.",
+   "es": "El programa completo, un mapa general, o seguir a la gente."
+  },
+  "doubt": {
+   "en": "A long walk can end at a closed door. So the map shows the times of each place, and warns about a late arrival.",
+   "es": "Una caminata larga puede terminar en una puerta cerrada. Por eso el mapa muestra los horarios de cada lugar y avisa si llegás tarde."
+  }
+ },
  "why": {
-  "en": "One night, 97 places in Córdoba, and nobody can see them all. I made a map for the crowd, with 24 ready walks for different kinds of visitors and the times of each door.",
-  "es": "Una noche, 97 lugares en Córdoba, y nadie puede verlos todos. Hice un mapa para el público, con 24 recorridos listos para distintos tipos de visitas y los horarios de cada puerta."
+  "en": "I made this map for the crowd in Córdoba. It has 24 ready walks for different kinds of visitors, and the times of each door.",
+  "es": "Hice este mapa para el público de Córdoba. Tiene 24 recorridos listos para distintos tipos de visitas, y los horarios de cada puerta."
  },
  "choice": {
   "en": "A visitor uses the map at night and on foot. So the places, the streets and the walks are inside the page, and the lists work also when the map does not.",

@@ -1,4 +1,18 @@
 {
+ "need": {
+  "job": {
+   "en": "When I have to explain how to build with AI agents, I want one small, real example, so I can show each stage.",
+   "es": "Cuando tengo que explicar cómo se construye con agentes de IA, quiero un ejemplo chico y real, para mostrar cada etapa."
+  },
+  "instead": {
+   "en": "Slides about the method, or a first try on a project that matters.",
+   "es": "Diapositivas sobre el método, o una primera prueba en un proyecto que importa."
+  },
+  "doubt": {
+   "en": "A first mistake can be expensive. So the example is a small game for meetings, and it keeps nothing after it closes.",
+   "es": "Un primer error puede salir caro. Por eso el ejemplo es un juego chico para reuniones, que no guarda nada después de cerrarlo."
+  }
+ },
  "why": {
   "en": "Meetings start cold, and this game warms them up in 15 minutes. It was also how I practised a new way to build software with AI, one stage at a time.",
   "es": "Las reuniones arrancan frías, y este juego las entibia en 15 minutos. También fue la forma en que practiqué una manera nueva de construir software con IA, una etapa por vez."

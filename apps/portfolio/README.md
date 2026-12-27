@@ -31,11 +31,12 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 ## How each project was built
 
-Each slide has a link, "How it was built". It opens a page to read before the project: what it shows about Pablo, why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and what comes next. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
+Each slide has a link, "How it was built". It opens a page to read before the project: what it shows about Pablo, the need it is for, why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and what comes next. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
 
-- `stories/<id>.json` has `why`, `choice`, `shows`, `with`, six `stages` and `open`, in English and in Spanish.
+- `stories/<id>.json` has `need`, `why`, `choice`, `shows`, `with`, six `stages` and `open`, in English and in Spanish.
 - The readers are recruiters and hiring managers for AI champion, enablement and transformation roles. Be candid and positive: say what a mistake taught, and what comes next.
 - Say only what a record shows. A claim that rests on the word of the owner alone waits for the owner to confirm it.
+- `need` has three texts, from the side of the person who has the need: `job` ("When..., I want..., so..."), `instead` (what they may use) and `doubt` (what could hold them back, and what the design does about it). No interview stands behind them, so no text says that people were asked. `why` does not repeat them.
 - No text has a date. The build stops on one. `say` replaces the line of the slide when that line has one.
 - Each stage has `see`: a file of this repository, or `commit/<id>`. The page links it as the proof.
 - Write `{cases}` for the number of cases of the project, and `{caught}` for the planted mistakes that they catch. The build counts both.

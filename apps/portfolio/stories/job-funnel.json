@@ -1,7 +1,21 @@
 {
+ "need": {
+  "job": {
+   "en": "When I look for work from Argentina and find hundreds of roles, I want to see the few that fit me and start there.",
+   "es": "Cuando busco trabajo desde Argentina y aparecen cientos de avisos, quiero ver los pocos que van conmigo y empezar por ahí."
+  },
+  "instead": {
+   "en": "A spreadsheet, many open tabs, and alerts from several job sites.",
+   "es": "Una planilla, muchas pestañas abiertas y alertas de varios sitios de empleo."
+  },
+  "doubt": {
+   "en": "Nobody wants to give a CV to one more site. So the scores are worked out in the browser, and the public code holds no real CV.",
+   "es": "Nadie quiere dejar su CV en un sitio más. Por eso los puntajes se calculan en el navegador, y el código público no tiene ningún CV real."
+  }
+ },
  "why": {
-  "en": "A senior job search means hundreds of roles, in very different job families. This board began as a personal tool, and then I opened it to others who work from Argentina.",
-  "es": "Una búsqueda de empleo con experiencia son cientos de puestos, en familias muy distintas. Este tablero empezó como una herramienta personal, y después lo abrí a quienes trabajan desde Argentina."
+  "en": "This board began as a personal tool for a senior job search, across very different job families. Then I opened it to others who work from Argentina.",
+  "es": "Este tablero empezó como una herramienta personal, para una búsqueda con experiencia y en familias de puestos muy distintas. Después lo abrí a quienes trabajan desde Argentina."
  },
  "choice": {
   "en": "A CV and a list of applications are private. So the public code holds none, each browser works out its own scores, and a check stops job data, email addresses and phone numbers.",
