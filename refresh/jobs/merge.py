@@ -1,10 +1,11 @@
-"""python3 refresh/jobs/merge.py <prior folder> <harvest.json> <out folder> [--also <folder>] [--profile <file>]
+"""python3 refresh/jobs/merge.py <prior folder> <harvest.json> <out folder> [--also <folder>] [--profile <file>] [--today <day>]
 Joins one harvest with the job files that the page has now, and writes jobs-core.json, jobs-detail.json and companies.json.
 
 - A role that is on the page keeps its id, because stars, notes and stages are saved by id. Two roles of the page never merge.
 - A role leaves when it is older than 120 days, or when its company's board was read and no longer lists it.
 - --also adds the roles that only another copy of the page has, such as one added by hand.
 - With --profile, each new role also gets a fit score for that one person. Without it, scores stay as they are and new roles have none.
+- Ages count from the day of the harvest, and the board shows that day. --today gives another one.
 - It stops, and writes nothing, when more than a third of the roles would leave: then something is wrong with a source.
 This script reads and writes local files only."""
 import collections, datetime, difflib, hashlib, json, os, re, sys
@@ -181,10 +182,10 @@ def main(argv):
     opts = {name: argv[argv.index(name) + 1] for name in ('--also', '--profile', '--today') if name in argv}
     args = [a for a in argv if not a.startswith('--') and a not in opts.values()]
     if len(args) != 3: sys.exit(__doc__)
-    today = datetime.date.fromisoformat(opts.get('--today') or datetime.date.today().isoformat())
     profile = json.load(open(opts['--profile'], encoding='utf-8')) if '--profile' in opts else None
     prior, core, companies = read(args[0])
     harvest = json.load(open(args[1], encoding='utf-8'))
+    today = datetime.date.fromisoformat(opts.get('--today') or harvest.get('day') or datetime.date.today().isoformat())
     if harvest.get('few'): print('This harvest is a short dry run. Do not publish the result.')
     if '--also' in opts:
         have = {j['id'] for j in prior}
