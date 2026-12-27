@@ -60,6 +60,8 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok " : "  FAIL ") + m); 
   { // v52: three reviewers; from v141 the old four-row list is read as saved (the v52 migration is gone)
     const sim = await makeSim("reinvention-kit.html", "preview-v52.html", { a: "Nora" });
     await sim.ensurePage("a", "Nora", "2026-10-05"); const P = (fn, arg) => sim.dbg("a", fn, arg), pg = sim.pages.a;
+    // 261226: the clock stays in week 2 of this plan. After its twelve weeks, Today no longer counts the reviewers.
+    await sim.setFakeNow("a", new Date(2026, 9, 14, 12).getTime()); await pg.waitForTimeout(1500);
     const txt = await P(() => document.querySelector("#sec-today").textContent);
     ok(/Reviewers named: 0 of 3/.test(txt), "v52 Today counts three reviewers");
     const old = r => ({ reviewers: [{ role: "Staff engineer", name: "" }, { role: "Engineering leader", name: "" }, { role: "Coach peer", name: r }, { role: "Builder peer", name: "" }] });

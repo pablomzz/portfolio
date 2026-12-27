@@ -13,6 +13,8 @@ const hooked="file://"+process.cwd()+"/reinvention-kit.v141ev.html";
 (async()=>{const b=await chromium.launch();
   const c=await b.newContext({viewport:{width:1200,height:900}});const p=await c.newPage();
   p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));
+  /* 261226: a check gets old after 183 days, and then the label says "Due a check". So the clock stays near the dates below. */
+  await p.clock.install({time:new Date("2026-10-16T12:00:00")});
   await p.addInitScript(()=>{if(sessionStorage.getItem("v141ev"))return;sessionStorage.setItem("v141ev","1");localStorage.setItem("rs2.goal","ai");localStorage.setItem("rs2.how","1");localStorage.setItem("rs2.tour","1");});
   await p.goto(hooked);await p.waitForTimeout(1200);
   const none=await p.evaluate(()=>{window.__p.setChecks({});return window.__p.span("FND-01");});
@@ -25,5 +27,5 @@ const hooked="file://"+process.cwd()+"/reinvention-kit.v141ev.html";
   check("the PECB course is in the Library as SAF-22", pec.has&&/PECB/.test(pec.t), pec);
   check("no page errors", p.errs.length===0, p.errs);
   await b.close();
-  console.log("\n"+ok+" ok, "+bad+" failed");
-})();
+  console.log("\n"+ok+" ok, "+bad+" failed");process.exit(bad?1:0);
+})().catch(e=>{console.error("SCRIPT ERROR",e);process.exit(2);});
