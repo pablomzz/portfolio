@@ -23,7 +23,7 @@ const plain = (selectors, more = "") => `:is(${selectors}){font-family:${STACK}!
 const SIZE = (adjust, titles) => `body{font-size-adjust:${adjust}}:is(${titles}){font-size-adjust:none}`;
 const OWN = {
   "augenloop-toolkit": plain(".lead,p.q,blockquote,p.muted em,h2 .note,h3 .note"),
-  "survival-kit": plain(".hline,.vsub,.resumen,.vcita blockquote p,.hfoot .frase blockquote") + ".hline{max-width:32ch;text-wrap:balance}",
+  "survival-kit": plain(".hline,.vsub,.resumen,.vcita blockquote p,.hfoot .frase blockquote") + ".hline{font-size:clamp(18px,2.2vw,26px)!important;max-width:30ch}",
   "job-funnel": `body.t-cv{--mono:${STACK}}body.t-cv pre.plain{font-family:ui-monospace,Menlo,Consolas,monospace}#impFile{max-width:100%!important}`,   // the field for a file is 306 pixels wide in Inter, and a small phone has less
   "reinvention-kit": plain(".pick-eye,.pick-n,.pick-meta", ";font-weight:600!important;letter-spacing:.04em!important"),
   "roleplay-academy": ".msg.gm,textarea#act{font-size:16px}",
