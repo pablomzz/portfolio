@@ -34,7 +34,7 @@ function renderHow(){
   h+=$t('<div class="block"><h3>The rhythm</h3><div class="rhythm">')
    +$t('<div><h4>Each working day · one hour, one card</h4><p>Open Today. It names today’s card and its core target. Do five minutes of Recall, then the core. Log the time you really spent. The bars are only useful if the hours are true.</p></div>')
    +$t('<div><h4>Weekly · the last ten minutes of each hour</h4><p>Write one line for the week in Path, on that card’s own day. Read your experiments in Experiments. Ask the advisory board to plan next week, and say what you will drop to make time for it.</p></div>')
-   +$t('<div><h4>Checkpoints · weeks 4, 8 and 12 of each part</h4><p>Update your levels in Skills and save a snapshot. Copy the evidence pack and read it as a stranger would, and read the trend in Reports. Decide what changes, and write it in the kata log. Then record a five-minute demo of something running.</p></div>')
+   +$t('<div><h4>Checkpoints · weeks 4, 8 and 12 of each part</h4><p>Each one takes 40 minutes, and its steps say their own minutes. Update your levels in Skills and save a snapshot. When there is more time, copy the evidence pack and read it as a stranger would, and read the trend in Reports. Write what changes in the kata log.</p></div>')
    +'</div></div>';
 
   h+=$t('<div class="block"><h3>Tab by tab</h3><p>What each tab is for, and when to open it.</p><div class="gtabs">')

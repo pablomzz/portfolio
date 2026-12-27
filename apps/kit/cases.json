@@ -751,6 +751,24 @@
    ],
    "source": "The intent docs/intent/261226-ideas-board-links.md. The owner saves the number on the card, so the pull request exists.",
    "from": "The number was a link to a place that only the owner can open. Found by a search of the public code, 26 December 2026."
+  },
+  {
+   "name": "the steps of each checkpoint add up to its 40 minutes",
+   "run": "(()=>{const all=WEEKS.filter((w)=>w.checkpoint),sum=(t)=>[...t.matchAll(/(?:First|Next|Last) (\\d+) minutes: /g)].reduce((a,m)=>a+Number(m[1]),0),bad=[];for(const w of all)for(const t of [w.checkpoint,w.checkpointSolo||w.checkpoint]){const says=Number((t.match(/^Checkpoint \\d, (\\d+) minutes\\./)||[])[1]);if(says!==40||sum(t)!==says)bad.push([w.n,says,sum(t)]);}return [all.length,bad]})()",
+   "want": [
+    9,
+    []
+   ],
+   "source": "Requirement 8 of docs/spec/261025-one-hour-weekday.md: a checkpoint takes 40 minutes. Weeks 4, 8 and 12 of three parts make nine checkpoints.",
+   "from": "The label went from 90 to 40 minutes, and the tasks stayed. Found by the second run of the coach panel, 25 October 2026."
+  },
+  {
+   "name": "each checkpoint has the same minutes in Spanish as in English",
+   "file": "../languages/texts/reinvention-kit.es.json",
+   "never": "\"Control 1, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 10 minutos: )|\"Control 2, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 7 minutos: )|\"Control 3, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 8 minutos: )|\"Control 4, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 22 minutos: [^\"]*Siguientes 3 minutos: [^\"]*Últimos 8 minutos: )|\"Control 5, 40 minutos\\. (?!Primeros 18 minutos: [^\"]*Siguientes 10 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 7 minutos: )|\"Control 6, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 8 minutos: )|\"Control 7, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 16 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 10 minutos: )|\"Control 8, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 6 minutos: [^\"]*Últimos 7 minutos: )|\"Control 9, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 17 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 8 minutos: )",
+   "source": "The minutes of each step in docs/project/checkpoint-minutes.md. Each row adds up to 40.",
+   "from": "The two languages of a text change in two files.",
+   "find": "^(?=[^]*\"Control 1, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 10 minutos: )(?=[^]*\"Control 2, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 3, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 4, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 22 minutos: [^\"]*Siguientes 3 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 5, 40 minutos\\. Primeros 18 minutos: [^\"]*Siguientes 10 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 6, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 7, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 16 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 10 minutos: )(?=[^]*\"Control 8, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 6 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 9, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 17 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 8 minutos: )"
   }
  ],
  "known": []

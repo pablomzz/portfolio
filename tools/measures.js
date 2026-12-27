@@ -6,7 +6,7 @@
 // docs/project/measures.md names each stage's indicators and where they come from.
 const fs = require("fs");
 const path = require("path");
-const { root, git, tryGit, lines, readText: read } = require("./lib");
+const { root, tryGit, lines, readText: read } = require("./lib");
 const { intentStatus, linkedIntents } = require("./check-intent");
 const { linkedSpecs } = require("./check-spec");
 
@@ -64,12 +64,21 @@ function docFiles(dir) {
 
 const inRange = (c) => c && (!since || day(c.date) >= since);
 
-// First-parent "Merge pull request #N" commits, oldest first: { sha, date, pr }.
+// The merged pull requests, oldest first: { sha, date, pr, commits }. GitHub leaves a "Merge pull request #N" commit,
+// or, after a squash, one ordinary commit that ends in "(#N)". `commits` is what each one brought in, oldest first.
 function prMerges() {
-  return lines(tryGit(["log", "--first-parent", "--merges", "--reverse", "--format=%H%x09%cI%x09%s", ...sinceArg]))
-    .map((l) => l.split("\t")).filter(([, , s]) => /^Merge pull request #\d+/.test(s))
-    .map(([sha, date, s]) => ({ sha, date, pr: Number(s.match(/#(\d+)/)[1]) }));
+  return lines(tryGit(["log", "--first-parent", "--reverse", "--format=%H%x09%cI%x09%P%x09%s", ...sinceArg])).flatMap((l) => {
+    const [sha, date, parents, subject] = l.split("\t"), two = parents.includes(" ");
+    const pr = subject.match(two ? /^Merge pull request #(\d+)/ : /\(#(\d+)\)$/);
+    if (!pr) return [];
+    return [{ sha, date, pr: Number(pr[1]), squash: !two, commits: two ? lines(tryGit(["rev-list", "--reverse", `${sha}^1..${sha}^2`])) : [sha] }];
+  });
 }
+
+// The first commit of this repository brought in files whose own history is older. Their times and merges are not known.
+const START = shallow ? [] : lines(tryGit(["rev-list", "--max-parents=0", "HEAD"]));
+const OLDER = "older than this history";
+const older = (first) => Boolean(first) && START.includes(first.sha);
 
 // planRows gives, for each intent a plan links, the earliest first commit of such a plan.
 function planMeasure(rows) {
@@ -101,18 +110,19 @@ function planRows(merges) {
   return docFiles("docs/plan").map((file) => {
     const text = read(file);
     const first = firstCommit(file);
-    const row = { file, first, intents: linkedIntents(text), specs: linkedSpecs(text) };
+    const row = { file, first, intents: linkedIntents(text), specs: linkedSpecs(text), older: older(first) };
     if (!first || shallow) return row;
+    row.rework = Number(tryGit(["rev-list", "--count", `${first.sha}..HEAD`, "--", file]) || 0);
+    if (row.older) return row;
     // Hours from the first intent the ## Intent section names (anywhere in the section).
     const intentFirst = row.intents.length ? firstCommit(row.intents[0]) : null;
-    if (intentFirst) row.intentHours = hours(intentFirst.date, first.date);
-    row.rework = Number(tryGit(["rev-list", "--count", `${first.sha}..HEAD`, "--", file]) || 0);
+    if (intentFirst && !older(intentFirst)) row.intentHours = hours(intentFirst.date, first.date);
     const others = listedPaths(text).filter((p) => !p.startsWith("docs/plan/"));
     const follow = others.length ? lines(tryGit(["log", "--reverse", "--format=%cI", `${first.sha}..HEAD`, "--", ...others]))[0] : "";
     row.followMinutes = follow ? minutes(first.date, follow) : null;
-    const isAnc = (a, b) => { try { git(["merge-base", "--is-ancestor", a, b]); return true; } catch { return false; } };
-    const merge = merges.find((m) => isAnc(first.sha, m.sha) && !isAnc(first.sha, `${m.sha}^1`));
-    if (merge) row.merge = { pr: merge.pr, minutes: minutes(first.date, merge.date) };
+    // After a squash, the plan and the merge are one commit, so the time between them is lost.
+    const merge = merges.find((m) => m.commits.includes(first.sha));
+    if (merge) row.merge = { pr: merge.pr, minutes: merge.squash ? null : minutes(first.date, merge.date) };
     return row;
   }).filter((r) => !since || inRange(r.first));
 }
@@ -124,11 +134,11 @@ function specRows(rows) {
   for (const r of rows) for (const s of r.specs || []) if (r.first && (!firstPlan[s] || new Date(r.first.date) < new Date(firstPlan[s]))) firstPlan[s] = r.first.date;
   return docFiles("docs/spec").map((file) => {
     const first = firstCommit(file);
-    const row = { file, first };
-    if (!first || shallow) return row;
+    const row = { file, first, older: older(first) };
+    if (!first || shallow || row.older) return row;
     const intent = linkedIntents(read(file))[0];
     const intentFirst = intent ? firstCommit(intent) : null;
-    if (intentFirst) row.intentHours = hours(intentFirst.date, first.date);
+    if (intentFirst && !older(intentFirst)) row.intentHours = hours(intentFirst.date, first.date);
     if (firstPlan[file]) row.afterPlan = lines(tryGit(["log", "--format=%cI", "--", file])).filter((d) => new Date(d) > new Date(firstPlan[file])).length;
     return row;
   }).filter((r) => !since || inRange(r.first));
@@ -141,11 +151,11 @@ function designMeasure(rows) {
   const specLinked = specs.filter((r) => r.intentHours !== undefined);
   return {
     stage: "Design", spec: "S-02.5",
-    values: { "plan files": rows.length, "plans that link an intent": linked.length, "median hours, intent to plan": median(linked.map((r) => r.intentHours)) ?? "none",
+    values: { "plan files": rows.length, "plans that link an intent": rows.filter((r) => r.intents.length).length, "median hours, intent to plan": median(linked.map((r) => r.intentHours)) ?? "none",
       "spec files": specs.length, "median hours, intent to spec": median(specLinked.map((r) => r.intentHours)) ?? "none" },
-    rows: rows.map((r) => ({ file: r.file, "first commit": r.first ? day(r.first.date) : "not committed", "hours from intent": r.intentHours ?? "no intent", "plan rework commits": r.rework ?? "" })),
-    specRows: specs.map((r) => ({ file: r.file, "first commit": r.first ? day(r.first.date) : "not committed", "hours from intent": r.intentHours ?? "no intent",
-      "spec commits after the first plan commit": r.afterPlan ?? "no plan links it yet" })),
+    rows: rows.map((r) => ({ file: r.file, "first commit": r.first ? day(r.first.date) : "not committed", "hours from intent": r.intentHours ?? (r.older || r.intents.length ? OLDER : "no intent"), "plan rework commits": r.rework ?? "" })),
+    specRows: specs.map((r) => ({ file: r.file, "first commit": r.first ? day(r.first.date) : "not committed", "hours from intent": r.intentHours ?? OLDER,
+      "spec commits after the first plan commit": r.afterPlan ?? (r.older ? OLDER : "no plan links it yet") })),
     notMeasured: [],
   };
 }
@@ -158,9 +168,9 @@ function buildMeasure(rows) {
   const out = { stage: "Build", spec: "S-03.10, S-03.3", values, notMeasured: ["share merged from the first pass: review rounds live on GitHub, not in git"] };
   if (shallow) { out.notMeasured.push(SHALLOW); return out; }
   values["median minutes, plan to first listed file"] = median(rows.filter((r) => r.followMinutes != null).map((r) => r.followMinutes)) ?? "none";
-  values["median minutes, plan to merged PR"] = median(rows.filter((r) => r.merge).map((r) => r.merge.minutes)) ?? "none";
-  out.rows = rows.map((r) => ({ file: r.file, "minutes to first listed file": r.followMinutes ?? "no follow-up commit",
-    "merged PR": r.merge ? `#${r.merge.pr}` : "not merged by a PR", "minutes to merge": r.merge ? r.merge.minutes : "" }));
+  values["median minutes, plan to merged PR"] = median(rows.filter((r) => r.merge && r.merge.minutes != null).map((r) => r.merge.minutes)) ?? "none";
+  out.rows = rows.map((r) => ({ file: r.file, "minutes to first listed file": r.followMinutes ?? (r.older ? "" : "no follow-up commit"),
+    "merged PR": r.merge ? `#${r.merge.pr}` : r.older ? OLDER : "not merged by a PR", "minutes to merge": r.merge ? r.merge.minutes ?? "lost in the squash" : "" }));
   return out;
 }
 
@@ -170,7 +180,7 @@ function testMeasure(merges) {
   if (shallow) { out.notMeasured.push(SHALLOW); return out; }
   const files = (sha) => lines(tryGit(["show", "--format=", "--name-only", sha]));
   const prOf = new Map();
-  for (const m of merges) lines(tryGit(["rev-list", "--reverse", `${m.sha}^1..${m.sha}^2`])).forEach((c, i, all) => prOf.set(c, all.slice(0, i + 1)));
+  for (const m of merges) m.commits.forEach((c, i, all) => prOf.set(c, all.slice(0, i + 1)));
   const fixes = lines(tryGit(["log", "--no-merges", "--format=%H%x09%s", ...sinceArg])).map((l) => l.split("\t"))
     .filter(([, s]) => /^fix(\([^)]*\))?!?:/.test(s)).filter(([sha]) => files(sha).some((f) => /^(apps\/kit\/)?src\//.test(f)));
   const first = fixes.filter(([sha]) => (prOf.get(sha) || [sha]).some((c) => files(c).some((f) => f.startsWith("tests/"))));
