@@ -1,7 +1,21 @@
 {
+ "need": {
+  "job": {
+   "en": "When the bill arrives and we ordered different things, I want each person to pay for their part, so the night ends well.",
+   "es": "Cuando llega la cuenta y no pedimos todos lo mismo, quiero que cada persona pague su parte, para que la noche termine bien."
+  },
+  "instead": {
+   "en": "Equal parts, one person with a calculator, or a long chat the next day.",
+   "es": "Partes iguales, una persona con la calculadora, o un chat eterno al día siguiente."
+  },
+  "doubt": {
+   "en": "Nobody wants to be the one who counts every peso. So the page does the sums and writes the summary for the group.",
+   "es": "Nadie quiere quedar como quien cuenta cada peso. Por eso la página hace las cuentas y arma el resumen para el grupo."
+  }
+ },
  "why": {
-  "en": "Friends go out, and not everyone orders the same. I made this page for that moment: each person pays for what they had, with one transfer to an alias, as people do in Argentina.",
-  "es": "Un grupo sale, y no todo el mundo pide lo mismo. Hice esta página para ese momento: cada persona paga lo que consumió, con una transferencia a un alias, como se hace en Argentina."
+  "en": "I made this page for a night out with friends. It ends with one transfer to an alias, as people do in Argentina.",
+  "es": "Hice esta página para una salida con amistades. Termina con una transferencia a un alias, como se hace en Argentina."
  },
  "choice": {
   "en": "A wrong sum makes one person pay for another. So the page counts in whole cents, the parts always add up, and a price that is not clear is refused and never guessed.",

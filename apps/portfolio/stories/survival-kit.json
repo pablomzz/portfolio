@@ -1,4 +1,18 @@
 {
+ "need": {
+  "job": {
+   "en": "When I think about the next fire or power cut, I want to know what to prepare first, so my neighbours and I are ready.",
+   "es": "Cuando pienso en el próximo incendio o corte de luz, quiero saber qué preparar primero, para enfrentarlo con el barrio."
+  },
+  "instead": {
+   "en": "Forwarded messages, a search in the middle of the problem, or nothing at all.",
+   "es": "Mensajes reenviados, una búsqueda en medio del problema, o nada."
+  },
+  "doubt": {
+   "en": "To prepare feels like too much, so people leave it for later. So the plan goes step by step over 12 months.",
+   "es": "Prepararse parece demasiado, y queda para después. Por eso el plan va paso a paso, a lo largo de 12 meses."
+  }
+ },
  "why": {
   "en": "Nobody gets through a crisis alone. I made this free guide so that families and neighbours in Córdoba can prepare together for heat, fires, power cuts and hard times.",
   "es": "Nadie se salva en soledad. Hice esta guía gratuita para que familias y vecindades de Córdoba se preparen en comunidad para el calor, los incendios, los cortes de luz y los tiempos difíciles."

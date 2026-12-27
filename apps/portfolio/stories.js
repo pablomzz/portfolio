@@ -1,5 +1,5 @@
 // How each project was built: apps/portfolio/stories/<id>.json, for the view that opens from its slide.
-// A story has "why", "choice", "shows" (what it says about the person behind it), "with" (what it is made of), six "stages" and "open" (what comes next, with its limits), each in English and Spanish.
+// A story has "need" (when a person needs it, what they may use instead, what could hold them back), "why", "choice", "shows" (what it says about the person behind it), "with" (what it is made of), six "stages" and "open" (what comes next, with its limits), each in English and Spanish.
 // "say" is optional: the line under the name, when the one of the slide has a date. No story has a date.
 // Each stage has "see": a file of this repository, or commit/<id>. {cases} and {caught} are counted at the build, so no text keeps an old number.
 const fs = require("fs");
@@ -24,7 +24,8 @@ const read = (id) => {
   const file = path.join(__dirname, "stories", `${id}.json`);
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
 };
-const texts = (s) => [["why", s.why], ["choice", s.choice], ["shows", s.shows], ...(s.with || []).map((t, i) => [`with ${i + 1}`, t]), ...(s.stages || []).map((t, i) => [`stage ${i + 1}`, t]), ["open", s.open]];
+const NEED = ["job", "instead", "doubt"];
+const texts = (s) => [...NEED.map((k) => [`need: ${k}`, s.need?.[k]]), ["why", s.why], ["choice", s.choice], ["shows", s.shows], ...(s.with || []).map((t, i) => [`with ${i + 1}`, t]), ...(s.stages || []).map((t, i) => [`stage ${i + 1}`, t]), ["open", s.open]];
 const line = (p, s) => s.say || { en: p.line, es: p.es.line };
 const DATE = /\b(19|20)\d\d\b|\b(January|February|March|April|June|July|August|September|October|November|December|enero|febrero|marzo|abril|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b/i;
 const sentences = (t) => t.split(/(?<=[.?!:])\s+/);
@@ -79,6 +80,11 @@ function view(p, next) {
    <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a></p>
   </header>
   <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>${both("p", s.shows)}</section>
+  <section class="need"><h2 data-es="Para qué necesidad es">The need it is for</h2>
+   <p class="hands" data-es="Es la necesidad para la que diseño, contada desde el lado de quien la tiene.">This is the need that I design for, told from the side of the person who has it.</p>
+   ${both("p", s.need.job, ' class="job"')}
+   <div><div>${both("h3", { en: "What people may use instead", es: "Qué se puede usar en su lugar" })}${both("p", s.need.instead)}</div>
+   <div>${both("h3", { en: "What could hold them back", es: "Qué puede frenar" })}${both("p", s.need.doubt)}</div></div></section>
   <div class="why">
    <section><h2 data-es="Para qué existe">Why it exists</h2>${both("p", s.why)}</section>
    <section><h2 data-es="La decisión de fondo">The choice behind it</h2>${both("p", s.choice)}</section>

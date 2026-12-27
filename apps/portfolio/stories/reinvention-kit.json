@@ -1,7 +1,21 @@
 {
+ "need": {
+  "job": {
+   "en": "When my work as an agile coach is changing, I want a path that fits my week, so I can show proof of new skills.",
+   "es": "Cuando veo que mi trabajo de agile coach está cambiando, quiero un camino que entre en mi semana, para poder mostrar habilidades nuevas."
+  },
+  "instead": {
+   "en": "Saved courses and videos, in no order, with nothing to show at the end.",
+   "es": "Cursos y videos guardados, sin orden y sin nada para mostrar al final."
+  },
+  "doubt": {
+   "en": "There is little time, and AI can look too technical. So the plan takes one hour a week, and one of its five directions is not technical.",
+   "es": "Hay poco tiempo, y la IA puede parecer demasiado técnica. Por eso el plan pide una hora por semana, y una de sus cinco direcciones no es técnica."
+  }
+ },
  "why": {
-  "en": "Changing career takes structure, not only motivation. I built this kit for agile coaches who move into AI work: 36 weeks, one hour a week, with proof of each skill.",
-  "es": "Cambiar de carrera pide estructura, no solo ganas. Hice este kit para agile coaches que pasan a trabajar con IA: 36 semanas, una hora por semana, con una prueba de cada habilidad."
+  "en": "Changing career takes structure, not only motivation. I built this kit for agile coaches who move into AI work: 36 weeks, with proof of each skill.",
+  "es": "Cambiar de carrera pide estructura, no solo ganas. Hice este kit para agile coaches que pasan a trabajar con IA: 36 semanas, con una prueba de cada habilidad."
  },
  "choice": {
   "en": "The kit and the job search once shared one page, and neither was clear about its purpose. I made them two projects again. The kit teaches and plans, and the Job Funnel holds the search.",

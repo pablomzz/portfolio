@@ -1,4 +1,18 @@
 {
+ "need": {
+  "job": {
+   "en": "When I practise singing alone, I want to know if I am on the note, so I can improve and enjoy it more.",
+   "es": "Cuando practico canto por mi cuenta, quiero saber si estoy en la nota, para mejorar y disfrutarlo más."
+  },
+  "instead": {
+   "en": "A piano app, the ear of a friend, or waiting for the next rehearsal.",
+   "es": "Una app de piano, el oído de alguien de confianza, o esperar al próximo ensayo."
+  },
+  "doubt": {
+   "en": "Many people feel shy about their own voice. So Claude gets the measured numbers, and never the recording.",
+   "es": "A mucha gente le da vergüenza su propia voz. Por eso Claude recibe las mediciones, y nunca la grabación."
+  }
+ },
  "why": {
   "en": "I wanted a way to learn to sing for fun, with Claude as a partner. A singer adds a recording, the page draws how close each note is, and a coach gives feedback on it.",
   "es": "Quería una forma de aprender a cantar por gusto, con Claude de compañía. Quien canta suma una grabación, la página dibuja qué tan cerca está cada nota, y un coach le da una devolución."

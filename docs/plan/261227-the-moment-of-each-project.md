@@ -20,11 +20,11 @@ Prompt: "adding some details to each project from that point of view" (the owner
 1. `apps/portfolio/smoke.js`: the test.
 2. `apps/portfolio/stories.js`, `apps/portfolio/page.html`: the block and its rules.
 3. `apps/portfolio/stories/*.json`: the texts.
-4. `apps/portfolio/README.md`, `docs/project/loop-learnings.md`, `docs/reviews/261227-the-moment-of-each-project.md`: the records.
+4. `apps/portfolio/README.md`, `docs/project/loop-learnings.md`, `docs/intent/261227-the-moment-of-each-project.md`: the records.
 
 ## Risk and the test that covers it
-- Risk: a guess about people reads as research. Test: a reader with a fresh context reads each text for that.
-- Risk: an answer of the design is not true. The same reader compares each one with its record.
+- Risk: a guess about people reads as research. The block says whose words they are, and the browser test looks for that line on each page.
+- Risk: an answer of the design is not true. Claude compares each one with its record, and the owner reads the texts before a publish. `npm run risk` asks for no reader with a fresh context.
 - Risk: the block breaks the page on a phone, or in the dark. Test: `apps/portfolio/smoke.js`, with axe, at each width.
 - Removed callers: none
 

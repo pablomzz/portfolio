@@ -1,4 +1,18 @@
 {
+ "need": {
+  "job": {
+   "en": "When I have an hour with someone who matters to me, I want to go past small talk, so we can know each other better.",
+   "es": "Cuando tengo una hora con alguien que me importa, quiero ir más allá de la charla de siempre, para que nos conozcamos mejor."
+  },
+  "instead": {
+   "en": "The usual conversation, or two people who look at two screens.",
+   "es": "La conversación de siempre, o dos personas mirando dos pantallas."
+  },
+  "doubt": {
+   "en": "A deep question can feel like too much. So they go from light to intimate, and the page says that a question can wait.",
+   "es": "Una pregunta profunda puede ser demasiado. Por eso van de lo liviano a lo íntimo, y la página dice que una pregunta puede esperar."
+  }
+ },
  "why": {
   "en": "After reading the book Mosaicos, I saw how lonely many people feel today, and wanted to help them connect. Here two people get to know each other in about an hour, one question at a time.",
   "es": "Después de leer el libro Mosaicos, vi cuánta soledad siente hoy mucha gente, y quise ayudar a que las personas se conecten. Acá dos personas se conocen en más o menos una hora, una pregunta por vez."

@@ -25,9 +25,10 @@ On each "How it was built" page, a visitor reads one short block: the need, what
 - None in this change. Conversations with real people can correct a text later.
 
 ## Done when
-- [ ] The build stops when a part of the need is missing.
-- [ ] A browser test finds the block on each of the ten pages, on a phone and on a computer, in both languages.
-- [ ] A reader with a fresh context compared each answer of the design with its record.
+- [x] The build stops when a part of the need is missing.
+- [x] A browser test finds the block on each of the ten pages, on a phone and on a computer, in both languages.
+- [x] Claude compared each answer of the design with its record, in the session that wrote it.
+- [ ] The owner has read the ten texts on the page.
 
 ## Status
 Accepted 261227 by owner

@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261227: the need that each project is for
+
+- **Learned:** each story said why its maker made it, and none said when another person would need it, or what that person uses instead. The view of Jobs to be Done showed the gap. A full canvas would have been too much, so three short texts went in and the repeated ones went out.
+- **Learned:** a guess about people is useful when it says that it is a guess. The block says whose words they are, and the README says that no interview stands behind them.
+- **Rule or check changed:** the build stops when a story has no need, and `npm run test:portfolio` looks for it on each page. The plan is `docs/plan/261227-the-moment-of-each-project.md`.
+- **Open:** no person with one of these needs has read the texts. A conversation can correct them.
+
 ## 261226: a failed suite says so, and a plan of October is over
 
 - **Learned:** two suites saved a plan that starts on 5 October and used the real clock. Its twelve weeks end on 27 December, so both would have turned red on a Monday with no change by anyone. One of them is in a check that every pull request needs. A third one would have followed in March, and nobody would have known, because it could not end red. `npm run later` moves the clock of the checks without a browser only.
