@@ -1275,7 +1275,7 @@ function profileDialog(){const d=$('#profd'),p=PROF&&PROF.kind==='own'?PROF:null
 function pfCity(m){const i=$('#pfcity');$('#pfcerr').textContent=m;if(m){i.setAttribute('aria-invalid','true');i.focus()}else i.removeAttribute('aria-invalid')}
 /* A person who only looks around is not asked again in this tab. The Profile button opens the same four questions. */
 let looked=false;try{looked=sessionStorage.getItem('jf-looked')==='1'}catch(e){}
-function welcome(){if(!PROF&&!looked&&!$('#profd').open)profileDialog()}
+function welcome(){if(!PROF&&!looked&&!window.JFMOVE.asking&&!$('#profd').open)profileDialog()}
 function profLabel(){$('#profB').textContent=isOwn()&&PROF.name?PROF.name:PROF?'Profile':'Set up my search';$('#profB').classList.toggle('call',!PROF);const wc=document.querySelector('#whereG [data-where="Córdoba"]'),wa=document.querySelector('#whereG [data-where="Argentina"]');if(wc&&isOwn()&&PROF.city){const c=PROF.city.trim();wc.textContent=c.length>18?c.slice(0,17)+'…':c;wc.title='Roles in or near '+c;if(wa)wa.title='Argentina, including '+c}}
 $('#profd').addEventListener('input',e=>{if(e.target.id==='pfcity'){pfCity('');if(!(PROF&&PROF.city))$('#pfba').checked=isBA(e.target.value)}pfCount()});
 async function applyProf(p){const kept=setProf(p);

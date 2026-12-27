@@ -10,6 +10,7 @@
 //   - each slide leads to how its project was built, and from there to the project and back;
 //   - the part of the job board that only the owner sees is there for the owner, and leaves no trace for anyone else;
 //   - a board from another copy of the Job Funnel moves in with its file, and Claude's answers arrive in the Roleplay Academy.
+//   - an old address leads here, with what a person saved there (moved/smoke.js).
 // claude.ai is made up here, and it refuses an object that another page made, as the real one can.
 // It blocks requests to other sites, so it needs no network. CHROMIUM=<path> uses that browser.
 /* global axe, state, SCENARIOS */
@@ -24,6 +25,7 @@ const stories = require("./stories.js");
 const { about, problems: aboutProblems, LINKEDIN } = require("./about.js");
 const { mistakes, problems: mistakeProblems } = require("./mistakes.js");
 const { entry: studio } = require("./studio/build.js");
+const moved = require("./moved/smoke.js");
 
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
@@ -779,6 +781,7 @@ async function main(shots) {
     await Promise.all([whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 390, height: 760, colorScheme: "dark", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whoIsBehind(browser, url, { width: 1366, height: 768, colorScheme: "light", locale: "es-AR" }, shots), whoIsBehind(browser, url, { width: 320, height: 1200, colorScheme: "light", locale: "es-AR" }, shots)]);
     await Promise.all([whatItSays(browser, url, { width: 390, height: 760, colorScheme: "light", locale: "es-AR" }, shots), whatItSays(browser, url, { width: 1366, height: 768, colorScheme: "dark", locale: "en-US" }, shots), whatItSays(browser, url, { width: 320, height: 700, colorScheme: "dark", locale: "en-US" }, shots)]);
     await Promise.all([howBuilt(browser, url, projects, { width: 320, colorScheme: "light", locale: "en-US" }, shots), howBuilt(browser, url, projects, { width: 1280, colorScheme: "dark", locale: "es-AR" }, shots)]);
+    await moved({ browser, url, projects, dir, check, openPage, frameOf, claudeAi, AXE, shots });
   } finally {
     await browser.close();
     server.close();

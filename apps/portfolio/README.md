@@ -26,7 +26,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Below 900 pixels the row is as high as the slide that shows (`fit` in `page.html`). With one height for all, the longest slide enlarged and cut each picture. Only the slide that shows and its neighbours load theirs.
 - **What went wrong:** `#mistakes` says what the AI got wrong here. The texts are in `mistakes.json`, and `mistakes.js` makes the view. Each one links to its record, and says no more than it. The build stops when a record is missing.
 - **Data and credits:** `#your-data` is the part of the page about Pablo that says what happens with the data of a visitor (`data` in `about.json`). Read it again when a project gets a new entry in `needs`. The foot leads to it, to the mistakes and to `THIRD-PARTY.md`.
-- **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. The bar goes back to its slide.
+- **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. `#reinvention-kit--team-champion` opens a part of a project: the two hyphens stand for the second #, because claude.ai passes on only a plain name. The bar goes back to its slide.
 - **On paper:** a print has the ten projects one under the other, with what is behind Details.
 
 ## How each project was built
@@ -64,6 +64,17 @@ The projects look like the work of one studio. The look comes from the survival 
 
 It does not move for a person who asks for less motion. High contrast takes each ground away, so there the drawings get the colour of the text, and an outline shows the view that is open.
 
+## The older page of each project
+
+Each project had a page of its own before this one, at its own address (`url` in `projects.json`). The projects are used here, so `moved/` makes a page for each older address. It says that the project moved, and its button opens the same project here, and the same part of it.
+
+- **Work first:** `saved.js` lists the names that each project saves in the browser, and which of them are a person's work. When the older page finds work, it says what it is and gives a copy. A person pastes the copy in `#progress`, here. It can also be a file, where claude.ai lets the page save one.
+- **`#progress`:** `progress.js` has its texts, and `bring.js` does the work. It refuses any text that an older page did not make. When something is here already, it asks, keeps a copy of it, and has a button that brings it back.
+- **The Job Funnel** reads a file of its own data. `#progress` hands it the text when the board opens, and the board asks its own question.
+- **Nothing is deleted, and nobody is moved without a press.** The build stops when the page of a move can do either.
+- **A new name:** when a project saves something new, add the name to `saved.js`. The build stops when a project is not in the list.
+- **To publish:** `node apps/portfolio/moved/build.js <new folder>` writes one `index.html` for each project. It replaces the `index.html` of the older page, and each publish waits for the owner. To go back, publish the older `index.html` again. What a person saved stays in their browser all along.
+
 ## How it holds a project
 
 - `build.js` puts each project in `projects/<id>/` and adds `inside.js` as the first script of each of its pages. The source of a project never changes for the portfolio.
@@ -72,7 +83,8 @@ It does not move for a person who asks for less motion. High contrast takes each
 - On claude.ai each frame has a `window.claude` of its own, which gives nothing there and which nobody can define again. `inside.js` replaces its `use`. The made-up claude.ai in `smoke.js` does the same, so a change there shows in the test.
 - A project stays open in the background after a switch, so nothing is lost. It stops speaking and listening.
 - The kit's and the Job Funnel's row of links hides here. The bar does that work.
-- A link from one project to the own address of another one opens it here.
+- A link from one project to the own address of another one opens it here. Before a person copies such a link, it becomes the address here.
+- A project that shares its own address shares its place here. The build replaces its `url` in its pages.
 - A link to another site opens in a new tab, also when the project gives it no `target`.
 - Without claude.ai around the page, a project waits for it once, for three seconds. Then each part answers at once that it is not there.
 - The Job Funnel can show the scores of its first reader. The build turns that off, because the job files here have none. So the owner sets up a search like any other person.

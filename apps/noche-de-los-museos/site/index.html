@@ -618,7 +618,7 @@ $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   else if(b.dataset.act==="rshort"){state.rshort=!state.rshort;render()}
   else if(b.dataset.act==="copynums"){copyText(numbersText(),$("#numsmsg"),"Datos copiados, con la fuente incluida.")}
   else if(b.dataset.act==="introoff"||b.dataset.act==="introon"){state.intro=b.dataset.act==="introon";lsSet("ndlm2026-intro",state.intro);render()}
-  else if(b.dataset.act==="share"){const r=R.find(x=>x.id===state.route),u=PUBLIC_URL+"#r-"+r.id;copyText("Noche de los Museos a pie · "+r.n+" ("+km(r.dist)+", "+r.stops.length+" paradas): "+u,$("#sharemsg"),"Enlace copiado: abre directamente este recorrido.")}
+  else if(b.dataset.act==="share"){const r=R.find(x=>x.id===state.route),u=PUBLIC_URL+(PUBLIC_URL.includes("#")?"--r-":"#r-")+r.id;copyText("Noche de los Museos a pie · "+r.n+" ("+km(r.dist)+", "+r.stops.length+" paradas): "+u,$("#sharemsg"),"Enlace copiado: abre directamente este recorrido.")}
   else if(b.dataset.go){setTab(b.dataset.go);drawRoute(b.dataset.go==="mi-recorrido");focusView()}
   else if(b.dataset.mv){const [k,d]=b.dataset.mv.split(",").map(Number),o=[...state.plan],j=k+d;if(j>=0&&j<o.length){[o[k],o[j]]=[o[j],o[k]];setPlan(o);want=['[data-mv="'+j+","+d+'"]','[data-mv="'+j+","+-d+'"]'];say("Ahora va en el lugar "+(j+1)+": "+V[o[j]].name+".")}state.msg="";render()}
   else if(b.dataset.rm){const i=+b.dataset.rm,k=[...state.plan].indexOf(i);state.plan.delete(i);savePlan();state.msg="";render();offerUndo("Quitaste «"+V[i].name+"».",()=>{const o=[...state.plan].filter(x=>x!==i);o.splice(k,0,i);setPlan(o);want='[data-rm="'+i+'"]';say("Volvió a tu recorrido: "+V[i].name+".")})}

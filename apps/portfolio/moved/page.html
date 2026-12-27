@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="description" content="{{search}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+{{shapes}}{{light}}
+:root{color-scheme:light dark;--own:{{colour}};--st-own:{{colour}};--st-paper:var(--ground);--ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--line:light-dark(#dfe1e6,#3d3f43);--focus:light-dark(#0c66e4,#85b8ff);--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--ground);color:var(--ink);font:16px/1.55 var(--sans)}
+h1,h2,p,ol{margin:0}
+.st-ground{isolation:isolate;--st-high:70%}
+main{max-width:680px;margin:0 auto;padding:8px max(20px,4vw) 64px}
+.top{display:flex;justify-content:flex-end;margin-right:-12px}
+.tongue{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;display:flex;align-items:center;font-size:15px;cursor:pointer}.tongue:hover{text-decoration:underline}
+:focus-visible,.tongue:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
+.label{margin-top:clamp(12px,7vh,64px);font-weight:500;font-size:15px}
+h1{margin-top:6px;font:400 clamp(38px,9vw,64px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.say{margin-top:14px;max-width:40ch;font-size:clamp(17px,4.4vw,19px);line-height:1.5}
+.was{margin-top:10px;font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);cursor:pointer;text-decoration:none;background:var(--own);color:#fff}
+.act a:hover,.act button:hover{filter:brightness(.9)}
+.act .how{background:var(--ground);color:var(--ink);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
+.card{margin-top:26px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--ground)}
+h2{font:400 24px/1.2 var(--serif);letter-spacing:-.01em}
+.card p{margin-top:8px}.card ol{margin-top:14px;padding-left:22px}.card li+li{margin-top:16px}.card .act{margin-top:8px}
+.card textarea{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid var(--ink);border-radius:12px;background:var(--ground);color:var(--ink);font:16px/1.4 var(--sans)}
+.card :is(.fine,[role=status]){font-size:14px}[role=status]:empty{margin:0!important}
+.help{margin-top:22px;padding:14px 18px;border-radius:16px;background:var(--ground);border:1px solid var(--line)}
+.help h2{font:600 15px/1.4 var(--sans);letter-spacing:0}.help .act{margin-top:10px}.help .act a{gap:8px;padding:0 16px;background:var(--ground);color:var(--ink);border-color:color-mix(in oklab,var(--ink) 40%,transparent)}
+@media(prefers-reduced-motion:no-preference){.act a,.act button{transition:filter .15s}}
+</style>
+</head>
+<body class="st-ground">
+<main>
+ <p class="top"><button type="button" class="tongue" id="tongue"></button></p>
+ <p class="label" data-es="Esta página se mudó">This page moved</p>
+ <h1 data-es="{{nameEs}}">{{name}}</h1>
+ <p class="say" data-es="Está en mi portfolio, junto a los otros proyectos.">It is in my portfolio, next to the other projects.</p>
+{{was}}{{help}}
+ <section class="card" id="mine" aria-labelledby="mine-h" hidden>
+  <h2 id="mine-h" data-es="Primero, llevate lo tuyo">First, take your work with you</h2>
+  <p id="mine-what"></p>
+  <ol>
+   <li><span data-es="Copialo.">Copy it.</span>
+    <p class="act"><button type="button" id="copy" data-es="Copiar lo mío">Copy my work</button><button type="button" class="how" id="file" data-es="Guardarlo en un archivo" hidden>Save it as a file</button></p>
+    <p role="status" id="told"></p><textarea id="text" rows="4" readonly aria-labelledby="copy" hidden></textarea></li>
+   <li><span data-es="Pegalo en el portfolio, en este mismo navegador.">Paste it in the portfolio, in this same browser.</span>
+    <p class="act"><a href="{{hub}}#progress" target="_blank" rel="noopener" data-es="Ir a pegarlo">Go and paste it</a></p></li>
+  </ol>
+  <p class="fine" data-es="Acá no se borra nada, y podés volver a copiarlo. La copia tiene lo que escribiste: no la compartas.">Nothing is deleted here, and you can copy it again. The copy has what you wrote, so keep it private.</p>
+ </section>
+ <p class="act"><a id="open" href="{{hub}}#{{id}}" target="_blank" rel="noopener" data-es="Abrir {{nameEs}}">Open {{name}}</a></p>
+</main>
+<script>
+{{saved}}
+{
+const $=s=>document.querySelector(s),ID='{{id}}',HUB='{{hub}}';
+let lang='',told=['',''],store={},file=null;
+// The same part of the project: #team-champion on this page is #reinvention-kit--team-champion there.
+const part=()=>{const h=location.hash.slice(1);$('#open').href=`${HUB}#${ID}${/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(h)?'--'+h:''}`};
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);store[k]=localStorage.getItem(k)}}catch(e){store={}}
+const mine=SAVED.collect(ID,store),has=Object.keys(mine).length>0,day=()=>new Date().toISOString().slice(0,10),text=()=>SAVED.pack(mine,day());
+const tell=(en,es)=>{told=[en,es];$('#told').textContent=lang==='es'?es:en};
+function speak(l){
+ lang=l;document.documentElement.lang=l==='es'?'es-AR':'en';
+ for(const el of document.querySelectorAll('[data-es]')){el.dataset.en??=el.textContent;el.textContent=el.dataset[l]}
+ const t=$('#tongue');t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es';
+ const what=Object.entries(mine).flatMap(([id,s])=>SAVED.says(id,s,l)).join(', ');
+ $('#mine-what').textContent=l==='es'?`En este navegador guardaste esto: ${what}.`:`You saved this in this browser: ${what}.`;
+ tell(...told);
+}
+speak(/^es\b/i.test(navigator.language)?'es':/^en\b/i.test(navigator.language)?'en':'{{own}}');
+$('#tongue').onclick=()=>speak(lang==='es'?'en':'es');
+part();addEventListener('hashchange',part);
+if(has){
+ $('#mine').hidden=false;$('#open').classList.add('how');
+ $('#copy').onclick=async()=>{
+  const all=text();
+  try{await navigator.clipboard.writeText(all);$('#text').hidden=true;tell('Copied. Paste it in the portfolio.','Copiado. Pegalo en el portfolio.')}
+  catch(e){const t=$('#text');t.value=all;t.hidden=false;t.focus();t.select();tell('This browser did not copy it. Select all the text in the box, and copy it yourself.','Este navegador no lo copió. Seleccioná el texto completo del cuadro y copialo a mano.')}
+ };
+ // A file is a second way, for a person who can save one from this page.
+ Promise.resolve(window.claude?.use?.('downloads')).then(d=>{
+  if(!d)return;file=$('#file');file.hidden=false;
+  file.onclick=async()=>{const name=`${ID}-${day()}.json`;try{await d.save({filename:name,data:text()});tell(`Saved as ${name}. Choose that file in the portfolio.`,`Guardado como ${name}. Elegí ese archivo en el portfolio.`)}catch(e){tell('The file was not saved. Use the copy.','El archivo no se guardó. Usá la copia.')}};
+ }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>

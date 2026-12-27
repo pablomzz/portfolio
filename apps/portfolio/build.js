@@ -13,8 +13,12 @@ const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
 const about = require("./about.js");
 const mistakes = require("./mistakes.js");
+const progress = require("./progress.js");
+const SAVED = require("./saved.js");
 
 const repo = path.join(__dirname, "..", "..");
+// The one address of all the projects. A project is this address with # and its id, and a part of it comes after two hyphens.
+const HUB = "https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz";
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
@@ -38,7 +42,7 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about", "mistakes", "your-data"].includes(p.id) && !p.id.endsWith("-built") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about", "mistakes", "your-data", "progress"].includes(p.id) && !p.id.endsWith("-built") && !p.id.includes("--") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
@@ -48,12 +52,13 @@ function problems(projects) {
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
     ...(p.folder && (source(p, "build.js") || source(p, "site")) ? [] : [`${p.name} needs a folder with a build.js or a site/`]),
     ...Object.keys(p.needs || {}).filter((k) => !NEEDS.includes(k)).map((k) => `${p.name} needs "${k}", and inside.js does not know it`),
+    ...(p.id in SAVED.LIST ? [] : [`${p.name} is not in apps/portfolio/saved.js: say what it saves, or null for nothing`]),
     ...stories.problems(p),
     ...["en", "es"].map((lang) => picture(p.id, lang)).filter((f) => !fs.existsSync(path.join(__dirname, f))).map((f) => `${p.name} has no picture ${f}; run apps/portfolio/pictures.js`),
   ]);
   const ids = projects.map((p) => p.id), at = projects.map((p) => GROUPS.findIndex(([g]) => g === p.group));
   if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides");
-  return found.concat(about.problems(projects), mistakes.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
+  return found.concat(about.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
 const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.existsSync(f));
@@ -89,6 +94,9 @@ function slide(p) {
   </div>`;
 }
 
+// A script that goes into a page: without the comment at its head, which is for the person who reads the code.
+const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^\/\*[\s\S]*?\*\/\n/, "").replace(/^\/\* global .*\*\/\n/m, "").replace(/^if \(typeof module.*\n/m, "").trimEnd();
+
 function page(projects) {
   const bad = problems(projects);
   if (bad.length) throw new Error(bad.join("; "));
@@ -96,7 +104,10 @@ function page(projects) {
     shapes: studio.shapes(),
     names: names(projects),
     slides: [about.slide(), ...projects.map(slide)].join("\n"),
-    stories: about.view(projects) + "\n" + mistakes.view() + "\n" + stories.views(projects),
+    hub: HUB,
+    saved: script("saved.js"),
+    bring: script("bring.js"),
+    stories: about.view(projects) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
@@ -133,6 +144,14 @@ function addProject(p, dest) {
   const own = source(p, "build.js");
   if (own) require(own).build(dest);
   else fs.cpSync(source(p, "site"), dest, { recursive: true });
+}
+
+// A project that shares its own address shares its place on this page. A link to another project stays as it is: inside.js knows it.
+function shareHere(p, dest) {
+  for (const f of files(dest).filter((x) => /\.(html|js)$/.test(x) && !/[\\/]lib[\\/]/.test(x))) {
+    const text = fs.readFileSync(f, "utf8");
+    if (text.includes(p.url)) fs.writeFileSync(f, text.replaceAll(p.url, `${HUB}#${p.id}`));
+  }
 }
 
 // inside.js goes first in each page of a project, in both languages.
@@ -191,6 +210,7 @@ function build(dest, jobFiles, { oneLanguage = false } = {}) {
   for (const p of projects) {
     const own = path.join(dest, "projects", p.id);
     if (!oneLanguage && languages.PROJECTS[p.id]) languages.build(own, p.id);
+    shareHere(p, own);
     addInside(p, own);
     if (!oneLanguage) setText(p, own);   // the check of the languages reads the texts as the source has them
   }
@@ -209,4 +229,4 @@ if (require.main === module) {
   console.log(`built ${dest} with ${build(dest, jobFiles)} projects`);
 }
 
-module.exports = { build, page, readList, needs };
+module.exports = { build, page, readList, needs, script, HUB };

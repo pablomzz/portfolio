@@ -1,7 +1,8 @@
-/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does three things:
+/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does four things:
    - the project gets its own part of the browser storage, so two projects can use the same name for what they save;
    - the project gets its own part of the database, and the portfolio's connection to claude.ai;
-   - a link to another project opens it in the portfolio.
+   - a link to another project opens it in the portfolio;
+   - a project that reads a file of its own data can take the one that the person brought to the view #progress.
    Outside the portfolio it does nothing, so a project's page also works alone. */
 (function () {
   const id = document.currentScript.dataset.project, other = document.currentScript.dataset.other;
@@ -179,17 +180,24 @@
   css.textContent = "nav.projects{display:none!important}";
   root.append(css);
 
+  /* ---- what the person brought from an old page (bring.js): the text of the project's own file, once ---- */
+  window.PORTFOLIO_BRINGS = () => host.PORTFOLIO.brought(id);
+
   /* ---- links: another project opens here, and a page of the web opens in a new tab. In this frame it would take the place of
      the project, or stay blank, because many sites refuse a frame. ---- */
+  const linkOf = (e) => e.target.closest && e.target.closest("a[href]");
+  // The old address of a project gives way to its place in the portfolio, so a copy of the link, or a new tab, leads there too.
+  const renew = (e) => { const a = linkOf(e), to = a && host.PORTFOLIO.byAddress(a.href); if (to) a.href = `${host.PORTFOLIO.hub}#${to.id}${to.part && "--" + to.part}`; };
+  for (const kind of ["pointerdown", "focusin", "contextmenu"]) document.addEventListener(kind, renew, true);
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a[href]");
+    const a = linkOf(e);
     if (!a) return;
-    const to = host.PORTFOLIO.byAddress(a.origin + a.pathname);
-    if (!to || to === id) {
+    const to = host.PORTFOLIO.byAddress(a.href);
+    if (!to || to.id === id) {
       if (a.target === "" && /^https?:\/\//.test(a.getAttribute("href")) && a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
       return;
     }
     e.preventDefault();
-    host.PORTFOLIO.open(to, a.hash.slice(1));
+    host.PORTFOLIO.open(to.id, to.part);
   }, true);
 })();

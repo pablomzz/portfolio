@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: one place for the projects
+
+- **Learned:** each project moved into the portfolio, and its older page stayed as it was. Two doors to the same project made even the owner open the wrong one. A move is not finished while the old door still opens the old room.
+- **Learned:** what a visitor saved lives in their browser, under the old address. No server list shows it. So the older page itself has to look, say what it finds, and hand it over before it sends anyone away.
+- **Learned:** a page can write a file only for some visitors, and copy and paste works for all. The way that works for all comes first.
+- **Learned:** each project has one list of the names that it saves (`apps/portfolio/saved.js`). Before, that knowledge was in ten sources.
+- **Rule or check changed:** `npm run check:moved` tests the page of a move, and `apps/portfolio/moved/smoke.js` walks the whole way in a browser. The plan is `docs/plan/261226-one-hub.md`.
+- **Open:** the older pages and the portfolio are not published with this change. Nobody has yet used it on the real claude.ai.
+
 ## 261227: one font for every text
 
 - **Learned:** eight fonts for running text had come in, one project at a time, and nobody had chosen the sum. Each one was a fair choice alone. A list of all ten side by side showed it in a minute.
