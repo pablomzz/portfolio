@@ -1,10 +1,10 @@
-// node refresh/weekly.js list                              every project, its own page, its refresh and its checks
+// node refresh/weekly.js list                              every project, its older address, its refresh and its checks
 // node refresh/weekly.js report <work folder> <state.json>  what is new since the last report
 // node refresh/weekly.js --self-test
 // The work folder has links.json (refresh/links.js) and live/<id>.txt for each project and for the page of all ten, live/portfolio.txt.
 // A file in live/ is what list_files gave: its JSON, or the line "version <version>" and then one line for each file, with the
-// first 8 letters of its sha256 and its path. An old page has no sha256; then the version alone is enough. Files in lib/ and
-// fonts/ may be left out: they are other people's work, and they never change alone.
+// first 8 letters of its sha256 and its path. Files in lib/ and fonts/ may be left out: they are other people's work, and they
+// never change alone. At the older address of a project only index.html counts: it is the page that leads to the portfolio.
 // The report builds the portfolio from this folder, runs the checks of each project and compares. It writes the new state to
 // <work folder>/state.json and changes nothing else. state.json is the one of the last report; it may be missing.
 // A question that got no answer is NOT CHECKED, and what was known about it stays known.
@@ -15,6 +15,8 @@ const { spawnSync } = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { readList } = require("../apps/portfolio/build.js");
+const moved = require("../apps/portfolio/moved/build.js");
 
 const root = path.join(__dirname, "..");
 const json = (f, none) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : none);
@@ -59,7 +61,7 @@ const markOf = (files, want = {}, have = {}) => mark(files.map((f) => [f, (want[
 
 // Each finding has a key: what it is about, the sign #, and a mark that changes when the finding changes.
 // answered(key) says whether this report got an answer to the question behind a key.
-function find({ list, built, pages, records, links, checks }) {
+function find({ list, built, pages, moved, links, checks }) {
   const findings = {}, areas = new Set(), silent = [], notes = [];
   const add = (area, name, sign, text) => { findings[`${area}:${name}#${sign}`] = text; };
   if (!built) silent.push("the Live portfolio against this repository: the build did not run");
@@ -71,11 +73,10 @@ function find({ list, built, pages, records, links, checks }) {
     for (const [id, files] of Object.entries(groups)) add("portfolio", id, markOf(files, built, have), `${id}: the Live portfolio does not have what this repository has (${some(files)})`);
   }
   for (const { id } of list) {
-    if (!records[id] || !pages[id]) { silent.push(`the own page of ${id}: ${records[id] ? "nobody read it" : "no live.json says what was published"}`); continue; }
+    const want = moved?.[id], have = pages[id]?.files?.["index.html"];
+    if (!want || !have) { silent.push(`the older address of ${id}: ${want ? "nobody read it" : "its page did not build"}`); continue; }
     areas.add(`page-${id}`);
-    if (records[id].version === pages[id].version) continue;
-    const files = pages[id].files ? differ(records[id].files, pages[id].files) : ["index.html"];
-    if (files.length) add(`page-${id}`, "changed", pages[id].files ? markOf(files, records[id].files, pages[id].files) : pages[id].version, `${id}: its own page changed after ${records[id].read}, and its live.json does not know it (${some(files)})`);
+    if (!same(want, have)) add(`page-${id}`, "changed", have.slice(0, 8), `${id}: its older address does not have the page that leads to the portfolio`);
   }
   const unread = new Set((links?.unread || []).map((u) => u.url));
   for (const { id } of list) {
@@ -124,10 +125,9 @@ function build(dest) {
   console.log("the portfolio did not build: " + (run.stderr.match(/^\w*Error: .*$/m) || [run.stderr.slice(-200)])[0]);
 }
 
-// The published version of a project's own page, as its live.json has it.
-function record(p) {
-  const at = json(path.join(root, p.folder, "live.json"));
-  return at && { version: at.version, read: at.read, files: at.files || { "index.html": at.sha256 } };
+// What the older address of each project has: the page that leads to the portfolio.
+function movedPages(list) {
+  try { return Object.fromEntries(list.map((p) => [p.id, crypto.createHash("sha256").update(moved.page(p)).digest("hex")])); } catch (err) { console.log("the pages of the older addresses did not build: " + err.message); return undefined; }
 }
 
 function report(work, stateFile) {
@@ -149,7 +149,7 @@ function report(work, stateFile) {
     const run = spawnSync(process.execPath, [path.join(root, "tools", "project.js"), p.id], { encoding: "utf8", cwd: root });
     return [p.id, run.status === 0 ? "" : (run.stdout.match(/^(FAIL|PROJECT) .*$/m) || [`exit ${run.status}`])[0].slice(0, 200)];
   }));
-  const found = find({ list, built: build(path.join(work, "portfolio")), pages, records: Object.fromEntries(list.map((p) => [p.id, record(p)])), links, checks });
+  const found = find({ list, built: build(path.join(work, "portfolio")), pages, moved: movedPages(readList()), links, checks });
   const { fresh, gone, again, known, state } = compare(found, before || {}, day, open);
   wrong.forEach((w) => console.log("WRONG INPUT " + w));
   fresh.forEach((t) => console.log("NEW " + t));
@@ -166,7 +166,7 @@ function selfTest() {
   const built = { "index.html": sum("1"), "projects/a/index.html": sum("2"), "projects/b/index.html": sum("3"), "projects/jobs-data/jobs-core.json": sum("4"), "pictures/a.en.jpg": sum("5") };
   const ok = { open: 5, gone: 0, unread: 0 }, none = { open: 0, gone: 0, unread: 0 };
   const page = (files, version = "v2") => ({ version, files }), own = { a: page({ "index.html": sum("6") }), b: page({ "index.html": sum("7") }, "v1") };
-  const good = { list, built, pages: { ...own, portfolio: page({ ...built, "projects/jobs-data/jobs-core.json": sum("9") }) }, records: { a: page({ "index.html": sum("6") }, "v1"), b: page({ "index.html": sum("7") }, "v1") }, links: { projects: { a: ok, b: none }, bad: [], unread: [] }, checks: { a: "", b: "" } };
+  const good = { list, built, pages: { ...own, portfolio: page({ ...built, "projects/jobs-data/jobs-core.json": sum("9") }) }, moved: { a: sum("6"), b: sum("7") }, links: { projects: { a: ok, b: none }, bad: [], unread: [] }, checks: { a: "", b: "" } };
   const keys = (x) => Object.keys(find({ ...good, ...x }).findings).map(about).join();
   const url = "https://x.org/a#b", deadLink = { projects: { a: { ...ok, gone: 1 }, b: none }, bad: [{ project: "a", list: "page", id: "index.html", url, code: 404 }], unread: [] };
   const first = compare(find({ ...good, links: deadLink }), {}, "2027-01-04"), second = compare(find({ ...good, links: deadLink }), first.state, "2027-01-11");
@@ -181,8 +181,10 @@ function selfTest() {
     ["a changed file of one project names that project", keys({ pages: { ...good.pages, portfolio: page({ ...built, "projects/b/index.html": sum("8") }) } }) === "portfolio:b"],
     ["a picture belongs to its project, and a file that is only on the page counts", keys({ pages: { ...good.pages, portfolio: page({ ...built, "pictures/a.en.jpg": sum("8"), "x.html": sum("8") }) } }) === "portfolio:a,portfolio:front page"],
     ["a font that the saved list leaves out is no finding, and a changed one is", find({ ...good, built: { ...built, "projects/a/fonts/x.ttf": sum("5") } }).silent.length === 0 && keys({ built: { ...built, "projects/a/fonts/x.ttf": sum("5") } }) === "" && keys({ built: { ...built, "projects/a/fonts/x.ttf": sum("5") }, pages: { ...good.pages, portfolio: page({ ...built, "projects/a/fonts/x.ttf": sum("6") }) } }) === "portfolio:a"],
-    ["an own page that somebody changed", keys({ pages: { ...good.pages, a: page({ "index.html": sum("8") }) } }) === "page-a:changed"],
-    ["an old page with no sha256 is compared by its version", keys({ pages: { ...good.pages, a: page(undefined) } }) === "page-a:changed" && keys({ pages: { ...good.pages, a: page(undefined, "v1") } }) === ""],
+    ["an older address with another page", keys({ pages: { ...good.pages, a: page({ "index.html": sum("8") }) } }) === "page-a:changed"],
+    ["other files at an older address do not count, and a list with no sha256 is no answer", keys({ pages: { ...good.pages, a: page({ "index.html": sum("6"), "old.js": sum("8") }) } }) === "" && keys({ pages: { ...good.pages, a: page(undefined) } }) === "" && find({ ...good, pages: { ...good.pages, a: page(undefined) } }).silent.length === 1],
+    ["pages that did not build are said, and are no finding", find({ ...good, moved: undefined }).silent.length === 2 && keys({ moved: undefined }) === ""],
+    ["each project of the repository has a page for its older address", Object.keys(movedPages(readList()) || {}).length === real.length],
     ["a check that fails", keys({ checks: { a: "FAIL x", b: "" } }) === "checks-a:red"],
     ["a page that nobody read is said, and is no finding", find({ ...good, pages: {} }).silent.length === 3 && keys({ pages: {} }) === ""],
     ["a build that failed is said, and is no finding", find({ ...good, built: undefined }).silent.length === 1 && keys({ built: undefined }) === ""],

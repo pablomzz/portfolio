@@ -27,4 +27,4 @@ Short levels to learn 17 tabletop games, with Claude at the table. A wrong dice 
 - A real session keeps in `up` what it added to each skill, so a deleted log can take it back. A log from before 23 December 2026 has none, and then the skills stay.
 - An attack or a saving throw is known by the `kind` or the name of the roll, and Claude writes both. AD&D has no roll for THAC0 in the page: each roll there asks for the value or less.
 - Labels of a dice result need their Spanish word in `LV`. Without it, the page outside the portfolio shows English to a person who plays in Spanish.
-- Compare the live page with `live.json` before a change. The owner prefers to remove things rather than add them.
+- The live page is its part of the portfolio. The owner prefers to remove things rather than add them.

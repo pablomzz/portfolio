@@ -7,7 +7,7 @@ description: Use when making a version of the kit, publishing it to the artifact
 
 These steps come from `apps/kit/README.md` ("Release steps" and "Rollback") and `CLAUDE.md` (the publish, dummy build and baseline rules). Where they differ, the newest commit in `docs/project/` is the record. Do each step in order. Do not start the next step until its check passes.
 
-The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below, `<n>` is the new version number and `<n-1>` the live one.
+The kit is live inside the Live portfolio, `https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#reinvention-kit`. Its two pages there are `projects/reinvention-kit/index.html` and `projects/reinvention-kit/es/index.html`. The kit's older address leads there: never publish the kit to it. Below, `<n>` is the new version number and `<n-1>` the live one.
 
 ## Steps
 
@@ -19,13 +19,13 @@ The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below,
    Check: it ends with `DONE bad=0`, or with a list of failures.
 4. **Read every failure.** Open `tests/logs-<name>.txt` for each failed suite. The guard may fail on views you changed on purpose.
    Check: each failure is fixed, or it is explained as an intended change.
-5. **Read the checks on GitHub.** Commit the version, push its branch, and wait for the checks of the pull request. Run `node tools/release-ready.js`, and then back up the live page. Read the artifact by its `url`. Keep the saved file as `live-v<n-1>.html` in the scratchpad.
-   Check: it prints `ready`, and the saved file holds the generator tag of `<n-1>`.
+5. **Read the checks on GitHub.** Commit the version, push its branch, and wait for the checks of the pull request. Run `node tools/release-ready.js`, and then back up the two live pages. Read both files of the portfolio by their paths. Keep them as `live-v<n-1>.html` and `live-v<n-1>.es.html` in the scratchpad.
+   Check: it prints `ready`, and both saved files hold the generator tag of `<n-1>`.
 6. **Rehearse the rollback.** Run `tools/rehearse-rollback.sh <commit of n-1> <tag of n-1>`.
    Check: it prints `rehearsal ok`.
-7. **Publish.** Build the public page with `node apps/kit/build.js <new folder>`, and publish its `index.html` to the artifact with `url` and `file_path` only. `out<n>.html` is for the suites and the guard. Never pass `capabilities`, unless the full declaration is restated.
-   Check: the publish result names the same `url`.
-8. **Read it back.** Read the artifact by its `url`, and find the generator tag.
+7. **Publish.** Build with `node apps/portfolio/build.js <new folder>`, and compare the folder with the live files. Publish the two pages of the kit to their paths in the portfolio, and no other file. A front page that differs too is a publish of its own. `out<n>.html` is for the suites and the guard. Never pass `capabilities`, unless the full declaration is restated.
+   Check: the publish result names the portfolio.
+8. **Read it back.** Read the two files again, and find the generator tag in each.
    Check: the tag is `Reinvention Kit <yymmdd>.<n>`. If it is not, roll back (below).
 9. **Record the guard baseline.** Run `./release.sh --after <n>`.
    Check: it prints `Baseline recorded here`.
@@ -36,8 +36,8 @@ The live artifact is `https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto`. Below,
 
 ## Rollback
 
-1. Publish the backup `live-v<n-1>.html` to the same `url` with `file_path` only, as in step 7.
-2. Read the `url` and check that the generator tag is the one of `<n-1>`.
+1. Publish the two backups to the same two paths, as in step 7.
+2. Read both files and check that the generator tag is the one of `<n-1>`.
 3. Record the rollback in `docs/project/version-log.md` and in the loop entry. Write an incident file from `docs/incidents/TEMPLATE.md`.
 4. The guard baseline for `<n>` no longer matches the live page. Record it again after the next publish.
 

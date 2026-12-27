@@ -4,8 +4,8 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 
 | Part | Steps | Which projects | What it changes |
 |---|---|---|---|
-| Jobs | `jobs.md` | Job Funnel | The three job files of the Job Funnel and the Live portfolio |
-| Kit | `kit.md` | Reinvention Kit | News, Library items, postings and check dates in the kit's database, and the same in the Live portfolio, also in Spanish |
+| Jobs | `jobs.md` | Job Funnel | The three job files of the Live portfolio |
+| Kit | `kit.md` | Reinvention Kit | News, Library items, postings and check dates in the database of the Live portfolio, in English and in Spanish |
 | Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
 | Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
 
@@ -38,12 +38,13 @@ These command lines are the border of the refresh. A change of a name, of an arg
 | `node links.js --latest <links>`, or `--fresh` | GitHub's weekly link check | the links that are gone |
 | `node weekly.js list`, `node weekly.js report <work> <state>` | the lists of the live files, the links, and the state of the last report | what is new |
 | `node kit/worklist.js <db> [links] [harvest]` | the saved collections of the kit | what to look at this week |
-| `node kit/check-batch.js <db> <batch> <writes>` | what a run wants to save | a list for db_write, or the reasons why not |
-| `node kit/portfolio.js <kit> <portfolio> <writes> [spanish]` | the collections of both pages | a list for db_write, and the texts with no Spanish |
+| `node kit/check-batch.js <db> <batch> <checked>` | what a run wants to save | the checked list for `kit/portfolio.js`, or the reasons why not |
+| `node kit/portfolio.js <db> <checked> <writes> [spanish]` | the same collections, and the list of `check-batch.js` | a list for db_write in the Live portfolio, and the texts with no Spanish |
 | `node survival-kit/news.js --add <file>`, or `--drop <title>` | news items | the changed list and page of the guide |
 
 ## Rules for all parts
 
+- The Live portfolio is the only page that a run writes to. The older address of each project leads there.
 - One part that stops does not stop the others.
 - The Live portfolio has two languages. A new text of the kit or of the survival kit needs both there. Job postings stay in the language of the company.
 - Read slowly. The scripts wait between two calls to one site and stop when a site says "too many requests".

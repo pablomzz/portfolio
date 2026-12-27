@@ -105,22 +105,15 @@ The page starts private, and only the owner can share it. To share it shares eve
 
 ## What fills this page each week
 
-Each project also has its own page. The owner decided on 22 December 2026 that the refreshes fill both, with the same scripts. Since 24 December they are parts of one weekly run (`refresh/weekly.md`), which also compares this page with the repository.
+One weekly run (`refresh/weekly.md`) fills this page, and only this page. It also compares the page with the repository, and each older address with the page of its move.
 
-| Refresh | On the project's own page | On this page |
-|---|---|---|
-| Jobs | The three job files to the Job Funnel (at the root) | The same three files once, to `projects/jobs-data/` |
-| Kit | `news`, `resources`, `roles`, `checks` and `sources` in its database | The same documents and their Spanish, with `reinvention-kit-` in front of each collection's name |
-| Good news of the survival kit | `index.html` | Build the portfolio, and publish `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` |
+| Refresh | Where it writes |
+|---|---|
+| Jobs | The three job files, in `projects/jobs-data/` |
+| Kit | `news`, `resources`, `roles`, `checks` and `sources` in the database, with `reinvention-kit-` in front of each name, and with their Spanish |
+| Good news of the survival kit | `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html`, after the owner's yes |
 
 The steps are in `refresh/`. A change to the code of a project reaches this page only when someone builds and publishes it.
-
-What a person saved on an old page stays there. These move with a file or a code:
-
-- **Job Funnel:** "Save my data to a file" on the old page, then load the file in the Job Funnel here. It has the board, stars, notes, CV, stories, Compass and Grow.
-- **Reinvention Kit:** the backup in its settings, one for each plan. The joint page of 22 December also held a job board: its file goes to the Job Funnel, as above.
-- **Roleplay Academy:** its code under More, with Import here.
-- **Survival kit:** it has no file. The family plan and the ticks start again.
 
 ## Limits
 

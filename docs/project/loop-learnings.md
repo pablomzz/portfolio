@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261226: one live place for the refresh and for a release
+
+- **Learned:** the weekly steps filled two copies of the kit and of the job board, and a list of exceptions said which texts were allowed to differ. The exceptions were work of their own. With one live place there are none.
+- **Learned:** the list for the second copy already asked for the Spanish of each new text. So the first copy was only a stop on the way, and one script less has to be right.
+- **Rule or check changed:** `refresh/kit/portfolio.js` takes the checked list and refuses a delete. `refresh/weekly.js` compares each older address with the page of its move. The plan is `docs/plan/261226-one-hub-refresh.md`.
+- **Open:** the first Monday run with these steps.
+
 ## 261226: one place for the projects
 
 - **Learned:** each project moved into the portfolio, and its older page stayed as it was. Two doors to the same project made even the owner open the wrong one. A move is not finished while the old door still opens the old room.

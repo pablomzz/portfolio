@@ -14,9 +14,9 @@ Each item is a list: `[scope, topic, place, day, title, text, [[source, link], â
    - `node apps/languages/build.js --missing survival-kit en english.json` lists the new texts.
    - Fill the file: short sentences, British spelling, the same numbers. The name of a medium stays, so its value is `null`.
    - `node apps/languages/build.js --add survival-kit en english.json`, then `npm run check:languages`.
-6. Run `node apps/check-pages.js`. It says that the page is not the same as the live one, and that is right.
-7. Open a pull request with the new items in its text, each with its link. Say in it which other changes wait for the live page, because a publish of the whole page takes them along. To find them, build the page from `main` and compare it with the live one.
-8. After the owner merges it and says yes to the publish: build the page with `node apps/survival-kit/build.js <new folder>`, publish `index.html` to the live page, and update `apps/survival-kit/live.json` with a pull request. Then build the Live portfolio with `node apps/portfolio/build.js <new folder>`, and publish only its `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` to that page.
+6. Run `node apps/check-pages.js`. It says that the page differs from the last one at its older address, and that is right.
+7. Open a pull request with the new items in its text, each with its link. Say in it which other changes wait for the live page, because a publish of the whole page takes them along. To find them, build the Live portfolio from `main`, and compare its two pages of the guide with the live ones.
+8. After the owner merges it and says yes to the publish: build the Live portfolio with `node apps/portfolio/build.js <new folder>`, and publish only its `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html` to that page. The older address of the guide stays as it is: it leads there.
 
 ## What fits
 

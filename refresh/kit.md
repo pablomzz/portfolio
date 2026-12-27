@@ -1,6 +1,6 @@
 # The kit refresh
 
-It keeps the Reinvention Kit's news, Library, example postings and event sources current. It writes to the database of the page (slug `894fcdd9-cbf6-491c-9361-45196acad61c`), and never to its code. Then it copies the result to the Live portfolio where each collection has `reinvention-kit-` in front of its name.
+It keeps the Reinvention Kit's news, Library, example postings and event sources current. It writes to the database of the Live portfolio (slug `1f64b0a1-5412-42db-879a-6aacbc079cbb`), and never to its code. There each collection has `reinvention-kit-` in front of its name: `news` is `reinvention-kit-news`. The older address of the kit leads to the portfolio, and a run leaves its database alone.
 
 | Collection | What a run may do | At most |
 |---|---|---|
@@ -10,13 +10,13 @@ It keeps the Reinvention Kit's news, Library, example postings and event sources
 | `checks` | write the result of a check of a Library item | 30 |
 | `sources` | set the day an event source was checked | 6 |
 
-All the writes of one run go to the kit's page in one call, and one call takes 50. When a batch has more, check fewer Library items: `check-batch.js` says so.
+All the writes of one run go in one call, and one call takes 50. When a batch has more, check fewer Library items: `check-batch.js` says so.
 
 It deletes nothing, and it does not touch `cohort` or `backlog`.
 
 ## Steps
 
-1. Save the five collections with db_list and `as_file`, in a folder `db/`, as `news.txt`, `resources.txt`, `roles.txt`, `checks.txt` and `sources.txt`.
+1. Save the five collections, such as `reinvention-kit-news`, with db_list and `as_file`, in a folder `db/`, as `news.txt`, `resources.txt`, `roles.txt`, `checks.txt` and `sources.txt`.
 2. Get the collected files. `node refresh/links.js --latest links.json` gives the links. `harvest.json` is the harvest of the jobs part. The refresh also works without them.
 3. Print the work list: `node refresh/kit/worklist.js db links.json harvest.json`.
 4. **Postings.** `onBoard: true` means open today. `onBoard: false` means closed. Without a value, open the page. A copy that is older than seven days proves nothing: write `unconfirmed`.
@@ -25,13 +25,11 @@ It deletes nothing, and it does not touch `cohort` or `backlog`.
 7. **News.** Search with the web search in its "extended" mode. The standard mode gives old pages. Look for the last 14 days on: teams that adopt AI agents, Atlassian and Rovo, forward deployed roles, AI safety and evaluations, and AI enablement. Open each page before you use it.
 8. **Library.** Look for at most three items for the cards, first for the tracks with few items. Skip a page that mainly sells a product.
 9. **New postings.** Only when a card has fewer than two open ones. Take them first from `openPostings` in the work list: those were on the company's own board when the harvest ran. Open the page for `asks`. A posting found anywhere else is `unconfirmed`.
-10. Write `batch.json`, and check it: `node refresh/kit/check-batch.js db batch.json writes.json`. The head of that script shows the form. Correct what it names. Never change the script to make an item pass.
-11. Send `writes.json` with db_write, in one call, with `shared_live` "public". When it is refused because a version changed, read again and make the batch again, once.
-12. Bring the Live portfolio up to date, in English and in Spanish. Copy nothing else, and delete nothing.
-    - Save the five collections of both pages again, in two folders, with the file names of step 1.
-    - Run `node refresh/kit/portfolio.js <kit folder> <portfolio folder> writes.json`. It writes what to `set`, and `writes.json.missing.json` with each English text that has no Spanish.
+10. Write `batch.json`, and check it: `node refresh/kit/check-batch.js db batch.json checked.json`. The head of that script shows the form. Correct what it names. Never change the script to make an item pass.
+11. Add the Spanish, because the portfolio shows the kit in two languages.
+    - Run `node refresh/kit/portfolio.js db checked.json writes.json`. It writes the list for the portfolio, and `writes.json.missing.json` with each English text that has no Spanish.
     - Write the Spanish in a copy of that file: Spanish of Argentina with "vos", and names, titles and codes as they are. Then run the script again with that file at the end. The list of missing texts must be empty.
-    - Send `writes.json` with db_write, at most 50 in one call.
+12. Send `writes.json` with db_write, in one call, with `shared_live` "public". When it is refused because a version changed, read again and make the batch again, once. Then read the changed documents back.
 13. Report: what was added, what closed, which links are gone, and what could not be read.
 
 ## How the texts read
