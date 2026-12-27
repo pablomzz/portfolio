@@ -16,15 +16,15 @@ function make(from, to) {
     fs.mkdirSync(path.join(to, "public"), { recursive: true });
     publicData.write(path.join(to, "public"), clean);
   }
-  return { found, before: own.core.r.length, after: clean.core.r.length };
+  return { found, before: own.core.r.length, after: clean.core.r.length, people: [...clean.people] };
 }
 
 function selfTest() {
   const top = fs.mkdtempSync(path.join(os.tmpdir(), "publish-set-")), at = (...p) => path.join(top, ...p);
-  const row = (id, url, src) => [id, "Coach", "Fabrikam Example", [0], url, 3, 77, [0], [0], [0], 0, [src], 1, 1, 0, [1], 0];
+  const row = (id, url, src, company = "Fabrikam Example") => [id, "Coach", company, [0], url, 3, 77, [0], [0], [0], 0, [src], 1, 1, 0, [1], 0];
   const files = {
-    core: { v: 2, base: "2026-12-26", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["A gap from a CV"], elig: ["Argentina"], src: ["Company site", "LinkedIn"], st: ["sourced", "apply"] }, r: [row("a", "https://example.com/1", 0), row("b", 0, 1)] },
-    detail: { v: 2, r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"]] },
+    core: { v: 2, base: "2026-12-26", k: { loc: ["Argentina"], fam: ["AI Enablement"], why: ["Coaching", "Agile"], gaps: ["A gap from a CV"], elig: ["Argentina"], src: ["Company site", "LinkedIn", "freehire.me"], st: ["sourced", "apply"] }, r: [row("a", "https://example.com/1", 0), row("b", 0, 1), row("c", "https://example.com/3", 2, "Carla Muestra")] },
+    detail: { v: 2, r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "y"]] },
     companies: { c: { fabrikam: { t: "P", n: "Fabrikam Example", gd: [4.1, 10, ""] } }, a: { "Fabrikam Example": "fabrikam" } },
   };
   const throws = (f) => { try { f(); return false; } catch { return true; } };
@@ -36,7 +36,8 @@ function selfTest() {
     const cases = [
       ["it writes the three public files, and nothing beside them", written.map((f) => path.relative(at("set"), f)).sort().join() === ["companies.json", "jobs-core.json", "jobs-detail.json"].map((f) => path.join("public", f)).join()],
       ["no score, gap, rating or address of one reader is in what it wrote", !/77|from a CV|4\.1|ana@/.test(text)],
-      ["it says how many roles went in and came out", got.before === 2 && got.after === 1 && !got.found.length],
+      ["a role that a person posted under an own name stays out, and it says so", got.people.join() === "Carla Muestra" && !/Carla/.test(text)],
+      ["it says how many roles went in and came out", got.before === 3 && got.after === 1 && !got.found.length],
       ["it does not write over an older set", throws(() => make(at("merged"), at("set")))],
     ];
     const bad = cases.filter(([, ok]) => !ok);
@@ -49,9 +50,11 @@ function selfTest() {
 function main([from, to]) {
   if (from === "--self-test") return selfTest();
   if (!from || !to) { console.error("usage: node refresh/jobs/publish-set.js <merged folder> <new folder>"); return 2; }
-  const { found, before, after } = make(from, to);
+  const { found, before, after, people } = make(from, to);
+  // Read them, because a real company can have a person's name. Such a brand goes into apps/one-page/person-name.js. A real person's name goes nowhere.
+  [...new Set(people)].forEach((name) => console.log("NAME " + name));
   found.forEach((p) => console.log("PERSONAL " + p));
-  console.log(found.length ? "publish set: stopped, nothing was written" : `publish set: ${after} of ${before} roles in public/, nothing personal in public/`);
+  console.log(found.length ? "publish set: stopped, nothing was written" : `publish set: ${after} of ${before} roles in public/, ${people.length} left out because a person posted them under an own name, nothing personal in public/`);
   return found.length ? 1 : 0;
 }
 
