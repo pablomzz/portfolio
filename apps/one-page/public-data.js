@@ -49,7 +49,7 @@ function clean({ core, detail, companies }, reader = "everyone") {
     if (PERSON_PAGE.test(String(row[URL_AT])) || PERSON_POST.test(text) || PERSON_POST.test(row[COMPANY]) || (row[SRC].length && row[SRC].every((s) => postSources.has(s)))) return;
     if (onlyLinkedIn(row, (s) => linkedIn.has(s)) !== (reader === "owner")) return;
     // On some sites a person posts under an own name. The link often has the name in it, so the whole row stays out as well.
-    if (reader === "everyone" && isPerson(row[COMPANY], row[SRC].map((s) => src[s]))) { people.push(row[COMPANY]); return; }
+    if (reader === "everyone" && isPerson(noPerson(row[COMPANY]), row[SRC].map((s) => src[s]))) { people.push(row[COMPANY]); return; }
     const r = row.slice();
     r[COMPANY] = noPerson(r[COMPANY]) || "Company not named";
     r[SCORE] = 0;
@@ -67,9 +67,11 @@ function clean({ core, detail, companies }, reader = "everyone") {
   const k = { ...core.k, gaps: [], st: ["sourced"], src: src.map((s, i) => (postSources.has(i) ? "Other" : s)), elig: elig.map((e, i) => (i === home && country >= 0 ? "Argentina" : e)) };
   // A company, a place or a limit that only a role outside these files has stays out as well.
   const inFile = new Set(rows.map(([r]) => r[COMPANY])), away = new Set(core.r.map((r) => noPerson(r[COMPANY])).filter((n) => !inFile.has(n)));
-  const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name && !isPerson(name) && (reader === "owner" || !away.has(name)));
+  // A name that no role in the file has, and that looks like a person's, goes as well: nothing says where it came from.
+  const lone = (name) => reader === "everyone" && !inFile.has(name) && isPerson(name);
+  const names = Object.entries(companies.a || {}).map(([name, key]) => [noPerson(name), key]).filter(([name]) => name && !lone(name) && (reader === "owner" || !away.has(name)));
   const named = new Set(names.map(([, key]) => key)), left = new Set(Object.entries(companies.a || {}).filter(([, key]) => !named.has(key)).map(([, key]) => key));
-  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, left.has(key) || (co.n && !noPerson(co.n)) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
+  const c = Object.fromEntries(Object.entries(companies.c || {}).map(([key, co]) => [key, left.has(key) || (co.n && (!noPerson(co.n) || (!named.has(key) && lone(noPerson(co.n))))) ? null : company(key, { ...co, ...(co.n ? { n: noPerson(co.n) } : {}) })]).filter(([, co]) => co && !PERSON_POST.test(JSON.stringify(co))));
   const places = new Set(rows.flatMap(([r]) => r[LOC])), limits = new Set(rows.map(([r]) => r[ELIG]));
   k.loc = core.k.loc.map((x, i) => (places.has(i) ? x : ""));
   k.elig = k.elig.map((x, i) => (limits.has(i) ? x : ""));
@@ -92,7 +94,8 @@ function problems({ core, detail, companies }) {
   count("links to a private person's page", core.r.filter((r) => PERSON_PAGE.test(String(r[URL_AT]))).length);
   count("company names with a private contact", core.r.filter((r) => noPerson(r[COMPANY]) !== r[COMPANY].trim()).length + Object.keys(companies.a || {}).filter((n) => noPerson(n) !== n.trim()).length + Object.values(companies.c || {}).filter((co) => co.n && noPerson(co.n) !== co.n.trim()).length);
   count("texts with a private contact or an email address", detail.r.filter((m) => PERSON_POST.test(m[TEXT]) || new RegExp(EMAIL.source).test(m[TEXT]) || OWN_PLACE.test(m[TEXT])).length);
-  count("companies that are a person's own name", core.r.filter((r) => isPerson(r[COMPANY], r[SRC].map((s) => core.k.src[s]))).length + Object.keys(companies.a || {}).filter((n) => isPerson(n)).length);
+  const inFile = new Set(core.r.map((r) => r[COMPANY])), lone = (n) => n && !inFile.has(n) && isPerson(n), aliases = companies.a || {}, named = new Set(Object.values(aliases));
+  count("companies that are a person's own name", core.r.filter((r) => isPerson(r[COMPANY], r[SRC].map((s) => core.k.src[s]))).length + Object.keys(aliases).filter(lone).length + Object.entries(companies.c || {}).filter(([key, co]) => !named.has(key) && lone(co.n)).length);
   const only = core.k.src.indexOf("LinkedIn");
   count("roles that were seen only on LinkedIn", core.r.filter((r) => onlyLinkedIn(r, (s) => s === only)).length);
   count("links to a person's profile in a text", detail.r.filter((m) => new RegExp(PROFILE.source, "i").test(m[TEXT])).length);
@@ -118,7 +121,7 @@ function selfTest() {
         row("h", "Trey Example", "https://www.linkedin.com/jobs/view/1/", 13, 10, { src: [] }),
         row("i", "Julia Muestra", "https://example.com/coach-julia-muestra", 14, 10, { src: [3] }), row("j", "Julia Muestra", "https://example.com/10", 15, 10, { src: [3, 0] }), row("k", "Carla Muestra", "https://example.com/coach-carla-muestra", 16, 10, { src: [3] })] },
     detail: { r: [["", "", "", "Write to ana@example.com"], ["", "", "", "x"], ["", "", "", "Hybrid, so it means moving from Córdoba."], ["", "", "", "Note: Hiring post by Ana Example"], ["", "", "", "y"], ["", "", "", "z"], ["", "", "", "Ask https://ar.linkedin.com/in/ana-example-1b2/?x=1, https://www.linkedin.com/feed/update/urn:li:activity:1/ or https://lnkd.in/abc, or see linkedin.com/company/proseware."], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""]] },
-    companies: { c: { "carla muestra": { t: "U", n: "Carla Muestra" }, juliamuestra: { t: "U", n: "@juliamuestra" }, litware: { t: "P", n: "Litware Example" }, northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Litware Example": "litware", "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam", "Carla Muestra": "carla muestra", "@juliamuestra": "juliamuestra" } },
+    companies: { c: { "carla muestra": { t: "U", n: "Carla Muestra" }, "paula muestra": { t: "U", n: "Paula Muestra" }, juliamuestra: { t: "U", n: "@juliamuestra" }, litware: { t: "P", n: "Litware Example" }, northwind: { t: "P", n: "Northwind Example (via Ana Example, Recruiter)" }, fabrikam: { t: "P", b: "checked", n: "Fabrikam Example", ai: ["H", "Made-up"], gd: [4.1, 10, "https://example.com/6"], news: [["2026-10-01", "neg", "A made-up round of job cuts", "https://example.com/7"]] }, "accenture example": { t: "C", b: "checked", n: "Accenture Example", ai: ["H", "Made-up"], news: [["2026-10-01", "mix", "Made-up", "https://example.com/8"]] } }, a: { "Litware Example": "litware", "Accenture Example": "accenture example", "Northwind Example (via Ana Example, Recruiter)": "northwind", "Fabrikam Example": "fabrikam", "Carla Muestra": "carla muestra", "CARLA MUESTRA": "carla muestra", "@juliamuestra": "juliamuestra" } },
   };
   const before = problems(files), out = clean(files), after = problems(out), text = JSON.stringify(out);
   const cases = [
@@ -128,7 +131,7 @@ function selfTest() {
     ["the newest posting comes first", out.core.r.map((r) => r[ID]).join() === "c,a,g,j"],
     ["the texts stay with their rows", out.detail.r[1][TEXT] === "Write to [address removed]"],
     ["no private name is left", !/Ana Example|ana@/.test(text)],
-    ["a role that a person posted under an own name stays out, with its link and its company", !/Carla|carla|@julia|juliamuestra/.test(text) && !out.core.r.some((r) => r[ID] === "i" || r[ID] === "k") && out.people.length === 2],
+    ["a role that a person posted under an own name stays out, with its link and its company", !/carla|paula|@julia|juliamuestra/i.test(text) && !out.core.r.some((r) => r[ID] === "i" || r[ID] === "k") && out.people.length === 2],
     ["the same name on a company's own board stays", out.core.r.some((r) => r[ID] === "j")],
     ["a company's own name in brackets stays", text.includes("Fabrikam Example (an Adatum company)")],
     ["a role seen only on LinkedIn stays out, and one that was also seen on the company's site stays", out.left === 7 && !/"[fh]"/.test(JSON.stringify(out.core.r)) && out.core.r.some((r) => r[ID] === "g")],

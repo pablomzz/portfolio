@@ -53,6 +53,7 @@ function main([from, to]) {
   const { found, before, after, people } = make(from, to);
   // Read them, because a real company can have a person's name. Such a brand goes into apps/one-page/person-name.js. A real person's name goes nowhere.
   [...new Set(people)].forEach((name) => console.log("NAME " + name));
+  if (people.length) console.log("Read each NAME, and copy none of them into a file, a pull request or a report.");
   found.forEach((p) => console.log("PERSONAL " + p));
   console.log(found.length ? "publish set: stopped, nothing was written" : `publish set: ${after} of ${before} roles in public/, ${people.length} left out because a person posted them under an own name, nothing personal in public/`);
   return found.length ? 1 : 0;
