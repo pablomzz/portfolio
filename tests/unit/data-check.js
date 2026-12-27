@@ -1,18 +1,16 @@
-// Fast data checks (step 7), no browser: node unit/data-check.js [srcdir]
-// Loads apps/kit/src/data/*.js once per goal in a sandbox and checks the content the page relies on.
+// Fast data checks (step 7), no browser: node unit/data-check.js
+// Loads the data scripts once per goal in a sandbox and checks the content the page relies on.
 const fs=require("fs"),path=require("path"),vm=require("vm");
-const src=process.argv[2]||path.join(__dirname,"..","..","apps","kit","src");
-// v106: packs are JSON (apps/kit/src/packs/*.json), joined into the data scripts the same way build.js does.
-const packCheck=require(path.join(__dirname,"..","..","tools","pack-check.js"));
-const pdir=path.join(src,"packs"),virt={};
-(fs.existsSync(pdir)?fs.readdirSync(pdir).filter(f=>f.endsWith(".json")):[]).forEach(f=>{const p=JSON.parse(fs.readFileSync(path.join(pdir,f),"utf8"));
- const probs=packCheck(p,f);console.log((probs.length?"  FAIL ":"  ok ")+f+" passes the pack check "+probs.slice(0,5).join("; "));if(probs.length)process.exitCode=1;
+// 261226: the packs and the data scripts are joined by the code that joins them for the page (tools/assemble.js), so a part that
+// the page has cannot be missing here. Until then this file joined them in its own way, and did not know the list of documents.
+const {packScripts,parts,SRC:src}=require(path.join(__dirname,"..","..","tools","assemble.js"));
+const {files:packs,virt,problems}=packScripts();
+packs.forEach(f=>{const p=JSON.parse(fs.readFileSync(path.join(src,"packs",f),"utf8")),probs=problems.filter(x=>x.startsWith(f+": "));
+ console.log((probs.length?"  FAIL ":"  ok ")+f+" passes the pack check "+probs.slice(0,5).join("; "));if(probs.length)process.exitCode=1;
  /* v184 (lean core): one required target a week (the core, index 0); \"extra\" holds at most five. */
  const badW=p.weeks.filter(w=>w.target.length!==1||w.c!==0||(w.extra&&w.extra.length>5));
- console.log((badW.length?"  FAIL ":"  ok ")+f+" week targets: exactly 1 required (the core, index 0), at most 5 extra"+(badW.length?" (weeks "+badW.map(w=>w.n).join(",")+")":""));if(badW.length)process.exitCode=1;
- const {_var,...body}=p;virt["05-pack-"+f.replace(/\.json$/,"")+".js"]="const "+_var+"="+JSON.stringify(body)+";";});
-const files=fs.readdirSync(path.join(src,"data")).filter(f=>f.endsWith(".js")).concat(Object.keys(virt)).sort();
-const code=files.map(f=>virt[f]||fs.readFileSync(path.join(src,"data",f),"utf8")).join("\n")+"\n;({RESOURCES,WEEKS,CARDS,COMPETENCIES,PARTS,PHASES,PACK,WEEK0,PREP_WEEKS,CLOSE_WEEK})";
+ console.log((badW.length?"  FAIL ":"  ok ")+f+" week targets: exactly 1 required (the core, index 0), at most 5 extra"+(badW.length?" (weeks "+badW.map(w=>w.n).join(",")+")":""));if(badW.length)process.exitCode=1;});
+const code=parts("data",virt).map(p=>p.text).join("\n")+"\n;({RESOURCES,WEEKS,CARDS,COMPETENCIES,PARTS,PHASES,PACK,WEEK0,PREP_WEEKS,CLOSE_WEEK})";
 let bad=0;const ok=(c,m)=>{console.log((c?"  ok ":"  FAIL ")+m);if(!c)bad++;};
 
 for(const goal of ["ai","atl","fdpm","safety","aen"]){

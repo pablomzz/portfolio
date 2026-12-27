@@ -52,7 +52,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run check:private` | Fails when a personal file or a personal address is in the repository. |
 | `npm run check:push` | Reads every commit that is not on a remote yet, and fails on a secret, a personal file or a personal email address in any of them. |
 | `npm run lint` | `lint:tools` (ESLint on the build, tools and tests) and `lint:src` (the page source as the build joins it). Any error or warning fails; prefix a name with `_` to keep it unused on purpose. |
-| `npm test` | All browser suites of the kit's full page and the visual guard, one after another (about 20 minutes). |
+| `npm test` | All browser suites of the kit's full page and the visual guard, one after another (about 20 minutes). It ends with 1 when one of them fails. In a fresh clone the guard has no baseline and fails, so use `npm run test:quick` there. |
 | `npm run test:quick` | The same without the guard. `ONLY="name1 name2" npm test` runs named suites. |
 | `npm run release -- <n> <yymmdd> "<line>"` | Adds the Version history line, bumps, builds `out<n>.html`, checks, and starts the suites. See the release steps in `apps/kit/README.md`. |
 | `npm run pack:source -- <file>` | Packs the source into one text bundle for the project. |
