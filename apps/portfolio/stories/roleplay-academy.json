@@ -1,7 +1,21 @@
 {
+ "need": {
+  "job": {
+   "en": "When I want to lead my first game, I want to practise where a mistake costs nothing, so I can enjoy it with real people.",
+   "es": "Cuando quiero dirigir una partida por primera vez, quiero practicar donde un error no cueste nada, para disfrutarla con personas reales."
+  },
+  "instead": {
+   "en": "A long rule book, videos of other groups, or waiting for someone else to lead.",
+   "es": "Un manual largo, videos de otros grupos, o esperar a que dirija otra persona."
+  },
+  "doubt": {
+   "en": "It is hard to do it badly in front of friends. So there are five short levels, and the person leads only in the last two.",
+   "es": "Cuesta hacerlo mal delante de amistades. Por eso hay cinco niveles cortos, y recién en los dos últimos dirigís vos."
+  }
+ },
  "why": {
-  "en": "People learn to lead a table by leading one, and a safe place to practise is hard to find. Here Claude is that table, and five short levels lead from player to game master.",
-  "es": "A dirigir una mesa se aprende dirigiendo, y cuesta encontrar un lugar seguro para practicar. Acá esa mesa es Claude, y cinco niveles cortos llevan de jugar a dirigir."
+  "en": "People learn to lead a table by leading one. Here Claude is that table, and five short levels lead from player to game master.",
+  "es": "A dirigir una mesa se aprende dirigiendo. Acá esa mesa es Claude, y cinco niveles cortos llevan de jugar a dirigir."
  },
  "choice": {
   "en": "Claude tells the story, and the page keeps the rules. The page rolls the dice, and a level counts only with an exact quote of what the person said for each goal.",

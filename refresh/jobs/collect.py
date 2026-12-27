@@ -7,6 +7,10 @@ import datetime, hashlib, json, os, re, sys
 import boards, feeds, rules
 
 here = os.path.dirname(os.path.abspath(__file__))
+ARGENTINA = datetime.timezone(datetime.timedelta(hours=-3))
+
+
+def day(now=None): return (now or datetime.datetime.now(ARGENTINA)).astimezone(ARGENTINA).date()
 
 
 def slim(j, today):
@@ -24,7 +28,7 @@ def main(argv):
     few = int(argv[argv.index('--few') + 1]) if '--few' in argv else None
     out = next((a for a in argv if a.endswith('.json')), None)
     if not out: sys.exit(__doc__)
-    today = datetime.date.today()
+    today = day()
     rows, live, systems = boards.collect(boards.load(os.path.join(here, 'boards.json')), few)
     more, sites = feeds.collect(few)
     slimmed = {j['id']: j for j in (slim(r, today) for r in rows + more) if j}

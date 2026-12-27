@@ -1,5 +1,5 @@
 """python3 refresh/jobs/test_refresh.py   the rules, the harvest and the merge, with made-up roles and no network."""
-import copy, datetime, hashlib, json, os, sys, tempfile
+import contextlib, copy, datetime, hashlib, json, os, sys, tempfile
 from unittest import mock
 
 sys.dont_write_bytecode = True
@@ -66,12 +66,18 @@ def cases():
     twins = [page('a1', 'Agile Coach', A), page('a2', 'Agile Coach', B)]
     yield 'two roles of the page never merge', len(run(twins, harvest())[0]) == 2
 
+    at = lambda *t: collect.day(datetime.datetime(*t, tzinfo=datetime.timezone.utc)).isoformat()
+    yield 'a harvest of Sunday evening has the day of Sunday', (at(2026, 12, 28, 1), at(2026, 12, 28, 3)) == ('2026-12-27', '2026-12-28')
+
     with tempfile.TemporaryDirectory() as tmp:
         old, new, file = (os.path.join(tmp, x) for x in ('old', 'new', 'h.json'))
         os.mkdir(old)
         core, detail = merge.pack(PRIOR, datetime.date(2026, 12, 21), FX)
         for name, data in zip(merge.FILES, (core, detail, {'c': {}, 'a': {}})): json.dump(data, open(os.path.join(old, name), 'w'))
         yield 'the files read back as they were', merge.read(old)[0] == PRIOR
+        json.dump({'day': '2026-12-21', 'live': {}, 'rows': []}, open(file, 'w'))
+        with contextlib.redirect_stdout(None): merge.main([old, file, os.path.join(tmp, 'late')])
+        yield 'the board shows the day of the harvest, and not the day of the merge', json.load(open(os.path.join(tmp, 'late', 'jobs-core.json')))['base'] == '2026-12-21'
         json.dump({'live': {'https://jobs.example.com/northwind': []}, 'rows': []}, open(file, 'w'))
         try: merge.main([old, file, new, '--today', '2026-12-22']); stopped = False
         except SystemExit as err: stopped = 'STOP' in str(err)
