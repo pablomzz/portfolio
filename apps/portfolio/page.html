@@ -464,6 +464,7 @@ pick.addEventListener('pointerdown',()=>{walk=false});
 pick.addEventListener('change',()=>{if(!walk)location.hash=pick.value;walk=false});
 pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
 
+const HUB='{{hub}}',bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 /* What inside.js, in each page of a project, needs from this page. */
 window.PORTFOLIO={
  sounds,
@@ -473,7 +474,6 @@ window.PORTFOLIO={
  brought:id=>bring.give(id),
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';if(location.hash==='#'+id)go();else location.hash=id},
 };
-const HUB='{{hub}}',bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 wide=box.clientWidth;settle();
 go();
 ready=true;mark(now);
