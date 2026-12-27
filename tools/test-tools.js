@@ -215,6 +215,23 @@ const tests = [
     const r = run(root, "check-config.js", { CONFIG_ROOT: dir, CONFIG_TODAY: today });
     return r.status === 1 && /^CONFIG REVIEW\.md has no "## Passes" section$/m.test(r.out) && /^CONFIG REVIEW\.md has no tally rule/m.test(r.out) && /^config check: 2 problem\(s\)$/m.test(r.out);
   }],
+  ["measures: a plan counts as merged in a merge commit and in a squash commit, and a plan older than the history counts as neither", () => {
+    const dir = tempDir(), g = (...args) => execFileSync("git", args, { cwd: dir, env, stdio: "ignore" });
+    const save = (message, files) => { for (const [file, text] of Object.entries(files)) write(dir, file, text); g("add", "-A"); g("commit", "-qm", message); };
+    fs.mkdirSync(path.join(dir, "tools"));
+    for (const t of ["lib.js", "measures.js", "check-intent.js", "check-spec.js"]) fs.copyFileSync(path.join(root, "tools", t), path.join(dir, "tools", t));
+    g("init", "-q", "-b", "main");
+    save("chore: the history starts here", { "docs/plan/old.md": plan(risk), "docs/intent/i.md": "# I\n", "docs/spec/README.md": "x\n", "docs/project/version-log.md": "x\n", "docs/project/loop-learnings.md": "x\n", "CLAUDE.md": "x\n" });
+    g("checkout", "-qb", "side");
+    save("docs(plan): by a merge", { "docs/plan/merged.md": plan(risk) });
+    g("checkout", "-q", "main");
+    g("merge", "-q", "--no-ff", "-m", "Merge pull request #7 from me/side", "side");
+    save("feat: by a squash (#8)", { "docs/plan/squashed.md": plan(risk) });
+    save("docs(plan): with no pull request, but see (#8) for the reason", { "docs/plan/direct.md": plan(risk) });
+    const stages = JSON.parse(run(dir, "measures.js", {}, ["--json"]).out).stages, of = (n) => stages.find((x) => x.stage === n);
+    const by = Object.fromEntries(of("Build").rows.map((r) => [path.basename(r.file, ".md"), r["merged PR"]]));
+    return by.merged === "#7" && by.squashed === "#8" && by.direct === "not merged by a PR" && by.old === "older than this history" && of("Deploy").values["merged PRs"] === 2;
+  }],
   ["a self-test inside a git hook leaves the repository of the hook alone", () => {
     const real = repo([], []), head = () => execFileSync("git", ["log", "--all", "--format=%H"], { cwd: real, env, encoding: "utf8" });
     const before = head();
