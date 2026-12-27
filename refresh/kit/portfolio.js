@@ -21,7 +21,7 @@ const fits = (from, to, list) => (Array.isArray(from) ? Array.isArray(to) && to.
 
 // The documents as they will be after the list, in English only.
 function after(now, list) {
-  const next = Object.fromEntries(Object.keys(TEXTS).map((name) => [name, new Map(now[name].map(({ id, data }) => { const { es, ...english } = data; return [id, english]; }))]));
+  const next = Object.fromEntries(Object.keys(TEXTS).map((name) => [name, new Map(now[name].map(({ id, data }) => [id, Object.fromEntries(Object.entries(data).filter(([k]) => k !== "es"))]))]));
   for (const { op, path: at, data } of list) {
     const [name, id] = at.split("/");
     if (!next[name] || !["set", "update"].includes(op) || (op === "update" && !next[name].has(id))) throw new Error(`this list has a write that a refresh does not make: ${op} ${at}`);
