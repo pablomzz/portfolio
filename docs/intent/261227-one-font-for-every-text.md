@@ -24,9 +24,9 @@ Each text that a person reads is in Inter, on the front page and in all ten proj
 - None.
 
 ## Done when
-- [ ] A check finds no other text font in the built pages, and it fails when one comes back.
-- [ ] A browser test finds Inter behind the texts of each project, in both languages.
-- [ ] The dense screens show no cut text that they did not have before, on a phone and on a computer.
+- [x] A check finds no other text font in the built pages, and it fails when one comes back.
+- [x] A browser test finds Inter behind the texts of each project, in both languages.
+- [x] The dense screens show no cut text that they did not have before, on a phone and on a computer.
 - [ ] The owner has seen the screens before and after.
 
 ## Status

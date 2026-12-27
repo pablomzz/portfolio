@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261227: one font for every text
+
+- **Learned:** eight fonts for running text had come in, one project at a time, and nobody had chosen the sum. Each one was a fair choice alone. A list of all ten side by side showed it in a minute.
+- **Learned:** a style can name a font that no page loads. The survival kit named Lexend, and its visitors saw another one. Read the font that the browser drew, and not the one in the source.
+- **Learned:** a field for a file gets its width from the font. With Inter it was wider than a phone of 320 pixels, and only with the font loaded. The test in the pull request has no network, so it could not see it. The same pages were read once more with the fonts.
+- **Rule or check changed:** `npm run check:text` fails when a page of the portfolio names another text font, and `npm run test:portfolio` looks at the texts on the screen. Rule 3 of `apps/portfolio/STUDIO.md` is new. The plan is `docs/plan/261227-one-font-for-every-text.md`.
+- **Open:** nobody has looked at it on an iPhone yet.
+
 ## 261227: the need that each project is for
 
 - **Learned:** each story said why its maker made it, and none said when another person would need it, or what that person uses instead. The view of Jobs to be Done showed the gap. A full canvas would have been too much, so three short texts went in and the repeated ones went out.
