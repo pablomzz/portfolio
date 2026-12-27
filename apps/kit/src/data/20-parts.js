@@ -10,7 +10,7 @@ const PREP_WEEKS = {2:PACK.prep["2"],3:PACK.prep["3"]};
 const CLOSE_WEEK = PACK.close;
 const EXTRA_WEEKS = [PREP_WEEKS[2], PREP_WEEKS[3], CLOSE_WEEK];
 const TEAM_BOUNDARY = "Working alone. Use only your own work, sample data or public data, under a written working agreement with yourself. No data is split by person. Never put employer or client data in your own sandbox. If the work is for your employer, its rules on data and publishing apply. Mark every sign-off as your own review.";
-const DEMO_SOLO = "Demo: record a five-minute demo of something running, then talk through What, So What, Now What. Keep the link. Where the checkpoint names a leader or a panel, write them a one-page memo and mark it as not reviewed.";
+const DEMO_SOLO = "Demo: record a five-minute demo of something running, then talk through What, So What, Now What. Keep the link. The recording that the checkpoint asks for counts as this demo.";
 const DEMO_TEXT = "Demo day: each person has three minutes with the cohort. Show something running live, then talk through What, So What, Now What. If the cohort cannot meet, show your partner.";
 const PART_TARGETS = PACK.targets;
 /* v21: the entry bar for starting a later part directly. Tick what you can show, link it, start there. */

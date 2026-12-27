@@ -99,7 +99,7 @@ function validate(conf) {
 
 // One point per first-parent "Merge pull request #N" commit, oldest first. The value is the hours from
 // the oldest commit the merge brought in (its author date, which a rebase keeps) to the merge commit
-// (its committer date). The same merges as tools/measures.js reads. `cwd` is the repo, the kit by default.
+// (its committer date). A squash commit has no such start, so it is left out. `cwd` is the repo, the kit by default.
 function gitSeries(cwd = root) {
   if (!tryGit(["rev-parse", "HEAD"], cwd)) return { skip: "not a git checkout" };
   if (tryGit(["rev-parse", "--is-shallow-repository"], cwd) === "true") return { skip: "shallow clone, the history is cut off" };
