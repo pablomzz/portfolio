@@ -1,7 +1,7 @@
-// node refresh/kit/portfolio.js <folder of the kit> <folder of the portfolio> <writes.json> [spanish.json]
+// node refresh/kit/portfolio.js <folder with the saved collections> <checked.json> <writes.json> [spanish.json]
 // node refresh/kit/portfolio.js --self-test
-// Compares the five collections of the kit's page with their copies in the Live portfolio, and writes the list for db_write.
-// Each folder holds what db_list saved: news.txt, resources.txt, roles.txt, checks.txt and sources.txt.
+// Takes the list that check-batch.js made, and writes the list for db_write in the Live portfolio, where the name of each collection
+// starts with "reinvention-kit-". The folder holds what db_list saved: news.txt, resources.txt, roles.txt, checks.txt and sources.txt.
 // The portfolio shows the kit in two languages, so a document there also has "es": the Spanish of its notes. Each Spanish
 // text has a mark of the English one: { "why": ["88 A free course ", "Un curso..."] }. When the English changes, the mark no
 // longer fits. The page then shows the English, and this script asks for new Spanish in writes.json.missing.json.
@@ -18,6 +18,17 @@ const sorted = (x) => (Array.isArray(x) ? x.map(sorted) : x && typeof x === "obj
 const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
 const isText = (t) => typeof t === "string" && t.trim() !== "";
 const fits = (from, to, list) => (Array.isArray(from) ? Array.isArray(to) && to.length === from.length && to.every(isText) : isText(to) && to.length <= (LONGEST[list] || Infinity));
+
+// The documents as they will be after the list, in English only.
+function after(now, list) {
+  const next = Object.fromEntries(Object.keys(TEXTS).map((name) => [name, new Map(now[name].map(({ id, data }) => { const { es, ...english } = data; return [id, english]; }))]));
+  for (const { op, path: at, data } of list) {
+    const [name, id] = at.split("/");
+    if (!next[name] || !["set", "update"].includes(op) || (op === "update" && !next[name].has(id))) throw new Error(`this list has a write that a refresh does not make: ${op} ${at}`);
+    next[name].set(id, op === "update" ? { ...next[name].get(id), ...data } : data);
+  }
+  return Object.fromEntries(Object.entries(next).map(([name, docs]) => [name, [...docs].map(([id, data]) => ({ id, data }))]));
+}
 
 function compare(kit, copy, spanish = {}) {
   const ops = [], missing = {}, wrong = [];
@@ -54,11 +65,17 @@ function selfTest() {
   const copy = { ...none, news: [{ id: "a", version: 7, data: second.ops[0].data }], roles: [{ id: "r", version: 7, data: second.ops[1].data }] };
   const changed = { ...kit, news: [{ id: "a", version: 4, data: { title: "T", why: "A course that costs 20 USD." } }] };
   const later = compare(changed, copy);
+  const run = (list, more) => compare(after(copy, list), copy, more), closed = run([{ op: "update", path: "roles/r", data: { open: "closed" }, ifVersion: 7 }]), throws = (list) => { try { run(list); return false; } catch { return true; } };
+  const added = run([{ op: "set", path: "checks/FND-01", data: { ok: false, note: "The page moved." } }], { "checks/FND-01": { note: "La página se mudó." } });
   const tests = [
     ["a new document goes in, and its Spanish is asked for", first.ops.length === 2 && !first.ops[0].data.es && first.missing["news/a"].why === "A free course."],
     ["the Spanish goes in with its mark", second.ops[0].data.es.why[0] === mark("A free course.") && second.ops[1].data.es.asks[1][1] === "Dos." && !Object.keys(second.missing).length],
     ["nothing to write when both are the same", compare(kit, copy).ops.length === 0],
     ["a changed text loses its old Spanish, and the version goes along", later.ops.length === 1 && !later.ops[0].data.es && later.ops[0].ifVersion === 7 && !!later.missing["news/a"]],
+    ["an empty list changes nothing", run([]).ops.length === 0 && !Object.keys(run([]).missing).length],
+    ["a change of one field keeps the others and their Spanish, and names the version", closed.ops.length === 1 && closed.ops[0].path === "reinvention-kit-roles/r" && closed.ops[0].ifVersion === 7 && closed.ops[0].data.open === "closed" && closed.ops[0].data.where === "London" && closed.ops[0].data.es.where[1] === "Londres"],
+    ["a new document goes in with its Spanish", added.ops.length === 1 && added.ops[0].data.es.note[1] === "La página se mudó." && !added.ops[0].ifVersion && !Object.keys(added.missing).length],
+    ["a delete, another collection, or a change of what is not there stops", throws([{ op: "delete", path: "news/a" }]) && throws([{ op: "set", path: "backlog/a", data: {} }]) && throws([{ op: "update", path: "news/z", data: {} }])],
     ["a list with a line too few is refused", compare(kit, none, { "roles/r": { asks: ["Uno."] } }).wrong.length === 1],
   ];
   for (const [name, ok] of tests) if (!ok) console.log(`FAIL ${name}`);
@@ -67,10 +84,11 @@ function selfTest() {
   return bad ? 1 : 0;
 }
 
-function main([kit, copy, out, spanish]) {
-  if (kit === "--self-test") return selfTest();
-  if (!out) { console.error("usage: node refresh/kit/portfolio.js <folder of the kit> <folder of the portfolio> <writes.json> [spanish.json]"); return 2; }
-  const { ops, missing, wrong } = compare(read(kit), read(copy), spanish ? JSON.parse(fs.readFileSync(spanish, "utf8")) : {});
+function main([folder, list, out, spanish]) {
+  if (folder === "--self-test") return selfTest();
+  if (!out) { console.error("usage: node refresh/kit/portfolio.js <folder with the saved collections> <checked.json> <writes.json> [spanish.json]"); return 2; }
+  const now = read(folder), file = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+  const { ops, missing, wrong } = compare(after(now, file(list)), now, spanish ? file(spanish) : {});
   fs.writeFileSync(out, JSON.stringify(ops, null, 1) + "\n");
   fs.writeFileSync(out + ".missing.json", JSON.stringify(missing, null, 1) + "\n");
   wrong.forEach((w) => console.log("not used: " + w));
@@ -78,5 +96,5 @@ function main([kit, copy, out, spanish]) {
   return wrong.length ? 1 : 0;
 }
 
-module.exports = { compare, mark };
+module.exports = { after, compare, mark };
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
