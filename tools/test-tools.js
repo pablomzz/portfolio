@@ -1,6 +1,6 @@
 // node tools/test-tools.js
 // Fixture tests for the builder checks that had none: check-plan-order, check-fix-order, check-plan-diff,
-// check-loop, check-config and lib. Each test builds a small temp repo or folder, runs the check there, and
+// check-loop, check-config and lib, and for what runs the suites of the kit. Each test builds a small temp repo or folder, runs the check there, and
 // compares the exit code and output. The git checks run from a copy of the script and tools/lib.js
 // inside the temp repo, because they read the repo that holds them. Prints PASS or FAIL per test, then
 // "tool tests: N/M ok", and exits 1 on any failure. It lives in tools/, not tests/ (the owner gate).
@@ -85,6 +85,36 @@ const base = { PLAN_BASE: "base" };
 const today = "261221";
 
 const tests = [
+  ["tests/run.sh: it ends with 1 when a suite fails, and with 0 when none does", () => {
+    const end = (code) => {
+      const dir = tempDir();
+      for (const f of ["tests/run.sh", "tools/setup-browser.sh"]) { fs.mkdirSync(path.join(dir, path.dirname(f)), { recursive: true }); fs.copyFileSync(path.join(root, f), path.join(dir, f)); }
+      write(dir, "tests/unit/data-check.js", `process.exit(${code});\n`);
+      const r = spawnSync("bash", [path.join(dir, "tests", "run.sh")], { env: { ...env, ONLY: "data-check", NOGUARD: "1", PLAYWRIGHT_BROWSERS_PATH: dir }, encoding: "utf8" });
+      return `${r.status} ${r.stdout.trim().split("\n").at(-1)}`;
+    };
+    return end(1) === "1 DONE bad=1" && end(0) === "0 DONE bad=0";
+  }],
+  ["each suite gives an exit code, and each part of one that opens a plan or a check of a fixed day also fixes its clock", () => {
+    // Read on 26 December 2026: what these look at is the same in each week of the plan and after it.
+    const read = ["changemgmt-verify.js", "commitverify.js", "nav-more-verify.js", "reports-card-flags-verify.js", "part-start-words-verify.js"];
+    const suites = fs.readdirSync(path.join(root, "tests")).filter((f) => /\.js$/.test(f) && !["serve.js", "simlib.js", "stub.js"].includes(f));
+    const wrong = suites.filter((f) => {
+      const text = fs.readFileSync(path.join(root, "tests", f), "utf8");
+      const starts = /(startDate|ck): ?"20\d\d-|ensurePage\([^)]*"20\d\d-/, clock = /clock\.(install|setFixedTime)|setFakeNow/;
+      // Each makeSim starts new pages with the real clock, so each part needs its own.
+      return !/process\.exit(Code|\()/.test(text) || (!read.includes(f) && text.split("makeSim(").some((part) => starts.test(part) && !clock.test(part)));
+    });
+    if (wrong.length) console.log(`  look at tests/${wrong.join(", tests/")}`);
+    return suites.length > 40 && !wrong.length;
+  }],
+  ["data-check: it joins the data scripts as the page does, with the list of documents", () => {
+    const dir = tempDir();
+    for (const f of ["apps/kit/src", "tools", "tests/unit"]) fs.cpSync(path.join(root, f), path.join(dir, f), { recursive: true });
+    write(dir, "docs/plan/a.md", "x\n");
+    write(dir, "apps/kit/src/data/99-uses-the-list.js", 'const FIRST_PLAN = REPO_DOCS.plan[0];\nif (FIRST_PLAN !== "a") throw new Error("no plan");\n');
+    return spawnSync("node", [path.join(dir, "tests", "unit", "data-check.js")], { env, encoding: "utf8" }).status === 0;
+  }],
   ["check-plan-order: plan then src passes", () => {
     const r = run(repo(["check-plan-order.js"], [["docs(plan): a", { "docs/plan/a.md": plan(risk) }], ["feat: a", { "apps/kit/src/a.js": "a\n" }]]), "check-plan-order.js", base);
     return r.status === 0 && /^plan order: ok, 2 commit\(s\) ahead of base$/m.test(r.out);

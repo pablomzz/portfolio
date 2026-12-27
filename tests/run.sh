@@ -1,6 +1,7 @@
 #!/bin/bash
 # tests/run.sh: runs every suite one after another from tests/ (the suites read reinvention-kit.html here).
 # Writes one line per suite: "  name fail=0" when it passes, "FAILED name exit N" when not, then "DONE bad=N".
+# It ends with 1 when a suite failed.
 # A suite that ends with a script error (exit 2) is run once more, and its line says so.
 # Rebuilt in v150: the source bundle had lost this file (tools/pack-source.sh excluded tests/run*).
 cd "$(dirname "$0")"
@@ -37,3 +38,5 @@ for f in *-verify.js plr-smoke.js escape-audit.js verify_topics2.js commitverify
 done
 run guard node guard/snap.js reinvention-kit.html check
 echo "DONE bad=$bad"
+# 261226: a failed suite is a failed run, so npm test and a script see it without reading the last line.
+[ "$bad" -eq 0 ]

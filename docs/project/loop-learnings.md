@@ -18,6 +18,14 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Rule or check changed:** `npm run check:moved` tests the page of a move, and `apps/portfolio/moved/smoke.js` walks the whole way in a browser. The plan is `docs/plan/261226-one-hub.md`.
 - **Open:** the older pages and the portfolio are not published with this change. Nobody has yet used it on the real claude.ai.
 
+## 261226: a failed suite says so, and a plan of October is over
+
+- **Learned:** two suites saved a plan that starts on 5 October and used the real clock. Its twelve weeks end on 27 December, so both would have turned red on a Monday with no change by anyone. One of them is in a check that every pull request needs. A third one would have followed in March, and nobody would have known, because it could not end red. `npm run later` moves the clock of the checks without a browser only.
+- **Learned:** a list of suites ended with 0 whatever they said, and one suite did the same. A test that cannot end red is not a test.
+- **Learned:** the check of the data joined the parts of the page in its own way, so the page had a part that the check did not know. One thing is joined in one place.
+- **Rule or check changed:** `npm run test:tools` runs `tests/run.sh` with a suite that fails, looks for an exit code in each suite, and names one with a fixed day and no clock. The plan is `docs/plan/261226-tests-that-say-red.md`.
+- **Open:** none.
+
 ## 261226: a checkpoint that says 40 minutes holds 40 minutes
 
 - **Learned:** in October the label of nine checkpoints went from 90 to 40 minutes, and the tasks stayed. A label is a promise, and nothing compared it with the tasks. Each step now says its own minutes, so the text itself can be added up.
