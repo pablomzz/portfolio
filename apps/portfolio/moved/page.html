@@ -6,7 +6,7 @@
 <title>{{title}}</title>
 <meta name="claude:search" content="{{search}}">
 <meta name="description" content="{{search}}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 {{shapes}}{{light}}
 :root{color-scheme:light dark;--own:{{colour}};--st-own:{{colour}};--st-paper:var(--ground);--ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--line:light-dark(#dfe1e6,#3d3f43);--focus:light-dark(#0c66e4,#85b8ff);--serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -21,7 +21,7 @@ main{max-width:680px;margin:0 auto;padding:8px max(20px,4vw) 64px}
 :focus-visible,.tongue:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
 .label{margin-top:clamp(12px,7vh,64px);font-weight:500;font-size:15px}
 h1{margin-top:6px;font:400 clamp(38px,9vw,64px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
-.say{margin-top:14px;max-width:36ch;font:italic 400 clamp(18px,4.6vw,22px)/1.4 var(--serif)}
+.say{margin-top:14px;max-width:40ch;font-size:clamp(17px,4.4vw,19px);line-height:1.5}
 .was{margin-top:10px;font-size:15px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);cursor:pointer;text-decoration:none;background:var(--own);color:#fff}

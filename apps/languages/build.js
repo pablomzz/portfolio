@@ -105,6 +105,13 @@ function missingTexts(id, lang, dir) {
   return [...found];
 }
 
+// The texts in the file of a source's own language that the source does not have. A text that changed without its translation leaves one.
+function oldTexts(id, dir) {
+  const { own } = PROJECTS[id], here = path.join(dir, "projects", id), used = new Set(), see = (t) => { used.add(nameOf(t)); return t; };
+  for (const f of filesIn(here).filter(isPage)) { const text = fs.readFileSync(path.join(here, f), "utf8"); if (f.endsWith(".html")) words.inPage(text, see); else words.inScript(text, see); }
+  return Object.keys(textsOf(id, own)).filter((t) => !used.has(t));
+}
+
 function main([what, id, lang, file]) {
   if (what === "--add") {
     const filled = JSON.parse(fs.readFileSync(file, "utf8")), all = textsOf(id, lang), wrong = [];
@@ -129,8 +136,10 @@ function main([what, id, lang, file]) {
     if (what === "--check") {
       const bad = Object.entries(PROJECTS).filter(([p]) => !id || p === id).map(([p, { own }]) => { const other = own === "en" ? "es" : "en"; return [p, other, missingTexts(p, other, dir)]; }).filter(([, , list]) => list.length);
       bad.forEach(([p, other, list]) => console.log(`${p}: ${list.length} texts have no ${other} yet, such as "${list[0].slice(0, 80)}"`));
-      console.log(bad.length ? "languages check: failed. Run --missing, write the texts, then --add." : "languages check: ok");
-      return bad.length ? 1 : 0;
+      const old = Object.keys(PROJECTS).filter((p) => !id || p === id).map((p) => [p, oldTexts(p, dir)]).filter(([, list]) => list.length);
+      old.forEach(([p, list]) => console.log(`${p}: ${list.length} texts in texts/${p}.${PROJECTS[p].own}.json are not in its source, such as "${list[0].slice(0, 80)}". Did a text change without its translation?`));
+      console.log(bad.length ? "languages check: failed. Run --missing, write the texts, then --add." : old.length ? "languages check: failed. Write the new text in that file, and take the old one out." : "languages check: ok");
+      return bad.length || old.length ? 1 : 0;
     }
   } finally { done(); }
   console.error("usage: node apps/languages/build.js --check | --missing <id> <language> <file.json> | --add <id> <language> <file.json>");

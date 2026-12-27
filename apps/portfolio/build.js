@@ -8,6 +8,7 @@ const path = require("path");
 const publicData = require("../one-page/public-data.js");
 const languages = require("../languages/build.js");
 const studio = require("./studio/build.js");
+const { text: inInter } = require("./studio/text.js");
 const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
 const about = require("./about.js");
@@ -165,6 +166,14 @@ function addInside(p, dest) {
   }
 }
 
+// Inter for every text of a project, in each of its files. It comes last, because it reads the look of the studio too.
+function setText(p, dest) {
+  for (const f of files(dest).filter((x) => /\.(html|css|js)$/.test(x))) {
+    const from = fs.readFileSync(f, "utf8"), to = inInter(p.id, path.relative(dest, f), from);
+    if (to !== from) fs.writeFileSync(f, to);
+  }
+}
+
 // The profile of the first reader of the Job Funnel shows scores that are in the job files. The files here have none, or made-up ones,
 // so the owner of this page sets up a search like any other person.
 function forEveryone(all) {
@@ -203,6 +212,7 @@ function build(dest, jobFiles, { oneLanguage = false } = {}) {
     if (!oneLanguage && languages.PROJECTS[p.id]) languages.build(own, p.id);
     shareHere(p, own);
     addInside(p, own);
+    if (!oneLanguage) setText(p, own);   // the check of the languages reads the texts as the source has them
   }
   fs.copyFileSync(path.join(__dirname, "inside.js"), path.join(dest, "inside.js"));
   fs.writeFileSync(path.join(dest, "index.html"), html);

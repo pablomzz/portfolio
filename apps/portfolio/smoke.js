@@ -161,6 +161,10 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     const look = studio(p.id);
     const has = await f.evaluate((l) => ({ style: Boolean(document.querySelector("#studio")), light: !l?.ground || getComputedStyle(document.querySelector(l.ground), "::after").pointerEvents === "none", hidden: [...document.querySelectorAll("h1,h2")].filter((h) => h.checkVisibility() && getComputedStyle(h).color === "rgba(0, 0, 0, 0)" && getComputedStyle(h).backgroundImage === "none").length }), look && { ground: look.ground });
     check(at + p.name + " has the look of the studio, or none on purpose", has.style === Boolean(look) && has.light && !has.hidden, has);
+    // A paragraph, a row, a button and a field are texts to read, so they are in Inter. Amounts and codes keep a face with equal widths.
+    const odd = await f.evaluate(() => [...document.querySelectorAll("p,li,button,label,input,select,textarea")].filter((e) => e.checkVisibility() && (e.matches("input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea") || [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())))
+      .map((e) => [getComputedStyle(e).fontFamily.split(",")[0].replace(/"/g, ""), e]).filter(([face, e]) => face !== "Inter" && !/mono/i.test(face) && !e.closest("h1,h2,h3,.names,.mark,.leaflet-container")).map(([face, e]) => `${face}: ${e.tagName} ${(e.textContent || e.id).trim().slice(0, 30)}`).slice(0, 5));
+    check(at + p.name + " has its texts in Inter", !odd.length, odd);
     await shot(p.id);
     await page.click("#bar .back");
     await page.waitForFunction((id) => document.querySelector("#app").hidden && document.activeElement === document.querySelector(`#${id} .act a`), p.id);
@@ -570,7 +574,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   const page = await openPage(context, url, errors);
   await page.addScriptTag({ content: AXE });
   const hash = () => new URL(page.url()).hash, onSlide = (id) => page.waitForFunction((x) => document.querySelector("#stories").hidden && document.querySelector("#app").hidden && !document.getElementById(x).inert && document.activeElement === document.querySelector(`#${x} .how`), id);
-  for (const p of projects) {
+  for (const p of projects.map((x) => ({ ...x, need: stories.read(x.id).need }))) {
     const name = es ? p.es.name : p.name;
     await choose(page, p.id);
     await stands(page, p.id);
@@ -589,6 +593,7 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
     check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Yo decido qué" : "I decide what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
     check(at + p.name + " says what it shows about the work of Pablo, and has no date", seen.text.includes(es ? "Qué muestra de mi trabajo" : "What it shows about my work") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
+    check(at + p.name + " says the need it is for, and whose words they are", [es ? "Para qué necesidad es" : "The need it is for", es ? "la necesidad para la que diseño" : "the need that I design for", ...(p.need ? Object.values(p.need).map((t) => t[es ? "es" : "en"]) : ["no need in the story"])].every((t) => seen.text.includes(t)), seen.text);
     check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
     if (shots) await page.screenshot({ path: path.join(shots, `built-${p.id}-${width}-${colorScheme}.png`), fullPage: true });
     await page.click(`#stories [data-of="${p.id}"] .back`);
@@ -757,7 +762,7 @@ async function main(shots) {
   check("the page asks for no name and no address of a visitor", !needs(projects).user.scopes, needs(projects).user);
   const story = stories.read(projects[0].id), wrong = (change) => stories.problems(projects[0], { ...story, ...change }).join("; ");
   check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
-  check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
+  check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /need: doubt" has no text in en/.test(wrong({ need: { ...story.need, doubt: {} } })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
   const rules = needs(projects).db.rules.map((r) => r.path);
   check("each database rule has the project's id, and none is for a collection that nothing reads", rules.length && !rules.some((r) => /cohort/.test(r)) && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
 
