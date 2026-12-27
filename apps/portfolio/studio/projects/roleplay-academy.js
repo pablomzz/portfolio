@@ -5,9 +5,9 @@ module.exports = {
   label: ".label", quiet: ".quiet", nav: ".views", tab: ".views button", now: ".views button[aria-selected=true]",
   main: "button.pri", second: ".second,.bar button:not(.pri)", card: ".view>.card,.side>.card,#closing,.demo", press: ".tok,.due .lv", close: ".end",
   marks: { ...Object.fromEntries(Object.entries(GAMES).map(([id, name]) => [`.gi[data-g="${id}"]`, name])), "#t-play": "die", "#t-practice": "pen", "#t-progress": "star", "#t-real": "people", "#t-settings": "wrench" },
-  own: `:root{--st-serif:"Crimson Pro",Georgia,serif;--st-soft:color-mix(in oklab,var(--st-ink) 90%,var(--st-paper))}
+  own: `:root{--st-soft:color-mix(in oklab,var(--st-ink) 90%,var(--st-paper))}
 body{--st-own:var(--moss);--st-deep:color-mix(in srgb,var(--acc) 72%,#000);--st-hills:.62;--st-high:62%;--st-air:20%;--st-warm:58%;background:var(--bg)!important;padding-bottom:40px}
-.opening{padding-block:clamp(14px,5vh,54px) clamp(6px,2vh,22px)}.opening h1{font-size:clamp(36px,6.6vw,66px)}.opening .st-quiet,.quiet{font-size:clamp(19px,2.2vw,23px)!important}
+.opening{padding-block:clamp(14px,5vh,54px) clamp(6px,2vh,22px)}.opening h1{font-size:clamp(36px,6.6vw,66px)}.opening .st-quiet,.quiet{font-size:clamp(17px,2vw,19px)!important}
 .st-card{background:var(--card)!important}#play .opening{max-width:none}
 footer{color:var(--ink)!important}
 /* The views: a drawing and a word. */
@@ -32,5 +32,5 @@ footer{color:var(--ink)!important}
 /* The close: the game on its hill, under a sun. */
 #closing .dawn{margin:calc(clamp(20px,4vw,40px)*-1) calc(clamp(20px,4vw,40px)*-1) 16px;padding:26px 0 34px;position:relative;isolation:isolate;border-radius:16px 16px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#ffd98a80,transparent 44%),linear-gradient(color-mix(in oklab,var(--moss) 16%,var(--card)),var(--card))}
 #closing .dawn::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:color-mix(in oklab,var(--moss) 46%,var(--card));-webkit-mask:var(--hz) center/max(100%,700px) 100%;mask:var(--hz) center/max(100%,700px) 100%}
-.end{font-size:26px!important;text-align:center;margin:26px 0 14px}`,
+.end{font-size:20px!important;text-align:center;margin:26px 0 14px}`,
 };

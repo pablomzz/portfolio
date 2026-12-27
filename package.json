@@ -20,6 +20,7 @@
     "check:plan-diff": "node tools/check-plan-diff.js",
     "check:config": "node tools/check-config.js",
     "check:secrets": "node tools/check-secrets.js",
+    "check:text": "node apps/portfolio/studio/text-check.js --self-test && node apps/portfolio/studio/text-check.js",
     "check:intent": "node tools/check-intent.js --self-test && node tools/check-intent.js",
     "check:fix-order": "node tools/check-fix-order.js",
     "check:flow": "node tools/flow.js --self-test && node tools/flow.js --check",

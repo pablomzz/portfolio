@@ -8,7 +8,7 @@
 <meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and ten projects to open and try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;
 --ground:light-dark(#fff,#1f1f21);--ink:light-dark(#172b4d,#e2e3e6);--soft:light-dark(#44546f,#a9abaf);--line:light-dark(#dfe1e6,#3d3f43);
@@ -50,7 +50,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .slide h2{font:400 clamp(34px,9.6vw,46px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 .slide.me .say{max-width:44ch;text-wrap:pretty}
 .intro{display:grid;gap:10px;margin-bottom:22px;max-width:62ch;font-size:16px;line-height:1.5}
-.slide .say{font:italic 400 18px/1.38 var(--serif);margin-top:10px;max-width:32ch;text-wrap:balance}
+.slide .say{font:400 17px/1.45 var(--sans);margin-top:10px;max-width:32ch;text-wrap:balance}
 .idea{margin-top:10px;max-width:46ch;font-size:16px;line-height:1.45;text-wrap:pretty}
 .can{margin:0 0 22px;max-width:62ch;font-size:16px;line-height:1.5}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
@@ -97,7 +97,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .names [aria-current]{background:var(--own);color:#fff}
 .names [aria-current] .d{background:none}.names [aria-current] .d::before{background:#fff}
 footer{grid-area:foot;padding:20px var(--gutter) 28px;color:var(--soft)}
-footer span{display:block;font:italic 400 19px/1.4 var(--serif)}
+footer span{display:block;font:400 17px/1.45 var(--sans)}
 footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:table;padding:10px 0}
 
 footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}
@@ -128,7 +128,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .me .act{margin:20px 0 24px}.me h3{margin-bottom:8px}.me .first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;max-width:1040px}.me .first li{border:0}.me .first a{align-items:flex-start;flex-wrap:wrap;gap:8px;height:100%;min-height:0;padding:14px 16px;border-radius:14px;background:var(--ground);font-size:19px}.me .first a::before{display:none}.me .first a span{flex:1}.me .first a::after{margin-top:8px}
  .slide.me.light::before{inset:58% 0 0}
  .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
- .slide .say{font-size:clamp(20px,1.7vw,25px);margin-top:14px;max-width:36ch}.slide.me .say{max-width:52ch}
+ .slide .say{font-size:clamp(18px,1.4vw,21px);margin-top:14px;max-width:40ch}.slide.me .say{max-width:52ch}
  .act{margin:20px 0 clamp(20px,4svh,40px)}
  .first .all{display:none}
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
@@ -167,7 +167,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories h1{padding:0;margin-top:clamp(20px,5vw,56px);font:500 15px/1.4 var(--sans);letter-spacing:0;outline:0}
 #stories h1 b{display:block;margin-top:6px;font:400 clamp(38px,6.4vw,76px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
 .shows div{margin-top:12px;padding-left:20px;border-left:4px solid var(--own)}.shows div p{margin:0;padding:0;border:0}.shows div p+p{margin-top:14px}
-#stories .say{margin-top:12px;font:italic 400 clamp(18px,1.8vw,23px)/1.4 var(--serif);max-width:36ch}
+#stories .say{margin-top:12px;font:400 clamp(17px,1.6vw,20px)/1.5 var(--sans);max-width:40ch}
 #stories .say.wide{max-width:62ch}
 #stories .act{margin:22px 0 0}
 #stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
@@ -175,8 +175,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 .why{display:grid;gap:32px;padding-top:clamp(36px,4vw,52px)}
 .why p,.why ul{margin-top:10px;max-width:62ch}
 .why li{padding:7px 0;border-top:1px solid var(--line)}.why li:first-child{border:0;padding-top:0}
-.shows{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.shows p{margin-top:12px;padding-left:20px;border-left:4px solid var(--own);max-width:52ch;font:400 clamp(19px,1.9vw,24px)/1.45 var(--serif)}
-.need{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.need .job{margin-top:16px;max-width:46ch;font:400 clamp(19px,1.9vw,24px)/1.45 var(--serif)}
+.shows{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.shows p{margin-top:12px;padding-left:20px;border-left:4px solid var(--own);max-width:56ch;font:400 clamp(17px,1.6vw,20px)/1.55 var(--sans)}
+.need{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;padding:0 var(--gutter)}.need .job{margin-top:16px;max-width:50ch;font:400 clamp(17px,1.6vw,20px)/1.55 var(--sans)}
 .need>div{display:grid;gap:24px;margin-top:20px}.need h3{margin:0}.need h3+p{margin-top:8px;max-width:62ch}
 .stages,.ways,.proof,.path,.also{padding-top:clamp(40px,5.5vw,72px)}
 .ways>div,.also dl{display:grid;gap:24px;margin-top:16px}
@@ -220,7 +220,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 max(24px,8vw) 12vh;color:var(--soft)}
 #frames p:empty{display:none}
 #frames b{font:300 clamp(44px,7vw,84px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink)}
-#frames i{font:italic 300 clamp(19px,2.2vw,26px)/1.35 var(--serif)}
+#frames i{font:normal 400 clamp(17px,1.8vw,21px)/1.45 var(--sans)}
 #frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
 #note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 #frames iframe.coming{opacity:0}

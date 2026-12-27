@@ -9,7 +9,7 @@ One page that holds the projects of this repository. It starts with a slide abou
 3. Add the project to `apps/languages/build.js`, and write its texts in the other language. `apps/languages/README.md` says how. The build stops when a text is missing.
 4. Add the project to `apps/portfolio/pictures.js`, and run it. It takes two pictures of 1440 by 900, `apps/portfolio/pictures/<id>.en.jpg` and `<id>.es.jpg`.
 5. Write how it was built, in `apps/portfolio/stories/<id>.json`. The part below says how. The build stops without it.
-6. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry.
+6. Choose its look in `apps/portfolio/studio/build.js`, by the rules in `STUDIO.md`. The build stops without an entry. Name its text fonts in `apps/portfolio/studio/text.js`, so that its texts are in Inter as well.
 7. Run `npm run test:portfolio`, then publish the page again.
 
 Leave out `"selector": true`. It is only for a page that has the row of links at its top, now the kit and the Job Funnel.
@@ -60,6 +60,7 @@ The projects look like the work of one studio. The look comes from the survival 
 
 - **On each slide and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
 - **Inside a project:** `studio/`. The build adds it as one style, so no project changes its source.
+- **The text font:** `studio/text.js` puts Inter behind every text, on the page and in each project. Titles keep the face of their project.
 
 It does not move for a person who asks for less motion. High contrast takes each ground away, so there the drawings get the colour of the text, and an outline shows the view that is open.
 
