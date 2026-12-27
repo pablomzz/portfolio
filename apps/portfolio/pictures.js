@@ -9,6 +9,7 @@ const { chromium } = require("playwright");
 const { serve } = require("../one-page/test-page.js");
 const languages = require("../languages/build.js");
 const studio = require("./studio/build.js");
+const { text: inInter } = require("./studio/text.js");
 const { build: kit } = require("../kit/build.js");
 const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build: survivalKit } = require("../survival-kit/build.js");
@@ -45,7 +46,7 @@ async function main(only) {
       build(path.join(dir, id));
       languages.build(path.join(dir, id), id);
       const look = studio.layer(id, colours[id]);   // as in the portfolio
-      for (const f of ["index.html", "en/index.html", "es/index.html"].map((x) => path.join(dir, id, x)).filter((x) => fs.existsSync(x))) fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/<\/head>/i, (end) => look + end));
+      for (const f of ["index.html", "en/index.html", "es/index.html"].map((x) => path.join(dir, id, x)).filter((x) => fs.existsSync(x))) fs.writeFileSync(f, inInter(id, f, fs.readFileSync(f, "utf8").replace(/<\/head>/i, (end) => look + end)));
       const { own } = languages.PROJECTS[id];
       for (const f of shared) fs.copyFileSync(path.join(dir, id, f), path.join(dir, id, "es", f));
       await Promise.all(["en", "es"].map(async (lang) => {

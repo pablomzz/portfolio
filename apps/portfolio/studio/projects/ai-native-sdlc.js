@@ -11,7 +11,7 @@ body .rounds li.on,body .stages [aria-expanded=true] .ic,body .stages button:hov
 body{--st-air:15%;--st-warm:44%;--st-hills:.52;--st-high:64%;--ink-soft:light-dark(#575046,#bdb6aa)}
 .card,.stage-text{background:var(--mm-card)!important}
 .st-title{font-size:clamp(44px,8vw,68px)!important;line-height:1.04!important}h1.warn{font-size:clamp(32px,6vw,50px)!important}h1.last{font-size:clamp(38px,7vw,60px)!important}
-.lead{font-size:clamp(19px,2.4vw,22px)!important}
+.lead{font-size:clamp(17px,2vw,19px)!important}
 .open .prompt{margin-top:14px}
 [data-screen="welcome"] .open{padding-top:clamp(0px,2vh,20px)}
 /* A drawing for each stage, and one line that joins them. "body" comes first, because the page has its own styles after these. */
@@ -27,5 +27,5 @@ body[data-screen="private"]{--st-air:34%;--st-hills:.7}
 body .out .quiet-btn{color:var(--st-ink);text-decoration:none;background:color-mix(in oklab,var(--st-paper) 84%,transparent);border-radius:999px;padding:0 18px}
 body .sun{width:210px;height:210px;background:radial-gradient(circle,#ffd98a,#ffe3a899 46%,#ffe3a800 70%)}
 body .recap-item{grid-template-columns:auto minmax(0,1fr);gap:6px 18px;padding:20px 0}body .recap-item::before{padding-top:7px}
-body .bye{font-size:24px!important;color:var(--st-ink)!important}`,
+body .bye{font-size:19px!important;color:var(--st-ink)!important}`,
 };

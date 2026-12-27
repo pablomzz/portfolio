@@ -10,7 +10,7 @@ const path = require("path");
 const { root } = require("./lib");
 
 const AT_ONCE = 4;
-const RUN = ["check:hooks", "test:tools", "check:cases", "check:evals", "test:release", "check:push", "check:playbook", "check:languages", "check:refresh", "test:bands", "check:signals", "check:spec",
+const RUN = ["check:hooks", "test:tools", "check:cases", "check:evals", "test:release", "check:push", "check:text", "check:playbook", "check:languages", "check:refresh", "test:bands", "check:signals", "check:spec",
   "check:secrets", "check:data", "check:scope", "check:copy", "check:loop", "check:plan", "check:plan-diff", "check:dates", "check:config", "check:intent", "check:fix-order", "check:review-evals", "check:risk",
   "check:ready", "check:flow", "check:impact", "check:scores", "check:settings", "check:hours", "test:pack-edit", "check:funnel", "check:job-files", "check:projects", "check:pages", "check:public", "check:private"];
 // A reason for each one that this run leaves out.
