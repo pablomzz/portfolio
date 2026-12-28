@@ -2,7 +2,7 @@
 
 [En español](recorrido.md)
 
-One person owns ten small projects here, and Claude builds them. This page shows how the work moves, stage by stage, and where to see that it is true. **It is work in progress.** The rounds were built on one day, 23 December 2026, on two months of history. The stages and the three levels (crawl, walk, run) come from ["The path to an AI-native SDLC: where and how to start"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start). This is independent work. Anthropic did not make, review or endorse it.
+One person owns 10+ small projects here, and Claude builds them. This page shows how the work moves, stage by stage, and where to see that it is true. **It is work in progress.** The rounds were built on one day, 23 December 2026, on two months of history. The stages and the three levels (crawl, walk, run) come from ["The path to an AI-native SDLC: where and how to start"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start). This is independent work. Anthropic did not make, review or endorse it.
 
 ## What we learned first
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pablo Mazzeo: AI transformation and enablement</title>
 <meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI transformation and enablement. It starts with a short introduction and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
-<meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and ten projects to open and try.">
+<meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and 10+ projects to open and try.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -46,7 +46,11 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
 .label,.me .what,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
-.label{margin-bottom:8px}.what{display:block}.me .what{margin-bottom:2px}.me :is(.what,.label){letter-spacing:.07em}
+.label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.what{display:block}.me .what{margin-bottom:2px}.me :is(.what,.label){letter-spacing:.07em}
+/* How the project stands. A decommissioned one keeps its place and loses its weight: grey, last, and no filled button. */
+.status{display:inline-block;padding:1px 9px;border:1px solid color-mix(in oklab,var(--ink) 45%,transparent);border-radius:99px;font:500 12px/1.5 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
+#stories .status{margin-top:14px}
+.past .shot img{filter:grayscale(.8)}
 .slide h2{font:400 clamp(34px,9.6vw,46px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 .slide.me .say{max-width:44ch;text-wrap:pretty}
 .intro{display:grid;gap:10px;margin-bottom:22px;max-width:62ch;font-size:16px;line-height:1.5}
@@ -57,8 +61,8 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .act a{position:relative;background:var(--own);color:#fff}
 .act a:hover{filter:brightness(.9)}
-.act button,.act .how{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
-.act .how{color:var(--ink)}.act button:hover,.act .how:hover{background:var(--ground);filter:none}
+.act button,.act .how,.past .act a{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
+.act .how,.past .act a{color:var(--ink)}.act button:hover,.act .how:hover,.past .act a:hover{background:var(--ground);filter:none}
 .uses{align-self:center;padding:0 4px;font-size:14px}
 
 /* The first slide is about Pablo: who, four places to start, and the facts that support it. */
@@ -85,7 +89,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .more dl{display:grid;gap:2px;margin-top:12px}
 .more dt{color:var(--soft);font-size:14px}.more dd+dt{margin-top:6px}
 
-/* The ten names. The one that shows is filled with its colour, as the views in the survival kit are. */
+/* The names. The one that shows is filled with its colour, as the views in the survival kit are. */
 .names{grid-area:names;padding:14px calc(var(--gutter) - 6px) 0}
 .names h2{margin:14px 6px 4px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .names small{display:block;margin-top:1px;color:var(--soft);font:400 13px/1.25 var(--sans);letter-spacing:0}.names [aria-current] small{color:#fff}
@@ -105,7 +109,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
 @media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
 @media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names .d{display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
 
-/* On a computer: the ten names on the left, and the slides fill the rest of the window. */
+/* On a computer: the names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
  :root{--next:44px;--gap:16px}
  main{grid-template:"by slides" auto "here slides" auto "names slides" auto "foot slides" 1fr/clamp(270px,24vw,340px) minmax(0,1fr);min-height:100svh;align-items:start}
@@ -144,7 +148,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}}
 /* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
-   It is on each slide, and on the screen while a project opens. A slide has no lines of light, because ten of them slow down a phone. */
+   It is on each slide, and on the screen while a project opens. A slide has no lines of light, because so many of them slow down a phone. */
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
 isolation:isolate;position:relative;background:radial-gradient(circle at var(--x,72%) var(--y,24%),var(--glow),transparent 46%),linear-gradient(var(--sky),var(--deep))}
 .light::before,.light::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
@@ -226,7 +230,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames iframe.coming{opacity:0}
 @media(max-width:1479px){#bar .to{display:none}}
 @media(min-width:1480px){#bar select{display:none}}
-/* On paper: the ten projects, one under the other, with what each one does. */
+/* On paper: all the projects, one under the other, with what each one does. */
 @media print{.how,.first .all,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>

@@ -1,4 +1,4 @@
-// node apps/quality-smoke.js [project] ["part of a name"]   asks the same hard questions of each page of the ten projects, in Chromium
+// node apps/quality-smoke.js [project] ["part of a name"]   asks the same hard questions of each page of the projects, in Chromium
 // Each project has its own rules and cases. This asks what every page must do, whoever made it, in both languages:
 //   - it opens with no error, has a language, a title and one main part, and no other site can hold it back;
 //   - it fits a phone of 320 pixels with no sideways scroll (WCAG 2.2, 1.4.10);
@@ -13,7 +13,7 @@ const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
 const { serve } = require("./one-page/test-page.js");
-const { build } = require("./portfolio/build.js");
+const { build, readList } = require("./portfolio/build.js");
 
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const AT_ONCE = 4;
@@ -701,11 +701,11 @@ const STORIES = [
     is(low.texts > 10 && !low.weak.length, low);
     await context.close();
   }],
-  ["portfolio", "on paper the front page has the ten projects, with what each one does", async (browser, origin, is) => {
+  ["portfolio", "on paper the front page has all the projects, with what each one does", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "index.html");
     await page.emulateMedia({ media: "print" });
     const seen = await page.evaluate(() => [...document.querySelectorAll(".slide")].filter((s) => s.checkVisibility() && s.querySelector(".more")?.checkVisibility()).map((s) => { const r = s.getBoundingClientRect(); return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top) }; }));
-    is(seen.length === 10 && seen.every((r, i) => r.left >= 0 && r.right <= 1281 && (!i || r.top > seen[i - 1].top)), seen);
+    is(seen.length === readList().length && seen.every((r, i) => r.left >= 0 && r.right <= 1281 && (!i || r.top > seen[i - 1].top)), seen);
     await context.close();
   }],
 ];

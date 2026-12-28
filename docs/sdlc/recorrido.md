@@ -2,7 +2,7 @@
 
 [In English](tour.md)
 
-Acá una persona tiene diez proyectos chicos, y Claude los construye. Esta página muestra cómo avanza el trabajo, etapa por etapa, y dónde comprobarlo. **Es un trabajo en curso.** Las rondas se hicieron en un solo día, el 23 de diciembre de 2026, sobre dos meses de historia. Las etapas y los tres niveles (gatear, caminar, correr) vienen de ["The path to an AI-native SDLC: where and how to start"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start). Es un trabajo independiente. Anthropic no lo hizo, ni lo revisó, ni lo avala.
+Acá una persona tiene 10+ proyectos chicos, y Claude los construye. Esta página muestra cómo avanza el trabajo, etapa por etapa, y dónde comprobarlo. **Es un trabajo en curso.** Las rondas se hicieron en un solo día, el 23 de diciembre de 2026, sobre dos meses de historia. Las etapas y los tres niveles (gatear, caminar, correr) vienen de ["The path to an AI-native SDLC: where and how to start"](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start). Es un trabajo independiente. Anthropic no lo hizo, ni lo revisó, ni lo avala.
 
 Los documentos enlazados están en inglés.
 

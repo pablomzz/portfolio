@@ -6,9 +6,9 @@ I have spent more than 20 years in software, as a developer, Scrum Master, manag
 
 Today, AI is part of that question. At Accenture I co-lead an initiative that helps engineers go from trying AI tools on their own to working with them as a team. I coach, I teach, and I build agents and small tools, so people have something real to try. I live in Córdoba, Argentina (GMT-3), and work in Spanish and English.
 
-This repository has ten of those small tools, which I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
+This repository has 10+ of those small tools, which I build with AI agents, and the way they are built. [![Checks](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pablomzz/portfolio/actions/workflows/ci.yml)
 
-- **[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all ten on one page, in English and in Spanish.
+- **[Open the live portfolio](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz)**: all of them on one page, in English and in Spanish.
 - **[About me](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#about)**: what I do in companies, how I work, my path, talks and certificates.
 - **[Write to me on LinkedIn](https://www.linkedin.com/in/pablomzz/)**
 
@@ -42,9 +42,9 @@ The way of working follows two public articles: ["The path to an AI-native SDLC"
 | <img src="apps/portfolio/pictures/job-funnel.en.jpg" width="260" alt="Job Funnel, its first screen"> | **Job Funnel** · Private data stays private<br>A board that follows each job application, with a coach for the CV and the interviews. The jobs in this code are made up.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#job-funnel) · [Code](apps/job-funnel/README.md) |
 | <img src="apps/portfolio/pictures/roleplay-academy.en.jpg" width="260" alt="Roleplay Academy, its first screen"> | **Roleplay Academy** · Practise with AI as a coach<br>Learn to play and to run tabletop roleplaying games, with 17 of them.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#roleplay-academy) · [Code](apps/roleplay-academy/README.md) |
 | <img src="apps/portfolio/pictures/mas-cerca.en.jpg" width="260" alt="Vaivén, its first screen"> | **Vaivén** · Know when to leave AI out<br>A kit of small tools to get closer to other people.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#mas-cerca) · [Code](apps/mas-cerca/README.md) |
-| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta** · Feedback from real data<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
 | <img src="apps/portfolio/pictures/lo-justo.en.jpg" width="260" alt="Clarita la Cuenta, its first screen"> | **Clarita la Cuenta** · Numbers that add up<br>Split a bar bill so that each person pays for what they had.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#lo-justo) · [Code](apps/lo-justo/README.md) |
 | <img src="apps/portfolio/pictures/noche-de-los-museos.en.jpg" width="260" alt="Noche de los Museos, its first screen"> | **Noche de los Museos** · A useful tool for a city<br>Walks between 97 places of the museum night in Córdoba. The night was 13 November 2026.<br>[Open, in Spanish](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#noche-de-los-museos) · [Code](apps/noche-de-los-museos/README.md) |
+| <img src="apps/portfolio/pictures/coreuta.en.jpg" width="260" alt="Coreuta, its first screen"> | **Coreuta** · Decommissioned: it still opens, and gets no new work<br>A singing coach for people who sing in a choir or at home.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#coreuta) · [Code](apps/coreuta/README.md) |
 
 The code builds each project in English and in Spanish, except chapters 01 to 23 of the guide, which are only in Spanish. The portfolio has both languages, and a page that belongs to one project has one. [How they fit together](apps/README.md).
 
@@ -53,7 +53,7 @@ The code builds each project in English and in Spanish, except chapters 01 to 23
 ```sh
 npm install
 npm run check                               # every check that needs no browser
-node apps/portfolio/build.js /tmp/portfolio # all ten on one page, in a new folder
+node apps/portfolio/build.js /tmp/portfolio # all of them on one page, in a new folder
 python3 -m http.server -d /tmp/portfolio 8000   # then open http://localhost:8000
 ```
 

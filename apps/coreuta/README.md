@@ -1,5 +1,7 @@
 # Coreuta
 
+**Status: decommissioned.** The portfolio still opens it, last in its list, and it gets no new work.
+
 It helps a person who sings in a choir or at home. They add a recording, and the page draws how close each note is. It also has warm-ups to sing with, an ear game, nine classic songs and a coach. The name is the Greek word for a member of the chorus. The page is a claude.ai artifact: https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here
