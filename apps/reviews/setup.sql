@@ -59,9 +59,10 @@ begin
 exception when others then return address;
 end $$;
 
+-- Each function that works with the day says its own time zone, so the day is the same one for every caller.
 -- "state" says what became of the comment: stars (there is none), waits, shown or hidden.
 create or replace function public.leave_review(p_project text, p_tool text, p_stars int, p_comment text, p_lang text, p_key text)
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+returns jsonb language plpgsql volatile security definer set search_path = '' set timezone = 'UTC' as $$
 declare
   per_tool constant int := 20;       -- one connection and one tool: a group on one wifi, with a change of mind
   per_visitor constant int := 40;    -- one connection and all tools
@@ -104,7 +105,7 @@ end $$;
 -- The average shows from five ratings on: before that, one person moves it too much, and a first high mark pulls the next ones up.
 -- "waiting" says how many comments wait for the owner, and nothing about them.
 create or replace function public.read_reviews(p_project text)
-returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+returns jsonb language plpgsql volatile security definer set search_path = '' set timezone = 'UTC' as $$
 begin
   delete from private.review_days where day < current_date;
   return (select coalesce(jsonb_object_agg(t.tool, jsonb_build_object('n', t.n, 'average', t.average, 'waiting', t.waiting, 'comments', t.comments)), '{}')

@@ -11,3 +11,11 @@
 `--stand-in` makes a preview whose reviews stay in the browser. `npm run test:site` opens the site in Chromium, in both languages.
 
 The workflow `site.yml` publishes it after each merge to main. The key in `site.json` is the publishable one, and it is public on purpose. The build refuses any other kind.
+
+## Visits
+
+`visits.js` counts a visit to the site and to each project. A project that opens on claude.ai counts when a person presses its button. There is no cookie, and an automated browser does not count.
+
+- One browser on one connection counts once a day for each project. The database keeps a coded mark of the two until the first call of the next day, and then only the number.
+- One connection adds ten a day at most, for an office behind one address. So the number is an estimate: a person counts again on another day or another network, and people who share an address and the same kind of phone can count as one. A day ends at midnight UTC.
+- The owner reads `visits_total` and `visits_by_day` in the Table Editor of Supabase. From 100 visits on, the foot of the front page shows the total.

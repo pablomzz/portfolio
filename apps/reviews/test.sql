@@ -114,6 +114,16 @@ begin
     reset role;
     select count(*) into rows from private.review_visits v where v.visitor = sha256(convert_to('203.0.113.7', 'UTF8')) or v.visitor = sha256('') or position(convert_to('203.0.113', 'UTF8') in v.visitor) > 0;
     seen := seen || format('%s|no address is saved, and no plain hash of one', rows = 0 and (select count(*) from private.review_visits) > 0);
+    perform set_config('request.headers', '{"cf-connecting-ip":"198.51.100.70"}', true);
+    set local role anon;
+    rows := 0;
+    for i in 1..50 loop
+      perform set_config('timezone', case when i % 2 = 0 then 'Etc/GMT-14' else 'Etc/GMT+12' end, true);
+      rows := rows + (public.leave_review('mas-cerca', 'ocho', 5, null, 'es', key2) ->> 'ok')::boolean::int; perform public.read_reviews('mas-cerca');
+    end loop;
+    perform set_config('timezone', 'UTC', true);
+    reset role;
+    seen := seen || format('%s|the limit holds whatever time zone the call says', rows = 20);
     update private.review_visits set n = 2000 where day = current_date;
     perform set_config('request.headers', '{"cf-connecting-ip":"198.51.100.77"}', true);
     set local role anon;

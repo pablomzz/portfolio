@@ -11,7 +11,7 @@ const TOOLS = require("./tools.json");
 const standIn = require("./stand-in.js");
 
 const here = (f) => path.join(__dirname, f), read = (f) => fs.readFileSync(here(f), "utf8");
-const RULES = 38;   // the lines of test.sql: a test that stops early must not look green
+const RULES = 39, VISITS = 21;   // the lines of test.sql: a test that stops early must not look green
 let bad = 0;
 const ok = (name, good, more = "") => { if (!good) bad += 1; console.log(`${good ? "ok  " : "FAIL"} ${name}${good ? "" : " " + JSON.stringify(more).slice(0, 400)}`); };
 
@@ -37,6 +37,8 @@ const SHOWN = { show: true, hide: false };
 async function main() {
   const listed = [...read("setup.sql").matchAll(/\('([a-z]+-[a-z-]+)', '([a-z][a-z0-9-]*)'\)/g)].map((m) => m[1] + "/" + m[2]), want = Object.entries(TOOLS).flatMap(([p, all]) => all.map((t) => `${p}/${t}`));
   ok("setup.sql has the tools of tools.json", listed.join() === want.join(), listed);
+  const places = [...read("visits.sql").matchAll(/^ {2}(?:\('.*)$/gm)].flatMap((l) => [...l[0].matchAll(/\('([a-z-]+)', '/g)].map((m) => m[1]));
+  ok("visits.sql counts the site and each project of the portfolio", places.sort().join() === ["site", "test", ...JSON.parse(fs.readFileSync(here("../projects.json"), "utf8")).map((p) => p.id)].sort().join(), places);
   ok("the stand-in has them too", JSON.stringify(standIn.TOOLS) === JSON.stringify(TOOLS));
   const page = fs.readFileSync(here("../mas-cerca/site/index.html"), "utf8"), block = /const TOOLS=\{([\s\S]*?)\}\};/.exec(page)[1];
   ok("Vaivén has them too", [...block.matchAll(/^ (\w+):\{/gm)].map((m) => m[1]).join() === TOOLS["mas-cerca"].join());
@@ -53,13 +55,16 @@ async function main() {
     // As a Supabase project starts: three roles, and a new thing in public is open to them.
     sql(`create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; grant usage on schema public to anon, authenticated, service_role;
       alter default privileges in schema public grant all on tables to anon, authenticated, service_role; alter default privileges in schema public grant all on functions to anon, authenticated, service_role;`);
-    sql(read("setup.sql")); sql(read("setup.sql"));
+    sql(read("setup.sql")); sql(read("setup.sql")); sql(read("visits.sql")); sql(read("visits.sql"));
     const lines = sql(read("test.sql")).trim().split("\n").map((l) => l.split("|"));
     lines.forEach(([, result, ...name]) => ok(`rules: ${name.join("|")}`, result === "ok"));
     ok("rules: all of them ran", lines.length === RULES, lines.length);
-    ok("rules: nothing stays after the tests", sql("select count(*) from public.reviews").trim() === "0");
-    ok("rules: only three functions are open to a visitor, and no table", sql(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'execute');
-      select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private') and c.relkind in ('r', 'v') and (has_table_privilege('anon', c.oid, 'select, insert, update, delete') or not c.relrowsecurity);`).trim() === "leave_review,read_reviews,take_back_review\n0");
+    const counted = sql(read("visits-test.sql")).trim().split("\n").map((l) => l.split("|"));
+    counted.forEach(([, result, ...name]) => ok(`visits: ${name.join("|")}`, result === "ok"));
+    ok("visits: all of them ran", counted.length === VISITS, counted.length);
+    ok("rules: nothing stays after the tests", sql("select (select count(*) from public.reviews) + (select count(*) from private.visit_counts) + (select count(*) from private.visit_marks)").trim() === "0");
+    ok("rules: only four functions are open to a visitor, and no table or view", sql(`select string_agg(p.proname, ',' order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'execute');
+      select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname in ('public', 'private') and c.relkind in ('r', 'v') and (has_table_privilege('anon', c.oid, 'select, insert, update, delete') or c.relkind = 'r' and not c.relrowsecurity);`).trim() === "count_visit,leave_review,read_reviews,take_back_review\n0");
 
     // The same questions to both.
     const store = {}, fake = standIn.database({ getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } });
