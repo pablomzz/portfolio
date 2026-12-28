@@ -21,6 +21,9 @@ None of these files was changed.
 | Part | Where | Terms |
 |---|---|---|
 | The streets of the map | `apps/noche-de-los-museos/site/index.html` | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| The same streets, in another colour | `apps/cordoba-cultural/`, whose build takes them from the map above. `source/walks.json` holds lengths and lines measured on them | The same: © OpenStreetMap contributors, ODbL 1.0 |
+| Coordinates and some places | `apps/cordoba-cultural/source/places.json` | [Overture Maps Foundation](https://docs.overturemaps.org/attribution/), places theme, mostly under [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) |
+| Dates, prices and names of activities | `apps/cordoba-cultural/source/activities.json` | Facts read on the page that each entry links. The words are this project's own |
 | The cards that adapt Liberating Structures | Chapter 00 of the survival guide, in `apps/survival-kit/source/library/` and its `en/` folder | Adapted from the work of Henri Lipmanowicz and Keith McCandless. These cards stay under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with changes: other words, and examples from Córdoba |
 | The topics of chapters 01 to 23 | `apps/survival-kit/source/library/` | They follow *The Book: The Ultimate Guide to Rebuilding Civilization* (Hungry Minds, all rights reserved). The words are the guide's own, and nothing of the book is here. The guide has no connection with it |
 | The names and values of the kit's colours | `apps/kit/src/style1.css` | They follow the Atlassian Design System. The styles were written for this project, no file of Atlassian is here, and Atlassian does not take part in it |

@@ -10,6 +10,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const cordoba = require("./cordoba-cultural/build.js");
 const loJusto = require("./lo-justo/build.js");
 const sdlc = require("./ai-native-sdlc/build.js");
 const survivalKit = require("./survival-kit/build.js");
@@ -20,6 +21,7 @@ const PAGES = {
   "survival-kit": survivalKit.page,
   "roleplay-academy": site("roleplay-academy"),
   "noche-de-los-museos": site("noche-de-los-museos"),
+  "cordoba-cultural": cordoba.html,
   "mas-cerca": () => ["index.html", "preguntas.html"].map((f) => fs.readFileSync(path.join(__dirname, "mas-cerca", "site", f), "utf8")).join("\n"),
   "ai-native-sdlc": sdlc.html,
   "augenloop-toolkit": () => toolkit.pages().map(toolkit.page).join("\n"),
@@ -84,11 +86,11 @@ function main(argv) {
   let bad = 0;
   for (const [name, page] of Object.entries(PAGES)) {
     const html = page();
-    const live = JSON.parse(fs.readFileSync(path.join(__dirname, name, "live.json"), "utf8"));
-    const same = crypto.createHash("sha256").update(html).digest("hex") === live.sha256;
+    const record = path.join(__dirname, name, "live.json"), live = fs.existsSync(record) && JSON.parse(fs.readFileSync(record, "utf8"));
+    const same = live && crypto.createHash("sha256").update(html).digest("hex") === live.sha256;
     const problems = check(name, html);
     problems.forEach((p) => console.log("PAGE " + p));
-    console.log(`${name}: ${same ? "same as" : "differs from"} the last page at its older address, ${live.version}`);
+    console.log(!live ? `${name}: it never had an older address` : `${name}: ${same ? "same as" : "differs from"} the last page at its older address, ${live.version}`);
     bad += problems.length;
   }
   console.log(bad ? `pages check: ${bad} problem(s)` : "pages check: ok");

@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -298,6 +298,22 @@ const STORIES = [
     await page.waitForTimeout(2000);
     const after = await lang(), list = await f.locator(".cards").count();
     is(stays && /^en/.test(before) && /^en/.test(after) && list > 0 && !errors.length, { stays, before, after, list, errors });
+    await context.close();
+  }],
+  ["cordoba-cultural", "without the map a route opens, goes into the own route, and is there after a reload", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/index.html", PHONE);
+    await context.route("**/leaflet*.js", (r) => r.abort());
+    // The routes change each week, so it takes the first one that goes out, on the day when the sources were read.
+    const { ts, title, stops, id } = await page.evaluate("window.__ts = Date.parse(A.map((a) => a.source.read).sort().pop()) + 15 * 36e5; (() => { const r = R.find((x) => outings(x).length); return { ts: window.__ts, id: r.id, title: r.title.es, stops: r.stops.map((x) => x.place) }; })()");
+    await page.addInitScript((t) => { window.__ts = t; }, ts);
+    await page.goto(`${origin}/projects/cordoba-cultural/index.html#route-${id}`);
+    await page.reload();
+    const said = await page.locator("#view").innerText();
+    await page.getByRole("button", { name: "Usarlo como base" }).click();
+    await page.reload();
+    await page.click("#tab-mio");
+    const mine = await page.locator("#view").innerText(), saved = await page.evaluate(() => localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith("cordoba-cultural.plan"))));
+    is(said.includes(title) && JSON.parse(saved).join() === stops.join() && mine.includes("Vaciar") && !errors.length, { said: said.slice(0, 200), saved, mine: mine.slice(0, 200), errors });
     await context.close();
   }],
   ["noche-de-los-museos", "the walks work when the map does not load, and Back closes a walk", async (browser, origin, is) => {
@@ -677,7 +693,7 @@ const STORIES = [
     is(!wrong.length, wrong);
   }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
-  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
+  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { forcedColors: "active", colorScheme: "dark" });
     const seen = await page.evaluate(() => {
       const all = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility());

@@ -5,7 +5,7 @@
 //   - a wrong text changes nothing.
 const fs = require("fs");
 const path = require("path");
-const { build } = require("./build.js");
+const { build, older } = require("./build.js");
 const { HUB } = require("../build.js");
 const { serve } = require("../../one-page/test-page.js");
 
@@ -20,7 +20,7 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
     const es = locale.startsWith("es"), at = `the old address, ${width}, ${es ? "Spanish" : "English"}: `, errors = [];
     const context = await browser.newContext({ viewport: { width, height: 760 }, colorScheme, locale });
     await context.addInitScript(...seed({ "rs2.main": '{"goal":"aen"}', "prepCba_plan": '{"a":"b"}' }));
-    for (const p of projects) {
+    for (const p of older(projects)) {
       const page = await openPage(context, old(p.id) + "#some-part", errors), name = es ? p.es.name : p.name, has = ["reinvention-kit", "survival-kit"].includes(p.id);
       const seen = await page.evaluate(() => ({ h1: document.querySelector("h1").textContent, text: document.body.innerText, to: document.querySelector("#open").href, card: document.querySelector("#mine").checkVisibility(), sideways: document.documentElement.scrollWidth - innerWidth, low: [...document.querySelectorAll("a,button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length, open: document.querySelector("#open").getBoundingClientRect().bottom, help: document.querySelector(".help")?.getBoundingClientRect().bottom || 0, mine: document.querySelector("#mine").getBoundingClientRect().top }));
       check(at + p.name, seen.h1 === name && seen.to === `${HUB}#${p.id}--some-part` && seen.card === has && seen.sideways <= 0 && !seen.low && seen.text.includes(es ? "Esta página se mudó" : "This page moved") && !/undefined|[{}]/.test(seen.text) && (has || seen.open <= 760), seen);

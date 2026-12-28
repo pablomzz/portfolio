@@ -15,6 +15,7 @@ const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build: survivalKit } = require("../survival-kit/build.js");
 const { build: sdlc } = require("../ai-native-sdlc/build.js");
 const { build: augenloop } = require("../augenloop-toolkit/build.js");
+const { build: cordoba } = require("../cordoba-cultural/build.js");
 const { build: loJusto } = require("../lo-justo/build.js");
 
 // How to build each project in a folder, and what to press before the picture. Each picture is 1440 by 900 pixels.
@@ -28,6 +29,8 @@ const PROJECTS = {
     // The page needs window.claude to start. Here it gets one that never answers.
     claude: () => { window.claude = { use: async () => () => new Promise(() => {}) }; } },
   "noche-de-los-museos": { build: site("noche-de-los-museos") },
+   // The routes change each week: the picture shows the first one that goes out.
+  "cordoba-cultural": { build: cordoba, ready: async (page) => { await page.click("#tab-recorridos"); await page.click('[data-open^="route:"]'); } },
   "mas-cerca": { build: site("mas-cerca") },
   "ai-native-sdlc": { build: sdlc },
   "augenloop-toolkit": { build: augenloop },

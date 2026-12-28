@@ -26,6 +26,7 @@ const PROJECTS = {
   "reinvention-kit": { own: "en", also: [], saved: ["CERT_STATUS", "CONVO_KINDS", "SEE_OPTS", "WO_KINDS", "convo_roles", "reviewer_roles", "opts"] },
   "survival-kit": { own: "es", also: ["esencial", "esenciales", "útil", "útiles", "ficha", "fichas", "bajo", "medio", "alto"], data: ["const CH=["], put: { "const CH=[": (lang) => require("../survival-kit/build.js").library(lang).slice(1) + ";" } },
   "noche-de-los-museos": { own: "es", also: ["lugar", "lugares"], data: ["const B=", "const KML="] },
+  "cordoba-cultural": { own: "es", also: [], data: ["const B=", "const D="] },
   "mas-cerca": { own: "es", also: [] },
   "ai-native-sdlc": { own: "en", also: ["exact"] },
   "augenloop-toolkit": { own: "en", also: { includes: (t) => TOOLKIT.has(t) || /^(#+ |\| [#A-Z]|(- )?\*{1,2}[A-Z]|Median\(|\$\{\d+\}% [a-z])/.test(t) } },

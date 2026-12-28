@@ -27,6 +27,7 @@ const SAVED = (() => {
     "mas-cerca": { keys: /^(mas-cerca-36|vaiven-(cuatro|cancion))$/, work: [[/./, "the two names and your place", "los dos nombres y el lugar donde quedaron"]] },
     "coreuta": { keys: /^coreuta\.state$/, work: [[/./, "your range and your practice", "tu rango y tu práctica"]], fresh: (store) => ({ ...store, ...("coreuta.state" in store ? { "coreuta.state": again(store["coreuta.state"], { at: Date.now() }) } : {}) }), account: (name) => (name === "state" ? "coreuta.state" : null) },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
+    "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
   };
   // One old page can hold the work of a second project: the kit had the job board for a while.
