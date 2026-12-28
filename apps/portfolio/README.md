@@ -17,6 +17,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 ## The front page
 
 - **Who:** the first slide and the page `#about` say who Pablo is. The texts are in `about.json`, and `about.js` makes both. Each fact is in the owner's own CV, and the owner reads a new one before a publish. The build stops when a text or its Spanish is missing.
+- **The first screen:** on a phone, the line on AI comes before the role, and the numbers from work come right after the buttons. A recruiter may read no further. `npm run test:portfolio` asks for both. On a computer the line on AI stands above the names.
 - **Where to start:** the first slide leads to the page about Pablo and to three projects. On a phone it also leads to the names, which stand below it. The foot, each story and `#about` have a way to write to Pablo.
 - **The idea:** under its line, each slide says the idea behind the project, in the words of its story. The line says what it does, and the idea says why it is in this portfolio. The first slide says what a person can do here (`here` in `about.json`).
 - **Two groups:** "AI at work" comes first. Each name shows the label first and the name of the project under it. Each slide has its label above the title.
@@ -33,7 +34,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 
 ## How each project was built
 
-Each slide has a link, "How it was built". It opens a page to read before the project: what it shows about Pablo, the need it is for, why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and what comes next. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
+Each slide has a link, "How it was built". It opens a page to read before the project: who does what (`WHO` in `stories.js`), what it shows about Pablo, the need it is for, why it exists, the choice behind it, what it is made of, the six stages of the AI-native SDLC, and what comes next. The address is `#coreuta-built`, so a person can send it. `stories.js` makes it.
 
 - `stories/<id>.json` has `need`, `why`, `choice`, `shows`, `with`, six `stages` and `open`, in English and in Spanish.
 - The readers are recruiters and hiring managers for AI champion, enablement and transformation roles. Be candid and positive: say what a mistake taught, and what comes next.

@@ -39,20 +39,21 @@ const write = (cls) => `<a class="${cls}" href="${LINKEDIN}" target="_blank" rel
 
 function slide(site) {
   return `  <div class="slide light me" id="about" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="about-name" style="--own:${COLOUR}" data-colour="${COLOUR}">
+   ${both("p", about.label, ' class="what"')}
    ${both("p", about.role, ' class="label"')}
    <h2 id="about-name">${esc(about.name)}</h2>
    ${both("p", about.line, ' class="say"')}
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
-   <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
-   ${both("p", site ? about.siteHere : about.here, ' class="can"')}
+   <ul class="facts">
+${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
+   </ul>
    <h3 data-es="Para empezar">Start here</h3>
    <ol class="first">
 ${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
     <li class="all"><button type="button" id="all">${both("span", about.all)}</button></li>
    </ol>
-   <ul class="facts">
-${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
-   </ul>
+   ${both("p", site ? about.siteHere : about.here, ' class="can"')}
+   <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
    ${both("p", about.words, ' class="words"')}
   </div>`;
 }
@@ -64,7 +65,7 @@ function view(projects, site) {
   return ` <article data-of="about" aria-labelledby="about-how" style="--own:${COLOUR}" hidden>
   <header class="light">
    <p class="top"><a class="back" href="#projects" data-es="Inicio">Home</a><button type="button" class="tongue" lang="es">Español</button></p>
-   <h1 id="about-how" tabindex="-1">${both("span", about.role)}<span class="vh">: </span><b>${esc(about.name)}</b></h1>
+   <h1 id="about-how" tabindex="-1">${both("span", about.label, ' class="what"')}<span class="vh">. </span>${both("span", about.role)}<span class="vh">: </span><b>${esc(about.name)}</b></h1>
    ${both("p", about.line, ' class="say"')}
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><button type="button" id="print" data-es="Imprimir o guardar en PDF">Print or save as PDF</button></p>
   </header>

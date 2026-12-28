@@ -45,8 +45,8 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
-.label,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
-.label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}
+.label,.me .what,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
+.label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.what{display:block}.me .what{margin-bottom:2px}.me :is(.what,.label){letter-spacing:.07em}
 /* How the project stands. A decommissioned one keeps its place and loses its weight: grey, last, and no filled button. */
 .status{display:inline-block;padding:1px 9px;border:1px solid color-mix(in oklab,var(--ink) 45%,transparent);border-radius:99px;font:500 12px/1.5 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 #stories .status{margin-top:14px}
@@ -126,7 +126,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
  .slide .d::before{width:26px;height:26px}
- .label{margin-bottom:10px}
+ .label{margin-bottom:10px}.me .what{display:none}   /* .here says it, beside the slide */
  .me{padding-top:clamp(24px,4svh,96px)}.me .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(14px,2.4svh,24px);max-width:1040px}.me .words{margin-bottom:clamp(18px,5svh,56px)}.me .facts li{padding-top:12px;border-top:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
  .me .intro{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;max-width:1040px;margin-bottom:clamp(16px,3svh,36px)}.me .first{margin-bottom:clamp(16px,3svh,32px)}
  .me .act{margin:20px 0 24px}.me h3{margin-bottom:8px}.me .first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;max-width:1040px}.me .first li{border:0}.me .first a{align-items:flex-start;flex-wrap:wrap;gap:8px;height:100%;min-height:0;padding:14px 16px;border-radius:14px;background:var(--ground);font-size:19px}.me .first a::before{display:none}.me .first a span{flex:1}.me .first a::after{margin-top:8px}
@@ -189,7 +189,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 .proof ul,.path ul{margin-top:16px}.proof li,.path li{display:grid;gap:6px;padding:18px 0;border-top:1px solid var(--line)}
 .proof h3,.path h3{margin:0}.path b{font:400 21px/1.2 var(--serif)}.path p{margin-top:6px}.proof p,.path p{max-width:62ch}
 .also dt{font:400 21px/1.2 var(--serif)}.also dd{margin-top:6px;max-width:62ch}
-.hands{color:var(--soft);margin-top:8px;max-width:62ch}
+.hands{color:var(--soft);margin-top:8px;max-width:62ch}.shows .hands{margin-top:8px;padding:0;border:0;max-width:62ch;font-size:16px;line-height:1.5}
 .stages ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:stage}
 .stages li{counter-increment:stage;display:grid;gap:10px;padding:22px 0;border-top:1px solid var(--line)}
 .stages h3{margin:0;display:flex;align-items:center;gap:12px;font:400 21px/1.2 var(--serif)}
