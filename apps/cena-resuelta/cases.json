@@ -1,0 +1,395 @@
+{
+ "built": {
+  "script": "build.js",
+  "page": "index.html"
+ },
+ "cases": [
+  {
+   "name": "a first visit shows one dinner, and no question",
+   "run": "(()=>{const s=blank();S=s;const n=tonight(),h=offer(n,dinner(n.ids[0]));return [S.nights.length,n.ids.length,n.step,(h.match(/<h2/g)||[]).length,/[¿?]/.test(h),/<(input|select)/.test(h)]})()",
+   "want": [
+    1,
+    1,
+    -1,
+    1,
+    false,
+    false
+   ],
+   "source": "The intent: one dinner for tonight, and the page asks nothing first."
+  },
+  {
+   "name": "a reload shows the same dinner",
+   "run": "(()=>{const a=tonight().ids[0];S=read(JSON.stringify(S));const b=tonight().ids[0];const fresh=pick(blank(),'2026-03-05',[]);return [a===b,fresh===pick(blank(),'2026-03-05',[]),!!dinner(a)]})()",
+   "want": [
+    true,
+    true,
+    true
+   ],
+   "source": "The spec: one dinner for each night, the same after a reload."
+  },
+  {
+   "name": "the night ends at 4 in the morning",
+   "run": "[dayOf(new Date(2026,2,6,3,59).getTime()),dayOf(new Date(2026,2,6,4,0).getTime()),dayOf(new Date(2026,2,5,21,0).getTime()),dayOf(new Date(2027,0,1,1,0).getTime())]",
+   "want": [
+    "2026-03-05",
+    "2026-03-06",
+    "2026-03-05",
+    "2026-12-31"
+   ],
+   "source": "The spec. One minute to four is still the night before, also on the first night of a year."
+  },
+  {
+   "name": "the first change is short, the second needs no fire, and there is no third",
+   "run": "(()=>{let bad=0;for(const d of [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5))){const s=blank(),a=pick(s,d,[]),b=pick(s,d,[a]),e=pick(s,d,[a,b]);if(dinner(a).cold||dinner(b).cold||dinner(b).min>15||!dinner(e).cold||pick(s,d,[a,b,e])!==''||new Set([a,b,e]).size!==3)bad++}return bad})()",
+   "want": 0,
+   "source": "The spec: a shorter dinner, then one with no cooking, and then an end."
+  },
+  {
+   "name": "no set of foods to avoid lets one of them through",
+   "run": "(()=>{let bad=0;for(const avoid of [...Array(32).keys()].map(m=>AVOID.map(a=>a[0]).filter((_,i)=>m>>i&1)))for(const d of [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5)).slice(0,40)){const s={...blank(),avoid},ids=[];for(let k=0;k<3;k++){const id=pick(s,d,ids);if(!id)break;ids.push(id);if(Object.keys(dinner(id).food).some(f=>(FOOD[f].has||[]).some(x=>avoid.includes(x))))bad++}}return bad})()",
+   "want": 0,
+   "source": "Five foods to avoid make 32 sets. None of them may show what it leaves out."
+  },
+  {
+   "name": "every set of foods to avoid still leaves a dinner for each night",
+   "run": "(()=>{let none=0;for(const avoid of [...Array(32).keys()].map(m=>AVOID.map(a=>a[0]).filter((_,i)=>m>>i&1)))for(const d of [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5)).slice(0,40)){const id=pick({...blank(),avoid},d,[]);if(!id||dinner(id).cold)none++}return none})()",
+   "want": 0,
+   "source": "The spec: a person who avoids all five still gets a dinner from the fire on each night."
+  },
+  {
+   "name": "a food that a person marks takes the dinner of tonight away",
+   "run": "(()=>{S=blank();S.nights=[{d:dayOf(now()),ids:['revueltos'],step:-1,end:'',until:0}];act('avoid','egg');const n=tonight();return [n.ids.length,contains(dinner(n.ids[0])).includes('egg'),S.nights.length]})()",
+   "want": [
+    1,
+    false,
+    1
+   ],
+   "source": "The spec: what a person does not eat never shows, also when the dinner was chosen before the mark."
+  },
+  {
+   "name": "a dinner that a person already cooks stays when the settings change",
+   "run": "(()=>{S=blank();S.nights=[{d:dayOf(now()),ids:['revueltos'],step:2,end:'',until:0}];act('avoid','egg');return tonight().ids})()",
+   "want": [
+    "revueltos"
+   ],
+   "source": "A person with a pan on the fire must not see the steps of another dinner."
+  },
+  {
+   "name": "a dinner that a person refused does not come back",
+   "run": "(()=>{const s={...blank(),never:['polenta-queso']};return [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5)).some(d=>[[],['noquis-tomate'],['noquis-tomate','tostados']].some(o=>pick(s,d,o)==='polenta-queso'))})()",
+   "want": false,
+   "source": "The spec: one that a person refuses never comes back, until they say so."
+  },
+  {
+   "name": "a dinner that went well comes more often",
+   "run": "(()=>{const n=ok=>[...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5)).filter(d=>pick({...blank(),ok},d,[])==='polenta-queso').length;return n(['polenta-queso'])>n([])})()",
+   "want": true,
+   "source": "The spec: one that went well comes more often."
+  },
+  {
+   "name": "a dinner does not come back within a week",
+   "run": "(()=>{const s=blank();let bad=0;for(const d of [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5))){const id=pick(s,d,[]);if(s.nights.slice(-7).some(n=>n.ids[0]===id))bad++;s.nights.push({d,ids:[id],step:-1,end:'',until:0})}return [bad,new Set(s.nights.map(n=>n.ids[0])).size]})()",
+   "want": [
+    0,
+    14
+   ],
+   "source": "14 dinners need a fire. Half of them rest, which is 7 nights, and in 120 nights each one gets its turn."
+  },
+  {
+   "name": "no dinner has more than three things to buy",
+   "run": "DINNERS.filter(d=>toBuy(d,1).length>3||!toBuy(d,1).length).map(d=>d.id)",
+   "want": [],
+   "source": "The intent: three things to buy at most."
+  },
+  {
+   "name": "the only meat and fish is already cooked",
+   "run": "Object.keys(FOOD).filter(f=>(FOOD[f].has||[]).some(x=>x==='meat'||x==='fish')).sort()",
+   "want": [
+    "ham",
+    "sausage",
+    "tuna"
+   ],
+   "source": "The constraint of the intent. Cooked ham, sausages and tinned tuna are sold cooked. A new name here needs a person who thinks about it."
+  },
+  {
+   "name": "each ingredient is used, and each step finds its amounts",
+   "run": "DINNERS.flatMap(d=>{const said=d.steps.flatMap(s=>[...s[0].matchAll(/\\{(\\w+)\\}/g)].map(m=>m[1])),has=Object.keys(d.food);return [...has.filter(f=>said.filter(x=>x===f).length!==1),...said.filter(f=>!has.includes(f)),...has.filter(f=>!FOOD[f])].map(f=>d.id+' '+f)})",
+   "want": [],
+   "source": "A food that no step uses stays on the table, and one that is named twice would go in twice."
+  },
+  {
+   "name": "a dinner with a fire says when to put it out",
+   "run": "DINNERS.filter(d=>{const t=d.steps.map(s=>s[0]).join(' ');return !d.cold!==/fuego|horno/i.test(t)||(!d.cold&&!/[Aa]pag[áa]/.test(t))}).map(d=>d.id)",
+   "want": [],
+   "source": "A person who never cooked does what the step says, and no more."
+  },
+  {
+   "name": "eggs are cooked until firm",
+   "run": "['revueltos','arroz-huevo'].map(id=>/nada líquido|yema firme/.test(dinner(id).steps.map(s=>s[0]).join(' ')))",
+   "want": [
+    true,
+    true
+   ],
+   "source": "The constraint of the intent: eggs are cooked until firm."
+  },
+  {
+   "name": "amounts are rounded to what a kitchen can measure",
+   "run": "[amount('water',430,1),amount('water',437,1),amount('cornmeal',69,1),amount('cornmeal',70,3),amount('eggs',2,1),amount('tomatoes',1,1),amount('water',1000,1),amount('potato',300,4)]",
+   "want": [
+    "430 ml de agua",
+    "440 ml de agua",
+    "70 g de polenta",
+    "210 g de polenta",
+    "2 huevos",
+    "1 tomate",
+    "1 l de agua",
+    "1.2 kg de papas"
+   ],
+   "source": "By hand: millilitres to the next 10, grams to the next 5. 4 x 300 g is 1.2 kg. The runner writes numbers in its own language.",
+   "before": "document={documentElement:{lang:'en'},getElementById:()=>globalThis.any,querySelector:()=>globalThis.any,addEventListener(){}};"
+  },
+  {
+   "name": "cups and spoons come in halves and quarters",
+   "run": "[handy('water',430,1),handy('cornmeal',70,1),handy('rice',90,4),handy('butter',15,1),handy('butter',20,2),handy('potato',300,1)]",
+   "want": [
+    "1¾ tazas",
+    "½ taza",
+    "1¾ tazas",
+    "1 cucharada",
+    "2½ cucharadas",
+    ""
+   ],
+   "source": "By hand: 430/250 = 1.72; 70/160 = 0.44; 360/200 = 1.8; 40/15 = 2.67, so 2½."
+  },
+  {
+   "name": "a tin is bought whole",
+   "run": "[toBuy(dinner('arroz-lentejas'),1)[1],toBuy(dinner('arroz-lentejas'),3)[1],amount('lentil',0.5,1),amount('lentil',0.5,3)]",
+   "want": [
+    "1 lata de lentejas",
+    "2 latas de lentejas",
+    "½ lata de lentejas",
+    "1½ latas de lentejas"
+   ],
+   "source": "Half a tin for each person: one person buys 1, and three people need 1.5, so they buy 2."
+  },
+  {
+   "name": "the list to buy has nothing of the house",
+   "run": "DINNERS.flatMap(d=>toBuy(d,1)).filter(x=>/agua|sal$|aceite/.test(x))",
+   "want": [],
+   "source": "The spec: oil, salt and water count as things of the house."
+  },
+  {
+   "name": "a step back, and the end of the steps",
+   "run": "(()=>{S=blank();S.nights=[{d:dayOf(now()),ids:['tostados'],step:-1,end:'',until:0}];const a=[];for(const x of ['start','next','prev','next','next','next','next','next']){act(x);a.push(tonight().step+tonight().end)}return a})()",
+   "want": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "4done"
+   ],
+   "source": "By hand: the toasts have four steps, after the list of tools."
+  },
+  {
+   "name": "a word on a dinner can be changed or taken back",
+   "run": "(()=>{S=blank();S.nights=[{d:dayOf(now()),ids:['tostados'],step:4,end:'done',until:0}];const a=[];for(const x of ['ok','never','never','ok','reopen']){act(x);a.push([S.ok.length,S.never.length,tonight().end])}return a})()",
+   "want": [
+    [
+     1,
+     0,
+     "ok"
+    ],
+    [
+     0,
+     1,
+     "never"
+    ],
+    [
+     0,
+     0,
+     "done"
+    ],
+    [
+     1,
+     0,
+     "ok"
+    ],
+    [
+     0,
+     0,
+     ""
+    ]
+   ],
+   "source": "By hand. A dinner is in one of the two lists at most."
+  },
+  {
+   "name": "ordering in ends the night, and can be undone",
+   "run": "(()=>{S=blank();const id=tonight().ids[0];act('out');const e=tonight().end,h=done(tonight(),dinner(id));act('reopen');return [e,/está bien/.test(h),tonight().end,tonight().step,tonight().ids[0]===id,S.never.length]})()",
+   "want": [
+    "out",
+    true,
+    "",
+    -1,
+    true,
+    0
+   ],
+   "source": "The intent: ordering in is a valid end of the night."
+  },
+  {
+   "name": "a change of dinner can be taken back",
+   "run": "(()=>{S=blank();const a=tonight().ids[0];act('swap');const two=tonight().ids.length;act('back');act('back');return [two,tonight().ids[0]===a,tonight().ids.length]})()",
+   "want": [
+    2,
+    true,
+    1
+   ],
+   "source": "A press by mistake must not lose the first dinner."
+  },
+  {
+   "name": "damaged data gives a page that works",
+   "run": "['null','{','\"x\"','[]','{\"people\":9,\"avoid\":7,\"ok\":[\"zz\",\"polenta-queso\",\"polenta-queso\"],\"never\":{},\"nights\":[null,{\"d\":\"x\",\"ids\":[\"polenta-queso\"]},{\"d\":\"2026-01-01\",\"ids\":[\"zz\"]},{\"d\":\"2026-01-02\",\"ids\":[\"polenta-queso\"],\"step\":99,\"end\":\"<b>\",\"until\":\"x\"}]}'].map(t=>{const s=read(t);return [s.people,s.avoid.length,s.ok.join(),s.never.length,s.nights.map(n=>[n.step,n.end,n.until])]})",
+   "want": [
+    [
+     1,
+     0,
+     "",
+     0,
+     []
+    ],
+    [
+     1,
+     0,
+     "",
+     0,
+     []
+    ],
+    [
+     1,
+     0,
+     "",
+     0,
+     []
+    ],
+    [
+     1,
+     0,
+     "",
+     0,
+     []
+    ],
+    [
+     1,
+     0,
+     "polenta-queso",
+     0,
+     [
+      [
+       -1,
+       "",
+       0
+      ]
+     ]
+    ]
+   ],
+   "source": "What the page does not know stays out, and the rest is kept."
+  },
+  {
+   "name": "when nothing is left, the page has no dinner and no error",
+   "run": "(()=>{S={...blank(),never:DINNERS.map(d=>d.id)};return [tonight(),S.nights.length]})()",
+   "want": [
+    null,
+    0
+   ],
+   "source": "A person can refuse all of them. The page says so, and the settings bring them back."
+  },
+  {
+   "name": "the words over the dinner say which of the three it is",
+   "run": "(()=>{S=blank();S.nights=[{d:dayOf(now()),ids:['polenta-queso'],step:-1,end:'',until:0}];const say=()=>{const n=tonight(),h=offer(n,dinner(n.ids.at(-1)));return [/Esta noche cenás/.test(h),/algo más corto/.test(h),/algo sin cocinar/.test(h),/data-act=\"swap\"/.test(h),/data-act=\"back\"/.test(h),/No hay más cambios/.test(h)].map(Number).join('')},a=[say()];act('swap');a.push(say());act('swap');a.push(say());act('swap');a.push(say());return a})()",
+   "want": [
+    "100100",
+    "010110",
+    "001011",
+    "001011"
+   ],
+   "source": "The spec: a dinner, a shorter one, one with no fire, and then no more offers."
+  },
+  {
+   "name": "the settings add a food and take it back, and bring back a dinner that was refused",
+   "run": "(()=>{S={...blank(),ok:['noquis-tomate','polenta-queso'],never:['yogur-banana','tostados']};act('avoid','fish');act('avoid','egg');act('avoid','fish');act('unok','noquis-tomate');act('unnever','yogur-banana');act('people','3');return [S.avoid,S.ok,S.never,S.people]})()",
+   "want": [
+    [
+     "egg"
+    ],
+    [
+     "polenta-queso"
+    ],
+    [
+     "tostados"
+    ],
+    3
+   ],
+   "source": "By hand."
+  },
+  {
+   "name": "the page says for how many people it is, and the last step ends it",
+   "run": "(()=>{S=blank();const d=dinner('tostados'),n={d:'x',ids:['tostados'],step:-1,end:'',until:0},one=offer(n,d);S.people=3;const three=offer(n,d);n.step=1;const first=cook(n,d);n.step=4;return [/para una persona/.test(one),/para 3 personas/.test(three),/Siguiente/.test(first),/Terminé/.test(first),/Terminé/.test(cook(n,d)),/12 rodajas de pan/.test(first)]})()",
+   "want": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "source": "By hand: 4 slices for one person are 12 for three."
+  },
+  {
+   "name": "the answer of a person is said back",
+   "run": "['ok','never','done'].map(end=>{const h=done({end},dinner('noquis-tomate'));return [/más seguido/.test(h),/no vuelve más/.test(h),/cómo salió/.test(h)].map(Number).join('')})",
+   "want": [
+    "100",
+    "010",
+    "001"
+   ],
+   "source": "By hand: one sentence for each answer, and an open one before it."
+  },
+  {
+   "name": "the timer starts, stops and starts again",
+   "run": "(()=>{const d=dinner('papas-jamon'),n={step:4,until:0},out=[];const go=t=>{window.__ts=t;ACTS.timer(n,d);out.push(n.until)};go(1000);go(2000);go(3000);window.__ts=3000+40*60000+1;go(window.__ts);window.__ts=0;return out})()",
+   "want": [
+    2401000,
+    0,
+    2403000,
+    4803001
+   ],
+   "source": "40 minutes are 2,400,000 ms. A press while it runs stops it, and a press after the end starts it again."
+  },
+  {
+   "name": "one person gets a whole dinner, and no more",
+   "run": "DINNERS.filter(d=>{const f=d.food,dry=(f.pasta||0)+(f.rice||0)+(f.cornmeal||0);return (dry&&(dry<70||dry>120))||(f.potato&&f.potato!==300)||(f.bread&&(f.bread<2||f.bread>4))||(f.eggs&&f.eggs!==2)||(f.salt&&f.salt!==1)||(f.oil||0)>20||(f.butter||0)>20}).map(d=>d.id)",
+   "want": [],
+   "source": "70 g of polenta filled one bowl in the try of the owner. The other limits are our own choice, and nobody has tried them yet."
+  },
+  {
+   "name": "each time to wait fits the food",
+   "run": "DINNERS.flatMap(d=>d.steps.filter(s=>s[1]).filter(([t,m])=>/horno/.test(t)&&/tenedor/.test(t)?m!==40:/\\{rice\\}/.test(t)?m<15||m>18:m>5).map(()=>d.id))",
+   "want": [],
+   "source": "Rice in much water takes 15 to 18 minutes, and slices of potato about 40 minutes at 200 degrees. The rest are short waits to heat something up."
+  },
+  {
+   "name": "the page says that it is not enough for an allergy",
+   "file": "source/index.html",
+   "find": "no alcanza para una alergia ni para la celiaquía",
+   "source": "The constraint of the intent."
+  },
+  {
+   "name": "no calories, no diet and no guilt",
+   "file": "source/index.html",
+   "never": "saludable|adelgaz|\\bdieta\\b|\\bracha\\b|deberías|\\bkcal",
+   "source": "The constraint of the intent: no advice on health, no streaks and no guilt."
+  }
+ ]
+}
