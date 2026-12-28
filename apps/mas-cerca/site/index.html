@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-/* The first screen of the kit, and four of its tools. The fifth, the 36 questions, is a page of its own (preguntas.html),
+/* The screens of the kit, and every tool but one. The 36 questions are a page of their own (preguntas.html),
    and this page shows it in a frame. Both share the colours, the type and the light.
    The rule of the kit: one tap on the first screen starts a tool, a tool asks for nothing that it can do without, and each screen
    has one main button. What a person may want to read, such as the studies, is behind a small link. */
@@ -46,10 +46,13 @@ h1.q{font-size:clamp(2.0625rem,7.4vw,3.625rem);line-height:1.08}
 h2{font:400 1.75rem/1.15 "Instrument Serif",Georgia,serif;margin:0}
 .lede{font-size:1.125rem;line-height:1.5;color:var(--soft);margin:12px 0 0;max-width:46ch}
 .body{color:var(--soft);margin:14px 0 0;max-width:58ch}
+.again{margin:0 0 10px}
+.body a{color:inherit;text-underline-offset:3px;font-weight:600}
 .ic{display:inline-grid;place-items:center;flex:none}
 /* The first screen: each row starts a tool. */
 .ic{display:inline-grid;place-items:center;flex:none}
 .group{font:600 0.875rem/1.55 Manrope,sans-serif;color:var(--soft);margin:18px 0 8px}
+h1+.tools{margin-top:16px}
 .tools{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tools button{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;width:100%;min-height:66px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:9px 16px;color:var(--ink);font:inherit;cursor:pointer}
 .tools .ic{grid-row:1/3}
@@ -74,7 +77,7 @@ details a,.care a,.songs a{color:inherit;text-underline-offset:3px}
 .pill{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--soft);background:var(--paper);color:var(--ink);font:500 0.9375rem Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .quiet{background:none;border:0;padding:0;min-height:48px;color:var(--soft);font:500 0.9375rem Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
 textarea,.song{display:block;width:100%;max-width:620px;margin-top:18px;border:1px solid color-mix(in srgb,var(--ink) 65%,transparent);border-radius:14px;background:var(--paper);color:var(--ink);font:400 1.125rem/1.45 Manrope,sans-serif;padding:12px 16px;min-height:52px}
-textarea{min-height:92px;resize:vertical}
+textarea{min-height:92px;resize:vertical;field-sizing:content}
 ::placeholder{color:var(--soft);opacity:.85}
 .care{margin:12px 0 0;max-width:58ch;font-size:0.9375rem;color:var(--ink)}
 .care a[href^=tel]{display:inline-block;font-weight:600;padding:8px 4px;margin:-8px -4px}
@@ -94,8 +97,8 @@ footer .main{margin-left:auto}
 #bar:not([hidden])+#frame{top:44px;height:calc(100% - 44px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* A low window, such as a phone on its side or a page at 400%: the buttons follow the text, and nothing is cut. */
-@media(max-height:600px){textarea{min-height:4.6rem;margin-top:12px}h1.q{font-size:clamp(1.875rem,7.4vw,3.625rem)}}
-@media(max-height:480px){body{overflow:auto}.app{height:auto;min-height:100dvh}main{overflow:visible;-webkit-mask:none;mask:none}}
+@media(max-height:600px){.breath{width:128px;min-width:0;margin-top:14px}.tt{font-size:2.25rem}textarea{min-height:4.6rem;margin-top:12px;font-size:1.0625rem;line-height:1.35;padding:10px 14px}.go{margin-top:12px;gap:8px}h1.q{font-size:clamp(1.875rem,7.4vw,3.625rem)}}
+@media(max-height:480px){.breath{width:auto;aspect-ratio:auto;place-items:start;margin-top:8px}.breath svg{display:none}body{overflow:auto}.app{height:auto;min-height:100dvh}main{overflow:visible;-webkit-mask:none;mask:none}}
 @media(forced-colors:active){h1{line-height:1.2!important}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none!important}.stage{transition:none}:root{transition:none}}
 </style>
@@ -124,23 +127,32 @@ const long=()=>localStorage,tab=()=>sessionStorage;
 /* ---- What this page keeps ----
    vaiven-cuatro (this browser): the place in the questions of Cuatro.
    vaiven-cancion (this browser): the songs of a group, until the group says that it is done.
-   vaiven-ahora (this tab only): the message that a person writes, the end of the eight minutes, and the tool that is open.
+   vaiven-ahora (this tab only): the message that a person writes, the clock that runs, the place in a tool with steps, and the tool that is open.
    mas-cerca-36 belongs to preguntas.html. This page only reads the place. No page of the kit asks for a name but that one. */
 const cua={p:+read(long,"vaiven-cuatro").p||0};
 const can={songs:[],p:0,...read(long,"vaiven-cancion")};
-const now={ocho:{},hace:{},at:"",turn:0,...read(tab,"vaiven-ahora")};
+const now={ocho:{},hace:{},mano:{},martes:{},mesa:{},buendia:{},repreguntar:{},silencio:{},juntar:{},at:"",turn:0,...read(tab,"vaiven-ahora")};
 const keep=()=>{write(long,"vaiven-cuatro",cua);write(long,"vaiven-cancion",can);write(tab,"vaiven-ahora",now)};
 
-/* ---- The five tools ---- */
+/* ---- The tools ---- */
 const TOOLS={
  ocho:{name:"Ocho minutos",time:"8 min",line:"Para hablar con alguien hoy."},
  hace:{name:"Hace mucho",time:"2 min",line:"Para alguien que extrañás."},
  cancion:{name:"Una canción",time:"15 min",line:"Una por persona, de a dos o más."},
  cuatro:{name:"Cuatro",time:"45 min",line:"Preguntas para tres o cuatro."},
- preguntas:{name:"36 preguntas",time:"1 hora",line:"De a dos, cada vez más hondo."}};
-const GROUPS=[["Por tu cuenta",["ocho","hace"]],["Con gente",["cancion","cuatro","preguntas"]]];
+ preguntas:{name:"36 preguntas",time:"1 hora",line:"De a dos, cada vez más hondo."},
+ mano:{name:"Una mano",time:"2 min",line:"Para pedir ayuda con algo."},
+ buendia:{name:"Buen día",time:"5 min",line:"Una misión chica en la calle."},
+ repreguntar:{name:"Repreguntar",time:"10 min",line:"De a dos, para conocerse."},
+ mesa:{name:"Mesa larga",time:"Una comida",line:"Menú de preguntas, tres a ocho."},
+ silencio:{name:"Silencio y sobremesa",time:"90 min",line:"Cada quien trae algo para leer."},
+ juntar:{name:"Juntar mesas",time:"25 min",line:"Ocho o más, una sola pregunta."},
+ martes:{name:"Los martes",time:"2 min",line:"Invitar a un grupo a verse seguido."}};
+// The first screen has five tools. The others are one tap away, and one that somebody left halfway comes to the first screen.
+const FIRST=[["Por tu cuenta",["ocho","hace"]],["Con gente",["cancion","cuatro","preguntas"]]];
+const MORE=[["Por tu cuenta",["mano","buendia"]],["De a dos",["repreguntar"]],["En grupo",["mesa","silencio","juntar","martes"]]];
 // "Choose for me": the tools that fit the number of people. Each press takes the next one.
-const FIT={1:["hace","ocho"],2:["cancion","preguntas"],3:["cancion","cuatro"]};
+const FIT={1:["hace","ocho","buendia","mano"],2:["cancion","preguntas","repreguntar"],4:["cancion","cuatro"],5:["cancion","mesa","silencio","juntar"]};
 
 // The place that a pair saved in the 36 questions, or 0. The first screen is place 0, and "r" is the place before a visit to it.
 function placeOf36(){
@@ -153,30 +165,41 @@ function placeOf36(){
 function halfway(id){
   const n=id==="preguntas"?Math.max(placeOf36(),0):id==="cuatro"&&cua.p>0&&cua.p<QS.length?cua.p+1:0;
   if(n)return `Seguir en la ${n}`;
-  if(id==="ocho"&&now.ocho.end)return now.ocho.over?"Pasaron los ocho minutos.":"Seguir la llamada";
-  return id==="cancion"&&can.songs.length?"Seguir donde quedaron":"";
+  if(id==="ocho"&&now.ocho.end)return now.ocho.over?"Pasaron ocho minutos.":"Seguir la llamada";
+  if(id==="cancion"&&can.songs.length||now[id]?.p||now[id]?.end)return "Seguir donde quedaron";
+  return "";
 }
 
 /* ---- First screen ---- */
-const homeView=()=>`<h1 tabindex="-1">Elegí una forma de acercarte.</h1>
-  ${GROUPS.map(([g,ids])=>`<h2 class="group">${g}</h2><ul class="tools">${ids.map(id=>`<li><button data-open="${id}"><span class="ic" data-ic="${id}" aria-hidden="true"></span><b>${TOOLS[id].name}</b><i>${TOOLS[id].time}</i><em>${halfway(id)||TOOLS[id].line}</em></button></li>`).join("")}</ul>`).join("")}
-  <div class="go"><button class="pill" data-open="elegir">Elegí por mí</button></div>
-  <details><summary>Sobre este kit</summary><p>Sin cuentas y sin IA adentro. Lo que escribas queda en este navegador, y un mensaje sale solo si lo mandás.</p><p>Las 36 preguntas siguen un estudio de 1997. Las otras herramientas toman ideas de un libro o de un estudio, y nadie las probó así como están acá.</p></details>`;
-const elegirView=()=>`<h1 class="q" tabindex="-1">¿Cuántas personas son?</h1><div class="big">${[[1,"Solo yo"],[2,"Dos"],[3,"Tres o más"]].map(([n,t])=>`<button data-fit="${n}">${t}</button>`).join("")}</div>`;
+const rows=ids=>`<ul class="tools">${ids.map(id=>`<li><button data-open="${id}"><span class="ic" data-ic="${id}" aria-hidden="true"></span><b>${TOOLS[id].name}</b><i>${TOOLS[id].time}</i><em>${halfway(id)||TOOLS[id].line}</em></button></li>`).join("")}</ul>`;
+const lists=groups=>groups.map(([g,ids])=>`<h2 class="group">${g}</h2>${rows(ids)}`).join("");
+const homeView=()=>{const left=MORE.flatMap(g=>g[1]).filter(halfway);return `<h1 tabindex="-1">Elegí una forma de acercarte.</h1>
+  ${left.length?rows(left):""}${lists(FIRST)}
+  <div class="go"><button class="pill" data-open="elegir">Elegí por mí</button><button class="pill" data-open="mas">Más herramientas</button></div>
+  <details><summary>Sobre este kit</summary><p>Sin cuentas y sin IA adentro. Lo que escribas queda en este navegador, y un mensaje sale solo si lo mandás.</p><p>Las 36 preguntas siguen un estudio de 1997. Las otras herramientas toman ideas de un libro, un método o un estudio, y nadie las probó así como están acá.</p></details>`};
+const masView=()=>`<h1 class="q" tabindex="-1">Más herramientas</h1>${lists(MORE)}
+  <p class="body">Para una reunión, de tres a ocho personas: <a href="https://claude.ai/artifact/EYxPwbwgfZeRwkrkYdpmKi" target="_blank" rel="noopener">Tanteo</a>, un juego de este portfolio.</p>`;
+const elegirView=()=>`<h1 class="q" tabindex="-1">¿Cuántas personas son?</h1><div class="big">${[[1,"Solo yo"],[2,"Dos"],[4,"Tres o cuatro"],[5,"Cinco o más"]].map(([n,t])=>`<button data-fit="${n}">${t}</button>`).join("")}</div>`;
 
-/* ---- A message that is ready to send: Ocho minutos and Hace mucho ---- */
+/* ---- A message that is ready to send: Ocho minutos, Hace mucho, Una mano and Los martes ---- */
 const LINES={
  ocho:["¿Tenés ocho minutos? No hace falta que resuelvas nada.","¿Tenés ocho minutos? Contame cualquier cosa, necesito pensar en otro tema por un rato.","¿Tenés ocho minutos? Tengo ganas de escuchar tu voz y saber cómo va todo."],
- hace:["Me acordé de vos y quise saludarte. No hace falta que contestes.","Hoy algo me hizo pensar en vos, y me dieron ganas de saber cómo va todo.","¿Cómo va tu vida? Hace mucho que no hablamos y me gustaría saber."]};
+ hace:["Me acordé de vos y quise saludarte. No hace falta que contestes.","Hoy algo me hizo pensar en vos, y me dieron ganas de saber cómo va todo.","¿Cómo va tu vida? Hace mucho que no hablamos y me gustaría saber."],
+ mano:["¿Me ayudás a mover un mueble el sábado? Son veinte minutos, y si no podés, todo bien.","¿Me acompañás a hacer un trámite esta semana? Es una hora, y si no podés, todo bien.","¿Me enseñás a hacer esa torta el domingo? Son dos horas, y si no podés, todo bien."],
+ martes:["¿Nos juntamos los martes a las 19? Son ocho semanas, y en la última vemos si seguimos.","¿Caminamos los martes a la tarde? Son ocho semanas, y salimos siempre de la plaza. Quien pueda, se suma.","¿Cocinamos los martes en casa? Son ocho semanas, y cada vez elige el plato otra persona."]};
+// What the page says after a message went out.
+const AFTER={ocho:"Cuando empiece la llamada, tocá “Ya estamos hablando”.",hace:"Eso era todo. No hace falta esperar la respuesta.",mano:"Un no también es una respuesta.",martes:"La primera vez, digan en voz alta que cualquiera puede faltar."};
 const SIGNAL="Cuando te escriba “¿tenés ocho minutos?”, quiere decir que ese día me hace falta hablar un rato. Podés decir que no. Y vos podés usarlo conmigo. ¿Te va?";
 const messageBox=id=>`<textarea id="msg" aria-label="Tu mensaje">${esc(now[id].msg??LINES[id][now[id].n||0])}</textarea>
   <div class="go"><a class="main" id="wa" target="_blank" rel="noopener" href="#">Mandar por WhatsApp</a><button class="pill" id="copy">Copiar</button><button class="quiet" id="other">Otro mensaje</button></div>
   <p class="told"><span id="told"></span></p>`;
 
+const dial=o=>`<div class="breath"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--line)" stroke-width="2"/><circle id="ring" cx="100" cy="100" r="96" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg><div class="tt" id="tt" role="timer">${clockText(o)}</div></div>`;
+const BELL=`<p class="body">Al final suena una campana, si el teléfono la deja.</p>`;
 function ochoView(){
   const o=now.ocho;
   if(o.end&&o.over)return `<h1 class="q" tabindex="-1">Pasaron ocho minutos.</h1><p class="lede">Seguir o cortar: las dos están bien.</p><div class="go"><button class="pill" id="again8">Ocho más</button></div>`;
-  if(o.end)return `<h1 class="q" tabindex="-1">Hablen sin apuro.</h1><div class="breath"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="var(--line)" stroke-width="2"/><circle id="ring" cx="100" cy="100" r="96" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="0"/></svg><div class="tt" id="tt" role="timer">8:00</div></div><p class="body">Al final suena una campana, si el teléfono la deja.</p>`;
+  if(o.end)return `<h1 class="q" tabindex="-1">Hablen sin apuro.</h1>${dial(o)}${BELL}`;
   return `<h1 class="q" tabindex="-1">Pedile ocho minutos a alguien.</h1>${messageBox("ocho")}
     <p class="care">Si pensás en hacerte daño, llamá ahora: <a href="tel:08009990091">0800 999 0091</a>, gratis, a toda hora, en la Argentina. En una emergencia, 107 o 911. En otro país: <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></p>
     <details><summary>Acordarlo antes con alguien</summary><p>Un día tranquilo, contale la idea a alguien de confianza. Después alcanza con la pregunta.</p><button class="pill" id="signal">Usar ese mensaje</button></details>
@@ -186,6 +209,64 @@ const haceView=()=>`<h1 class="q" tabindex="-1">Escribile a alguien que extrañ�
     <p class="care">No es para volver con alguien que te hizo daño.</p>
     <details><summary>¿Te cuesta mandarlo?</summary><p>Primero saludá a tres personas con las que hablás seguido. Son tres minutos, y después este mensaje cuesta menos.</p></details>
     <details><summary>De dónde sale</summary><p>En <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11332216/" target="_blank" rel="noopener">un estudio de Aknin y Sandstrom (2024)</a>, después de tres minutos de saludar a gente conocida, 53% le escribió a una amistad vieja. Sin eso, 31%. Contarles que el mensaje iba a caer bien no cambió nada.</p></details>`;
+
+const manoView=()=>`<h1 class="q" tabindex="-1">Pedí una mano.</h1>${messageBox("mano")}
+    <p class="care">Decí qué, cuándo y cuánto tiempo lleva. Y dejá fácil el no.</p>
+    <details><summary>De dónde sale</summary><p>La idea sale de escenas de <a href="https://elgatoylacaja.com/libros/mosaicos" target="_blank" rel="noopener">Mosaicos</a>, de Victoria O’Donnell. En <a href="https://www.chicagobooth.edu/review/dont-be-afraid-ask-help" target="_blank" rel="noopener">seis experimentos de Zhao y Epley (2022)</a>, quienes pedían ayuda creían que la otra persona tenía menos ganas de ayudar de las que tenía. En un parque, 47 de 50 personas la consiguieron en el primer intento.</p></details>`;
+const martesView=()=>`<h1 class="q" tabindex="-1">Invitá a verse todas las semanas.</h1>${messageBox("martes")}
+    <p class="care">Elegí el día y el plan. Después, que sea siempre el mismo.</p>
+    <details><summary>De dónde sale</summary><p>Un coro por semana durante seis meses <a href="https://www.ucsf.edu/news/2018/11/412281/community-choirs-reduce-loneliness-and-increase-interest-life-older-adults" target="_blank" rel="noopener">bajó la soledad en un estudio con 390 personas mayores</a>. Las ocho semanas y los planes de acá son nuestros, y nadie los probó.</p></details>`;
+
+/* ---- Buen día: one small mission. Each day opens on another one. ---- */
+const MISSIONS=["Saludá a alguien que ves siempre.","Preguntale el nombre a alguien que ves siempre.","Decile a quien te atienda algo bueno de su trabajo.","Pedile una recomendación a alguien del barrio.","Agradecé algo con una frase entera.","Preguntale a alguien cómo viene su día, y esperá la respuesta.","Contale a alguien qué te gusta de ese lugar."];
+const buendiaView=()=>`<p class="eyebrow">Una misión para hoy</p><h1 class="q" tabindex="-1">${MISSIONS[(new Date().getDate()+(now.buendia.n||0))%MISSIONS.length]}</h1><p class="lede">De día y con gente cerca. Si la respuesta es corta, saludá y seguí.</p>
+    <div class="go"><button class="pill" id="another">Otra misión</button></div>
+    <details><summary>De dónde sale</summary><p>En <a href="https://sussex.figshare.com/articles/journal_contribution/Talking_to_strangers_a_week-long_intervention_reduces_psychological_barriers_to_social_connection/23490227" target="_blank" rel="noopener">un estudio de Sandstrom y otras personas (2022)</a>, una semana de misiones para hablar con gente desconocida hizo que esperaran menos rechazo, y eso duró al menos una semana más. Las misiones de acá son nuestras.</p></details>`;
+
+/* ---- Mesa larga: a menu of questions. Whoever serves a course reads its question. ---- */
+const MENU=[
+ ["Entrada",["¿Qué comida te recuerda a una casa donde viviste?","¿Qué aprendiste a cocinar mirando a otra persona?","¿Qué plato pedirías si nadie mirara?","¿Quién cocinaba en tu casa?"]],
+ ["Plato principal",["¿Quién te enseñó algo sin darse cuenta?","¿Qué te importa hoy más que hace cinco años?","¿Qué te gustaría hacer menos el año que viene?","¿Qué lugar sentís tuyo?"]],
+ ["Postre",["¿Qué te llevás de esta mesa?","¿Qué te dio risa esta semana?","¿Qué plan chico harías con esta mesa?","¿Qué canción pondrías para cerrar?"]]];
+function mesaView(){
+  const m=now.mesa,c=m.p||0;
+  if(c>=MENU.length)return `<h1 class="q" tabindex="-1">¿A quién invitan la próxima?</h1><p class="lede">Digan un nombre y una fecha, y quién le avisa.</p>`;
+  const [course,list]=MENU[c];
+  return `<p class="eyebrow">${course}</p><h1 class="q" tabindex="-1">${list[(m.n?.[c]||0)%list.length]}</h1><p class="lede">Quien sirve lee la pregunta, y contesta quien quiera.</p>
+    <div class="go"><button class="pill" id="another">Otra pregunta</button></div>${resumed?AGAIN:""}
+    ${c?"":`<details><summary>De dónde sale</summary><p>El menú de preguntas es de <a href="https://conversational-leadership.net/theodore-zeldins-conversation-dinners/" target="_blank" rel="noopener">las cenas de conversación de Theodore Zeldin</a>. Quienes comparten más comidas <a href="https://worldhappiness.report/ed/2025/sharing-meals-with-others-how-sharing-meals-supports-happiness-and-social-connections/" target="_blank" rel="noopener">dicen que viven mejor</a>, pero no se sabe qué causa qué. Las preguntas de acá son nuestras, y nadie las probó.</p></details>`}`;
+}
+
+/* ---- Tools with steps and a clock: Repreguntar, Silencio y sobremesa, Juntar mesas ----
+   t is the title, l the line under it and min the minutes of a step with a clock. The bell moves to the next step by itself. */
+const ASK=["¿Cuándo te recibieron bien en un lugar nuevo?","¿Qué te gustaría que hubiera cerca de tu casa?","¿Qué sabés hacer que le serviría a otra persona?"];
+const PLAN={
+ repreguntar:{steps:[
+  {t:"Una persona cuenta algo que le gusta.",l:"La otra solo pregunta por lo último que escuchó. Son dos minutos.",min:2},
+  {t:"Ahora al revés.",l:"Otros dos minutos: solo preguntas por lo último que escuchaste.",min:2},
+  {t:"¿Qué no esperabas escuchar?",l:"Una cosa cada persona. Después, hablen de lo que quieran."}],
+  from:()=>`En <a href="https://gwern.net/doc/psychology/novelty/2017-huang.pdf" target="_blank" rel="noopener">dos experimentos de Karen Huang y otras personas (2017)</a>, quienes preguntaban más, y sobre todo por lo que acababan de escuchar, cayeron mejor. El consejo también está en <a href="https://elgatoylacaja.com/libros/mosaicos" target="_blank" rel="noopener">Mosaicos</a>. El juego es nuestro, y nadie lo probó.`},
+ silencio:{steps:[
+  {t:"Muestren qué trajeron para leer.",l:"Cada persona dice su nombre y el título. Con eso alcanza."},
+  {t:"Ahora, a leer en silencio.",l:"Cuarenta minutos, cada quien lo suyo.",min:40},
+  {t:"De a dos: ¿qué línea te llevás?",l:"Pasar también vale."},
+  {t:"Sobremesa.",l:"Mate o café, sin tema. Quien quiera, se va."},
+  {t:"Digan en voz alta la próxima fecha.",l:"Y alguien le escribe a quien faltó."}],
+  from:()=>`Sigue a <a href="https://silentbook.club/pages/about-us" target="_blank" rel="noopener">los clubes de lectura en silencio</a>, con charla después. En <a href="https://static1.squarespace.com/static/53dd6293e4b0d1d6aa7a2e72/t/59cad5a9b078697c81a5aa1c/1506465194542/Boothby%2C+Smith%2C+Clark%2C+%26+Bargh+2017.pdf" target="_blank" rel="noopener">un experimento con 60 estudiantes</a>, mirar fotos en silencio gustó más al lado de una amistad, y menos al lado de alguien desconocido. Por eso empieza con los nombres. Nadie midió si baja la soledad.`},
+ juntar:{steps:[
+  {ask:true,l:"Léanla en voz alta. Después, un minuto a solas.",min:1},
+  {t:"Cuéntenlo de a dos.",l:"Cinco minutos. Después, la otra persona lo cuenta en la mesa.",min:5,q:true},
+  {t:"Júntense con otro par.",l:"Diez minutos. Cada quien cuenta lo que dijo la otra persona. Si alguien sobra, se suma a una mesa.",min:10,q:true},
+  {t:"Cada mesa cuenta una sola cosa.",l:"Lo que más les llamó la atención. Con permiso de quien lo dijo."}],
+  from:()=>`El orden es de 1-2-4-All, un método de Henri Lipmanowicz y Keith McCandless, parte de <a href="https://wici.wisc.edu/wp-content/uploads/sites/266/2018/06/Liberating-Structures.pdf" target="_blank" rel="noopener">Liberating Structures</a>. Una charla <a href="https://danielnettle.org.uk/wp-content/uploads/2024/06/002.pdf" target="_blank" rel="noopener">casi nunca pasa de cuatro personas</a>, por eso las mesas son chicas. Nadie probó si baja la soledad.`}};
+const TITLE=(id,o=now[id])=>{const x=PLAN[id].steps[o.p||0];return x.ask?ASK[(o.n||0)%ASK.length]:x.t};
+const AGAIN=`<div class="go"><button class="quiet" id="again">Empezar de nuevo</button></div>`;
+const planView=id=>()=>{
+  const o=now[id],P=PLAN[id],p=o.p||0,x=P.steps[p];
+  return `<p class="eyebrow">${p+1} de ${P.steps.length}</p>${x.q?`<p class="body again">${ASK[(o.n||0)%ASK.length]}</p>`:""}<h1 class="q" tabindex="-1">${TITLE(id)}</h1><p class="lede">${x.l}</p>
+    ${o.end?dial(o)+BELL:x.ask?`<div class="go"><button class="pill" id="another">Otra pregunta</button></div>`:""}
+    ${resumed?AGAIN:p?"":`<details><summary>De dónde sale</summary><p>${P.from()}</p></details>`}`;
+};
 
 /* ---- Una canción ---- */
 const key=t=>plain(t)||t.trim();   // a song made only of signs or drawings is compared as it is
@@ -236,8 +317,8 @@ function cuatroView(){
 }
 
 /* ---- Moving around ---- */
-const MOOD={home:()=>1,elegir:()=>1,ocho:()=>3,hace:()=>2,cancion:()=>can.p?(can.p%2?2:3):1,cuatro:()=>Math.min(3,1+Math.floor(cua.p/4))};
-const VIEW={home:homeView,elegir:elegirView,ocho:ochoView,hace:haceView,cancion:cancionView,cuatro:cuatroView};
+const MOOD={home:()=>1,elegir:()=>1,mas:()=>1,mano:()=>2,martes:()=>1,buendia:()=>1,mesa:()=>Math.min(3,1+(now.mesa.p||0)),repreguntar:()=>1+(now.repreguntar.p||0),silencio:()=>now.silencio.end?3:2,juntar:()=>Math.min(3,1+(now.juntar.p||0)),ocho:()=>3,hace:()=>2,cancion:()=>can.p?(can.p%2?2:3):1,cuatro:()=>Math.min(3,1+Math.floor(cua.p/4))};
+const VIEW={home:homeView,elegir:elegirView,mas:masView,mano:manoView,martes:martesView,buendia:buendiaView,mesa:mesaView,repreguntar:planView("repreguntar"),silencio:planView("silencio"),juntar:planView("juntar"),ocho:ochoView,hace:haceView,cancion:cancionView,cuatro:cuatroView};
 // resumed: a tool opened in the middle, from another day or for another group. drawn: when the screen changed, for the double tap.
 let view="home",frame=null,resumed=false,drawn=0;
 const say=t=>{$("say").textContent=t},tell=t=>{$("told").textContent=t;say(t)};
@@ -251,7 +332,7 @@ function draw(focus){
   $("arrow").hidden=view==="home";$("home").setAttribute("aria-label",view==="home"?"Vaivén":"Vaivén, volver a todas las herramientas");
   $("where").textContent=TOOLS[view]?TOOLS[view].name:"";
   foot();wire();$("main").scrollTo(0,0);if(focus)window.scrollTo?.(0,0);
-  if(focus==="step"&&(was===$("next")||was===$("back"))&&!was.hidden)say(stage.querySelector("h1").textContent);
+  if(focus==="step"&&(was===$("next")||was===$("back"))&&!was.hidden)say([...stage.querySelectorAll("h1,.lede")].map(e=>e.textContent).join(" "));
   else if(focus)stage.querySelector("h1").focus({preventScroll:true});
 }
 // A second tap that comes right after a screen changed was meant for the screen before it.
@@ -260,27 +341,42 @@ addEventListener("click",e=>{if(e.detail&&Date.now()-drawn<400){e.preventDefault
 function foot(){
   let next="",back=false;
   if(view==="ocho")next=now.ocho.end?"Terminamos":"Ya estamos hablando";
-  if(view==="hace")next=now.hace.sent?"Listo":"";
+  if(LINES[view]&&view!=="ocho")next=now[view].sent?"Listo":"";
+  if(view==="buendia")next="Listo";
+  if(view==="mesa"){const c=now.mesa.p||0;back=c>0;next=c>=MENU.length?"Listo":c===MENU.length-1?"Terminar":"Siguiente plato"}
+  if(PLAN[view]){const o=now[view],p=o.p||0,S=PLAN[view].steps;back=p>0;next=p===S.length-1?"Listo":S[p].min&&!o.end?"Empezar":"Siguiente"}
   if(view==="cancion"){const n=can.songs.length;back=can.p>0;next=can.p>n?"Listo":!can.p&&(n>1||can.songs.some(s=>s.two))?"Ya están todas":""}
   if(view==="cuatro"){back=cua.p>0;next=cua.p>=QS.length?"Listo":"Siguiente"}
   $("foot").hidden=!next&&!back;$("back").hidden=!back;$("next").hidden=!next;$("next").textContent=next;
 }
 const step=()=>{resumed=false;keep();draw("step")};
-const talk=()=>{const o=now.ocho;o.end=Date.now()+480000;o.over=false;ready();startClock();step()};
+// One clock runs at a time: a new one takes the place of the last one.
+function run(id,seconds){
+  stopClock();for(const k of ["ocho",...Object.keys(PLAN)])if(k!==id){if(k==="ocho")now.ocho.over||(now.ocho={});else delete now[k].end}
+  Object.assign(now[id],{end:Date.now()+seconds*1000,len:seconds,over:false});ready();startClock();
+}
+const talk=()=>{run("ocho",480);step()};
 function forward(){
   if(view==="ocho"){if(!now.ocho.end)return talk();now.ocho={};stopClock();open("home")}
-  else if(view==="hace"){now.hace={};open("home")}
+  else if(LINES[view]||view==="buendia"){now[view]={};open("home")}
+  else if(view==="mesa"){const c=now.mesa.p||0;if(c>=MENU.length){now.mesa={};open("home")}else{now.mesa={...now.mesa,p:c+1};step()}}
+  else if(PLAN[view]){
+    const o=now[view],p=o.p||0,x=PLAN[view].steps[p];
+    if(p===PLAN[view].steps.length-1){now[view]={};open("home")}
+    else if(x.min&&!o.end){run(view,x.min*60);step();say(`Empezó el tiempo. ${x.l}`)}
+    else{stopClock();now[view]={p:p+1,n:o.n};step()}
+  }
   else if(view==="cancion"){if(can.p){can.songs=[];can.p=0;last=null;open("home")}else{if($("song")?.value)addSong($("song").value);startSongs();step()}}
   else if(view==="cuatro"){if(cua.p>=QS.length){cua.p=0;open("home")}else{cua.p++;step()}}
 }
-function backward(){if(view==="cancion")can.p--;else cua.p--;step()}
+function backward(){if(view==="cancion")can.p--;else if(view==="cuatro")cua.p--;else{if(PLAN[view])stopClock();const o=now[view];now[view]={p:o.p-1,n:o.n}}step()}
 // A tool has its own name after the # of the address, so the back button of the phone returns to the first screen.
 let came=false;
 function open(id){
   keep();
   if((location.hash||"#").slice(1)===(id==="home"?"":id))return show(id);
   if(id==="home"&&came){came=false;return history.back()}
-  const over=view==="elegir";came=id!=="home";
+  const over=view==="elegir"||view==="mas"&&id!=="home";came=id!=="home";
   if(over)location.replace("#"+id);else location.hash=id==="home"?"":id;
 }
 function show(id){
@@ -288,7 +384,7 @@ function show(id){
   view=id;now.at=id==="home"?"":id;keep();
   if(id==="preguntas")return show36();
   frame?.remove();frame=null;$("bar").hidden=true;$("app").hidden=false;
-  resumed=id==="cuatro"&&cua.p>0||id==="cancion"&&can.p>0;if(id!=="cancion"||!can.songs.length)last=null;
+  resumed=!!(id==="cuatro"&&cua.p>0||id==="cancion"&&can.p>0||(PLAN[id]||id==="mesa")&&now[id].p&&!now[id].end);if(id!=="cancion"||!can.songs.length)last=null;
   draw(true);
 }
 // The 36 questions run in their own page. This page puts one button in their header.
@@ -312,12 +408,15 @@ function wire(){
   const all=(q,f)=>stage.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b)),on=(id,f)=>{if($(id)&&stage.contains($(id)))$(id).onclick=f};
   all("[data-open]",b=>open(b.dataset.open));
   all("[data-fit]",b=>{const list=FIT[b.dataset.fit];open(list[now.turn++%list.length])});
-  if(view==="ocho"||view==="hace"){
+  on("another",()=>{const o=now[view];if(view==="mesa"){const c=o.p||0;o.n={...o.n,[c]:(o.n?.[c]||0)+1}}else o.n=(o.n||0)+1;step()});
+  on("again",()=>{now[view]={};step()});
+  if(now[view]?.end&&PLAN[view])drawClock();
+  if(LINES[view]){
     const o=now[view];
     if(o.end){on("again8",talk);return drawClock()}
     const m=$("msg"),link=()=>{$("wa").href="https://wa.me/?text="+encodeURIComponent(m.value)};
     const own=()=>{if(m.value.trim()&&![...LINES[view],SIGNAL].includes(m.value)){o.own=m.value;o.n=LINES[view].length}};   // the words of the person stay as one of the messages
-    const sent=()=>{o.sent=true;keep();foot()},put=t=>{o.msg=m.value=t;keep();link()},after=view==="hace"?"Eso era todo. No hace falta esperar la respuesta.":"Cuando empiece la llamada, tocá “Ya estamos hablando”.";
+    const sent=()=>{o.sent=true;keep();foot()},put=t=>{o.msg=m.value=t;keep();link()},after=AFTER[view];
     link();m.oninput=()=>{o.msg=m.value;own();keep();link()};
     $("wa").onclick=e=>{if(!m.value.trim()){e.preventDefault();return m.focus()}sent();tell(after)};
     on("other",()=>{const list=[...LINES[view],...(o.own?[o.own]:[])];o.n=((o.n||0)+1)%list.length;put(list[o.n]);tell("");say(list[o.n])});
@@ -334,7 +433,7 @@ function wire(){
   if(view==="cuatro"){on("close4",()=>{cua.p=QS.length;step()});on("again4",()=>{cua.p=0;step()})}
 }
 
-/* ---- The eight minutes: the clock goes by the time of the end, so a call, a dark screen or a reload changes nothing ---- */
+/* ---- The clock of a tool goes by the time of the end, so a call, a dark screen or a reload changes nothing ---- */
 let clock=null,bell=null,awake=null;
 function ready(){try{bell||=new AudioContext();bell.resume()}catch(e){}}
 function ring(){
@@ -342,25 +441,36 @@ function ring(){
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+4);o.connect(g).connect(bell.destination);o.start(t);o.stop(t+4)}}catch(e){}
   try{navigator.vibrate?.([180,140,180])}catch(e){}
 }
-// It runs on every screen of the kit, so the bell rings also when the person looks at something else.
+const running=()=>["ocho",...Object.keys(PLAN)].find(k=>now[k].end&&!now[k].over);
+const clockText=o=>{const left=Math.max(0,Math.round((o.end-Date.now())/1000));return `${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`};
 function drawClock(){
-  if(!$("tt")||now.ocho.over)return;
-  const left=Math.max(0,Math.round((now.ocho.end-Date.now())/1000));
-  $("tt").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;$("ring").setAttribute("stroke-dashoffset",(603.2*(1-left/480)).toFixed(1));
+  const o=now[view];if(!$("tt")||!o?.end||o.over)return;
+  $("tt").textContent=clockText(o);$("ring").setAttribute("stroke-dashoffset",(603.2*(1-Math.max(0,o.end-Date.now())/1000/(o.len||480))).toFixed(1));
 }
+// It runs on every screen of the kit, so the bell rings also when the person looks at something else.
 function startClock(){
-  if(clock||!now.ocho.end||now.ocho.over)return;
-  try{navigator.wakeLock.request("screen").then(l=>{if(clock)awake=l;else l.release()},()=>{})}catch(e){}
+  if(clock||!running())return;
+  lock();
   clock=setInterval(()=>{
-    if(now.ocho.end>Date.now()+499)return view==="ocho"&&drawClock();
-    now.ocho.over=true;keep();stopClock();ring();
-    if(view==="ocho"||view==="home")draw(view==="ocho");
-    say("Pasaron ocho minutos.");
+    const id=running();if(!id)return stopClock();
+    if(now[id].end>Date.now()+499)return view===id&&drawClock();
+    if(id==="ocho")now.ocho.over=true;else now[id]={p:(now[id].p||0)+1,n:now[id].n};
+    keep();stopClock();ring();
+    if(view===id)return draw(true);
+    const row=stage.querySelector(`[data-open="${id}"] em`),t=id==="ocho"?"Pasaron ocho minutos.":`${TOOLS[id].name}: sonó la campana.`;
+    if(row)row.textContent=t;else if(VIEW[view])$("where").textContent=t;
+    say(t);
   },500);
 }
+const lock=()=>{try{navigator.wakeLock.request("screen").then(l=>{awake?.release?.();if(clock)awake=l;else l.release()},()=>{})}catch(e){}};
+// A reload takes the sound away, and another app takes the lock of the screen away: the next tap and the way back ask again.
+addEventListener("pointerdown",()=>{if(clock)ready()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&clock)lock()});
 function stopClock(){clearInterval(clock);clock=null;try{awake?.release()}catch(e){}awake=null}
 
 $("next").onclick=forward;$("back").onclick=backward;
+// A key that stays down is one press.
+addEventListener("keydown",e=>{if(e.repeat&&(e.key==="Enter"||e.key===" ")&&e.target.tagName==="BUTTON")e.preventDefault()},true);
 $("home").onclick=$("barhome").onclick=()=>open("home");
 // A reload opens the tool that was open.
 const first=(location.hash||"#").slice(1)||now.at||"home";

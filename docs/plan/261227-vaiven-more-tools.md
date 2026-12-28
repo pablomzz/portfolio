@@ -24,7 +24,7 @@ Prompt: "if you have more tools please add them" and "Please run it thru a ux ui
 2. `apps/mas-cerca/site/index.html`: the list and the tools.
 3. `apps/languages/texts/mas-cerca.en.json`, `apps/portfolio/studio/projects/mas-cerca.js`: the English and the drawings.
 4. `apps/projects.json`, `apps/portfolio/pictures/`: the card and the picture.
-5. `apps/mas-cerca/README.md`, `apps/mas-cerca/CLAUDE.md`, `docs/sdlc/breaks.md`: the records.
+5. `apps/mas-cerca/README.md`, `apps/mas-cerca/CLAUDE.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: a group waits for a bell that does not sound. Cases: the clock of each step, and one clock at a time. A phone can still stay silent, and the page says so.
