@@ -67,7 +67,7 @@ const KINDS = [
 const label = (see) => { const [, en, es] = KINDS.find(([re]) => re.test(see)); return { en, es }; };
 const place = (see) => `${CODE}/${see.startsWith("commit/") ? see : `blob/main/${see}`}`;
 
-function view(p, next) {
+function view(p, next, door) {
   const n = counts(p), s = JSON.parse(JSON.stringify(read(p.id)).replace(/\{(cases|caught)\}/g, (_, k) => n[k]));
   const stage = (t, i) => `   <li><div>${both("h3", { en: STAGES[i].en[0], es: STAGES[i].es[0] })}${both("p", { en: STAGES[i].en[1], es: STAGES[i].es[1] })}</div>
     <div>${both("p", t)}<a href="${place(t.see)}" target="_blank" rel="noopener">${both("span", label(t.see))}<span class="vh">: ${both("span", { en: STAGES[i].en[0], es: STAGES[i].es[0] })}</span></a></div></li>`;
@@ -77,7 +77,7 @@ function view(p, next) {
    <p class="top"><a class="back" href="#projects" data-es="Proyectos">Projects</a><button type="button" class="tongue" lang="es">Español</button></p>
    <h1 id="${p.id}-how" tabindex="-1"><span data-es="Cómo se hizo">How it was built</span><span class="vh">: </span>${both("b", name)}</h1>
    ${both("p", line(p, s), ' class="say"')}
-   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a></p>
+   <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a></p>
   </header>
   <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>${both("p", s.shows)}</section>
   <section class="need"><h2 data-es="Para qué necesidad es">The need it is for</h2>
@@ -97,10 +97,11 @@ ${s.stages.map(stage).join("\n")}
    </ol></section>
   <section class="left"><h2 data-es="Lo que sigue">What comes next</h2>${both("p", s.open)}</section>
   <footer><p><span data-es="Las etapas son las de">The stages are those of</span> <a href="${PLAYBOOK}" target="_blank" rel="noopener" data-es="la guía de Anthropic para el SDLC nativo de IA">Anthropic's AI-native SDLC playbook</a>. <span data-es="Este trabajo es independiente: Anthropic no lo hizo, no lo revisó ni lo respalda.">This work is independent: Anthropic did not make, review or endorse it.</span> <a href="${CODE}/blob/main/docs/sdlc/tour.md" target="_blank" rel="noopener" data-es="Un recorrido de cinco minutos por todo el trabajo">A tour of the whole work in five minutes</a></p>
-   <p class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre mí">About me</a></p></footer>
+   <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre mí">About me</a></p></footer>
  </article>`;
 }
 
-const views = (projects) => projects.map((p, i) => view(p, projects[(i + 1) % projects.length])).join("\n");
+// door: where "Open" leads, and its word. build.js knows it.
+const views = (projects, door) => projects.map((p, i) => view(p, projects[(i + 1) % projects.length], door)).join("\n");
 
 module.exports = { problems, views, read, STAGES };

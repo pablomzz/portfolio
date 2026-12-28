@@ -1,12 +1,17 @@
-/* The ratings box. It takes the ink, the paper and the lines of the project when it has them. */
-.rv{--rv-ink:var(--ink,currentColor);--rv-soft:var(--soft,color-mix(in srgb,currentColor 80%,transparent));--rv-line:color-mix(in srgb,var(--rv-ink) 65%,transparent);--rv-paper:var(--paper,transparent);max-width:620px;margin-top:18px;color:var(--rv-soft);font-size:.9375rem;line-height:1.5}
-details.rv+details.rv,details.rv>details.rv{margin-top:0}
-.rv summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;list-style:none}
-.rv summary::-webkit-details-marker{display:none}
-.rv>.rv{padding-left:14px;border-left:1px solid color-mix(in srgb,var(--rv-ink) 16%,transparent)}
-.rv p{margin:0}
+/* The ratings box. Each project gives it an ink, a softer ink and a paper. */
+.reviews{--rv-ink:var(--ink);--rv-soft:var(--soft);--rv-paper:var(--paper);--rv-line:color-mix(in srgb,var(--rv-ink) 65%,transparent);max-width:620px;margin-top:18px;color:var(--rv-soft);font-size:.9375rem;line-height:1.5}
+details.reviews+details.reviews,details.reviews>details.reviews{margin-top:0}
+.reviews[data-of=lo-justo]{--rv-soft:var(--muted);--rv-paper:var(--bg)}
+.reviews[data-of=ai-native-sdlc]{--rv-soft:var(--ink-soft);--rv-paper:var(--surface)}
+.reviews[data-of=survival-kit]{--rv-soft:var(--mut);--rv-paper:var(--bg)}
+.reviews[data-of=noche-de-los-museos]{--rv-soft:var(--ink-2);--rv-paper:var(--panel)}
+.reviews[data-of=augenloop-toolkit]{--rv-ink:var(--text);--rv-soft:var(--muted);--rv-paper:var(--panel)}
+.reviews summary{cursor:pointer;min-height:48px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;list-style:none}
+.reviews summary::-webkit-details-marker{display:none}
+.reviews>.reviews{padding-left:14px;border-left:1px solid color-mix(in srgb,var(--rv-ink) 16%,transparent)}
+.reviews p{margin:0}
 .rv-in{padding:4px 0 10px}
-.rv-q,.rv label{color:var(--rv-ink);font-weight:600}
+.rv-q,.reviews label{color:var(--rv-ink);font-weight:600}
 .rv-q{overflow-wrap:anywhere}
 .rv-stars{display:flex;margin:2px 0 0 -10px}
 .rv-stars button{width:48px;height:48px;padding:10px;border:0;background:none;color:var(--rv-ink);cursor:pointer;border-radius:12px}
@@ -15,8 +20,8 @@ details.rv+details.rv,details.rv>details.rv{margin-top:0}
 /* With a pointer, the stars up to it fill in, so a person sees what a tap sends. */
 @media(hover:hover){.rv-stars:hover svg{fill:color-mix(in srgb,currentColor 40%,transparent)}.rv-stars button:hover~button svg{fill:none}}
 .rv-told{color:var(--rv-ink)}
-.rv label{display:block;margin-top:8px}
-.rv textarea{box-sizing:border-box;display:block;width:100%;min-height:76px;margin:8px 0;padding:10px 14px;border:1px solid var(--rv-line);border-radius:14px;background:var(--rv-paper);color:var(--rv-ink);font:inherit;font-size:1rem;resize:vertical;field-sizing:content}
+.reviews label{display:block;margin-top:8px}
+.reviews textarea{box-sizing:border-box;display:block;width:100%;min-height:76px;margin:8px 0;padding:10px 14px;border:1px solid var(--rv-line);border-radius:14px;background:var(--rv-paper);color:var(--rv-ink);font:inherit;font-size:1rem;resize:vertical;field-sizing:content}
 .rv-small{font-size:.875rem}
 .rv-small+.rv-small{margin-top:6px}
 .rv-small a{display:inline-block;color:var(--rv-ink);font-weight:600;padding:4px 0;text-underline-offset:3px}
@@ -27,7 +32,7 @@ details.rv+details.rv,details.rv>details.rv{margin-top:0}
 .rv-list li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--rv-ink) 16%,transparent);color:var(--rv-ink);overflow-wrap:anywhere}
 .rv-list small{display:block;color:var(--rv-soft);font-size:.875rem}
 .rv-kept{margin:0!important;font-size:.875rem}
-.rv :is(button,summary,textarea,a):focus-visible{outline:2px solid var(--rv-ink);outline-offset:2px}
+.reviews :is(button,summary,textarea,a):focus-visible{outline:2px solid var(--rv-ink);outline-offset:2px}
 /* The question after a tool: one card above the tools, and "not today" beside it. */
 .rv-ask{position:relative;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--rv-ink) 16%,transparent);border-radius:18px;background:var(--rv-paper)}
 .rv-ask .rv-q{padding-right:88px}

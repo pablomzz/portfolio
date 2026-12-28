@@ -10,7 +10,7 @@ const nth = (t, i) => ({ en: t.en[i], es: t.es[i] });
 const LINKEDIN = "https://www.linkedin.com/in/pablomzz/";
 const CODE = "https://github.com/pablomzz/portfolio/blob/main/";
 const COLOUR = "#1868db";
-const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof", "data"];
+const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof", "data", "siteData"];
 
 // What is wrong with one text: it is not there, or it is not plain English.
 function plain(page, at, t, lang) {
@@ -25,7 +25,7 @@ function plain(page, at, t, lang) {
 function problems(projects, a = about) {
   const found = [], text = (at, t, lang) => found.push(...plain("the page about Pablo", at, t, lang));
   for (const lang of ["en", "es"]) {
-    for (const k of ["role", "label", "line", "here", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["role", "label", "line", "here", "siteHere", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
@@ -37,14 +37,14 @@ function problems(projects, a = about) {
 
 const write = (cls) => `<a class="${cls}" href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime">Write to me</a>`;
 
-function slide() {
+function slide(site) {
   return `  <div class="slide light me" id="about" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="about-name" style="--own:${COLOUR}" data-colour="${COLOUR}">
    ${both("p", about.role, ' class="label"')}
    <h2 id="about-name">${esc(about.name)}</h2>
    ${both("p", about.line, ' class="say"')}
    <div class="act"><a href="#about" data-es="Sobre mí">About me</a>${write("how")}</div>
    <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
-   ${both("p", about.here, ' class="can"')}
+   ${both("p", site ? about.siteHere : about.here, ' class="can"')}
    <h3 data-es="Para empezar">Start here</h3>
    <ol class="first">
 ${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
@@ -59,7 +59,7 @@ ${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1
 
 const blocks = (list) => list.map((t) => `   <div>${both("h3", nth(t, 0))}${both("p", nth(t, 1))}</div>`).join("\n");
 
-function view(projects) {
+function view(projects, site) {
   const of = (id) => projects.find((p) => p.id === id);
   return ` <article data-of="about" aria-labelledby="about-how" style="--own:${COLOUR}" hidden>
   <header class="light">
@@ -88,7 +88,7 @@ ${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}
 ${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
   </dl></section>
   <section class="left"><h2 data-es="Quién hace qué">Who does what here</h2>${both("p", about.limits)}</section>
-  <section class="left"><h2 id="your-data" tabindex="-1" data-es="Qué pasa con tus datos">What happens with your data</h2><div>${about.data.map((x) => both("p", x)).join("")}</div></section>
+  <section class="left"><h2 id="your-data" tabindex="-1" data-es="Qué pasa con tus datos">What happens with your data</h2><div>${(site ? about.siteData : about.data).map((x) => both("p", x)).join("")}</div></section>
   <footer><p><span data-es="¿Querés hablar sobre la IA en tu equipo?">Do you want to talk about AI in your team?</span> linkedin.com/in/pablomzz</p>
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><a class="how" href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código">See the code</a></p></footer>
  </article>`;

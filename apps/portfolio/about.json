@@ -52,6 +52,10 @@
   "en": "You can open every project here, and read how each one was built, mistakes included.",
   "es": "Acá podés abrir todos los proyectos y leer cómo se hizo cada uno, errores incluidos."
  },
+ "siteHere": {
+  "en": "Most projects open right here, and the ones that need Claude open on claude.ai. You can read how each one was built, mistakes included.",
+  "es": "La mayoría de los proyectos se abre acá mismo, y los que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."
+ },
  "all": {
   "en": "All the projects",
   "es": "Todos los proyectos"
@@ -401,6 +405,16 @@
   {
    "en": "A text or a CV goes to Claude only when you press a button that sends it. If you dictate an answer, claude.ai turns your voice into text. A song that you record for Coreuta never leaves your device. I add no trackers. The letters come from Google Fonts, and the tool that opens a PDF can come from cdnjs. claude.ai, which shows this page, has its own privacy policy.",
    "es": "Un texto o un CV le llega a Claude solo cuando tocás un botón que lo manda. Si dictás una respuesta, claude.ai pasa tu voz a texto. Lo que grabás cantando para Coreuta no sale de tu dispositivo. No agrego rastreadores. Las letras vienen de Google Fonts, y la herramienta que abre un PDF puede venir de cdnjs. claude.ai, que muestra esta página, tiene su propia política de privacidad."
+  }
+ ],
+ "siteData": [
+  {
+   "en": "What you write in a project stays in your browser, so keep a copy of what matters. A review goes out only when you send it. It has the stars, your comment, the language and the day, and no name. To stop spam, a coded mark of your connection stays until the next day. You can delete the review from the same browser.",
+   "es": "Lo que escribís en un proyecto queda en tu navegador, así que guardá una copia de lo que te importe. Una reseña sale solo cuando la mandás. Lleva las estrellas, tu comentario, el idioma y el día, sin nombre. Para frenar el spam queda, hasta el día siguiente, una marca cifrada de tu conexión. La reseña se puede borrar desde el mismo navegador."
+  },
+  {
+   "en": "I add no trackers. The letters come from Google Fonts, and the reviews are in a database at Supabase, which each page with stars asks for the numbers. GitHub shows these pages, and it keeps the address of each visit for security. The projects that open on claude.ai follow the rules of that page.",
+   "es": "No agrego rastreadores. Las letras vienen de Google Fonts, y las reseñas están en una base de datos de Supabase, a la que cada página con estrellas le pide los números. GitHub muestra estas páginas, y guarda la dirección de cada visita por seguridad. Los proyectos que se abren en claude.ai siguen las reglas de esa página."
   }
  ]
 }

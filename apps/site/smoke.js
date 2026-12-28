@@ -7,17 +7,21 @@ const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
 const { build, problems } = require("./build.js");
+const { readList } = require("../portfolio/build.js");
+const real = require("./site.json");
+const tools = require("../reviews/tools.json");
+const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
-const config = { address: "https://example.github.io/portfolio/", projects: { "mas-cerca": "vaiven" }, reviews: { url: DB, key: KEY } };
-const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css" };
-const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña", lang: "English" },
-  en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review", lang: "Español" } };
+const config = { address: "https://example.github.io/portfolio/", projects: real.projects, reviews: { url: DB, key: KEY } };
+const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
+const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña" },
+  en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review" } };
 let bad = 0, good = 0;
 const ok = (name, yes, more = "") => { if (yes) good += 1; else { bad += 1; console.log(`FAIL ${name} ${JSON.stringify(more).slice(0, 500)}`); } };
 
-async function visit(browser, origin, at, { db, seed, broken, width = 390, noStorage } = {}) {
+async function visit(browser, origin, at, { db, seed, broken, width = 390, noStorage, wait = "#stage h1" } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   const seen = { asks: [], hosts: new Set(), errors: [], down: false };
   await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), async (route) => {
@@ -36,29 +40,29 @@ async function visit(browser, origin, at, { db, seed, broken, width = 390, noSto
   page.on("pageerror", (e) => seen.errors.push(e.message));
   page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) seen.errors.push(m.text()); });
   await page.goto(`${origin}/${at}`);
-  await page.waitForSelector("#stage h1", { state: "attached" });
+  await page.waitForSelector(wait, { state: "attached" });
   await page.waitForTimeout(150);
   return { context, page, seen, open: async (id) => { await page.locator("#home").click(); await page.waitForTimeout(450); if (!(await page.locator(`[data-open=${id}]`).count())) { await page.click("[data-open=mas]"); await page.waitForTimeout(450); } await page.click(`[data-open=${id}]`); await page.waitForTimeout(450); } };
 }
 const memory = () => { const s = {}; return database({ getItem: (k) => s[k] ?? null, setItem: (k, v) => { s[k] = v; } }); };
-const small = () => [...document.querySelectorAll(".rv button,.rv summary")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent);
+const small = () => [...document.querySelectorAll(".reviews button,.reviews summary")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent);
 const wide = () => document.documentElement.scrollWidth > innerWidth || document.querySelector("#main").scrollWidth > document.querySelector("#main").clientWidth;
 
 async function language(browser, origin, lang, shots) {
-  const at = lang === "es" ? "vaiven/" : "vaiven/en/", w = W[lang], db = memory();
+  const at = lang === "es" ? "projects/mas-cerca/" : "projects/mas-cerca/en/", w = W[lang], db = memory();
   const { context, page, seen, open } = await visit(browser, origin, at, { db, width: 320 });
   const shot = (n) => shots && page.screenshot({ path: path.join(shots, `${lang}-${n}.png`) });
-  ok(`${lang}: the first screen has five tools and no box`, await page.locator(".tools button").count() === 5 && !(await page.locator(".rv").count()));
+  ok(`${lang}: the first screen has five tools and no box`, await page.locator(".tools button").count() === 5 && !(await page.locator(".reviews").count()));
   await shot("home");
 
   for (const id of ["ocho", "hace"]) {
     await open(id);
-    ok(`${lang}: ${id} has its closed line`, await page.locator("details.rv > summary").innerText() === w.none);
+    ok(`${lang}: ${id} has its closed line`, await page.locator("details.reviews > summary").innerText() === w.none);
     if (id === "hace") await page.evaluate(() => { document.querySelector("#wa").removeAttribute("href"); document.querySelector("#wa").click(); });
     await page.click("#next");
-    if (id === "ocho") { await page.waitForTimeout(450); ok(`${lang}: no box while the clock runs`, !(await page.locator(".rv").count())); await page.click("#next"); }
+    if (id === "ocho") { await page.waitForTimeout(450); ok(`${lang}: no box while the clock runs`, !(await page.locator(".reviews").count())); await page.click("#next"); }
     await page.waitForSelector(".tools"); await page.waitForTimeout(450);
-    ok(`${lang}: ${id} never asks for stars`, !(await page.locator(".rv").count()));
+    ok(`${lang}: ${id} never asks for stars`, !(await page.locator(".reviews").count()));
   }
 
   await open("buendia"); await page.click("#next"); await page.waitForSelector(".rv-ask"); await page.waitForTimeout(450);
@@ -89,29 +93,26 @@ async function language(browser, origin, lang, shots) {
   ok(`${lang}: the long form fits too`, !(await page.evaluate(wide)) && !(await page.evaluate(small)).length, await page.evaluate(small));
 
   await open("buendia"); await page.click("#next"); await page.waitForSelector(".tools"); await page.waitForTimeout(450);
-  ok(`${lang}: it does not ask again`, !(await page.locator(".rv").count()));
+  ok(`${lang}: it does not ask again`, !(await page.locator(".reviews").count()));
   await open("mano"); await page.click("#home"); await page.waitForSelector(".tools"); await page.waitForTimeout(450);
-  ok(`${lang}: a person who leaves a tool is not asked`, !(await page.locator(".rv").count()));
+  ok(`${lang}: a person who leaves a tool is not asked`, !(await page.locator(".reviews").count()));
 
   db.write(db.read().map((r) => ({ ...r, shown: true })));
   for (const s of [5, 5, 4, 3]) await db.call("leave_review", { p_project: "mas-cerca", p_tool: "buendia", p_stars: s, p_comment: null, p_lang: "es", p_key: crypto.randomUUID() });
   await page.reload(); await page.waitForTimeout(300); await open("buendia");
-  ok(`${lang}: five ratings show an average`, (await page.locator("details.rv > summary").first().innerText()).includes(lang === "es" ? "4,2 de 5 (5)" : "4.2 of 5 (5)"));
-  await page.click("details.rv > summary"); await page.waitForSelector(".rv-list li");
+  ok(`${lang}: five ratings show an average`, (await page.locator("details.reviews > summary").first().innerText()).includes(lang === "es" ? "4,2 de 5 (5)" : "4.2 of 5 (5)"));
+  await page.click("details.reviews > summary"); await page.waitForSelector(".rv-list li");
   ok(`${lang}: an approved comment shows as text, never as code`, (await page.locator(".rv-list li").innerText()).includes("<img src=x") && !(await page.locator(".rv-list img").count()));
   await shot("open");
-  await page.locator(".rv-row .rv-quiet").click(); await page.waitForFunction(() => !document.querySelector(".rv-stars .on"));
+  await page.locator(".rv-row .rv-quiet").click(); await page.waitForFunction(() => !document.querySelector(".rv-stars .on") && !document.querySelector(".rv-list li"));
   ok(`${lang}: a visitor deletes their own review`, db.read().length === 4 && !(await page.locator(".rv-list li").count()));
 
-  await page.click("#home"); await page.waitForTimeout(450); await page.click("[data-open=mas]"); await page.waitForTimeout(450); await page.locator("details.rv > summary").first().click();
-  ok(`${lang}: "more tools" lists the reviews of all twelve`, await page.locator("details.rv > details.rv").count() === 12, await page.locator("details.rv > details.rv").count());
+  await page.click("#home"); await page.waitForTimeout(450); await page.click("[data-open=mas]"); await page.waitForTimeout(450); await page.locator("details.reviews > summary").first().click();
+  ok(`${lang}: "more tools" lists the reviews of all twelve`, await page.locator("details.reviews > details.reviews").count() === 12, await page.locator("details.reviews > details.reviews").count());
   await shot("list");
   ok(`${lang}: the browser lets the page talk to no other address`, await page.evaluate(() => fetch("https://example.com").then(() => false, () => true)) && !seen.hosts.has("example.com"));
   ok(`${lang}: only the fonts and the database get a request`, [...seen.hosts].every((h) => /^fonts\.g|supabase\.co$/.test(h)), [...seen.hosts]);
   ok(`${lang}: no error`, !seen.errors.filter((e) => !/example\.com/.test(e)).length, seen.errors);
-  await page.click("#home"); await page.waitForTimeout(450);
-  await page.click(".tongue"); await page.waitForTimeout(500);
-  ok(`${lang}: the link goes to the other language and says how to come back`, (await page.evaluate(() => document.documentElement.lang)).startsWith(lang === "es" ? "en" : "es") && await page.locator(".tongue").innerText() !== w.lang);
   await context.close();
 }
 
@@ -119,7 +120,7 @@ async function others(browser, origin) {
   const all = [];
   // A pair that closes the 36 questions comes back to the first screen, and one that only goes back does not get asked.
   for (const [name, state, wants] of [["at the end", { p: 40, t: 0, a: "", b: "" }, 1], ["in the middle", { p: 5, a: "", b: "" }, 0]]) { all.push((async () => {
-    const { context, page } = await visit(browser, origin, "vaiven/", { db: memory(), seed: { "mas-cerca-36": JSON.stringify(state) } });
+    const { context, page } = await visit(browser, origin, "projects/mas-cerca/", { db: memory(), seed: { "mas-cerca-36": JSON.stringify(state) } });
     await page.click("[data-open=preguntas]");
     const frame = await (await page.waitForSelector("#frame")).contentFrame();
     await frame.waitForSelector("#kit"); await page.waitForTimeout(700);
@@ -128,21 +129,21 @@ async function others(browser, origin) {
     await context.close();
   })()); }
   all.push((async () => {
-    const { context, page, seen, open } = await visit(browser, origin, "vaiven/", { db: memory(), broken: true });
-    await open("cuatro"); ok("without the database there is no box, and the tool works", !(await page.locator(".rv").count()) && await page.locator("#next").isVisible() && !seen.errors.length, seen.errors);
+    const { context, page, seen, open } = await visit(browser, origin, "projects/mas-cerca/", { db: memory(), broken: true });
+    await open("cuatro"); ok("without the database there is no box, and the tool works", !(await page.locator(".reviews").count()) && await page.locator("#next").isVisible() && !seen.errors.length, seen.errors);
     await context.close();
   })());
   all.push((async () => {
-    const db = memory(), { context, page, seen, open } = await visit(browser, origin, "vaiven/", { db, noStorage: true });
-    await open("cuatro"); await page.click("details.rv > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
+    const db = memory(), { context, page, seen, open } = await visit(browser, origin, "projects/mas-cerca/", { db, noStorage: true });
+    await open("cuatro"); await page.click("details.reviews > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
     ok("in a browser that keeps nothing a review still goes", db.read().length === 1 && !seen.errors.length, seen.errors);
     await context.close();
   })());
   all.push((async () => {
     // Two tabs: the second one was open before the first one rated, and must not lose the key of that review.
-    const db = memory(), { context, page, open } = await visit(browser, origin, "vaiven/", { db }), second = await context.newPage(); second.setDefaultTimeout(6000);
-    await second.goto(`${origin}/vaiven/`); await second.waitForTimeout(500);
-    await open("cuatro"); await page.click("details.rv > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
+    const db = memory(), { context, page, open } = await visit(browser, origin, "projects/mas-cerca/", { db }), second = await context.newPage(); second.setDefaultTimeout(6000);
+    await second.goto(`${origin}/projects/mas-cerca/`); await second.waitForTimeout(500);
+    await open("cuatro"); await page.click("details.reviews > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
     await second.click("[data-open=mas]"); await second.waitForTimeout(450); await second.click("[data-open=buendia]"); await second.waitForTimeout(450); await second.click("#next"); await second.waitForSelector(".rv-ask"); await second.waitForTimeout(450);
     await second.click('.rv-ask [data-star="3"]'); await second.waitForSelector(".rv-stars .on");
     const kept = await second.evaluate(() => JSON.parse(localStorage.getItem("portfolio-reviews")));
@@ -150,8 +151,8 @@ async function others(browser, origin) {
     await context.close();
   })());
   for (const damaged of ["5", '"x"', "[]", "{", '{"key":""}', '{"key":"short","own":[1],"asked":5}', '{"own":{"mas-cerca/cuatro":7}}']) { all.push((async () => {
-    const db = memory(), { context, page, seen, open } = await visit(browser, origin, "vaiven/", { db, seed: { "portfolio-reviews": damaged } });
-    await open("cuatro"); await page.click("details.rv > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
+    const db = memory(), { context, page, seen, open } = await visit(browser, origin, "projects/mas-cerca/", { db, seed: { "portfolio-reviews": damaged } });
+    await open("cuatro"); await page.click("details.reviews > summary"); await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
     ok(`with ${damaged} saved, a review still goes`, db.read().length === 1 && !seen.errors.length, seen.errors);
     await context.close();
   })()); }
@@ -159,32 +160,124 @@ async function others(browser, origin) {
     // On a slow connection the page says that it is sending, and the last tap counts. The answer waits for both taps, however slow this machine is.
     let answer; const tapped = new Promise((d) => { answer = d; });
     const db = memory(), slow = { ...db, call: async (...a) => { if (a[0] === "leave_review") await tapped; return db.call(...a); } };
-    const { context, page, open } = await visit(browser, origin, "vaiven/", { db: slow });
-    await open("cuatro"); await page.click("details.rv > summary"); await page.click('[data-star="2"]'); await page.waitForTimeout(100);
+    const { context, page, open } = await visit(browser, origin, "projects/mas-cerca/", { db: slow });
+    await open("cuatro"); await page.click("details.reviews > summary"); await page.click('[data-star="2"]'); await page.waitForTimeout(100);
     const said = await page.locator(".rv-told").innerText();
     await page.click('[data-star="5"]'); answer(); await page.waitForSelector(".rv-stars .on");
     ok("on a slow connection the page says that it sends, and the last tap counts", /Mandando/.test(said) && db.read().length === 1 && db.read()[0].stars === 5, [said, db.read()]);
     await context.close();
   })());
-  for (const [locale, to] of [["es-AR", "/vaiven/"], ["fr-FR", "/vaiven/en/"]]) { all.push((async () => {
-    const page = await browser.newPage({ locale });
-    await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
-    await page.goto(origin + "/"); await page.waitForURL(origin + to, { timeout: 5000 }).catch(() => {});
-    ok(`a browser in ${locale} starts at ${to}`, page.url() === origin + to, page.url());
-    await page.close();
-  })()); }
   await Promise.all(all);
+}
+
+// The box in each of the other projects: where it is, what it sends, and what it never does.
+async function boxes(browser, origin) {
+  const at = {
+    "lo-justo": { tool: "cuenta", asks: true }, "ai-native-sdlc": { tool: "tanteo" }, "survival-kit": { tool: "guia", hash: "#sobre", only: true },
+    "noche-de-los-museos": { tool: "mapa", first: "#tab-google-maps" }, "augenloop-toolkit": { tool: "dot-vote", page: "tools/dot-vote.html" },
+  };
+  ok("each project with a box has its test", Object.keys(tools).every((p) => at[p] || p === "mas-cerca"), Object.keys(tools));
+  // The contrast of a text with what is behind it, in the picture itself: the darkest and the lightest point of its place.
+  const contrast = (rgb) => { const l = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
+  const all = [];
+  for (const [project, { tool, asks, only, page: sub = "", hash = "", first }] of Object.entries(at)) { for (const lang of ["es", "en"]) { all.push((async () => {
+    const own = languages.PROJECTS[project].own, db = memory(), say = `${project} in ${lang}`;
+    const { context, page, seen } = await visit(browser, origin, `projects/${project}/${lang === own ? "" : lang + "/"}${sub}${hash}`, { db, wait: "body" });
+    if (first) await page.click(first);
+    const line = page.locator("details.reviews > summary").first(); await line.waitFor({ state: "visible" }); await line.click();
+    await page.waitForTimeout(500);
+    ok(`${say}: no question on its own at the start`, !(await page.locator(".rv-ask").count()));
+    const seenAs = await line.evaluate((e) => { let b = e, back; do { back = getComputedStyle(b).backgroundColor; b = b.parentElement; } while (b && /, 0\)$|^transparent$/.test(back)); const n = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number); let o = 1; for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return { ink: n(getComputedStyle(e).color), back: n(back), o }; });
+    const [a, b] = [contrast(seenAs.ink), contrast(seenAs.back)].sort((x, y) => y - x);
+    ok(`${say}: the line can be read`, seenAs.o === 1 && (a + 0.05) / (b + 0.05) >= 4.5, seenAs);
+    await page.locator('details.reviews [data-star="4"]').first().click(); await page.waitForSelector(".rv-stars .on");
+    const sent = seen.asks.filter((x) => x.path.endsWith("/leave_review")).at(-1)?.body;
+    ok(`${say}: a tap sends its own name to the database, which takes it`, sent?.p_project === project && sent.p_tool === tool && sent.p_lang === lang && db.read().length === 1, sent);
+    ok(`${say}: ${only ? "stars only, and no comment" : "a comment is one tap away"}`, await page.locator(".rv-send").count() === (only ? 0 : 1) && !(await page.locator(".reviews textarea").count()));
+    if (asks) {
+      // Two places for one tool: the closed line that a person opened, and the question after the summary.
+      await page.locator(".rv-quiet").first().click(); await page.waitForFunction(() => !document.querySelector(".rv-stars .on"));
+      const copy = (many) => page.evaluate((m) => { const b = [...document.querySelectorAll('[data-act="copy"]')].find((x) => x.dataset.text.includes("\n") === m); b?.click(); return Boolean(b); }, many);   // the summary has many lines
+      const alias = await copy(false); await page.waitForTimeout(800);
+      ok(`${say}: copying an alias asks nothing`, alias && !(await page.locator(".rv-ask").count()));
+      await copy(true); await page.waitForSelector(".rv-ask");
+      await page.click('.rv-ask [data-star="4"]'); await page.waitForSelector(".rv-ask .rv-send"); await page.click(".rv-ask .rv-send"); await page.fill(".rv-ask textarea", "Muy clara"); await page.click(".rv-ask .rv-send");
+      await page.waitForFunction(() => document.querySelectorAll("details.reviews .rv-stars .on").length === 4);
+      ok(`${say}: the other place shows the new review`, await page.inputValue("details.reviews textarea") === "Muy clara");
+      await page.locator('details.reviews [data-star="5"]').click(); await page.waitForFunction(() => document.querySelectorAll(".rv-ask .rv-stars .on").length === 5);
+      const ids = await page.evaluate(() => [...document.querySelectorAll(".reviews [id]")].map((e) => e.id));
+      ok(`${say}: more stars in one place keep the comment of the other`, db.read().length === 1 && db.read()[0].stars === 5 && db.read()[0].comment === "Muy clara" && new Set(ids).size === ids.length, [db.read(), ids]);
+    }
+    ok(`${say}: no error`, !seen.errors.length, seen.errors);
+    await context.close();
+  })().catch((e) => ok(`${project} in ${lang} ran to its end`, false, e.message))); } }
+  await Promise.all(all);
+}
+
+// The page of all projects, and what a shared link shows.
+async function whole(browser, origin, root, shots) {
+  const list = readList(), here = Object.keys(real.projects), all = [];
+  const see = async (at, { locale = "en-US", width = 390, script = true } = {}) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script }), errors = [];
+    await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
+    const page = await context.newPage(); page.setDefaultTimeout(6000);
+    page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
+    page.on("response", (r) => { if (r.url().startsWith(origin) && r.status() >= 400) errors.push(r.url()); });
+    await page.goto(`${origin}/${at}`); if (script) await page.waitForSelector("body[data-ready], #slides, main", { state: "attached" }); await page.waitForTimeout(500);
+    return { context, page, errors };
+  };
+  const over = () => document.documentElement.scrollWidth > innerWidth;
+  const lang = (page) => page.evaluate(() => document.documentElement.lang.slice(0, 2));
+  for (const locale of ["es-AR", "en-US"]) { for (const width of [320, 1280]) { all.push((async () => {
+    const { context, page, errors } = await see("", { locale, width }), to = locale.slice(0, 2);
+    ok(`front page ${to} ${width}: its language, all projects, nothing sticks out, no error`, await lang(page) === to && await page.evaluate((ids) => ids.every((id) => document.getElementById(id)), list.map((p) => p.id)) && !(await page.evaluate(over)) && !errors.length, errors);
+    for (const p of list.filter((x) => !here.includes(x.id))) {
+      const slide = page.locator(`#${p.id}`), words = await slide.evaluate((e) => e.textContent), a = slide.locator("a[href^='https://claude.ai/artifact/']").first(), text = to === "es" ? p.es : p;
+      ok(`front page ${to} ${width}: ${p.id} says what needs an account, before its link to claude.ai`, words.includes(text.account) && (await a.textContent()).includes("claude.ai") && (await a.getAttribute("href")).endsWith(`#${p.id}`), words.slice(0, 300));
+    }
+    if (shots) await page.screenshot({ path: path.join(shots, `front-${to}-${width}.png`) });
+    await context.close();
+  })()); } }
+  for (const id of here) { for (const to of ["es", "en"]) { all.push((async () => {
+    const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale: to === "es" ? "en-US" : "es-AR", width: 320 });
+    await page.waitForURL(`${origin}/#${id}`); await page.waitForTimeout(900);
+    const frame = page.frames().find((f) => f.url().includes(`/projects/${id}/`));
+    ok(`${real.projects[id]}/${to}/ opens the project in its language, and nothing sticks out`, frame && await lang(page) === to && (await frame.evaluate(() => document.documentElement.lang)).startsWith(to) && !(await page.evaluate(over)) && !(await frame.evaluate(over)) && !errors.length, [page.url(), errors]);
+    if (shots) await page.screenshot({ path: path.join(shots, `${id}-${to}.png`) });
+    await context.close();
+  })()); } }
+  all.push((async () => {
+    const { context, page } = await see("vaiven/en/#cuatro", { locale: "es-AR" }); await page.waitForURL(/#mas-cerca--cuatro/); await page.waitForTimeout(900);
+    ok("a link to one tool still opens that tool", page.frames().some((f) => f.url().includes("/projects/mas-cerca/") && f.url().endsWith("#cuatro")), page.frames().map((f) => f.url()));
+    await context.close();
+  })());
+  all.push((async () => {
+    const { context, page } = await see("roleplay-academy/es/"); await page.waitForTimeout(400);
+    ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#roleplay-academy` && page.frames().length === 1 && await lang(page) === "es", page.url());
+    await context.close();
+  })());
+  await Promise.all(all);
+  // LinkedIn runs no script: it reads the tags of the address itself.
+  const at = ["", "es/", "en/", ...list.flatMap((p) => { const to = real.projects[p.id] || p.id; return [`${to}/`, `${to}/es/`, `${to}/en/`]; })];
+  for (const a of at) {
+    const html = fs.readFileSync(path.join(root, a, "index.html"), "utf8"), tag = (n) => (html.match(new RegExp(`<meta property="og:${n}" content="([^"]*)">`, "g")) || []).map((m) => m.match(/content="([^"]*)"/)[1]);
+    const image = tag("image")[0] || "", file = path.join(root, image.replace(config.address, "")), size = fs.existsSync(file) && fs.statSync(file).size;
+    ok(`/${a} has one title, line, address and picture for a shared link, whole addresses, and says nothing of a job search`, ["title", "description", "url", "image", "image:width", "image:height", "image:alt"].every((n) => tag(n).length === 1 && tag(n)[0]) && tag("url")[0] === config.address + a && image.startsWith(config.address) && size > 5000 && size < 5e6 && Number(tag("image:width")[0]) >= 1200 && Number(tag("image:height")[0]) >= 627 && !/open to (new )?(work|roles)|busco trabajo|job search|búsqueda laboral/i.test(html.slice(0, html.indexOf("<style") + 1 || undefined)), { a, image, size });
+  }
 }
 
 async function main(shots) {
   const secret = "sb_" + "secret_x", needs = { ...config, projects: { coreuta: "coreuta" } };
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
   ok("a project that needs claude.ai stops the build", problems(needs).some((p) => /needs claude\.ai/.test(p)));
+  ok("a project that could open here, and has no place, stops the build", problems({ ...config, projects: { "mas-cerca": "vaiven" } }).some((p) => /site\.json can give it a place/.test(p)));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-smoke-")), root = path.join(dir, "site");
   if (shots) fs.mkdirSync(shots, { recursive: true });
   build(root, { config });
   const files = fs.readdirSync(root, { recursive: true }).map(String);
-  ok("the site holds only its own projects, and no stand-in", !files.some((f) => /jobs|funnel|kit|stand-in|pictures/.test(f)), files);
+const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
+  ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(reinvention-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
+  ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
   const server = http.createServer((req, res) => {
     let f = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, "http://x").pathname))); if (f.endsWith(path.sep)) f += "index.html";
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return res.writeHead(404).end();
@@ -194,7 +287,7 @@ async function main(shots) {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }

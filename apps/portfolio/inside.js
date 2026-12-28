@@ -143,7 +143,7 @@
   // claude.ai can arrive a moment after the page. The project waits for it once, for three seconds, and not at each question.
   const there = () => host.claude && isFn(host.claude.use);
   let first = null;
-  const arrive = async () => { for (let i = 0; i < 12 && !there(); i++) await wait(250); };
+  const arrive = async () => { for (let i = 0; i < 12 && !there() && !host.PORTFOLIO.site; i++) await wait(250); };
   const claude = {
     use: async (name) => {
       await (first ||= arrive());

@@ -663,3 +663,9 @@ What to do differently:
 - Learned: the settings of GitHub Pages are the owner's to change. A session can start the workflow, and not that switch.
 - **Rule or check changed:** the slow answer in `apps/site/smoke.js` waits for both taps. The plan is `docs/plan/261228-ratings-and-a-site.md`.
 - Open: a real phone, and a copy of the table outside Supabase.
+
+## 261228: the whole portfolio on the site
+- Learned: a class name of the ratings box was also a name in a project, which hid it with an opacity of 0. The box was there for a test that counts it, and not for a person. A part that goes into many pages needs names of its own, and a look at each page.
+- Learned: "nothing leaves your browser" was true in ten texts until the ratings came. A new feature makes old promises false, so the build now stops on those words.
+- **Rule or check changed:** the build of the site stops when a project that could open there has no place, and `apps/site/smoke.js` opens each project in both languages at 320 pixels. The plan is `docs/plan/261228-the-whole-portfolio-on-the-site.md`.
+- Open: how LinkedIn itself reads the tags, and a real phone.

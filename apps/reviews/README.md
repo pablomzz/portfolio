@@ -22,6 +22,7 @@ Five stars and an optional comment for any project of the portfolio, with no acc
 - A changed comment gets a new row, so an approval of the old text cannot publish the new one. A hidden review stays hidden when its text changes. Its author can delete it, and then start again.
 - `read_reviews` also says how many comments wait, and nothing about them. The workflow `reviews-awake.yml` shows that number.
 - Ocho minutos and Hace mucho never ask for stars at the end: a person may have just talked about something that hurts.
+- The survival guide takes stars only, at the end of "About this guide", and never asks: a person may open it in an emergency. Clarita asks once, after the summary is sent. Tanteo asks when a game ends.
 - There is no bot check. The limits and the approval hold a small site. If somebody fakes stars, Cloudflare Turnstile in front of `leave_review` is the next step.
 
 ## Add a project

@@ -40,7 +40,7 @@ Reviews.ready.then(() => {
   // The 36 questions run in a frame, and the screen behind it does not change.
   addEventListener("hashchange", () => { if (at() === "preguntas") from = "preguntas"; });
   new MutationObserver((list) => {
-    if (list.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && !n.classList.contains("rv")))) place();
+    if (list.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && !n.classList.contains("reviews")))) place();
   }).observe(stage, { childList: true });
   place();
 });

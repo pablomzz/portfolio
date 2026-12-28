@@ -2,6 +2,7 @@
 // Builds the live portfolio from apps/projects.json: index.html, the picture of each project in pictures/, and each
 // project in projects/<id>/. Without a folder of job files the job board has the made-up jobs of apps/job-funnel/sample.
 // Beside the folder it writes <new folder>.needs.json: what the page asks claude.ai for, for the declaration at a publish.
+// apps/site/ builds the same page for a site of its own. There "site" says which projects open on it. The others have a slide that leads to claude.ai.
 // It stops when a project has no text, no picture, no story or no source, so a new entry in the list cannot leave a hole in the page.
 const fs = require("fs");
 const path = require("path");
@@ -46,6 +47,7 @@ function problems(projects) {
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
+    ...(p.needs?.sample && !(p.account && p.es?.account) ? [`${p.name} uses Claude, so it needs "account", in both languages: what a person cannot do without a Claude account`] : []),
     ...(GROUPS.some(([g]) => g === p.group) ? [] : [`${p.name} needs a "group": ${GROUPS.map(([g]) => g).join(" or ")}`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
     ...(drawings.D[p.drawing] ? [] : [`${p.name} needs a drawing from studio/drawings.js`]),
@@ -80,15 +82,20 @@ ${projects.filter((p) => p.group === g).map(name).join("\n")}
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
 const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
 
-function slide(p) {
-  return `  <div class="slide light" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}>
+// A site of its own cannot give a project what it needs from claude.ai, so there that project opens on claude.ai.
+const isAway = (p, site) => Boolean(site) && !site.here.includes(p.id);
+const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${p.id}" target="_blank" rel="noopener"` : `href="#${p.id}"`);
+const door = (p, site) => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : '<span data-es="Abrir">Open'}`;
+
+function slide(p, site) {
+  return `  <div class="slide light" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
    <i class="d" aria-hidden="true"></i>
    <p class="label" ${es(p, "label")}>${esc(p.label)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
    <p class="idea" ${es(p, "idea")}>${esc(p.idea)}</p>
-   <div class="act"><a href="#${p.id}"><span data-es="Abrir">Open</span><span class="who">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
-   <a class="shot" href="#${p.id}" tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
+   <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${isAway(p, site) ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
+   <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
   </div>`;
@@ -97,17 +104,18 @@ function slide(p) {
 // A script that goes into a page: without the comment at its head, which is for the person who reads the code.
 const script = (name) => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/^\/\*[\s\S]*?\*\/\n/, "").replace(/^\/\* global .*\*\/\n/m, "").replace(/^if \(typeof module.*\n/m, "").trimEnd();
 
-function page(projects) {
+function page(projects, site) {
   const bad = problems(projects);
   if (bad.length) throw new Error(bad.join("; "));
   const parts = {
     shapes: studio.shapes(),
     names: names(projects),
-    slides: [about.slide(), ...projects.map(slide)].join("\n"),
-    hub: HUB,
+    slides: [about.slide(site), ...projects.map((p) => slide(p, site))].join("\n"),
+    hub: site ? site.address : HUB,
+    site: Boolean(site),
     saved: script("saved.js"),
     bring: script("bring.js"),
-    stories: about.view(projects) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects),
+    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site)),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
@@ -147,10 +155,10 @@ function addProject(p, dest) {
 }
 
 // A project that shares its own address shares its place on this page. A link to another project stays as it is: inside.js knows it.
-function shareHere(p, dest) {
+function shareHere(p, dest, place) {
   for (const f of files(dest).filter((x) => /\.(html|js)$/.test(x) && !/[\\/]lib[\\/]/.test(x))) {
     const text = fs.readFileSync(f, "utf8");
-    if (text.includes(p.url)) fs.writeFileSync(f, text.replaceAll(p.url, `${HUB}#${p.id}`));
+    if (text.includes(p.url)) fs.writeFileSync(f, text.replaceAll(p.url, place));
   }
 }
 
@@ -196,28 +204,28 @@ function shareJobs(all, jobFiles) {
   publicData.write(data, publicData.clean(publicData.read(jobFiles)));
 }
 
-function build(dest, jobFiles, { oneLanguage = false } = {}) {
+function build(dest, jobFiles, { oneLanguage = false, site } = {}) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");
   const projects = readList();
-  const html = page(projects);
+  const html = page(projects, site), open = projects.filter((p) => !site || site.here.includes(p.id));
   fs.mkdirSync(path.join(dest, "pictures"), { recursive: true });
   for (const p of projects) {
     for (const lang of ["en", "es"]) fs.copyFileSync(path.join(__dirname, picture(p.id, lang)), path.join(dest, picture(p.id, lang)));
-    addProject(p, path.join(dest, "projects", p.id));
   }
+  for (const p of open) addProject(p, path.join(dest, "projects", p.id));
   forEveryone(path.join(dest, "projects"));
   shareJobs(path.join(dest, "projects"), jobFiles);
-  for (const p of projects) {
+  for (const p of open) {
     const own = path.join(dest, "projects", p.id);
     if (!oneLanguage && languages.PROJECTS[p.id]) languages.build(own, p.id);
-    shareHere(p, own);
+    shareHere(p, own, site ? `${site.address}${site.short[p.id]}/` : `${HUB}#${p.id}`);
     addInside(p, own);
     if (!oneLanguage) setText(p, own);   // the check of the languages reads the texts as the source has them
   }
   fs.copyFileSync(path.join(__dirname, "inside.js"), path.join(dest, "inside.js"));
   fs.writeFileSync(path.join(dest, "index.html"), html);
-  fs.writeFileSync(path.resolve(dest) + ".needs.json", JSON.stringify(needs(projects), null, 1) + "\n");
-  return projects.length;
+  if (!site) fs.writeFileSync(path.resolve(dest) + ".needs.json", JSON.stringify(needs(projects), null, 1) + "\n");
+  return open.length;
 }
 
 if (require.main === module) {

@@ -29,7 +29,13 @@ revoke all on public.reviews from public, anon, authenticated;
 create table if not exists private.review_tools (project text, tool text, primary key (project, tool));
 insert into private.review_tools values
   ('mas-cerca', 'ocho'), ('mas-cerca', 'hace'), ('mas-cerca', 'cancion'), ('mas-cerca', 'cuatro'), ('mas-cerca', 'preguntas'), ('mas-cerca', 'mano'),
-  ('mas-cerca', 'buendia'), ('mas-cerca', 'repreguntar'), ('mas-cerca', 'mesa'), ('mas-cerca', 'silencio'), ('mas-cerca', 'juntar'), ('mas-cerca', 'martes')
+  ('mas-cerca', 'buendia'), ('mas-cerca', 'repreguntar'), ('mas-cerca', 'mesa'), ('mas-cerca', 'silencio'), ('mas-cerca', 'juntar'), ('mas-cerca', 'martes'),
+  ('lo-justo', 'cuenta'), ('ai-native-sdlc', 'tanteo'), ('survival-kit', 'guia'), ('noche-de-los-museos', 'mapa'),
+  ('augenloop-toolkit', 'adoption-index'), ('augenloop-toolkit', 'baseline-diff'), ('augenloop-toolkit', 'budget-case'), ('augenloop-toolkit', 'current-condition'),
+  ('augenloop-toolkit', 'devex-radar'), ('augenloop-toolkit', 'dot-vote'), ('augenloop-toolkit', 'first-90-days'), ('augenloop-toolkit', 'focus-ledger'),
+  ('augenloop-toolkit', 'friction-hunter'), ('augenloop-toolkit', 'future-retro'), ('augenloop-toolkit', 'guardrail-auditor'), ('augenloop-toolkit', 'jargon-decoder'),
+  ('augenloop-toolkit', 'kata-board'), ('augenloop-toolkit', 'kata-copilot'), ('augenloop-toolkit', 'metrics-catalog'), ('augenloop-toolkit', 'one-pager'),
+  ('augenloop-toolkit', 'roi-readout'), ('augenloop-toolkit', 'skilling-planner'), ('augenloop-toolkit', 'target-condition'), ('augenloop-toolkit', 'team-designer')
 on conflict do nothing;
 
 -- Against spam: how often one connection wrote today, for each tool. The address itself is never in a table, only a hash with a secret of the day.

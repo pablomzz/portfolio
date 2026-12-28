@@ -2,17 +2,18 @@
      <link rel="stylesheet" href="reviews.css">
      <script defer src="reviews.js" data-project="mas-cerca" data-url="https://....supabase.co" data-key="sb_publishable_..."></script>
      <script defer src="projects/mas-cerca.js"></script>
+   data-only="stars" takes the comment away, for a project where a wrong tip could hurt someone.
    The last file says where the box goes in that project. The database rules are in setup.sql: this file is only the screen, and nothing here protects anything.
    When the database does not answer, no box shows and the project works as before. The key in the page is public on purpose. */
 (function () {
-  const { project, url, key } = document.currentScript.dataset;
+  const { project, url, key, only } = document.currentScript.dataset;
   const es = /^es/.test(document.documentElement.lang);
   const T = es ? {
     how: (n) => `¿Qué tal ${n}?`, star: (i) => `${i} de 5`, one: "Un toque la manda. Sin cuenta ni nombre.", no: "Ahora no",
     none: "Dejar la primera reseña", head: "Reseñas: ", few: (n) => (n === 1 ? "1 reseña" : `${n} reseñas`), some: (a, n) => `${a.toLocaleString("es-AR", { minimumFractionDigits: 1 })} de 5 (${n})`, zero: "sin reseñas",
     all: "Reseñas de cada herramienta", add: "Agregar un comentario", more: "Tu comentario", hint: "Sin nombres ni datos de nadie. Se publica después de que Pablo lo lea.",
     send: "Mandar comentario", undo: "Borrar mi reseña", gone: "Tu reseña se borró.", sending: "Mandando…", state: { stars: "Gracias, ya cuenta.", waits: "Llegó. Se va a ver cuando Pablo lo apruebe.", shown: "Gracias. Tu comentario ya se ve.", hidden: "Esta reseña no se publica." }, yours: "Tu reseña",
-    kept: "Qué se guarda", keeps: "Las estrellas, el comentario, el idioma y el día. No se guarda quién sos: este navegador tiene una clave al azar, y con ella podés cambiar o borrar tu reseña. Para frenar el spam queda, hasta el día siguiente, una marca cifrada de la conexión.",
+    kept: "Qué se guarda", keeps: (only === "stars" ? "Las estrellas, el idioma y el día." : "Las estrellas, el comentario, el idioma y el día.") + " No se guarda quién sos: este navegador tiene una clave al azar, y con ella podés cambiar o borrar tu reseña. Para frenar el spam queda, hasta el día siguiente, una marca cifrada de la conexión.",
     care: "Nadie lee esto en el momento. Si necesitás ayuda ahora, llamá al ", or: ", o al 107 o 911.",
     why: { later: "Hoy llegaron muchas. Probá mañana.", contact: "Sin links, mails ni teléfonos, por favor.", long: "Es muy largo: hasta 500 letras.", wrong: "No se pudo guardar.", net: "No sabemos si llegó. Probá otra vez: no se cuenta dos veces." },
   } : {
@@ -20,7 +21,7 @@
     none: "Leave the first review", head: "Reviews: ", few: (n) => (n === 1 ? "1 review" : `${n} reviews`), some: (a, n) => `${a.toFixed(1)} of 5 (${n})`, zero: "no reviews",
     all: "Reviews of each tool", add: "Add a comment", more: "Your comment", hint: "No names, and nothing private about anyone. It is published after Pablo reads it.",
     send: "Send the comment", undo: "Delete my review", gone: "Your review is deleted.", sending: "Sending…", state: { stars: "Thank you, it counts.", waits: "It arrived. It shows when Pablo approves it.", shown: "Thank you. Your comment shows.", hidden: "This review is not published." }, yours: "Your review",
-    kept: "What is saved", keeps: "The stars, the comment, the language and the day. Who you are is not saved: this browser holds a random key, and with it you can change or delete your review. To stop spam, a coded mark of the connection stays until the next day.",
+    kept: "What is saved", keeps: (only === "stars" ? "The stars, the language and the day." : "The stars, the comment, the language and the day.") + " Who you are is not saved: this browser holds a random key, and with it you can change or delete your review. To stop spam, a coded mark of the connection stays until the next day.",
     care: "Nobody reads this right away. If you need help now, in Argentina call ", or: ", or 107 or 911.",
     why: { later: "Many arrived today. Please try tomorrow.", contact: "No links, emails or phone numbers, please.", long: "It is too long: up to 500 letters.", wrong: "It could not be saved.", net: "We do not know if it arrived. Please try again: it never counts twice." },
   };
@@ -49,7 +50,9 @@
     if (!r.ok) throw new Error(`reviews ${r.status}`);
     return r.json();
   });
-  let all = {};
+  let all = {}, boxes = 0;
+  // A page can show one tool in two places: a closed line, and the question at the end. After a change in one, the others show it too.
+  const places = {}, place = (tool, f) => (places[tool] ||= []).push(f);
   const load = async () => { all = await call("read_reviews", { p_project: project }); };
   // It never ends when the database does not answer, and then no box shows.
   const ready = new Promise((ok) => load().then(ok, () => {}));
@@ -63,6 +66,7 @@
   // The stars and, after a tap, the comment. changed() runs after the numbers changed.
   function rate(tool, name, changed = () => {}) {
     const box = el("div", { className: "rv-rate" }), told = el("p", { className: "rv-told", role: "status" });
+    const n = `rv-${tool}-${++boxes}`;
     let busy = false, writing = false, next = null;
     const go = async (work, done) => {
       if (busy) { next = [work, done]; return; }   // the last tap counts
@@ -75,6 +79,7 @@
       done(answer);
       try { await load(); } catch (e) { /* the numbers stay as they were */ }
       changed();
+      for (const f of places[tool]) f(box);
     };
     const send = (stars, comment) => go(() => call("leave_review", { p_project: project, p_tool: tool, p_stars: stars, p_comment: comment || null, p_lang: es ? "es" : "en", p_key: myKey() }),
       (r) => { keep((m) => { m.own[id(tool)] = { stars, comment: comment || "" }; }); draw(T.state[r.state]); });
@@ -87,22 +92,23 @@
       for (let i = 1; i <= 5; i++) {
         const b = named(el("button", { type: "button", innerHTML: STAR, className: mine && i <= mine.stars ? "on" : "" }), `star${i}`);
         b.dataset.star = i; b.setAttribute("aria-label", T.star(i)); b.setAttribute("aria-pressed", String(mine?.stars === i));
-        b.onclick = () => send(i, mine?.comment);
+        b.onclick = () => send(i, mineOf(tool)?.comment);   // the comment as it is now: another place may have changed it
         stars.append(b);
       }
       const parts = [el("p", { className: "rv-q" }, mine ? `${T.yours}: ${name}` : T.how(name)), stars];
       const undo = named(el("button", { type: "button", className: "rv-quiet" }, T.undo), "undo");
       undo.onclick = () => go(() => call("take_back_review", { p_project: project, p_tool: tool, p_key: myKey() }), () => { writing = false; keep((m) => { delete m.own[id(tool)]; }); draw(T.gone); });
-      if (mine && !mine.comment && !writing) {
+      if (mine && only === "stars") parts.push(el("div", { className: "rv-row" }, undo));
+      else if (mine && !mine.comment && !writing) {
         const add = named(el("button", { type: "button", className: "rv-send" }, T.add), "send");
         add.onclick = () => { writing = true; draw(); box.querySelector("textarea").focus(); };
         parts.push(el("div", { className: "rv-row" }, add, undo));
       } else if (mine) {
-        const text = named(el("textarea", { maxLength: 500, rows: 2, value: mine.comment, id: `rv-${tool}` }), "text");
-        const lab = el("label", { htmlFor: text.id }, T.more), hint = el("p", { className: "rv-small", id: `rv-${tool}-hint` }, T.hint);
+        const text = named(el("textarea", { maxLength: 500, rows: 2, value: mine.comment, defaultValue: mine.comment, id: n }), "text");
+        const lab = el("label", { htmlFor: text.id }, T.more), hint = el("p", { className: "rv-small", id: `${n}-hint` }, T.hint);
         text.setAttribute("aria-describedby", hint.id);
         const ok = named(el("button", { type: "button", className: "rv-send" }, T.send), "send");
-        ok.onclick = () => (text.value.trim() || mine.comment ? send(mine.stars, text.value.trim()) : text.focus());
+        ok.onclick = () => (text.value.trim() || mine.comment ? send(mineOf(tool)?.stars || mine.stars, text.value.trim()) : text.focus());
         parts.push(lab, text, hint);
         if (HELP[project]) parts.push(el("p", { className: "rv-small" }, T.care, el("a", { href: `tel:${HELP[project][1]}` }, HELP[project][0]), T.or));
         parts.push(el("div", { className: "rv-row" }, ok, undo));
@@ -115,11 +121,13 @@
       told.textContent = said;
     }
     draw();
+    // A text that a person is writing stays.
+    place(tool, (from) => { const t = box.querySelector("textarea"); if (from !== box && !busy && (!t || t.value === t.defaultValue)) { writing = false; draw(); } });
     return box;
   }
 
   const comments = (tool) => {
-    const list = all[tool]?.comments || [], ul = el("ul", { className: "rv-list" });
+    const list = only === "stars" ? [] : all[tool]?.comments || [], ul = el("ul", { className: "rv-list" });
     for (const c of list) {
       const [y, m] = String(c.month).split("-").map(Number);
       ul.append(el("li", { lang: c.lang === "es" ? "es" : "en" }, String(c.text), el("small", { lang: es ? "es" : "en" }, new Date(y, m - 1, 1).toLocaleDateString(es ? "es-AR" : "en", { month: "long", year: "numeric" }))));
@@ -127,13 +135,16 @@
     ul.hidden = !list.length;
     return ul;
   };
+  const of = (e) => { e.dataset.of = project; return e; };   // reviews.css gives each project its own ink
   // One closed line. Inside: the comments, the stars, and what is saved.
   function about(tool, name, title = label) {
-    const sum = el("summary", {}, title(tool)), d = el("details", { className: "rv" }, sum);
+    const sum = el("summary", {}, title(tool)), d = of(el("details", { className: "reviews" }, sum));
+    let list = null;
+    place(tool, () => { sum.textContent = title(tool); if (list) { const next = comments(tool); list.replaceWith(next); list = next; } });
     d.addEventListener("toggle", () => {
       if (!d.open || d.children.length > 1) return;
-      let list = comments(tool);
-      const box = rate(tool, name, () => { sum.textContent = title(tool); const next = comments(tool); list.replaceWith(next); list = next; });
+      list = comments(tool);
+      const box = rate(tool, name);
       d.append(el("div", { className: "rv-in" }, list, box, el("details", { className: "rv-kept" }, el("summary", {}, T.kept), el("p", {}, T.keeps))));
     });
     return d;
@@ -147,14 +158,14 @@
     ask(tool, name, put) {
       if (mineOf(tool) || mem.asked.includes(id(tool))) return;
       keep((m) => { m.asked.push(id(tool)); });
-      const box = el("section", { className: "rv rv-ask" }), no = el("button", { type: "button", className: "rv-quiet rv-no" }, T.no);
+      const box = of(el("section", { className: "reviews rv-ask" })), no = el("button", { type: "button", className: "rv-quiet rv-no" }, T.no);
       box.setAttribute("aria-label", T.how(name));
       no.onclick = () => { const h = document.querySelector("h1"); box.remove(); h?.focus({ preventScroll: true }); };
       box.append(rate(tool, name, () => no.remove()), no);
       put(box);
     },
     list(names, put) {
-      const d = el("details", { className: "rv" }, el("summary", {}, T.all));
+      const d = of(el("details", { className: "reviews" }, el("summary", {}, T.all)));
       for (const [tool, name] of Object.entries(names)) d.append(about(tool, name, (t) => `${name}: ${score(t) || T.zero}`));
       put(d);
     },
