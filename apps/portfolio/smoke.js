@@ -242,8 +242,8 @@ async function moves(browser, url, projects) {
   await page.focus(`.names [aria-controls="${ids[7]}"]`);
   await goes("the arrow key, from the name that has the focus", ids[8], () => page.keyboard.press("ArrowDown"));
   check("the focus goes to the name after it", await page.evaluate((id) => document.activeElement.getAttribute("aria-controls") === id, ids[8]));
-  await goes("End, in the names", ids[9], () => page.keyboard.press("End"));
-  await goes("no way past the last one", ids[9], () => page.keyboard.press("ArrowRight"));
+  await goes("End, in the names", ids.at(-1), () => page.keyboard.press("End"));
+  await goes("no way past the last one", ids.at(-1), () => page.keyboard.press("ArrowRight"));
   check("the arrow says that it is the end", (await page.getAttribute("#next", "aria-disabled")) === "true" && (await page.getAttribute("#prev", "aria-disabled")) === "false");
   await goes("a name far away", ids[4], () => choose(page, ids[4]));
   // What a project does stands in the place of its picture, and closes when its slide goes.
@@ -372,7 +372,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account"))).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
   await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account")), null, { timeout: 15000 });
   const names = Object.keys(await account());
-  check("the account has one part for each project", names.every((k) => /^data\/users\/tester\/[a-z-]+\/own\/[\w-]+$/.test(k) || /^(reinvention-kit|job-funnel|survival-kit|roleplay-academy|noche-de-los-museos|mas-cerca|ai-native-sdlc|augenloop-toolkit|coreuta|lo-justo)-[\w-]+\//.test(k)), names);
+  check("the account has one part for each project", names.every((k) => /^data\/users\/tester\/[a-z-]+\/own\/[\w-]+$/.test(k) || /^(reinvention-kit|job-funnel|survival-kit|roleplay-academy|noche-de-los-museos|cordoba-cultural|mas-cerca|ai-native-sdlc|augenloop-toolkit|coreuta|lo-justo)-[\w-]+\//.test(k)), names);
 
   // A link from one project to another one opens it here.
   await funnel.evaluate(() => { const a = document.createElement("a"); a.href = "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion"; a.target = "_blank"; document.body.append(a); a.click(); });
@@ -650,7 +650,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide:not(.me)")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
   check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
   check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
-  check(at + "four places to start, and the names in their groups, the decommissioned ones last", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 6,Discontinuados 1" : "AI at work 3,More, in everyday apps 6,Decommissioned 1"), seen.groups);
+  check(at + "four places to start, and the names in their groups, the decommissioned ones last", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7,Discontinuados 1" : "AI at work 3,More, in everyday apps 7,Decommissioned 1"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 2 * readList().length && new Set(seen.names).size === seen.names.length, seen.names);
   // The owner named these three on 28 December 2026.
   const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".slide:not(.me)")].map((s) => [s.id, { slide: s.querySelector(".status")?.textContent, built: document.querySelector(`[data-of="${s.id}"] .status`)?.textContent, own: getComputedStyle(s).getPropertyValue("--own"), button: getComputedStyle(s.querySelector(".act a")).backgroundColor }])));

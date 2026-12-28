@@ -27,6 +27,13 @@
   "checks": ["node tools/cases.js apps/noche-de-los-museos", "node apps/check-pages.js"],
   "browser": ["npm run test:portfolio"]
  },
+ "cordoba-cultural": {
+  "risk": "routine",
+  "why": "A wrong day or place sends a person to a closed door. Its activities change each week.",
+  "checks": ["node tools/cases.js apps/cordoba-cultural", "node apps/cordoba-cultural/data-test.js", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"],
+  "proposes": ["refresh/cordoba-cultural.md"]
+ },
  "mas-cerca": {
   "risk": "exploration", "why": "It shows questions, and saves two names in one browser.",
   "checks": ["node tools/cases.js apps/mas-cerca", "node apps/check-pages.js"],

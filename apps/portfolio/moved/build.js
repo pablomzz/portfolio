@@ -16,6 +16,9 @@ const WAS = { "survival-kit": "Guía Comunitaria de Preparación", "ai-native-sd
 // The page of the guide is what somebody may open in an emergency. The numbers stay at the top, in the order of the guide.
 const HELP = [["911", "Police", "Policía"], ["107", "Medical emergency", "Emergencia médica"], ["100", "Fire brigade", "Bomberos"], ["103", "Civil defence", "Defensa Civil"]];
 
+// Only a project that had an older address on claude.ai has such a page. A newer one began in the portfolio.
+const older = (list) => list.filter((p) => p.url.startsWith("https://claude.ai/"));
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const help = () => ` <section class="help" aria-labelledby="help-h"><h2 id="help-h" data-es="Si es una emergencia en Córdoba, llamá">If this is an emergency in Córdoba, call</h2>
   <p class="act">${HELP.map(([n, en, es]) => `<a href="tel:${n}"><b>${n}</b>${both("span", { en, es })}</a>`).join("")}</p></section>\n`;
@@ -46,7 +49,7 @@ function problems(html) {
 
 function build(dest) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");
-  const list = readList();
+  const list = older(readList());
   for (const p of list) {
     const html = page(p), bad = problems(html);
     if (bad.length) throw new Error(`${p.id}: ${bad.join("; ")}`);
@@ -57,12 +60,13 @@ function build(dest) {
 }
 
 function selfTest() {
-  const list = readList(), kit = { "rs2.main": '{"goal":"aen"}', "rs2.main.dirty": "1", "rs2.demo": "1", "jf-star": '{"a":{}}', "jf-offer": "no", "someone-else": "x" };
+  const list = older(readList()), kit = { "rs2.main": '{"goal":"aen"}', "rs2.main.dirty": "1", "rs2.demo": "1", "jf-star": '{"a":{}}', "jf-offer": "no", "someone-else": "x" };
   const both = SAVED.collect("reinvention-kit", kit), back = SAVED.unpack(SAVED.pack(both, "2026-12-26")), text = (saved, more) => JSON.stringify({ app: "portfolio-progress", v: 1, day: "", saved, ...more });
   const good = page(list[0]), refused = (t) => SAVED.unpack(t) === null;
   const tests = [
     ["every project has a page with no problem", list.every((p) => problems(page(p)).length === 0)],
     ["every project says what it saves", list.every((p) => p.id in SAVED.LIST)],
+    ["a project that began in the portfolio has no such page, and says what it saves too", older([{ id: "a", url: "https://claude.ai/artifact/x" }, { id: "b", url: "https://pablomzz.github.io/portfolio/b/" }]).map((p) => p.id).join() === "a" && readList().every((p) => p.id in SAVED.LIST)],
     ["the button leads to the project", list.every((p) => page(p).includes(`id="open" href="${HUB}#${p.id}"`))],
     ["the guide has the four numbers, and no other page has them", list.every((p) => (page(p).match(/href="tel:/g) || []).length === (p.id === "survival-kit" ? 4 : 0))],
     ["a page that jumps, or that deletes, is a problem", problems(good.replace("part();", "location.replace(HUB);")).length === 1 && problems(good.replace("part();", "localStorage.clear();")).length === 1],
@@ -88,4 +92,4 @@ if (require.main === module) {
   else console.log(`built ${build(dest)} pages in ${dest}`);
 }
 
-module.exports = { build, page, problems };
+module.exports = { build, older, page, problems };

@@ -1,0 +1,25 @@
+{
+ "need": {
+  "job": { "en": "When I have a free afternoon in my city, I want to see what is on near me, so I can go out.", "es": "Cuando tengo una tarde libre en mi ciudad, quiero ver qué hay cerca, para salir y no quedarme buscando." },
+  "instead": { "en": "Many Instagram accounts, a ticket site for each theatre, or the same place as always.", "es": "Muchas cuentas de Instagram, un sitio de entradas por teatro, o el lugar de siempre." },
+  "doubt": { "en": "A list of activities is wrong as soon as one is cancelled. So each one links its source, and says on which day somebody read it.", "es": "Una lista de actividades queda mal apenas se suspende una. Por eso cada una enlaza su fuente y dice qué día se leyó." }
+ },
+ "why": { "en": "The map of the museum night was useful for one night. The city has something every day, and I like coffee shops. So I took that map and made it last.", "es": "El mapa de la noche de los museos sirvió una noche. En la ciudad hay algo todos los días, y me gustan los cafés. Así que tomé ese mapa y lo hice durar." },
+ "choice": { "en": "Old news is the real risk here. So what is over leaves the page by itself, and a gap in a source is shown as a gap.", "es": "El riesgo real acá es la información vieja. Por eso lo que pasó sale solo de la página, y lo que una fuente no dice se muestra como un hueco." },
+ "shows": { "en": "I can take a tool that worked once and turn it into one that stays true. An agent reads the sources each week, and I decide what goes in.", "es": "Puedo tomar una herramienta que sirvió una vez y volverla una que se mantiene al día. Un agente lee las fuentes cada semana, y yo decido qué entra." },
+ "with": [
+  { "en": "Plain JavaScript, and Leaflet for the map", "es": "JavaScript simple, y Leaflet para el mapa" },
+  { "en": "The streets of the museum map, from OpenStreetMap", "es": "Las calles del mapa de los museos, de OpenStreetMap" },
+  { "en": "Places from Overture Maps, which is open data", "es": "Lugares de Overture Maps, que son datos abiertos" },
+  { "en": "Four small data files, checked before each build", "es": "Cuatro archivos de datos chicos, revisados antes de cada armado" }
+ ],
+ "stages": [
+  { "en": "I asked for activities on a map, routes that join them, and a source for each one. The plan was written before the first line of code.", "es": "Pedí actividades en un mapa, recorridos que las unan y una fuente para cada una. El plan se escribió antes de la primera línea de código.", "see": "docs/plan/261228-cordoba-cultural-map.md" },
+  { "en": "The rules came first: only this city, no made-up day, and nothing that is over. Each rule names the check that guards it.", "es": "Primero fueron las reglas: solo esta ciudad, ningún día inventado y nada que ya pasó. Cada regla nombra la prueba que la cuida.", "see": "apps/cordoba-cultural/CLAUDE.md" },
+  { "en": "The new map takes the streets of the older one, so the work of one project feeds the next. The walks are measured along those streets.", "es": "El mapa nuevo toma las calles del anterior, así que el trabajo de un proyecto alimenta al siguiente. Las caminatas se miden por esas calles.", "see": "apps/cordoba-cultural/walks.js" },
+  { "en": "A search for Córdoba also finds the one in Spain. So a place or a source from there stops the build, and {cases} cases check the rest.", "es": "Al buscar Córdoba también aparece la de España. Por eso un lugar o una fuente de allá frena el armado, y {cases} casos revisan el resto.", "see": "apps/cordoba-cultural/data-test.js" },
+  { "en": "It is a prototype, and I accept each change before it goes public. Its slide says so.", "es": "Es un prototipo, y acepto cada cambio antes de que sea público. Su tarjeta lo dice.", "see": "apps/cordoba-cultural/README.md" },
+  { "en": "Each week an agent reads the sources and proposes the new activities. When nobody does it, the agenda empties by itself and says when it was last read.", "es": "Cada semana un agente lee las fuentes y propone las actividades nuevas. Si nadie lo hace, la agenda se vacía sola y dice cuándo se leyó por última vez.", "see": "refresh/cordoba-cultural.md" }
+ ],
+ "open": { "en": "The weekly reading has to prove itself, and the hours of the coffee shops are missing. After that come layers on the map.", "es": "La lectura semanal tiene que demostrar que funciona, y faltan los horarios de los cafés. Después vienen las capas en el mapa." }
+}

@@ -188,6 +188,39 @@
   "needs": {"downloads": {}}
  },
  {
+  "id": "cordoba-cultural",
+  "name": "Córdoba Cultural",
+  "url": "https://pablomzz.github.io/portfolio/cordoba/",
+  "folder": "apps/cordoba-cultural",
+  "group": "life",
+  "status": "prototype",
+  "label": "Every fact has a source",
+  "line": "A map of what is on in the city of Córdoba, with routes on foot.",
+  "idea": "A city has many small agendas, and nobody reads them all. This map joins them by day and by distance, and each activity links its source.",
+  "about": "Choose a day and see what is on, where, and for how much. Routes join a museum, a coffee and a show on foot. It also has the museums, cinemas, theatres and coffee shops, and a way to build your own route.",
+  "for": "People in Córdoba, Argentina, with a free afternoon",
+  "start": "Choose a day, then open a route.",
+  "note": "It is not the page of any organiser. Confirm with the source before you go. Your own route stays in this browser.",
+  "es": {
+   "name": "Córdoba Cultural",
+   "label": "Cada dato con su fuente",
+   "line": "Un mapa de lo que hay en la ciudad de Córdoba, con recorridos a pie.",
+   "idea": "Una ciudad tiene muchas agendas chicas, y nadie las lee todas. Este mapa las une por día y por distancia, y cada actividad enlaza su fuente.",
+   "about": "Elegís un día y ves qué hay, dónde y cuánto sale. Los recorridos unen a pie un museo, un café y una función. También están los museos, los cines, los teatros y los cafés, y podés armar tu propio recorrido.",
+   "for": "Quienes tienen una tarde libre en Córdoba, Argentina",
+   "start": "Elegí un día y después abrí un recorrido.",
+   "note": "No es la página de quienes organizan. Confirmá en la fuente antes de salir. Tu recorrido queda en este navegador."
+  },
+  "drawing": "map",
+  "colour": "#5a3a99",
+  "phone": {
+   "left": 0,
+   "top": 0,
+   "width": 720
+  },
+  "needs": {}
+ },
+ {
   "id": "coreuta",
   "name": "Coreuta",
   "url": "https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F",
