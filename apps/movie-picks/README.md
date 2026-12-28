@@ -16,7 +16,7 @@ The portfolio has it in Spanish too, from `apps/languages/texts/movie-picks.es.j
 
 ## What differs from the first page
 
-The first page is private, on claude.ai, and holds the picks of real people. Nothing of theirs is here.
+The first page is private, on claude.ai, and holds the picks of real people. Nothing of theirs is here. This list comes from reading the code of that page on 28 December 2026, and not its picks.
 
 - The friends, their notes and their marks are made up. The films are real.
 - The first page shares its picks through a database. This copy has none: what a person adds stays in their browser.
@@ -30,6 +30,7 @@ The person's own picks, their marks, the open view and the order, in the browser
 
 ## Limits
 
+- Only the last deletion can be undone, and only while its message shows.
 - Other people do not see what a person adds here. The shared list was the point of the first page, and this copy only shows how it worked.
 - A film has no poster. Its card is a colour and a letter.
 - A pick that a person writes stays in the language in which they wrote it.

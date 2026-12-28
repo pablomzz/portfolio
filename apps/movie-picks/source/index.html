@@ -194,14 +194,22 @@ function tidy(x){
   return {recs,marks};
 }
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
-let saves=true;
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));saves=true}catch(e){saves=false}$('#unsaved').hidden=saves}
+let saves=true;   // is the board in the browser as it is on the screen? Only a write of the board can say so.
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 let mine=tidy(read(KEY));
 const view={tab:'all',who:'',sort:'new',q:''};
 {const v=read(VIEW);if(v&&typeof v==='object'){if(TABS.includes(v.tab))view.tab=v.tab;if(SORTS.includes(v.sort))view.sort=v.sort}}
 const saveView=()=>write(VIEW,{tab:view.tab,sort:view.sort});
 // Another tab can have a newer board. So each change starts from what is saved.
-function change(fn){if(saves){const now=read(KEY);if(now)mine=tidy(now)}fn(mine);write(KEY,mine);render()}
+// While something here is not saved, what is on the screen stays, and the picks of the other tab join it.
+function fresh(){
+  const now=read(KEY);
+  if(!now)return;
+  const other=tidy(now);
+  if(saves)mine=other;
+  else{mine.recs.push(...other.recs.filter(r=>!mine.recs.some(x=>x.id===r.id)));mine.marks={...other.marks,...mine.marks}}
+}
+function change(fn){fresh();fn(mine);saves=write(KEY,mine);$('#unsaved').hidden=saves;render()}
 
 /* ---- the board: the example and the person's own picks ---- */
 const all=()=>[...EXAMPLE,...mine.recs];
@@ -343,7 +351,7 @@ $('#detSheet').addEventListener('close',()=>{const id=openId;openId=null;if(!$('
 $('#q').addEventListener('input',e=>{view.q=e.target.value;render()});
 $('#who').addEventListener('change',e=>{view.who=e.target.value;render()});
 $('#sort').addEventListener('change',e=>{view.sort=e.target.value;saveView();render()});
-addEventListener('storage',e=>{if(e.key===KEY||e.key===null){mine=tidy(read(KEY));render()}});
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){if(saves&&!read(KEY))mine=tidy(null);else fresh();render()}});
 
 setRating(0);
 try{localStorage.setItem('moviepicks.test','1');localStorage.removeItem('moviepicks.test')}catch(e){saves=false;$('#unsaved').hidden=false}

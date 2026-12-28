@@ -3,10 +3,10 @@ A board where a small group of friends recommends films. It came from a private 
 
 ## Must hold
 - Each friend, note and mark here is made up. Check: `the example has only made-up friends, and says so`
-- Nothing leads to the private page or to its database. Check: `nothing leads to the private page or to its database`
+- Nothing leads to the private page or to its database. Check: `nothing leads to the private page or to its database`, `the notes and the story do not name the private page`
 - The page says that it is decommissioned, and that it saves only in the browser. Check: `the page says that it is decommissioned, and where the picks are saved`, `a browser that cannot save says so, and the page still works`
-- A person changes only their own picks, and a deletion can be undone. Check: `an edit changes that pick and not its place, and the example has no Edit and no Delete`, `a deletion takes the mark along, and Undo brings both back`
-- Damaged data and a second tab lose nothing that still fits. Check: `damaged data opens the page and keeps what still fits`, `a second tab does not lose what the first one saved`
+- A person changes only their own picks, and the last deletion can be undone. Check: `an edit changes that pick and not its place, and the example has no Edit and no Delete`, `a deletion takes the mark along, and Undo brings both back`
+- Damaged data and a second tab lose nothing that still fits. Check: `damaged data opens the page and keeps what still fits`, `a second tab does not lose what the first one saved`, `a pick that was not saved stays on the screen, and its warning too`
 - What a person types never becomes code in the page. Check: `a title, a note or a name never becomes code in the page`
 
 ## Commands
