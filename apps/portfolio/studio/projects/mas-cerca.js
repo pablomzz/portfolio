@@ -3,7 +3,8 @@ module.exports = {
   paper: "var(--bg)", ground: "body", deep: "var(--ink)", label: ".eyebrow",
   card: ".parts button", press: ".parts button",
   marks: { '.ic[data-ic="intro"]': "talk", '.ic[data-ic="1"]': "seed", '.ic[data-ic="2"]': "moon", '.ic[data-ic="3"]': "heart", '.ic[data-ic="end"]': "eye",
-    '.ic[data-ic="preguntas"]': "talk", '.ic[data-ic="ocho"]': "clock", '.ic[data-ic="hace"]': "send", '.ic[data-ic="cancion"]': "note", '.ic[data-ic="cuatro"]': "people" },
+    '.ic[data-ic="preguntas"]': "talk", '.ic[data-ic="ocho"]': "clock", '.ic[data-ic="hace"]': "send", '.ic[data-ic="cancion"]': "note", '.ic[data-ic="cuatro"]': "people",
+    '.ic[data-ic="mano"]': "box", '.ic[data-ic="buendia"]': "sun", '.ic[data-ic="repreguntar"]': "ear", '.ic[data-ic="mesa"]': "cup", '.ic[data-ic="silencio"]': "book", '.ic[data-ic="juntar"]': "loop", '.ic[data-ic="martes"]': "bell" },
   own: `:root{--st-own:var(--b2)}body::before,body::after{display:none!important}
 .app{position:relative;z-index:1}
 /* Two hills in front of the glows, each in the colour of the part. */

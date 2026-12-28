@@ -493,6 +493,22 @@ const STORIES = [
     is(pages === 1 && /^2 /i.test(at) && number.y + number.height <= foot.y, { pages, at, number, foot });
     await context.close();
   }],
+  ["mas-cerca", "each tool behind the second button opens with one tap, fits a small phone and leads back", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/mas-cerca/index.html", { viewport: { width: 320, height: 518 } });
+    const bad = [], more = async () => { await page.waitForTimeout(450); await page.click('[data-open="mas"]'); await page.waitForTimeout(450); };
+    await more();
+    const ids = await page.$$eval(".tools [data-open]", (all) => all.map((b) => b.dataset.open));
+    for (const id of ids) {
+      await page.click(`[data-open="${id}"]`);
+      await page.waitForTimeout(450);
+      const wide = await page.evaluate(() => document.querySelector("#main").scrollWidth - document.querySelector("#main").clientWidth), at = new URL(page.url()).hash;
+      if (at !== "#" + id || wide > 0) bad.push([id, at, wide]);
+      await page.click("#home");
+      await more();
+    }
+    is(ids.length === 7 && !bad.length, { ids, bad });
+    await context.close();
+  }],
   ["lo-justo", "a bill that is open in two tabs keeps what each one adds", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/lo-justo/index.html");
     const other = await context.newPage();
