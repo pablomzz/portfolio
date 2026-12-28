@@ -364,7 +364,7 @@ $("next").onclick=forward;$("back").onclick=backward;
 $("home").onclick=$("barhome").onclick=()=>open("home");
 // A reload opens the tool that was open.
 const first=(location.hash||"#").slice(1)||now.at||"home";
-show(first);startClock();
+show(first);drawn=0;startClock();   // a tap right after the page opened counts
 }
 </script>
 </body>
