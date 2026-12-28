@@ -156,12 +156,13 @@ async function others(browser, origin) {
     await context.close();
   })()); }
   all.push((async () => {
-    // On a slow connection the page says that it is sending, and the last tap counts.
-    const db = memory(), slow = { ...db, call: async (...a) => { if (a[0] === "leave_review") await new Promise((d) => { setTimeout(d, 500); }); return db.call(...a); } };
+    // On a slow connection the page says that it is sending, and the last tap counts. The answer waits for both taps, however slow this machine is.
+    let answer; const tapped = new Promise((d) => { answer = d; });
+    const db = memory(), slow = { ...db, call: async (...a) => { if (a[0] === "leave_review") await tapped; return db.call(...a); } };
     const { context, page, open } = await visit(browser, origin, "vaiven/", { db: slow });
     await open("cuatro"); await page.click("details.rv > summary"); await page.click('[data-star="2"]'); await page.waitForTimeout(100);
     const said = await page.locator(".rv-told").innerText();
-    await page.click('[data-star="5"]'); await page.waitForSelector(".rv-stars .on");
+    await page.click('[data-star="5"]'); answer(); await page.waitForSelector(".rv-stars .on");
     ok("on a slow connection the page says that it sends, and the last tap counts", /Mandando/.test(said) && db.read().length === 1 && db.read()[0].stars === 5, [said, db.read()]);
     await context.close();
   })());
