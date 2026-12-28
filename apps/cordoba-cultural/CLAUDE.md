@@ -1,0 +1,25 @@
+# Córdoba Cultural
+A map of what is on in the city of Córdoba, Argentina, with routes on foot. A wrong day or place sends a person to a closed door.
+
+## Must hold
+- Each activity names its source, links it and says on which day somebody read it. Check: `each activity on the screen names its source, links it and says the day it was read`
+- Only the city of Córdoba in Argentina. A place outside it, or a source of Spain, stops the build. Check: `node apps/cordoba-cultural/data-test.js`
+- What is over does not show, and an activity with no last day goes after 35 days. Check: `an activity leaves the list of today when it ends, and one with no end an hour after it starts`, `an activity with no last day goes 35 days after somebody read its source`, `with everything over, the agenda says when it was last read, and the places stay`
+- A day that no source gives is never made up. Check: `an activity whose source gives no days is never put on a day`
+- A route goes out only on a day when its activities are on and its museums are open. It gets to each one in time, never goes out on a holiday, and ends 35 days after the oldest reading of its stops. Check: `a route goes out only on a day when its activities are on`, `a route does not go out when one of its museums is closed`, `a route that gets late to its activity does not go out`, `a route with no last day ends 35 days after its oldest reading`, `each route of the data has a day to go out`
+- The clock is the one of Córdoba. Check: `the day and the hour are the ones of Córdoba, also after midnight in Greenwich`
+- A holiday says that places may close. Check: `the holidays are the ones of the calendar, and the agenda warns about them`
+- A route of a person stays in their browser, and damaged data does not break the page. Check: `a damaged route of a person opens as an empty one, and a place that is gone is left out`
+- The texts of an activity are our own words, and short. Check: none, a person reads them
+
+## Commands
+- `node tools/project.js cordoba-cultural`: the checks of this project, in seconds.
+- `node apps/cordoba-cultural/build.js <new folder>`: the page. `refresh/cordoba-cultural.md` has the weekly steps.
+- `node apps/cordoba-cultural/walks.js`: measures the walks again, after a change to a place or to the stops of a route.
+
+## Before you change it
+- The streets and Leaflet come from `apps/noche-de-los-museos/`. A change there changes this map too.
+- The data has both languages side by side (`es`, `en`). Only the texts of `source/index.html` need `apps/languages/`.
+- Days of the week go from 0, Sunday, to 6. `on` is one day. `from`, `to` and `days` are a season.
+- Set `window.__ts` to a time to see another day.
+- Two sources can give two times. Take the hours on which both agree, and say it in `note`, as at the MMAU.

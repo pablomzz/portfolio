@@ -1,0 +1,126 @@
+{
+ "sites": [
+  {
+   "name": "Agenda de Cultura, Municipalidad",
+   "url": "https://cultura.cordoba.gob.ar/agenda/"
+  },
+  {
+   "name": "Turismo Córdoba, Municipalidad",
+   "url": "https://turismo.cordoba.gob.ar/"
+  },
+  {
+   "name": "Docta, entradas",
+   "url": "https://docta.ar/zona/capital"
+  },
+  {
+   "name": "Qué Vibra",
+   "url": "https://quevibra.com.ar/"
+  },
+  {
+   "name": "Córdoba Play, recitales",
+   "url": "https://cordobaplay.com.ar/proximos-recitales-cordoba-agenda/"
+  },
+  {
+   "name": "Autoentrada",
+   "url": "https://ventas.autoentrada.com/"
+  },
+  {
+   "name": "Edén Entradas",
+   "url": "https://www.edenentradas.com/"
+  }
+ ],
+ "accounts": [
+  {
+   "group": {
+    "es": "Instituciones",
+    "en": "Institutions"
+   },
+   "names": [
+    "cultura.municba",
+    "cultura.cba",
+    "cc.unc",
+    "culturaunc",
+    "unc.extension",
+    "aquiuniversitariocordoba",
+    "ccespanacordoba",
+    "centroculturalcordoba",
+    "casa.depepino",
+    "mucicba",
+    "espacioculturalmuseomujeres",
+    "cabildo.cordoba",
+    "teatrocomedia.municba",
+    "teatrodellibertador",
+    "cineclubmunicipal_",
+    "alianzafrancesacordoba",
+    "cultura_britanica"
+   ]
+  },
+  {
+   "group": {
+    "es": "Guías de la ciudad",
+    "en": "City guides"
+   },
+   "names": [
+    "romantizandocordoba",
+    "loquepasaencba",
+    "espectaculocordoba",
+    "infocolectividades",
+    "elplancitoperfecto",
+    "turnoextracba",
+    "tulegadocultural",
+    "vivilaucc",
+    "lanochedelascompras"
+   ]
+  },
+  {
+   "group": {
+    "es": "Grupos, música y encuentros",
+    "en": "Groups, music and meetings"
+   },
+   "names": [
+    "elencosartisticosdelamuni",
+    "orquestafilarmonicacba",
+    "bandamunicipalcba",
+    "cantoriadelamerced",
+    "irish.session.cordoba",
+    "bonodori.cba",
+    "cbajazzfest",
+    "cordoba_medieval",
+    "tokiocon.fest",
+    "babiloniagl",
+    "mundialdecatan",
+    "terabithia.club",
+    "juntadaparamichis"
+   ]
+  },
+  {
+   "group": {
+    "es": "Espacios, ferias y talleres",
+    "en": "Places, fairs and workshops"
+   },
+   "names": [
+    "casachacana",
+    "espaciofuriamariposa",
+    "220cc",
+    "andamiostudio",
+    "demadera.argentina",
+    "trazosytropos",
+    "muta.ideas",
+    "feriaagroecologicacba"
+   ]
+  },
+  {
+   "group": {
+    "es": "Libros y lectura",
+    "en": "Books and reading"
+   },
+   "names": [
+    "silentbookclub.cordoba",
+    "bookclubcba",
+    "amigos_mec",
+    "elbroteeditora",
+    "flip_crece"
+   ]
+  }
+ ]
+}
