@@ -145,7 +145,7 @@ def collect(few=None):
             for j in read(s, few):
                 if j['url'] and rules.families(j['t']): rows[j['url']] = dict(j, src=src, open=True)
         except Stopped: pass
-        except Exception as err: s.stopped = f'the answer has a new form ({type(err).__name__}: {str(err)[:80]})'
+        except Exception as err: s.stopped = f'the answer has a new form ({type(err).__name__})'
         return list(rows.values()), read.__name__, dict(roles=len(rows), stopped=s.stopped, status={str(k): v for k, v in s.status.items()}, seconds=round(time.time() - start))
     with ThreadPoolExecutor(len(SITES)) as pool: done = list(pool.map(one, SITES))
     return [r for rows, _, _ in done for r in rows], {name: info for _, name, info in done}

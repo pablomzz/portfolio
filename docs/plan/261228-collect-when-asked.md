@@ -25,7 +25,8 @@ Prompt: none
 
 ## Risk and the test that covers it
 - Risk: the postings can be read by others. Test: the closed lines hold no word of the harvest, another key does not open them, and one changed letter is an error.
-- Risk: the result of an older run counts as this one. Test: only a run that began after the start counts, and only this start's key opens it.
+- Risk: the result of an older run counts as this one. Test: the name of a run holds its key, the run of another start is not taken, and only this start's key opens it.
+- Risk: one failed look at GitHub loses a finished collection, because the key ends with the program. Test: a made-up GitHub that fails once, and the harvest still comes.
 - Risk: the job starts by itself. Test: the workflow has no schedule and no pull request event; `check:signals` compares every schedule with its list.
 - Removed callers: none.
 

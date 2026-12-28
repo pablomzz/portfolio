@@ -1,4 +1,5 @@
 name: Collect postings now
+run-name: Collect postings now ${{ inputs.key }}
 
 # Collects public job postings once, when a refresh asks for it because its own postings did not arrive (refresh/jobs.md).
 # "node refresh/jobs/collect-now.js harvest.json" starts it. The result is only in the log of this run, closed with the key of
@@ -16,6 +17,9 @@ on:
 permissions:
   contents: read
 
+env:
+  HARVEST_KEY: ${{ inputs.key }}
+
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -31,10 +35,10 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
+      - name: Check the key first
+        run: node refresh/jobs/collect-now.js --key
       - run: python3 refresh/jobs/test_refresh.py
       - name: Collect
         run: python3 refresh/jobs/collect.py "$RUNNER_TEMP/harvest.json"
       - name: Print the closed result
-        env:
-          HARVEST_KEY: ${{ inputs.key }}
         run: node refresh/jobs/collect-now.js --close "$RUNNER_TEMP/harvest.json"
