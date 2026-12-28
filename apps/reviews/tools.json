@@ -1,3 +1,8 @@
 {
- "mas-cerca": ["ocho", "hace", "cancion", "cuatro", "preguntas", "mano", "buendia", "repreguntar", "mesa", "silencio", "juntar", "martes"]
+ "mas-cerca": ["ocho", "hace", "cancion", "cuatro", "preguntas", "mano", "buendia", "repreguntar", "mesa", "silencio", "juntar", "martes"],
+ "lo-justo": ["cuenta"],
+ "ai-native-sdlc": ["tanteo"],
+ "survival-kit": ["guia"],
+ "noche-de-los-museos": ["mapa"],
+ "augenloop-toolkit": ["adoption-index", "baseline-diff", "budget-case", "current-condition", "devex-radar", "dot-vote", "first-90-days", "focus-ledger", "friction-hunter", "future-retro", "guardrail-auditor", "jargon-decoder", "kata-board", "kata-copilot", "metrics-catalog", "one-pager", "roi-readout", "skilling-planner", "target-condition", "team-designer"]
 }

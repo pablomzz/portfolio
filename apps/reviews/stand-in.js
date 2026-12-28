@@ -1,7 +1,14 @@
 /* A stand-in for the database, for a preview and for tests: the rules of setup.sql in the browser, saved only there. It is no protection
    and never goes to the site. test.js asks this file and the real rules the same questions, so the two cannot drift apart. */
 (function (root) {
-  const TOOLS = { "mas-cerca": ["ocho", "hace", "cancion", "cuatro", "preguntas", "mano", "buendia", "repreguntar", "mesa", "silencio", "juntar", "martes"] };
+  const TOOLS = {
+    "mas-cerca": ["ocho", "hace", "cancion", "cuatro", "preguntas", "mano", "buendia", "repreguntar", "mesa", "silencio", "juntar", "martes"],
+    "lo-justo": ["cuenta"],
+    "ai-native-sdlc": ["tanteo"],
+    "survival-kit": ["guia"],
+    "noche-de-los-museos": ["mapa"],
+    "augenloop-toolkit": ["adoption-index", "baseline-diff", "budget-case", "current-condition", "devex-radar", "dot-vote", "first-90-days", "focus-ledger", "friction-hunter", "future-retro", "guardrail-auditor", "jargon-decoder", "kata-board", "kata-copilot", "metrics-catalog", "one-pager", "roi-readout", "skilling-planner", "target-condition", "team-designer"],
+  };
   const CONTACT = /https?:|www\.|(?<![\p{L}\p{N}_-])[\p{L}\p{N}-]+\.(com|net|org|ar|io|ru|cn|xyz|top|info|shop|site|online|link|ly)(?![\p{L}\p{N}_])|[\p{L}\p{N}]@[\p{L}\p{N}]|(\d[ ().+-]*){9,}/iu;
   const NAME = "reviews-stand-in";
   function database(box) {
@@ -38,5 +45,5 @@
     return { read, write, call: async (name, args) => calls[name](args) };
   }
   if (typeof module !== "undefined") module.exports = { database, TOOLS };
-  else { root.ReviewsStandIn = database(localStorage); root.REVIEWS_SEND = root.ReviewsStandIn.call; }
+  else { root.ReviewsDatabase = database; root.ReviewsStandIn = database(localStorage); root.REVIEWS_SEND = root.ReviewsStandIn.call; }
 })(globalThis);

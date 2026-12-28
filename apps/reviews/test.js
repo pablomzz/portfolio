@@ -35,11 +35,12 @@ const q = (v) => (v === null ? "null" : typeof v === "number" ? String(v) : `'${
 const SHOWN = { show: true, hide: false };
 
 async function main() {
-  const listed = [...read("setup.sql").matchAll(/\('([a-z]+-[a-z-]+)', '([a-z]+)'\)/g)].map((m) => m[1] + "/" + m[2]), want = Object.entries(TOOLS).flatMap(([p, all]) => all.map((t) => `${p}/${t}`));
+  const listed = [...read("setup.sql").matchAll(/\('([a-z]+-[a-z-]+)', '([a-z][a-z0-9-]*)'\)/g)].map((m) => m[1] + "/" + m[2]), want = Object.entries(TOOLS).flatMap(([p, all]) => all.map((t) => `${p}/${t}`));
   ok("setup.sql has the tools of tools.json", listed.join() === want.join(), listed);
   ok("the stand-in has them too", JSON.stringify(standIn.TOOLS) === JSON.stringify(TOOLS));
   const page = fs.readFileSync(here("../mas-cerca/site/index.html"), "utf8"), block = /const TOOLS=\{([\s\S]*?)\}\};/.exec(page)[1];
   ok("Vaivén has them too", [...block.matchAll(/^ (\w+):\{/gm)].map((m) => m[1]).join() === TOOLS["mas-cerca"].join());
+  ok("the AugenLoop Toolkit has them too", fs.readdirSync(here("../augenloop-toolkit/source/tools")).map((f) => f.replace(".html", "")).filter((t) => t !== "method").sort().join() === [...TOOLS["augenloop-toolkit"]].sort().join());
   for (const p of Object.keys(TOOLS)) ok(`${p} says where its box goes`, fs.existsSync(here(`projects/${p}.js`)));
 
   const B = bin(), dir = fs.mkdtempSync(path.join(os.tmpdir(), "pg-")), root = process.getuid() === 0;

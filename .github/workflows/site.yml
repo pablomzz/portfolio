@@ -1,9 +1,12 @@
 name: Site
 
-# Builds the site of apps/site/ and puts it on GitHub Pages. It runs only when a person starts it: a publish waits for the owner.
+# Builds the site of apps/site/ and puts it on GitHub Pages. It runs after each merge to main, so the site and
+# the repository say the same. The gate is the pull request: nothing gets to main without its three checks and the yes of the owner.
 # In Settings > Pages, "Source" must be "GitHub Actions". The page has the public key of the reviews, and this job needs no secret.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

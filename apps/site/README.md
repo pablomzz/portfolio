@@ -1,7 +1,13 @@
 # The site
 
-`node apps/site/build.js <new folder>` builds the pages for GitHub Pages. `site.json` names the projects that go there, their folders and the reviews database. Only those projects go in: a project that needs claude.ai stops the build, and the job files are never part of it.
+`node apps/site/build.js <new folder>` builds the pages for GitHub Pages: the front page of `apps/portfolio/` with all its projects. `site.json` names the projects that open here, their short addresses and the reviews database.
+
+- **Two kinds of project.** One that needs nothing from claude.ai opens here, with the ratings box. One that needs Claude or its database keeps its slide here, says what needs an account (`account` in `apps/projects.json`), and opens on claude.ai. Its files and the job files are never part of the site.
+- **One list.** Both pages are built from `apps/projects.json`. The build stops when a new project could open here and has no place in `site.json`.
+- **Short addresses.** `vaiven/` leads to the project in the page. `vaiven/es/` and `vaiven/en/` also choose the language, and `es/` and `en/` do it for the front page. They exist for shared links: LinkedIn and others run no script, and read the title, the line and the picture there.
+- **The picture of a shared link** is `share.en.jpg` or `share.es.jpg` (1200 by 627) for the front page, and the picture of its slide for a project, or the one in `pictures/` when it has one. No picture says how many projects there are, so it stays true.
+- **Data.** The texts that say "nothing leaves your browser" change here, because a rating does leave it: `SAYS` in `build.js`. The build stops when a page still says the old line.
 
 `--stand-in` makes a preview whose reviews stay in the browser. `npm run test:site` opens the site in Chromium, in both languages.
 
-The workflow `site.yml` publishes it, and only when a person starts it. The key in `site.json` is the publishable one, and it is public on purpose. The build refuses any other kind.
+The workflow `site.yml` publishes it after each merge to main. The key in `site.json` is the publishable one, and it is public on purpose. The build refuses any other kind.

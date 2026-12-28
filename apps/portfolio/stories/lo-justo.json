@@ -35,8 +35,8 @@
    "es": "Transferencias que unen la deuda más grande con el mayor saldo a favor"
   },
   {
-   "en": "Browser storage only: no account, no Claude, nothing sent",
-   "es": "Solo el navegador guarda datos: sin cuenta, sin Claude, sin enviar nada"
+   "en": "The bill stays in the browser: no account and no Claude",
+   "es": "La división queda en el navegador: sin cuenta y sin Claude"
   }
  ],
  "stages": [
