@@ -61,7 +61,7 @@ begin
     r := public.count_visit('site');
     seen := seen || format('%s|from 100 on, everybody sees the total', r = '{"total":100}');
 
-    seen := seen || format('%s|no address and no browser is saved, only a hash with the secret of the day', not exists (select 1 from private.visit_marks m where encode(m.connection, 'escape') ~ '203' or encode(m.browser, 'escape') ~ 'Mozilla' or m.connection = sha256('203.0.113.51') or octet_length(m.connection) <> 32));
+    seen := seen || format('%s|no address and no browser is saved, only a hash with the secret of the day', not exists (select 1 from private.visit_marks m where position(convert_to('203.0.113', 'UTF8') in m.connection) > 0 or position(convert_to('Mozilla', 'UTF8') in m.browser) > 0 or m.connection = sha256('203.0.113.51') or octet_length(m.connection) <> 32));
     insert into private.review_days (day) values (current_date - 1);
     insert into private.visit_marks values (current_date - 1, 'site', 'x', 'y');
     perform public.read_reviews('mas-cerca');
