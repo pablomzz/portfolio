@@ -316,6 +316,17 @@ const STORIES = [
     is(said.includes(title) && JSON.parse(saved).join() === stops.join() && mine.includes("Vaciar") && !errors.length, { said: said.slice(0, 200), saved, mine: mine.slice(0, 200), errors });
     await context.close();
   }],
+  ["cordoba-cultural", "a layer goes off and on from the map and from the list, and the English page says its hours in English", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/en/index.html#lugares", PHONE);
+    const points = () => page.locator("#map .pin").count(), pressed = () => page.locator('[data-layer="comida"]').evaluateAll((l) => l.map((b) => b.getAttribute("aria-pressed")).join());
+    const all = await points();
+    await page.click('#legend [data-layer="comida"]');
+    const kept = await page.evaluate(() => document.activeElement.dataset.layer), off = await points(), offPressed = await pressed(), said = await page.locator("#count").innerText();
+    await page.click('#view [data-layer="comida"]');
+    const back = await points(), onPressed = await pressed(), list = await page.locator("#found").innerText();
+    is(all > 100 && off < all - 30 && back === all && kept === "comida" && offPressed === "false,false" && onPressed === "true,true" && said.includes("Not shown: Food") && list.includes("closed") && !/cerrado|\d (AM|PM) a \d/.test(list) && !errors.length, { all, off, back, kept, offPressed, onPressed, said, errors });
+    await context.close();
+  }],
   ["noche-de-los-museos", "the walks work when the map does not load, and Back closes a walk", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 } }), page = await context.newPage(), errors = [];
     page.on("pageerror", (e) => errors.push(e.message));

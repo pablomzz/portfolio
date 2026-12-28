@@ -5,8 +5,8 @@ none: a second step of `apps/cordoba-cultural/`, with no change to what a coach 
 
 ## Spec
 - Three layers that a person turns on and off, on the map and in the list of places: culture, food and outdoors. The coffee shops move to food.
-- About 40 food places. Each one is named by a guide, a local news note, a contest or the city, and links it. A place that is only in a database of places does not enter.
-- About 18 parks, squares and reserves, from pages of the city first. Their hours are there only when a source gives them. When two sources differ, the page has the hours on which both agree.
+- 40 food places. Each one is named by a guide, a local news note, a contest or the city, and links it. A place that is only in a database of places does not enter.
+- 18 parks, squares and reserves, from pages of the city first. Their hours are there only when a source gives them. When two sources differ, the page has the hours on which both agree.
 - A place that no source or map puts at a certain address stays out.
 - A layer that is off never hides a stop of the route that is open, or a place of the person's own route.
 - Two routes join a green place, food and an activity.
@@ -20,7 +20,7 @@ Prompt: the owner's messages of 28 December 2026
 2. `apps/cordoba-cultural/source/`: `places.json`, `routes.json`, `walks.json`, `index.html`
 3. The English texts in `apps/languages/`
 4. `apps/cordoba-cultural/CLAUDE.md`, `README.md`, `refresh/cordoba-cultural.md`
-5. `apps/projects.json`, the story, the look and the pictures in `apps/portfolio/`
+5. `apps/projects.json`, the story and the pictures in `apps/portfolio/`, a case in `apps/quality-smoke.js`, and the row of the project in `docs/sdlc/breaks.md`
 
 ## Risk and the test that covers it
 - Risk: a place that closed or moved sends a person to a closed door. More points can hide the agenda on the map.

@@ -1,5 +1,7 @@
 // node apps/cordoba-cultural/data-test.js   the rules of data.js, each with a wrong entry that must stop the build, and then the real data
-const { load, problems } = require("./data.js");
+const fs = require("fs");
+const path = require("path");
+const { load, problems, LAYERS } = require("./data.js");
 
 const source = { name: "A page", url: "https://example.com/a", read: "2026-12-28" }, text = { es: "Hola", en: "Hello" };
 const good = () => ({
@@ -27,6 +29,10 @@ const cases = [
   ["a colour, a fee or the name of an account that is something else stops the build", with_((d) => { d.routes[0].color = '#fff"><img src=x>'; }) > 0 && with_((d) => { d.places[0].fee = "maybe"; }) > 0 && with_((d) => { d.sources.accounts[0].names = ["a/b"]; }) > 0],
   ["a stop with no minutes stops the build", with_((d) => { delete d.routes[0].stops[0].stay; }) > 0],
   ["an hour that ends before it starts stops the build", with_((d) => { d.places[0].hours = [{ days: [1], at: "20:00", until: "09:00" }]; }) > 0],
+  ["a place to eat that only a database of places knows stops the build", with_((d) => { d.places[0].kind = "lomito"; d.places[0].source.url = "https://overturemaps.org/"; }) > 0 && with_((d) => { d.places[0].kind = "lomito"; }) === 0],
+  ["a second source follows the same rules as the first", with_((d) => { d.places[0].also = { ...source, read: "" }; }) > 0 && with_((d) => { d.places[0].also = { ...source }; }) === 0],
+  ["a place that is always open and has hours stops the build", with_((d) => { d.places[0].always = true; d.places[0].hours = [{ days: [1], at: "08:00", until: "20:00" }]; }) > 0],
+  ["the page has the same kinds in the same layers", (() => { const m = /^const LAYER=(\{.*\});$/m.exec(fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8")); return Boolean(m) && JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(m[1])).map(([k, l]) => [k, l.kinds]))) === JSON.stringify(LAYERS); })()],
 ];
 const failed = cases.filter(([, ok]) => !ok);
 failed.forEach(([name]) => console.log("CÓRDOBA data test failed: " + name));

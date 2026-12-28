@@ -11,7 +11,8 @@
 /* A city map by day. The panel of decisions is on the left (below on phones), and the city on the right. */
 :root{color-scheme:light;
   --bg:#f7f3ec;--panel:#fffdf9;--panel-2:#f3ede3;--line:#ddd2c1;--ink:#2b2433;--ink-2:#5d5466;--accent:#5a3a99;--accent-ink:#fff;
-  --museo:#0b6b78;--cine:#b3261e;--teatro:#a3245a;--cafe:#7a4a10;--centro:#2c6e2f;--musica:#4b3aa8;
+  --museo:#0b6b78;--cine:#b3261e;--teatro:#a3245a;--cafe:#7a4a10;--centro:#35598a;--musica:#4b3aa8;
+  --lomito:#8f3a0e;--hamburguesa:#a34a00;--pizza:#b03a16;--empanada:#7d5600;--helado:#97415f;--cerveza:#6b5a00;--parque:#2f7527;--plaza:#4c6a12;--reserva:#1c6b50;
   --display:Fraunces,Georgia,serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -113,15 +114,21 @@ select{background:var(--panel);color:var(--ink);border:1px solid var(--ink-2);bo
 .pin span{position:absolute;left:16px;top:-9px;white-space:nowrap;font:600 12px var(--body);color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;display:none;pointer-events:none}
 .z17 .pin span,.pin.sel span,.pin.nr span{display:block}
 canvas.lbl{position:absolute;left:0;top:0;pointer-events:none}
-.legend{position:absolute;left:10px;bottom:22px;z-index:500;background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;display:grid;gap:4px;pointer-events:none}
-.legend>span{display:flex;align-items:center;gap:7px}
-.legend .ic{width:20px;height:20px}
-.legend .ic svg{width:12px;height:12px}
+/* The layers: one button for each. What its points mean is in the list of places. */
+.legend{position:absolute;left:10px;bottom:22px;z-index:500;max-width:calc(100% - 20px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;pointer-events:none;font-size:13.5px}
+.legend .lay{width:auto;pointer-events:auto;box-shadow:0 1px 3px rgba(43,36,51,.25)}
+.lay{display:flex;align-items:center;gap:7px;width:100%;min-height:32px;background:var(--panel);border:1px solid var(--ink-2);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.chips .lay{width:auto}
+.lay::before{content:"";width:12px;height:12px;flex:none;border:2px solid currentColor;border-radius:4px}
+.lay[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.lay[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--panel)}
+.chip .ic{width:20px;height:20px;margin-left:-6px}
+.chip .ic svg{width:12px;height:12px}
 .mapbtn{position:absolute;z-index:500;top:10px;left:10px}
 .mapbtn button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600}
 #grow{display:none}
 .nomap{margin:0;padding:24px;max-width:34em;color:var(--ink-2)}
-@media (forced-colors:active){.ic,.pin,.pin b,.nr,.legend i,.card i{forced-color-adjust:none}.day[aria-pressed=true],.chip[aria-pressed=true],.tabs button[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}
+@media (forced-colors:active){.ic,.pin,.pin b,.nr,.legend i,.card i{forced-color-adjust:none}.day[aria-pressed=true],.chip[aria-pressed=true],.tabs button[aria-selected=true],.lay[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
 @media (max-width:780px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:34% 66%}
   .app.big{grid-template-rows:74% 26%}
@@ -129,7 +136,8 @@ canvas.lbl{position:absolute;left:0;top:0;pointer-events:none}
   .panel{grid-row:2;border-right:0;border-top:1px solid var(--line)}
   .head{padding:10px 16px 6px}
   .head h1{font-size:23px}
-  .legend{display:none}
+  .legend{gap:4px;bottom:20px}
+  .lay{min-height:40px;padding:4px 8px}
   #grow{display:block}
   .chips.one{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;margin-left:-3px;padding:3px 16px 3px 3px;scrollbar-width:none}
   .chips.one .chip{flex:none}
@@ -175,7 +183,7 @@ canvas.lbl{position:absolute;left:0;top:0;pointer-events:none}
   <section class="mapwrap" aria-label="Mapa">
     <div id="map"></div>
     <div class="mapbtn"><button type="button" id="grow" aria-pressed="false">Ampliar mapa</button></div>
-    <div class="legend" id="legend" aria-label="Referencias"></div>
+    <div class="legend" id="legend" role="group" aria-label="Capas del mapa"></div>
   </section>
 </main>
 <script src="lib/leaflet.js"></script>
@@ -223,19 +231,25 @@ const openOn=(p,d)=>(p.hours||[]).filter(h=>h.days.includes(dow(d)));
 
 /* ---------- words ---------- */
 const KIND={musica:"Música",cine:"Cine",teatro:"Teatro",muestra:"Muestras",paseo:"Paseos y visitas",taller:"Talleres",infancias:"Infancias",encuentro:"Encuentros"};
-const PLACE={museo:"Museos",cine:"Cines",teatro:"Teatros",cafe:"Cafés",centro:"Centros culturales y ferias",musica:"Música y encuentros"};
-const ONE={museo:"Museo",cine:"Cine",teatro:"Teatro",cafe:"Café",centro:"Centro cultural o feria",musica:"Música y encuentros"};
-const ICON={museo:"M2 6l6-4 6 4zM4 7v5M8 7v5M12 7v5M2 14h12",cine:"M2 4h12v9H2zM5 4v9M11 4v9",teatro:"M3 3h10v4c0 4-2 6-5 7-3-1-5-3-5-7zM6 6h.1M10 6h.1M6 9c1 1.300 3 1.300 4 0",cafe:"M3 6h8v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7h1a2 2 0 0 1 0 4h-1M6 2v2M9 2v2",centro:"M8 2l1.800 3.900 4.200.500-3.100 2.900.800 4.200L8 11.400 4.300 13.500l.800-4.200L2 6.400l4.200-.500z",musica:"M6 12V3l7-1v9M6 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M13 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0"};
+const PLACE={museo:"Museos",cine:"Cines",teatro:"Teatros",centro:"Centros culturales y ferias",musica:"Música y encuentros",cafe:"Cafés",lomito:"Lomitos y sándwiches",hamburguesa:"Hamburguesas",pizza:"Pizzas",empanada:"Empanadas",helado:"Helados",cerveza:"Cervecerías",parque:"Parques",plaza:"Plazas y paseos",reserva:"Reservas y jardines"};
+const ONE={museo:"Museo",cine:"Cine",teatro:"Teatro",cafe:"Café",centro:"Centro cultural o feria",musica:"Música y encuentros",lomito:"Lomitos y sándwiches",hamburguesa:"Hamburguesería",pizza:"Pizzería",empanada:"Casa de empanadas",helado:"Heladería",cerveza:"Cervecería",parque:"Parque",plaza:"Plaza o paseo",reserva:"Reserva o jardín"};
+/* The layers and their kinds, as in data.js. A check compares the two. */
+const LAYER={"cultura":{"name":"Cultura","kinds":["museo","cine","teatro","centro","musica"]},"comida":{"name":"Comida","kinds":["cafe","lomito","hamburguesa","pizza","empanada","helado","cerveza"]},"verde":{"name":"Aire libre","kinds":["parque","plaza","reserva"]}};
+const layerOf=p=>Object.keys(LAYER).find(l=>LAYER[l].kinds.includes(p.kind));
+const ICON={museo:"M2 6l6-4 6 4zM4 7v5M8 7v5M12 7v5M2 14h12",cine:"M2 4h12v9H2zM5 4v9M11 4v9",teatro:"M3 3h10v4c0 4-2 6-5 7-3-1-5-3-5-7zM6 6h.1M10 6h.1M6 9c1 1.300 3 1.300 4 0",cafe:"M3 6h8v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM11 7h1a2 2 0 0 1 0 4h-1M6 2v2M9 2v2",centro:"M8 2l1.800 3.900 4.200.500-3.100 2.900.800 4.200L8 11.400 4.300 13.500l.800-4.200L2 6.400l4.200-.500z",musica:"M6 12V3l7-1v9M6 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M13 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0",
+  lomito:"M2 11l6-8 6 8zM2 11v2h12v-2M5.500 9h5",hamburguesa:"M2 7c0-3 3-4 6-4s6 1 6 4zM2 9.500c1.500 1 2.500-1 4 0s2.500 1 4 0 2.500-1 4 0M3 12.500h10",pizza:"M2 4c4-2 8-2 12 0L8 14zM6.500 6.500h.1M9.500 6.500h.1M8 9.500h.1",empanada:"M2 12a6 6 0 0 1 12 0zM5 12v-1.500M8 12v-2M11 12v-1.500",helado:"M5 7a3 3 0 1 1 6 0zM5 7l3 7 3-7",cerveza:"M3 5h7v8.500H3zM10 7h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2M5.500 7.500v3.500M7.700 7.500v3.500M3 5c0-2 1.500-2 2-2h3c.5 0 2 0 2 2",
+  parque:"M8 14V8M8 2a3 3 0 0 1 2.700 4.300A2.500 2.500 0 0 1 9.500 11h-3a2.500 2.500 0 0 1-1.200-4.700A3 3 0 0 1 8 2z",plaza:"M2 9.500h12M4 9.500V13M12 9.500V13M3 9.500V4h10v5.500M3 6.700h10",reserva:"M3 13C3 6 7 3 13 3c0 6-3 10-10 10zM3 13l6-6"};
 const svg=k=>'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+ICON[k]+'"/></svg>';
 const badge=k=>'<span class="ic" style="--c:var(--'+k+')">'+svg(k)+'</span>';
 const km=m=>m<1000?m+" m":(m/1000).toFixed(1).replace(".",EN?".":",")+" km";
 const PACE=75,mins=m=>Math.max(1,Math.round(m/PACE));
 const pesos=n=>"$"+String(n).replace(/\B(?=(\d{3})+$)/g,EN?",":".");
 const price=a=>a.price===undefined?"":a.price===0?"Gratis":a.priceFrom?`Desde ${pesos(a.price)}`:pesos(a.price);
-const span=w=>w.at?w.until?`${hhmm(min(w.at))} a ${hhmm(min(w.until))}`:hhmm(min(w.at)):"";
+const span=w=>w.at?w.until?hhmm(min(w.at))+" – "+hhmm(min(w.until)):hhmm(min(w.at)):"";
+const SHUT=EN?"closed":"cerrado";
 const FEE={free:"Entrada gratuita",paid:"Entrada paga"};
 const out=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(text)+'</a>';
-const sourceHTML=s=>'<p class="src">'+`Fuente: ${out(s.url,s.name)}. Leída el ${fullDay(s.read)}.`+'</p>';
+const sourceHTML=(s,also)=>'<p class="src">'+`Fuente: ${out(s.url,s.name)}. Leída el ${fullDay(s.read)}.`+(also?' '+`También: ${out(also.url,also.name)}. Leída el ${fullDay(also.read)}.`:"")+'</p>';
 const mapsAt=p=>"https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng;
 const mapsWalk=ids=>{const q=ids.map(place).map(p=>p.lat+","+p.lng),a=q.shift(),z=q.pop();return "https://www.google.com/maps/dir/?api=1&origin="+a+"&destination="+z+(q.length?"&waypoints="+q.join("%7C"):"")+"&travelmode=walking"};
 
@@ -259,7 +273,7 @@ const outings=r=>{const o=[];for(let i=0;i<60&&o.length<6;i++){const d=addDays(t
 /* ---------- what is saved: the ids of the places of a person's own route ---------- */
 const KEY="cordoba-cultural.plan";
 function loadPlan(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?[...new Set(x.filter(i=>typeof i==="string"&&place(i)))]:[]}catch(e){return[]}}
-const state={tab:"agenda",open:null,day:null,routeDay:null,kinds:new Set(),free:false,pk:null,q:"",plan:loadPlan(),saves:true,msg:""};
+const state={tab:"agenda",open:null,day:null,routeDay:null,kinds:new Set(),free:false,pk:null,play:false,layers:new Set(Object.keys(LAYER)),q:"",plan:loadPlan(),saves:true,msg:""};
 function setPlan(ids){state.plan=ids;try{localStorage.setItem(KEY,JSON.stringify(ids));state.saves=true}catch(e){state.saves=false}}
 /* Another tab changed it: the newest one counts. */
 window.addEventListener("storage",e=>{if(e.key!==KEY&&e.key!==null)return;state.plan=loadPlan();hideUndo();render()});
@@ -327,8 +341,10 @@ const mk={};
 function icon(p,list){const k=list.indexOf(p.id),num=k>=0&&numbered(),sel=state.open&&state.open.kind!=="route"&&k===0,c=num&&state.open?route(state.open.id).color:"var(--"+p.kind+")";
   return L.divIcon({className:"",iconSize:[0,0],html:'<span class="pin'+(k<0?" dim":" on")+(num?" nr":"")+(sel?" sel":"")+'" style="--c:'+c+'"><b>'+(num?k+1:svg(p.kind))+"</b><span>"+esc(p.name)+"</span></span>"})}
 P.forEach(p=>{mk[p.id]=L.marker([p.lat,p.lng],{icon:icon(p,[]),title:p.name,alt:p.name,keyboard:false}).on("click",()=>openIt("place",p.id)).addTo(map)});
-function paintMap(){const list=shown();P.forEach(p=>{mk[p.id].setIcon(icon(p,list));mk[p.id].setZIndexOffset(list.includes(p.id)?500:0)})}
+function paintMap(){const list=shown();P.forEach(p=>{const yes=onMap(p,list);if(yes!==map.hasLayer(mk[p.id]))yes?mk[p.id].addTo(map):map.removeLayer(mk[p.id]);if(!yes)return;mk[p.id].setIcon(icon(p,list));mk[p.id].setZIndexOffset(list.includes(p.id)?500:0)})}
 let drawn=[];
+/* A layer that is off takes its points from the map. The places of the open screen and of the person's own route always stay. */
+const onMap=(p,list)=>state.layers.has(layerOf(p))||list.includes(p.id)||state.plan.includes(p.id);
 const pairs=flat=>flat.flatMap((x,i)=>i%2?[]:[[x,flat[i+1]]]);
 function drawLine(){drawn.forEach(l=>map.removeLayer(l));drawn=[];const o=state.open,r=o&&o.kind==="route"&&route(o.id);let pts,color,dash=null;
   if(r){pts=r.line.flatMap(pairs);color=r.color}else if(!o&&state.tab==="mio"&&state.plan.length>1){pts=state.plan.map(place).map(p=>[p.lat,p.lng]);color="#5a3a99";dash="1 9"}else return;
@@ -337,7 +353,7 @@ function drawLine(){drawn.forEach(l=>map.removeLayer(l));drawn=[];const o=state.
 function look(){const o=state.open,list=shown().map(place);if(!list.length)return;
   if(o&&o.kind!=="route")return RM?map.setView([list[0].lat,list[0].lng],16.5,{animate:false}):map.flyTo([list[0].lat,list[0].lng],16.5,{duration:.5});
   const near=list.filter(p=>Math.hypot(p.lat+31.4205,p.lng+64.1865)<.03),use=(o||state.tab==="mio"||!near.length?list:near).map(p=>[p.lat,p.lng]);
-  map.fitBounds(L.latLngBounds(use),{padding:[45,45],maxZoom:16.5,animate:!RM})}
+  map.fitBounds(L.latLngBounds(use),{paddingTopLeft:[45,45],paddingBottomRight:[90,75],maxZoom:16.5,animate:!RM})}
 
 /* ---------- screens ---------- */
 const rowHTML=(a,w,hour)=>{const p=place(a.place);return '<li><button class="row" data-open="act:'+a.id+'"><span class="hour">'+(hour||"")+'</span><span><strong>'+esc(w&&w.what?t2(a.title)+": "+w.what:t2(a.title))+'</strong><small>'+esc(p.name)+(price(a)?" · "+price(a):"")+'</small><span class="tag" style="--c:var(--'+p.kind+')">'+KIND[a.kind]+'</span></span></button></li>'};
@@ -359,35 +375,39 @@ function routesHTML(){const list=R.map(r=>({r,d:outings(r)[0]})).filter(x=>x.d).
 function routeHTML(r){const days=outings(r),d=days.includes(state.routeDay)?state.routeDay:days[0]||today(),rows=schedule(r,d),walk=legs(r.stops.map(s=>s.place));
   return '<div class="detail" style="--c:'+r.color+'"><p class="kick">Recorrido a pie</p><h2>'+esc(t2(r.title))+'</h2><p class="lead">'+esc(t2(r.why))+'</p>'+statsHTML(r)+
     '<p class="btnrow">'+(days.length>1?'<label for="rday">Salida: <select id="rday">'+days.map(x=>'<option value="'+x+'"'+(x===d?" selected":"")+'>'+esc(longDay(x))+'</option>').join("")+'</select></label>':days.length?'<span>'+`Salida: ${longDay(d)}`+'</span>':'<span>Este recorrido no tiene una próxima salida.</span>')+'</p>'+
-    '<ol class="stops">'+rows.map((x,k)=>{const p=place(x.s.place),wait=x.start-x.arrive;return '<li class="stop"><span class="num">'+(k+1)+'</span><div><button data-open="place:'+p.id+'"><strong>'+esc(p.name)+'</strong><small>'+`${hhmm(x.arrive)} · quedate ${x.s.stay} min`+'</small></button>'+(x.a?'<button data-open="act:'+x.a.id+'"><small><b>'+(x.w.at?hhmm(min(x.w.at))+" · ":"")+esc(t2(x.a.title)+(x.w.what?": "+x.w.what:""))+'</b></small></button>':"")+(wait>=10?'<small>'+`Llegás ${wait} min antes. Hay tiempo para dar una vuelta.`+'</small>':"")+(p.hours||x.a||p.kind!=="cafe"?"":"<small>No sabemos su horario: confirmalo.</small>")+'</div>'+(k<walk.length?'<span class="leg">'+`${km(walk[k])}, ${mins(walk[k])} min a pie`+'</span>':"")+'</li>'}).join("")+'</ol>'+
+    '<ol class="stops">'+rows.map((x,k)=>{const p=place(x.s.place),wait=x.start-x.arrive;return '<li class="stop"><span class="num">'+(k+1)+'</span><div><button data-open="place:'+p.id+'"><strong>'+esc(p.name)+'</strong><small>'+`${hhmm(x.arrive)} · quedate ${x.s.stay} min`+'</small></button>'+(x.a?'<button data-open="act:'+x.a.id+'"><small><b>'+(x.w.at?hhmm(min(x.w.at))+" · ":"")+esc(t2(x.a.title)+(x.w.what?": "+x.w.what:""))+'</b></small></button>':"")+(wait>=10?'<small>'+`Llegás ${wait} min antes. Hay tiempo para dar una vuelta.`+'</small>':"")+(p.hours||x.a||layerOf(p)!=="comida"?"":"<small>No sabemos su horario: confirmalo.</small>")+'</div>'+(k<walk.length?'<span class="leg">'+`${km(walk[k])}, ${mins(walk[k])} min a pie`+'</span>':"")+'</li>'}).join("")+'</ol>'+
     '<p class="btnrow"><a class="btn" href="'+mapsWalk(r.stops.map(s=>s.place))+'" target="_blank" rel="noopener">Seguir en Google Maps</a><button class="btn ghost" data-use="'+r.id+'">Usarlo como base</button></p></div>'}
 function placeHTML(p){const mine=state.plan.includes(p.id),here=A.filter(a=>a.place===p.id&&(nextDay(a)||asking().includes(a))),rs=R.filter(r=>r.stops.some(s=>s.place===p.id)&&outings(r).length),wk=[1,2,3,4,5,6,0].map(d=>addDays("2024-01-07",d));
   return '<div class="detail" style="--c:var(--'+p.kind+')"><p class="kick">'+badge(p.kind)+ONE[p.kind]+'</p><h2>'+esc(p.name)+'</h2><p class="lead">'+esc(p.addr)+'</p>'+(p.note?'<p>'+esc(t2(p.note))+'</p>':"")+
-    '<dl class="facts">'+(p.fee?'<dt>Entrada</dt><dd>'+FEE[p.fee]+'</dd>':"")+'<dt>Horario</dt><dd>'+(p.hours?'<ul>'+wk.map(d=>'<li>'+esc(say2(d,{weekday:"long"}))+": "+(openOn(p,d).map(span).join(", ")||"cerrado")+'</li>').join("")+'</ul>':"No lo tenemos. Confirmalo con el lugar antes de ir.")+'</dd></dl>'+
+    '<dl class="facts">'+(p.fee?'<dt>Entrada</dt><dd>'+FEE[p.fee]+'</dd>':"")+'<dt>Horario</dt><dd>'+(p.hours?'<ul>'+wk.map(d=>'<li>'+esc(say2(d,{weekday:"long"}))+": "+(openOn(p,d).map(span).join(", ")||SHUT)+'</li>').join("")+'</ul>':p.always?"Siempre abierto":layerOf(p)==="verde"?"La fuente no da un horario.":"No lo tenemos. Confirmalo con el lugar antes de ir.")+'</dd>'+(p.play?'<dt>Para chicos</dt><dd>Tiene juegos infantiles</dd>':"")+'</dl>'+
     (p.hours?'<p class="note">En feriados y en vacaciones puede cambiar.</p>':"")+
     (here.length?'<h3>Qué hay acá</h3><ul class="list">'+here.map(a=>rowHTML(a,null,nextDay(a)?esc(say2(nextDay(a),{day:"numeric",month:"short"})):"")).join("")+'</ul>':"")+
     (rs.length?'<h3>Recorridos que pasan por acá</h3><div class="chips">'+rs.map(r=>'<button class="chip" data-open="route:'+r.id+'">'+esc(t2(r.title))+'</button>').join("")+'</div>':"")+
-    '<p class="btnrow"><button class="btn" data-plan="'+p.id+'" aria-pressed="'+mine+'">'+(mine?"Quitar de mi recorrido":"Sumar a mi recorrido")+'</button><a class="btn ghost" href="'+mapsAt(p)+'" target="_blank" rel="noopener">Cómo llegar</a>'+(p.url?'<a class="btn ghost" href="'+esc(p.url)+'" target="_blank" rel="noopener">Página del lugar</a>':"")+'</p>'+sourceHTML(p.source)+'</div>'}
+    '<p class="btnrow"><button class="btn" data-plan="'+p.id+'" aria-pressed="'+mine+'">'+(mine?"Quitar de mi recorrido":"Sumar a mi recorrido")+'</button><a class="btn ghost" href="'+mapsAt(p)+'" target="_blank" rel="noopener">Cómo llegar</a>'+(p.url?'<a class="btn ghost" href="'+esc(p.url)+'" target="_blank" rel="noopener">Página del lugar</a>':"")+'</p>'+sourceHTML(p.source,p.also)+'</div>'}
 function actHTML(a){const p=place(a.place),days=daysOf(a,today(),120),mine=state.plan.includes(p.id);
   return '<div class="detail" style="--c:var(--'+p.kind+')"><p class="kick">'+badge(p.kind)+KIND[a.kind]+'</p><h2>'+esc(t2(a.title))+'</h2>'+(a.about?'<p class="lead">'+esc(t2(a.about))+'</p>':"")+
     '<dl class="facts"><dt>Dónde</dt><dd><button class="chip" data-open="place:'+p.id+'">'+esc(p.name)+'</button><br>'+esc(p.addr)+'</dd>'+(price(a)?'<dt>Precio</dt><dd>'+price(a)+'</dd>':"")+
     '<dt>Cuándo</dt><dd>'+(a.ask?"Preguntá los días: la fuente no los dice.":days.length?'<ul>'+days.slice(0,8).map(d=>'<li>'+esc(longDay(d))+live(a,d).map(w=>(w.at?" · "+span(w):"")+(w.what?" · "+esc(w.what):"")).join("")+'</li>').join("")+(days.length>8?'<li>'+`Y ${days.length-8} días más.`+'</li>':"")+'</ul>':"Esta actividad ya pasó.")+'</dd></dl>'+
     sourceHTML(a.source)+'<p class="btnrow"><a class="btn" href="'+esc(a.source.url)+'" target="_blank" rel="noopener">Ver en la fuente</a><button class="btn ghost" data-plan="'+p.id+'" aria-pressed="'+mine+'">'+(mine?"Quitar el lugar de mi recorrido":"Sumar el lugar a mi recorrido")+'</button></p></div>'}
 const plainText=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const found=()=>{const q=plainText(state.q).split(/\s+/).filter(Boolean);return P.filter(p=>(!state.pk||p.kind===state.pk)&&q.every(x=>plainText(p.name+" "+p.addr+" "+ONE[p.kind]).includes(x)))};
-const placesList=()=>{const f=found();return '<p class="note" id="count">'+(f.length===1?"1 lugar":`${f.length} lugares`)+'</p>'+(f.length?'<ul class="list">'+f.map(p=>'<li><button class="row p" data-open="place:'+p.id+'">'+badge(p.kind)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(p.addr)+(p.hours?" · "+`hoy: ${openOn(p,today()).map(span).join(", ")||"cerrado"}`:"")+'</small></span></button></li>').join("")+'</ul>':'<p class="lead">Ningún lugar coincide. Probá con menos palabras.</p>')};
-const placesHTML=()=>'<h2>Lugares</h2><label class="sr" for="q">Buscar un lugar</label><input class="search" id="q" type="search" placeholder="Buscá por nombre o calle" value="'+esc(state.q)+'" autocomplete="off"><div class="chips one" role="group" aria-label="Elegí qué lugares ver">'+Object.keys(PLACE).map(k=>'<button class="chip" data-pk="'+k+'" aria-pressed="'+(state.pk===k)+'">'+PLACE[k]+'</button>').join("")+'</div><div id="found">'+placesList()+'</div>';
+const found=()=>{const q=plainText(state.q).split(/\s+/).filter(Boolean);return P.filter(p=>state.layers.has(layerOf(p))&&(!state.pk||p.kind===state.pk)&&(!state.play||p.play)&&q.every(x=>plainText(p.name+" "+p.addr+" "+ONE[p.kind]+" "+PLACE[p.kind]).includes(x)))};
+const offNames=()=>Object.keys(LAYER).filter(l=>!state.layers.has(l)).map(l=>LAYER[l].name);
+const placesList=()=>{const f=found(),off=offNames().join(", "),hidden=off?" "+`Sin mostrar: ${off}.`:"";return '<p class="note" id="count">'+(f.length===1?"1 lugar.":`${f.length} lugares.`)+hidden+'</p>'+(f.length?'<ul class="list">'+f.map(p=>'<li><button class="row p" data-open="place:'+p.id+'">'+badge(p.kind)+'<span><strong>'+esc(p.name)+'</strong><small>'+ONE[p.kind]+" · "+esc(p.addr)+(p.hours?" · "+`hoy: ${openOn(p,today()).map(span).join(", ")||SHUT}`:p.always?" · siempre abierto":"")+'</small></span></button></li>').join("")+'</ul>':'<p class="lead">Ningún lugar coincide. Probá con menos palabras, otro filtro u otra capa.</p>')};
+const layerHTML=(l,cls)=>'<button type="button" class="'+cls+'" data-layer="'+l+'" aria-pressed="'+state.layers.has(l)+'">'+LAYER[l].name+'</button>';
+const placesHTML=()=>'<h2>Lugares</h2><label class="sr" for="q">Buscar un lugar</label><input class="search" id="q" type="search" placeholder="Buscá por nombre o calle" value="'+esc(state.q)+'" autocomplete="off"><div class="chips" role="group" aria-label="Capas">'+Object.keys(LAYER).map(l=>layerHTML(l,"lay")).join("")+'</div><div class="chips one" role="group" aria-label="Elegí qué lugares ver">'+Object.keys(LAYER).filter(l=>state.layers.has(l)).flatMap(l=>LAYER[l].kinds).map(k=>'<button class="chip" data-pk="'+k+'" aria-pressed="'+(state.pk===k)+'">'+badge(k)+PLACE[k]+'</button>').join("")+(state.layers.has("verde")?'<button class="chip" data-play="1" aria-pressed="'+state.play+'">Con juegos infantiles</button>':"")+'</div><div id="found">'+placesList()+'</div>';
 function mineHTML(){const ids=state.plan,walk=legs(ids);if(!ids.length)return '<h2>Mi recorrido</h2><p class="lead">Está vacío. Tocá un lugar en el mapa o en la lista y sumalo.</p><p class="btnrow"><button class="btn" data-go="lugares">Elegir lugares</button><button class="btn ghost" data-go="recorridos">Empezar con un recorrido</button></p>';
   return '<h2>Mi recorrido</h2><p class="lead">'+(ids.length>1?`Son ${km(sum(walk))}, unos ${mins(sum(walk))} min caminando.`:"Sumá otro lugar para ver la caminata.")+'</p>'+(state.saves?"":'<p class="src">Este navegador no guarda nada. Copiá el recorrido para no perderlo.</p>')+(state.msg?'<p class="note">'+esc(state.msg)+'</p>':"")+
     '<ol class="mine">'+ids.map((id,k)=>{const p=place(id);return '<li><span class="num">'+(k+1)+'</span><button class="main" data-open="place:'+id+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.addr)+(k<walk.length?" · "+`${km(walk[k])} hasta el siguiente`:"")+'</small></button><span class="ctl"><button data-mv="'+k+',-1" aria-label="'+`Subir ${esc(p.name)}`+'"'+(k?"":" disabled")+'>↑</button><button data-mv="'+k+',1" aria-label="'+`Bajar ${esc(p.name)}`+'"'+(k<ids.length-1?"":" disabled")+'>↓</button><button data-rm="'+id+'" aria-label="'+`Quitar ${esc(p.name)}`+'">✕</button></span></li>'}).join("")+'</ol>'+
     '<p class="btnrow">'+(ids.length>1?'<a class="btn" href="'+mapsWalk(ids)+'" target="_blank" rel="noopener">Seguir en Google Maps</a>':"")+(ids.length>2?'<button class="btn ghost" data-act="short">Acortar la caminata</button>':"")+'<button class="btn ghost" data-act="copy">Copiar para el grupo</button><button class="btn ghost" data-act="clear">Vaciar</button></p><p class="note" id="copied" hidden></p><p class="note">Se guarda solo en este navegador. La línea de puntos une los lugares en orden, y el largo se mide por las calles.</p>'}
 const planText=()=>"Mi recorrido por Córdoba\n"+state.plan.map((id,k)=>(k+1)+". "+place(id).name+", "+place(id).addr).join("\n")+(state.plan.length>1?"\n"+mapsWalk(state.plan):"");
 const newest=[...A,...P].map(x=>x.source.read).sort().pop();
-function sourcesHTML(){const used={};A.forEach(a=>{const h=a.source.name;(used[h]=used[h]||{url:a.source.url,n:0}).n++});
-  return '<h2>Fuentes</h2><p class="lead">Cada actividad y cada lugar dice de dónde sale y cuándo se leyó. Acá está todo junto.</p><h3>Citadas en la agenda</h3><ul class="list">'+Object.entries(used).sort((a,b)=>b[1].n-a[1].n).map(([n,x])=>'<li><p style="margin:8px 0">'+out(x.url,n)+" · "+(x.n===1?"1 actividad":`${x.n} actividades`)+'</p></li>').join("")+'</ul>'+
+const cited=(list,by)=>{const used={};list.forEach(s=>{const h=s[by];(used[h]=used[h]||{url:s.url,name:s.name,n:0}).n++});return Object.values(used).sort((a,b)=>b.n-a.n)};
+function sourcesHTML(){const used=cited(A.map(a=>a.source),"name"),where=cited(P.flatMap(p=>[p.source,p.also].filter(Boolean)),"url");
+  return '<h2>Fuentes</h2><p class="lead">Cada actividad y cada lugar dice de dónde sale y cuándo se leyó. Acá está todo junto.</p><h3>Citadas en la agenda</h3><ul class="list">'+used.map(x=>'<li><p style="margin:8px 0">'+out(x.url,x.name)+" · "+(x.n===1?"1 actividad":`${x.n} actividades`)+'</p></li>').join("")+'</ul>'+
+    '<h3>Citadas en los lugares</h3><p class="note">Un lugar para comer entra solo si lo nombra una guía, una nota, un concurso o la ciudad. No los probamos.</p><ul class="list">'+where.map(x=>'<li><p style="margin:8px 0">'+out(x.url,x.name)+" · "+(x.n===1?"1 lugar":`${x.n} lugares`)+'</p></li>').join("")+'</ul>'+
     '<h3>Páginas para mirar cada semana</h3><ul class="list">'+D.sources.sites.map(s=>'<li><p style="margin:8px 0">'+out(s.url,s.name)+'</p></li>').join("")+'</ul><h3 style="font-size:17px">Cuentas de Instagram que publican actividades</h3>'+
     D.sources.accounts.map(g=>'<h3>'+esc(t2(g.group))+'</h3><ul class="accounts">'+g.names.map(n=>'<li>'+out("https://www.instagram.com/"+n+"/","@"+n)+'</li>').join("")+'</ul>').join("")+
-    '<h3>El mapa</h3><p class="note">Las calles son de OpenStreetMap y vienen del mapa de la Noche de los Museos. Varios lugares y cafés vienen de Overture Maps, que es abierto. Las caminatas se miden por las calles, a paso tranquilo.</p>'}
+    '<h3>El mapa</h3><p class="note">Las calles son de OpenStreetMap y vienen del mapa de la Noche de los Museos. Varios lugares y cafés, y casi todos los puntos del mapa, vienen de Overture Maps, que es abierto. Las caminatas se miden por las calles, a paso tranquilo.</p>'}
 
 /* ---------- moving around ---------- */
 const scr=()=>getComputedStyle($(".panel")).overflowY==="auto"?$(".panel"):document.scrollingElement;
@@ -435,11 +455,18 @@ async function copyPlan(){const line=$("#copied"),text=planText();line.hidden=fa
   try{await navigator.clipboard.writeText(text);line.textContent="Copiado. Pegalo en el chat del grupo."}
   catch(e){line.textContent="No se pudo copiar solo. Acá está el texto: copialo a mano.";const t=document.createElement("textarea");t.className="byhand";t.readOnly=true;t.setAttribute("aria-label","Texto para copiar");t.value=text;line.after(t);t.focus();t.select()}
   say(line.textContent)}
+/* The buttons of the layers are on the map and in the list of places, and both do the same. */
+function paintLayers(){$("#legend").innerHTML=Object.keys(LAYER).map(l=>layerHTML(l,"lay")).join("")}
+function setLayer(l){const was=state.layers.has(l);was?state.layers.delete(l):state.layers.add(l);if(was&&LAYER[l].kinds.includes(state.pk))state.pk=null;if(was&&l==="verde")state.play=false;
+  paintLayers();render();if(state.tab==="lugares"&&!state.open)look();say(was?`Capa apagada: ${LAYER[l].name}.`:`Capa encendida: ${LAYER[l].name}.`)}
+$("#legend").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;const l=b.dataset.layer;setLayer(l);$('#legend [data-layer="'+l+'"]').focus()});
 $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.open){const i=d.open.indexOf(":");openIt(d.open.slice(0,i),d.open.slice(i+1))}
   else if(d.day){state.day=d.day;render();look();say(longDay(d.day))}
   else if(d.kind){state.kinds.has(d.kind)?state.kinds.delete(d.kind):state.kinds.add(d.kind);render()}
   else if(d.free){state.free=!state.free;render()}
+  else if(d.layer)setLayer(d.layer);
+  else if(d.play){state.play=!state.play;render();look()}
   else if(d.pk){state.pk=state.pk===d.pk?null:d.pk;render();look()}
   else if(d.go){setTab(d.go);focusView()}
   else if(d.plan){const p=place(d.plan),has=state.plan.includes(p.id);setPlan(has?state.plan.filter(x=>x!==p.id):[...state.plan,p.id]);render();say(has?`Quitaste ${p.name}.`:`Sumaste ${p.name}.`)}
@@ -457,7 +484,7 @@ $(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $(".tabs").addEventListener("keydown",e=>{const tabs=[...document.querySelectorAll(".tabs button")],i=tabs.indexOf(document.activeElement),j={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(i<0||j===undefined)return;e.preventDefault();tabs[j].click();tabs[j].focus();tabs[j].scrollIntoView({block:"nearest",inline:"nearest"})});
 function big(yes){$("#app").classList.toggle("big",yes);$("#grow").setAttribute("aria-pressed",yes);$("#grow").textContent=yes?"Ver la lista":"Ampliar mapa";setTimeout(()=>map.invalidateSize(),60)}
 $("#grow").addEventListener("click",()=>big(!$("#app").classList.contains("big")));
-$("#legend").innerHTML=Object.keys(PLACE).map(k=>'<span>'+badge(k)+PLACE[k]+'</span>').join("");
+paintLayers();
 $("#fresh").textContent=`Las fuentes se leyeron por última vez el ${fullDay(newest)}.`;
 restyle();fromHash();mark(false);
 /* A page that stays open goes to the next day by itself. */
