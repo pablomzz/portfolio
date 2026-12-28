@@ -20,10 +20,10 @@ Prompt: the owner's messages of 28 December 2026, "add a subproject similar to m
 
 ## Files to change, in order
 1. `apps/cena-resuelta/`: `source/index.html`, `build.js`, `cases.json`, `CLAUDE.md`, `README.md`
-2. `apps/projects.json`, `ops/projects.json`, `apps/languages/build.js` and the English texts
-3. `apps/portfolio/`: story, look, font, pictures, `saved.js`, and the counts in `smoke.js`
-4. The lists that other checks keep: `apps/check-pages.js`, `apps/quality-smoke.js`, `apps/reviews/visits.sql` and its test, `apps/site/site.json`, `apps/portfolio/STUDIO.md`, `docs/sdlc/breaks.md`
-5. `README.md`, `apps/README.md`, `docs/reviews/`, `docs/project/loop-learnings.md`
+2. `apps/projects.json`, `ops/projects.json`, `apps/languages/build.js` and the English texts, `apps/languages/texts/cena-resuelta.en.json`
+3. `apps/portfolio/`: story, look, font, pictures, `saved.js`, the counts in `smoke.js`, and the width of the bar in `page.html`
+4. The lists that other checks keep: `apps/check-pages.js`, `apps/quality-smoke.js`, `apps/reviews/visits.sql` and its test, `apps/reviews/visits-test.sql`, `apps/site/site.json`, `apps/portfolio/STUDIO.md`, `docs/sdlc/breaks.md`
+5. `README.md`, `apps/README.md`, `docs/intent/261228-cena-resuelta.md`, `docs/reviews/`, `docs/project/loop-learnings.md`
 
 ## Risk and the test that covers it
 - Risk: a food that a person does not eat shows up. A step leaves food half cooked. The page turns into one more thing to choose from.

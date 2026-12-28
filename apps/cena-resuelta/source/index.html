@@ -8,7 +8,7 @@
 /* One column: the dinner of tonight, then its steps. The settings stay closed at the foot, because the page asks nothing first. */
 :root{
   --bg:#F7F6EA;--surface:#FFFEF8;--ink:#23260F;--muted:#5A5F42;--line:#DCDCC0;--accent:#56610F;--accent-ink:#FFFFFF;--soft:#E9ECC9;--warn:#8F4700;--plate:#FFFFFF;--rim:#D5D6BC;
-  --display:Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+  --display:Georgia,"Times New Roman",serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#14160B;--surface:#1F2213;--ink:#EEF0DC;--muted:#B4B896;--line:#3B4023;--accent:#C6D266;--accent-ink:#1A1D07;--soft:#343A17;--warn:#FFCF70;--plate:#2D311D;--rim:#4B5130;color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -44,7 +44,7 @@ button{font:inherit;font-weight:600;min-height:46px;padding:9px 20px;border-radi
 .bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
 .clock{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.clock output{font:600 30px/1 var(--body);font-variant-numeric:tabular-nums}
+.clock [role="timer"]{font:600 30px/1 var(--body);font-variant-numeric:tabular-nums}
 .note{background:var(--soft);border-radius:14px;padding:12px 16px}
 details{border-top:1px solid var(--line);padding-top:6px}
 summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
@@ -78,26 +78,27 @@ details[open] summary::after{content:"–"}
 <p id="told" role="status" class="small" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 <script>
 // An ingredient. u is how it is counted: g, ml, or a pair of words for one and for many. cup: how much of it fits in a cup of 250 ml.
+// piece: the grams of one, and its word. pack: the grams of the usual packet, for a food that no cup measures.
 // has: the kinds of food that a person may avoid. home: most kitchens have it, so it is not on the list to buy.
 const FOOD = {
   water: { n: "agua", u: "ml", cup: 250, home: 1 },
   salt: { n: "una pizca de sal", home: 1 },
   oil: { n: "aceite", u: "ml", spoon: 15, home: 1 },
-  cornmeal: { n: "polenta", u: "g", cup: 160 },
+  cornmeal: { n: "polenta instantánea", u: "g", cup: 160 },
   rice: { n: "arroz", u: "g", cup: 200 },
-  pasta: { n: "fideos secos", u: "g", has: ["wheat"] },
-  gnocchi: { n: "ñoquis comprados", u: "g", has: ["wheat", "egg", "milk"] },
-  potato: { n: "papas", u: "g" },
+  pasta: { n: "fideos secos", u: "g", pack: 500, has: ["wheat", "egg"] },
+  gnocchi: { n: "ñoquis comprados", u: "g", pack: 500, has: ["wheat", "egg", "milk"] },
+  potato: { n: "papas", u: "g", piece: [150, "mediana", "medianas"] },
   grated: { n: "queso rallado", u: "g", cup: 100, has: ["milk"] },
-  sliced: { n: "queso en fetas", u: "g", has: ["milk"] },
+  sliced: { n: "queso en fetas", u: "g", piece: [20, "feta", "fetas"], has: ["milk"] },
   butter: { n: "manteca", u: "g", spoon: 15, has: ["milk"] },
-  sauce: { n: "salsa de tomate lista", u: "g", cup: 250 },
+  sauce: { n: "salsa de tomate lista, sin carne ni queso", u: "g", cup: 250 },
   soy: { n: "salsa de soja", u: "ml", spoon: 15, has: ["wheat"] },
   eggs: { u: ["huevo", "huevos"], has: ["egg"] },
   bread: { u: ["rodaja de pan", "rodajas de pan"], has: ["wheat", "milk"] },
   wraps: { u: ["tortilla de trigo", "tortillas de trigo"], has: ["wheat"] },
   ham: { u: ["feta de jamón cocido", "fetas de jamón cocido"], has: ["meat"] },
-  sausage: { u: ["salchicha", "salchichas"], has: ["meat", "milk", "wheat"] },
+  sausage: { u: ["salchicha tipo Viena", "salchichas tipo Viena"], has: ["meat", "milk", "wheat"] },
   flakes: { n: "puré instantáneo", u: "g", cup: 60, has: ["milk"] },
   milk: { n: "leche", u: "ml", cup: 250, has: ["milk"] },
   tuna: { u: ["lata chica de atún", "latas chicas de atún"], has: ["fish"] },
@@ -113,12 +114,13 @@ const FOOD = {
 const DINNERS = [
   { id: "polenta-queso", n: "Polenta con queso", min: 15, c: "#E3B23C", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, butter: 15, grated: 45 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la otra mano."],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
     ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
     ["Apagá el fuego. Sumá {butter} y {grated}, y mezclá hasta que no se vean."],
     ["Servila en el plato hondo y esperá unos minutos, porque guarda mucho calor."]] },
-  { id: "papas-jamon", n: "Papas al horno con jamón y queso", min: 55, c: "#D99A3D", tools: "Una fuente para horno, un cuchillo, una tabla, un tenedor y un repasador seco", food: { potato: 300, oil: 15, salt: 1, ham: 2, sliced: 40 }, steps: [
-    ["Prendé el horno a 200 grados. Si es a gas, abrí la puerta antes de acercar la llama, y dejalo en fuego medio."],
+  { id: "papas-jamon", n: "Papas al horno con jamón y queso", min: 55, c: "#D99A3D", tools: "Una fuente grande para horno, un cuchillo, una tabla, un tenedor y un repasador seco", food: { potato: 300, oil: 15, salt: 1, ham: 2, sliced: 40 }, steps: [
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
     ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
     ["Poné las papas en la fuente, sin encimarlas. Agregá {oil} y {salt}, y mezclá con las manos."],
     ["Llevá la fuente al horno. Están listas cuando el tenedor entra sin fuerza.", 40],
@@ -129,86 +131,94 @@ const DINNERS = [
     ["Poné {oil} en la sartén, a fuego medio. Esperá un minuto."],
     ["Volcá los huevos. Revolvé despacio hasta que no quede nada líquido, unos 3 minutos."],
     ["Apagá el fuego. Poné {sliced} arriba y esperá a que se ablande."],
-    ["Servilos con {bread}."]] },
-  { id: "fideos-queso", n: "Fideos con manteca y queso", min: 20, c: "#EBCB7A", tools: "Una olla grande, un colador, una cuchara y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, butter: 20, grated: 30 }, steps: [
+    ["Servilos en el plato limpio, con {bread}. No uses el plato hondo, porque tuvo huevo crudo."]] },
+  { id: "fideos-queso", n: "Fideos con manteca y queso", min: 20, c: "#EBCB7A", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, butter: 20, grated: 30 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
-    ["Probá uno. Si está blando, apagá el fuego. Volcá todo en el colador, en la pileta y lejos de la cara, por el vapor."],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
     ["Devolvé los fideos a la olla vacía. Sumá {butter} y {grated}, mezclá y serví."]] },
-  { id: "fideos-tomate", n: "Fideos con salsa de tomate", min: 20, c: "#CE4A32", tools: "Una olla grande, un colador, una cuchara y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, sauce: 150 }, steps: [
+  { id: "fideos-tomate", n: "Fideos con salsa de tomate", min: 20, c: "#CE4A32", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, sauce: 150 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
-    ["Probá uno. Si está blando, apagá el fuego. Volcá todo en el colador, en la pileta y lejos de la cara, por el vapor."],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
     ["Devolvé los fideos a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 2],
     ["Apagá el fuego y serví."]] },
-  { id: "arroz-atun", n: "Arroz con atún", min: 25, c: "#E7D9B8", tools: "Una olla mediana, un colador, un abrelatas, un tenedor y un plato hondo", food: { water: 750, salt: 1, rice: 90, tuna: 1, oil: 10 }, steps: [
+  { id: "arroz-atun", n: "Arroz con atún", min: 25, c: "#E7D9B8", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco y un plato hondo", food: { water: 750, salt: 1, rice: 90, tuna: 1, oil: 10 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Probá un grano. Si está blando, apagá el fuego. Volcá todo en el colador, en la pileta y lejos de la cara, por el vapor."],
-    ["Abrí {tuna}, con cuidado porque la tapa corta. Escurrilo y mezclalo con el arroz en el plato."],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Abrí {tuna}, con cuidado porque la tapa corta. Volcá el líquido en la pileta, y mezclá el atún con el arroz en el plato."],
     ["Agregá {oil} por arriba. Ya está."]] },
-  { id: "arroz-huevo", n: "Arroz con huevo y salsa de soja", min: 30, c: "#C98B4A", tools: "Una olla mediana, un colador, una sartén, una espátula y un plato hondo", food: { water: 750, rice: 90, oil: 10, eggs: 2, soy: 15 }, steps: [
+  { id: "arroz-huevo", n: "Arroz con huevo y salsa de soja", min: 30, c: "#C98B4A", tools: "Una olla mediana, un colador, una sartén, una espátula, una cuchara, un repasador seco y un plato hondo", food: { water: 750, rice: 90, oil: 10, eggs: 2, soy: 15 }, steps: [
     ["Poné {water} en la olla, sin sal, porque la soja ya es salada. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Probá un grano. Si está blando, apagá el fuego. Volcá todo en el colador, en la pileta y lejos de la cara, por el vapor."],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
     ["Poné {oil} en la sartén, a fuego medio. Rompé adentro {eggs}, y después lavate las manos."],
     ["Dejalos hasta que la clara esté blanca y la yema firme. Si hace falta, dalos vuelta con la espátula.", 4],
     ["Apagá el fuego. Poné el arroz en el plato, los huevos arriba y {soy}."]] },
   { id: "quesadillas", n: "Quesadillas de queso y tomate", min: 12, c: "#E2A24A", tools: "Una sartén, una espátula, un cuchillo, una tabla y un plato", food: { tomatoes: 1, sliced: 60, wraps: 2 }, steps: [
-    ["Lavá {tomatoes} y cortá rodajas finas."],
+    ["Lavá y cortá en rodajas finas {tomatoes}."],
     ["Abrí {wraps}. En una mitad de cada una, repartí {sliced} y el tomate. Doblalas al medio."],
-    ["Calentá la sartén vacía a fuego medio, un minuto. Poné las tortillas dobladas.", 3],
+    ["Calentá la sartén vacía a fuego medio, un minuto. Poné las tortillas dobladas. Si no entran todas, hacelas en dos tandas.", 3],
     ["Dalas vuelta con la espátula y esperá a que el queso se derrita.", 2],
     ["Apagá el fuego y serví."]] },
   { id: "tostados", n: "Tostados de jamón y queso", min: 10, c: "#CF8E3F", tools: "Una sartén, una espátula y un plato", food: { bread: 4, ham: 2, sliced: 40 }, steps: [
     ["Con {bread}, armá sándwiches. Adentro van {ham} y {sliced}."],
-    ["Ponelos en la sartén vacía, a fuego bajo.", 3],
+    ["Ponelos en la sartén vacía, a fuego bajo. Si no entran todos, hacelos en dos tandas.", 3],
     ["Dalos vuelta con la espátula y apretá un poco.", 3],
     ["Apagá el fuego y serví."]] },
-  { id: "pure-salchichas", n: "Puré con salchichas", min: 15, c: "#E8C66A", tools: "Dos ollas chicas, una cuchara, una pinza o un tenedor, y un plato", food: { water: 600, sausage: 2, milk: 150, salt: 1, flakes: 30 }, steps: [
-    ["Poné {water} en una olla y prendé el fuego al máximo. Cuando haga burbujas grandes, meté {sausage}.", 5],
-    ["En la otra olla, calentá {milk} y {salt} a fuego bajo. Apagá apenas largue vapor, antes de que suba."],
+  { id: "pure-salchichas", n: "Puré con salchichas", min: 15, c: "#E8C66A", tools: "Una olla mediana, una olla chica, una cuchara, un tenedor, un cuchillo y un plato", food: { water: 600, sausage: 2, milk: 150, salt: 1, flakes: 30 }, steps: [
+    ["Poné {water} en la olla mediana. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Bajá el fuego al mínimo y meté {sausage}.", 5],
+    ["Sacá una con el tenedor y cortala al medio en el plato. Si el centro larga vapor, apagá el fuego. Si no, volvé a meterla 2 minutos más."],
+    ["En la olla chica, calentá {milk} y {salt} a fuego bajo. Apagá apenas largue vapor, antes de que suba."],
     ["Echá {flakes} en la leche y mezclá. Si queda duro, sumá una cucharada del agua de las salchichas."],
-    ["Apagá todo. Sacá las salchichas cuando larguen vapor por dentro, y servilas con el puré."]] },
-  { id: "noquis-tomate", n: "Ñoquis con salsa de tomate", min: 15, c: "#D65F3E", tools: "Una olla grande, un colador, una cuchara y un plato hondo", food: { water: 1000, salt: 1, gnocchi: 250, sauce: 150 }, steps: [
+    ["Fijate que las dos hornallas estén apagadas. Sacá las salchichas con el tenedor y servilas con el puré."]] },
+  { id: "noquis-tomate", n: "Ñoquis con salsa de tomate", min: 15, c: "#D65F3E", tools: "Una olla grande, un colador, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, gnocchi: 250, sauce: 150 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {gnocchi}. Cuando suban a la superficie, esperá un minuto más y apagá el fuego."],
-    ["Volcá todo en el colador, en la pileta y lejos de la cara, por el vapor."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
     ["Devolvé los ñoquis a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé despacio hasta que largue vapor.", 2],
     ["Apagá el fuego y serví."]] },
-  { id: "arroz-lentejas", n: "Arroz con lentejas y tomate", min: 25, c: "#8A5A34", tools: "Una olla mediana, un colador, un abrelatas, una cuchara y un plato hondo", food: { water: 750, salt: 1, rice: 90, lentil: 0.5, sauce: 100 }, steps: [
+  { id: "arroz-lentejas", n: "Arroz con lentejas y tomate", min: 25, c: "#8A5A34", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco, un plato y un plato hondo", food: { water: 750, salt: 1, rice: 90, lentil: 0.5, sauce: 100 }, steps: [
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {lentil} en el colador y pasá todo al plato. Si sobra, va a la heladera, en un recipiente con tapa."],
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
     ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Mientras tanto, abrí la lata, con cuidado porque la tapa corta. Enjuagá {lentil} en el colador y pasá todo a un plato. Lo que sobre va a la heladera, en un recipiente con tapa."],
-    ["Probá un grano de arroz. Si está blando, apagá el fuego y colalo, lejos de la cara, por el vapor."],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
     ["Poné en la olla el arroz, las lentejas y {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 3],
     ["Apagá el fuego y serví."]] },
   { id: "polenta-tomate", n: "Polenta con salsa de tomate", min: 15, c: "#D8752F", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, oil: 10, sauce: 150 }, steps: [
     ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la otra mano."],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
     ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
     ["Apagá el fuego. Agregá {oil}, mezclá y pasala al plato hondo."],
     ["Poné {sauce} en la misma olla. Volvé a prender el fuego, al mínimo, hasta que largue vapor. Apagalo y servila arriba de la polenta.", 2]] },
-  { id: "papas-garbanzos", n: "Papas al horno con garbanzos", min: 55, c: "#C79A52", tools: "Una fuente para horno, un cuchillo, una tabla, un abrelatas, un colador, un tenedor y un repasador seco", food: { potato: 300, chickpea: 0.5, oil: 20, salt: 1 }, steps: [
-    ["Prendé el horno a 200 grados. Si es a gas, abrí la puerta antes de acercar la llama, y dejalo en fuego medio."],
+  { id: "papas-garbanzos", n: "Papas al horno con garbanzos", min: 55, c: "#C79A52", tools: "Una fuente grande para horno, un cuchillo, una tabla, un abrelatas, un colador, un tenedor y un repasador seco", food: { potato: 300, chickpea: 0.5, oil: 20, salt: 1 }, steps: [
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
     ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
-    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua. Lo que sobre va a la heladera, en un recipiente con tapa."],
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua. Si sobra, va a la heladera, en un recipiente con tapa."],
     ["Poné todo en la fuente, sin encimar las papas. Agregá {oil} y {salt}, y mezclá con las manos."],
     ["Llevá la fuente al horno. Está listo cuando el tenedor entra en una papa sin fuerza.", 40],
     ["Apagá el horno, sacá la fuente con el repasador seco y serví."]] },
   { id: "pan-queso", n: "Pan con queso y tomate", min: 5, cold: 1, c: "#D9694A", tools: "Un cuchillo, una tabla y un plato", food: { tomatoes: 1, bread: 3, sliced: 60 }, steps: [
-    ["Lavá {tomatoes} y cortá rodajas."],
+    ["Lavá y cortá en rodajas {tomatoes}."],
     ["Poné {sliced} y el tomate sobre {bread}. Ya está."]] },
   { id: "yogur-banana", n: "Yogur con banana y granola", min: 3, cold: 1, c: "#EADFC8", tools: "Un plato hondo, un cuchillo y una cuchara", food: { yoghurt: 2, fruit: 1, oats: 50 }, steps: [
     ["Poné {yoghurt} en el plato hondo."],
-    ["Cortá {fruit} en rodajas y ponelas arriba, con {oats}. Ya está."]] },
+    ["Pelá {fruit} y cortá rodajas. Ponelas arriba, con {oats}. Ya está."]] },
   { id: "ensalada-garbanzos", n: "Ensalada de garbanzos y tomate", min: 7, cold: 1, c: "#CFA45B", tools: "Un abrelatas, un colador, un cuchillo, una tabla y un plato hondo", food: { chickpea: 1, tomatoes: 1, oil: 15, salt: 1 }, steps: [
     ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua."],
-    ["Lavá {tomatoes} y cortalo en cubos."],
+    ["Lavá y cortá en cubos {tomatoes}."],
     ["Mezclá todo en el plato hondo con {oil} y {salt}. Ya está."]] },
 ];
 const AVOID = [["meat", "Carne y fiambre"], ["fish", "Pescado"], ["egg", "Huevo"], ["milk", "Lácteos"], ["wheat", "Trigo"]];
-const KEY = "cena-resuelta.v1", QUICK = 15, MOST = 3, KEPT = 60;
+const KEY = "cena-resuelta.v1", QUICK = 15, MOST = 3, KEPT = 60, PEOPLE = [1, 2], STAY = 3 * 3600000;
 
 const dinner = (id) => DINNERS.find((d) => d.id === id);
 const contains = (d) => Object.keys(d.food).flatMap((f) => FOOD[f].has || []);
@@ -227,9 +237,10 @@ function mix(text) {
   h = Math.imul(h ^ (h >>> 15), 2246822507);
   return (h ^ (h >>> 13)) >>> 0;
 }
-// The dinner for a night. offers: what the page already gave tonight. First any that needs fire, then a short one, then one with no fire.
+// The dinner for a night. offers: what the page already gave tonight. First any that needs fire, then a shorter one, then one with no fire.
+// When nothing with a fire is shorter, the first change is already one with no fire.
 function pick(s, day, offers) {
-  const kinds = [(d) => !d.cold, (d) => !d.cold && d.min <= QUICK, (d) => d.cold];
+  const kinds = [(d) => !d.cold, (d) => !d.cold && d.min <= QUICK && d.min < (dinner(offers[0])?.min ?? 99), (d) => d.cold];
   for (let k = offers.length; k < MOST; k++) {
     const pool = DINNERS.filter((d) => kinds[k](d) && allowed(s, d) && !offers.includes(d.id));
     if (!pool.length) continue;
@@ -249,13 +260,13 @@ function read(text) {
   try { v = JSON.parse(text); } catch { /* damaged: start again */ }
   const s = blank(), list = (x) => (Array.isArray(x) ? x : []), known = (x) => list(x).filter((id, i, all) => dinner(id) && all.indexOf(id) === i);
   if (!v || typeof v !== "object") return s;
-  if ([1, 2, 3, 4].includes(v.people)) s.people = v.people;
+  if (PEOPLE.includes(v.people)) s.people = v.people;
   s.avoid = AVOID.map((a) => a[0]).filter((a) => list(v.avoid).includes(a));
   s.never = known(v.never);
   s.ok = known(v.ok).filter((id) => !s.never.includes(id));
   s.nights = list(v.nights).filter((n) => n && /^\d{4}-\d\d-\d\d$/.test(n.d) && known(n.ids).length).slice(-KEPT).map((n) => {
     const ids = known(n.ids).slice(0, MOST), last = dinner(ids.at(-1)).steps.length;
-    return { d: n.d, ids, step: Number.isInteger(n.step) && n.step >= 0 && n.step <= last ? n.step : -1, end: ["ok", "never", "done", "out"].includes(n.end) ? n.end : "", until: Number.isFinite(n.until) ? n.until : 0 };
+    return { d: n.d, ids, step: Number.isInteger(n.step) && n.step >= 0 && n.step <= last ? n.step : -1, end: ["ok", "never", "done", "out"].includes(n.end) ? n.end : "", until: Number.isFinite(n.until) ? n.until : 0, at: Number.isFinite(n.at) ? n.at : 0 };
   });
   return s;
 }
@@ -272,10 +283,13 @@ function amount(id, each, people) {
   const round = f.u === "ml" && n >= 20 ? Math.round(n / 10) * 10 : Math.round(n / 5) * 5;
   return round >= 1000 ? (f.u === "ml" ? `${num(round / 1000)} l de ${f.n}` : `${num(round / 1000)} kg de ${f.n}`) : `${round} ${f.u} de ${f.n}`;
 }
+// The most is two people: with more, the pots, the pans and the minutes change too.
 // The same amount for a person with no scale, or nothing when a cup or a spoon does not help.
 function handy(id, each, people) {
   const f = FOOD[id], n = each * people;
   if (f.cup) { const q = Math.round((n / f.cup) * 4) / 4; return q ? `${halves(q)} ${q > 1 ? "tazas" : "taza"}` : ""; }
+  if (f.piece) { const q = Math.round((n / f.piece[0]) * 2) / 2; return `${halves(q)} ${q > 1 ? f.piece[2] : f.piece[1]}`; }
+  if (f.pack) return `${halves(Math.round((n / f.pack) * 4) / 4)} paquete de ${f.pack} g`;
   if (f.spoon) { const q = Math.round((n / f.spoon) * 2) / 2 || 0.5; return `${halves(q)} ${q > 1 ? "cucharadas" : "cucharada"}`; }
   return "";
 }
@@ -294,8 +308,10 @@ function save() {
   $("bad").hidden = ok;
 }
 // The night of today, and a new one when there is none. A dinner that a person began or ended stays, whatever they change in the settings.
+// The one on the fire at 4 in the morning stays too, for three hours after the last press.
 function tonight() {
-  const d = dayOf(now());
+  const d = dayOf(now()), on = S.nights.find((x) => x.d !== d && x.step >= 0 && x.end !== "out" && Math.abs(now() - x.at) < STAY);
+  if (on) return on;
   let n = S.nights.find((x) => x.d === d);
   if (n && !n.end && n.step < 0 && !allowed(S, dinner(n.ids.at(-1)))) {
     n.ids = n.ids.slice(0, -1).filter((id) => allowed(S, dinner(id)));
@@ -306,7 +322,7 @@ function tonight() {
   if (!n) {
     const id = pick(S, d, []);
     if (!id) return null;
-    n = { d, ids: [id], step: -1, end: "", until: 0 };
+    n = { d, ids: [id], step: -1, end: "", until: 0, at: 0 };
     S.nights = [...S.nights, n].slice(-KEPT);
   }
   return n;
@@ -337,7 +353,7 @@ function cook(n, d) {
   const t = d.steps[n.step - 1][1];
   return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Paso ${n.step} de ${last}</h2>${bar}
     <p class="step">${stepText(d, n.step - 1, S.people)}</p>
-    ${t ? `<div class="clock"><output id="left"></output>${button("timer", "")}</div>` : ""}
+    ${t ? `<div class="clock"><span id="left" role="timer"></span>${button("timer", "")}</div><p class="muted small">Este reloj no suena. Poné también la alarma del teléfono, y quedate cerca del fuego.</p>` : ""}
     <div class="go">${button("next", n.step === last ? "Terminé" : "Siguiente", "primary")}${button("prev", "Atrás")}</div>`;
 }
 function done(n, d) {
@@ -351,9 +367,9 @@ function done(n, d) {
 }
 function settings() {
   const names = (ids, act, text) => (ids.length ? `<div class="chips">${ids.map((id) => button(act, `${dinner(id).n} ×`, "", ` data-id="${id}" aria-label="${text}: ${dinner(id).n}"`)).join("")}</div>` : '<p class="muted small">Todavía ninguna.</p>');
-  $("settings").innerHTML = `<div><h3 id="s-people">Cuántas personas cenan</h3><div class="chips" role="group" aria-labelledby="s-people">${[1, 2, 3, 4].map((p) => button("people", p, "", ` data-id="${p}" aria-pressed="${S.people === p}"`)).join("")}</div></div>
+  $("settings").innerHTML = `<div><h3 id="s-people">Cuántas personas cenan</h3><div class="chips" role="group" aria-labelledby="s-people">${PEOPLE.map((p) => button("people", p, "", ` data-id="${p}" aria-pressed="${S.people === p}"`)).join("")}</div></div>
     <div><h3 id="s-avoid">Lo que no comés</h3><div class="chips" role="group" aria-labelledby="s-avoid">${AVOID.map(([id, text]) => button("avoid", text, "", ` data-id="${id}" aria-pressed="${S.avoid.includes(id)}"`)).join("")}</div>
-    <p class="note small" style="margin-top:12px">Esto no alcanza para una alergia ni para la celiaquía. Un producto envasado puede tener otras cosas: leé cada etiqueta.</p></div>
+    <p class="note small" style="margin-top:12px">Esto no alcanza para una alergia ni para la celiaquía. Un producto envasado puede tener otras cosas, y algunos panes y tortillas tienen grasa de vaca. Leé cada etiqueta.</p></div>
     <div><h3>Salieron bien</h3>${names(S.ok, "unok", "Sacar de esta lista")}</div>
     <div><h3>No vuelven</h3>${names(S.never, "unnever", "Que pueda volver")}</div>`;
 }
@@ -398,18 +414,25 @@ function rate(n, d, said) {
   n.end = said && n.end !== said ? said : "done";
   if (n.end !== "done") { S.ok = S.ok.filter((id) => id !== d.id); S.never = S.never.filter((id) => id !== d.id); S[n.end].push(d.id); }
 }
+// Out of one of the two lists, and out of what tonight says about it.
+function forget(said, id) {
+  S[said] = S[said].filter((x) => x !== id);
+  for (const n of S.nights) if (n.end === said && n.ids.at(-1) === id) n.end = "done";
+}
 const SETS = {
   people: (id) => { S.people = Number(id); },
   avoid: (id) => { S.avoid = flip(S.avoid, id); },
-  unok: (id) => { S.ok = S.ok.filter((x) => x !== id); },
-  unnever: (id) => { S.never = S.never.filter((x) => x !== id); },
+  unok: (id) => forget("ok", id),
+  unnever: (id) => forget("never", id),
 };
+// A press is about the night on the screen, also when the clock has just passed 4.
 function act(name, id) {
-  if (SETS[name]) SETS[name](id);
-  else { const n = tonight(); if (n && ACTS[name]) ACTS[name](n, dinner(n.ids.at(-1))); }
+  if (SETS[name]) { SETS[name](id); return; }
+  const n = S.nights.includes(T) ? T : tonight();
+  if (n && ACTS[name]) { ACTS[name](n, dinner(n.ids.at(-1))); n.at = now(); }
 }
 async function copy(b) {
-  const n = tonight(), d = dinner(n.ids.at(-1));
+  const d = dinner(T.ids.at(-1));
   try { await navigator.clipboard.writeText([d.n, ...toBuy(d, S.people).map((x) => "- " + x)].join("\n")); b.textContent = "Lista copiada"; } catch { b.textContent = "No se pudo copiar"; }
 }
 document.addEventListener("click", (e) => {

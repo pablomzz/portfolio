@@ -39,10 +39,10 @@
    "source": "The spec. One minute to four is still the night before, also on the first night of a year."
   },
   {
-   "name": "the first change is short, the second needs no fire, and there is no third",
-   "run": "(()=>{let bad=0;for(const d of [...Array(120).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5))){const s=blank(),a=pick(s,d,[]),b=pick(s,d,[a]),e=pick(s,d,[a,b]);if(dinner(a).cold||dinner(b).cold||dinner(b).min>15||!dinner(e).cold||pick(s,d,[a,b,e])!==''||new Set([a,b,e]).size!==3)bad++}return bad})()",
+   "name": "the first change takes less time, the last needs no fire, and there is no third",
+   "run": "(()=>{let bad=0;for(const d of [...Array(365).keys()].map(i=>dayOf(Date.UTC(2026,0,1,15)+i*864e5))){const s=blank(),a=pick(s,d,[]),b=pick(s,d,[a]),e=pick(s,d,[a,b]),x=dinner(a),y=dinner(b);if(x.cold||y.min>=x.min||y.min>15||!dinner(e).cold||pick(s,d,[a,b,e])!==''||new Set([a,b,e]).size!==3)bad++}return bad})()",
    "want": 0,
-   "source": "The spec: a shorter dinner, then one with no cooking, and then an end."
+   "source": "The spec: a shorter dinner, then one with no cooking, and then an end. Each night of a year. The review found a longer one on 58 nights."
   },
   {
    "name": "no set of foods to avoid lets one of them through",
@@ -138,8 +138,8 @@
    "want": [
     "430 ml de agua",
     "440 ml de agua",
-    "70 g de polenta",
-    "210 g de polenta",
+    "70 g de polenta instantánea",
+    "210 g de polenta instantánea",
     "2 huevos",
     "1 tomate",
     "1 l de agua",
@@ -149,17 +149,21 @@
    "before": "document={documentElement:{lang:'en'},getElementById:()=>globalThis.any,querySelector:()=>globalThis.any,addEventListener(){}};"
   },
   {
-   "name": "cups and spoons come in halves and quarters",
-   "run": "[handy('water',430,1),handy('cornmeal',70,1),handy('rice',90,4),handy('butter',15,1),handy('butter',20,2),handy('potato',300,1)]",
+   "name": "a person with no scale gets cups, spoons, pieces or a part of the packet",
+   "run": "[handy('water',430,1),handy('cornmeal',70,1),handy('rice',90,4),handy('butter',15,1),handy('butter',20,2),handy('potato',300,1),handy('sliced',30,1),handy('pasta',120,2),handy('gnocchi',250,1),handy('eggs',2,1)]",
    "want": [
     "1¾ tazas",
     "½ taza",
     "1¾ tazas",
     "1 cucharada",
     "2½ cucharadas",
+    "2 medianas",
+    "1½ fetas",
+    "½ paquete de 500 g",
+    "½ paquete de 500 g",
     ""
    ],
-   "source": "By hand: 430/250 = 1.72; 70/160 = 0.44; 360/200 = 1.8; 40/15 = 2.67, so 2½."
+   "source": "By hand: 430/250 = 1.72; 70/160 = 0.44; 360/200 = 1.8; 40/15 = 2.67, so 2½. A potato of 150 g: 300 are 2. A slice of 20 g: 30 are 1½. 240 of 500 is about a half."
   },
   {
    "name": "a tin is bought whole",
@@ -358,7 +362,7 @@
   },
   {
    "name": "the timer starts, stops and starts again",
-   "run": "(()=>{const d=dinner('papas-jamon'),n={step:4,until:0},out=[];const go=t=>{window.__ts=t;ACTS.timer(n,d);out.push(n.until)};go(1000);go(2000);go(3000);window.__ts=3000+40*60000+1;go(window.__ts);window.__ts=0;return out})()",
+   "run": "(()=>{const d=dinner('papas-jamon'),n={step:5,until:0},out=[];const go=t=>{window.__ts=t;ACTS.timer(n,d);out.push(n.until)};go(1000);go(2000);go(3000);window.__ts=3000+40*60000+1;go(window.__ts);window.__ts=0;return out})()",
    "want": [
     2401000,
     0,
@@ -390,6 +394,104 @@
    "file": "source/index.html",
    "never": "saludable|adelgaz|\\bdieta\\b|\\bracha\\b|deberías|\\bkcal",
    "source": "The constraint of the intent: no advice on health, no streaks and no guilt."
+  },
+  {
+   "name": "a dinner on the fire at 4 in the morning stays on the screen",
+   "run": "(()=>{S=blank();window.__ts=new Date(2026,2,6,3,59).getTime();S.nights=[{d:'2026-03-05',ids:['quesadillas'],step:1,end:'',until:0,at:window.__ts}];T=tonight();window.__ts=new Date(2026,2,6,4,3).getTime();act('next');const n=tonight(),out=[n.d,n.ids[0],n.step];S=read(JSON.stringify(S));out.push(tonight().step);window.__ts=new Date(2026,2,6,7,4).getTime();out.push(tonight().d,tonight().step);window.__ts=0;return out})()",
+   "want": [
+    "2026-03-05",
+    "quesadillas",
+    2,
+    2,
+    "2026-03-06",
+    -1
+   ],
+   "source": "The review found this: the steps of another dinner came up with a pan on the fire. It stays for three hours after the last press, also after a reload, and then the new night begins."
+  },
+  {
+   "name": "a word about a dinner after 4 in the morning is about that dinner",
+   "run": "(()=>{S=blank();window.__ts=new Date(2026,2,6,3,59).getTime();S.nights=[{d:'2026-03-05',ids:['quesadillas'],step:5,end:'done',until:0,at:window.__ts}];T=tonight();window.__ts=new Date(2026,2,6,4,3).getTime();act('never');window.__ts=0;return S.never})()",
+   "want": [
+    "quesadillas"
+   ],
+   "source": "The review found this: the dinner of the next night went to the refused ones."
+  },
+  {
+   "name": "a food that varies between brands is marked, or its name says what it leaves out",
+   "run": "[FOOD.pasta.has,/sin carne ni queso/.test(FOOD.sauce.n),/tipo Viena/.test(FOOD.sausage.u[0]),pick({...blank(),avoid:['egg'],never:DINNERS.filter(d=>!d.food.pasta).map(d=>d.id)},'2026-03-05',[])]",
+   "want": [
+    [
+     "wheat",
+     "egg"
+    ],
+    true,
+    true,
+    ""
+   ],
+   "source": "The review: dry pasta can hold egg, a ready sauce can hold meat or cheese, and some sausages are sold raw."
+  },
+  {
+   "name": "a pot of boiling water needs a dry cloth, and the colander in the sink first",
+   "run": "DINNERS.filter(d=>{const t=d.steps.map(s=>s[0]).join(' ');return /volcá todo ahí/.test(t)&&!(/repasador seco/.test(d.tools)&&/Poné el colador en la pileta/.test(t)&&/repasador seco y volcá/.test(t)&&/colador/.test(d.tools))}).map(d=>d.id).concat(DINNERS.filter(d=>/volcá todo ahí/.test(d.steps.map(s=>s[0]).join(' '))).length)",
+   "want": [
+    6
+   ],
+   "source": "The review counted six dinners that pour out a full pot."
+  },
+  {
+   "name": "the gas oven has its own step, with what to do when it does not light",
+   "run": "DINNERS.filter(d=>/horno/.test(d.tools)).map(d=>[/200 °C/.test(d.steps[0][0]),/abrí la puerta, acercá la llama y recién ahí abrí el gas/.test(d.steps[1][0]),/cerrá el gas, dejá la puerta abierta y esperá un minuto/.test(d.steps[1][0])])",
+   "want": [
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ]
+   ],
+   "source": "The manual of an oven sold in Argentina: stop after 15 seconds, open the door and wait at least one minute. https://www.orbis.com.ar/wp-content/uploads/2024/02/Manual-cocinas-968.pdf"
+  },
+  {
+   "name": "no step tells a person to do something while a timer runs",
+   "run": "DINNERS.filter(d=>/mientras tanto/i.test(d.steps.map(s=>s[0]).join(' '))).map(d=>d.id)",
+   "want": [],
+   "source": "The timer belongs to its step, and the next step stops it."
+  },
+  {
+   "name": "the timer says that it makes no sound, and does not speak each second",
+   "run": "(()=>{const h=cook({ids:['papas-jamon'],step:5,until:0},dinner('papas-jamon'));return [/Este reloj no suena/.test(h),/role=\"timer\"/.test(h),/<output/.test(h)]})()",
+   "want": [
+    true,
+    true,
+    false
+   ],
+   "source": "An element of the kind output is read aloud at each change. A timer is not."
+  },
+  {
+   "name": "the page is for one person or two",
+   "run": "(()=>{settings();return [PEOPLE,read('{\"people\":4}').people,read('{\"people\":2}').people]})()",
+   "want": [
+    [
+     1,
+     2
+    ],
+    1,
+    2
+   ],
+   "source": "One pan and one pot of the named size hold food for two. With more people, the minutes would change too."
+  },
+  {
+   "name": "a dinner taken off the list is no longer said to come back more often",
+   "run": "(()=>{S=blank();S.ok=['tostados'];S.nights=[{d:dayOf(now()),ids:['tostados'],step:4,end:'ok',until:0,at:0}];act('unok','tostados');return [S.ok.length,S.nights[0].end]})()",
+   "want": [
+    0,
+    "done"
+   ],
+   "source": "The review: the end screen still said the old answer."
   }
  ]
 }

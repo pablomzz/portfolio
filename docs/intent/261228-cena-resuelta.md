@@ -26,7 +26,7 @@ A person opens a page and sees one dinner for tonight, with three things to buy 
 - No raw meat, chicken or fish in any dinner: a person who has never cooked cannot judge when it is done. Eggs are cooked until firm.
 - No calories, no advice on health, no streaks and no guilt. Ordering in is a valid end of the night.
 - It is not for allergies. The page says so where a person sets what they do not eat.
-- The chats of the owner are private. The public texts say only what this file says.
+- The chats of the owner are private. The public texts say only what this file says. Three small facts from there are in the README and the story: the first recipe named the food before the tools, half a cup of polenta "for two" filled one bowl, and scaled amounts came out as 437 ml and 0.9 g. The owner approves them, or they go.
 - Places to eat in Córdoba belong to Córdoba Cultural.
 
 ## Open questions

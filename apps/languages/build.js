@@ -32,7 +32,7 @@ const PROJECTS = {
   "augenloop-toolkit": { own: "en", also: { includes: (t) => TOOLKIT.has(t) || /^(#+ |\| [#A-Z]|(- )?\*{1,2}[A-Z]|Median\(|\$\{\d+\}% [a-z])/.test(t) } },
   "coreuta": { own: "es", also: [] },
   "lo-justo": { own: "es", also: ["*Transferencias*"] },
-  "cena-resuelta": { own: "es", also: ["agua", "sal", "aceite", "polenta", "arroz", "papas", "manteca", "huevo", "huevos", "salchicha", "salchichas", "leche", "tomate", "tomates", "yogur", "yogures", "granola", "banana", "bananas", "taza", "tazas", "cucharada", "cucharadas"] },
+  "cena-resuelta": { own: "es", also: ["agua", "sal", "aceite", "arroz", "papas", "manteca", "huevo", "huevos", "leche", "tomate", "tomates", "yogur", "yogures", "granola", "banana", "bananas", "mediana", "medianas", "feta", "fetas", "taza", "tazas", "cucharada", "cucharadas"] },
 };
 const TAGS = { en: "en", es: "es-AR" };
 

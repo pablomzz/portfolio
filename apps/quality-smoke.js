@@ -7,7 +7,7 @@
 //   - the Tab key shows where it is (WCAG 2.2, 2.4.7), and nothing moves for ever for a person who asked for less motion.
 // Then it does a few things that only a browser can show, each from a real mistake: see STORIES below. The numbers of the projects come last.
 // The pages stand alone here, as in a clone of the repository: there is no claude.ai around them. CHROMIUM=<path> uses that browser.
-/* global state */
+/* global S, T, draw, state */
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
