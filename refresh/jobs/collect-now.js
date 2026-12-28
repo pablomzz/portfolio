@@ -34,9 +34,10 @@ function close(text, key) {
   return [head, ...body.match(new RegExp(`.{1,${LINE}}`, "g"))].map((l) => MARK + l);
 }
 
-// A log of GitHub has the time in front of each line, and the lines of every step.
+// A log of GitHub has the time in front of each line, and the lines of every step. A long log is joined from parts, and each
+// part starts with an invisible mark (U+FEFF), so that mark can stand in the middle.
 function open(log, privateKey) {
-  const lines = log.split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
+  const lines = log.replaceAll("\uFEFF", "").split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
   if (!lines.length) throw new Error("the log has no harvest");
   const [key, salt, tag, length] = lines[0].split(" "), body = lines.slice(1).join("");
   if (body.length !== Number(length)) throw new Error("the harvest in the log is not whole");
@@ -59,7 +60,7 @@ const mineOf = (runs, key) => runs.find((r) => r.event === "workflow_dispatch" &
 async function start(file, { api = gh, pause = wait, now = Date.now } = {}) {
   const { publicKey, privateKey } = crypto.generateKeyPairSync("x25519"), key = out(publicKey);
   api(`actions/workflows/${WORKFLOW}/dispatches`, "-X", "POST", "-f", "ref=main", "-f", `inputs[key]=${key}`);
-  let last = "";
+  let last = "", unread = 0;
   for (const end = now() + WAIT; now() < end;) {
     await pause(LOOK);
     let run, log;
@@ -69,7 +70,10 @@ async function start(file, { api = gh, pause = wait, now = Date.now } = {}) {
     } catch (err) { last = "; the last look at GitHub failed: " + String(err.stderr || err.message).trim().split("\n")[0]; continue; }
     if (run && run.status === "completed" && run.conclusion !== "success") throw new Error(`the collection ended with "${run.conclusion}"`);
     if (!log) continue;
-    const text = open(log, privateKey), h = JSON.parse(text);
+    let text;
+    // A log can still be on its way when its run has ended.
+    try { text = open(log, privateKey); } catch (err) { unread += 1; if (unread < 5) continue; throw err; }
+    const h = JSON.parse(text);
     fs.writeFileSync(file, text);
     console.log(`harvest: ${h.rows.length} postings of ${h.day}, saved as run-${run.id}`);
     return;
@@ -80,16 +84,16 @@ async function start(file, { api = gh, pause = wait, now = Date.now } = {}) {
 async function selfTest() {
   const mine = crypto.generateKeyPairSync("x25519"), other = crypto.generateKeyPairSync("x25519");
   const make = (more) => JSON.stringify({ v: 1, day: "2026-12-28", few: 0, live: {}, rows: Array.from({ length: 400 }, (_, i) => ({ t: "Coach Example ñ " + crypto.randomBytes(12).toString("hex"), i })), ...more });
-  const asLog = (lines) => ["2026-12-28T10:00:00.1Z lever: 2/2 boards", ...lines.map((l) => `2026-12-28T10:00:00.1Z ${l}\r`), "2026-12-28T10:00:01.1Z the end"].join("\n");
+  const asLog = (lines) => ["2026-12-28T10:00:00.1Z lever: 2/2 boards", ...lines.map((l, i) => `${i === 2 ? "\uFEFF" : ""}2026-12-28T10:00:00.1Z ${l}\r`), "2026-12-28T10:00:01.1Z the end"].join("\n");
   const says = (f, what) => { try { f(); return false; } catch (err) { return what.test(err.message); } };
   const text = make(), lines = close(text, out(mine.publicKey)), log = asLog(lines);
   const change = (l) => l.replace(/.$/, (x) => (x === "A" ? "B" : "A"));
   // A made-up GitHub: the second look fails, another run is newer, and then this run ends in the way that the case wants.
   const github = (conclusion) => {
-    let key = "", looks = 0, starts = 0, clock = 0;
+    let key = "", looks = 0, starts = 0, clock = 0, logs = 0;
     const api = (where, ...more) => {
       if (where.endsWith("/dispatches")) { starts += 1; key = more.at(-1).slice("inputs[key]=".length); return ""; }
-      if (where.endsWith("/logs")) return asLog(close(text, key));
+      if (where.endsWith("/logs")) { logs += 1; return asLog(logs < 3 ? [] : close(text, key)); }
       if (where.endsWith("/jobs")) return JSON.stringify({ jobs: [{ id: 5, name: "collect" }] });
       looks += 1;
       if (looks === 2) throw new Error("HTTP 502");
@@ -107,7 +111,7 @@ async function selfTest() {
   const ends = async (g) => { try { await start(file, g); return ""; } catch (err) { return err.message; } };
   const failed = await ends(github("failure")), late = await ends(never);
   const cases = [
-    ["one failed look at GitHub does not lose the harvest, and the run of another start is not taken", came && good.starts() === 1],
+    ["one failed look at GitHub, or a log that comes late, does not lose the harvest, and the run of another start is not taken", came && good.starts() === 1],
     ["a run that fails is an error, and so is one that does not end", /"failure"/.test(failed) && /65 minutes; .*502/.test(late) && never.starts() === 1 && !fs.existsSync(file)],
     ["the harvest comes back from a log as it was", open(log, mine.privateKey) === text],
     ["it takes more than one line, and no word of it can be read", lines.length > 2 && !/Coach|2026-12-28|day/.test(lines.join("").replaceAll(MARK, ""))],

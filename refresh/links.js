@@ -115,7 +115,8 @@ async function collect(out, few) {
 
 // A log of GitHub has the time in front of each line, and the lines of every step.
 function fromLog(log) {
-  const lines = log.split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
+  // A long log is joined from parts, and each part starts with an invisible mark (U+FEFF).
+  const lines = log.replaceAll("\uFEFF", "").split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
   if (!lines.length) throw new Error("the log has no result");
   const got = JSON.parse(lines.join("\n"));
   if (!/^\d{4}-\d\d-\d\d$/.test(got.day) || !Array.isArray(got.bad) || !Array.isArray(got.unread) || !got.projects) throw new Error("the result in the log is not whole");
@@ -199,6 +200,7 @@ async function selfTest() {
     ["a run of more than eight days, one with no commit, one that main does not follow, and a list too long to read do not count", throws(() => fresh(run({ head_sha: "a1", created_at: "2026-12-18T22:47:00Z" }), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run(), { status: "identical", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "diverged", files: [] }, NOW)) && throws(() => fresh(run({ head_sha: "a1" }), { status: "ahead", files: Array.from({ length: 300 }, (_, i) => ({ filename: `docs/${i}.md` })) }, NOW))],
     ["a start counts only the run by hand on main that began after it", startedSince([run({ id: 1, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:00:00Z" }), run({ id: 2, event: "schedule", head_branch: "main", created_at: "2026-12-28T12:41:00Z" }), run({ id: 3, event: "workflow_dispatch", head_branch: "x", created_at: "2026-12-28T12:41:00Z" }), run({ id: 4, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:42:00Z" }), run({ id: 5, event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:41:30Z" })], "2026-12-28T12:40:00Z").id === 5 && startedSince([run({ event: "workflow_dispatch", head_branch: "main", created_at: "2026-12-28T12:00:00Z" })], "2026-12-28T12:40:00Z") === undefined],
     ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
+    ["an invisible mark inside a long log does no harm", JSON.stringify(fromLog(log.replace(/\n(.*"ok")/, "\n\uFEFF$1"))) === JSON.stringify(result) && /\n\uFEFF/.test(log.replace(/\n(.*"ok")/, "\n\uFEFF$1"))],
     ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
     ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
   ];
