@@ -1,0 +1,31 @@
+name: Reviews awake
+
+# The free plan of Supabase pauses a project after a week with little use. This asks for the numbers of the reviews, as a visitor does, a few times a day.
+# The same call deletes the marks of the day before, and it says how many comments wait for the owner.
+# It needs no secret: the address and the public key are in apps/site/site.json. A red run says that the database does not answer.
+# GitHub stops a schedule after 60 days with no commit in a public repository.
+
+on:
+  schedule:
+    - cron: "23 5,13,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Ask for the numbers
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=$(jq -r .reviews.url apps/site/site.json); key=$(jq -r .reviews.key apps/site/site.json)
+          if [ -z "$url" ]; then echo "No database in site.json"; exit 0; fi
+          curl --fail --silent --show-error --retry 3 -H "apikey: $key" -H "content-type: application/json" -d '{"p_project":"mas-cerca"}' "$url/rest/v1/rpc/read_reviews" -o numbers.json
+          jq 'map_values({n, average, waiting})' numbers.json
+          waiting=$(jq '[.[].waiting] | add // 0' numbers.json)
+          if [ "$waiting" -gt 0 ]; then echo "::notice title=Comments wait for the owner::$waiting comment(s) wait in the table reviews"; fi

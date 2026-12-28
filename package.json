@@ -72,6 +72,8 @@
     "test:move": "node apps/one-page/move-smoke.js",
     "test:kit": "node apps/kit/smoke.js",
     "test:crowd": "node apps/one-page/crowd.js",
+    "check:reviews": "node apps/reviews/test.js",
+    "test:site": "node apps/site/smoke.js",
     "check:push": "node tools/check-push.js --self-test && node tools/check-push.js",
     "test:quality": "node apps/quality-smoke.js",
     "later": "node tools/check-all.js --days 400"
