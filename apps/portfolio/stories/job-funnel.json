@@ -14,8 +14,8 @@
   }
  },
  "why": {
-  "en": "This board began as a personal tool for a senior job search, across very different job families. Then I opened it to others who work from Argentina.",
-  "es": "Este tablero empezó como una herramienta personal, para una búsqueda con experiencia y en familias de puestos muy distintas. Después lo abrí a quienes trabajan desde Argentina."
+  "en": "This board began as a personal tool to sort job postings from very different fields. Then I opened it to others who work from Argentina.",
+  "es": "Este tablero empezó como una herramienta personal para ordenar avisos de trabajo de rubros muy distintos. Después lo abrí a quienes trabajan desde Argentina."
  },
  "choice": {
   "en": "A CV and a list of applications are private. So the public code holds none, each browser works out its own scores, and a check stops job data, email addresses and phone numbers.",
