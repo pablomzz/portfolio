@@ -9,6 +9,7 @@ const FACES = {
   "job-funnel": ["Geist", "IBM Plex Sans"],
   "roleplay-academy": ["Crimson Pro"],
   "mas-cerca": ["Manrope"],
+  "movie-picks": [],
   coreuta: ["EB Garamond", "Outfit"],
   "lo-justo": ["IBM Plex Sans", "Bricolage Grotesque"],
   "noche-de-los-museos": ["Alegreya Sans"],

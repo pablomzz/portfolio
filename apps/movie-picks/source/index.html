@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie picks</title>
+<meta name="description" content="A board where a small group of friends recommends films. This copy has made-up friends.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F8F9,#161A1D);--card:light-dark(#FFFFFF,#22272B);--ink:light-dark(#172B4D,#DEE4EA);--sub:light-dark(#44546F,#A9B6C4);
+--line:light-dark(#DCDFE4,#38414A);--edge:light-dark(#758195,#8696A7);--brand:light-dark(#0C5BC9,#79B1FF);--brand-ink:light-dark(#FFFFFF,#1D2125);--soft:light-dark(#E9F2FF,#1C2B41);
+--hover:light-dark(#EBEDF0,#2C333A);--star:light-dark(#946F00,#E2B203);--danger:light-dark(#AE2E24,#F87168);--ok:light-dark(#216E4E,#4BCE97);--seen:light-dark(#DCFFF1,#164B35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{padding:28px 0 24px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.lede{margin:8px 0 0;color:var(--sub);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:15px;background:var(--card);color:var(--ink)}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--danger);border-color:currentColor}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px;align-items:center}
+.seg{display:flex;background:var(--hover);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{border:0;background:transparent;min-height:44px;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.search{flex:1 1 180px}
+input,select,textarea{font-size:16px;font-weight:400;background:var(--card);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
+.bar select{width:auto;flex:0 1 auto}
+.note{padding:10px 14px;border-radius:8px;background:var(--soft);margin:0 0 16px;font-size:15px}
+.note.bad{border-left:4px solid var(--danger)}
+main{padding:20px 0 40px}
+.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.poster{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;text-align:left;aspect-ratio:4/5;position:relative;color:#fff;padding:14px;overflow:hidden}
+.poster:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.poster>*{position:relative;max-width:100%}
+.poster::before{content:attr(data-letter);content:attr(data-letter)/"";position:absolute;right:-6%;bottom:-8%;font-size:180px;line-height:1;font-weight:800;color:#0000002e}
+.poster .t{font-weight:800;font-size:22px;line-height:1.15;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.poster .y{margin-top:6px;font-weight:600;font-size:14px}
+.poster .g{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:700;background:#000000a6;padding:2px 8px;border-radius:4px}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.av{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.stars{color:var(--star);letter-spacing:1px;font-size:15px}
+.blurb{font-size:14px;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chip{flex:1 0 auto;white-space:nowrap;min-height:44px;padding:0 6px;border:1px solid var(--edge);border-radius:8px;background:transparent;font-size:14px;font-weight:600;color:var(--sub)}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.chip.seen[aria-pressed=true]{background:var(--seen);border-color:var(--ok);color:light-dark(#216E4E,#7EE2B8)}
+.empty{text-align:center;padding:48px 16px;color:var(--sub);margin:0}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.foot-note{color:var(--sub);font-size:14px;margin:28px 0 0}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;overflow:auto}
+dialog::backdrop{background:#091E42a6}
+.dtop{padding:14px 12px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+.x{flex:none;border:0;background:none;width:44px;height:44px;border-radius:8px;font-size:24px;color:var(--sub)}
+.x:hover{background:var(--hover)}
+form,.pad{padding:12px 20px 20px;display:grid;gap:14px}
+.f{font-size:14px;font-weight:600;color:var(--sub);display:grid;gap:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-size:14px;font-weight:600;color:var(--sub)}
+.rate{display:flex;align-items:center;flex-wrap:wrap}
+.rate label{position:relative;cursor:pointer;font-size:30px;line-height:1;color:var(--edge);width:44px;height:44px;display:grid;place-items:center;border-radius:8px}
+.rate label.on{color:var(--star)}
+.rate input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.rate label:has(:focus-visible){outline:3px solid var(--brand)}
+.rate label.none{width:auto;padding:0 10px;font-size:14px;font-weight:600;color:var(--sub)}
+.rate label.none.on{color:var(--ink);text-decoration:underline}
+.end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.warn{color:var(--danger);font-size:15px;margin:0}
+.hint{font-size:14px;font-weight:400}
+.meta{display:grid;gap:6px}
+.meta p,.people p{margin:0}
+.full{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.people{font-size:15px;color:var(--sub)}
+.people b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#172B4D;color:#fff;padding:6px 8px 6px 16px;min-height:48px;border-radius:8px;z-index:30;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 32px)}
+.toast button{border:0;background:none;min-height:44px;padding:0 12px;border-radius:8px;color:#A8CDFF;font-weight:700}
+.toast button:focus-visible{outline-color:#fff}
+@media(max-width:600px){.top{padding:20px 0 18px}.bar{position:static}.bar .seg,.bar .search{flex:1 1 100%}.seg button{flex:1;padding:0 6px}.bar select{flex:1 1 130px}.poster{aspect-ratio:auto;min-height:150px}}
+@media print{.bar,.toast,.acts,#add{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Movie picks</h1>
+      <p class="lede" id="stats">What our group thinks you should watch next.</p>
+    </div>
+    <button type="button" class="btn primary" id="add">Recommend a movie</button>
+  </div>
+</header>
+<main>
+  <div class="bar">
+    <div class="wrap">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-tab="all" aria-pressed="true">All picks</button>
+        <button type="button" data-tab="unseen" aria-pressed="false">Not seen</button>
+        <button type="button" data-tab="want" aria-pressed="false">My watchlist</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search titles, notes, genres" aria-label="Search titles, notes and genres">
+      <select id="who" aria-label="Recommended by"></select>
+      <select id="sort" aria-label="Sort by">
+        <option value="new">Newest</option>
+        <option value="rating">Top rated</option>
+        <option value="want">Most wanted</option>
+        <option value="title">Title A to Z</option>
+        <option value="year">Release year</option>
+      </select>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:16px">
+    <p class="note">This is an example. The friends, their notes and their marks are made up, and the films are real.</p>
+    <p class="note bad" id="unsaved" role="status" hidden>This browser does not save anything here. What you add goes away when you close the page.</p>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden></p>
+    <p class="foot-note">What you add or mark is saved only in this browser. This project is decommissioned: it still works, and it gets no new features.</p>
+  </div>
+</main>
+
+<dialog id="formSheet" aria-labelledby="formTitle">
+  <div class="dtop"><h2 id="formTitle">Recommend a movie</h2><button type="button" class="x" data-close="formSheet" aria-label="Close">×</button></div>
+  <form id="form" novalidate>
+    <label class="f">Movie title<input id="f-title" required maxlength="140" autocomplete="off"></label>
+    <div class="row">
+      <label class="f">Year<input id="f-year" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      <label class="f">Genre<select id="f-genre"></select></label>
+    </div>
+    <fieldset><legend>Your rating</legend><div class="rate" id="rate"></div></fieldset>
+    <label class="f">Why should we watch it?<textarea id="f-note" rows="3" maxlength="600" placeholder="A line or two, no spoilers"></textarea></label>
+    <label class="f">Recommended by<span class="hint">Leave it empty for your own pick, or type the name of a friend.</span><input id="f-from" maxlength="40" autocomplete="off"></label>
+    <p class="warn" id="formWarn" role="alert" hidden></p>
+    <div class="end"><button type="button" class="btn" data-close="formSheet">Cancel</button><button class="btn primary" id="save">Post pick</button></div>
+  </form>
+</dialog>
+
+<dialog id="detSheet" aria-labelledby="detTitle">
+  <div class="dtop"><h2 id="detTitle">Movie</h2><button type="button" class="x" data-close="detSheet" aria-label="Close">×</button></div>
+  <div class="pad" id="det"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#0C5BC9','#216E4E','#AE2E24','#6E5DC6','#974F0C','#206A83','#943D73','#5E4DB2','#7F5F01'];
+// The first word of each row is saved, and the second one is for a person. So a pick fits both languages.
+const GENRES=[['action','Action'],['adventure','Adventure'],['animation','Animation'],['comedy','Comedy'],['crime','Crime'],['documentary','Documentary'],['drama','Drama'],['family','Family'],['fantasy','Fantasy'],['horror','Horror'],['musical','Musical'],['mystery','Mystery'],['romance','Romance'],['scifi','Science fiction'],['thriller','Thriller'],['war','War'],['western','Western'],['other','Other']];
+const genreOf=g=>(GENRES.find(x=>x[0]===g)||[])[1]||'';
+
+// The example. The friends, their notes and their marks are invented. It is never saved, so it follows the language of the page.
+const FRIENDS={ana:'Ana',beto:'Beto',caro:'Caro',dani:'Dani'};
+const EXAMPLE=[
+  {id:'ex1',title:'Nine Queens',year:2000,genre:'crime',rating:5,by:'ana',note:'Two con artists and one very long day in Buenos Aires. Trust nobody.',want:['caro'],seen:['beto','dani']},
+  {id:'ex2',title:'Spirited Away',year:2001,genre:'animation',rating:5,by:'caro',note:'A bath house for spirits. Every corner of the screen has something to look at.',want:['beto','dani'],seen:['ana']},
+  {id:'ex3',title:'Some Like It Hot',year:1959,genre:'comedy',rating:4,by:'beto',note:'It is older than all of us, and it still made me laugh out loud.',want:['ana','caro','dani'],seen:[]},
+  {id:'ex4',title:'Alien',year:1979,genre:'scifi',rating:4,by:'dani',note:'Turn off the lights, and do not watch it during dinner.',want:[],seen:['ana','beto']},
+  {id:'ex5',title:'Wild Tales',year:2014,genre:'comedy',rating:4,by:'beto',note:'Six short stories about people who lose their patience.',want:['dani'],seen:['ana','caro']},
+  {id:'ex6',title:'Paddington 2',year:2017,genre:'family',rating:5,by:'ana',note:'A kind bear, a stolen book and a very good villain. For a bad day.',want:['beto'],seen:['caro']},
+  {id:'ex7',title:'Parasite',year:2019,genre:'thriller',rating:5,by:'caro',note:'Read nothing about it before you watch it.',want:['ana','beto'],seen:['dani']},
+  {id:'ex8',title:'Singin\u2019 in the Rain',year:1952,genre:'musical',rating:0,by:'dani',note:'I have never seen it. Who watches it with me?',want:['ana'],seen:[]}
+].map((r,i)=>({...r,createdAt:i+1}));
+
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const colorOf=s=>{let h=0;for(const c of norm(s))h=(h*31+c.charCodeAt(0))|0;return COLORS[Math.abs(h)%COLORS.length]};
+const initial=s=>(String(s).trim().match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase();
+
+/* ---- what the person adds: their picks and their marks ---- */
+const KEY='moviepicks.board',VIEW='moviepicks.view';
+const TABS=['all','unseen','want'],SORTS=['new','rating','want','title','year'];
+const whole=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+// Only what fits comes in: the saved text can be damaged, or from another page.
+function tidy(x){
+  const o=x&&typeof x==='object'&&!Array.isArray(x)?x:{},text=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',ids=new Set();
+  const recs=(Array.isArray(o.recs)?o.recs:[]).filter(r=>r&&typeof r==='object'&&/^my[\w-]{1,40}$/.test(r.id)&&text(r.title,140)&&!ids.has(r.id)&&ids.add(r.id)).map(r=>({id:r.id,title:text(r.title,140),year:whole(r.year,1880,2200)?r.year:null,genre:genreOf(r.genre)?r.genre:'',rating:whole(r.rating,1,5)?r.rating:0,note:text(r.note,600),from:text(r.from,40),createdAt:Number.isFinite(r.createdAt)?r.createdAt:0}));
+  const known=new Set([...EXAMPLE,...recs].map(r=>r.id)),marks={};
+  if(o.marks&&typeof o.marks==='object')for(const [id,m] of Object.entries(o.marks))if(known.has(id)&&(m==='want'||m==='seen'))marks[id]=m;
+  return {recs,marks};
+}
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+let saves=true;
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));saves=true}catch(e){saves=false}$('#unsaved').hidden=saves}
+let mine=tidy(read(KEY));
+const view={tab:'all',who:'',sort:'new',q:''};
+{const v=read(VIEW);if(v&&typeof v==='object'){if(TABS.includes(v.tab))view.tab=v.tab;if(SORTS.includes(v.sort))view.sort=v.sort}}
+const saveView=()=>write(VIEW,{tab:view.tab,sort:view.sort});
+// Another tab can have a newer board. So each change starts from what is saved.
+function change(fn){if(saves){const now=read(KEY);if(now)mine=tidy(now)}fn(mine);write(KEY,mine);render()}
+
+/* ---- the board: the example and the person's own picks ---- */
+const all=()=>[...EXAMPLE,...mine.recs];
+const find=id=>all().find(r=>r.id===id);
+const isMine=r=>mine.recs.includes(r);
+const nameOf=r=>r.by?FRIENDS[r.by]:r.from||'You';
+const whoKey=r=>r.by||r.from?'n:'+norm(nameOf(r)):'me';
+const markOf=id=>mine.marks[id]||'';
+const people=(r,st)=>[...(r[st]||[]).map(f=>FRIENDS[f]),...(markOf(r.id)===st?['You']:[])];
+const count=(r,st)=>people(r,st).length;
+const newest=(a,b)=>b.createdAt-a.createdAt;
+function list(){
+  const q=norm(view.q);
+  return all().filter(r=>{
+    const m=markOf(r.id);
+    if(view.who&&whoKey(r)!==view.who)return false;
+    if(view.tab==='want'&&m!=='want'||view.tab==='unseen'&&m==='seen')return false;
+    return !q||norm([r.title,r.note,genreOf(r.genre),r.year,nameOf(r)].join(' ')).includes(q);
+  }).sort({new:newest,rating:(a,b)=>b.rating-a.rating||newest(a,b),want:(a,b)=>count(b,'want')-count(a,'want')||newest(a,b),
+    title:(a,b)=>norm(a.title).localeCompare(norm(b.title)),year:(a,b)=>(b.year||0)-(a.year||0)||newest(a,b)}[view.sort]);
+}
+
+const stars=n=>n?`<span class="stars" role="img" aria-label="${n} of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`:'';
+const av=n=>`<span class="av" style="background:${colorOf(n)}" aria-hidden="true">${esc(initial(n))}</span>`;
+const chip=(r,st,label)=>{const on=markOf(r.id)===st;return `<button type="button" class="chip ${st}" data-mark="${st}" data-id="${esc(r.id)}" aria-pressed="${on}">${on?'✓ ':''}${label}</button>`};
+function card(r){
+  const n=nameOf(r),w=count(r,'want'),s=count(r,'seen');
+  return `<li class="card"><button type="button" class="poster" data-letter="${esc(initial(r.title))}" data-open="${esc(r.id)}" aria-haspopup="dialog" style="background:${colorOf(r.title)}"><span class="t">${esc(r.title)}</span>${r.year?`<span class="y">${r.year}</span>`:''}${r.genre?`<span class="g">${esc(genreOf(r.genre))}</span>`:''}</button><div class="body"><div class="who">${av(n)}<span>${esc(n)}</span></div>${stars(r.rating)}${r.note?`<p class="blurb">${esc(r.note)}</p>`:''}<div class="acts" role="group" aria-label="${esc(r.title)}">${chip(r,'want',w?`Want · ${w}`:'Want')}${chip(r,'seen',s?`Seen · ${s}`:'Seen')}</div></div></li>`;
+}
+
+let openId=null,editId=null,dupOk=false;
+function render(){
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===view.tab)));
+  $('#sort').value=view.sort;
+  const from=new Map();
+  for(const r of all()){const k=whoKey(r);from.set(k,{n:nameOf(r),c:(from.get(k)?.c||0)+1})}
+  if(view.who&&!from.has(view.who))view.who='';
+  $('#who').innerHTML='<option value="">Everyone</option>'+[...from].sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([k,v])=>`<option value="${esc(k)}">${esc(v.n)} (${v.c})</option>`).join('');
+  $('#who').value=view.who;
+  $('#stats').textContent=`${all().length} picks from ${from.size} people. What our group thinks you should watch next.`;
+  // A new list takes the button that has the focus away, so the same button gets it back.
+  const at=document.activeElement?.dataset,same=at&&(at.mark?`[data-mark="${at.mark}"][data-id="${at.id}"]`:at.open?`[data-open="${at.open}"]`:''),box=same&&document.activeElement.closest('#det')?'#det ':'#grid ';
+  const l=list();
+  $('#grid').innerHTML=l.map(card).join('');
+  $('#empty').hidden=l.length>0;
+  if(!l.length)$('#empty').innerHTML=view.tab==='want'&&!view.q&&!view.who?'<b>Your watchlist is empty</b>Press Want on a movie to add it.':'<b>Nothing matches</b>Try another search, or show the picks of everyone.';
+  if(openId)renderDet();
+  if(same)$(box+same)?.focus({preventScroll:true});
+}
+
+function renderDet(){
+  const r=find(openId);
+  if(!r){$('#detSheet').close();return}
+  const n=nameOf(r),w=people(r,'want'),s=people(r,'seen');
+  $('#detTitle').textContent=r.title;
+  $('#det').innerHTML=`<div class="meta"><p>${[r.year,esc(genreOf(r.genre))].filter(Boolean).join(' · ')}</p><div class="who">${av(n)}<span>Recommended by ${esc(n)}</span></div>${stars(r.rating)}</div>
+${r.note?`<p class="full">${esc(r.note)}</p>`:''}
+<div class="people">${w.length?`<p><b>Want to watch:</b> ${esc(w.join(', '))}</p>`:''}${s.length?`<p><b>Seen it:</b> ${esc(s.join(', '))}</p>`:''}${w.length||s.length?'':'<p>Nobody has marked this one.</p>'}</div>
+<div class="acts">${chip(r,'want','Want to watch')}${chip(r,'seen','Seen it')}</div>
+${isMine(r)?`<div class="end"><button type="button" class="btn danger" data-del="${esc(r.id)}">Delete</button><button type="button" class="btn" data-edit="${esc(r.id)}">Edit</button></div>`:''}`;
+}
+
+/* ---- the message at the foot ---- */
+let undo=null,timer=0;
+function toast(msg,back){
+  $('#toastMsg').textContent=msg;undo=back||null;$('#toastUndo').hidden=!undo;$('#toast').hidden=false;
+  clearTimeout(timer);timer=setTimeout(hideToast,back?12000:4000);
+}
+function hideToast(){if($('#toast').contains(document.activeElement)){timer=setTimeout(hideToast,4000);return}$('#toast').hidden=true;undo=null}
+$('#toastUndo').onclick=()=>{const back=undo;undo=null;$('#toast').hidden=true;if(back)back();$('#add').focus()};
+
+/* ---- the form ---- */
+$('#f-genre').innerHTML='<option value="">Choose one</option>'+GENRES.map(([id,label])=>`<option value="${id}">${label}</option>`).join('');
+$('#rate').innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="r" value="${n}" aria-label="${n} of 5 stars"><span aria-hidden="true">★</span></label>`).join('')+'<label class="none"><input type="radio" name="r" value="0">No rating</label>';
+let rating=0;
+function setRating(n){rating=n;$$('#rate input').forEach(i=>{const v=Number(i.value);i.checked=v===n;i.closest('label').classList.toggle('on',v?v<=n:!n)})}
+$('#rate').addEventListener('change',e=>setRating(Number(e.target.value)));
+const warn=t=>{$('#formWarn').textContent=t;$('#formWarn').hidden=!t};
+function fill(r){
+  $('#f-title').value=r.title||'';$('#f-year').value=r.year||'';$('#f-genre').value=r.genre||'';$('#f-note').value=r.note||'';$('#f-from').value=r.from||'';
+  setRating(r.rating||0);warn('');dupOk=false;
+}
+// A form that a person closed keeps its words until the next time, but an edit does not leave its words behind.
+function openForm(id){
+  const r=id&&mine.recs.find(x=>x.id===id);
+  if(r)fill(r);else if(editId)fill({});
+  editId=r?id:null;warn('');dupOk=false;
+  $('#formTitle').textContent=r?'Edit pick':'Recommend a movie';$('#save').textContent=r?'Save changes':'Post pick';
+  if(r)$('#detSheet').close();
+  $('#formSheet').showModal();$('#f-title').focus();
+}
+// What is wrong with a pick, in words for the person, or ''.
+function problem({title,year},yearNow=new Date().getFullYear()){
+  if(!title)return 'Add the title of the movie.';
+  if(year&&(!/^\d{4}$/.test(year)||Number(year)<1880||Number(year)>yearNow+3))return 'Write the year with four digits, such as 1994.';
+  return '';
+}
+const twin=(title,year)=>all().find(r=>norm(r.title)===norm(title)&&(!year||!r.year||r.year===Number(year)));
+$('#add').onclick=()=>openForm();
+['#f-title','#f-year'].forEach(s=>$(s).addEventListener('input',()=>{dupOk=false;warn('')}));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const val=s=>$(s).value.trim().replace(/[ \t]+/g,' '),title=val('#f-title'),year=val('#f-year'),bad=problem({title,year});
+  if(bad){warn(bad);$(title?'#f-year':'#f-title').focus();return}
+  const d=!editId&&!dupOk&&twin(title,year);
+  if(d){dupOk=true;warn(`${d.title} is on the board already. Press Post pick again to add it anyway.`);return}
+  const data={title,year:year?Number(year):null,genre:$('#f-genre').value,rating,note:val('#f-note'),from:val('#f-from')},id=editId;
+  change(m=>{
+    const old=id&&m.recs.find(r=>r.id===id);
+    if(old)Object.assign(old,data);
+    else m.recs.push({id:'my'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),...data,createdAt:Date.now()});
+  });
+  fill({});editId=null;$('#formSheet').close();
+  toast(id?'Pick updated.':`${title} is on the board.`);
+});
+
+/* ---- marks and deletions ---- */
+const setMark=(id,st)=>change(m=>{if(m.marks[id]===st)delete m.marks[id];else m.marks[id]=st});
+function del(id){
+  const r=mine.recs.find(x=>x.id===id),mark=markOf(id);
+  if(!r)return;
+  $('#detSheet').close();
+  change(m=>{m.recs=m.recs.filter(x=>x.id!==id);delete m.marks[id]});
+  toast(`${r.title} was deleted.`,()=>{change(m=>{if(!m.recs.some(x=>x.id===id))m.recs.push(r);if(mark)m.marks[id]=mark});toast(`${r.title} is back.`)});
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-mark],[data-edit],[data-del],[data-tab],[data-close]');
+  if(!t){if(e.target.tagName==='DIALOG')e.target.close();return}
+  const d=t.dataset;
+  if(d.open){openId=d.open;renderDet();$('#detSheet').showModal()}
+  else if(d.mark)setMark(d.id,d.mark);
+  else if(d.edit)openForm(d.edit);
+  else if(d.del)del(d.del);
+  else if(d.close)$('#'+d.close).close();
+  else if(d.tab){view.tab=d.tab;saveView();render()}
+});
+$('#detSheet').addEventListener('close',()=>{const id=openId;openId=null;if(!$('#formSheet').open)$(`[data-open="${id}"]`)?.focus({preventScroll:true})});
+$('#q').addEventListener('input',e=>{view.q=e.target.value;render()});
+$('#who').addEventListener('change',e=>{view.who=e.target.value;render()});
+$('#sort').addEventListener('change',e=>{view.sort=e.target.value;saveView();render()});
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){mine=tidy(read(KEY));render()}});
+
+setRating(0);
+try{localStorage.setItem('moviepicks.test','1');localStorage.removeItem('moviepicks.test')}catch(e){saves=false;$('#unsaved').hidden=false}
+render();
+}
+</script>
+</body>
+</html>

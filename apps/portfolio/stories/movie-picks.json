@@ -1,0 +1,24 @@
+{
+ "need": {
+  "job": { "en": "When my friends and I want to see a film, I want one list of what each of us recommends, so we can choose quickly.", "es": "Cuando queremos ver una película con mi grupo, quiero una sola lista con lo que recomienda cada quien, para elegir rápido." },
+  "instead": { "en": "A group chat where the names of the films get lost, or a public site such as Letterboxd or IMDb.", "es": "Un chat grupal donde los nombres de las películas se pierden, o un sitio público como Letterboxd o IMDb." },
+  "doubt": { "en": "Nobody wants a private opinion on a public page. So this copy has invented friends, and it saves what you add only in your browser.", "es": "Nadie quiere una opinión privada en una página pública. Por eso esta copia tiene un grupo inventado, y guarda lo que agregás solo en tu navegador." }
+ },
+ "why": { "en": "It began as a private page for a small group of friends. It shows the everyday side of building with AI: a tool for a few people, for one need.", "es": "Empezó como una página privada para un grupo chico de amistades. Muestra el lado cotidiano de construir con IA: una herramienta para pocas personas y una sola necesidad." },
+ "choice": { "en": "The private page keeps its picks in a shared database. The public copy has no database at all, so there is nothing of the group that it could show.", "es": "La página privada guarda las recomendaciones en una base de datos compartida. La copia pública no tiene ninguna base, así que no hay nada del grupo que pueda mostrar." },
+ "shows": { "en": "I can show how a tool works without the data of the people who used it. I also say openly when a project has stopped.", "es": "Puedo mostrar cómo funciona una herramienta sin los datos de quienes la usaron. Y digo abiertamente cuándo un proyecto dejó de avanzar." },
+ "with": [
+  { "en": "Plain JavaScript, HTML and CSS in one file", "es": "JavaScript, HTML y CSS simples, en un solo archivo" },
+  { "en": "The storage of the browser, for your picks and your watchlist", "es": "El almacenamiento del navegador, para tus recomendadas y tu lista" },
+  { "en": "Cards drawn with colour and letters, so no poster of a film is copied", "es": "Tarjetas hechas con color y letras, así no se copia ningún afiche" }
+ ],
+ "stages": [
+  { "en": "I asked for it in the portfolio, marked as decommissioned. The plan put one risk first: the names and opinions of real people.", "es": "Pedí sumarla al portfolio, marcada como discontinuada. El plan puso un riesgo primero: los nombres y las opiniones de personas reales.", "see": "docs/plan/261228-movie-picks.md" },
+  { "en": "The rules say what must hold: only invented friends, and no address of the private page. Each rule names its check.", "es": "Las reglas dicen qué se tiene que cumplir: solo un grupo inventado, y ninguna dirección de la página privada. Cada regla nombra su prueba.", "see": "apps/movie-picks/CLAUDE.md" },
+  { "en": "The look and the actions stayed, and the shared database went out. The new copy also works with a keyboard and in a small window.", "es": "Quedaron el aspecto y las acciones, y salió la base de datos compartida. La copia nueva también funciona con teclado y en una ventana chica.", "see": "apps/movie-picks/source/index.html" },
+  { "en": "The {cases} cases cover the search, the order, the marks and damaged data. They catch {caught} of 60 planted mistakes.", "es": "Los {cases} casos cubren la búsqueda, el orden, las marcas y los datos dañados. Detectan {caught} de 60 errores puestos a propósito.", "see": "apps/movie-picks/cases.json" },
+  { "en": "It goes out with the rest of the portfolio, after I approve it. It asks for no account.", "es": "Sale con el resto del portfolio, después de mi aprobación. No pide ninguna cuenta.", "see": "apps/movie-picks/README.md" },
+  { "en": "A decommissioned project still has to open. So its cases run with those of every other project.", "es": "Un proyecto discontinuado igual se tiene que poder abrir. Por eso sus casos corren junto con los de todos los demás.", "see": "ops/projects.json" }
+ ],
+ "open": { "en": "This project is decommissioned, so it gets no new work. It still opens, and you can try every part of it.", "es": "Este proyecto está discontinuado, así que no recibe trabajo nuevo. Todavía se puede abrir, y podés probar todas sus partes." }
+}
