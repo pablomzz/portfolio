@@ -84,8 +84,9 @@ function view(p, next, door) {
    ${both("p", line(p, s), ' class="say"')}
    <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a></p>
   </header>
-  <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>${both("p", s.shows)}
-   ${both("p", WHO, ' class="hands"')}</section>
+  <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>
+   ${both("p", WHO, ' class="hands"')}
+   ${both("p", s.shows)}</section>
   <section class="need"><h2 data-es="Para qué necesidad es">The need it is for</h2>
    <p class="hands" data-es="Es la necesidad para la que diseño, contada desde el lado de quien la tiene.">This is the need that I design for, told from the side of the person who has it.</p>
    ${both("p", s.need.job, ' class="job"')}
