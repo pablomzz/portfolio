@@ -18,6 +18,11 @@ const STAGES = [
   { en: ["Deploy", "A second session of Claude looks for mistakes, and a person approves."], es: ["Publicar", "Otra sesión de Claude busca errores, y una persona aprueba."] },
   { en: ["Maintain", "A problem becomes new work, and leaves a test."], es: ["Mantener", "Un problema se vuelve trabajo nuevo, y deja una prueba."] },
 ];
+// Who does what: once in each story, in its first section, so a reader does not have to look for it.
+const WHO = {
+  en: "I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests.",
+  es: "Yo decido qué se construye, pongo las reglas y apruebo cada publicación. Claude escribe la mayor parte del código y las pruebas.",
+};
 const PLAYBOOK = "https://claude.com/blog/the-ai-native-sdlc-playbook";
 
 const read = (id) => {
@@ -79,7 +84,9 @@ function view(p, next, door) {
    ${both("p", line(p, s), ' class="say"')}
    <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a></p>
   </header>
-  <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>${both("p", s.shows)}</section>
+  <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>
+   ${both("p", WHO, ' class="hands"')}
+   ${both("p", s.shows)}</section>
   <section class="need"><h2 data-es="Para qué necesidad es">The need it is for</h2>
    <p class="hands" data-es="Es la necesidad para la que diseño, contada desde el lado de quien la tiene.">This is the need that I design for, told from the side of the person who has it.</p>
    ${both("p", s.need.job, ' class="job"')}
@@ -91,7 +98,7 @@ function view(p, next, door) {
    <section><h2 data-es="Con qué está hecho">What it is made of</h2><ul>${s.with.map((t) => both("li", t)).join("")}</ul></section>
   </div>
   <section class="stages"><h2 data-es="El SDLC nativo de IA, etapa por etapa">The AI-native SDLC, stage by stage</h2>
-   <p class="hands" data-es="Las seis etapas de construir software con agentes de IA. Yo decido qué se construye, pongo las reglas y apruebo cada publicación. Claude escribe la mayor parte del código y las pruebas.">The six stages of building software with AI agents. I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests.</p>
+   <p class="hands" data-es="Las seis etapas de construir software con agentes de IA.">The six stages of building software with AI agents.</p>
    <ol>
 ${s.stages.map(stage).join("\n")}
    </ol></section>

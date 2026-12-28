@@ -594,11 +594,13 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
         one: here.length, list: document.querySelector("main").checkVisibility(), top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"),
         text: a.innerText, stages: a.querySelectorAll(".stages li").length, proofs: [...a.querySelectorAll(".stages a")].every((x) => x.href.startsWith("https://github.com/pablomzz/portfolio/") && x.target === "_blank"),
         sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.stages a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length,
+        who: [...a.querySelectorAll("p")].filter((x) => /Claude writes most|Claude escribe la mayor/.test(x.textContent)).map((x) => x.getBoundingClientRect().bottom <= innerHeight),
         hidden: [...a.querySelectorAll("p,li,h1,h2,h3")].filter((x) => x.innerText.trim() && x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target),
       };
     });
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
     check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Yo decido qué" : "I decide what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    check(at + p.name + " says who does what once, on the first screen", seen.who.join() === "true", seen.who);
     check(at + p.name + " says what it shows about the work of Pablo, and has no date", seen.text.includes(es ? "Qué muestra de mi trabajo" : "What it shows about my work") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
     check(at + p.name + " says the need it is for, and whose words they are", [es ? "Para qué necesidad es" : "The need it is for", es ? "la necesidad para la que diseño" : "the need that I design for", ...(p.need ? Object.values(p.need).map((t) => t[es ? "es" : "en"]) : ["no need in the story"])].every((t) => seen.text.includes(t)), seen.text);
     check(at + p.name + ": axe finds nothing", !seen.axe.length, seen.axe);
@@ -639,12 +641,12 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const seen = await page.evaluate(() => {
     const slide = document.querySelector("#about"), inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; };
     return {
-      inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.intro p:first-child")].filter((e) => !inView(e)).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
+      inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.facts li")].filter((e) => !inView(e)).map((e) => e.textContent), ai: [...document.querySelectorAll(".here,#about .what")].filter(inView).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
       low: [...slide.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, first: [...slide.querySelectorAll(".first a")].map((a) => a.hash), write: slide.querySelector(".how").href, text: slide.innerText,
       groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
     };
   });
-  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
+  check(at + "the first screen says who, what and where, and how to write", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
   const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide:not(.me)")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
   check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
   check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
@@ -660,7 +662,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const a = document.querySelector('#stories [data-of="about"]'), bad = await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
     return { text: a.innerText, top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"), sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.proof a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length, thin: [...a.querySelectorAll("p,h1,h2,h3,dd")].filter((x) => x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target) };
   });
-  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title === (es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
+  check(at + "the page about Pablo", read.top === 0 && read.focus && read.title === (es ? "Sobre Pablo Mazzeo" : "About Pablo Mazzeo") && read.sideways <= 0 && !read.low && !read.thin && [t(about.label), ...about.intro.map(t), t(about.limits), ...[...about.work, ...about.steps, ...about.path].map((p) => t(p)[1]), ...about.checked.map(t)].every((x) => read.text.includes(x)) && !/undefined|[{}]/.test(read.text), read);
   check(at + "axe finds nothing", !read.axe.length, read.axe);
   if (shots) await page.screenshot({ path: path.join(shots, `about-${width}-${colorScheme}.png`), fullPage: true });
   await page.click(`#stories [data-of="about"] .proof a`);
