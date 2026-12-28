@@ -464,7 +464,7 @@ const STORIES = [
     await context.close();
   }],
   ["mas-cerca", "a reload keeps the time that is left, and the phone stays awake only while the clock runs", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/mas-cerca/index.html", {}, locks);
+    const { context, page } = await open(browser, origin, "projects/mas-cerca/preguntas.html", {}, locks);
     for (let i = 0; i < 60 && !(await page.locator("#tt").count()); i++) { await page.locator("#next").click(); await page.waitForTimeout(420); }
     await page.locator("#next").click();
     await page.waitForTimeout(2300);
@@ -473,6 +473,24 @@ const STORIES = [
     await page.waitForSelector("#tt");
     const left = await page.innerText("#tt");
     is(run === 1 && /^3:5\d/.test(left.trim()), { run, left });
+    await context.close();
+  }],
+  ["mas-cerca", "a double tap does one thing, and the number of the crisis line shows at once on a small phone", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/mas-cerca/index.html", { viewport: { width: 360, height: 590 } });
+    const twice = async (selector) => { const b = await page.locator(selector).boundingBox(); await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2, { delay: 20 }); await page.waitForTimeout(500); };
+    await twice('[data-open="hace"]');
+    const pages = context.pages().length;
+    await page.click("#home");
+    await page.waitForTimeout(500);
+    await twice('[data-open="cuatro"]');
+    await twice("#next");
+    const at = await page.innerText(".eyebrow");
+    await page.click("#home");
+    await page.waitForTimeout(500);
+    await page.click('[data-open="ocho"]');
+    await page.waitForTimeout(500);
+    const number = await page.locator('.care a[href^="tel:"]').boundingBox(), foot = await page.locator("#foot").boundingBox();
+    is(pages === 1 && /^2 /i.test(at) && number.y + number.height <= foot.y, { pages, at, number, foot });
     await context.close();
   }],
   ["lo-justo", "a bill that is open in two tabs keeps what each one adds", async (browser, origin, is) => {

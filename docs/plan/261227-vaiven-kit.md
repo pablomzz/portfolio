@@ -10,7 +10,8 @@ Written here, because the change is one project and its place in the portfolio:
 3. A tool asks for nothing that it can do without. The guide is the W3C guidance on cognitive accessibility: five main choices or fewer on a screen, and only the steps that are needed.
 4. The crisis line stands on the first screen of Ocho minutos, outside what a person has to open.
 5. Each tool names its source, and says when nobody tested it.
-6. The card, the picture and the story of Vaivén in the portfolio describe the kit, in English and in Spanish.
+6. A reviewer with a fresh context reads each screen against WCAG 2.2, the W3C guidance on cognitive accessibility, Nielsen's heuristics and the sizes of Android and Apple. What it finds in Vaivén is fixed here, or the README says why not.
+7. The card, the picture and the story of Vaivén in the portfolio describe the kit, in English and in Spanish.
 
 - Content: plain English. Spanish has "vos" and names no gender. The studies are told in our own words, with their authors.
 - Privacy: no account and no AI inside. What a person writes stays in the browser, until that person sends it.
@@ -26,7 +27,7 @@ Prompt: "Perform the changes on vaivén. And if you have more tools please add t
 4. `apps/portfolio/studio/projects/mas-cerca.js`, `apps/portfolio/saved.js`: the drawings, and the names of what the kit saves.
 5. `apps/portfolio/smoke.js`, `apps/quality-smoke.js`, `apps/check-pages.js`: the tests that open Vaivén.
 6. `apps/projects.json`, `apps/portfolio/stories/mas-cerca.json`, `apps/portfolio/pictures/`: the card, the story and the picture.
-7. `apps/mas-cerca/README.md`, `apps/mas-cerca/CLAUDE.md`, `ops/projects.json`: the records.
+7. `apps/mas-cerca/README.md`, `apps/mas-cerca/CLAUDE.md`, `README.md`, `THIRD-PARTY.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: a pair loses its place in the 36 questions. Test: the cases of the saved place, and `apps/portfolio/smoke.js`, which opens an older save inside the portfolio.
@@ -35,7 +36,7 @@ Prompt: "Perform the changes on vaivén. And if you have more tools please add t
 - Removed callers: none
 
 ## Not in this change
-Version bump, Version history entry and visual baseline: none. More tools come in a pull request of their own. The publish of the portfolio follows the merge.
+Version bump, Version history entry and visual baseline: none. The risk level of the project in `ops/projects.json` stays as it is, because the owner sets it. More tools come in a pull request of their own. The publish of the portfolio follows the merge.
 
 ## How we will know
 - Leading measure (read during the change): each tool starts with one tap from the first screen, in both languages, in the cases and in Chromium.

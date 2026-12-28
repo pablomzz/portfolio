@@ -20,7 +20,7 @@ const PAGES = {
   "survival-kit": survivalKit.page,
   "roleplay-academy": site("roleplay-academy"),
   "noche-de-los-museos": site("noche-de-los-museos"),
-  "mas-cerca": site("mas-cerca"),
+  "mas-cerca": () => ["index.html", "preguntas.html"].map((f) => fs.readFileSync(path.join(__dirname, "mas-cerca", "site", f), "utf8")).join("\n"),
   "ai-native-sdlc": sdlc.html,
   "augenloop-toolkit": () => toolkit.pages().map(toolkit.page).join("\n"),
   "coreuta": site("coreuta"),

@@ -24,7 +24,7 @@ const SAVED = (() => {
       work: [[/^jf-(?:stage|star|notes|next)$/, "your board, stars and notes", "tu tablero, tus estrellas y tus notas"], [/^jf-(?:cv|cvrec)$/, "your CV", "tu CV"], [/^jf-(?:coach|compass|grow)$/, "your stories, Compass and Grow", "tus historias, Compass y Grow"]],
     },
     "roleplay-academy": { keys: /^rpa-\w+$/, skip: /^rpa-lang$/, work: [[/^rpa-(?:v2|done)$/, "your progress as a player", "tu progreso en el juego"]] },
-    "mas-cerca": { keys: /^mas-cerca-36$/, work: [[/./, "the two names and your place", "los dos nombres y el lugar donde quedaron"]] },
+    "mas-cerca": { keys: /^(mas-cerca-36|vaiven-(cuatro|cancion))$/, work: [[/./, "the two names and your place", "los dos nombres y el lugar donde quedaron"]] },
     "coreuta": { keys: /^coreuta\.state$/, work: [[/./, "your range and your practice", "tu rango y tu práctica"]], fresh: (store) => ({ ...store, ...("coreuta.state" in store ? { "coreuta.state": again(store["coreuta.state"], { at: Date.now() }) } : {}) }), account: (name) => (name === "state" ? "coreuta.state" : null) },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
