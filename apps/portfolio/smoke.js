@@ -145,7 +145,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     await page.waitForFunction((id) => innerWidth >= 900 || Math.abs(document.querySelector("#slides").getBoundingClientRect().bottom - document.getElementById(id).getBoundingClientRect().bottom) <= 1, p.id, { timeout: 3000 }).catch(() => {});
     const got = await page.evaluate(read);
     check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
-    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all ten names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all the names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
     check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
@@ -236,7 +236,7 @@ async function moves(browser, url, projects) {
   await page.focus(`#${ids[2]} .act a`);
   await goes("the arrow key", ids[3], () => page.keyboard.press("ArrowRight"));
   check("the focus goes along to the new slide", await page.evaluate((id) => document.activeElement === document.querySelector(`#${id} .act a`), ids[3]));
-  check("a change is told to a person who does not see it", (await page.textContent("#told")) === `${projects[3].name}, 4 of 10`, await page.textContent("#told"));
+  check("a change is told to a person who does not see it", (await page.textContent("#told")) === `${projects[3].name}, 4 of ${projects.length}`, await page.textContent("#told"));
   await page.focus(`.names [aria-controls="${ids[3]}"]`);
   // The focus can be on another name than the slide that shows, because the Tab key goes through all of them.
   await page.focus(`.names [aria-controls="${ids[7]}"]`);
@@ -648,8 +648,14 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide:not(.me)")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
   check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
   check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
-  check(at + "four places to start, and the names in two groups", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7" : "AI at work 3,More, in everyday apps 7"), seen.groups);
-  check(at + "each button says its project to a person who hears the page", seen.names.length === 20 && new Set(seen.names).size === 20, seen.names);
+  check(at + "four places to start, and the names in their groups, the decommissioned ones last", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 6,Discontinuados 1" : "AI at work 3,More, in everyday apps 6,Decommissioned 1"), seen.groups);
+  check(at + "each button says its project to a person who hears the page", seen.names.length === 2 * readList().length && new Set(seen.names).size === seen.names.length, seen.names);
+  // The owner named these three on 28 December 2026.
+  const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".slide:not(.me)")].map((s) => [s.id, { slide: s.querySelector(".status")?.textContent, built: document.querySelector(`[data-of="${s.id}"] .status`)?.textContent, own: getComputedStyle(s).getPropertyValue("--own"), button: getComputedStyle(s.querySelector(".act a")).backgroundColor }])));
+  check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && said.coreuta.slide === (es ? "Discontinuado" : "Decommissioned") && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")), said);
+  check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).at(-1) === "coreuta" && said.coreuta.own !== readList().find((p) => p.id === "coreuta").colour && said.coreuta.button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said.coreuta.button), said.coreuta);
+  const old = await page.evaluate(() => (document.documentElement.outerHTML.match(/\b(ten|10|diez)( small)? (projects|proyectos)\b[^.<]{0,20}/gi) || []));
+  check(at + "no text has a number of projects that the next one makes false", !old.length, old);
   const tab = await page.title();
   check(at + "the title says who and what, for a tab and for a link that somebody shares", tab === (es ? "Pablo Mazzeo: transformación y adopción de IA" : "Pablo Mazzeo: AI transformation and enablement"), tab);
   if (shots) await page.screenshot({ path: path.join(shots, `first-${width}-${colorScheme}.png`) });
@@ -763,6 +769,8 @@ async function main(shots) {
   check("the build stops when a project does not say what a phone shows of its picture", /needs "phone"/.test(stop({ phone: { left: 900, top: 0, width: 800 } })) && /needs "phone"/.test(stop({ phone: undefined })));
   check("the build stops when a project has no source", /needs a folder/.test(stop({ folder: "apps/nothing" })));
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
+  check("the build stops when a project has no status, or one that nobody knows", /needs a "status"/.test(stop({ status: undefined })) && /needs a "status"/.test(stop({ status: "deccomisioned" })));
+  check("the build stops when a decommissioned project stands before another one", (() => { try { portfolio(projects.map((p, i) => (i ? p : { ...p, status: "decommissioned" }))); return false; } catch (err) { return /outside its group/.test(err.message); } })());
   check("the build stops when a project has no group, or stands outside its group", /needs a "group"/.test(stop({ group: "other" })) && (() => { try { portfolio([projects.at(-1), ...projects.slice(0, -1)]); return false; } catch (err) { return /outside its group/.test(err.message); } })());
   check("the build stops when the page about Pablo misses a text or a project", !aboutProblems(projects).length && /has no text in es/.test(aboutProblems(projects, { ...about, line: { en: "One." } }).join()) && /that is no project/.test(aboutProblems(projects, { ...about, first: [{ id: "nobody", en: "One", es: "Uno" }] }).join()) && /more than 25/.test(aboutProblems(projects, { ...about, line: { en: "word ".repeat(26), es: "x" } }).join()));
   check("the build stops when a mistake misses a text or its record", !mistakeProblems().length && /has no text in es/.test(mistakeProblems({ ...mistakes, line: { en: "One." } }).join()) && /not here/.test(mistakeProblems({ ...mistakes, list: [{ ...mistakes.list[0], see: "docs/nothing.md" }] }).join()) && /more than 25/.test(mistakeProblems({ ...mistakes, helped: { en: "word ".repeat(26), es: "x" } }).join()));

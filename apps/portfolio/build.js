@@ -24,6 +24,10 @@ const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", 
 const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
 const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "More, in everyday apps", "Más, en apps cotidianas"]];
+// How each project stands. A decommissioned one still opens: it comes last, in a group of its own, and without its colour.
+const STATUS = { published: ["Published", "Publicado"], prototype: ["Prototype", "Prototipo"], decommissioned: ["Decommissioned", "Discontinuado"] };
+const isPast = (p) => p.status === "decommissioned";
+const QUIET = "#5e6c84";
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -49,6 +53,7 @@ function problems(projects) {
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
     ...(p.needs?.sample && !(p.account && p.es?.account) ? [`${p.name} uses Claude, so it needs "account", in both languages: what a person cannot do without a Claude account`] : []),
     ...(GROUPS.some(([g]) => g === p.group) ? [] : [`${p.name} needs a "group": ${GROUPS.map(([g]) => g).join(" or ")}`]),
+    ...(Object.hasOwn(STATUS, p.status || "") ? [] : [`${p.name} needs a "status": ${Object.keys(STATUS).join(" or ")}`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
     ...(drawings.D[p.drawing] ? [] : [`${p.name} needs a drawing from studio/drawings.js`]),
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
@@ -58,8 +63,8 @@ function problems(projects) {
     ...stories.problems(p),
     ...["en", "es"].map((lang) => picture(p.id, lang)).filter((f) => !fs.existsSync(path.join(__dirname, f))).map((f) => `${p.name} has no picture ${f}; run apps/portfolio/pictures.js`),
   ]);
-  const ids = projects.map((p) => p.id), at = projects.map((p) => GROUPS.findIndex(([g]) => g === p.group));
-  if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides");
+  const ids = projects.map((p) => p.id), at = projects.map((p) => (isPast(p) ? GROUPS.length : GROUPS.findIndex(([g]) => g === p.group)));
+  if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides, and the decommissioned ones come last");
   return found.concat(about.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
@@ -68,15 +73,16 @@ const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.exi
 // The page starts with the English text. page.html puts the Spanish one in its place for a person who reads Spanish.
 const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 
-const mark = (p) => `--own:${p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
+const status = (p, tag = "span") => `<${tag} class="status" data-es="${STATUS[p.status][1]}">${STATUS[p.status][0]}</${tag}>`;
+const mark = (p) => `--own:${isPast(p) ? QUIET : p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
 const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span><span ${es(p, "label")}>${esc(p.label)}</span><small ${es(p, "name")}>${esc(p.name)}</small></span></button></li>`;
 const me = `--own:${about.COLOUR};--d:${drawings.url("people").replace(/'/g, "%27")}`;
 const names = (projects) => ` <ul>
   <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre mí">About me</span></button></li>
  </ul>
-` + GROUPS.map(([g, en, spanish]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
+` + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
  <ul aria-labelledby="group-${g}">
-${projects.filter((p) => p.group === g).map(name).join("\n")}
+${list.map(name).join("\n")}
  </ul>`).join("\n");
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
@@ -88,16 +94,16 @@ const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${p.id}" target="_bl
 const door = (p, site) => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : '<span data-es="Abrir">Open'}`;
 
 function slide(p, site) {
-  return `  <div class="slide light" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
+  return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
    <i class="d" aria-hidden="true"></i>
-   <p class="label" ${es(p, "label")}>${esc(p.label)}</p>
+   <p class="label"><span ${es(p, "label")}>${esc(p.label)}</span> ${status(p)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
    <p class="idea" ${es(p, "idea")}>${esc(p.idea)}</p>
    <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${isAway(p, site) ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
-    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd></dl></div>
+    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd>${isPast(p) ? '<dt data-es="Estado">Status</dt><dd data-es="Está discontinuado: todavía se puede abrir, y no recibe trabajo nuevo.">It is decommissioned: it still opens, and it gets no new work.</dd>' : ""}</dl></div>
   </div>`;
 }
 
@@ -115,7 +121,7 @@ function page(projects, site) {
     site: Boolean(site),
     saved: script("saved.js"),
     bring: script("bring.js"),
-    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site)),
+    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
     links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),

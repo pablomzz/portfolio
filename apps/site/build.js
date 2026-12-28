@@ -1,5 +1,5 @@
 // node apps/site/build.js <new folder> [--stand-in]
-// Builds the portfolio for GitHub Pages: the same front page as on claude.ai, with all ten projects, from the same apps/projects.json.
+// Builds the portfolio for GitHub Pages: the same front page as on claude.ai, with all the projects, from the same apps/projects.json.
 // The projects in site.json open on it. A project that needs claude.ai cannot work here: its slide leads there, and nothing of it is copied,
 // so no job file and no private part ever comes to the site.
 // Each project also has a short address of its own, such as vaiven/, for a shared link: LinkedIn and others read its title, its line and its picture

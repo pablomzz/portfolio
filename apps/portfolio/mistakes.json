@@ -81,8 +81,8 @@
   {
    "name": { "en": "One word, taken for the whole", "es": "Una palabra, tomada por el todo" },
    "what": {
-    "en": "I asked for a look at the whole portfolio, and wrote \"the kit\" once. Claude gave most of the work to that one project of ten.",
-    "es": "Pedí una mirada sobre todo el portfolio, y escribí «el kit» una vez. Claude le dedicó la mayor parte del trabajo a ese proyecto, uno de diez."
+    "en": "I asked for a look at the whole portfolio, and wrote \"the kit\" once. Claude gave most of the work to that one project, out of 10+.",
+    "es": "Pedí una mirada sobre todo el portfolio, y escribí «el kit» una vez. Claude le dedicó la mayor parte del trabajo a ese proyecto, uno de 10+."
    },
    "then": {
     "en": "The lesson is written down: when a word can mean a part or the whole, take the whole, or ask first.",

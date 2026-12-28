@@ -1,12 +1,12 @@
-# Ten small projects, and the way they are built
+# 10+ small projects, and the way they are built
 
-Each project is a folder in `apps/`. `apps/portfolio/` puts all ten on one page.
+Each project is a folder in `apps/`. `apps/portfolio/` puts them all on one page.
 
 ## Commands
 - Install: `npm ci`. In a cloud container never run `playwright install`: use its own Chromium (`tools/setup-browser.sh`), or let the pull request run the browser tests.
 - One project, in seconds: `node tools/project.js <id>`. One case: `node tools/cases.js apps/<id> "part of its name"`. For the kit, the id is `reinvention-kit` and the folder is `apps/kit`.
 - Everything that needs no browser, half a minute: `npm run check`. It shows the whole output of a red check only.
-- Lint: `npm run lint`. The page of all ten: `node apps/portfolio/build.js <new folder>`.
+- Lint: `npm run lint`. The page of them all: `node apps/portfolio/build.js <new folder>`.
 - In a browser: `npm run test:quality -- <id>` asks each page the same hard questions. `docs/building.md` lists the other tests.
 - A text with no translation: `node apps/languages/build.js --missing <id> <en or es> <file>`, fill the file, then `--add`.
 
@@ -46,4 +46,4 @@ If a test fails, fix the code and not the test. If a suite did not run, say so i
 - Shell scripts start with `set -euo pipefail`, and never call a function on the left of `&&` or `||`: bash turns `set -e` off inside it.
 - Never `git add -A`. Add paths by name.
 - A gate fails closed, and lists what may pass. Each list of bad commands missed one (four times, `tools/hook-writes.js`).
-- A repair in one project is a question for the other nine: a second open tab, damaged saved data and `history.back()` in a frame each came back in another one.
+- A repair in one project is a question for all the others: a second open tab, damaged saved data and `history.back()` in a frame each came back in another one.

@@ -10,10 +10,10 @@ Skills: none
 Prompt: "I would like that each subproject has a status like published, prototype, decommissioned", less emphasis on the last one, and "10+ projects" for "10 projects"
 
 ## Files to change, in order
-1. `apps/portfolio/smoke.js` and `apps/site/smoke.js`: the cases, which fail first
+1. `apps/portfolio/smoke.js` and `apps/quality-smoke.js`: the cases, which fail first
 2. `apps/projects.json`, `apps/portfolio/build.js`, `apps/portfolio/stories.js` and `apps/portfolio/page.html`: the status and its look
-3. `apps/portfolio/about.json`, `apps/portfolio/mistakes.json`, `apps/portfolio/stories/lo-justo.json`, `apps/ai-native-sdlc/source/story.html` and its Spanish: "10+ projects"
-4. `README.md`, `apps/portfolio/README.md`, `apps/coreuta/README.md`, `package.json`, `docs/building.md`, `docs/sdlc/tour.md` and `docs/sdlc/recorrido.md`
+3. `apps/portfolio/about.json`, `apps/portfolio/mistakes.json`, `apps/portfolio/stories/lo-justo.json`, `apps/portfolio/stories/coreuta.json`, `apps/ai-native-sdlc/source/story.html` and its Spanish: "10+ projects"
+4. `docs/intent/261228-project-status.md`, `CLAUDE.md`, `apps/site/build.js`, `README.md`, `apps/portfolio/README.md`, `apps/coreuta/README.md`, `package.json`, `docs/building.md`, `docs/sdlc/tour.md` and `docs/sdlc/recorrido.md`
 
 ## Risk and the test that covers it
 - Risk: the decommissioned project cannot be reached, or loses what a person saved.
