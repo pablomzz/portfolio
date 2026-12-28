@@ -8,6 +8,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** the collection had one way to run and one place to save. When either was closed, a whole week was lost. The link check already had a second way, with `--fresh`, and the postings did not.
 - **Learned:** a result can pass through a public log when it is closed first. The key lives only in the program that asked, so no secret has to be stored.
 - **Learned:** a program that holds the only key must survive one bad answer. The reader of this change found that one failed look at GitHub would have lost the whole collection.
+- **Learned:** the first real start failed although every test passed. GitHub joins a long log from parts, with an invisible mark (U+FEFF) at the start of each one, and the made-up log of the test had none. A test with made-up input shows only what its writer knew. So a new way in counts as done after one real run, and what that run shows goes into the test.
 - **Learned:** a schedule can start hours late on GitHub. So a refresh looks at the day of its data and not at the hour.
 - **Rule or check changed:** `refresh/jobs/collect-now.js` starts one collection when the postings are late, and `refresh/jobs.md` puts it before the report. `npm run check:refresh` tests the closing and the opening. The plan is `docs/plan/261228-collect-when-asked.md`.
 - **Open:** the first Monday run that needs it.
