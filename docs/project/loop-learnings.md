@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261228: a refresh collects late postings itself
+
+- **Learned:** the first scheduled refresh had no new postings, because the machine that collects them never started. The run said "late" and "nothing new", and it was right about both. The owner read that as odd, and that was right too. A step that reports a missing input has to try to get it first.
+- **Learned:** the collection had one way to run and one place to save. When either was closed, a whole week was lost. The link check already had a second way, with `--fresh`, and the postings did not.
+- **Learned:** a result can pass through a public log when it is closed first. The key lives only in the program that asked, so no secret has to be stored.
+- **Learned:** a schedule can start hours late on GitHub. So a refresh looks at the day of its data and not at the hour.
+- **Rule or check changed:** `refresh/jobs/collect-now.js` starts one collection when the postings are late, and `refresh/jobs.md` puts it before the report. `npm run check:refresh` tests the closing and the opening. The plan is `docs/plan/261228-collect-when-asked.md`.
+- **Open:** the first Monday run that needs it.
+
 ## 261226: one live place for the refresh and for a release
 
 - **Learned:** the weekly steps filled two copies of the kit and of the job board, and a list of exceptions said which texts were allowed to differ. The exceptions were work of their own. With one live place there are none.

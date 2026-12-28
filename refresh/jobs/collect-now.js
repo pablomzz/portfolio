@@ -1,0 +1,101 @@
+// node refresh/jobs/collect-now.js <harvest.json>    starts one collection on GitHub, waits for it, and writes the harvest
+// node refresh/jobs/collect-now.js --close <harvest.json>    GitHub's part: prints the harvest closed with the key in HARVEST_KEY
+// node refresh/jobs/collect-now.js --self-test
+// For a refresh whose postings did not arrive. The computer that runs the refresh cannot reach the job sites, and GitHub's can.
+// The log of a run is public, so the harvest is closed there: each start makes a new pair of keys in memory, GitHub gets the
+// public one, and only the program that started the run can open the result. Nothing is saved on GitHub.
+const crypto = require("crypto");
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const zlib = require("zlib");
+const { startedSince } = require("../links.js");
+
+const REPO = "pablomzz/portfolio", WORKFLOW = "collect-now.yml", MARK = "HARVEST-CLOSED ", LINE = 4000;
+// A collection takes about eight minutes, and the workflow stops it after 60.
+const WAIT = 65 * 60e3, LOOK = 60e3;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const secret = (mine, theirs, salt) => Buffer.from(crypto.hkdfSync("sha256", crypto.diffieHellman({ privateKey: mine, publicKey: theirs }), salt, "harvest", 32));
+const out = (key) => key.export({ type: "spki", format: "der" }).toString("base64");
+
+function readKey(text) {
+  const key = /^[A-Za-z0-9+/]{40,80}={0,2}$/.test(text || "") && crypto.createPublicKey({ key: Buffer.from(text, "base64"), type: "spki", format: "der" });
+  if (!key || key.asymmetricKeyType !== "x25519") throw new Error("this is no key for a harvest");
+  return key;
+}
+
+// The lines for the log: the key of this one harvest, the salt, the check value, and the closed text.
+function close(text, key) {
+  const one = crypto.generateKeyPairSync("x25519"), salt = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", secret(one.privateKey, readKey(key), salt), salt);
+  const body = Buffer.concat([c.update(zlib.gzipSync(text, { level: 9 })), c.final()]).toString("base64");
+  const head = [out(one.publicKey), salt.toString("base64"), c.getAuthTag().toString("base64"), body.length].join(" ");
+  return [head, ...body.match(new RegExp(`.{1,${LINE}}`, "g"))].map((l) => MARK + l);
+}
+
+// A log of GitHub has the time in front of each line, and the lines of every step.
+function open(log, privateKey) {
+  const lines = log.split("\n").map((l) => l.replace(/^\S+Z /, "").replace(/\r$/, "")).filter((l) => l.startsWith(MARK)).map((l) => l.slice(MARK.length));
+  if (!lines.length) throw new Error("the log has no harvest");
+  const [key, salt, tag, length] = lines[0].split(" "), body = lines.slice(1).join("");
+  if (body.length !== Number(length)) throw new Error("the harvest in the log is not whole");
+  const iv = Buffer.from(salt, "base64"), d = crypto.createDecipheriv("aes-256-gcm", secret(privateKey, readKey(key), iv), iv);
+  d.setAuthTag(Buffer.from(tag, "base64"));
+  let text;
+  try { text = zlib.gunzipSync(Buffer.concat([d.update(Buffer.from(body, "base64")), d.final()])).toString("utf8"); } catch { throw new Error("the harvest in the log does not open with this key"); }
+  const h = JSON.parse(text);
+  if (!/^\d{4}-\d\d-\d\d$/.test(h.day || "") || h.few !== 0 || !Array.isArray(h.rows) || !h.rows.length || !h.live) throw new Error("this is no whole harvest");
+  return text;
+}
+
+const gh = (where, ...more) => execFileSync("gh", ["api", ...more, `repos/${REPO}/${where}`], { encoding: "utf8", maxBuffer: 1 << 28 });
+
+// Starts one collection on main and waits for it. It never starts a second one.
+async function start(file) {
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("x25519"), since = new Date(Date.now() - 5e3).toISOString();
+  gh(`actions/workflows/${WORKFLOW}/dispatches`, "-X", "POST", "-f", "ref=main", "-f", `inputs[key]=${out(publicKey)}`);
+  for (const end = Date.now() + WAIT; Date.now() < end;) {
+    await wait(LOOK);
+    const run = startedSince(JSON.parse(gh(`actions/workflows/${WORKFLOW}/runs?branch=main&event=workflow_dispatch&per_page=20`)).workflow_runs, since);
+    if (!run || run.status !== "completed") continue;
+    if (run.conclusion !== "success") throw new Error(`the collection ended with "${run.conclusion}"`);
+    const job = JSON.parse(gh(`actions/runs/${run.id}/jobs`)).jobs.find((j) => j.name === "collect"), text = open(gh(`actions/jobs/${job.id}/logs`), privateKey), h = JSON.parse(text);
+    fs.writeFileSync(file, text);
+    console.log(`harvest: ${h.rows.length} postings of ${h.day}, saved as run-${run.id}`);
+    return;
+  }
+  throw new Error(`the collection did not end within ${WAIT / 60e3} minutes`);
+}
+
+function selfTest() {
+  const mine = crypto.generateKeyPairSync("x25519"), other = crypto.generateKeyPairSync("x25519");
+  const make = (more) => JSON.stringify({ v: 1, day: "2026-12-28", few: 0, live: {}, rows: Array.from({ length: 400 }, (_, i) => ({ t: "Coach Example ñ " + crypto.randomBytes(12).toString("hex"), i })), ...more });
+  const asLog = (lines) => ["2026-12-28T10:00:00.1Z lever: 2/2 boards", ...lines.map((l) => `2026-12-28T10:00:00.1Z ${l}\r`), "2026-12-28T10:00:01.1Z the end"].join("\n");
+  const says = (f, what) => { try { f(); return false; } catch (err) { return what.test(err.message); } };
+  const text = make(), lines = close(text, out(mine.publicKey)), log = asLog(lines);
+  const change = (l) => l.replace(/.$/, (x) => (x === "A" ? "B" : "A"));
+  const cases = [
+    ["the harvest comes back from a log as it was", open(log, mine.privateKey) === text],
+    ["it takes more than one line, and no word of it can be read", lines.length > 2 && !/Coach|2026-12-28|day/.test(lines.join("").replaceAll(MARK, ""))],
+    ["another key does not open it", says(() => open(log, other.privateKey), /does not open/)],
+    ["one changed letter is an error", says(() => open(asLog([...lines.slice(0, 1), change(lines[1]), ...lines.slice(2)]), mine.privateKey), /does not open/)],
+    ["a log with a line less, or with no harvest, is an error", says(() => open(asLog(lines.slice(0, -1)), mine.privateKey), /not whole/) && says(() => open("2026-12-28T10:00:00.1Z x", mine.privateKey), /no harvest/)],
+    ["two harvests are never closed in the same way", close(text, out(mine.publicKey))[1] !== lines[1]],
+    ["a dry run, an empty one and half a one are no harvest", [{ few: 2 }, { rows: [] }, { live: undefined }].every((m) => says(() => open(asLog(close(make(m), out(mine.publicKey))), mine.privateKey), /no whole harvest/))],
+    ["what is no key is refused", ["", "$(id)", "abc", out(crypto.generateKeyPairSync("ed25519").publicKey)].every((k) => says(() => close(text, k), /no key/))],
+    ["the workflow starts only by hand, reads only, and gives the key as a value", ((w) => /^on:\n {2}workflow_dispatch:/m.test(w) && !/schedule:|pull_request|push:|: write|secrets\./.test(w) && /HARVEST_KEY: \$\{\{ inputs\.key \}\}/.test(w) && !/run:.*\$\{\{/.test(w))(fs.readFileSync(require("path").join(__dirname, "..", "..", ".github", "workflows", WORKFLOW), "utf8"))],
+  ];
+  const bad = cases.filter(([, ok]) => !ok);
+  bad.forEach(([name]) => console.log("SELF-TEST " + name));
+  console.log(bad.length ? `collect now self-test: ${bad.length} failed` : `collect now self-test: ${cases.length} cases ok`);
+  return bad.length ? 1 : 0;
+}
+
+async function main([first, file]) {
+  if (first === "--self-test") return selfTest();
+  if (first === "--close" && file) { console.log(close(fs.readFileSync(file, "utf8"), process.env.HARVEST_KEY).join("\n")); return 0; }
+  if (!first || first.startsWith("-")) { console.error("usage: node refresh/jobs/collect-now.js <harvest.json>"); return 2; }
+  await start(first);
+  return 0;
+}
+
+if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (err) => { console.error("collect now: " + err.message); process.exitCode = 1; });
