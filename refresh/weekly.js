@@ -73,6 +73,7 @@ function find({ list, built, pages, moved, links, checks }) {
     for (const [id, files] of Object.entries(groups)) add("portfolio", id, markOf(files, built, have), `${id}: the Live portfolio does not have what this repository has (${some(files)})`);
   }
   for (const { id } of list) {
+    if (moved && !(id in moved)) continue;   // it began in the portfolio, and has no older address
     const want = moved?.[id], have = pages[id]?.files?.["index.html"];
     if (!want || !have) { silent.push(`the older address of ${id}: ${want ? "nobody read it" : "its page did not build"}`); continue; }
     areas.add(`page-${id}`);
@@ -127,7 +128,7 @@ function build(dest) {
 
 // What the older address of each project has: the page that leads to the portfolio.
 function movedPages(list) {
-  try { return Object.fromEntries(list.map((p) => [p.id, crypto.createHash("sha256").update(moved.page(p)).digest("hex")])); } catch (err) { console.log("the pages of the older addresses did not build: " + err.message); return undefined; }
+  try { return Object.fromEntries(moved.older(list).map((p) => [p.id, crypto.createHash("sha256").update(moved.page(p)).digest("hex")])); } catch (err) { console.log("the pages of the older addresses did not build: " + err.message); return undefined; }
 }
 
 function report(work, stateFile) {
@@ -184,7 +185,8 @@ function selfTest() {
     ["an older address with another page", keys({ pages: { ...good.pages, a: page({ "index.html": sum("8") }) } }) === "page-a:changed"],
     ["other files at an older address do not count, and a list with no sha256 is no answer", keys({ pages: { ...good.pages, a: page({ "index.html": sum("6"), "old.js": sum("8") }) } }) === "" && keys({ pages: { ...good.pages, a: page(undefined) } }) === "" && find({ ...good, pages: { ...good.pages, a: page(undefined) } }).silent.length === 1],
     ["pages that did not build are said, and are no finding", find({ ...good, moved: undefined }).silent.length === 2 && keys({ moved: undefined }) === ""],
-    ["each project of the repository has a page for its older address", Object.keys(movedPages(readList()) || {}).length === real.length],
+    ["each project of the repository that had an older address has a page for it", Object.keys(movedPages(readList()) || {}).join() === moved.older(readList()).map((p) => p.id).join() && real.length >= moved.older(readList()).length],
+    ["a project with no older address is no finding, and nobody has to read one", find({ ...good, moved: { a: sum("6") }, pages: { ...good.pages, b: undefined } }).silent.length === 0],
     ["a check that fails", keys({ checks: { a: "FAIL x", b: "" } }) === "checks-a:red"],
     ["a page that nobody read is said, and is no finding", find({ ...good, pages: {} }).silent.length === 3 && keys({ pages: {} }) === ""],
     ["a build that failed is said, and is no finding", find({ ...good, built: undefined }).silent.length === 1 && keys({ built: undefined }) === ""],
@@ -211,7 +213,7 @@ function selfTest() {
 function main([what, work, state]) {
   if (what === "--self-test") return selfTest();
   if (what === "list") {
-    for (const p of projects()) console.log(`${p.id} | ${p.name} | ${p.url} | ${p.refresh.map((f) => "publishes: " + f).concat(p.proposes.map((f) => "proposes: " + f)).join(", ") || "no content refresh"}`);
+    for (const p of projects()) console.log(`${p.id} | ${p.name} | ${moved.older([p]).length ? p.url : "no older address"} | ${p.refresh.map((f) => "publishes: " + f).concat(p.proposes.map((f) => "proposes: " + f)).join(", ") || "no content refresh"}`);
     return 0;
   }
   if (what !== "report" || !work || !state) { console.error("usage: node refresh/weekly.js list | report <work folder> <state.json>"); return 2; }

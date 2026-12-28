@@ -8,6 +8,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | Kit | `kit.md` | Reinvention Kit | News, Library items, postings and check dates in the database of the Live portfolio, in English and in Spanish |
 | Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
 | Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
+| City activities | `cordoba-cultural.md` | Córdoba Cultural | Nothing live: it opens a pull request for the owner with the activities of the next weeks |
 
 `node refresh/weekly.js list` prints the projects, and which of them have a refresh of their own. `ops/projects.json` says so: `refresh` names steps that publish data, and `proposes` names steps that end in a pull request. A new project with content that grows old gets its steps here and one of these two lines there. The others need nothing.
 
@@ -18,7 +19,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run. On Monday it counts only when no commit since then changed a project or the link check. When it does not count, the Monday run starts it once more |
 | Before the jobs part | Any computer that reaches the job sites | `jobs/collect.py` collects job postings in one file, the harvest |
 | Only when the postings did not arrive | GitHub Actions, here | `jobs/collect-now.js` starts one collection and waits for it. The result is in the log of the run, and only the program that started the run can open it |
-| Mondays, in the morning | Duet | The four parts, one after the other, and one report |
+| Mondays, in the morning | Duet | The five parts, one after the other, and one report |
 | Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |
 
 GitHub's runners reach the job sites and most of the linked pages. Duet's own computer does not. But GitHub cannot write to a claude.ai page, and it cannot judge a text. So GitHub collects, and Duet reads, judges and publishes.

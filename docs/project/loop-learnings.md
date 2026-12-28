@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261228: a project that began in the portfolio
+
+- **Learned:** every project before this one came from an older address on claude.ai. Four tools took that for granted: the page of a move, the weekly comparison, the list of saved pages and the browser suites. A new kind of member shows what a list assumed.
+- **Learned:** a search for a city finds every city with that name. Córdoba in Spain came up beside Córdoba in Argentina, with pages that looked right. A list of places needs a check of its limits, and not only care.
+- **Learned:** two official pages gave different hours for one museum. The map says only the hours on which both agree, and names the doubt.
+- **Learned:** the first tests used the activities of the week, so the first refresh would have broken them. A reader with a fresh context saw it. A test of a rule on dates needs data of its own.
+- **Rule or check changed:** `apps/portfolio/moved/build.js` and `refresh/weekly.js` know a project with no older address. `apps/cordoba-cultural/data-test.js` stops a place outside the city, a source from Spain and an address that is a script. The cases stop a route that gets late to its activity. The weekly refresh has a fifth part, `refresh/cordoba-cultural.md`. The plan is `docs/plan/261228-cordoba-cultural-map.md`.
+- **Open:** the first weekly run that reads the sources.
+
 ## 261228: a refresh collects late postings itself
 
 - **Learned:** the first scheduled refresh had no new postings, because the machine that collects them never started. The run said "late" and "nothing new", and it was right about both. The owner read that as odd, and that was right too. A step that reports a missing input has to try to get it first.
