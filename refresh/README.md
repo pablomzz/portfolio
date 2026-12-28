@@ -17,6 +17,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 |---|---|---|
 | Sundays, 19:47 | GitHub Actions, here | `links.js` opens the links of every project in this repository. The result is in the log of the run. On Monday it counts only when no commit since then changed a project or the link check. When it does not count, the Monday run starts it once more |
 | Before the jobs part | Any computer that reaches the job sites | `jobs/collect.py` collects job postings in one file, the harvest |
+| Only when the postings did not arrive | GitHub Actions, here | `jobs/collect-now.js` starts one collection and waits for it. The result is in the log of the run, and only the program that started the run can open it |
 | Mondays, in the morning | Duet | The four parts, one after the other, and one report |
 | Tuesdays, 9:00 | Duet, once the owner turns it on | `tools/signals.js` tells the owner what was found and still waits |
 
@@ -24,7 +25,7 @@ GitHub's runners reach the job sites and most of the linked pages. Duet's own co
 
 The harvest is not in this repository. The steps take the file, and do not ask where it was made or kept. So each person can run them with a harvest, a profile and pages of their own.
 
-No secret is needed. The link job can only read this repository.
+No secret is needed. The link job and the collection can only read this repository. The log of a run is public, so the collection never prints a posting that anyone can read.
 
 ## What another program may rely on
 
@@ -33,6 +34,7 @@ These command lines are the border of the refresh. A change of a name, of an arg
 | Command | Takes | Gives |
 |---|---|---|
 | `python3 jobs/collect.py <harvest>` | the network | one harvest file |
+| `node jobs/collect-now.js <harvest>` | GitHub, and about ten minutes | the same harvest file, collected now |
 | `python3 jobs/merge.py <page> <harvest> <merged> [--also <folder>] [--profile <file>]` | the job files that a page has, a harvest, and one person's profile when there is one | the new job files of that page |
 | `node jobs/publish-set.js <merged> <set>` | the files of `jobs/merge.py` | `public/`: the files that everyone may read |
 | `node links.js --latest <links>`, or `--fresh` | GitHub's weekly link check | the links that are gone |

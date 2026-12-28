@@ -11,7 +11,7 @@ It keeps the job board current: it adds new roles, closes the ones that left the
 
 ## Steps
 
-1. Take a harvest: the file that `python3 refresh/jobs/collect.py harvest.json` made. Stop when its `day` is more than 8 days ago, or when `few` is not 0.
+1. Take a harvest: the file that `python3 refresh/jobs/collect.py harvest.json` made. When the postings of this week did not arrive, make them first: `node refresh/jobs/collect-now.js harvest.json` starts one collection on GitHub and waits for it, about ten minutes and at most 65, so run it in the background and wait until it ends. Only the program that started it can open the result. Do that once, before you report that nothing is new. Stop when the `day` of the harvest is more than 8 days ago, or when `few` is not 0.
 2. Save the three job files of the Live portfolio with read_file, one `paths` call for each file, in a folder `page/`, without the folders in their names.
 3. Merge: `python3 refresh/jobs/merge.py page harvest.json merged`. It stops by itself when more than a third of the roles would leave. Then stop too, and report.
 4. Make the files to publish: `node refresh/jobs/publish-set.js merged set`. It fails when the public files still have something that a public page leaves out. Then stop, and report.

@@ -1,0 +1,44 @@
+name: Collect postings now
+run-name: Collect postings now ${{ inputs.key }}
+
+# Collects public job postings once, when a refresh asks for it because its own postings did not arrive (refresh/jobs.md).
+# "node refresh/jobs/collect-now.js harvest.json" starts it. The result is only in the log of this run, closed with the key of
+# the one who started it, so nobody else can read it. The job needs no right to write, no secret and no saved file.
+# It installs nothing, and it never starts by itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: "The public key that closes the result. collect-now.js makes it"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  HARVEST_KEY: ${{ inputs.key }}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      - name: Check the key first
+        run: node refresh/jobs/collect-now.js --key
+      - run: python3 refresh/jobs/test_refresh.py
+      - name: Collect
+        run: python3 refresh/jobs/collect.py "$RUNNER_TEMP/harvest.json"
+      - name: Print the closed result
+        run: node refresh/jobs/collect-now.js --close "$RUNNER_TEMP/harvest.json"
