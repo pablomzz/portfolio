@@ -256,6 +256,39 @@ async function whole(browser, origin, root, shots) {
     ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#roleplay-academy` && page.frames().length === 1 && await lang(page) === "es", page.url());
     await context.close();
   })());
+  // The count of visits: what it sends, when, and that the page does not need it.
+  const counted = async (at, { robot = false, answer = { total: null }, broken = false } = {}, todo = async () => {}) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce" }), sent = [], errors = [];
+    if (!robot) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
+    await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => {
+      const u = new URL(r.request().url()); if (u.origin !== DB || broken) return r.abort();
+      const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" }; if (r.request().method() === "OPTIONS") return r.fulfill({ status: 200, headers });
+      if (!u.pathname.endsWith("/count_visit")) return r.abort();
+      sent.push(r.request().postDataJSON().p_project); return r.fulfill({ headers, json: answer });
+    });
+    const page = await context.newPage(); page.setDefaultTimeout(6000);
+    page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
+    await page.goto(`${origin}/${at}`); await page.waitForTimeout(700); await todo(page);
+    const has = { sent, errors, visits: await page.locator("footer .visits").allTextContents(), cookies: (await context.cookies()).length, kept: await page.evaluate(() => Object.keys(localStorage).filter((k) => /visit/.test(k))) };
+    await context.close(); return has;
+  };
+  all.push((async () => {
+    const r = await counted("vaiven/", {}, async (page) => {
+      for (const id of ["lo-justo", "coreuta", "mas-cerca", "projects"]) { await page.evaluate((h) => { location.hash = h; }, id); await page.waitForTimeout(500); }
+    });
+    ok("visits: the site and each project that opens here count once, and a slide alone does not", r.sent.join() === "site,mas-cerca,lo-justo" && !r.errors.length, r);
+    ok("visits: under 100 nothing shows, and the browser keeps nothing", !r.visits.length && !r.cookies && !r.kept.length, r);
+  })());
+  all.push((async () => {
+    const r = await counted("#coreuta", {}, async (page) => { await page.context().route("https://claude.ai/**", (x) => x.fulfill({ body: "" })); await page.locator("#coreuta a[href^='https://claude.ai/']").first().click(); await page.waitForTimeout(400); });
+    ok("visits: a project on claude.ai counts when its button is pressed", r.sent.join() === "site,coreuta" && !r.errors.length, r);
+  })());
+  all.push((async () => {
+    const words = []; const r = await counted("", { answer: { total: 1240 } }, async (page) => { words.push(await page.locator("footer .visits").innerText()); await page.locator(".by .tongue, .tongue").first().click(); words.push(await page.locator("footer .visits").innerText()); });
+    ok("visits: from 100 on the foot shows the total, in both languages", words.join() === "1,240 visits,1.240 visitas" && !r.errors.length, [words, r]);
+  })());
+  all.push((async () => { const r = await counted("vaiven/", { broken: true }, (page) => page.frameLocator("iframe").locator(".tools").first().waitFor()); ok("visits: with no answer the page works the same", !r.visits.length && !r.errors.length, r); })());
+  all.push((async () => { const r = await counted("vaiven/", { robot: true }); ok("visits: an automated browser does not count", !r.sent.length, r); })());
   await Promise.all(all);
   // LinkedIn runs no script: it reads the tags of the address itself.
   const at = ["", "es/", "en/", ...list.flatMap((p) => { const to = real.projects[p.id] || p.id; return [`${to}/`, `${to}/es/`, `${to}/en/`]; })];

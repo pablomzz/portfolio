@@ -151,10 +151,11 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
   for (const f of fs.readdirSync(path.join(__dirname, "pictures"))) fs.copyFileSync(path.join(__dirname, "pictures", f), path.join(dest, "pictures", `share-${f}`));
   const wrong = TOO_MUCH.exec(fs.readFileSync(path.join(dest, "index.html"), "utf8"));
   if (wrong) throw new Error(`the front page still says that nothing leaves the browser, and a review does: ${wrong[0]}`);
-  const page = path.join(dest, "index.html"), { name, line, picture } = front("en", config);
+  const page = path.join(dest, "index.html"), { name, line, picture } = front("en", config), { url, key } = config.reviews;
+  if (url) fs.copyFileSync(path.join(__dirname, "visits.js"), path.join(dest, "visits.js"));
   fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/<meta name="claude:search"[^>]*>\n/, "").replace('<meta charset="utf-8">', (first) => `${first}
-${policy("")}
-<link rel="canonical" href="${config.address}">
+${policy(url)}
+<link rel="canonical" href="${config.address}">${url ? `\n<script defer src="visits.js" data-url="${esc(url)}" data-key="${esc(key)}" data-here="${here.join(" ")}"></script>` : ""}
 <link rel="alternate" hreflang="es" href="${config.address}es/"><link rel="alternate" hreflang="en" href="${config.address}en/">
 ${shared({ title: name, line, here: config.address, picture, lang: "en" })}`));
   return list.length;

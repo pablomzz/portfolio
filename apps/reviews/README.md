@@ -9,6 +9,7 @@ Five stars and an optional comment for any project of the portfolio, with no acc
 | `reviews.js`, `reviews.css` | The box, in both languages. It is only the screen: the database protects itself. |
 | `projects/<id>.js` | Where the box goes in one project. The project does not know about it. |
 | `stand-in.js` | The same rules in the browser, for a preview and for tests. It never goes to the site. |
+| `visits.sql`, `visits-test.sql` | The count of visits of the site, in the same database, and its rules. `apps/site/visits.js` calls it. |
 | `test.js`, `test.sql` | The rules on a real Postgres that lives for the run only. The stand-in must give the same answers. |
 | `http-test.mjs` | The same questions to the real database, over the internet. The workflow `reviews-live.yml` runs it. |
 

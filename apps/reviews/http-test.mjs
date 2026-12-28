@@ -48,6 +48,11 @@ try {
     ok(`${project} takes a rating, and gives it back`, r.data.ok === true && now === was + 1 && await n() === was, r);
   }
 
+  // The count of visits. "test" is not in the numbers of the owner, and this program says what it is, so nothing counts here.
+  const visit = await rpc("count_visit", { p_project: "test" });
+  ok("a visit is counted, and tells the total only from 100 on", visit.status === 200 && "total" in visit.data && (visit.data.total === null || visit.data.total >= 100), visit);
+  for (const at of ["visits_total?select=*", "visits_by_day?select=*"]) ok(`a visitor cannot read ${at.split("?")[0]}`, (await call("GET", at)).status >= 400);
+
   // Each call says that it comes from another address. The limit is 20 for one connection and one tool.
   let stopped = 0;
   for (let i = 1; i <= 25 && !stopped; i++) {
@@ -60,9 +65,20 @@ try {
   // Cloudflare may refuse a call that brings its own header. If it lets the call in, the limit must hold.
   const cf = await rpc("leave_review", review({ p_tool: "martes", p_comment: null }), { "cf-connecting-ip": "198.51.100.200" });
   ok("a made-up header of Cloudflare does not get round it either", cf.status === 403 || cf.data.why === "later", cf);
+  const zone = await rpc("leave_review", review({ p_tool: "martes", p_comment: null }), { prefer: "timezone=Etc/GMT-14" });
+  ok("the limit is the same one in every time zone", zone.data.why === "later", zone);
 } finally {
   await takeBack("cuatro"); await takeBack("martes");
 }
 ok("the visitor takes it back", await count() === before);
+
+// What a shared link shows, on the site itself: LinkedIn reads these tags, and gets the picture.
+const { address } = JSON.parse(fs.readFileSync(new URL("../site/site.json", import.meta.url), "utf8"));
+for (const at of ["", "es/", "en/", "vaiven/", "clarita/en/", "coreuta/es/", "ai-native-sdlc/"]) {
+  const html = await (await fetch(address + at)).text(), tag = (n) => new RegExp(`<meta property="og:${n}" content="([^"]+)"`).exec(html)?.[1];
+  const picture = tag("image") && await fetch(tag("image"));
+  ok(`the site has the tags of a shared link: /${at}`, tag("title") && tag("description") && tag("url") === address + at && picture.status === 200 && picture.headers.get("content-type") === "image/jpeg", [tag("title"), tag("url"), tag("image"), picture?.status]);
+  console.log(`     ${tag("title")} | ${tag("image")}`);
+}
 console.log(bad ? `${bad} failed` : "all ok");
 process.exitCode = bad ? 1 : 0;
