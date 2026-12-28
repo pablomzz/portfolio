@@ -77,7 +77,8 @@ const { address } = JSON.parse(fs.readFileSync(new URL("../site/site.json", impo
 for (const at of ["", "es/", "en/", "vaiven/", "clarita/en/", "coreuta/es/", "ai-native-sdlc/"]) {
   const html = await (await fetch(address + at)).text(), tag = (n) => new RegExp(`<meta property="og:${n}" content="([^"]+)"`).exec(html)?.[1];
   const picture = tag("image") && await fetch(tag("image"));
-  ok(`the site has the tags of a shared link: /${at}`, tag("title") && tag("description") && tag("url") === address + at && picture.status === 200 && picture.headers.get("content-type") === "image/jpeg", [tag("title"), tag("url"), tag("image"), picture?.status]);
+  const bytes = picture ? (await picture.arrayBuffer()).byteLength : 0;   // read it whole: an open answer keeps this program from ending
+  ok(`the site has the tags of a shared link: /${at}`, tag("title") && tag("description") && tag("url") === address + at && picture.status === 200 && picture.headers.get("content-type") === "image/jpeg" && bytes > 5000 && bytes < 5e6, [tag("title"), tag("url"), tag("image"), picture?.status]);
   console.log(`     ${tag("title")} | ${tag("image")}`);
 }
 console.log(bad ? `${bad} failed` : "all ok");
