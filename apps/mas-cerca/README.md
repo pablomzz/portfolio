@@ -63,7 +63,7 @@ These ideas stay out, each for its reason:
 | How many here want company? | It needs a count for a whole group, and a low number can hurt. |
 | Four weeks with the neighbours | It needs a place where several people save, and somebody who reminds them. |
 | Two talk and a third listens | Repreguntar trains the same thing, and no study backs it. |
-| Scores and reviews | A visitor of the page cannot save for others. |
+| Scores and reviews | A visitor of the page on claude.ai cannot save for others. The site of `apps/site/` has them, from `apps/reviews/`. |
 
 ## How it was reviewed
 

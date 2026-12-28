@@ -101,6 +101,10 @@ jobs:
       - name: The same questions for each page of the ten projects
         if: always()
         run: npm run test:quality
+      # The site for GitHub Pages with its ratings box, against a stand-in for the database.
+      - name: The site and its ratings box
+        if: always()
+        run: npm run test:site
 
   browser-tests:
     # The full suites take about 20 minutes and the guard needs a recorded baseline,
