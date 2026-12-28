@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -299,6 +299,42 @@ const STORIES = [
     const after = await lang(), list = await f.locator(".cards").count();
     is(stays && /^en/.test(before) && /^en/.test(after) && list > 0 && !errors.length, { stays, before, after, list, errors });
     await context.close();
+  }],
+  ["cena-resuelta", "a night from the offer to the end: two changes, a step after a reload, two tabs, and what is said is kept", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/cena-resuelta/index.html", PHONE);
+    const title = () => page.locator("#h").innerText(), press = (act) => page.click(`[data-act="${act}"]`);
+    const first = await title();
+    await press("swap"); await press("swap");
+    const changes = await page.locator('[data-act="swap"]').count();
+    await press("back"); await press("back");
+    const again = await title();
+    await press("start"); await press("next");
+    const focus = await page.evaluate(() => document.activeElement.id);
+    await page.reload();
+    const step = await title(), other = await context.newPage();
+    await other.goto(page.url());
+    while (await other.locator('[data-act="next"]').count()) await other.click('[data-act="next"]');
+    await other.click('[data-act="ok"]');
+    await page.waitForFunction(() => document.querySelector('[data-act="ok"][aria-pressed="true"]'));
+    const ends = await title(), kept = await page.evaluate(() => S.ok.length);
+    is(changes === 0 && first === again && focus === "h" && /^Paso 1 de/.test(step) && ends === "La cena de hoy ya está" && kept === 1 && !errors.length, { changes, first, again, focus, step, ends, kept, errors });
+    await context.close();
+  }],
+  ["cena-resuelta", "each view of a night passes axe, in light and in dark, at 320 pixels", async (browser, origin, is) => {
+    const bad = [];
+    for (const colorScheme of ["light", "dark"]) {
+      const { context, page, errors } = await open(browser, origin, "projects/cena-resuelta/index.html", { viewport: { width: 320, height: 640 }, colorScheme, reducedMotion: "reduce" });
+      await page.click("#set summary");
+      for (const act of ["start", "next", "back to the end", "never", "out"]) {
+        if (act === "back to the end") while (await page.locator('[data-act="next"]').count()) await page.click('[data-act="next"]');
+        else if (act === "out") await page.evaluate(() => { T.end = "out"; draw(); });
+        else await page.click(`[data-act="${act}"]`);
+        bad.push(...(await axe(page)), ...[await page.evaluate(sideways)].filter(Boolean).map((x) => JSON.stringify(x)));
+      }
+      bad.push(...errors);
+      await context.close();
+    }
+    is(!bad.length, bad);
   }],
   ["cordoba-cultural", "without the map a route opens, goes into the own route, and is there after a reload", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/index.html", PHONE);

@@ -221,6 +221,39 @@
   "needs": {}
  },
  {
+  "id": "cena-resuelta",
+  "name": "Dinner, Decided",
+  "url": "https://pablomzz.github.io/portfolio/cena/",
+  "folder": "apps/cena-resuelta",
+  "group": "life",
+  "status": "prototype",
+  "label": "Fewer choices, by design",
+  "line": "One dinner for tonight, already chosen, for people who do not want to decide.",
+  "idea": "I asked an AI to help with dinner, and it gave me more to decide. This page does the opposite: it gives one answer.",
+  "about": "The page shows one dinner, with three things to buy at most. Then it gives one step at a time, for a person who has never cooked. A night has two changes at most. After that, ordering in is fine too.",
+  "for": "People who do not mind what they eat, and dislike the question",
+  "start": "Read the dinner of tonight, and press Cook it.",
+  "note": "It is not for allergies. What you mark stays in this browser.",
+  "es": {
+   "name": "Cena Resuelta",
+   "label": "Menos opciones, a propósito",
+   "line": "Una cena para esta noche, ya elegida, para quien no quiere decidir.",
+   "idea": "Le pedí ayuda a una IA con la cena y me dio más cosas para decidir. Esta página hace lo contrario: da una sola respuesta.",
+   "about": "La página muestra una cena, con tres cosas para comprar como máximo. Después da un paso por vez, para quien nunca cocinó. Cada noche tiene dos cambios como máximo. Después de eso, pedir comida también vale.",
+   "for": "Quienes comen cualquier cosa y detestan la pregunta",
+   "start": "Mirá la cena de esta noche y tocá Cocinarla.",
+   "note": "No sirve para alergias. Lo que marques queda en este navegador."
+  },
+  "drawing": "pot",
+  "colour": "#5f6b13",
+  "phone": {
+   "left": 360,
+   "top": 60,
+   "width": 720
+  },
+  "needs": {}
+ },
+ {
   "id": "coreuta",
   "name": "Coreuta",
   "url": "https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F",

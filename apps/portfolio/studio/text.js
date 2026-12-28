@@ -13,6 +13,7 @@ const FACES = {
   "lo-justo": ["IBM Plex Sans", "Bricolage Grotesque"],
   "noche-de-los-museos": ["Alegreya Sans"],
   "cordoba-cultural": [],
+  "cena-resuelta": [],
 };
 
 const INTER = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..800;1,400..600&display=swap" media="print" onload="this.media=\'all\'">';
