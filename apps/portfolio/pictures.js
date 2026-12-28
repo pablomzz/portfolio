@@ -16,6 +16,7 @@ const { build: survivalKit } = require("../survival-kit/build.js");
 const { build: sdlc } = require("../ai-native-sdlc/build.js");
 const { build: augenloop } = require("../augenloop-toolkit/build.js");
 const { build: cordoba } = require("../cordoba-cultural/build.js");
+const { build: moviePicks } = require("../movie-picks/build.js");
 const { build: loJusto } = require("../lo-justo/build.js");
 
 // How to build each project in a folder, and what to press before the picture. Each picture is 1440 by 900 pixels.
@@ -34,6 +35,7 @@ const PROJECTS = {
   "mas-cerca": { build: site("mas-cerca") },
   "ai-native-sdlc": { build: sdlc },
   "augenloop-toolkit": { build: augenloop },
+  "movie-picks": { build: moviePicks },
   "coreuta": { build: site("coreuta") },
   "lo-justo": { build: loJusto },
 };

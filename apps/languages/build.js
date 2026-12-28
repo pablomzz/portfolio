@@ -30,6 +30,7 @@ const PROJECTS = {
   "mas-cerca": { own: "es", also: [] },
   "ai-native-sdlc": { own: "en", also: ["exact"] },
   "augenloop-toolkit": { own: "en", also: { includes: (t) => TOOLKIT.has(t) || /^(#+ |\| [#A-Z]|(- )?\*{1,2}[A-Z]|Median\(|\$\{\d+\}% [a-z])/.test(t) } },
+  "movie-picks": { own: "en", also: [] },
   "coreuta": { own: "es", also: [] },
   "lo-justo": { own: "es", also: ["*Transferencias*"] },
 };

@@ -221,6 +221,26 @@
   "needs": {}
  },
  {
+  "id": "movie-picks",
+  "name": "Movie picks",
+  "url": "https://pablomzz.github.io/portfolio/movies/",
+  "folder": "apps/movie-picks",
+  "group": "life",
+  "status": "decommissioned",
+  "label": "Share the tool, not the data",
+  "line": "A board where a small group of friends recommends films.",
+  "idea": "What friends tell each other is private. So this copy has the tool and an invented group, and nothing from the real one.",
+  "about": "Each card has a film, its year, its genre, some stars and a short note from a friend. Mark what you want to watch and what you have seen. Then search, or sort by the most wanted.",
+  "for": "Small groups of friends who always ask what to watch",
+  "start": "Press Want on a film, then open My watchlist.",
+  "note": "The friends are made up. What you add stays in this browser, so other people do not see it.",
+  "es": {"name": "Pelis recomendadas", "label": "Compartir la herramienta, no los datos", "line": "Un tablero donde un grupo de amistades recomienda películas.", "idea": "Lo que se cuenta entre amistades es privado. Por eso esta copia tiene la herramienta y un grupo inventado, y nada del grupo real.", "about": "Cada tarjeta tiene una película, su año, su género, unas estrellas y una nota corta de quien la recomienda. Marcás lo que querés ver y lo que ya viste. Después buscás, u ordenás por las más pedidas.", "for": "Grupos chicos que siempre preguntan qué ver", "start": "Tocá Quiero en una película y abrí Mi lista.", "note": "El grupo es inventado. Lo que agregás queda en este navegador, así que nadie más lo ve."},
+  "drawing": "star",
+  "colour": "#1d4f91",
+  "phone": {"left": 100, "top": 0, "width": 720},
+  "needs": {}
+ },
+ {
   "id": "coreuta",
   "name": "Coreuta",
   "url": "https://claude.ai/artifact/1FRBNF2AbozogyzLV6xq8F",
