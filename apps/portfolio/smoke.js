@@ -483,11 +483,18 @@ async function changeLanguage(browser, url, projects) {
   // The others change when they open again, with what they saved.
   let pair = await open("mas-cerca");
   check("a project behind it is in Spanish when it opens again", await pair.waitForFunction(() => /^es(-AR)?$/.test(document.documentElement.lang)).then(() => true, () => false));   // the English page can still be there for a moment
-  await pair.fill("#na", "Ana");
-  await pair.click("#next");
-  await pair.waitForFunction(() => JSON.parse(localStorage.getItem("mas-cerca-36")).p === 1);
+  // The 36 questions are a page inside the kit. The kit opens again on the tool that was open.
+  const inside = async (kit) => (await kit.waitForSelector("#frame")).contentFrame();
+  await pair.click('.tools [data-open="preguntas"]');
+  let ask = await inside(pair);
+  await ask.click("#who");   // a new pair starts at question 1, and the names are on the start screen
+  await ask.fill("#na", "Ana");
+  await ask.click("#next");
+  await ask.waitForFunction(() => JSON.parse(localStorage.getItem("mas-cerca-36")).p === 2);
   pair = await turn("mas-cerca", "en");
-  check("Vaivén keeps its place and the names", await pair.evaluate(() => { const o = JSON.parse(localStorage.getItem("mas-cerca-36")); return o.p === 1 && o.a === "Ana" && /Part one/.test(document.querySelector("#stage").textContent); }));
+  ask = await inside(pair);
+  await ask.waitForSelector("#stage h1, #stage h2");
+  check("Vaivén keeps its place and the names", await ask.evaluate(() => { const o = JSON.parse(localStorage.getItem("mas-cerca-36")); return o.p === 2 && o.a === "Ana" && /Ana\b/.test(document.querySelector("#stage .turn").textContent) && /^1 of 36$/.test(document.querySelector("#count").textContent); }));
   // Coreuta reads a recording, a made-up one of two seconds on the note A4, and keeps the result and the taste in music.
   let choir = await open("coreuta");
   await choir.fill("#taste", "Film choirs");
