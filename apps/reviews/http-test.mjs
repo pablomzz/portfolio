@@ -2,6 +2,7 @@
 // The same questions as test.sql, but to the real database, over the internet, as the browser of a visitor asks them. It reads the address and the
 // public key from apps/site/site.json, and takes its own rating back at the end. The workflow reviews-live.yml runs it.
 // It also writes one rating again and again with a made-up address each time. The limit for one connection must stop it all the same.
+/* global URL, console, crypto, fetch, process */
 import fs from "node:fs";
 const { url: base, key } = JSON.parse(fs.readFileSync(new URL("../site/site.json", import.meta.url), "utf8")).reviews;
 if (!base || !/^sb_publishable_/.test(key || "")) { console.error("site.json has no database, or its key is not the publishable one."); process.exit(2); }
@@ -11,7 +12,7 @@ const ok = (name, good, more = "") => { if (!good) bad++; console.log(good ? "ok
 async function call(method, at, body, headers = {}) {
   const r = await fetch(`${base}/rest/v1/${at}`, { method, headers: { apikey: key, "content-type": "application/json", ...headers }, body: body && JSON.stringify(body) });
   const text = await r.text();
-  let data = text; try { data = JSON.parse(text); } catch (e) { /* plain text */ }
+  let data = text; try { data = JSON.parse(text); } catch { /* plain text */ }
   return { status: r.status, data };
 }
 const rpc = (name, args, headers) => call("POST", `rpc/${name}`, args, headers);

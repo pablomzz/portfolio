@@ -67,7 +67,7 @@
     const go = async (work, done) => {
       if (busy) { next = [work, done]; return; }   // the last tap counts
       busy = true; box.setAttribute("aria-busy", "true"); told.textContent = T.sending;
-      let why = "", answer = null;
+      let why, answer = null;
       try { answer = await work(); why = answer.ok ? "" : T.why[answer.why] || T.why.wrong; } catch (e) { why = T.why.net; }
       busy = false; box.removeAttribute("aria-busy");
       if (next) { const n = next; next = null; go(...n); return; }
