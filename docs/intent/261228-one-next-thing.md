@@ -25,7 +25,7 @@ The Overview shows the one task of this week, with one button that opens it. Not
 - none
 
 ## Done when
-- [ ] The Overview shows the week of the plan, its main target and one button.
+- [ ] The Overview shows the week of the plan, its core target and one button.
 - [ ] The eight steps are gone, and the other plans are one click away.
 - [ ] A first visit, a pause, the time before week 1 and the end of a part each have a sentence that is true.
 

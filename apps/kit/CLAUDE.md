@@ -6,13 +6,14 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - Each of the five plans has weeks 1 to 36, because ticks are saved by number. Check: `node tests/unit/data-check.js`
 - Two readings, cards, skills or steps never share a name, because a tick is saved under it. Check: `each thing that a person ticks has a name of its own`
 - A start date that the person picked becomes the Monday on it or after it, and never moves by itself. Check: `a start date that the person picked becomes its Monday, and with one tick or a pick it never moves`
-- A tick and logged time are saved, and the person can take them back. The time that a tick added goes with the tick. Check: `taking a tick back also takes its time back after a new visit, and never the person's own time`, `a tick, logged time, a reading, a level and a step are saved, and a tick can be taken back`
+- A tick and logged time are saved, and the person can take them back. The time that a tick added goes with the tick. Check: `taking a tick back also takes its time back after a new visit, and never the person's own time`, `a tick, logged time, a reading and a level are saved, and a tick can be taken back`
 - A change that waits to be sent wins over the older copy in the account. Check: `a change that did not reach the account wins over the older copy there`
 - A save in one tab reaches the other tabs of the browser before they save. Check: `a tick in one tab stays when the person goes on in another tab, and a reset in one tab stays a reset`
 - A list that changed in another tab is drawn again before the person types on, because a box saves by the number of its row. Check: `a row that another tab removed never leaves the words of the person in the row of someone else`
 - What the browser refused to keep stays on the screen, and is tried again with each save. Check: `what this browser refused to keep stays on the screen when another tab saves, and the line goes away only when all of it is kept`
 - A date that a person types moves the plan only when they leave the box or press Enter. Check: `a date that a person types counts when they leave the box or press Enter, and a pick in the calendar counts at once`
 - A person who comes back after months loses nothing, and gets a new start date first. Check: `a person who comes back a year later reads that the twelve weeks are over, with the year, and gets a new start date first`
+- The Overview asks for no choice, and a first visit has no plan saved for it. Check: `a first visit reads what the kit is, sees an example week, and has no plan saved`
 - The page never says that it keeps what the browser refuses to keep. Check: `the page says so when this browser keeps nothing, and does not say that the progress is kept`
 - The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
 - The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`

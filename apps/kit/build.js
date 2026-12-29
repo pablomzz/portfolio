@@ -1,6 +1,6 @@
 // node apps/kit/build.js <new folder>
-// Builds the AI Coach Kit as a project of its own: index.html is the kit from apps/kit/src/ with a short menu, eight steps on
-// the Overview and a plan for the first 90 days. The job search is in the Job Funnel (apps/job-funnel), and the kit only
+// Builds the AI Coach Kit as a project of its own: index.html is the kit from apps/kit/src/ with a short menu, the one
+// thing of this week on the Overview, and a plan for the first 90 days. The job search is in the Job Funnel (apps/job-funnel), and the kit only
 // links to it. apps/one-page/ is the older page that holds both. The kit's public page has this one since 23 December 2026.
 // It does not change the source: each edit names the text it needs, and the build stops when that text is not there once.
 const fs = require("fs");
@@ -8,7 +8,7 @@ const path = require("path");
 const { page: kitPage } = require("../../tools/assemble.js");
 
 const own = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
-// A step on the Overview, a tab in Learn, a button on Today or the footer opens these views, so the menu leaves them out.
+// A link on the Overview, a tab in Learn, a button on Today or the footer opens these views, so the menu leaves them out.
 const QUIET = ["recall", "change", "side", "careers", "how", "notes"];
 const TAB_ORDER = ["overview", "today", "path", "skills", "library", "proof", "field", "first90", "guide", "recall", "report", "news", "change", "side", "careers", "how", "notes"];
 const NAV = `const NAV=[
@@ -60,7 +60,7 @@ function kit() {
     ["careers:renderCareers,", 'careers:renderCareers,"first90":renderFirst90,'],
     [row, tabRow(row)],
     ['<section id="sec-careers"', '<section id="sec-first90" aria-labelledby="tab-first90" hidden></section>\n      <section id="sec-careers"'],
-    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+journeyHTML()+'<div class="pick-grid ov-grid">'`],
+    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+aheadHTML()+'<div class="pick-grid ov-grid">'`],
     // A person whose last view was a job view starts on the Overview, because the note about the move is there.
     ['setTab(RENDER[savedTab]?savedTab:"today",true);', 'setTab(RENDER[savedTab]?savedTab:/^jf-/.test(savedTab||"")?"overview":"today",true);'],
     ...require("./texts.js"),

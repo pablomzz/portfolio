@@ -31,15 +31,16 @@ module.exports = [
     "Set your levels now. Above level 1, add a link to your work. From level 4, add the name of a reviewer."],
   ["Log it as it happens: who used your work, who reviewed it, who you talked to, and what you published.",
     "Log it as it happens."],
-  ["$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")",
-    "$t(\"Choose the step you are on. Then open one plan. It takes about one hour a week.\")"],
+  // The Overview opens on the one thing of this week (page.js), not on a choice.
+  ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'",
+    "nextHTML()"],
   // One plan is enough for most readers, so the timetable of five shows only to a person who has started more than one.
   ["(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")",
     "(manyPlans()?di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")"],
   ["c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
     "c:$t(OV_CARD[OV_SESSION[di]])}):\"\")+'</p>'"],
   [".forEach(c=>grid.appendChild(c));\n  sec.querySelectorAll(\".pick-card\")",
-    ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid,cur);\n  sec.querySelectorAll(\".pick-card\")"],
+    ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid);\n  sec.querySelectorAll(\".pick-card\")"],
   ["c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+' · '+$t(\"1 hour\")+'</span>');",
     "if(manyPlans()){c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+'</span>');}"],
   ["const n=x.n;if(!(n>=1))return\"\";\n  const i=parseD",
@@ -71,7 +72,7 @@ module.exports = [
   ["esc(PACK.journey)+'</b><small>'",
     "esc(LS.get(\"rs2.goal\")?OV_CARD[GOAL]:$t(\"No plan chosen yet\"))+'</b><small>'"],
   ["$t(\"Your hour this week\")+'</h3><ul class=\"checks\">'",
-    "$f(LS.get(\"rs2.goal\")?$t(\"Your hour this week: {c}\"):$t(\"An example hour, from the plan {c}\"),{c:OV_CARD[GOAL]})+'</h3>'+(LS.get(\"rs2.goal\")?\"\":'<p class=\"small\"><button class=\"link-btn\" type=\"button\" data-one-go=\"overview\">'+$t(\"Choose your own plan\")+'</button></p>')+'<ul class=\"checks\">'"],
+    "$f(LS.get(\"rs2.goal\")?$t(\"Your hour this week: {c}\"):$t(\"An example hour, from the plan {c}\"),{c:OV_CARD[GOAL]})+'</h3>'+(LS.get(\"rs2.goal\")?\"\":'<p class=\"small\"><button class=\"link-btn\" type=\"button\" data-one-go=\"overview\">'+$t(\"See all five plans\")+'</button></p>')+'<ul class=\"checks\">'"],
   // Today opens with its title and one sentence. The two steps for a new reader come after it.
   ["h+todayDayHTML(x)+todayTitleHTML(x)+",
     "todayTitleHTML(x)+h+todayDayHTML(x)+"],

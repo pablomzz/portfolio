@@ -4,9 +4,9 @@
 `docs/intent/261228-one-next-thing.md`
 
 ## Spec
-1. A person with a plan reads the plan and the week, the title of the week, and the first sentence of its main target. One button opens Today. When the main target is ticked, the sentence says that it is done.
+1. A person with a plan reads the plan and the week, the title of the week, and the first sentence of its core target. One button opens Today. When the core target is ticked, the sentence says that it is done.
 2. Before week 1 the label gives the start date. In a pause it says so. After a part ends, the title and the sentence say that, and the button still opens Today.
-3. Below are up to three cards to read: last week and whether its main target is done, next week, and the last week of the part. They are no buttons.
+3. Below are up to three cards to read: last week and whether its core target is done, next week, and the last week of the part. They are no buttons.
 4. The other four plans are in one closed line. A link from Today or First 90 days that promises the plans opens that line.
 5. A first visit reads what the kit is, and sees week 1 of the example that Today shows. No plan is saved. All five plans are in the closed line.
 6. Example roles, Change and the Job Funnel have a link each, because only the steps opened them.
