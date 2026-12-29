@@ -98,7 +98,17 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .names button:not([aria-current]):hover{background:var(--hover)}
 .d{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in oklab,var(--own) 12%,var(--ground))}
 .d::before{content:"";width:18px;height:18px;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff));-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat}
+/* The ring of an icon says how the project stands: closed is published, dashed is a prototype, and a line through it is decommissioned. */
+.key{--own:#5e6c84}
+.ring{flex:none;position:relative;width:16px;height:16px;border-radius:50%}
+.d{position:relative}
+[data-status] :is(.d,.ring){border:2px solid color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff))}
+[data-status=prototype] :is(.d,.ring){border-style:dashed}
+[data-status=decommissioned] :is(.d,.ring)::after{content:"";position:absolute;left:50%;top:50%;width:100%;height:2px;translate:-50% -50%;rotate:-45deg;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff))}
+.names .key{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 6px 0;color:var(--soft);font-size:13px;line-height:1.4}
+.key li{display:flex;align-items:center;gap:6px}
 .names [aria-current]{background:var(--own);color:#fff}
+.names [aria-current] .d{border-color:#fff}.names [aria-current] .d::after{background:#fff}
 .names [aria-current] .d{background:none}.names [aria-current] .d::before{background:#fff}
 footer{grid-area:foot;padding:20px var(--gutter) 28px;color:var(--soft)}
 footer span{display:block;font:400 17px/1.45 var(--sans)}
@@ -107,7 +117,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}footer .fine .visits{align-self:center;font-size:14px}
 
 @media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
-@media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names .d{display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
+@media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names :is(.d,.key){display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
 
 /* On a computer: the names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
@@ -117,10 +127,10 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  h1{font-size:26px}
  .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
  .names{padding:8px 12px 0 22px}.names h2{margin:4px 10px 0}
- .names ul{display:block}
+ .names ul{display:block}.names .key{margin:0 10px 4px}
  .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
- .names [aria-labelledby=group-past]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.names [aria-labelledby=group-past] .d{display:none}.names [aria-labelledby=group-past] button{font-size:0!important;padding-left:10px}.names [aria-labelledby=group-past] small{font-size:15px}   /* side by side, by their names alone, so the list fits in the window */
+ .names [aria-labelledby=group-past]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.names [aria-labelledby=group-past] .d{width:26px;height:26px}.names [aria-labelledby=group-past] .d::before{width:14px;height:14px}.names [aria-labelledby=group-past] button{font-size:0!important;gap:7px;padding:3px 4px 3px 12px}.names [aria-labelledby=group-past] small{font-size:15px}   /* side by side, by their names alone, so the list fits in the window */
  footer{align-self:end;padding:10px 12px 10px 32px}
  footer span{font-size:16px}footer a{padding:4px 0}footer .fine{margin-top:0}footer .fine a{min-height:26px;font-size:13px}footer .fine .visits{font-size:13px}
  .slides{position:sticky;top:0;height:100svh!important;align-items:stretch;transition:none;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
@@ -147,7 +157,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
 @media(min-width:900px){.can{max-width:1040px}.slide.me{overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}}
+@media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] :is(.d,.ring),.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] :is(.d,.ring)::after{forced-color-adjust:none;background:CanvasText}}
 /* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
    It is on each slide, and on the screen while a project opens. A slide has no lines of light, because so many of them slow down a phone. */
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
