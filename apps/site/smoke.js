@@ -233,7 +233,7 @@ async function whole(browser, origin, root, shots) {
     ok(`front page ${to} ${width}: its language, all projects, nothing sticks out, no error`, await lang(page) === to && await page.evaluate((ids) => ids.every((id) => document.getElementById(id)), list.map((p) => p.id)) && !(await page.evaluate(over)) && !errors.length, errors);
     for (const p of list.filter((x) => !here.includes(x.id))) {
       const slide = page.locator(`#${p.id}`), words = await slide.evaluate((e) => e.textContent), a = slide.locator("a[href^='https://claude.ai/artifact/']").first(), text = to === "es" ? p.es : p;
-      ok(`front page ${to} ${width}: ${p.id} says what needs an account, before its link to claude.ai`, words.includes(text.account) && (await a.textContent()).includes("claude.ai") && (await a.getAttribute("href")).endsWith(`#${p.id}`), words.slice(0, 300));
+      ok(`front page ${to} ${width}: ${p.id} says what needs an account, before its link to claude.ai`, words.includes(text.account) && (await a.textContent()).includes("claude.ai") && (await a.getAttribute("href")).endsWith(`#site--${p.id}`), words.slice(0, 300));
     }
     if (shots) await page.screenshot({ path: path.join(shots, `front-${to}-${width}.png`) });
     await context.close();
@@ -254,6 +254,11 @@ async function whole(browser, origin, root, shots) {
   all.push((async () => {
     const { context, page } = await see("roleplay-academy/es/"); await page.waitForTimeout(400);
     ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#roleplay-academy` && page.frames().length === 1 && await lang(page) === "es", page.url());
+    await context.close();
+  })());
+  all.push((async () => {
+    const { context, page } = await see("#about"), links = await page.locator("a[href^='https://claude.ai/artifact/']").evaluateAll((all) => all.map((a) => a.hash));
+    ok("each link to claude.ai says that the person comes from the site, so there is a way back", links.length >= 4 && links.every((h) => h.startsWith("#site--")), links);
     await context.close();
   })());
   // The count of visits: what it sends, when, and that the page does not need it.

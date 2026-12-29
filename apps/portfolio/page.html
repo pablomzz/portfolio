@@ -260,6 +260,14 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
 #note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 #frames iframe.coming{opacity:0}
+/* For a person who came from the site: the list of projects as plain links, because some of them leave this page. */
+#menu{flex:1;min-width:0;position:relative}
+#menu summary{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:0 8px;color:var(--ink);font-size:16px;cursor:pointer;list-style:none}#menu summary::-webkit-details-marker{display:none}
+#menu summary span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#menu summary:hover{background:var(--hover)}#menu summary:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+#menu summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0 10px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+#menu div{position:absolute;z-index:2;top:100%;right:0;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 60px);overflow:auto;padding:6px 0;background:var(--ground);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 12px 32px #0003}
+#bar #menu .to{display:flex;padding:0 20px;border:0;color:var(--ink);font-size:16px}#bar #menu .to[aria-current]{background:var(--hover);font-weight:600}
+#menu .to[target]::after{content:"↗";content:"↗"/"";margin-left:auto;padding-left:20px;color:var(--soft)}
 @media(max-width:1799px){#bar .to{display:none}}
 @media(min-width:1800px){#bar select{display:none}}
 /* On paper: all the projects, one under the other, with what each one does. */
@@ -293,6 +301,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
   <select id="pick" aria-label="Open another project" data-es-label="Abrir otro proyecto">
 {{options}}
   </select>
+  <details id="menu" hidden><summary><span></span></summary><div></div></details>
   <button type="button" class="tongue" lang="es">Español</button>
  </nav>
  <div id="frames" class="light"><p role="status" id="note"></p></div>
@@ -303,6 +312,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 {
 // On a site of its own (apps/site/) there is no claude.ai around the page. A project that needs it has a slide that leads there.
 const SITE={{site}};
+// On claude.ai: the site, and the projects that open on it. marked is "site--" for a person who came from there (#site--coreuta).
+const HUB='{{hub}}',HOME={{home}};let marked='';
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
@@ -318,6 +329,7 @@ function speak(l){
  for(const[key,name]of[['Label','aria-label'],['Role','aria-roledescription']])for(const el of document.querySelectorAll(`[data-es-${key.toLowerCase()}]`)){el.dataset['en'+key]??=el.getAttribute(name);el.setAttribute(name,el.dataset[l+key])}
  for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
  title();
+ if(open)$('#menu summary span').textContent=nameOf(open);
  pictures();
  if(begun)bring.show();
 }
@@ -466,8 +478,9 @@ function enter(item){
  part='';open=item;mark(slides.indexOf(item));
  root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
  for(const[id,x]of running)x.hidden=id!==item.id;
- for(const a of document.querySelectorAll('#bar .to'))a.hash===`#${item.id}`?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ for(const a of document.querySelectorAll('#bar .to'))a.dataset.id===item.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  pick.value=item.id;title();
+ if(marked){$('#bar .back').href=`${HOME.address}#${item.id}`;$('#menu summary span').textContent=nameOf(item)}
  f.focus();
 }
 function leave(){
@@ -497,8 +510,28 @@ function quiet(next){
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
 const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],...(SITE?{}:{progress:['progress']})};   // views that no slide has
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
-const go=()=>{const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);part=''};
+const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);part=''};
 addEventListener('hashchange',go);
+/* ---- a person who came from the site: the way back goes there, and so does each project that opens there. Only a plain link can leave this page: claude.ai blocks window.open for most people. ---- */
+const there=id=>Boolean(marked)&&HOME.here.includes(id);
+const wayTo=(id,spot)=>`${there(id)?HOME.address+'#':HUB+'#'+marked}${id}${spot?'--'+spot:''}`;
+function fromSite(){
+ if(marked)return;
+ marked='site--';
+ const back=$('#bar .back'),menu=$('#menu');
+ back.target='_blank';back.rel='noopener';back.dataset.en=back.dataset.es='Portfolio';back.setAttribute('aria-label','Portfolio, opens in a new tab');back.dataset.esLabel='Portfolio, se abre en otra pestaña';
+ for(const a of document.querySelectorAll('#bar .to')){
+  if(there(a.dataset.id)){a.href=wayTo(a.dataset.id);a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',`${a.dataset.en}, opens in a new tab`);a.dataset.esLabel=`${a.dataset.es}, se abre en otra pestaña`}
+  else a.href='#'+marked+a.dataset.id;
+  $('div',menu).append(a);
+ }
+ pick.hidden=true;menu.hidden=false;
+ menu.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>{menu.open=false})});
+ menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;$('summary',menu).focus()}});
+ addEventListener('blur',()=>{menu.open=false});   // the person went on in the project
+ menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false});
+ speak(lang);
+}
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
 // With the arrow keys a person walks along the closed list, and Enter opens the choice. With a pointer the choice opens at once.
@@ -508,16 +541,17 @@ pick.addEventListener('pointerdown',()=>{walk=false});
 pick.addEventListener('change',()=>{if(!walk)location.hash=pick.value;walk=false});
 pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
 
-const HUB='{{hub}}',bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
+const bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 /* What inside.js, in each page of a project, needs from this page. */
 window.PORTFOLIO={
  sounds,
- hub:HUB,
+ address:wayTo,
+ leaves:there,
  site:SITE,
  // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
- byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB?hash.split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
+ byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
  brought:id=>bring.give(id),
- open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';if(location.hash==='#'+id)go();else location.hash=id},
+ open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';const to='#'+marked+id;if(location.hash===to)go();else location.hash=to},
 };
 wide=box.clientWidth;settle();
 go();

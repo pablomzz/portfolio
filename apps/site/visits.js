@@ -31,7 +31,7 @@
   };
   document.addEventListener("visibilitychange", start); start();
   for (const kind of ["click", "auxclick"]) document.addEventListener(kind, (e) => {
-    const id = e.button < 2 && e.target.closest?.('a[href^="https://claude.ai/artifact/"]')?.hash.slice(1).split("--")[0];
+    const id = e.button < 2 && e.target.closest?.('a[href^="https://claude.ai/artifact/"]')?.hash.slice(1).replace(/^site--/, "").split("--")[0];
     if (id && !mine.includes(id)) count(id);
   }, true);
 })();

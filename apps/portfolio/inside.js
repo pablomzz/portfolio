@@ -187,7 +187,7 @@
      the project, or stay blank, because many sites refuse a frame. ---- */
   const linkOf = (e) => e.target.closest && e.target.closest("a[href]");
   // The old address of a project gives way to its place in the portfolio, so a copy of the link, or a new tab, leads there too.
-  const renew = (e) => { const a = linkOf(e), to = a && host.PORTFOLIO.byAddress(a.href); if (to) a.href = `${host.PORTFOLIO.hub}#${to.id}${to.part && "--" + to.part}`; };
+  const renew = (e) => { const a = linkOf(e), to = a && host.PORTFOLIO.byAddress(a.href); if (to) a.href = host.PORTFOLIO.address(to.id, to.part); };
   for (const kind of ["pointerdown", "focusin", "contextmenu"]) document.addEventListener(kind, renew, true);
   document.addEventListener("click", (e) => {
     const a = linkOf(e);
@@ -197,6 +197,8 @@
       if (a.target === "" && /^https?:\/\//.test(a.getAttribute("href")) && a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
       return;
     }
+    // For a person who came from the site, a project that opens there leaves this page, as a plain link.
+    if (host.PORTFOLIO.leaves(to.id)) { a.href = host.PORTFOLIO.address(to.id, to.part); a.target = "_blank"; a.rel = "noopener"; return; }
     e.preventDefault();
     host.PORTFOLIO.open(to.id, to.part);
   }, true);
