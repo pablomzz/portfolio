@@ -1,5 +1,5 @@
 // node apps/site/live.js <address> <commit>   opens the published site and says if it is the one of this commit
-// node apps/site/live.js --self-test          builds the site, serves it on this computer, breaks it, and looks at it
+// node apps/site/live.js --self-test          builds the site, serves it on this computer, breaks it, and looks at it. It also asks site.yml when it opens an issue
 // The last step of site.yml. It opens a few addresses, as a visitor does, and compares them with site.json of the same commit.
 // An older copy can stay in a cache for a few minutes. So it asks again for up to ten minutes, and only for what was wrong.
 const fs = require("fs");
@@ -49,6 +49,25 @@ async function look(address, commit, { config = siteJson(), minutes = 10, pause 
   }
 }
 
+// The last job of site.yml, read from the file: when does it run, and what does it write?
+// In GitHub's words: a job at its time limit is "cancelled", as one that a person stops. Only a stopped run makes cancelled() true.
+const JOBS = ["build", "deploy", "live"];
+function issueJob() {
+  const text = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "site.yml"), "utf8"), job = text.slice(text.indexOf("\n  intent-on-failure:"));
+  const when = /\n    if: (?:\$\{\{ )?(.*?)(?: \}\})?\n/.exec(job)[1], script = /script: \|\n([\s\S]*)/.exec(job)[1].replace(/^ {12}/gm, "");
+  const runs = (results, { stopped = false, ref = "refs/heads/main" } = {}) => {
+    const needs = Object.fromEntries(JOBS.map((n, i) => [n, { result: results[i] }])), any = (x) => results.includes(x);
+    return Boolean(new Function("needs", "github", "failure", "cancelled", "success", "always", "contains", `return ${when.replaceAll("needs.*.result", "Object.values(needs).map((n) => n.result)")}`)(needs, { ref }, () => any("failure") && !stopped, () => stopped, () => results.every((x) => x === "success"), () => true, (list, x) => list.includes(x)));
+  };
+  const writes = async (jobs) => {
+    const made = [], rest = { actions: { listJobsForWorkflowRun: "jobs" }, issues: { listForRepo: "open", createLabel: async () => {}, create: async (x) => { made.push(x); return { data: { number: 1 } }; } } };
+    const github = { rest, paginate: async (what) => (what === "jobs" ? jobs : []) }, context = { repo: { owner: "o", repo: "r" }, serverUrl: "https://example.invalid", runId: 1, sha: "a".repeat(40), workflow: "Site" };
+    await new (async () => {}).constructor("github", "context", "core", script)(github, context, { notice() {} });
+    return made[0]?.body || "";
+  };
+  return { runs, writes, waits: JOBS.every((n) => new RegExp(`needs: \\[[^\\]]*\\b${n}\\b`).test(job)) };
+}
+
 async function selfTest() {
   const { build } = require("./build.js");   // only here: it needs the packages of npm ci, and the look needs none
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-live-")), now = "a".repeat(40), before = "b".repeat(40);
@@ -66,6 +85,12 @@ async function selfTest() {
     try { return await run(`http://127.0.0.1:${server.address().port}/portfolio`, asked); } finally { server.closeAllConnections(); server.close(); }
   };
   const quick = { minutes: 0, pause: 5, say: () => {} }, patient = { ...quick, minutes: 1 }, none = () => undefined;
+  const issue = issueJob(), yes = [["failure", "skipped", "skipped"], ["cancelled", "skipped", "skipped"], ["success", "failure", "skipped"], ["success", "cancelled", "skipped"], ["success", "success", "failure"], ["success", "success", "cancelled"]].filter((r) => !issue.runs(r));
+  tests.push(["an issue opens when a job fails, and also when one hits its time limit", issue.waits && !yes.length, yes]);
+  tests.push(["no issue opens for a good run, one that a person cancels, or one of another branch", !issue.runs(["success", "success", "success"]) && !issue.runs(["cancelled", "skipped", "skipped"], { stopped: true }) && !issue.runs(["failure", "skipped", "skipped"], { ref: "refs/heads/x" }), ""]);
+  const body = await issue.writes([{ name: "build", conclusion: "cancelled", steps: [{ name: "one", conclusion: "success" }, { name: "Open the site", conclusion: "cancelled" }] }, { name: "deploy", conclusion: "skipped", steps: [] }]);
+  tests.push(["the issue names the step that the time limit stopped", /- build \/ Open the site \(stopped, probably at the time limit\)/.test(body) && !/build \/ one|deploy/.test(body.split("## Outcome")[0]), body.slice(0, 400)]);
+  tests.push(["the issue names the job when no step says anything", /- deploy \(stopped, probably at the time limit\)/.test(await issue.writes([{ name: "deploy", conclusion: "cancelled", steps: [] }])), ""]);
   try {
     const on = path.join(dir, "on"), without = path.join(dir, "off"), hand = path.join(dir, "hand");
     build(on, { commit: now }); build(without, { commit: now, config: off }); build(hand, { commit: "" });
