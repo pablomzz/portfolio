@@ -26,40 +26,6 @@
    "es": "Trabajo de a pasos chicos: ver dónde está el equipo, probar una sola cosa, medirla y aprender de eso en conjunto."
   }
  ],
- "first": [
-  {
-   "id": "about",
-   "en": "What I do in companies",
-   "es": "Qué hago en las empresas"
-  },
-  {
-   "id": "augenloop-toolkit",
-   "en": "How I measure if AI helps",
-   "es": "Cómo mido si la IA ayuda"
-  },
-  {
-   "id": "ai-coach-kit",
-   "en": "How I teach people to use AI",
-   "es": "Cómo enseño a usar la IA"
-  },
-  {
-   "id": "ai-native-sdlc",
-   "en": "How I build with AI agents",
-   "es": "Cómo construyo con agentes"
-  }
- ],
- "here": {
-  "en": "You can open every project here, and read how each one was built, mistakes included.",
-  "es": "Acá podés abrir todos los proyectos y leer cómo se hizo cada uno, errores incluidos."
- },
- "siteHere": {
-  "en": "Most projects open right here, and the ones that need Claude open on claude.ai. You can read how each one was built, mistakes included.",
-  "es": "La mayoría de los proyectos se abre acá mismo, y los que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."
- },
- "all": {
-  "en": "All the projects",
-  "es": "Todos los proyectos"
- },
  "facts": [
   {
    "en": [

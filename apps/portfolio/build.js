@@ -13,6 +13,7 @@ const { text: inInter } = require("./studio/text.js");
 const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
 const about = require("./about.js");
+const start = require("./start.js");
 const mistakes = require("./mistakes.js");
 const progress = require("./progress.js");
 const SAVED = require("./saved.js");
@@ -47,7 +48,7 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "about", "mistakes", "your-data", "progress"].includes(p.id) && !p.id.endsWith("-built") && !p.id.includes("--") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "start", "about", "mistakes", "your-data", "progress"].includes(p.id) && !p.id.endsWith("-built") && !p.id.includes("--") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
@@ -65,7 +66,7 @@ function problems(projects) {
   ]);
   const ids = projects.map((p) => p.id), at = projects.map((p) => (isPast(p) ? GROUPS.length : GROUPS.findIndex(([g]) => g === p.group)));
   if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides, and the decommissioned ones come last");
-  return found.concat(about.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
+  return found.concat(about.problems(projects), start.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
 const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.existsSync(f));
@@ -76,14 +77,14 @@ const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 const status = (p, tag = "span") => `<${tag} class="status" data-es="${STATUS[p.status][1]}">${STATUS[p.status][0]}</${tag}>`;
 const mark = (p) => `--own:${isPast(p) ? QUIET : p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
 const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span><span ${es(p, "label")}>${esc(p.label)}</span><small ${es(p, "name")}>${esc(p.name)}</small></span></button></li>`;
-const me = `--own:${about.COLOUR};--d:${drawings.url("people").replace(/'/g, "%27")}`;
-const names = (projects) => ` <ul>
-  <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre mí">About me</span></button></li>
- </ul>
-` + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
+// The first slide and the last one are no projects: where to start, and who is behind the page.
+const alone = (id, drawing, en, spanish) => ` <ul>
+  <li><button type="button" aria-controls="${id}" style='--own:${about.COLOUR};--d:${drawings.url(drawing).replace(/'/g, "%27")}'><i class="d" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></button></li>
+ </ul>`;
+const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
  <ul aria-labelledby="group-${g}">
 ${list.map(name).join("\n")}
- </ul>`).join("\n");
+ </ul>`).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí");
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
 const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
@@ -91,7 +92,7 @@ const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${
 // A site of its own cannot give a project what it needs from claude.ai, so there that project opens on claude.ai.
 const isAway = (p, site) => Boolean(site) && !site.here.includes(p.id);
 const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${p.id}" target="_blank" rel="noopener"` : `href="#${p.id}"`);
-const door = (p, site) => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : '<span data-es="Abrir">Open'}`;
+const door = (p, site, en = "Open", spanish = "Abrir") => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : `<span data-es="${spanish}">${en}`}`;
 
 function slide(p, site) {
   return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
@@ -116,7 +117,7 @@ function page(projects, site) {
   const parts = {
     shapes: studio.shapes(),
     names: names(projects),
-    slides: [about.slide(site), ...projects.map((p) => slide(p, site))].join("\n"),
+    slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
     hub: site ? site.address : HUB,
     site: Boolean(site),
     saved: script("saved.js"),

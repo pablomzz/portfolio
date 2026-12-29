@@ -1,4 +1,4 @@
-// Who is behind the projects: apps/portfolio/about.json, for the first slide and for the view #about.
+// Who is behind the projects: apps/portfolio/about.json, for the last slide and for the view #about.
 // Each fact is in the owner's own CV. No client and no internal tool of a company is named here. The owner approved each line in "work", and each number from work.
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +10,7 @@ const nth = (t, i) => ({ en: t.en[i], es: t.es[i] });
 const LINKEDIN = "https://www.linkedin.com/in/pablomzz/";
 const CODE = "https://github.com/pablomzz/portfolio/blob/main/";
 const COLOUR = "#1868db";
-const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "first", "checked", "proof", "data", "siteData"];
+const PAIRS = ["facts", "work", "steps", "path", "more"], LINES = ["intro", "checked", "proof", "data", "siteData"];
 
 // What is wrong with one text: it is not there, or it is not plain English.
 function plain(page, at, t, lang) {
@@ -25,19 +25,19 @@ function plain(page, at, t, lang) {
 function problems(projects, a = about) {
   const found = [], text = (at, t, lang) => found.push(...plain("the page about Pablo", at, t, lang));
   for (const lang of ["en", "es"]) {
-    for (const k of ["role", "label", "line", "here", "siteHere", "all", "words", "limits"]) text(k, a[k]?.[lang], lang);
+    for (const k of ["role", "label", "line", "words", "limits"]) text(k, a[k]?.[lang], lang);
     for (const k of PAIRS) for (const [i, t] of (a[k] || []).entries()) for (const n of [0, 1]) text(`${k} ${i + 1}`, t[lang]?.[n], lang);
     for (const k of LINES) for (const [i, t] of (a[k] || []).entries()) text(`${k} ${i + 1}`, t[lang], lang);
   }
   for (const k of [...PAIRS, ...LINES]) if (!a[k]?.length) found.push(`the page about Pablo has no "${k}"`);
-  for (const { id } of [...(a.first || []), ...(a.proof || [])]) if (id !== "about" && !projects.some((p) => p.id === id)) found.push(`the page about Pablo points at ${id}, and that is no project`);
+  for (const { id } of a.proof || []) if (!projects.some((p) => p.id === id)) found.push(`the page about Pablo points at ${id}, and that is no project`);
   for (const { see } of a.checked || []) if (!fs.existsSync(path.join(__dirname, "..", "..", String(see).split("#")[0]))) found.push(`the page about Pablo points at ${see}, and that file is not here`);
   return found;
 }
 
 const write = (cls) => `<a class="${cls}" href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime">Write to me</a>`;
 
-function slide(site) {
+function slide() {
   return `  <div class="slide light me" id="about" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="about-name" style="--own:${COLOUR}" data-colour="${COLOUR}">
    ${both("p", about.label, ' class="what"')}
    ${both("p", about.role, ' class="label"')}
@@ -47,12 +47,6 @@ function slide(site) {
    <ul class="facts">
 ${about.facts.map((t) => `    <li>${both("b", nth(t, 0))}${both("span", nth(t, 1))}</li>`).join("\n")}
    </ul>
-   <h3 data-es="Para empezar">Start here</h3>
-   <ol class="first">
-${about.first.map((t) => `    <li><a href="#${t.id === "about" ? t.id : `${t.id}-built`}">${both("span", t)}</a></li>`).join("\n")}
-    <li class="all"><button type="button" id="all">${both("span", about.all)}</button></li>
-   </ol>
-   ${both("p", site ? about.siteHere : about.here, ' class="can"')}
    <div class="intro">${about.intro.slice(0, 2).map((x) => both("p", x)).join("")}</div>
    ${both("p", about.words, ' class="words"')}
   </div>`;
