@@ -2,6 +2,8 @@ name: Site
 
 # Builds the site of apps/site/ and puts it on GitHub Pages. It runs after each merge to main, so the site and
 # the repository say the same. The gate is the pull request: nothing gets to main without its three checks and the yes of the owner.
+# After the deploy, the live job opens the public address, and it must be the site of this commit. When a job of a run on main
+# fails or hits its time limit, intent-on-failure opens an issue labelled `intent`, or comments on the one that is still open. ops/runbooks.md has the way back.
 # In Settings > Pages, "Source" must be "GitHub Actions". The page has the public key of the reviews, and this job needs no secret.
 
 on:
@@ -46,6 +48,94 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
+    outputs:
+      address: ${{ steps.pages.outputs.page_url }}
     steps:
       - id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # It opens a few addresses as a visitor does, for up to ten minutes, because an older copy can stay in a cache for a while.
+  live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # more than the script waits, so that its log says which address is wrong
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+      # No npm ci: the script needs only node.
+      - name: Open the published site
+        env:
+          ADDRESS: ${{ needs.deploy.outputs.address }}
+        run: node apps/site/live.js "$ADDRESS" "$GITHUB_SHA"
+
+  # The same as in full-tests.yml: one open issue at a time, with the run link and the names of the failed steps, and no log text.
+  # It is the only job that can write an issue; actions: read lists the failed steps. It also runs when the build or the deploy
+  # failed: then the public site is still the one from before, and nobody would see it. A job at its time limit is cancelled and
+  # not failed, so failure() would miss it. A run that a person cancels opens no issue.
+  intent-on-failure:
+    needs: [build, deploy, live]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.build.result != 'success' || needs.deploy.result != 'success' || needs.live.result != 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const title = "Intent: the site was not published, or is not right";
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: context.runId });
+            const why = { failure: "", timed_out: " (time limit)", cancelled: " (stopped, probably at the time limit)" };
+            const failed = jobs.filter((job) => job.conclusion in why).flatMap((job) => {
+              const steps = (job.steps || []).filter((s) => s.conclusion in why).map((s) => `${job.name} / ${s.name}${why[s.conclusion]}`);
+              return steps.length ? steps : [`${job.name}${why[job.conclusion]}`];
+            });
+            const steps = failed.length ? failed.map((s) => `- ${s}`).join("\n") : "- (no failed step was reported; read the run)";
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
+            const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title
+            if (found) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: found.number, body: `It failed again, at ${context.sha}: ${runUrl}\n\nFailed steps:\n${steps}` });
+              core.notice(`Commented on #${found.number}`);
+              return;
+            }
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: "intent", color: "0e8a16", description: "An intent to triage into docs/intent/" });
+            } catch (err) {
+              if (err.status !== 422) throw err; // 422: the label already exists
+            }
+            const body = [
+              "## Problem",
+              `The run of "${context.workflow}" for ${context.sha} failed: ${runUrl}`,
+              "",
+              "Failed steps:",
+              steps,
+              "",
+              "## Outcome",
+              "The public site is the one of the last commit of main, or the last good one is back.",
+              "",
+              "## Who and what it touches",
+              "- Everybody who opens the site. A step of `live` means that the public page is wrong or old. A step before it means that the site is still the one from before.",
+              "- Data or packs: to be found from the run.",
+              "- Build, scripts or release steps: `.github/workflows/site.yml` and `apps/site/`.",
+              "",
+              "## Constraints",
+              "- `ops/runbooks.md`, \"The public site is wrong or down\", has the steps.",
+              "- Read the run's log. Do not paste log text into this issue.",
+              "",
+              "## Open questions",
+              "- Is the site wrong for a visitor, or was the look too early or too strict?",
+              "",
+              "## Done when",
+              "- [ ] The cause is named, and a pull request or a dismissal is linked here.",
+              "- [ ] The next run of the workflow passes, with its job `live`.",
+              "",
+              "## Status",
+              "Proposed.",
+            ].join("\n");
+            const made = await github.rest.issues.create({ owner, repo, title, body, labels: ["intent"] });
+            core.notice(`Opened #${made.data.number}`);

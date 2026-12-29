@@ -9,9 +9,25 @@
 - **The picture of a shared link** is `share.en.jpg` or `share.es.jpg` (1200 by 627) for the front page, made by `node apps/site/share.js` from the first slide, and the picture of its slide for a project, or the one in `pictures/` when it has one. The build stops when the title or the three projects of the first slide changed and the picture did not. No picture says how many projects there are, so it stays true.
 - **Data.** The texts that say "nothing leaves your browser" change here, because a rating does leave it: `SAYS` in `build.js`. The build stops when a page still says the old line.
 
+## The survival guide without a connection
+
+After one visit to the guide, it opens on this site with no connection. `offline-worker.js` becomes `sw.js` in the build, with the list of the files and a version. `offline.js` runs in the guide and says "saved" in "About this guide", only after the worker found each file, with the same text as the page on the screen.
+
+- **The network first, always.** A corrected text shows at once. The copy shows when there is no answer, when the server fails or says that there are too many requests, or when no answer starts in four seconds. After a first long wait the files around the guide wait less, and the guide itself never does.
+- **A copy says so.** The page then has a line with the day of the copy, on the cover, in each part, in each chapter and at the foot of the emergency panel. The day is the one when the browser took that copy.
+- **The other language.** Without a connection, a language that the browser does not have leads to the one that it has.
+- **One whole publish.** Each file counts only when its bytes are the ones of the publish. A new publish takes a whole new copy and removes the old one. When a part has not arrived yet, the old copy stays until the next visit.
+- **What is kept:** the language of the guide that a person opened, the front page around it and the short addresses. No other project and no picture. The guide weighs about 1 MB on the way.
+- **A new file that the guide needs** goes into the list of `offline()` in `build.js`. `npm run check:offline` fails when the page names a file that is not kept.
+- **To take it away,** set `"offline": false` in `site.json`. The build then publishes `offline-remove.js` as `sw.js`. It deletes the copies and removes itself, and no page asks for a worker. Do not revert the change and do not delete the file: without `sw.js` the old worker stays in the browsers that have it. `ops/runbooks.md` has the steps.
+
+The guide on claude.ai has none of this.
+
 `--stand-in` makes a preview whose reviews stay in the browser. `npm run test:site` opens the site in Chromium, in both languages.
 
 The workflow `site.yml` publishes it after each merge to main. The key in `site.json` is the publishable one, and it is public on purpose. The build refuses any other kind.
+
+After each publish, `live.js` opens the public address and says if it is the site of that commit. It finds the commit in `<meta name="site-commit">` of the front page, which only a build in GitHub Actions has. `ops/runbooks.md` says how to put the last good site back, and how to turn the ratings off.
 
 ## Visits
 

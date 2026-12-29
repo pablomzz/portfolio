@@ -6,7 +6,7 @@ const http = require("http");
 const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
-const { build, problems } = require("./build.js");
+const { build, offline, problems } = require("./build.js");
 const { readList } = require("../portfolio/build.js");
 const real = require("./site.json");
 const tools = require("../reviews/tools.json");
@@ -14,15 +14,15 @@ const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
-const config = { address: "https://example.github.io/portfolio/", projects: real.projects, reviews: { url: DB, key: KEY } };
-const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
+const config = { address: "https://example.github.io/portfolio/", projects: real.projects, offline: true, reviews: { url: DB, key: KEY } };
+const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña" },
   en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review" } };
 let bad = 0, good = 0;
 const ok = (name, yes, more = "") => { if (yes) good += 1; else { bad += 1; console.log(`FAIL ${name} ${JSON.stringify(more).slice(0, 500)}`); } };
 
 async function visit(browser, origin, at, { db, seed, broken, width = 390, noStorage, wait = "#stage h1" } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", serviceWorkers: "block" });
   const seen = { asks: [], hosts: new Set(), errors: [], down: false };
   await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), async (route) => {
     const r = route.request(), u = new URL(r.url());
@@ -218,7 +218,7 @@ async function boxes(browser, origin) {
 async function whole(browser, origin, root, shots) {
   const list = readList(), here = Object.keys(real.projects), all = [];
   const see = async (at, { locale = "en-US", width = 390, script = true } = {}) => {
-    const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script }), errors = [];
+    const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script, serviceWorkers: "block" }), errors = [];
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
     const page = await context.newPage(); page.setDefaultTimeout(6000);
     page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
@@ -263,7 +263,7 @@ async function whole(browser, origin, root, shots) {
   })());
   // The count of visits: what it sends, when, and that the page does not need it.
   const counted = async (at, { robot = false, answer = { total: null }, broken = false } = {}, todo = async () => {}) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce" }), sent = [], errors = [];
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce", serviceWorkers: "block" }), sent = [], errors = [];
     if (!robot) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => {
       const u = new URL(r.request().url()); if (u.origin !== DB || broken) return r.abort();
@@ -304,8 +304,69 @@ async function whole(browser, origin, root, shots) {
   }
 }
 
+// The survival guide with no connection, after one visit. The other tests block the worker, because it would hide requests from them.
+// offline-test.js asks the worker the rest: a wrong file, a slow network, no space.
+async function without(browser, origin, root, net) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce" }), errors = [];
+  const visitGuide = async (at) => {
+    const page = await context.newPage(); page.setDefaultTimeout(15000);
+    page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
+    await page.goto(`${origin}/${at}`); await page.waitForURL(/#survival-kit$/);
+    const frame = await (await page.waitForSelector('#frames iframe[src^="projects/survival-kit/"]')).contentFrame();
+    await frame.waitForSelector("#libG button", { state: "attached" });
+    return { page, frame };
+  };
+  const first = await visitGuide("survival-kit/es/"), said = await (await first.frame.waitForSelector("#sobre #kept", { state: "attached" })).textContent();
+  ok("without a connection: the guide says that it is saved, in its language", /aunque no haya conexión/.test(said), said);
+  // Where the emergency button stands, and what is in the panel, with no line of a copy and with it.
+  const places = async ({ frame }) => {
+    const box = (s) => frame.locator(s).first().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); });
+    await frame.evaluate(() => document.fonts.ready.then(() => true));
+    const button = await box("#sosBtn"), free = await frame.evaluate(() => { const r = document.querySelector("#sosBtn").getBoundingClientRect(); return Boolean(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest("#sosBtn")); });
+    await frame.click("#sosBtn");
+    return [button, free, await box('#sos a[href="tel:911"]'), await box('#sos a[href="tel:107"]'), await box("#sosTabs"), await box("#sosL")].join(" ");
+  };
+  const clean = await first.frame.locator(".copied").count(), before = await places(first);
+  await first.page.close();
+  net.down = true;
+  const second = await visitGuide("survival-kit/"), day = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
+  const cover = await second.frame.locator("#home .copied").isVisible(), after = await places(second), lines = await second.frame.locator(".copied").allTextContents();
+  ok("without a connection: the guide says that it is a copy, and from which day", clean === 0 && cover && lines.length === 4 && lines.every((t) => t.includes(day)), { clean, cover, lines, day });
+  ok("without a connection: the line covers and moves neither the emergency button nor the panel", before === after && before.includes("true"), { before, after });
+  ok("without a connection: the line stays inside the screen, and can be read", await second.frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll(".copied")].every((e) => parseFloat(getComputedStyle(e).fontSize) >= 14)));
+  ok("without a connection: the short address opens the guide, with its library and its emergency numbers", await second.frame.locator("#libG button").count() > 20 && await second.frame.locator('#sos a[href="tel:107"]').first().isVisible(), second.page.url());
+  // A press on "English", which this browser does not have: the Spanish guide stays.
+  await second.frame.click("#sosX");
+  await second.page.click("#bar .tongue"); await second.page.waitForTimeout(2500);
+  const stays = second.page.frames().find((f) => f.url().includes("/projects/survival-kit/"));
+  ok("without a connection: a press on English leaves the guide in the language that the browser has, and says so", Boolean(stays) && /[?&]instead=en/.test(stays.url()) && /English version/.test(await stays.locator("#home .copied").textContent()) && !(await second.page.locator("#note").textContent()), stays?.url());
+  await second.page.evaluate(() => { localStorage.setItem("portfolio/lang", "es"); });
+  await second.page.close();
+  net.down = false;
+  // A correction: it shows at the next visit, and then without a connection too.
+  // The mark of the correction is the last thing in a large page, so the check waits for the browser to read that far.
+  const corrected = (v) => v.frame.waitForSelector("#corrected", { state: "attached", timeout: 10000 }).then(() => true, () => false);
+    const file = path.join(root, "projects", "survival-kit", "index.html"); fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<p id="corrected">x</p></body>')); offline(root);
+  const version = /"version": "(\w+)"/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"))[1], third = await visitGuide("#survival-kit");
+  ok("a corrected guide shows at the next visit", await corrected(third));
+  // The new worker takes its whole copy, and then removes the old one. waitForFunction does not wait for a promise to be true, so this asks again.
+  let boxes = [];
+  for (const until = Date.now() + 15000; Date.now() < until; await third.page.waitForTimeout(200)) {
+    boxes = (await third.page.evaluate(() => caches.keys())).filter((k) => k.startsWith("portfolio-guide "));
+    if (boxes.length && boxes.every((k) => k.includes(version))) break;
+  }
+  ok("a corrected guide replaces the saved copy", boxes.length > 0 && boxes.every((k) => k.includes(version)), { boxes, version });
+  await third.page.close();
+  net.down = true;
+  const last = await visitGuide("#survival-kit");
+  const kept = await corrected(last);
+  ok("a corrected guide shows without a connection too", kept && !errors.length, { errors, url: last.frame.url(), boxes: await last.page.evaluate(() => caches.keys()), copy: await last.frame.locator(".copied").allTextContents() });
+  net.down = false; await context.close();
+}
+
 async function main(shots) {
   const secret = "sb_" + "secret_x", needs = { ...config, projects: { coreuta: "coreuta" } };
+  ok("a site.json that does not say if the guide is kept stops the build", problems({ ...config, offline: undefined }).some((p) => /offline needs/.test(p)));
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
   ok("a project that needs claude.ai stops the build", problems(needs).some((p) => /needs claude\.ai/.test(p)));
   ok("a project that could open here, and has no place, stops the build", problems({ ...config, projects: { "mas-cerca": "vaiven" } }).some((p) => /site\.json can give it a place/.test(p)));
@@ -317,7 +378,8 @@ async function main(shots) {
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
   ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
-  const server = http.createServer((req, res) => {
+  const net = { down: false }, server = http.createServer((req, res) => {
+    if (net.down) return req.socket.destroy();
     let f = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, "http://x").pathname))); if (f.endsWith(path.sep)) f += "index.html";
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return res.writeHead(404).end();
     res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); return fs.createReadStream(f).pipe(res);
@@ -326,7 +388,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }
