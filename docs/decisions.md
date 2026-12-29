@@ -21,7 +21,7 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 ## Publishing
 
 - The owner says yes before a merge or a publish ([workflow](../CLAUDE.md), [gates](project/README.md)).
-- On 29 December 2026 the owner said not to update the page on claude.ai. It can differ from the site until the owner asks for an update.
+- The page on claude.ai does not follow the site by itself. It is updated when the owner asks, as on 29 December 2026.
 - [The ratings box](../apps/reviews/README.md) and [the visit count](../apps/site/README.md) have their own decisions.
 
 ## What we do not do
