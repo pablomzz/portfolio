@@ -698,7 +698,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   const es = locale.startsWith("es"), at = `where to start, ${width}, ${es ? "Spanish" : "English"}: `, errors = [], t = (x) => x[es ? "es" : "en"], ids = projects.map((p) => p.id);
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, locale });
   await context.addInitScript(claudeAi);
-  const page = await openPage(context, url, errors), cards = ["ai-coach-kit", "survival-kit", "noche-de-los-museos"], others = ["augenloop-toolkit", "ai-native-sdlc", ...projects.filter((p) => p.group === "life" && ![...cards, "movie-picks", "coreuta"].includes(p.id)).map((p) => p.id)];   // The owner chose these three on 28 December 2026.
+  const page = await openPage(context, url, errors), cards = ["noche-de-los-museos", "survival-kit", "ai-coach-kit"], others = ["augenloop-toolkit", "ai-native-sdlc", ...projects.filter((p) => p.group === "life" && ![...cards, "movie-picks", "coreuta"].includes(p.id)).map((p) => p.id)];   // The owner chose these three, and their order, on 28 December 2026.
   await page.waitForFunction(() => [...document.querySelectorAll("#start img")].every((i) => i.complete && i.naturalWidth > 0));
   await page.waitForTimeout(400);
   const seen = await page.evaluate(() => {
