@@ -6,7 +6,9 @@
 // there, and a person goes on to the project in the page. es/ and en/ do the same for the front page, in one language.
 // The build adds what a site of its own needs: texts for shared links, the ratings box, and a rule for the browser (Content-Security-Policy)
 // that lets a page talk to the reviews database and to nothing else.
+// The survival guide also opens here without a connection, after one visit: offline-worker.js.
 // With no database in site.json there is no ratings box. --stand-in puts one in that saves only in the browser: for a preview, never for the site.
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const portfolio = require("../portfolio/build.js");
@@ -47,6 +49,11 @@ const ONLY = { "survival-kit": "stars" };
 // The pages of a project that have a box, besides its first one.
 const ALSO = { "augenloop-toolkit": /^tools\/(?!method\.)[\w-]+\.html$/ };
 
+// The project that a browser keeps for a time without a connection.
+const GUIDE = "survival-kit";
+// The projects with the same map of the streets, which is 1 MB of each page.
+const MAPS = ["noche-de-los-museos", "cordoba-cultural"];
+
 // What the picture of a shared link was made from, beside what the first slide says.
 function shareIsNew() {
   const file = path.join(__dirname, "share.json");
@@ -71,7 +78,7 @@ function problems(config) {
   ];
 }
 
-const policy = (connect) => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${connect || "'none'"}; base-uri 'none'; form-action 'none'">`;
+const policy = (connect, more = "") => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${connect || "'none'"}; base-uri 'none'; form-action 'none'${more}">`;
 const shared = ({ title, line, here, picture, lang }) => `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(line)}"><meta property="og:url" content="${here}"><meta property="og:type" content="website"><meta property="og:image" content="${picture.url}"><meta property="og:image:width" content="${picture.wide}"><meta property="og:image:height" content="${picture.high}"><meta property="og:image:alt" content="${esc(picture.alt)}"><meta property="og:site_name" content="${esc(about.name)}"><meta property="og:locale" content="${lang === "es" ? "es_AR" : "en_US"}"><meta name="twitter:card" content="summary_large_image">`;
 
 // Some tools write a whole page of their own, for a report, so the page itself has the first <head> and the last </body>.
@@ -98,15 +105,34 @@ function addProject(p, dir, config, standIn) {
       if (TOO_MUCH.test(text)) throw new Error(`${file} still says that nothing leaves the browser, and a review does: ${TOO_MUCH.exec(text)[0]}`);
       fs.writeFileSync(file, text);
     }
-    const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`;
+    const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`, kept = p.id === GUIDE && name === "index.html";
     add(file, {
-      first: policy(has ? url : ""),
+      first: policy(has ? url : "", kept ? "; worker-src 'self'" : ""),
       look: has ? `<link rel="stylesheet" href="${up}reviews/reviews.css">` : "",
-      last: has ? (standIn ? one("stand-in.js") : "") + one("reviews.js", ` data-project="${p.id}" data-url="${esc(url)}" data-key="${esc(key)}"${ONLY[p.id] ? ` data-only="${ONLY[p.id]}"` : ""}`) + one(`projects/${p.id}.js`) : "",
+      last: (kept ? `<script defer src="${up}offline.js"></script>\n` : "") + (has ? (standIn ? one("stand-in.js") : "") + one("reviews.js", ` data-project="${p.id}" data-url="${esc(url)}" data-key="${esc(key)}"${ONLY[p.id] ? ` data-only="${ONLY[p.id]}"` : ""}`) + one(`projects/${p.id}.js`) : ""),
     });
   }
   if (box) for (const lang of ["es", "en"]) says[lang].forEach(([from, , least], i) => { if ((told[`${lang} ${i}`]?.size || 0) < least) throw new Error(`${p.id} says this in ${told[`${lang} ${i}`]?.size || 0} pages and not in ${least}: ${from}`); });
   return box;
+}
+
+// The two projects of a map read the streets from one file, so a person who opens both, or changes the language, loads them once.
+function shareStreets(dest) {
+  const pages = MAPS.map((id) => path.join(dest, "projects", id)).filter((d) => fs.existsSync(d)).flatMap(files).filter((f) => f.endsWith(".html")).map((file) => ({ file, text: fs.readFileSync(file, "utf8") }));
+  const line = /^const B=\{"o":.*\n/m, map = /<script src="(?:\.\.\/)*lib\/leaflet\.js"><\/script>\n/, [streets] = line.exec(pages[0]?.text) || [];
+  if (!streets || pages.length < 2 || pages.some(({ text }) => line.exec(text)?.[0] !== streets || !map.test(text))) return pages.length && console.warn("WARN the maps do not have the same streets, so each page keeps its own");
+  fs.writeFileSync(path.join(dest, "projects", "streets.js"), streets);
+  for (const { file, text } of pages) fs.writeFileSync(file, text.replace(line, "").replace(map, (tag) => `${tag}<script src="${"../".repeat(path.relative(path.join(dest, "projects"), file).split(path.sep).length - 1)}streets.js"></script>\n`));
+}
+
+// The worker that keeps the guide, with the mark of each file that the guide needs. It comes last, because it reads the finished files.
+// The fonts of Google and the ratings are not in the list: the guide shows without them.
+function offline(dest, short = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8")).projects[GUIDE]) {
+  const own = languages.PROJECTS[GUIDE].own, marks = (list) => Object.fromEntries(list.filter((f) => fs.existsSync(path.join(dest, f))).map((f) => [f, crypto.createHash("sha256").update(fs.readFileSync(path.join(dest, f))).digest("hex")]));
+  fs.copyFileSync(path.join(__dirname, "offline.js"), path.join(dest, "offline.js"));
+  const list = { all: marks(["index.html", "inside.js", "offline.js", "reviews/reviews.css", ...["", "es/", "en/"].map((l) => `${short}/${l}index.html`)]), pages: Object.fromEntries(["es", "en"].map((l) => [l, marks([`projects/${GUIDE}/${l === own ? "" : l + "/"}index.html`])])) };
+  const version = crypto.createHash("sha256").update(JSON.stringify(list)).digest("hex").slice(0, 12);
+  fs.writeFileSync(path.join(dest, "sw.js"), `const PUBLISH = ${JSON.stringify({ version, ...list }, null, 1)};\n${fs.readFileSync(path.join(__dirname, "offline-worker.js"), "utf8")}`);
 }
 
 // A short address: what a shared link shows, and then the page. An address with a language in it asks for that language.
@@ -130,14 +156,21 @@ ${shared({ title: name, line, here, picture, lang })}
 `;
 };
 
+// The JPEG of a project is only for its shared link: LinkedIn and others may not read a WebP. The slides have pictures of their own.
+function linkPicture(dest, id, lang) {
+  const own = ownPicture(id, lang), file = own ? `share-${id}.${lang}.jpg` : `${id}.${lang}.jpg`;
+  fs.copyFileSync(own ? path.join(__dirname, "pictures", `${id}.${lang}.jpg`) : path.join(__dirname, "..", "portfolio", "pictures", file), path.join(dest, "pictures", file));
+  return { file: `pictures/${file}`, wide: 1440, high: own ? 754 : 900 };
+}
+
 function addDoors(dest, config) {
   const url = (file) => config.address + file, write = (at, d) => { fs.mkdirSync(path.join(dest, at), { recursive: true }); fs.writeFileSync(path.join(dest, at, "index.html"), door({ ...d, at, config })); };
   for (const p of portfolio.readList()) {
     const now = `${config.projects[p.id] || p.id}/`, was = `${storeOf(p.id)}/`;
     // A project that got a new id keeps its old short address too, for a link that somebody shared.
     for (const to of storeOf(p.id) === p.id ? [now] : [now, was]) for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
-      const t = lang === "es" ? p.es : p;
-      write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: ownPicture(p.id, lang) ? { url: url(`pictures/share-${p.id}.${lang}.jpg`), wide: 1440, high: 754, alt: t.name } : { url: url(`pictures/${p.id}.${lang}.jpg`), wide: 1440, high: 900, alt: t.name } });
+      const t = lang === "es" ? p.es : p, { file, ...size } = linkPicture(dest, p.id, lang);
+      write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: { url: url(file), ...size, alt: t.name } });
     }
   }
   for (const lang of ["es", "en"]) write(`${lang}/`, { ...front(lang, config), lang, chosen: true, to: "", spot: "" });
@@ -157,9 +190,9 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
     fs.mkdirSync(path.join(dest, "reviews", "projects"), { recursive: true });
     for (const f of ["reviews.js", "reviews.css", ...(standIn ? ["stand-in.js"] : []), ...boxes.map((p) => `projects/${p.id}.js`)]) fs.copyFileSync(path.join(reviews, f), path.join(dest, "reviews", f));
   }
+  shareStreets(dest);
   addDoors(dest, config);
   for (const lang of ["es", "en"]) fs.copyFileSync(path.join(__dirname, `share.${lang}.jpg`), path.join(dest, `share.${lang}.jpg`));
-  for (const f of fs.readdirSync(path.join(__dirname, "pictures"))) fs.copyFileSync(path.join(__dirname, "pictures", f), path.join(dest, "pictures", `share-${f}`));
   const wrong = TOO_MUCH.exec(fs.readFileSync(path.join(dest, "index.html"), "utf8"));
   if (wrong) throw new Error(`the front page still says that nothing leaves the browser, and a review does: ${wrong[0]}`);
   const page = path.join(dest, "index.html"), { name, line, picture } = front("en", config), { url, key } = config.reviews;
@@ -169,6 +202,7 @@ ${policy(url)}
 <link rel="canonical" href="${config.address}">${url ? `\n<script defer src="visits.js" data-url="${esc(url)}" data-key="${esc(key)}" data-here="${here.join(" ")}"></script>` : ""}
 <link rel="alternate" hreflang="es" href="${config.address}es/"><link rel="alternate" hreflang="en" href="${config.address}en/">
 ${shared({ title: name, line, here: config.address, picture, lang: "en" })}`));
+  if (here.includes(GUIDE)) offline(dest, config.projects[GUIDE]);
   return list.length;
 }
 
@@ -177,4 +211,4 @@ if (require.main === module) {
   if (!dest) { console.error("usage: node apps/site/build.js <new folder> [--stand-in]"); process.exit(2); }
   console.log(`built ${dest}: ${build(dest, { standIn: flag === "--stand-in" })} projects open on the site`);
 }
-module.exports = { build, problems, SAYS };
+module.exports = { build, problems, offline, SAYS };

@@ -6,7 +6,7 @@ const http = require("http");
 const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
-const { build, problems } = require("./build.js");
+const { build, offline, problems } = require("./build.js");
 const { readList } = require("../portfolio/build.js");
 const real = require("./site.json");
 const tools = require("../reviews/tools.json");
@@ -15,14 +15,14 @@ const { database } = require("../reviews/stand-in.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
 const config = { address: "https://example.github.io/portfolio/", projects: real.projects, reviews: { url: DB, key: KEY } };
-const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg" };
+const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña" },
   en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review" } };
 let bad = 0, good = 0;
 const ok = (name, yes, more = "") => { if (yes) good += 1; else { bad += 1; console.log(`FAIL ${name} ${JSON.stringify(more).slice(0, 500)}`); } };
 
 async function visit(browser, origin, at, { db, seed, broken, width = 390, noStorage, wait = "#stage h1" } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: { width, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: "reduce", serviceWorkers: "block" });
   const seen = { asks: [], hosts: new Set(), errors: [], down: false };
   await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), async (route) => {
     const r = route.request(), u = new URL(r.url());
@@ -218,7 +218,7 @@ async function boxes(browser, origin) {
 async function whole(browser, origin, root, shots) {
   const list = readList(), here = Object.keys(real.projects), all = [];
   const see = async (at, { locale = "en-US", width = 390, script = true } = {}) => {
-    const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script }), errors = [];
+    const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script, serviceWorkers: "block" }), errors = [];
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
     const page = await context.newPage(); page.setDefaultTimeout(6000);
     page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
@@ -263,7 +263,7 @@ async function whole(browser, origin, root, shots) {
   })());
   // The count of visits: what it sends, when, and that the page does not need it.
   const counted = async (at, { robot = false, answer = { total: null }, broken = false } = {}, todo = async () => {}) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce" }), sent = [], errors = [];
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce", serviceWorkers: "block" }), sent = [], errors = [];
     if (!robot) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false }));
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => {
       const u = new URL(r.request().url()); if (u.origin !== DB || broken) return r.abort();
@@ -304,6 +304,39 @@ async function whole(browser, origin, root, shots) {
   }
 }
 
+// The survival guide with no connection, after one visit. The other tests block the worker, because it would hide requests from them.
+// offline-test.js asks the worker the rest: a wrong file, a slow network, no space.
+async function without(browser, origin, root, net) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US", reducedMotion: "reduce" }), errors = [];
+  const visitGuide = async (at) => {
+    const page = await context.newPage(); page.setDefaultTimeout(15000);
+    page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
+    await page.goto(`${origin}/${at}`); await page.waitForURL(/#survival-kit$/);
+    const frame = await (await page.waitForSelector('#frames iframe[src^="projects/survival-kit/"]')).contentFrame();
+    await frame.waitForSelector("#libG button", { state: "attached" });
+    return { page, frame };
+  };
+  const first = await visitGuide("survival-kit/es/"), said = await (await first.frame.waitForSelector("#sobre #kept", { state: "attached" })).textContent();
+  ok("without a connection: the guide says that it is saved, in its language", /aunque no haya conexión/.test(said), said);
+  await first.page.close();
+  net.down = true;
+  const second = await visitGuide("survival-kit/");
+  await second.frame.click("#sosBtn");
+  ok("without a connection: the short address opens the guide, with its library and its emergency numbers", await second.frame.locator("#libG button").count() > 20 && await second.frame.locator('#sos a[href="tel:107"]').first().isVisible(), second.page.url());
+  await second.page.close();
+  net.down = false;
+  // A correction: it shows at the next visit, and then without a connection too.
+  const file = path.join(root, "projects", "survival-kit", "index.html"); fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<p id="corrected">x</p></body>')); offline(root);
+  const version = /"version": "(\w+)"/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"))[1], third = await visitGuide("#survival-kit");
+  ok("a corrected guide shows at the next visit", await third.frame.locator("#corrected").count() === 1);
+  await third.page.waitForFunction((v) => caches.keys().then((all) => all.some((k) => k.includes(v)) && all.every((k) => !k.startsWith("portfolio-guide ") || k.includes(v))), version);
+  await third.page.close();
+  net.down = true;
+  const last = await visitGuide("#survival-kit");
+  ok("a corrected guide shows without a connection too", await last.frame.locator("#corrected").count() === 1 && !errors.length, errors);
+  net.down = false; await context.close();
+}
+
 async function main(shots) {
   const secret = "sb_" + "secret_x", needs = { ...config, projects: { coreuta: "coreuta" } };
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
@@ -317,7 +350,8 @@ async function main(shots) {
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
   ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
-  const server = http.createServer((req, res) => {
+  const net = { down: false }, server = http.createServer((req, res) => {
+    if (net.down) return req.socket.destroy();
     let f = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, "http://x").pathname))); if (f.endsWith(path.sep)) f += "index.html";
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return res.writeHead(404).end();
     res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); return fs.createReadStream(f).pipe(res);
@@ -326,7 +360,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }

@@ -364,10 +364,15 @@ function turn(item,f){
 const at=i=>Math.min(slides[i].offsetLeft-slides[0].offsetLeft,box.scrollWidth-box.clientWidth);
 const off=i=>Math.abs(box.scrollLeft-at(i))>2;
 const nearest=()=>slides.reduce((best,_,i)=>Math.abs(at(i)-box.scrollLeft)<Math.abs(at(best)-box.scrollLeft)?i:best,0);
-// Only the picture that shows and its neighbours load, in one language, and none under an open project.
-function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1])for(const img of slides[i]?.querySelectorAll('img')||[]){const src=`pictures/${img.dataset.of||slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+// Only the picture that shows and its neighbours load, in one language, and none under an open project. The neighbours wait until the first screen is there, or the person moves.
+// The browser takes the width that fits (sizes comes from build.js).
+let beside=document.readyState==='complete';
+const WIDTHS={{widths}},pictureOf=(id,width)=>`pictures/${id}.${lang}.${width}.webp`;
+function pictures(){if(ready&&!away())for(const i of beside?[now,now+1,now-1]:[now])for(const img of slides[i]?.querySelectorAll('img')||[]){const id=img.dataset.of||slides[i].id,src=pictureOf(id,WIDTHS.at(-1));if(img.getAttribute('src')!==src){img.srcset=WIDTHS.map(w=>`${pictureOf(id,w)} ${w}w`).join();img.src=src}}}
+addEventListener('load',()=>{beside=true;pictures()},{once:true});
 const isProject=i=>i>0&&i<last;   // the first slide says where to start and the last one is about Pablo, so they have no number
 function mark(i){
+ if(begun&&i!==now)beside=true;
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('#count').textContent=isProject(i)?`${i} / ${last-1}`:'';

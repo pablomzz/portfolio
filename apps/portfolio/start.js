@@ -22,11 +22,11 @@ function problems(projects, s = start) {
   ];
 }
 
-// door, status, mark and part come from build.js, so a card opens its project and looks as its slide does.
-function slide(projects, { site, colour, door, status, mark, part }) {
+// door, status, mark, part and sizes come from build.js, so a card opens its project and looks as its slide does.
+function slide(projects, { site, colour, door, status, mark, part, sizes }) {
   const ask = (p) => start.asks[p.id], name = (p) => ({ en: p.name, es: p.es.name });
   const card = (p) => `    <li style='${mark(p)};${part(p.phone)}'>
-     <span class="pic" aria-hidden="true"><img alt="" data-of="${p.id}" width="1440" height="900"></span>
+     <span class="pic" aria-hidden="true"><img alt="" data-of="${p.id}" sizes="${sizes(p)}" width="1440" height="900"></span>
      <div><h3>${both("span", ask(p))}</h3><p>${both("span", name(p))}${p.status === "published" ? "" : ` ${status(p)}`}</p>
      <p class="act"><a ${door(p, "Try it", "Probalo", start.parts?.[p.id])}</span><span class="vh">: ${both("span", name(p))}</span></a><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a></p></div>
     </li>`;
