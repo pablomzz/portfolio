@@ -316,9 +316,13 @@ function person(id){for(var i=0;i<S.people.length;i++)if(S.people[i].id===id)ret
 function pname(id){var p=person(id);return p?(p.name||'Sin nombre'):'?'}
 function gasto(id){for(var i=0;i<S.gastos.length;i++)if(S.gastos[i].id===id)return S.gastos[i];return null}
 function pair(t){return t.from+'>'+t.to}
-function sent(k){var step=S.step||100;return Math.round((S.done[k]||0)/step)*step}
+function sent(k){var step=S.step||100;return Math.round(((S.done||{})[k]||0)/step)*step}
 // The ticks with a sum, as [who sent it, who got it, the sum, the pair]. When both have left the bill there is no name to say.
 function sends(){return Object.keys(S.done||{}).filter(sent).map(function(k){var p=k.split('>');return [p[0],p[1],sent(k),k]}).filter(function(x){return person(x[0])||person(x[1])})}
+// What is left of a transfer after its tick. When too much was sent, the rest goes back the other way.
+function rest(t){var left=t.amount-sent(pair(t));return left<0?{from:t.to,to:t.from,amount:-left}:{from:t.from,to:t.to,amount:left}}
+// What a tick takes off a debt, in cents. A tick with the sum of the transfer pays the debt, also the cents that the rounding hides.
+function paidOff(t){var was=sent(pair(t));return was===t.amount?t.debt:was?S.done[pair(t)]:0}
 function sname(id){return person(id)?pname(id):'alguien que salió de la cuenta'}
 function nid(pre){S.seq=(S.seq||1)+1;return pre+S.seq}
 
@@ -407,15 +411,19 @@ function buildText(r){
   L.push('*'+(S.name||'Cuentas de la salida')+'*');
   L.push('Total: '+money(r.total)+(r.tipTotal?' (incluye propina '+S.tipPct+'%: '+money(r.tipTotal)+')':''));
   L.push('');
-  if(r.transfers.length){
-    L.push('*Transferencias*');
-    r.transfers.forEach(function(t){
+  var open=r.transfers.map(rest).filter(function(t){return t.amount}),was=sends(),fits=function(x){return r.transfers.some(function(t){return pair(t)===x[3]})},line=function(x){L.push('• '+sname(x[0])+' → '+sname(x[1])+': '+money(x[2]))};
+  if(open.length){
+    L.push(was.some(fits)?'*Falta transferir*':'*Transferencias*');
+    open.forEach(function(t){
       var to=person(t.to);
       L.push('• '+pname(t.from)+' → '+pname(t.to)+': '+money(t.amount)+(to&&to.alias?'\n   alias: '+to.alias:''));
     });
   }else L.push(even(r));
-  if(sends().length)L.push('*Ya se transfirió (no está descontado arriba)*');
-  sends().forEach(function(x){L.push('• '+sname(x[0])+' → '+sname(x[1])+': '+money(x[2]))});
+  if(was.some(fits))L.push('*Ya se transfirió*');
+  was.filter(fits).forEach(line);
+  was=was.filter(function(x){return !fits(x)});
+  if(was.length)L.push('*Ya se transfirió (no está descontado arriba)*');
+  was.forEach(line);
   L.push('');L.push('*Detalle por persona*');
   S.people.forEach(function(p){
     var a=r.acc[p.id];
@@ -466,10 +474,12 @@ function renderResults(){
     return '<option value="'+o[0]+'"'+(S.step===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label></div>';
 
   h+='<div class="card"><h3>Qué consumió cada persona</h3><div class="stack" style="gap:10px">'+S.people.map(function(p){
-    var a=r.acc[p.id],b=a.balance,pill=Math.abs(b)<100?'<span class="pill ok">Está al día</span>'
+    var a=r.acc[p.id],b=a.balance,out=0,got=0;
+    r.transfers.forEach(function(t){if(t.from===p.id){b+=paidOff(t);out+=sent(pair(t))}if(t.to===p.id){b-=paidOff(t);got+=sent(pair(t))}});
+    var pill=Math.abs(b)<100?'<span class="pill ok">Está al día</span>'
       :b<0?'<span class="pill owe num">Debe '+money(-b)+'</span>':'<span class="pill get num">Recibe '+money(b)+'</span>';
     return '<div class="who"><span class="name">'+esc(p.name||'Sin nombre')+'</span>'+pill+
-      '<span class="gsub num">Consumió '+money(a.consumed)+' · Puso '+money(a.paid)+'</span>'+
+      '<span class="gsub num">Consumió '+money(a.consumed)+' · Puso '+money(a.paid)+(out?' · Ya transfirió '+money(out):'')+(got?' · Ya recibió '+money(got):'')+'</span>'+
       (a.lines.length?'<details><summary>Ver el detalle</summary><ul class="lines">'+a.lines.map(function(l){
         return '<li><span>'+esc(l.label)+(l.n>1?' <span class="muted">(1/'+l.n+')</span>':'')+'</span><span class="num">'+money(l.share)+'</span></li>'}).join('')+'</ul></details>':'')+'</div>'}).join('')+'</div></div>';
 
