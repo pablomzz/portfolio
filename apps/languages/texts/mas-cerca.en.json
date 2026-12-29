@@ -319,5 +319,7 @@
  "Para hacerse de a dos": "For two people",
  "preguntas": "questions",
  "Si una pregunta no es para hoy, sigan con la próxima.": "If a question is not for today, go to the next one.",
- "Poner nombres y ver cómo es": "Add names and see how it works"
+ "Poner nombres y ver cómo es": "Add names and see how it works",
+ "Sigue el reloj del paso ${0}:": "The clock of step ${0} is still on:",
+ "Parar el reloj": "Stop the clock"
 }
