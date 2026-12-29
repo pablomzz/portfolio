@@ -22,7 +22,7 @@ npm run lint             # ESLint on the build, tools and tests
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the kit's full page to `../reinvention-kit.html`. `node build.js <file>` builds to another path. |
-| `npm run check` | Runs the 41 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
+| `npm run check` | Runs the 42 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
 | `npm run later` | The same with a clock that is 400 days ahead, to see what turns red by itself. |
 | `npm run test:quality` | Asks each page of the 10+ projects the same hard questions in Chromium, in both languages: a phone of 320 pixels, axe in light and dark, the Tab key, less motion, no storage, damaged storage, and other sites that never answer. Then it plays a few real mistakes again. `npm run test:quality -- <id>` does one project, and `npm run test:quality -- all "part of a name"` runs only the stories with that name. |
 | `npm run check:intent` | Checks each intent's format, that a coach-facing change links an Accepted intent, and the issue form against the template. |
@@ -49,6 +49,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run test:kit` | Opens the kit on its own page in Chromium, without the job board. |
 | `npm run check:job-files` | Sends one made-up role through every file that reads or writes the job files, and compares its fields by name. A field that moves in one file only turns it red. |
 | `npm run check:refresh` | Tests the refresh scripts: the weekly comparison of every project, the link check, the job rules and the merge, the check of new kit items, and the good news list. It reads no site. |
+| `npm run check:live` | Builds the site, serves it on this computer, breaks it in several ways, and tests that `apps/site/live.js` sees each one. That script looks at the public address after each deploy. |
 | `npm run check:private` | Fails when a personal file or a personal address is in the repository. |
 | `npm run check:push` | Reads every commit that is not on a remote yet, and fails on a secret, a personal file or a personal email address in any of them. |
 | `npm run lint` | `lint:tools` (ESLint on the build, tools and tests) and `lint:src` (the page source as the build joins it). Any error or warning fails; prefix a name with `_` to keep it unused on purpose. |
