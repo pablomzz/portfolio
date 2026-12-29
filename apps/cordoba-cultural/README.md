@@ -1,6 +1,6 @@
 # Córdoba Cultural
 
-A map of what is on in the city of Córdoba, Argentina: activities by day, routes on foot that join them, and the museums, cinemas, theatres, cultural centres and coffee shops around them. It is for a person who has a free afternoon and wants to know what is near and open. It is not the page of any organiser.
+A map of what is on in the city of Córdoba, Argentina: activities by day, routes on foot that join them, and the places around them in three layers: culture, food and outdoors. It is for a person who has a free afternoon and wants to know what is near and open. It is not the page of any organiser.
 
 It grew from `apps/noche-de-los-museos/`, the map of one night. That night ends, and a city does not, so here the content changes each week.
 
@@ -10,6 +10,7 @@ It grew from `apps/noche-de-los-museos/`, the map of one night. That night ends,
 - **Recorridos:** routes that join places and activities of one day. A route shows only when it has a day to go out.
 - **Mi recorrido:** build a route, change its order, make it shorter, and copy it for a group.
 - **Lugares:** every place, by kind, by name or by street, with its hours when a source gives them.
+- **Capas:** turn culture, food or outdoors on and off, on the map and in the list. Food has coffee shops, lomitos, hamburgers, pizza, empanadas, ice cream and beer. Outdoors has parks, squares and reserves.
 - **Fuentes:** each source of the agenda, the pages to read each week, and the Instagram accounts that publish activities.
 
 ## What is here
@@ -27,11 +28,14 @@ It grew from `apps/noche-de-los-museos/`, the map of one night. That night ends,
 ## Limits
 
 - An activity can change after its source was read. The page says so, and links the source.
-- The hours of most coffee shops are not here, because no source gave them. Hours can also change on holidays and in January.
+- The food is a short list, and not a guide to every place. Each one was named by a guide, a news note, a contest or the city, and nobody of this project tried them.
+- The hours of most places to eat are not here, because no source gave them. Hours can also change on holidays and in January.
 - When a source names no days, the page says that they are missing.
 - A walk is measured on a simple map of the streets. It can differ from the one of a phone by some metres.
 - The dotted line of a person's own route joins the places directly. Its length is measured along the streets.
-- Layers on the map, such as bus lines or green areas, are an idea for later.
+- The point of some places comes from the number of their street, so it can be some doors away.
+- The Parque Bustos has no point of its own, because no source gave one. The Parque del Chateau, opposite, names it.
+- Bus lines on the map are an idea for later.
 
 ## Whose data
 

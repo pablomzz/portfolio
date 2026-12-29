@@ -10,6 +10,8 @@ A map of what is on in the city of Córdoba, Argentina, with routes on foot. A w
 - The clock is the one of Córdoba. Check: `the day and the hour are the ones of Córdoba, also after midnight in Greenwich`
 - A holiday says that places may close. Check: `the holidays are the ones of the calendar, and the agenda warns about them`
 - A route of a person stays in their browser, and damaged data does not break the page. Check: `a damaged route of a person opens as an empty one, and a place that is gone is left out`
+- A place to eat enters only when a guide, a news note, a contest or the city names it. Check: `node apps/cordoba-cultural/data-test.js`, `each place to eat says who names it, and the list of sources has each source of a place`
+- A layer that is off never hides a stop of the open route, or of the person's own one. Check: `a layer that is off never hides a stop of the open route, or a place of the person's own route`
 - The texts of an activity are our own words, and short. Check: none, a person reads them
 
 ## Commands
@@ -22,4 +24,5 @@ A map of what is on in the city of Córdoba, Argentina, with routes on foot. A w
 - The data has both languages side by side (`es`, `en`). Only the texts of `source/index.html` need `apps/languages/`.
 - Days of the week go from 0, Sunday, to 6. `on` is one day. `from`, `to` and `days` are a season.
 - Set `window.__ts` to a time to see another day.
-- Two sources can give two times. Take the hours on which both agree, and say it in `note`, as at the MMAU.
+- Two sources can give two times. Take the hours on which both agree, say it in `note`, and put the second page in `also`, as at the Jardín Botánico.
+- A new kind of place goes in `LAYERS` of `data.js` and in `LAYER`, `PLACE`, `ONE`, `ICON` and the colours of the page.

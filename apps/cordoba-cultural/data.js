@@ -4,7 +4,13 @@ const path = require("path");
 const crypto = require("crypto");
 
 const read = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, "source", name), "utf8"));
-const PLACE_KINDS = ["museo", "cine", "teatro", "cafe", "centro", "musica"];
+// The kinds of places, by the layer of the map that shows them. source/index.html has the same list, and data-test.js compares the two.
+const LAYERS = {
+  cultura: ["museo", "cine", "teatro", "centro", "musica"],
+  comida: ["cafe", "lomito", "hamburguesa", "pizza", "empanada", "helado", "cerveza"],
+  verde: ["parque", "plaza", "reserva"],
+};
+const PLACE_KINDS = Object.values(LAYERS).flat();
 const KINDS = ["musica", "cine", "teatro", "muestra", "paseo", "taller", "infancias", "encuentro"];
 // The city, and not the towns around it.
 const CITY = { south: -31.5, north: -31.3, west: -64.32, east: -64.08 };
@@ -50,7 +56,12 @@ function problems({ places, activities, routes, sources }) {
     if (p.fee !== undefined && !["free", "paid"].includes(p.fee)) bad.push(`${p.id}: a fee is free or paid`);
     if (p.note && !both(p.note)) bad.push(`${p.id}: its note needs both languages`);
     for (const h of p.hours || []) if (!h.at || !h.until || !h.days) bad.push(`${p.id}: its hours need the days, and when it opens and closes`); else rule(h, p.id, bad);
+    for (const k of ["always", "play"]) if (p[k] !== undefined && p[k] !== true) bad.push(`${p.id}: ${k} is true, or it is not there`);
+    if (p.always && p.hours) bad.push(`${p.id} is always open, so it has no hours`);
     source(p.source, p.id, bad);
+    if (p.also !== undefined) source(p.also, p.id, bad);
+    // A database of places says that a door exists, and not that the food is worth the walk. The coffee shops were the first choice of the owner.
+    if (LAYERS.comida.includes(p.kind) && p.kind !== "cafe" && /overturemaps\.org/.test((p.source || {}).url)) bad.push(`${p.id}: a place to eat needs a guide, a news note, a contest or the city as its source`);
   }
   for (const a of activities) {
     if (!both(a.title) || (a.about && !both(a.about))) bad.push(`${a.id} needs its texts in both languages`);
@@ -87,4 +98,4 @@ function load() {
   return all;
 }
 
-module.exports = { load, problems, stamp };
+module.exports = { load, problems, stamp, LAYERS };
