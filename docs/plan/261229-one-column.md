@@ -13,6 +13,7 @@ Prompt: "When listing the decommissioned projects, do them in one column as the 
 1. `apps/portfolio/smoke.js`: the checks
 2. `apps/portfolio/page.html`: the list, and the height of a name
 3. `apps/portfolio/README.md`
+4. `apps/quality-smoke.js`: added after CI ran. The check of a reload waited a fixed time after each press and failed twice on a slow run, so it now waits for the new slide.
 
 ## Risk and the test that covers it
 - Risk: the longer list pushes a name out of sight. Test: `a computer 900 pixels high shows all the names`, and at 800 pixels the names above the decommissioned ones.
