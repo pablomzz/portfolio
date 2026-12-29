@@ -7,7 +7,7 @@ const http = require("http");
 const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
-const { page: kitPage } = require("../tools/assemble.js");
+const { build: buildKit } = require("./kit/build.js"); // the public page of the kit
 const { build } = require("./job-funnel/build.js");
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
@@ -28,7 +28,7 @@ function serve(dir) {
 }
 
 async function kit(open, check, shot) {
-  const page = await open("/kit.html", {});
+  const page = await open("/kit/index.html", {});
   await page.waitForSelector("main section:not([hidden]) h2");
   const text = (selector) => page.$$eval(selector, (all) => all.map((e) => e.textContent.trim()));
   await page.evaluate(() => document.querySelector('[data-tab="overview"]').click());
@@ -49,7 +49,7 @@ async function kit(open, check, shot) {
   }
   await page.close();
   // A reader who already works on card 1 opens the plan of card 5 from the Job Funnel.
-  const other = await open("/kit.html#team-champion", { "rs2.goal": "ai", "rs2.main": '{"v":2,"startDate":"2026-10-05","startPicked":true}' });
+  const other = await open("/kit/index.html#team-champion", { "rs2.goal": "ai", "rs2.main": '{"v":2,"startDate":"2026-10-05","startPicked":true}' });
   const opened = await other.waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && document.title.includes("Team Champion") && !document.querySelector("#sec-path").hidden, null, { timeout: 5000 }).catch(() => null);
   check("a link to Team Champion opens its Path", Boolean(opened));
   check("the first card keeps its start date", await other.evaluate(() => (localStorage.getItem("rs2.main") || "").includes("2026-10-05")));
@@ -98,7 +98,7 @@ async function funnel(open, check, shot) {
 async function main(shots) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "journey-"));
   build(path.join(dir, "funnel"));
-  fs.writeFileSync(path.join(dir, "kit.html"), kitPage().out);
+  buildKit(path.join(dir, "kit"));
   if (shots) fs.mkdirSync(shots, { recursive: true });
   const server = await serve(dir);
   const origin = "http://127.0.0.1:" + server.address().port;
