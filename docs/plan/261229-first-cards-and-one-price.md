@@ -16,12 +16,12 @@ Prompt: none
 
 ## Files to change, in order
 1. `apps/survival-kit/cases.json`, `apps/survival-kit/check-english.js`, `ops/projects.json`, `package.json`, `apps/noche-de-los-museos/cases.json`
-2. `apps/survival-kit/source/app.js`, `apps/survival-kit/source/home.js`, `apps/survival-kit/source/news.js`, `apps/survival-kit/source/page.html`, `apps/survival-kit/source/styles.css`, `apps/survival-kit/build.js`
+2. `apps/survival-kit/source/app.js`, `apps/survival-kit/source/home.js`, `apps/survival-kit/source/news.js`, `apps/survival-kit/source/page.html`, `apps/survival-kit/source/styles.css`, `apps/survival-kit/build.js`, and `apps/survival-kit/source/library/en/` (ARS in place of the $ sign)
 3. `apps/noche-de-los-museos/site/index.html`
 4. `apps/languages/build.js`, `apps/languages/texts/`
 5. `apps/portfolio/start.js`, `apps/portfolio/start.json`, `apps/portfolio/build.js`, `apps/portfolio/page.html`, `apps/portfolio/pictures.js`
 6. `apps/portfolio/smoke.js`, `apps/quality-smoke.js`
-7. `apps/portfolio/README.md`, `apps/survival-kit/CLAUDE.md`, `apps/survival-kit/README.md`
+7. `apps/portfolio/README.md`, `apps/survival-kit/CLAUDE.md`, `apps/survival-kit/README.md`, `apps/noche-de-los-museos/README.md`
 
 ## Risk and the test that covers it
 - Risk: a tick or a tab that a person saved under a Spanish name is lost. Test: a case reads an old tick and an old tab.
