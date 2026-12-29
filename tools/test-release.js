@@ -62,7 +62,7 @@ const tests = [
   ["dry run: a clean copy passes", () => {
     const r = dryRun(copy());
     if (r.status !== 0 || !/^dry run ok/m.test(r.out)) console.log(r.out.split("\n").slice(-8).join("\n"));
-    return r.status === 0 && /\(5 packs checked\)/.test(r.out) && /Reinvention Kit 261025\.999/.test(r.out) && /^dry run ok/m.test(r.out);
+    return r.status === 0 && /\(5 packs checked\)/.test(r.out) && /AI Coach Kit 261025\.999/.test(r.out) && /^dry run ok/m.test(r.out);
   }],
   ["dry run: a failed data check stops it", () => {
     const r = dryRun(copy((dir) => jsonSet(dir, "apps/kit/src/packs/atl.json", ["weeks", 0, "cr"], "ATL-NO-SUCH-ID")));

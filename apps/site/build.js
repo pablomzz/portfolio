@@ -12,6 +12,7 @@ const path = require("path");
 const portfolio = require("../portfolio/build.js");
 const languages = require("../languages/build.js");
 const { about } = require("../portfolio/about.js");
+const { storeOf } = require("../portfolio/saved.js");
 const TOOLS = require("../reviews/tools.json");
 
 const reviews = path.join(__dirname, "..", "reviews");
@@ -123,8 +124,9 @@ ${shared({ title: name, line, here, picture, lang })}
 function addDoors(dest, config) {
   const url = (file) => config.address + file, write = (at, d) => { fs.mkdirSync(path.join(dest, at), { recursive: true }); fs.writeFileSync(path.join(dest, at, "index.html"), door({ ...d, at, config })); };
   for (const p of portfolio.readList()) {
-    const to = `${config.projects[p.id] || p.id}/`;
-    for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
+    const now = `${config.projects[p.id] || p.id}/`, was = `${storeOf(p.id)}/`;
+    // A project that got a new id keeps its old short address too, for a link that somebody shared.
+    for (const to of storeOf(p.id) === p.id ? [now] : [now, was]) for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
       const t = lang === "es" ? p.es : p;
       write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: ownPicture(p.id, lang) ? { url: url(`pictures/share-${p.id}.${lang}.jpg`), wide: 1440, high: 754, alt: t.name } : { url: url(`pictures/${p.id}.${lang}.jpg`), wide: 1440, high: 900, alt: t.name } });
     }

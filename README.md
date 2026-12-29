@@ -17,7 +17,7 @@ This repository has 10+ of those small tools, which I build with AI agents, and 
 | | |
 |---|---|
 | <img src="apps/portfolio/pictures/augenloop-toolkit.en.jpg" width="260" alt="AugenLoop Toolkit, its first screen"> | **AugenLoop Toolkit** · Measure if AI helps<br>Twenty small tools for engineering leaders: see if AI helps a team, with measures from DORA, SPACE and DevEx, and improve one step at a time.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#augenloop-toolkit) · [Code](apps/augenloop-toolkit/README.md) |
-| <img src="apps/portfolio/pictures/reinvention-kit.en.jpg" width="260" alt="Reinvention Kit, its first screen"> | **Reinvention Kit** · Teach people to use AI<br>36 weeks for agile coaches to learn to work with AI, one hour a week, with proof of each skill.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#reinvention-kit) · [Code](apps/kit/README.md) |
+| <img src="apps/portfolio/pictures/ai-coach-kit.en.jpg" width="260" alt="AI Coach Kit, its first screen"> | **AI Coach Kit** · Teach people to use AI<br>36 weeks for agile coaches to learn to work with AI, one hour a week, with proof of each skill.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-coach-kit) · [Code](apps/kit/README.md) |
 | <img src="apps/portfolio/pictures/ai-native-sdlc.en.jpg" width="260" alt="AI-Native SDLC, its first screen"> | **AI-Native SDLC** · Build with AI agents<br>The six stages of building with AI agents, on Tanteo, one small game for meetings.<br>[Open](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-native-sdlc) · [Code](apps/ai-native-sdlc/README.md) |
 
 ## How they are built
@@ -76,6 +76,6 @@ Copyright 2026 Pablo Augusto Mazzeo. This repository has two licences, one for t
 
 The built page holds both parts, and each part keeps its own licence.
 
-To give credit for the content, name the author, link to the source, name the licence, and say if you changed anything. For example: "Reinvention Kit by Pablo Augusto Mazzeo, CC BY 4.0."
+To give credit for the content, name the author, link to the source, name the licence, and say if you changed anything. For example: "AI Coach Kit by Pablo Augusto Mazzeo, CC BY 4.0."
 
 The licences do not cover the work of other people. This includes quotes from articles, the resources that the Library links to, and the names and logos of companies and products.

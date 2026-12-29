@@ -15,5 +15,5 @@ git -C "$root" worktree add --detach "$dir" "$commit" >/dev/null
 cd "$dir"
 node build.js rehearse.html | tee build.log
 grep -q "(5 packs checked)" build.log
-grep -q "name=\"generator\" content=\"Reinvention Kit $tag\"" rehearse.html
+grep -qE "name=\"generator\" content=\"(AI Coach|Reinvention) Kit $tag\"" rehearse.html
 echo "rehearsal ok: $commit builds generator tag $tag"

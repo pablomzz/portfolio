@@ -13,7 +13,7 @@ function ovToday(){const d=new Date().getDay();return d>=1&&d<=5?d-1:-1;}
 function renderOverview(){
   const sec=$("#sec-overview");if(!sec)return;
   const cur=LS.get("rs2.goal"),di=ovToday(),src=$("#pick .pick-grid");
-  sec.innerHTML='<div class="sec-h"><p class="eyebrow">'+$t("Reinvention Kit")+'</p><h2>'+$t("Overview")+'</h2><p>'+$t("Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.")+'</p></div>'
+  sec.innerHTML='<div class="sec-h"><p class="eyebrow">'+$t("AI Coach Kit")+'</p><h2>'+$t("Overview")+'</h2><p>'+$t("Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.")+'</p></div>'
    +'<p class="small muted">'+(di<0?$t("No session on weekends."):$f($t("Today is {d}: {c}."),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'
    +'<div class="pick-grid ov-grid">'+(src?src.innerHTML:"")+'</div>';
   const grid=sec.querySelector(".ov-grid");

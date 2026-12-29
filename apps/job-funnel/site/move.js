@@ -1,5 +1,5 @@
 /* Saves a person's data to one file, and loads that file on another copy of this board: from the job views that the
-   Reinvention Kit had, or back from a copy. It reads and writes only the names in KEYS (this browser) and DOCS (the
+   AI Coach Kit had, or back from a copy. It reads and writes only the names in KEYS (this browser) and DOCS (the
    private account), so nothing else of the page is in the file. index.html lends it window.JFMOVE. */
 (function(){
 'use strict';

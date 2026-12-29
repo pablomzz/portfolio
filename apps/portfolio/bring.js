@@ -10,9 +10,10 @@ function takesProgress({ $, language, nameOf, close }) {
   const say = (en, es) => { last = () => t(en(), es()); $("#bring-say").textContent = last(); };
   const says = (id, store) => SAVED.says(id, store, language()).join(", ");
 
+  const at = (id) => SAVED.storeOf(id) + "/";   // where the browser has it
   function stored(id) {
     const out = {};
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(id + "/")) out[k.slice(id.length + 1)] = localStorage.getItem(k); }
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(at(id))) out[k.slice(at(id).length)] = localStorage.getItem(k); }
     return out;
   }
   // What the portfolio has of a project: in this browser, and in the person's own part of claude.ai when that is newer.
@@ -22,18 +23,18 @@ function takesProgress({ $, language, nameOf, close }) {
     // No database, or no account, is an answer. An error is none: then the view changes nothing (look).
     const db = await soon(window.claude.use("db"), 8000), user = db && await soon(window.claude.use("user"), 8000), me = user && await soon(user.id(), 8000);
     if (!me) return store;
-    const list = await soon(db.collection(`data/users/${me}/${id}/own`).get(), 12000);
+    const list = await soon(db.collection(`data/users/${me}/${SAVED.storeOf(id)}/own`).get(), 12000);
     for (const d of list.docs) {
       const k = SAVED.inAccount(id, d.id), data = d.data();
       if (!k || !data) continue;
-      let at = 0; try { at = JSON.parse(store[k] || "{}").at || 0; } catch (e) { /* a damaged copy is older */ }
-      if (store[k + ".dirty"] !== "1" && at <= (data.at || 0)) store[k] = JSON.stringify(data);
+      let when = 0; try { when = JSON.parse(store[k] || "{}").at || 0; } catch (e) { /* a damaged copy is older */ }
+      if (store[k + ".dirty"] !== "1" && when <= (data.at || 0)) store[k] = JSON.stringify(data);
     }
     return store;
   }
   // The new names go in and the old ones leave, or everything is as it was. It says if it worked.
   function swap(id, store) {
-    const was = stored(id), fill = (o) => { Object.keys(stored(id)).forEach((k) => localStorage.removeItem(`${id}/${k}`)); for (const [k, v] of Object.entries(o)) localStorage.setItem(`${id}/${k}`, v); };
+    const was = stored(id), fill = (o) => { Object.keys(stored(id)).forEach((k) => localStorage.removeItem(at(id) + k)); for (const [k, v] of Object.entries(o)) localStorage.setItem(at(id) + k, v); };
     // A name that the project does not list, such as the language that a person chose here, stays.
     const stays = Object.fromEntries(Object.entries(was).filter(([k]) => !(k in SAVED.own(id, was)) && !k.endsWith(".dirty")));
     try { fill({ ...stays, ...store }); return true; } catch (e) { try { fill(was); } catch (x) { /* it fitted before */ } return false; }
@@ -46,7 +47,7 @@ function takesProgress({ $, language, nameOf, close }) {
       if (part.file) { brought.set(id, part.file); done.push(id); continue; }
       const now = SAVED.own(id, part.here);
       let kept = true;
-      if (SAVED.says(id, now).length) try { localStorage.setItem(BEFORE + id, JSON.stringify(now)); } catch (e) { kept = false; }
+      if (SAVED.says(id, now).length) try { localStorage.setItem(BEFORE + SAVED.storeOf(id), JSON.stringify(now)); } catch (e) { kept = false; }
       if (kept && swap(id, SAVED.fresh(id, part.store))) done.push(id); else full.push(id);
     }
     $("#bring-text").value = "";
@@ -62,11 +63,11 @@ function takesProgress({ $, language, nameOf, close }) {
   }
   // One button for each project that had something before. A second press brings the new one back.
   function undo() {
-    const ids = Object.keys(SAVED.LIST).filter((id) => { try { return localStorage.getItem(BEFORE + id) !== null; } catch (e) { return false; } });
+    const ids = Object.keys(SAVED.LIST).filter((id) => { try { return localStorage.getItem(BEFORE + SAVED.storeOf(id)) !== null; } catch (e) { return false; } });
     $("#bring-undo").replaceChildren(...ids.map((id) => {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = t(`Bring back what ${names(id)} had before`, `Recuperar lo que había antes en ${names(id)}`);
-      b.onclick = async () => { let store = null; try { store = JSON.parse(localStorage.getItem(BEFORE + id)); } catch (e) { /* damaged: it stays where it is */ } if (store) await look({ [id]: { store } }, true); };
+      b.onclick = async () => { let store = null; try { store = JSON.parse(localStorage.getItem(BEFORE + SAVED.storeOf(id))); } catch (e) { /* damaged: it stays where it is */ } if (store) await look({ [id]: { store } }, true); };
       return b;
     }));
   }

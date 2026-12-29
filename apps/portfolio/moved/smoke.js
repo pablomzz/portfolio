@@ -21,7 +21,7 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
     const context = await browser.newContext({ viewport: { width, height: 760 }, colorScheme, locale });
     await context.addInitScript(...seed({ "rs2.main": '{"goal":"aen"}', "prepCba_plan": '{"a":"b"}' }));
     for (const p of older(projects)) {
-      const page = await openPage(context, old(p.id) + "#some-part", errors), name = es ? p.es.name : p.name, has = ["reinvention-kit", "survival-kit"].includes(p.id);
+      const page = await openPage(context, old(p.id) + "#some-part", errors), name = es ? p.es.name : p.name, has = ["ai-coach-kit", "survival-kit"].includes(p.id);
       const seen = await page.evaluate(() => ({ h1: document.querySelector("h1").textContent, text: document.body.innerText, to: document.querySelector("#open").href, card: document.querySelector("#mine").checkVisibility(), sideways: document.documentElement.scrollWidth - innerWidth, low: [...document.querySelectorAll("a,button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length, open: document.querySelector("#open").getBoundingClientRect().bottom, help: document.querySelector(".help")?.getBoundingClientRect().bottom || 0, mine: document.querySelector("#mine").getBoundingClientRect().top }));
       check(at + p.name, seen.h1 === name && seen.to === `${HUB}#${p.id}--some-part` && seen.card === has && seen.sideways <= 0 && !seen.low && seen.text.includes(es ? "Esta página se mudó" : "This page moved") && !/undefined|[{}]/.test(seen.text) && (has || seen.open <= 760), seen);
       if (p.id === "survival-kit") check(at + "the emergency numbers come first, on the first screen", seen.help > 0 && seen.help <= 760 && seen.help <= seen.mine && ["911", "107", "100", "103"].every((n) => seen.text.includes(n)), seen);
@@ -52,7 +52,7 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
 
   async function along(who) {
     const at = who.out ? "with no account: " : "with an account: ", errors = [];
-    const kit = await copyOf("reinvention-kit", { "rs2.goal": "aen", "rs2.first90": '{"done":{"0-1":true}}', "jf-stage": '{"sample-2":"applied"}', "jf-star": '{"sample-3":{"t":"A","c":"B"}}', "rs2.demo": "1", other: "x" }, { clipboard: !who.out });
+    const kit = await copyOf("ai-coach-kit", { "rs2.goal": "aen", "rs2.first90": '{"done":{"0-1":true}}', "jf-stage": '{"sample-2":"applied"}', "jf-star": '{"sample-3":{"t":"A","c":"B"}}', "rs2.demo": "1", other: "x" }, { clipboard: !who.out });
     check(at + "the old page says what the person saved, and gives a copy", /first|notes|plan/.test(kit.what) && /board/.test(kit.what) && !/rs2\.demo|other/.test(kit.text) && (who.out ? /yourself/ : /^Copied/).test(kit.told), kit);
     const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: "en-US" });
     await context.addInitScript(claudeAi, who);
@@ -63,8 +63,8 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
     check(at + "a wrong text changes nothing", !wrong.length && await page.evaluate(() => !Object.keys(localStorage).some((k) => /^(reinvention-kit|job-funnel)\//.test(k))), wrong);
     await paste(page, kit.text);
     check(at + "what was saved arrives", await says(page, /loads your board/) === true, await page.innerText("#bring-say"));
-    await page.click('#bring-open a[href="#reinvention-kit"]');
-    let f = await frameOf(page, "reinvention-kit");
+    await page.click('#bring-open a[href="#ai-coach-kit"]');
+    let f = await frameOf(page, "ai-coach-kit");
     check(at + "the kit has it", await f.evaluate(() => localStorage.getItem("rs2.goal") === "aen" && JSON.parse(localStorage.getItem("rs2.first90")).done["0-1"] === true), await f.evaluate(() => JSON.stringify(localStorage)));
     await page.evaluate(() => { location.hash = "job-funnel"; });
     await frameOf(page, "job-funnel");
@@ -113,7 +113,7 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
   async function parts() {
     const errors = [], context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "en-US" });
     await context.addInitScript(claudeAi);
-    const page = await openPage(context, url + "#reinvention-kit--team-champion", errors), f = await frameOf(page, "reinvention-kit");
+    const page = await openPage(context, url + "#ai-coach-kit--team-champion", errors), f = await frameOf(page, "ai-coach-kit");
     check("the address of a part opens that part", await f.waitForFunction(() => location.hash === "#team-champion" || localStorage.getItem("rs2.goal")).then(() => true, () => false), await f.evaluate(() => location.href));
     await page.evaluate(() => { location.hash = "survival-kit--cap-02"; });
     const guide = await frameOf(page, "survival-kit");

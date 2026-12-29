@@ -1,5 +1,5 @@
 
-/* Reinvention Kit by Pablo Augusto Mazzeo. Build e8ba9e408f5e14dd. */
+/* AI Coach Kit by Pablo Augusto Mazzeo. Build e8ba9e408f5e14dd. */
 (function(){
 "use strict";
 const $=(s,el)=>(el||document).querySelector(s);
