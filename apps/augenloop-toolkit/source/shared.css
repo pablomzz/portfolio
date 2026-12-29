@@ -9,8 +9,8 @@ header.top{position:fixed!important;inset:0 0 auto;z-index:9;border:0!important;
 .stages{display:flex;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--bg) 72%,transparent)}
 .stages a[aria-current]{background:var(--acc);color:var(--on)}
 .home-bar a:hover{text-decoration:underline;text-underline-offset:4px}
-/* A phone has room for the drawings of the stages. The label above the title says the name of the current one. */
-@media(max-width:699px){.stages a{width:44px;padding:0;justify-content:center;font-size:0;gap:0}.home-bar>a{padding:0 12px}}
+/* On a phone each stage has its name under its drawing, and the pill takes the whole line. */
+@media(max-width:699px){.stages{flex:1 1 280px;max-width:440px;border-radius:20px}.stages a{flex:1 1 auto;flex-direction:column;justify-content:center;gap:3px;min-height:54px;padding:0 2px;border-radius:19px;font-size:12px;letter-spacing:-.01em}.home-bar>a{padding:0 12px}}
 header.open{display:block;margin:0!important;padding:34px 0 24px!important}
 header.open h1{font-size:clamp(34px,7vw,58px)!important;line-height:1.08!important;margin:10px 0 12px!important;max-width:18ch;text-wrap:balance}
 header.open p.say{margin:0;max-width:44ch;color:var(--muted);font-size:clamp(18px,2.4vw,21px)}
