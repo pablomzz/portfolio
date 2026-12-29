@@ -5,11 +5,12 @@
 
 ## Spec
 1. A person with a plan reads the plan and the week, the title of the week, and the first sentence of its core target. One button opens Today. When the core target is ticked, the sentence says that it is done.
-2. Before week 1 the label gives the start date. In a pause it says so. After a part ends, the title and the sentence say that, and the button still opens Today.
-3. Below are up to three cards to read: last week and whether its core target is done, next week, and the last week of the part. They are no buttons.
+2. Before week 1 and in a pause the label gives the date, the sentence says that nothing is due, and the button says "See the week". After a part ends, the title and the sentence say that. The button always opens Today.
+3. Below are up to three cards to read: the week before and whether its core target is done, the week after, and the last week of the part. They are no buttons. A card says "Last week" or "Next week" only when that is true, and else "Week" and its number.
 4. The other four plans are in one closed line. A link from Today or First 90 days that promises the plans opens that line.
-5. A first visit reads what the kit is, and sees week 1 of the example that Today shows. No plan is saved. All five plans are in the closed line.
+5. A first visit reads what the kit is, and sees week 1 of the example that Today shows. No plan is saved. All five plans are in the closed line. A person who picked a start date or ticked something follows the example plan, so they read its real week.
 6. Example roles, Change and the Job Funnel have a link each, because only the steps opened them.
+7. The line that names another plan for this weekday leaves the Overview. Today has it for a person with several plans.
 
 Skills: plain-english@71253f9
 Prompt: "i notice that I do not like so much the overview screen, in particular the choose aspect", and then the choice of mock-up A
@@ -19,7 +20,8 @@ Prompt: "i notice that I do not like so much the overview screen, in particular 
 2. `apps/kit/page.js`, `apps/kit/texts.js`, `apps/kit/build.js`, `apps/kit/page.css`: the new Overview, without the steps.
 3. `apps/portfolio/studio/projects/ai-coach-kit.js`: the look of the new parts, without the old ones.
 4. `apps/languages/texts/ai-coach-kit.es.json`: the Spanish.
-5. `apps/kit/smoke.js`: the same in a browser, on a computer and a phone.
+5. `apps/kit/CLAUDE.md`: the name of the changed case, and a rule for the new one.
+6. `apps/kit/smoke.js`: the same in a browser, on a computer and a phone.
 
 ## Risk and the test that covers it
 - Risk: saved progress changes. Test: the cases that guard ticks, hours and levels, and a case that says that opening the Overview saves no plan.

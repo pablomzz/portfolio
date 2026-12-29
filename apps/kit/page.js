@@ -4,16 +4,21 @@
    week 1 of the example that Today shows too, and no plan is saved for it. nextThing says what is true on this day, as
    label, title, line, button and cards. A card is a label, the title of a week, and a word about its main target. */
 const firstSentence=s=>(s.match(/^.*?[.!?](?=\s|$)/)||[s])[0];
-const hasPlan=()=>!!LS.get("rs2.goal")||cardWeeksFor(GOAL).some(w=>w.dn||w.hrs>0);
+const hasPlan=()=>!!LS.get("rs2.goal")||cardWeeksFor(GOAL).some(w=>w.dn||w.hrs>0)||M().startPicked;
+/* A pause can lie between two weeks, so a week is the last or the next one only when seven days separate them. */
+const sideBySide=(a,b)=>Math.round((weekRange(b)[0]-weekRange(a)[0])/864e5)===7;
 function nextThing(){
   const cw=curWeek(),p=cw.part,plan=$t(OV_CARD[GOAL]),n=focusWeek(),end=partFirst(p)+11,w=weekOf(n);
-  const ahead=[n<end&&[$t("Next week"),weekOf(n+1).t,""],n<end-1&&[$f($t("The last week of Part {p}"),{p:p}),weekOf(end).t,""]].filter(Boolean);
-  if(!hasPlan())return{label:$t("AI Coach Kit"),title:$t("One hour a week, one thing done"),line:$f($t("A coach learns to lead AI work here, in small steps. This example is week 1 of the plan {c}."),{c:plan}),button:$t("Open week 1"),cards:[[$t("Week 1"),WEEKS[0].t,""],[$t("Week 2"),WEEKS[1].t,""],[$t("Week 12"),WEEKS[11].t,""]]};
+  if(!hasPlan())return{label:$t("AI Coach Kit"),title:$t("One hour a week, one thing done"),line:$f($t("You learn to lead AI work here, in small steps. This example is week 1 of the plan {c}."),{c:plan}),button:$t("Open week 1"),cards:[1,2,12].map(k=>[$f($t("Week {n}"),{n:k}),WEEKS[k-1].t,""])};
   if(cw.after){const over=lapsed(cw);return{label:plan,title:over?$t("The twelve weeks are over"):p===3?$t("The three parts are over"):$f($t("Part {p} is over"),{p:p}),
     line:over?$t("Everything that you ticked and wrote is still here. You can start the twelve weeks again."):p===3?$t("Today shows what keeps the new work alive."):$t("Today shows what to do before the next part."),button:$t("Open Today"),cards:[]};}
-  const s=partStart(p),when=cw.paused?$f($t("paused until {d}"),{d:MF.format(parseD(cw.resume))}):cw.n?$f($t("week {n} of 12"),{n:localOf(n)}):s?$f($t("week 1 starts {d}"),{d:MF.format(parseD(s))}):$t("week 1 has no date");
-  const before=cw.n&&localOf(n)>1?[[$t("Last week"),weekOf(n-1).t,coreDoneFor(GOAL,n-1)?$t("The core target is done"):$t("The core target is still open")]]:[];
-  return{label:plan+" · "+when,title:w.t,line:coreDoneFor(GOAL,n)?$t("The core target of this week is done. The rest is extra."):$f($t("One thing this week: {x}"),{x:firstSentence(w.target[w.c])}),button:$t("Open this week"),cards:before.concat(ahead)};}
+  const s=partStart(p),live=cw.n>0&&!cw.paused,core=firstSentence(w.target[w.c]),wk=k=>$f($t("Week {n}"),{n:localOf(k)});
+  const when=cw.paused?$f($t("paused until {d}"),{d:MF.format(parseD(cw.resume))}):cw.n?$f($t("week {n} of 12"),{n:localOf(n)}):s?$f($t("week 1 starts {d}"),{d:MF.format(parseD(s))}):$t("week 1 has no date");
+  const line=cw.paused?$f($t("This week is a pause, and nothing is due. After it: {x}"),{x:core}):!cw.n?s?$f($t("Nothing is due before that day. The first thing will be: {x}"),{x:core}):$t("This part has no start date. You can set one on Path."):
+    coreDoneFor(GOAL,n)?$t("The core target of this week is done. The rest is extra."):$f($t("One thing this week: {x}"),{x:core});
+  const cards=[cw.n&&localOf(n)>1&&[live&&sideBySide(n-1,n)?$t("Last week"):wk(n-1),weekOf(n-1).t,coreDoneFor(GOAL,n-1)?$t("The core target is done"):$t("The core target is still open")],
+    n<end&&[live&&sideBySide(n,n+1)?$t("Next week"):wk(n+1),weekOf(n+1).t,""],n<end-1&&[live?$f($t("The last week of Part {p}"),{p:p}):wk(end),weekOf(end).t,""]].filter(Boolean);
+  return{label:plan+" · "+(p>1?$f($t("part {p}"),{p:p})+", ":"")+when,title:w.t,line:line,button:live?$t("Open this week"):$t("See the week"),cards:cards};}
 function nextHTML(){const x=nextThing();
   return String(html`<div class="sec-h"><p class="eyebrow">${x.label}</p><h2>${x.title}</h2><p>${x.line}</p><div class="nx-a"><button class="btn" type="button" data-one-go="today">${x.button}</button></div></div>`);}
 function aheadHTML(){const L=nextThing().cards;

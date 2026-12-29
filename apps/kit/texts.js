@@ -31,14 +31,10 @@ module.exports = [
     "Set your levels now. Above level 1, add a link to your work. From level 4, add the name of a reviewer."],
   ["Log it as it happens: who used your work, who reviewed it, who you talked to, and what you published.",
     "Log it as it happens."],
-  // The Overview opens on the one thing of this week (page.js), not on a choice.
-  ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'",
+  // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
+  ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
     "nextHTML()"],
-  // One plan is enough for most readers, so the timetable of five shows only to a person who has started more than one.
-  ["(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")",
-    "(manyPlans()?di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")"],
-  ["c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
-    "c:$t(OV_CARD[OV_SESSION[di]])}):\"\")+'</p>'"],
+  // One plan is enough for most readers, so the days of the five plans show only to a person who has started more than one.
   [".forEach(c=>grid.appendChild(c));\n  sec.querySelectorAll(\".pick-card\")",
     ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid);\n  sec.querySelectorAll(\".pick-card\")"],
   ["c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+' · '+$t(\"1 hour\")+'</span>');",

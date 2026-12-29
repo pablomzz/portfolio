@@ -834,7 +834,7 @@
    "want": [
     "AI Coach Kit",
     "One hour a week, one thing done",
-    "A coach learns to lead AI work here, in small steps. This example is week 1 of the plan Engineering Enabler.",
+    "You learn to lead AI work here, in small steps. This example is week 1 of the plan Engineering Enabler.",
     [
      "Week 1",
      true
@@ -853,6 +853,57 @@
     "No end"
    ],
    "source": "Five plans of 36 weeks are 180 weeks. The full target is on Today."
+  },
+  {
+   "name": "before week 1 and in a pause the Overview asks for nothing, and it calls no week the last or the next one when it is not",
+   "run": "(()=>{LS.set('rs2.goal','ai');const T=(n)=>WEEKS[n-1].t,see=(d,more={})=>{day(d);start('main',{startPicked:true,startDate:'2026-10-05',...more});const x=nextThing();return [x.line.split(': ')[0],x.button,x.cards.map((c)=>c[0]+' | '+c[1])]};const name=(r)=>[r[0],r[1],r[2].map((c)=>[1,2,3,12,14,24].reduce((s,n)=>s.replace('| '+T(n),'| T'+n),c))];const r=[see('2026-10-01'),see('2026-10-13',{pauses:{'1':[2]}}),see('2026-10-20',{pauses:{'1':[2]}}),see('2026-10-06',{pauses:{'1':[2]}}),see('2026-10-20',{placed:{'1':'2026-10-01'}})].map(name);LS.set('rs2.goal','');day('2027-01-20');start('main',{startPicked:true,startDate:'2027-01-04'});r.push(nextThing().label);return r})()",
+   "want": [
+    [
+     "Nothing is due before that day. The first thing will be",
+     "See the week",
+     [
+      "Week 2 | T2",
+      "Week 12 | T12"
+     ]
+    ],
+    [
+     "This week is a pause, and nothing is due. After it",
+     "See the week",
+     [
+      "Week 1 | T1",
+      "Week 3 | T3",
+      "Week 12 | T12"
+     ]
+    ],
+    [
+     "One thing this week",
+     "Open this week",
+     [
+      "Week 1 | T1",
+      "Next week | T3",
+      "The last week of Part 1 | T12"
+     ]
+    ],
+    [
+     "One thing this week",
+     "Open this week",
+     [
+      "Week 2 | T2",
+      "The last week of Part 1 | T12"
+     ]
+    ],
+    [
+     "This part has no start date. You can set one on Path.",
+     "See the week",
+     [
+      "Week 2 | T14",
+      "Week 12 | T24"
+     ]
+    ],
+    "Engineering Enabler · week 3 of 12"
+   ],
+   "source": "By hand on a calendar: week 1 starts on Monday 5 October 2026. With week 2 paused, 12 to 18 October has no week, and week 2 starts on 19 October. From 4 January 2027, 20 January is in week 3.",
+   "from": "The first version called week 2 the next week before week 1 had started, and asked for a task in a pause. Found by the review of the branch, 28 December 2026."
   }
  ],
  "known": []
