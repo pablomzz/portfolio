@@ -56,6 +56,31 @@ details[open] summary::after{content:"–"}
 [aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
 [aria-pressed="true"]::before{content:"✓ "}
 #bad{color:var(--warn)}
+/* The drawing of a step. It moves for less than five seconds, and never for a person who asks for less motion. */
+.pic{display:block;forced-color-adjust:none;width:100%;height:auto;max-height:210px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--surface));--wood:#B07A45;--steel:color-mix(in srgb,var(--ink) 20%,var(--surface))}
+.pic .line,.pic .thin,.pic .fine,.pic .mist,.pic .noodle,.pic .stream,.pic .spill,.pic .creamy,.pic .holes,.pic .seeds,.pic .arrow,.pic .alarm,.pic .no,.pic .mark,.pic .digit,.pic .shine{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic .line{opacity:.82}.pic .thin{opacity:.36}.pic .fine{stroke-width:1.3;opacity:.55}.pic .mist{opacity:.4}
+.pic .holes{stroke-width:3;opacity:.55}.pic .seeds{stroke:#FFF3D6;stroke-width:2.6}.pic .noodle{stroke:#E6B94C;stroke-width:4.5}.pic .stream{stroke:#5AA1C4;stroke-width:6;opacity:.65}.pic .spill{stroke:#C9482F;stroke-width:7}.pic .creamy{stroke:#EDE3C8;stroke-width:9}
+.pic .burner{fill:none;stroke:#D9DCC8;stroke-width:3;stroke-linecap:round}.pic .arrow{stroke:var(--accent);stroke-width:3}.pic .alarm{stroke:#D0562F;stroke-width:2.6}.pic .no{stroke:#D0562F;stroke-width:4}.pic .mark{stroke:var(--accent);stroke-width:4}.pic .digit{stroke:var(--accent-ink)}.pic .shine{stroke:#FFF;opacity:.6}
+.pic .soft{fill:var(--soft)}.pic .plate,.pic .glass{fill:var(--plate)}.pic .metal{fill:var(--steel)}.pic .blade{fill:#D5DADB}.pic .dark{fill:#33342A}.pic .wood{fill:var(--wood)}.pic .badge{fill:var(--accent)}.pic .cloth{fill:#D9785F}
+.pic .flame{fill:#E98A3C}.pic .water{fill:#5AA1C4;opacity:.45}.pic .bubble{fill:#FFF;fill-opacity:.65;stroke:#5AA1C4;stroke-width:1.6}.pic .oil{fill:#D9A520}.pic .soy{fill:#6B3A22}.pic .salt{fill:var(--ink);opacity:.6}.pic .slice{fill:#E3A446;opacity:.6}
+.pic .corn,.pic .yolk{fill:#ECB93F}.pic .cheese{fill:#F2CB55;stroke:#C08E1E;stroke-width:.8}.pic .sauce,.pic .tomato{fill:#CF4B34}.pic .tomato2{fill:#E9826C}.pic .leaf{fill:#5E8A3A}.pic .ham{fill:#E79A97}.pic .sausage{fill:#C9654A}.pic .cut2{fill:#EFB39C}
+.pic .potato{fill:#D8AE62;stroke:#A87C36;stroke-width:1}.pic .cut{fill:#F3DE9F}.pic .bread{fill:#DDAE6C;stroke:#A8763A;stroke-width:1}.pic .pea{fill:#DDB56A;stroke:#A8803A;stroke-width:1}.pic .dough,.pic .banana{fill:#F0D998;stroke:#B8944A;stroke-width:1}.pic .oat{fill:#B9823F}
+.pic .rice,.pic .milk,.pic .white{fill:#FFFDF4;stroke:#B9B08F;stroke-width:.8}.pic .shell{fill:#EBC9A4;stroke:#A87B52;stroke-width:1}.pic .tuna{fill:#D9A58C;stroke:#A06C54;stroke-width:.8}.pic .packet{fill:#E3A446}.pic .label{fill:#FFF7E2}.pic .sea{fill:#3F83A6}
+.pic [class^="a-"],.pic .a-flick,.pic .a-glow{animation:2s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+.pic .a-steam{animation-name:p-steam}.pic .a-flick{animation-name:p-flick;animation-duration:1.1s;animation-iteration-count:4}.pic .a-up{animation-name:p-up}.pic .a-stir{animation-name:p-stir}.pic .a-pour{animation-name:p-pour;animation-duration:1s;animation-iteration-count:4}.pic .a-drop{animation-name:p-drop}.pic .a-poke{animation-name:p-poke}.pic .a-lift{animation-name:p-lift}.pic .a-cut{animation-name:p-cut;animation-duration:1s;animation-iteration-count:4}.pic .a-turn,.pic .a-glow,.pic .a-pop{animation-name:p-blink}.pic .a-out{animation-name:p-out}
+@keyframes p-steam{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@keyframes p-flick{50%{transform:scale(.9,1.15)}}
+@keyframes p-up{0%{transform:translateY(12px)}60%,100%{transform:none}}
+@keyframes p-stir{25%{transform:rotate(7deg)}75%{transform:rotate(-9deg)}}
+@keyframes p-pour{50%{transform:translateY(4px)}}
+@keyframes p-drop{0%{transform:translateY(-10px)}50%,100%{transform:none}}
+@keyframes p-poke{40%{transform:translateY(-14px)}}
+@keyframes p-lift{50%{transform:translateY(-6px)}}
+@keyframes p-cut{50%{transform:translateY(-6px)}}
+@keyframes p-blink{50%{opacity:.35}}
+@keyframes p-out{0%{transform:translateX(-22px)}60%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pic *{animation:none!important}}
 @media print{details,.go,#bad{display:none}}
 </style>
 </head>
@@ -77,6 +102,7 @@ details[open] summary::after{content:"–"}
 </main>
 <p id="told" role="status" class="small" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 <script>
+{{drawings.js}}
 // An ingredient. u is how it is counted: g, ml, or a pair of words for one and for many. cup: how much of it fits in a cup of 250 ml.
 // piece: the grams of one, and its word. pack: the grams of the usual packet, for a food that no cup measures.
 // has: the kinds of food that a person may avoid. home: most kitchens have it, so it is not on the list to buy.
@@ -110,112 +136,112 @@ const FOOD = {
   fruit: { u: ["banana", "bananas"] },
 };
 // A dinner for one person. min: the minutes until it is on the table. cold: it needs no fire. In a step, {rice} is the amount and the name,
-// and t is a timer in minutes. No dinner has raw meat, chicken or fish, because a person who never cooked cannot tell when they are done.
+// then come its timer in minutes, or 0, and its drawing in drawings.js. No dinner has raw meat, chicken or fish, because a person who never cooked cannot tell when they are done.
 const DINNERS = [
   { id: "polenta-queso", n: "Polenta con queso", min: 15, c: "#E3B23C", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, butter: 15, grated: 45 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
-    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
-    ["Apagá el fuego. Sumá {butter} y {grated}, y mezclá hasta que no se vean."],
-    ["Servila en el plato hondo y esperá unos minutos, porque guarda mucho calor."]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano.", 0, "polenta"],
+    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema.", 0, "thick"],
+    ["Apagá el fuego. Sumá {butter} y {grated}, y mezclá hasta que no se vean.", 0, "melt"],
+    ["Servila en el plato hondo y esperá unos minutos, porque guarda mucho calor.", 0, "wait"]] },
   { id: "papas-jamon", n: "Papas al horno con jamón y queso", min: 55, c: "#D99A3D", tools: "Una fuente grande para horno, un cuchillo, una tabla, un tenedor y un repasador seco", food: { potato: 300, oil: 15, salt: 1, ham: 2, sliced: 40 }, steps: [
-    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
-    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
-    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
-    ["Poné las papas en la fuente, sin encimarlas. Agregá {oil} y {salt}, y mezclá con las manos."],
-    ["Llevá la fuente al horno. Están listas cuando el tenedor entra sin fuerza.", 40],
-    ["Sacá la fuente con el repasador seco. Poné arriba {ham} y {sliced}, y volvé a meterla hasta que el queso se derrita.", 5],
-    ["Apagá el horno, sacá la fuente con el repasador y serví."]] },
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C.", 0, "empty"],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez.", 0, "gas"],
+    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta.", 0, "potatoes"],
+    ["Poné las papas en la fuente, sin encimarlas. Agregá {oil} y {salt}, y mezclá con las manos.", 0, "oiled"],
+    ["Llevá la fuente al horno. Están listas cuando el tenedor entra sin fuerza.", 40, "tender"],
+    ["Sacá la fuente con el repasador seco. Poné arriba {ham} y {sliced}, y volvé a meterla hasta que el queso se derrita.", 5, "gratin"],
+    ["Apagá el horno, sacá la fuente con el repasador y serví.", 0, "ovenoff"]] },
   { id: "revueltos", n: "Huevos revueltos con pan y queso", min: 10, c: "#F0C24B", tools: "Una sartén, un tenedor, un plato hondo y un plato", food: { eggs: 2, salt: 1, oil: 5, sliced: 30, bread: 2 }, steps: [
-    ["Rompé {eggs} en el plato hondo. Agregá {salt}, batí con el tenedor y después lavate las manos."],
-    ["Poné {oil} en la sartén, a fuego medio. Esperá un minuto."],
-    ["Volcá los huevos. Revolvé despacio hasta que no quede nada líquido, unos 3 minutos."],
-    ["Apagá el fuego. Poné {sliced} arriba y esperá a que se ablande."],
-    ["Servilos en el plato limpio, con {bread}. No uses el plato hondo, porque tuvo huevo crudo."]] },
+    ["Rompé {eggs} en el plato hondo. Agregá {salt}, batí con el tenedor y después lavate las manos.", 0, "eggs"],
+    ["Poné {oil} en la sartén, a fuego medio. Esperá un minuto.", 0, "heatoil"],
+    ["Volcá los huevos. Revolvé despacio hasta que no quede nada líquido, unos 3 minutos.", 0, "scramble"],
+    ["Apagá el fuego. Poné {sliced} arriba y esperá a que se ablande.", 0, "cheesed"],
+    ["Servilos en el plato limpio, con {bread}. No uses el plato hondo, porque tuvo huevo crudo.", 0, "clean"]] },
   { id: "fideos-queso", n: "Fideos con manteca y queso", min: 20, c: "#EBCB7A", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, butter: 20, grated: 30 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
-    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Devolvé los fideos a la olla vacía. Sumá {butter} y {grated}, mezclá y serví."]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete.", 0, "pasta"],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego.", 0, "tastepasta"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "drainpasta"],
+    ["Devolvé los fideos a la olla vacía. Sumá {butter} y {grated}, mezclá y serví.", 0, "melt"]] },
   { id: "fideos-tomate", n: "Fideos con salsa de tomate", min: 20, c: "#CE4A32", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, sauce: 150 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
-    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Devolvé los fideos a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 2],
-    ["Apagá el fuego y serví."]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete.", 0, "pasta"],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego.", 0, "tastepasta"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "drainpasta"],
+    ["Devolvé los fideos a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 2, "sauce"],
+    ["Apagá el fuego y serví.", 0, "serve"]] },
   { id: "arroz-atun", n: "Arroz con atún", min: 25, c: "#E7D9B8", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco y un plato hondo", food: { water: 750, salt: 1, rice: 90, tuna: 1, oil: 10 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Abrí {tuna}, con cuidado porque la tapa corta. Volcá el líquido en la pileta, y mezclá el atún con el arroz en el plato."],
-    ["Agregá {oil} por arriba. Ya está."]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16, "ricein"],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego.", 0, "tasterice"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "drainrice"],
+    ["Abrí {tuna}, con cuidado porque la tapa corta. Volcá el líquido en la pileta, y mezclá el atún con el arroz en el plato.", 0, "tuna"],
+    ["Agregá {oil} por arriba. Ya está.", 0, "drizzle"]] },
   { id: "arroz-huevo", n: "Arroz con huevo y salsa de soja", min: 30, c: "#C98B4A", tools: "Una olla mediana, un colador, una sartén, una espátula, una cuchara, un repasador seco y un plato hondo", food: { water: 750, rice: 90, oil: 10, eggs: 2, soy: 15 }, steps: [
-    ["Poné {water} en la olla, sin sal, porque la soja ya es salada. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Poné {oil} en la sartén, a fuego medio. Rompé adentro {eggs}, y después lavate las manos."],
-    ["Dejalos hasta que la clara esté blanca y la yema firme. Si hace falta, dalos vuelta con la espátula.", 4],
-    ["Apagá el fuego. Poné el arroz en el plato, los huevos arriba y {soy}."]] },
+    ["Poné {water} en la olla, sin sal, porque la soja ya es salada. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16, "ricein"],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego.", 0, "tasterice"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "drainrice"],
+    ["Poné {oil} en la sartén, a fuego medio. Rompé adentro {eggs}, y después lavate las manos.", 0, "crack"],
+    ["Dejalos hasta que la clara esté blanca y la yema firme. Si hace falta, dalos vuelta con la espátula.", 4, "firm"],
+    ["Apagá el fuego. Poné el arroz en el plato, los huevos arriba y {soy}.", 0, "soy"]] },
   { id: "quesadillas", n: "Quesadillas de queso y tomate", min: 12, c: "#E2A24A", tools: "Una sartén, una espátula, un cuchillo, una tabla y un plato", food: { tomatoes: 1, sliced: 60, wraps: 2 }, steps: [
-    ["Lavá y cortá en rodajas finas {tomatoes}."],
-    ["Abrí {wraps}. En una mitad de cada una, repartí {sliced} y el tomate. Doblalas al medio."],
-    ["Calentá la sartén vacía a fuego medio, un minuto. Poné las tortillas dobladas. Si no entran todas, hacelas en dos tandas.", 3],
-    ["Dalas vuelta con la espátula y esperá a que el queso se derrita.", 2],
-    ["Apagá el fuego y serví."]] },
+    ["Lavá y cortá en rodajas finas {tomatoes}.", 0, "tomato"],
+    ["Abrí {wraps}. En una mitad de cada una, repartí {sliced} y el tomate. Doblalas al medio.", 0, "fold"],
+    ["Calentá la sartén vacía a fuego medio, un minuto. Poné las tortillas dobladas. Si no entran todas, hacelas en dos tandas.", 3, "folded"],
+    ["Dalas vuelta con la espátula y esperá a que el queso se derrita.", 2, "flip"],
+    ["Apagá el fuego y serví.", 0, "servetortilla"]] },
   { id: "tostados", n: "Tostados de jamón y queso", min: 10, c: "#CF8E3F", tools: "Una sartén, una espátula y un plato", food: { bread: 4, ham: 2, sliced: 40 }, steps: [
-    ["Con {bread}, armá sándwiches. Adentro van {ham} y {sliced}."],
-    ["Ponelos en la sartén vacía, a fuego bajo. Si no entran todos, hacelos en dos tandas.", 3],
-    ["Dalos vuelta con la espátula y apretá un poco.", 3],
-    ["Apagá el fuego y serví."]] },
+    ["Con {bread}, armá sándwiches. Adentro van {ham} y {sliced}.", 0, "stack"],
+    ["Ponelos en la sartén vacía, a fuego bajo. Si no entran todos, hacelos en dos tandas.", 3, "toast"],
+    ["Dalos vuelta con la espátula y apretá un poco.", 3, "press"],
+    ["Apagá el fuego y serví.", 0, "servetoast"]] },
   { id: "pure-salchichas", n: "Puré con salchichas", min: 15, c: "#E8C66A", tools: "Una olla mediana, una olla chica, una cuchara, un tenedor, un cuchillo y un plato", food: { water: 600, sausage: 2, milk: 150, salt: 1, flakes: 30 }, steps: [
-    ["Poné {water} en la olla mediana. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Bajá el fuego al mínimo y meté {sausage}.", 5],
-    ["Sacá una con el tenedor y cortala al medio en el plato. Si el centro larga vapor, apagá el fuego. Si no, volvé a meterla 2 minutos más."],
-    ["En la olla chica, calentá {milk} y {salt} a fuego bajo. Apagá apenas largue vapor, antes de que suba."],
-    ["Echá {flakes} en la leche y mezclá. Si queda duro, sumá una cucharada del agua de las salchichas."],
-    ["Fijate que las dos hornallas estén apagadas. Sacá las salchichas con el tenedor y servilas con el puré."]] },
+    ["Poné {water} en la olla mediana. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Bajá el fuego al mínimo y meté {sausage}.", 5, "sausages"],
+    ["Sacá una con el tenedor y cortala al medio en el plato. Si el centro larga vapor, apagá el fuego. Si no, volvé a meterla 2 minutos más.", 0, "halved"],
+    ["En la olla chica, calentá {milk} y {salt} a fuego bajo. Apagá apenas largue vapor, antes de que suba.", 0, "milk"],
+    ["Echá {flakes} en la leche y mezclá. Si queda duro, sumá una cucharada del agua de las salchichas.", 0, "mash"],
+    ["Fijate que las dos hornallas estén apagadas. Sacá las salchichas con el tenedor y servilas con el puré.", 0, "sausageplate"]] },
   { id: "noquis-tomate", n: "Ñoquis con salsa de tomate", min: 15, c: "#D65F3E", tools: "Una olla grande, un colador, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, gnocchi: 250, sauce: 150 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {gnocchi}. Cuando suban a la superficie, esperá un minuto más y apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Devolvé los ñoquis a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé despacio hasta que largue vapor.", 2],
-    ["Apagá el fuego y serví."]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {gnocchi}. Cuando suban a la superficie, esperá un minuto más y apagá el fuego.", 0, "float"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "draindough"],
+    ["Devolvé los ñoquis a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé despacio hasta que largue vapor.", 2, "sauce"],
+    ["Apagá el fuego y serví.", 0, "serve"]] },
   { id: "arroz-lentejas", n: "Arroz con lentejas y tomate", min: 25, c: "#8A5A34", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco, un plato y un plato hondo", food: { water: 750, salt: 1, rice: 90, lentil: 0.5, sauce: 100 }, steps: [
-    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {lentil} en el colador y pasá todo al plato. Si sobra, va a la heladera, en un recipiente con tapa."],
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
-    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
-    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
-    ["Poné en la olla el arroz, las lentejas y {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 3],
-    ["Apagá el fuego y serví."]] },
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {lentil} en el colador y pasá todo al plato. Si sobra, va a la heladera, en un recipiente con tapa.", 0, "rinse"],
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16, "ricein"],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego.", 0, "tasterice"],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor.", 0, "drainrice"],
+    ["Poné en la olla el arroz, las lentejas y {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 3, "sauce"],
+    ["Apagá el fuego y serví.", 0, "serve"]] },
   { id: "polenta-tomate", n: "Polenta con salsa de tomate", min: 15, c: "#D8752F", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, oil: 10, sauce: 150 }, steps: [
-    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
-    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
-    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
-    ["Apagá el fuego. Agregá {oil}, mezclá y pasala al plato hondo."],
-    ["Poné {sauce} en la misma olla. Volvé a prender el fuego, al mínimo, hasta que largue vapor. Apagalo y servila arriba de la polenta.", 2]] },
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes.", 0, "boil"],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano.", 0, "polenta"],
+    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema.", 0, "thick"],
+    ["Apagá el fuego. Agregá {oil}, mezclá y pasala al plato hondo.", 0, "drizzle"],
+    ["Poné {sauce} en la misma olla. Volvé a prender el fuego, al mínimo, hasta que largue vapor. Apagalo y servila arriba de la polenta.", 2, "sauce"]] },
   { id: "papas-garbanzos", n: "Papas al horno con garbanzos", min: 55, c: "#C79A52", tools: "Una fuente grande para horno, un cuchillo, una tabla, un abrelatas, un colador, un tenedor y un repasador seco", food: { potato: 300, chickpea: 0.5, oil: 20, salt: 1 }, steps: [
-    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
-    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
-    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
-    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua. Si sobra, va a la heladera, en un recipiente con tapa."],
-    ["Poné todo en la fuente, sin encimar las papas. Agregá {oil} y {salt}, y mezclá con las manos."],
-    ["Llevá la fuente al horno. Está listo cuando el tenedor entra en una papa sin fuerza.", 40],
-    ["Apagá el horno, sacá la fuente con el repasador seco y serví."]] },
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C.", 0, "empty"],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez.", 0, "gas"],
+    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta.", 0, "potatoes"],
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua. Si sobra, va a la heladera, en un recipiente con tapa.", 0, "rinse"],
+    ["Poné todo en la fuente, sin encimar las papas. Agregá {oil} y {salt}, y mezclá con las manos.", 0, "oiled2"],
+    ["Llevá la fuente al horno. Está listo cuando el tenedor entra en una papa sin fuerza.", 40, "tender2"],
+    ["Apagá el horno, sacá la fuente con el repasador seco y serví.", 0, "ovenoff2"]] },
   { id: "pan-queso", n: "Pan con queso y tomate", min: 5, cold: 1, c: "#D9694A", tools: "Un cuchillo, una tabla y un plato", food: { tomatoes: 1, bread: 3, sliced: 60 }, steps: [
-    ["Lavá y cortá en rodajas {tomatoes}."],
-    ["Poné {sliced} y el tomate sobre {bread}. Ya está."]] },
+    ["Lavá y cortá en rodajas {tomatoes}.", 0, "tomato"],
+    ["Poné {sliced} y el tomate sobre {bread}. Ya está.", 0, "open"]] },
   { id: "yogur-banana", n: "Yogur con banana y granola", min: 3, cold: 1, c: "#EADFC8", tools: "Un plato hondo, un cuchillo y una cuchara", food: { yoghurt: 2, fruit: 1, oats: 50 }, steps: [
-    ["Poné {yoghurt} en el plato hondo."],
-    ["Pelá {fruit} y cortá rodajas. Ponelas arriba, con {oats}. Ya está."]] },
+    ["Poné {yoghurt} en el plato hondo.", 0, "yoghurt"],
+    ["Pelá {fruit} y cortá rodajas. Ponelas arriba, con {oats}. Ya está.", 0, "banana"]] },
   { id: "ensalada-garbanzos", n: "Ensalada de garbanzos y tomate", min: 7, cold: 1, c: "#CFA45B", tools: "Un abrelatas, un colador, un cuchillo, una tabla y un plato hondo", food: { chickpea: 1, tomatoes: 1, oil: 15, salt: 1 }, steps: [
-    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua."],
-    ["Lavá y cortá en cubos {tomatoes}."],
-    ["Mezclá todo en el plato hondo con {oil} y {salt}. Ya está."]] },
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua.", 0, "rinse"],
+    ["Lavá y cortá en cubos {tomatoes}.", 0, "cubes"],
+    ["Mezclá todo en el plato hondo con {oil} y {salt}. Ya está.", 0, "salad"]] },
 ];
 const AVOID = [["meat", "Carne y fiambre"], ["fish", "Pescado"], ["egg", "Huevo"], ["milk", "Lácteos"], ["wheat", "Trigo"]];
 const KEY = "cena-resuelta.v1", QUICK = 15, MOST = 3, KEPT = 60, PEOPLE = [1, 2], STAY = 3 * 3600000;
@@ -352,6 +378,7 @@ function cook(n, d) {
     <div class="go">${button("next", "Ya tengo todo", "primary")}${button("prev", "Atrás")}</div>`;
   const t = d.steps[n.step - 1][1];
   return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Paso ${n.step} de ${last}</h2>${bar}
+    ${picture(d.steps[n.step - 1][2])}
     <p class="step">${stepText(d, n.step - 1, S.people)}</p>
     ${t ? `<div class="clock"><span id="left" role="timer"></span>${button("timer", "")}</div><p class="muted small">Este reloj no suena. Poné también la alarma del teléfono, y quedate cerca del fuego.</p>` : ""}
     <div class="go">${button("next", n.step === last ? "Terminé" : "Siguiente", "primary")}${button("prev", "Atrás")}</div>`;
