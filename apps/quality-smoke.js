@@ -805,6 +805,33 @@ const STORIES = [
     }
     is(!wrong.length, wrong);
   }],
+  // The menu showed three drawings with no word on a phone. Found on 29 December 2026.
+  ["survival-kit", "on a phone each part of the guide has its word under the drawing, whole and in one row", async (browser, origin, is) => {
+    const wrong = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) {
+      const { context, page } = await open(browser, origin, at);
+      for (const part of ["", "#plan"]) for (const width of [320, 360, 390, 480, 700]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.evaluate((x) => { location.hash = x || "inicio"; }, part);
+        await page.waitForTimeout(500);
+        const seen = await page.evaluate(() => {
+          const row = [...document.querySelectorAll(".abar .gnav,.abar #homeG,.abar #libB")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+          return { names: [...document.querySelectorAll(".abar .gnav a")].map((a) => a.innerText.trim()), cut: [...document.querySelectorAll(".abar .gnav a,.abar #homeB")].filter((a) => a.scrollWidth > a.clientWidth + 1).length, low: [...document.querySelectorAll(".abar .gnav a")].filter((a) => a.getBoundingClientRect().height < 44).length, over: row.some((r, i) => i && r.left < row[i - 1].right - 1), wide: document.documentElement.scrollWidth - innerWidth };
+        });
+        if (seen.names.length !== 3 || seen.names.some((n) => !n) || seen.cut || seen.low || seen.over || seen.wide > 0) wrong.push({ at, part, width, ...seen });
+      }
+      await context.close();
+    }
+    is(!wrong.length, wrong);
+  }],
+  ["survival-kit", "the cover leads with the first step, and the line on a chapter in Spanish comes before its titles", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
+    const links = await page.locator("#home .hstart a").evaluateAll((all) => all.map((a) => [a.getAttribute("href"), parseFloat(getComputedStyle(a).fontSize)]));
+    is(links.length === 2 && links[0][0] === "#empezar" && links[1][0] === "#colapso" && links[0][1] > links[1][1], links);
+    const marks = await page.evaluate(() => { document.querySelector('#libG [data-c="05"]').click(); const note = document.querySelector("#libR .note[lang]"), toc = document.querySelector("#libR .toc"); return { marked: [...document.querySelectorAll("#libG button .nn")].filter((x) => /in Spanish/.test(x.textContent)).length, first: !!(note.compareDocumentPosition(toc) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
+    is(marks.marked === 23 && marks.first, marks);
+    await context.close();
+  }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
   ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "movie-picks", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { forcedColors: "active", colorScheme: "dark" });

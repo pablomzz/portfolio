@@ -1095,8 +1095,6 @@
  "PM": null,
  "La noche terminó. Los museos y las veredas siguen ahí.": "The night is over. The museums and the pavements are still there.",
  "Con tres o cuatro lugares ya es una buena noche.": "With three or four places it is already a good night.",
- "Esta noche ya pasó": "This night is over",
- "Fue el 13 de noviembre de 2026. Los recorridos se pueden cam…#2a100a7e": "It was on November 13, 2026. You can still do the walks, on any day. The programme and the free bus were only for that night.",
  "Esa noche la entrada fue gratuita. El resto del año, el horario y la entrada los pone cada museo.": "Entry was free that night. For the rest of the year, each museum sets its own hours and its own entry.",
  "Una noche al año, los museos y espacios culturales de Córdob…#513e19e7": "One night a year, the museums and cultural venues of Córdoba open from 8 PM to 1 AM with music, guided tours, workshops and special exhibitions. In 2026, ${0} places in the city took part: museums of the University, the City and the Province, and guest venues. The official programme also had venues in the rest of the province, which this map does not include.",
  "te propone caminatas ya armadas que salen de Patio Olmos, el…#96b032c2": "offers you ready walks that start at Patio Olmos, the shopping centre downtown (★ on the map). Each coloured dot is a place in the programme: touch one to see what it has.",
@@ -1176,8 +1174,8 @@
  "Fans de los autos y la mecánica, con ganas de caminar": "Fans of cars and mechanics who like to walk",
  "Acercar": "Zoom in",
  "Alejar": "Zoom out",
- "Fue el 13 de noviembre de 2026. Los recorridos se pueden cam…#56e85e3e": "It was on November 13, 2026. You can still do the walks, on any day. The programme and the free bus were only for that night. For other days there is",
  "Córdoba Cultural": "Córdoba Cultural",
- ", el mapa de lo que hay en la ciudad.": ", the map of what is on in the city.",
- "Idea y realización: ${4}, como aporte de un fan de la Noche …#6d1d859b": "Idea and work: ${4}, as a gift from a fan of the Night of the Museums. It is not an official product of the organisers."
+ "Idea y realización: ${4}, como aporte de un fan de la Noche …#6d1d859b": "Idea and work: ${4}, as a gift from a fan of the Night of the Museums. It is not an official product of the organisers.",
+ "Podés hacer estos recorridos cualquier día": "You can do these walks on any day",
+ "Elegí uno y salí a caminar. Antes, fijate qué días abre cada…#69ed75df": "Choose one and go for a walk. First check which days each museum opens. The 2026 night was on November 13: the programme and the free bus were only for that night. What is on in the city each day is in"
 }

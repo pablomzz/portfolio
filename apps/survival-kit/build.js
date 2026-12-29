@@ -13,6 +13,7 @@ const list = (name) => JSON.parse(read(name));
 // The library as the page holds it: Python's JSON format, with "</" written so that it cannot end the script.
 // The library is the main part of the guide, so a page with a missing chapter must never be built.
 const CHAPTERS = 29;
+// The list of chapters marks each one that has "l", and the page keeps this line above the titles of the chapter.
 const NOTE = '<p class="note" lang="en"><b>This chapter is in Spanish only for now.</b></p>\n';
 function library(lang) {
   const text = (v) => JSON.stringify(v).replace(/<\//g, "<\\/");
@@ -20,7 +21,7 @@ function library(lang) {
   const body = (file) => { const own = lang && file.replace("library/", `library/${lang}/`); return !lang ? read(file) : fs.existsSync(path.join(source, own)) ? read(own) : `${NOTE}<div lang="es-AR">\n${read(file)}\n</div>`; };
   const all = list("library.json");
   if (all.length !== CHAPTERS || all.some((c, i) => Number(c.n) !== i)) throw new Error(`the library must have chapters 00 to ${CHAPTERS - 1}, and library.json has ${all.length}`);
-  const chapters = all.map(({ n, t, d, es, file }) => ({ n, t: names[t] || t, d: names[d] || d, h: body(file), es }));
+  const chapters = all.map(({ n, t, d, es, file }) => ({ n, t: names[t] || t, d: names[d] || d, h: body(file), es, ...(lang && !fs.existsSync(path.join(source, file.replace("library/", `library/${lang}/`))) ? { l: "es-AR" } : {}) }));
   return "[" + chapters.map((c) => "{" + Object.entries(c).map(([k, v]) => `"${k}": ${text(v)}`).join(", ") + "}").join(", ") + "]";
 }
 
