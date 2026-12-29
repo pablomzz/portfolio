@@ -446,11 +446,11 @@ function placeOf(a){if(!a||!$("#view").contains(a))return null;if(a.id&&a.tagNam
 function toPlace(q){const b=q&&q!=="h2"?[].concat(q).map(x=>$("#view "+x)).find(x=>x&&!x.disabled):null;b?b.focus({preventScroll:true}):focusView()}
 /* The Back button of the phone closes a place or a walk, as the button on the screen does. Each one is a step in the history, with what the screen showed. */
 let steps=0,quiet=0;
-const hashOf=()=>state.tab==="recorridos"&&state.route?"r-"+state.route:state.tab;
+const hashOf=()=>state.venue!=null?"m-"+state.venue:state.tab==="recorridos"&&state.route?"r-"+state.route:state.tab;
 const shot=()=>({n:steps,tab:state.tab,route:state.route,venue:state.venue});
 function mark(add){try{if(add){steps++;history.pushState(shot(),"","#"+hashOf())}else history.replaceState(shot(),"","#"+hashOf())}catch(e){if(add)steps--}}
 /* In a frame the history is the one of the whole tab, and its last step can belong to the page around. So there this step becomes the place that it goes back to. */
-function unstep(){if(steps>0){steps--;if(parent!==window)return mark(false);quiet++;history.back()}}
+function unstep(){if(steps>0){steps--;if(parent!==window)return mark(false);quiet++;history.back()}else mark(false)}
 function onBack(e){if(quiet){quiet--;return}const s=e.state;if(!s||s.tab==null)return;steps=s.n;
   if(state.venue!=null&&s.venue==null&&s.tab===(state.from||{}).tab&&s.route===(state.from||{}).route)closeVenue(true);
   else if(state.route&&!s.route&&s.venue==null&&s.tab==="recorridos")closeRoute(true);
@@ -661,6 +661,7 @@ async function saveKml(){if(!dlCap){const a=document.createElement("a");a.href=U
   try{await dlCap.save({filename:KMLNAME,data:KML});$("#dlmsg").textContent="Listo. Ahora importalo en Google My Maps."}catch(e){$("#dlmsg").textContent="La descarga no se completó. Probá con «Copiar el KML»."}}
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dlCap=d}).catch(()=>{})}
 function fromHash(){const h=location.hash.slice(1);if(ready&&h===hashOf())return;if(h.startsWith("r-")&&R.some(r=>r.id===h.slice(2))){state.tab="recorridos";state.route=h.slice(2);state.venue=null;render();drawRoute(true)}
+  else if(/^m-\d+$/.test(h)&&V[+h.slice(2)]){const v=V[+h.slice(2)];back=null;Object.assign(state,{tab:"museos",route:null,venue:v.i,from:{tab:"museos",route:null}});render();drawRoute(false);fly([v.dlat,v.dlng],16)}
   else if(["recorridos","mi-recorrido","museos","agenda","colectivo","google-maps"].includes(h)){state.tab=h;state.route=null;state.venue=null;render();drawRoute(false)}
   else render();
   if(ready)mark(false);else try{history.replaceState(shot(),"")}catch(e){}}

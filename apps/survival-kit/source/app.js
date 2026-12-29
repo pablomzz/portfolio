@@ -380,9 +380,11 @@ function libOpen(n,sec,scroll){const c=CH.find(x=>x.n===n);if(!c)return;libC=n;s
  $('#rNext').onclick=()=>{const i=CH.findIndex(x=>x.n===n);if(i<CH.length-1){libOpen(CH[i+1].n,null,true);$('#rNext').focus()}};
  const open=scroll||sec;if(open)libMopen(c,sec&&$('#libR #'+sec));
  const body=$('#libMbody');if(sec){const el=$('#libR #'+sec);if(el){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>libGo(el)))}}else if(open)body.scrollTop=0;}
-function libMopen(c,at){const m=$('#libM');$('#libMt').textContent=(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+' · '+c.t;if(m.hidden){libMy=scrollY;m.hidden=false;document.documentElement.classList.add('libMon');try{history.pushState({libM:1},'')}catch(e){}libMret=document.activeElement;if(!at)setTimeout(()=>$('#libMx').focus({preventScroll:true}),30)}}
+function libMopen(c,at){const m=$('#libM');$('#libMt').textContent=(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+' · '+c.t;if(m.hidden){libMy=scrollY;m.hidden=false;document.documentElement.classList.add('libMon');try{history.pushState({libM:1},'')}catch(e){}libMret=document.activeElement;if(!at)setTimeout(()=>$('#libMx').focus({preventScroll:true}),30)}libAt('cap-'+c.n)}
+/* dentro del portfolio, su dirección sigue al capítulo abierto. Al cerrarlo queda la biblioteca, o la sección que dice la dirección */
+const libAt=n=>{if(window.PORTFOLIO_AT)window.PORTFOLIO_AT(n)};
 let libMret=null,libMy=0;
-function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)window.prepBack()}catch(e){}}const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
+function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)window.prepBack()}catch(e){}}libAt(/^#cap-/.test(location.hash)?'biblioteca':'');const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
 $('#libMx').addEventListener('click',()=>libMclose());$('#libMc').addEventListener('click',()=>libMclose());$('#libMscrim').addEventListener('click',()=>libMclose());
 addEventListener('popstate',()=>{if(!$('#libM').hidden)libMclose(true)});
 addEventListener('hashchange',()=>{if(!$('#libM').hidden)libMclose(true)});

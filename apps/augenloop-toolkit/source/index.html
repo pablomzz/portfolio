@@ -135,6 +135,9 @@ skill:["Skilling Planner","tools/skilling-planner.html","Experiment","Plan AI-na
 board:["Kata Board","tools/kata-board.html","Experiment","Track experiments step by step (PDCA)"],
 dot:["Dot-Vote Room","tools/dot-vote.html","Learn","Let the team prioritise"],
 pager:["DevEx One-Pager","tools/one-pager.html","Learn","Share the story on one page"]};
+// The address of a tool in the menu, as in #kata-board, opens that tool: a page around this one knows only the name.
+const toolAt=h=>{const at="tools/"+h.slice(1)+".html";return at==="tools/method.html"||Object.values(T).some(t=>t[1]===at)?at:""};
+if(toolAt(location.hash))location.replace(toolAt(location.hash));
 // [name, border colour, text colour (AA), caption]
 const STAGES=[["See","#5E7F63","#506D55","Look at how work really happens today."],["Measure","#C98B2B","#885E1D","Put numbers on it: a baseline you trust."],["Target","#C4552F","#A84928","Pick the next measurable state to reach."],["Experiment","#7A4E6B","#7A4E6B","Run small tests toward the target."],["Learn","#E07A4F","#A84928","Share what changed, decide what's next."]];
 const ROLES=[["eng","Engineering manager"],["lead","Director / VP"],["prod","Dev productivity / platform"],["ld","L&D / AI enablement owner"],["coach","Agile coach / Scrum Master"],["ic","Developer / tech lead"]];
