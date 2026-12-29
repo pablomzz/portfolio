@@ -21,6 +21,8 @@ const SAVED = require("./saved.js");
 const repo = path.join(__dirname, "..", "..");
 // The one address of all the projects. A project is this address with # and its id, and a part of it comes after two hyphens.
 const HUB = "https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz";
+// The site of apps/site/, and the projects that open on it. Its links to claude.ai carry MARK, as in #site--coreuta, so the page there has a way back.
+const HOME = require("../site/site.json"), MARK = "site--";
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
@@ -48,7 +50,7 @@ function problems(projects) {
   const found = projects.flatMap((p) => [
     ...TEXTS.filter((k) => typeof p[k] !== "string" || !p[k].trim()).map((k) => `${p.name || "a project"} has no "${k}"`),
     ...BOTH.filter((k) => !String(p.es?.[k] || "").trim()).map((k) => `${p.name || "a project"} has no "${k}" in Spanish`),
-    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "start", "about", "mistakes", "your-data", "progress"].includes(p.id) && !p.id.endsWith("-built") && !p.id.includes("--") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
+    ...(/^[a-z][a-z0-9-]*$/.test(p.id) && !["projects", "jobs-data", "start", "about", "mistakes", "your-data", "progress", "site"].includes(p.id) && !p.id.endsWith("-built") && !p.id.includes("--") ? [] : [`${p.name} needs an id of small letters, digits and hyphens`]),
     ...(/^https:\/\/[\w.-]+\/[\w/.-]*$/.test(p.url) ? [] : [`${p.name} needs a plain https address`]),
     ...["en", "es"].filter((l) => words((l === "en" ? p : p.es)?.idea) > 30).map((l) => `${p.name} has an idea of more than 30 words in ${l}, and a slide has room for one or two short sentences`),
     ...(/^#[0-9a-f]{6}$/i.test(p.colour) ? [] : [`${p.name} needs a colour such as #1868db`]),
@@ -93,7 +95,7 @@ const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${
 
 // A site of its own cannot give a project what it needs from claude.ai, so there that project opens on claude.ai.
 const isAway = (p, site) => Boolean(site) && !site.here.includes(p.id);
-const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${p.id}" target="_blank" rel="noopener"` : `href="#${p.id}"`);
+const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${MARK}${p.id}" target="_blank" rel="noopener"` : `href="#${p.id}"`);
 const door = (p, site, en = "Open", spanish = "Abrir") => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : `<span data-es="${spanish}">${en}`}`;
 
 function slide(p, site) {
@@ -122,11 +124,12 @@ function page(projects, site) {
     slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
     hub: site ? site.address : HUB,
     site: Boolean(site),
+    home: JSON.stringify(site ? null : { address: HOME.address, here: Object.keys(HOME.projects) }),
     saved: script("saved.js"),
     bring: script("bring.js"),
     stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
-    links: projects.map((p) => `  <a class="to" href="#${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
+    links: projects.map((p) => `  <a class="to" href="#${p.id}" data-id="${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
   };
   return fs.readFileSync(path.join(__dirname, "page.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, name) => parts[name]);

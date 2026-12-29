@@ -3,6 +3,7 @@
 `node apps/site/build.js <new folder>` builds the pages for GitHub Pages: the front page of `apps/portfolio/` with all its projects. `site.json` names the projects that open here, their short addresses and the reviews database.
 
 - **Two kinds of project.** One that needs nothing from claude.ai opens here, with the ratings box. One that needs Claude or its database keeps its slide here, says what needs an account (`account` in `apps/projects.json`), and opens on claude.ai. Its files and the job files are never part of the site.
+- **The way back.** A link to claude.ai carries a mark (`#site--coreuta`), so the page there leads back here. A new kind of link needs a claude.ai page that knows it, so publish that page before the merge.
 - **One list.** Both pages are built from `apps/projects.json`. The build stops when a new project could open here and has no place in `site.json`.
 - **Short addresses.** `vaiven/` leads to the project in the page. `vaiven/es/` and `vaiven/en/` also choose the language, and `es/` and `en/` do it for the front page. They exist for shared links: LinkedIn and others run no script, and read the title, the line and the picture there.
 - **The picture of a shared link** is `share.en.jpg` or `share.es.jpg` (1200 by 627) for the front page, and the picture of its slide for a project, or the one in `pictures/` when it has one. No picture says how many projects there are, so it stays true.
