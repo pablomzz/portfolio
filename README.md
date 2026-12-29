@@ -62,6 +62,8 @@ python3 -m http.server -d /tmp/portfolio 8000   # then open http://localhost:800
 
 You need Node.js 20 or later, and Python 3. [Building and checking](docs/building.md) has the rest: the scripts, the layout, the hooks and the tests. [CONTRIBUTING.md](CONTRIBUTING.md) says how a change gets in.
 
+Three short records: [what is decided](docs/decisions.md), [what must never fail](docs/never-fails.md) and [what to check before publishing](docs/before-publishing.md).
+
 ## Where this repository starts
 
 It starts in December 2026 with the code as it was then, and without the older history. The work began in a private repository, and these parts stay there: the first two months of commits and pull requests, the ideas list, one incident record, and the job postings that a scheduled run collects. So a commit hash or a pull request number in `docs/` that is older than this repository names something in the private one. The measures and the control bands read git history, so they start again here.
