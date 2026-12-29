@@ -6,8 +6,7 @@ const fs = require("fs");
 const http = require("http");
 const os = require("os");
 const path = require("path");
-const { build } = require("./build.js");
-const { readList } = require("../portfolio/build.js");
+const LIST = require("../projects.json");
 const TOOLS = require("../reviews/tools.json");
 
 const COMMIT = /^[0-9a-f]{40}$/;
@@ -15,12 +14,12 @@ const siteJson = () => JSON.parse(fs.readFileSync(path.join(__dirname, "site.jso
 
 // What to open: [address, what must be true of its text, in words]
 function looks(config, commit) {
-  const here = Object.entries(config.projects), box = Boolean(config.reviews.url), away = readList().find((p) => !config.projects[p.id]);
+  const here = Object.entries(config.projects), box = Boolean(config.reviews.url), away = LIST.find((p) => !config.projects[p.id]);
   const [id] = here.find(([p]) => TOOLS[p]), last = here.at(-1);
   const has = (part) => (text) => text.includes(part);
   const door = (at, spot) => [at, [[has(`<link rel="canonical" href="${config.address}${at}">`), "its own address"], [has(`${spot}"`), `the way to ${spot || "the front page"}`]]];
   return [
-    ["", [[has(`<meta name="site-commit" content="${commit}">`), `the commit ${commit.slice(0, 7)}`], [(t) => readList().every((p) => t.includes(`id="${p.id}"`)), "a slide for each project"], [(t) => t.includes('src="visits.js"') === box, box ? "the count of visits" : "no count of visits"]]],
+    ["", [[has(`<meta name="site-commit" content="${commit}">`), `the commit ${commit.slice(0, 7)}`], [(t) => LIST.every((p) => t.includes(`id="${p.id}"`)), "a slide for each project"], [(t) => t.includes('src="visits.js"') === box, box ? "the count of visits" : "no count of visits"]]],
     door("es/", ""),
     door(`${here[0][1]}/`, `#${here[0][0]}`),
     door(`${last[1]}/en/`, `#${last[0]}`),
@@ -51,6 +50,7 @@ async function look(address, commit, { config = siteJson(), minutes = 10, pause 
 }
 
 async function selfTest() {
+  const { build } = require("./build.js");   // only here: it needs the packages of npm ci, and the look needs none
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-live-")), now = "a".repeat(40), before = "b".repeat(40);
   const off = { ...siteJson(), reviews: { url: "", key: "" } }, tests = [];
   // A small server, under a folder as on GitHub Pages. `change` can give another answer: a text, a status, or nothing for the real one.
