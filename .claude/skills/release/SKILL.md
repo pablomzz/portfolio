@@ -23,7 +23,7 @@ The kit is live inside the Live portfolio, `https://claude.ai/artifact/4sqpUW1q4
    Check: it prints `ready`, and both saved files hold the generator tag of `<n-1>`.
 6. **Rehearse the rollback.** Run `tools/rehearse-rollback.sh <commit of n-1> <tag of n-1>`.
    Check: it prints `rehearsal ok`.
-7. **Publish.** Build with `node apps/portfolio/build.js <new folder>`, and compare the folder with the live files. Publish the two pages of the kit to their paths in the portfolio, and no other file. A front page that differs too is a publish of its own. `out<n>.html` is for the suites and the guard. Never pass `capabilities`, unless the full declaration is restated.
+7. **Publish.** Build with `node apps/portfolio/build.js <new folder>`, and compare the folder with the live files. Publish the two pages of the kit to their paths in the portfolio, and `inside.js` with them when it differs: it says where the saved work of a person is. Publish no other file. A front page that differs too is a publish of its own. `out<n>.html` is for the suites and the guard. Never pass `capabilities`, unless the full declaration is restated.
    Check: the publish result names the portfolio.
 8. **Read it back.** Read the two files again, and find the generator tag in each.
    Check: the tag is `AI Coach Kit <yymmdd>.<n>`. If it is not, roll back (below).

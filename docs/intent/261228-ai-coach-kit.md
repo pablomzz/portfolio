@@ -24,7 +24,7 @@ Each page, address and instruction in use says AI Coach Kit. What a person saved
 - none
 
 ## Done when
-- [ ] No page of the portfolio says "Reinvention Kit", except the Version history.
+- [ ] No page of the portfolio says "Reinvention Kit", except the Version history and the page at the old address, which says what the kit was called.
 - [ ] A person with saved progress under the old name opens the kit and finds it.
 - [ ] The old address `#reinvention-kit` opens the kit.
 

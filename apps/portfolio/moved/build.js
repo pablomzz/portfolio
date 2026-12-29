@@ -12,7 +12,7 @@ const studio = require("../studio/build.js");
 const SAVED = require("../saved.js");
 
 // The name on the old page, where it was another one. Without it, a person may think that they are in the wrong place.
-const WAS = { "survival-kit": "Guía Comunitaria de Preparación", "ai-native-sdlc": "Masomenos", "mas-cerca": "Más cerca: 36 preguntas", "lo-justo": "Lo Justo" };
+const WAS = { "ai-coach-kit": "Reinvention Kit", "survival-kit": "Guía Comunitaria de Preparación", "ai-native-sdlc": "Masomenos", "mas-cerca": "Más cerca: 36 preguntas", "lo-justo": "Lo Justo" };
 // The page of the guide is what somebody may open in an emergency. The numbers stay at the top, in the order of the guide.
 const HELP = [["911", "Police", "Policía"], ["107", "Medical emergency", "Emergencia médica"], ["100", "Fire brigade", "Bomberos"], ["103", "Civil defence", "Defensa Civil"]];
 

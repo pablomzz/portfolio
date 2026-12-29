@@ -36,7 +36,7 @@ The source is in `apps/kit/src/`.
 If a published page is wrong:
 
 1. Publish the two backups to the same two paths, as in step 4.
-2. Read both files and check that the generator tag is the previous version's (for example `AI Coach Kit 261023.228`).
+2. Read both files and check that the generator tag is the previous version's (for example `AI Coach Kit <yymmdd>.<n-1>`; up to 261222.242 it says `Reinvention Kit`).
 3. Record the rollback in `docs/project/version-log.md` and the loop entry. The guard baseline recorded for `<n>` no longer matches the live page, so re-record it after the next publish.
 
 The rollback is rehearsed by rebuilding the previous version from its commit and checking that its page body matches the saved live page. The file headers differ, because the host adds a wrapper when a page is read.

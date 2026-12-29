@@ -10,6 +10,11 @@ insert into private.visit_places values
   ('roleplay-academy', 'Roleplay Academy'), ('mas-cerca', 'Vaivén'), ('coreuta', 'Coreuta'), ('lo-justo', 'Clarita la Cuenta'), ('noche-de-los-museos', 'Noche de los Museos'), ('cordoba-cultural', 'Córdoba Cultural'), ('cena-resuelta', 'Dinner, Decided'), ('movie-picks', 'Movie picks'), ('test', 'Tests')
 on conflict (project) do update set name = excluded.name;
 create table if not exists private.visit_counts (day date, project text references private.visit_places, n int not null default 1, primary key (day, project));
+-- The kit had another id and another name. Its visits go to the new one, and the old one leaves. A second run finds nothing to move.
+insert into private.visit_counts as c (day, project, n) select day, 'ai-coach-kit', n from private.visit_counts where project = 'reinvention-kit'
+on conflict (day, project) do update set n = c.n + excluded.n;
+delete from private.visit_counts where project = 'reinvention-kit';
+delete from private.visit_places where project = 'reinvention-kit';
 create table if not exists private.visit_marks (day date references private.review_days on delete cascade, project text, connection bytea, browser bytea, primary key (day, project, connection, browser));
 alter table private.visit_places enable row level security;
 alter table private.visit_counts enable row level security;

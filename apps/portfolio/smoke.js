@@ -370,8 +370,8 @@ async function keepApart(browser, url, projects, oldUrl) {
   check("the kit has no job views, and says nothing about a move to a person who never used them", await kit.evaluate(() => !document.querySelector('[data-tab^="jf-"],#jobs-host') && document.querySelector("#jf-left")?.hidden !== false));
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.check('[data-f90="0-1"]');
-  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account"))).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
-  await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account")), null, { timeout: 15000 });
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account") || "{}")).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
+  await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account") || "{}"), null, { timeout: 15000 });
   const names = Object.keys(await account());
   check("the account has one part for each project", names.every((k) => /^data\/users\/tester\/[a-z-]+\/own\/[\w-]+$/.test(k) || /^(reinvention-kit|job-funnel|survival-kit|roleplay-academy|noche-de-los-museos|cordoba-cultural|cena-resuelta|movie-picks|mas-cerca|ai-native-sdlc|augenloop-toolkit|coreuta|lo-justo)-[\w-]+\//.test(k)), names);
 
@@ -421,7 +421,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   await there.waitForSelector("#mvYes:not([hidden])", { state: "attached" });
   await there.evaluate(() => document.querySelector("#mvYes").click());
   await page.waitForFunction(() => { const f = document.querySelector('#frames iframe[src^="projects/job-funnel/"]').contentWindow; return !f.before && f.document.querySelector(".card"); });
-  const moved = await page.evaluate(() => [localStorage.getItem("job-funnel/jf-stage"), localStorage.getItem("job-funnel/jf-notes"), JSON.parse(localStorage.getItem("test.account"))["data/users/tester/job-funnel/own/board"].json]);
+  const moved = await page.evaluate(() => [localStorage.getItem("job-funnel/jf-stage"), localStorage.getItem("job-funnel/jf-notes"), JSON.parse(localStorage.getItem("test.account") || "{}")["data/users/tester/job-funnel/own/board"].json]);
   check("a board from another copy moves in with its file", /"sample-2":"applied"/.test(moved[0]) && /Ask about the team/.test(moved[1]) && /"sample-3":"short"/.test(moved[2]), moved);
   check("real use: no page errors", !errors.length, errors);
   await context.close();
@@ -531,13 +531,13 @@ async function changeLanguage(browser, url, projects) {
   if (await funnel.isVisible("#profd")) await funnel.evaluate(() => document.querySelector("#profd").close());
   await funnel.evaluate(() => document.querySelector(".card .star, .card [data-a=star], .card [aria-label^=Star]").click());
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("job-funnel/jf-star") || "{}")).length === 1);
-  await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account")), null, { timeout: 15000 });
+  await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account") || "{}"), null, { timeout: 15000 });
   funnel = await turn("job-funnel", "es-AR");
   check("the Job Funnel keeps its star, in the browser and in the account", await funnel.evaluate(async () => { const db = await window.claude.use("db"), d = await db.doc("data/users/me/board").get(); return Object.keys(JSON.parse(localStorage.getItem("jf-star"))).length === 1 && d.exists; }));
   let kit = await open("ai-coach-kit");
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.check('[data-f90="0-1"]');
-  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account"))).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
+  await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account") || "{}")).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
   kit = await turn("ai-coach-kit", "en");
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.waitForFunction(() => document.querySelector('[data-f90="0-1"]')?.checked);
@@ -561,7 +561,7 @@ async function changeLanguage(browser, url, projects) {
   await turn("augenloop-toolkit", "es-AR");
   // A note of the kit in the database has its Spanish beside it, shown only while the English is the same.
   await page.evaluate(() => {
-    const all = JSON.parse(localStorage.getItem("test.account")), item = (n, why, mark) => ({ title: "Item " + n, url: "https://example.com/" + n, source: "Example", category: "trend", date: "2026-12-0" + n, why, es: { why: [mark, "En español " + n] } });
+    const all = JSON.parse(localStorage.getItem("test.account") || "{}"), item = (n, why, mark) => ({ title: "Item " + n, url: "https://example.com/" + n, source: "Example", category: "trend", date: "2026-12-0" + n, why, es: { why: [mark, "En español " + n] } });
     all["reinvention-kit-news/one"] = item(1, "A free course.", "14 A free course.");
     all["reinvention-kit-news/two"] = item(2, "A course that changed.", "14 A free course.");
     localStorage.setItem("test.account", JSON.stringify(all));
