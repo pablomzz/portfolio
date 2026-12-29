@@ -1,12 +1,12 @@
 // The first slide: what a visitor sees before anything else. Its texts are in apps/portfolio/start.json.
-// The projects of the group "work" have a card each, led by the question that the project answers. The other ones have their question alone,
+// The projects in "cards" have a card each, in that order, led by the question that the project answers: the owner chooses them. The other ones have their question alone,
 // and it goes to their slide. A card says the status when it is not published, because a person can open the project from there. A question is a short form of "need" in the story of the project. A decommissioned project has none.
 const start = require("./start.json");
 const { about, plain } = require("./about.js");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const both = (tag, t, more = "") => `<${tag}${more} data-es="${esc(t.es)}">${esc(t.en)}</${tag}>`;
-const LINES = ["name", "who", "title", "line", "life", "here", "siteHere", "all"];
+const LINES = ["name", "who", "title", "line", "more", "here", "siteHere", "all"];
 const shown = (projects) => projects.filter((p) => p.status !== "decommissioned");
 
 // What is wrong with the texts, in words. The build stops on the first list that is not empty.
@@ -15,6 +15,8 @@ function problems(projects, s = start) {
   return [
     ...texts.flatMap(([at, t]) => ["en", "es"].flatMap((lang) => plain("the first slide", at, t?.[lang], lang))),
     ...Object.keys(s.asks || {}).filter((id) => !projects.some((p) => p.id === id)).map((id) => `the first slide has a question for ${id}, and that is no project`),
+    ...(s.cards || []).filter((id, i) => s.cards.indexOf(id) !== i || !shown(projects).some((p) => p.id === id)).map((id) => `the first slide has a card for ${id}, and that is no project, a decommissioned one, or there twice`),
+    ...(s.cards?.length ? [] : ["the first slide has no cards"]),
   ];
 }
 
@@ -26,18 +28,18 @@ function slide(projects, { site, colour, door, status, mark, part }) {
      <div><h3>${both("span", ask(p))}</h3><p>${both("span", name(p))}${p.status === "published" ? "" : ` ${status(p)}`}</p>
      <p class="act"><a ${door(p, "Try it", "Probalo")}</span><span class="vh">: ${both("span", name(p))}</span></a><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a></p></div>
     </li>`;
-  const list = shown(projects);
+  const list = shown(projects), first = start.cards.map((id) => list.find((p) => p.id === id));
   return `  <div class="slide light start" id="start" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="start-name" style="--own:${colour}" data-colour="${colour}">
    ${both("p", about.label, ' class="what"')}
    ${both("p", start.who, ' class="who-line"')}
    ${both("h2", start.title, ' id="start-name"')}
    ${both("p", start.line, ' class="say"')}
    <ul class="cards">
-${list.filter((p) => p.group === "work").map(card).join("\n")}
+${first.map(card).join("\n")}
    </ul>
-   ${both("h3", start.life, ' id="start-life"')}
-   <ul class="asks" aria-labelledby="start-life">
-${list.filter((p) => p.group !== "work").map((p) => `    <li><button type="button" data-go="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i>${both("span", ask(p))}<span class="vh">: ${both("span", name(p))}</span></button></li>`).join("\n")}
+   ${both("h3", start.more, ' id="start-more"')}
+   <ul class="asks" aria-labelledby="start-more">
+${list.filter((p) => !first.includes(p)).map((p) => `    <li><button type="button" data-go="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i>${both("span", ask(p))}<span class="vh">: ${both("span", name(p))}</span></button></li>`).join("\n")}
    </ul>
    <p class="can">${both("span", site ? start.siteHere : start.here)} <button type="button" id="all" data-es="${esc(start.all.es)}">${esc(start.all.en)}</button></p>
   </div>`;
