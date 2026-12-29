@@ -24,7 +24,7 @@ check("the two-quiet-weeks question is not shown at the same time",await p.locat
 /* v188: the copy-a-note line sits in the closed More this week block, so open it first */
 await p.evaluate(()=>{const d=document.querySelector("#sec-today details.today-more");if(d)d.open=true;});
 await p.locator("#sec-today [data-copy-week]").click();await p.waitForTimeout(200);const note=await clip(p);
-check("the problem note names the version, the week and its title",/^Reinvention Kit 2\d{5}\.\d+ · .+ · Part 1, week 6: .+\nWhat is wrong or out of date: $/.test(note),note);
+check("the problem note names the version, the week and its title",/^AI Coach Kit 2\d{5}\.\d+ · .+ · Part 1, week 6: .+\nWhat is wrong or out of date: $/.test(note),note);
 /* 3. Your files is gone from Settings (owner request, 261026): no backup, calendar or restore controls there */
 const openSet=async()=>{await p.evaluate(()=>{const s=document.querySelector("#set-pop");if(s.hidden)document.querySelector("#set-tg").click();});await p.waitForTimeout(200);};
 await openSet();

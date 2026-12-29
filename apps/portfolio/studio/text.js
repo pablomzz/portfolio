@@ -3,7 +3,7 @@
 // A new project needs an entry in FACES: the text fonts that its source names, or [] when it names Inter alone.
 const FACES = {
   "augenloop-toolkit": ["DM Sans"],
-  "reinvention-kit": [],
+  "ai-coach-kit": [],
   "ai-native-sdlc": ["ui-sans-serif"],   // the font of the device
   "survival-kit": ["Lexend"],            // its style names this one, and no page ever loaded it
   "job-funnel": ["Geist", "IBM Plex Sans"],
@@ -28,7 +28,7 @@ const OWN = {
   "augenloop-toolkit": plain(".lead,p.q,blockquote,p.muted em,h2 .note,h3 .note"),
   "survival-kit": plain(".hline,.vsub,.resumen,.vcita blockquote p,.hfoot .frase blockquote") + ".hline{font-size:clamp(18px,2.2vw,26px)!important;max-width:30ch}",
   "job-funnel": `body.t-cv{--mono:${STACK}}body.t-cv pre.plain{font-family:ui-monospace,Menlo,Consolas,monospace}#impFile{max-width:100%!important}`,   // the field for a file is 306 pixels wide in Inter, and a small phone has less
-  "reinvention-kit": plain(".pick-eye,.pick-n,.pick-meta", ";font-weight:600!important;letter-spacing:.04em!important"),
+  "ai-coach-kit": plain(".pick-eye,.pick-n,.pick-meta", ";font-weight:600!important;letter-spacing:.04em!important"),
   "roleplay-academy": ".msg.gm,textarea#act{font-size:16px}",
   "mas-cerca": plain(".lede,.idx li button,.end .rows li") + ".lede{font-size:clamp(18px,2vw,22px)!important;line-height:1.5!important}.idx li button,.end .rows li{font-size:17px!important;line-height:1.45!important}",
   "lo-justo": `:is(.gsub,.pill){font-family:${STACK}!important;font-variant-numeric:tabular-nums}`,   // words with an amount in them

@@ -5,15 +5,15 @@
    - a project that reads a file of its own data can take the one that the person brought to the view #progress.
    Outside the portfolio it does nothing, so a project's page also works alone. */
 (function () {
-  const id = document.currentScript.dataset.project, other = document.currentScript.dataset.other;
+  const id = document.currentScript.dataset.project, store = document.currentScript.dataset.store || id, other = document.currentScript.dataset.other;
   let host = window;
   try {
     while (!host.PORTFOLIO && host !== host.parent) host = host.parent;
     if (host === window || !host.PORTFOLIO) return;
   } catch (e) { return; }
 
-  /* ---- browser storage: "x" in the project is "<id>/x" in the browser ---- */
-  const mark = id + "/";
+  /* ---- browser storage: "x" in the project is "<id>/x" in the browser. A project with a new id keeps the place of its old one (STORE in saved.js) ---- */
+  const mark = store + "/";
   for (const kind of ["localStorage", "sessionStorage"]) {
     let real = null;
     try { real = window[kind]; } catch (e) { /* the browser keeps nothing here; the project sees the same error */ }
@@ -114,7 +114,7 @@
   function place(path, me) {
     const s = String(path).split("/");
     if (s[2] === "me" && me) s[2] = me;
-    return s[0] === "data" && s[1] === "users" && s.length > 2 ? [...s.slice(0, 3), id, "own", ...s.slice(3)].join("/") : id + "-" + path;
+    return s[0] === "data" && s[1] === "users" && s.length > 2 ? [...s.slice(0, 3), store, "own", ...s.slice(3)].join("/") : store + "-" + path;
   }
   /* A document of the kit also holds the Spanish of its notes: { why: [a mark of the English text, the Spanish text] }. It is
      shown only while the mark fits, so a text that changed later is never next to an old translation (refresh/kit/portfolio.js). */

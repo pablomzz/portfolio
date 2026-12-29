@@ -3,7 +3,7 @@
 Copy this file to `docs/incidents/<yymmdd>-<short-name>.md` when a published page is wrong, or a release step fails after publishing. Write it on the day, in plain words.
 
 ## What happened
-- Live tag: (for example `Reinvention Kit 261025.232`)
+- Live tag: (for example `AI Coach Kit 261025.232`)
 - Time: (date and time in Córdoba)
 - What a coach saw, or would have seen:
 

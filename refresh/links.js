@@ -50,7 +50,7 @@ function linksOf(project, dir) {
 function everyLink(few) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "links-"));
   const news = JSON.parse(fs.readFileSync(path.join(root, "apps", "survival-kit", "source", "news.json"), "utf8"));
-  const named = [...kit().library.map((r) => ({ list: "library", project: "reinvention-kit", id: r.id, url: r.url })), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", project: "survival-kit", id: n[4], url })))];
+  const named = [...kit().library.map((r) => ({ list: "library", project: "ai-coach-kit", id: r.id, url: r.url })), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", project: "survival-kit", id: n[4], url })))];
   try {
     return projects().flatMap((p) => {
       const own = named.filter((l) => l.project === p.id), have = new Set(own.map((l) => l.url));
@@ -202,7 +202,7 @@ async function selfTest() {
     ["the result comes back from a log", JSON.stringify(fromLog(log)) === JSON.stringify(result)],
     ["an invisible mark inside a long log does no harm", JSON.stringify(fromLog(log.replace(/\n(.*"ok")/, "\n\uFEFF$1"))) === JSON.stringify(result) && /\n\uFEFF/.test(log.replace(/\n(.*"ok")/, "\n\uFEFF$1"))],
     ["a log with no result, or with half of one, is an error", throws(() => fromLog("2026-12-27T23:50:00.1Z x")) && throws(() => fromLog(log.split("\n").slice(0, 5).join("\n")))],
-    ["the kit, the survival kit and a project with its own site give links", ["reinvention-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
+    ["the kit, the survival kit and a project with its own site give links", ["ai-coach-kit", "survival-kit", "noche-de-los-museos"].every((id) => ids.has(id))],
   ];
   const failed = tests.filter(([, ok]) => !ok);
   failed.forEach(([name]) => console.log("LINKS self-test failed: " + name));

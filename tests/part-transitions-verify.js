@@ -22,12 +22,12 @@ check("the why question sits inside the welcome card's step 3, with no second bl
 check("the experiments tile says nothing logged this week, with a link to log one (v160)",/0 this week/.test(await txt(p,"#sec-today .sumstrip"))&&/Log one/.test(await txt(p,"#sec-today .sumstrip")),await txt(p,"#sec-today .sumstrip"));
 check("outside Claude Today says the progress stays in this browser, with a backup button (idea 47)",/kept in this browser only/.test(await txt(p,"#sec-today .offline-note"))&&await p.locator("#sec-today .offline-note [data-file=backup]").count()===1);
 await p.locator("#sec-today .offline-note [data-file=backup]").click();await p.waitForTimeout(500);
-check("the Today backup button opens Settings with the backup to copy",/reinvention-kit-backup/.test(await p.evaluate(()=>{const t=document.querySelector("#set-pop .set-copy");return t&&!document.querySelector("#set-pop").hidden?t.value:"";})));
+check("the Today backup button opens Settings with the backup to copy",/ai-coach-kit-backup/.test(await p.evaluate(()=>{const t=document.querySelector("#set-pop .set-copy");return t&&!document.querySelector("#set-pop").hidden?t.value:"";})));
 await p.keyboard.press("Escape");await p.waitForTimeout(200);
 check("Week 0 says it comes before week 1 and is not counted in it (idea 44)",/Before week 1: one session of about one hour/.test(await p.evaluate(()=>document.body.innerText)));
 const pb=p.locator('#sec-today [data-ask-week]');check("outside Claude the board buttons stay usable (idea 68)",await pb.count()===1&&await pb.isEnabled());
 await pb.click();await p.waitForTimeout(150);await pb.click();await p.waitForTimeout(300);const pr=await clip(p);  /* v190: the first click only arms the button (two clicks to send) */
-check("the plan button copies its prompt with the week as context",/^I am following a 36-week plan called the Reinvention Kit/.test(pr)&&/Plan /.test(pr),pr.slice(0,200));
+check("the plan button copies its prompt with the week as context",/^I am following a 36-week plan called the AI Coach Kit/.test(pr)&&/Plan /.test(pr),pr.slice(0,200));
 /* v188: the explain line sits in the closed More this week block, so open it first */
 await p.evaluate(()=>{const d=document.querySelector('#sec-today details.today-more');if(d)d.open=true;});
 await p.locator('#sec-today [data-copy-explain]').click();await p.waitForTimeout(200);const ex=await clip(p);

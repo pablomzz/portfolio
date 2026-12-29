@@ -8,7 +8,7 @@ No project will reach 100%. Many places only draw, and some mistakes change noth
 
 | Project | Caught | Share |
 |---|---|---|
-| Reinvention Kit | 9 of 60 | 15% |
+| AI Coach Kit | 9 of 60 | 15% |
 | Job Funnel | 31 of 60 | 52% |
 | Survival Kit | 2 of 60 | 3% |
 | Roleplay Academy | 23 of 60 | 38% |

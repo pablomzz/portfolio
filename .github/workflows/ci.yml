@@ -47,7 +47,7 @@ jobs:
         run: node build.js out.html 2>&1 | tee -a check.log | tee build.log && grep -q "(5 packs checked)" build.log
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: reinvention-kit-page
+          name: ai-coach-kit-page
           path: out.html
           retention-days: 14
       # Spec R8: a read-only judgment step. On a failure, Claude reads check.log and writes a short

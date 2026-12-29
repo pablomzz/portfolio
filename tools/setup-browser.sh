@@ -5,7 +5,7 @@
 # the suites run with no manual step. Where /opt/pw-browsers is absent, it prints nothing and does nothing.
 # Used by tests/run.sh: PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$(tools/setup-browser.sh)}".
 SRC=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
-DIR="${KIT_PW_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/reinvention-kit/pw}"
+DIR="${KIT_PW_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/ai-coach-kit/pw}"
 [ -x "$SRC" ] || exit 0
 OLD="$DIR/chromium_headless_shell-1194"
 if [ ! -e "$OLD/INSTALLATION_COMPLETE" ] || [ ! -e "$OLD/chrome-linux/headless_shell" ]; then
