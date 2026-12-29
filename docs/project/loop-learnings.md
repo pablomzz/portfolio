@@ -2,6 +2,12 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261229: a look at the public address after each deploy
+- Learned: each test of the site ran before the publish, on a copy. A green run said that GitHub took the files, and not that a visitor gets them.
+- Learned: the entry `reviews` turns off with two empty values. Without the entry, the build stops. The count of visits goes away with the ratings, because both use one database. A recipe has to be tried before somebody needs it.
+- **Rule or check changed:** a last job of `.github/workflows/site.yml` opens the public address with `apps/site/live.js`, and a red run opens an issue. `npm run check:live` tests that script, and the site with no ratings. The plan is `docs/plan/261229-look-at-the-live-site.md`.
+- Open: the first real run after a merge, and "Re-run all jobs" of an older run.
+
 ## 261228: thirteen projects, read side by side
 
 - **Learned:** each project passed its own checks, and the differences were between them. No check reads two projects together, so a person or a session has to do it after several of them change on the same day.
