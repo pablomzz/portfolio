@@ -85,6 +85,28 @@ textarea{min-height:92px;resize:vertical;field-sizing:content}
 p.told:has(#told:only-child:empty){display:none}
 .songs{list-style:none;margin:6px 0 0;padding:0;max-width:620px}
 .songs li{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);min-height:48px;overflow-wrap:anywhere}
+/* The drawing of a tool, on its first screen. It moves for less than five seconds. The room for it is what the text leaves, and a low window has none. */
+.pic{display:block;forced-color-adjust:none;width:100%;max-width:420px;height:clamp(110px,100dvh - 480px,190px);margin:6px 0 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,#fffaf7 82%,var(--b1))}
+.pic[data-pic=ocho]{height:clamp(80px,100dvh - 570px,190px)}
+@media(max-height:560px){.pic{display:none}}
+@media(max-height:655px){.pic[data-pic=ocho]{display:none}}
+.pic .line,.pic .thin,.pic .fine,.pic .dots,.pic .face,.pic .ask,.pic .note,.pic .shine,.pic .arrow,.pic .mark,.pic .arm,.pic .ray{fill:none;stroke:#2b0f1e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic .line{opacity:.82}.pic .thin{opacity:.36}.pic .fine{stroke-width:1.3;opacity:.55}.pic .face{stroke:#3a2418;stroke-width:1.9}.pic .shine{stroke:#fff;opacity:.6}.pic .dots{stroke:#a83a5c;stroke-width:2.2;stroke-dasharray:1 6}
+.pic .ask,.pic .note,.pic .arrow{stroke:#a83a5c;stroke-width:2.6}.pic .mark{stroke:#e3a446;stroke-width:4}.pic .arm{stroke:#a83a5c;stroke-width:8}.pic .ray{stroke:#e3a446}
+.pic .c1{fill:#a83a5c}.pic .c2{fill:#e3a446}.pic .c3{fill:#5aa1c4}.pic .c4{fill:#d9785f}.pic .k1{fill:#e9b78f}.pic .k2{fill:#b97a50}.pic .k3{fill:#8a5636}.pic .k4{fill:#f0c9a6}
+.pic .paper{fill:#fffaf7}.pic .soft{fill:#ecccd4}.pic .lamp,.pic .shade{fill:#f2c46d}.pic .shade{opacity:.3}.pic .part{fill:#e3a446;opacity:.65}.pic .table{fill:#d9a86c}.pic .coffee{fill:#7a4b2a}.pic .phone{fill:#2f2a33}.pic .heart{fill:#d9584f}.pic .day{fill:#2b0f1e;opacity:.25}
+.pic [class^="a-"]{animation:2s ease-in-out 2;transform-box:fill-box;transform-origin:50% 50%}
+.pic .a-cross{animation-name:p-cross}.pic .a-fly{animation-name:p-fly;animation-duration:3s;animation-iteration-count:1}.pic .a-spin{animation:p-spin 4.5s linear 1}.pic .a-bob{animation-name:p-bob}.pic .a-tilt{animation-name:p-tilt}.pic .a-grow{animation-name:p-grow;animation-iteration-count:1}.pic .a-wave{animation-name:p-wave;animation-duration:1s;animation-iteration-count:4;transform-origin:0 100%}.pic .a-glow{animation-name:p-glow}.pic .a-near{animation-name:p-near;animation-iteration-count:1}.pic .a-near2{animation-name:p-near2;animation-iteration-count:1}
+@keyframes p-cross{25%{transform:translate(-34px,6px)}75%{transform:translate(34px,6px)}}
+@keyframes p-fly{0%{transform:translate(-60px,28px)}60%,100%{transform:none}}
+@keyframes p-spin{to{transform:rotate(720deg)}}
+@keyframes p-bob{50%{transform:translateY(-5px)}}
+@keyframes p-tilt{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes p-grow{0%{transform:scale(.4)}50%{transform:scale(1.15)}100%{transform:none}}
+@keyframes p-wave{50%{transform:rotate(-18deg)}}
+@keyframes p-glow{50%{opacity:.5}}
+@keyframes p-near{0%{transform:translateX(-14px)}}
+@keyframes p-near2{0%{transform:translateX(14px)}}
 .breath{position:relative;width:min(260px,64vw,34vh);min-width:170px;aspect-ratio:1;margin:26px 0 0;display:grid;place-items:center}
 .breath svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .tt{font:400 3.75rem/1 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums}
@@ -100,7 +122,7 @@ footer .main{margin-left:auto}
 @media(max-height:600px){.breath{width:128px;min-width:0;margin-top:14px}.tt{font-size:2.25rem}textarea{min-height:4.6rem;margin-top:12px;font-size:1.0625rem;line-height:1.35;padding:10px 14px}.go{margin-top:12px;gap:8px}h1.q{font-size:clamp(1.875rem,7.4vw,3.625rem)}}
 @media(max-height:480px){.breath{width:auto;aspect-ratio:auto;place-items:start;margin-top:8px}.breath svg{display:none}body{overflow:auto}.app{height:auto;min-height:100dvh}main{overflow:visible;-webkit-mask:none;mask:none}}
 @media(forced-colors:active){h1{line-height:1.2!important}}
-@media(prefers-reduced-motion:reduce){.blob{animation:none!important}.stage{transition:none}:root{transition:none}}
+@media(prefers-reduced-motion:reduce){.blob,.pic *{animation:none!important}.stage{transition:none}:root{transition:none}}
 </style>
 </head>
 <body>
@@ -169,6 +191,35 @@ function halfway(id){
   if(id==="cancion"&&can.songs.length||now[id]?.p||now[id]?.end)return "Seguir donde quedaron";
   return "";
 }
+
+/* ---- The drawing of each tool, 240 by 120. The one of the 36 questions is in preguntas.html ---- */
+const FLOOR='<path class="thin" d="M10 110H230"/>',put=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`,move=(how,s,wait=0)=>`<g class="a-${how}"${wait?` style="animation-delay:${wait}s"`:""}>${s}</g>`;
+// A person from the front: c is the colour of the clothes and of the skin, from 1 to 4.
+const who=(x,y,c,more="")=>put(x,y,`<path class="c${c}" d="M-19 40c0-17 8-24 19-24s19 7 19 24z"/><circle class="k${c}" cy="3" r="11"/><path class="face" d="M-4 6c2 3 6 3 8 0M-4 1h.1M4 1h.1"/>${more}`);
+// The same from above, at a table.
+const above=(x,y,c,flat=1)=>put(x,y,`<ellipse class="c${c}" rx="${flat?17:8}" ry="${flat?8:17}"/><circle class="k${c}" r="8"/>`);
+const cup=(x,y)=>put(x,y,'<circle class="paper" r="6"/><circle class="coffee" r="3.8"/><circle class="fine" r="6"/>');
+const heart=s=>`<path class="heart" transform="scale(${s})" d="M0 9c-9-6-11-11-7-15 3-3 6-1 7 2 1-3 4-5 7-2 4 4 2 9-7 15z"/>`;
+const ask='<path class="ask" d="M-4-4c0-6 9-6 9 0 0 4-4.5 4-4.5 8M.5 9h.1"/>';
+const bubble=(w,s,left)=>`<path class="paper" d="M${-w}-14h${2*w}a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h${left?-2*w+12:-6}l${left?"-10 9 1-9":"-1 9-9-9"}${left?"h-3":`h${-2*w+16}`}a8 8 0 0 1-8-8v-12a8 8 0 0 1 8-8z"/><path class="line" d="M${-w}-14h${2*w}a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h${left?-2*w+12:-6}l${left?"-10 9 1-9":"-1 9-9-9"}${left?"h-3":`h${-2*w+16}`}a8 8 0 0 1-8-8v-12a8 8 0 0 1 8-8z"/>${s}`;
+const house=x=>put(x,0,'<path class="soft" d="M-22 110V80L0 62l22 18v30z"/><path class="line" d="M-28 84L0 61l28 23M-22 80v30M22 80v30"/><path class="lamp" d="M-8 84H8v14H-8z"/><path class="fine" d="M0 84v14M-8 91H8"/>');
+const book=c=>`<path class="paper" d="M0 34c-6-5-14-5-19-3v14c5-2 13-2 19 3 6-5 14-5 19-3v-14c-5-2-13-2-19 3z"/><path class="c${c}" d="M-19 45c5-2 13-2 19 3 6-5 14-5 19-3v4c-5-2-13-2-19 3-6-5-14-5-19-3z"/><path class="line" d="M0 34c-6-5-14-5-19-3v14c5-2 13-2 19 3 6-5 14-5 19-3v-14c-5-2-13-2-19 3zM0 34v14"/>`;
+const group=(x,y,cs)=>[[0,-20],[-24,2],[24,2],[0,22]].map(([a,b],i)=>above(x+a,y+b,cs[i],a===0)).join("")+put(x,y,'<circle class="table" r="15"/><circle class="line" r="15"/>');
+const DRAW={
+ ocho:()=>FLOOR+who(56,70,1,'<path class="phone" d="M12 0l7 2-3 14-7-2z"/>')+who(184,70,2,'<path class="phone" d="M-12 0l-7 2 3 14 7-2z"/>')+'<path class="dots" d="M78 64c22-14 62-14 84 0"/>'+put(120,32,'<circle class="paper" r="20"/><path class="part" d="M0 0v-18a18 18 0 0 1 13.4 6z"/><circle class="line" r="20"/><path class="line" d="M0 0v-14M0 0l9-8"/>')+move("cross",put(120,53.5,heart(.45))),
+ hace:()=>FLOOR+house(46)+house(194)+'<path class="fine" stroke-dasharray="4 6" d="M58 52c30-40 86-40 124-6"/>'+move("fly",put(120,22,'<path class="paper" d="M-14-9h28V9h-28z"/><path class="line" d="M-14-9h28V9h-28zM-14-9L0 2 14-9"/>'+put(0,3,heart(.4)))),
+ cancion:()=>FLOOR+who(50,70,1)+who(190,70,2)+'<path class="paper" d="M84 40h72a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/><path class="line" d="M84 40h72a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8zM92 92v18M148 92v18"/>'+put(108,66,move("spin",'<circle class="phone" r="19"/><circle class="c2" r="6"/><path class="shine" d="M-13-6a14 14 0 0 1 8-7"/>'))+'<path class="line" d="M148 50l-4 20-16 6"/>'+move("bob",'<path class="note" d="M72 32V16l12-3v16"/><circle class="c1" cx="69" cy="32" r="3.6"/><circle class="c1" cx="81" cy="29" r="3.6"/>')+move("bob",'<path class="note" d="M168 28V12c1 5 7 5 6 10"/><circle class="c1" cx="165" cy="28" r="3.6"/>',.4),
+ cuatro:()=>'<ellipse class="table" cx="120" cy="61" rx="56" ry="31"/><ellipse class="line" cx="120" cy="61" rx="56" ry="31"/>'+above(120,17,1)+above(46,61,2,0)+above(194,61,3,0)+above(120,105,4)+cup(120,41)+cup(82,61)+cup(158,61)+cup(120,82)+put(120,62,move("tilt",'<path class="paper" d="M-14-9h28V9h-28z"/><path class="line" d="M-14-9h28V9h-28z"/><g transform="scale(.7)">'+ask+'</g>')),
+ mano:()=>FLOOR+who(52,70,1)+who(188,70,2)+move("bob",'<path class="soft" d="M76 60a8 8 0 0 1 16 0v12h56V60a8 8 0 0 1 16 0v32H76z"/><path class="c3" d="M90 52c0-10 60-10 60 0v20H90z"/><path class="line" d="M90 58v-6c0-10 60-10 60 0v6M76 92V60a8 8 0 0 1 16 0v12h56V60a8 8 0 0 1 16 0v32zM120 46v26"/><circle class="k1" cx="76" cy="88" r="5"/><circle class="k2" cx="164" cy="88" r="5"/>'),
+ buendia:()=>FLOOR+'<path class="soft" d="M128 44h88v66h-88z"/><path class="line" d="M128 44v66M216 44v66"/>'+who(172,54,2)+'<path class="table" d="M128 84h88v26h-88z"/><path class="line" d="M128 84h88"/>'+[0,1,2,3].map(i=>`<path class="${i%2?"paper":"c1"}" d="M${124+i*24} 26h24v12a12 8 0 0 1-24 0z"/>`).join("")+'<path class="line" d="M124 26h96"/>'+who(66,70,1,move("wave",'<path class="arm" d="M14 24l14-18"/><circle class="k1" cx="29" cy="4" r="5"/>'))+'<circle class="part" cx="26" cy="26" r="11"/><path class="ray" d="M26 9V5M9 26H5M14 14l-3-3M38 14l3-3M43 26h4"/>',
+ repreguntar:()=>FLOOR+who(48,70,1)+who(192,70,2)+put(84,32,bubble(24,'<path class="thin" d="M-20-5h40"/><path class="mark" d="M-20 5h24"/>',true))+move("grow",put(160,38,bubble(18,ask)),.6),
+ mesa:()=>FLOOR+[40,80,120,160,200].map((x,i)=>who(x,42,[1,3,4,2,1][i])).join("")+'<path class="table" d="M18 82h204v9H18z"/><path class="line" d="M18 82h204v9H18zM34 91v19M206 91v19"/>'+[40,80,160,200].map(x=>`<path class="paper" d="M${x-12} 78h24l-5 4h-14z"/><path class="fine" d="M${x-12} 78h24l-5 4h-14z"/>`).join("")+put(120,72,move("tilt",'<path class="paper" d="M-10-12h20v22h-20z"/><path class="line" d="M-10-12h20v22h-20z"/><g transform="scale(.7)">'+ask+'</g>')),
+ silencio:()=>FLOOR+[[50,1],[120,3],[190,2]].map(([x,c])=>who(x,58,c,book(c))).join("")+'<path class="line" d="M120 4v10"/><path class="part" d="M106 26c0-16 28-16 28 0z"/>'+move("glow",'<path class="shade" d="M106 28h28l26 20H80z"/>')+'<path class="table" d="M76 100h20v10H76zM146 100h20v10h-20z"/>'+[86,156].map(x=>`<path class="paper" d="M${x-6} 91H${x+6}v9H${x-6}z"/><path class="fine" d="M${x-6} 91H${x+6}v9H${x-6}zM${x+6} 93h3v4h-3"/>`).join(""),
+ juntar:()=>move("near",group(56,60,[1,2,3,4]))+move("near2",group(184,60,[3,4,1,2]))+'<path class="arrow" d="M100 52h16M110 46l7 6-7 6M140 70h-16M130 64l-7 6 7 6"/>',
+ martes:()=>FLOOR+'<path class="paper" d="M76 22h88v76H76z"/><path class="c1" d="M76 22h88v14H76z"/>'+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>c===1?"":`<circle class="day" cx="${88+c*16}" cy="${46+r*14}" r="3"/>`).join("")).join("")+[0,1,2,3].map(r=>move("grow",put(104,45+r*14,heart(.55)),r*.3)).join("")+'<path class="line" d="M76 22h88v76H76zM76 36h88M94 16v11M146 16v11"/>'+who(40,70,1)+who(190,70,2)+who(216,70,3)};
+const picture=id=>`<svg class="pic" data-pic="${id}" viewBox="0 0 240 120" aria-hidden="true">${DRAW[id]()}</svg>`;
+// Only the first screen of a tool has its drawing. Later the question or the clock needs the room.
+const fresh=id=>!!DRAW[id]&&!(id==="cuatro"?cua.p:id==="cancion"?can.p:now[id].p||now[id].end);
 
 /* ---- First screen ---- */
 const rows=ids=>`<ul class="tools">${ids.map(id=>`<li><button data-open="${id}"><span class="ic" data-ic="${id}" aria-hidden="true"></span><b>${TOOLS[id].name}</b><i>${TOOLS[id].time}</i><em>${halfway(id)||TOOLS[id].line}</em></button></li>`).join("")}</ul>`;
@@ -328,7 +379,7 @@ function draw(focus){
   const was=document.activeElement;
   drawn=Date.now();
   root.dataset.mood=MOOD[view]();
-  stage.innerHTML=VIEW[view]();
+  stage.innerHTML=(fresh(view)?picture(view):"")+VIEW[view]();
   $("arrow").hidden=view==="home";$("home").setAttribute("aria-label",view==="home"?"Vaivén":"Vaivén, volver a todas las herramientas");
   $("where").textContent=TOOLS[view]?TOOLS[view].name:"";
   foot();wire();$("main").scrollTo(0,0);if(focus)window.scrollTo?.(0,0);
