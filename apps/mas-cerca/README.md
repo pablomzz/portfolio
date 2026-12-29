@@ -28,6 +28,8 @@ As little as it can. The first version asked three questions before it offered a
 | 36 questions | 1, it was 6 | The start, the title of the part and the names as steps. The start has them for a pair that wants them. |
 | Una canción | 4 for two people, with one song each | It is new. |
 
+Each tool opens with a small drawing of the people it is for. It has no words, it moves for less than five seconds, and a later step has none. On a small phone the crisis line of Ocho minutos comes first, so the drawing goes.
+
 "Elegí por mí" asks how many people there are, and gives a tool that fits. Each press gives the next one.
 
 | People | Tools, in order |

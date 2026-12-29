@@ -8,6 +8,7 @@ One dinner for tonight, already chosen, for people who do not want to decide and
 - **Two changes at most.** The first gives a dinner that takes less time, and 15 minutes at most. The next one needs no fire. When nothing with a fire is shorter, the first change already gives one with no fire. Then the page says that ordering in is fine.
 - **Three things to buy at most.** Water, salt and oil count as things of the house.
 - **Steps for a person who has never cooked.** The tools come first, then the food, and only then the fire. One step shows at a time, and some have a timer.
+- **A drawing for each step.** It shows what the words say, for a person who has never seen "like fine rain". Three flames are the highest heat, and one is the lowest. It moves for less than five seconds, and then it is still.
 - **What went well comes back more often.** What a person refuses does not come back, until they say so in the settings.
 - **The settings are closed.** They hold the number of people, one or two, and what a person does not eat. The page works without them.
 
@@ -29,7 +30,8 @@ The owner tried this in chats with Claude. Four things came from there:
 | File | What it is |
 |---|---|
 | `source/index.html` | The page: the foods, the dinners, the rules and the look |
-| `build.js` | Copies the page to a new folder |
+| `source/drawings.js` | The drawings of the steps, made from shared parts such as the pot and the pan |
+| `build.js` | Puts the drawings in the page, in a new folder |
 | `cases.json` | What must hold. `node tools/project.js cena-resuelta` runs it |
 
 ## Limits
