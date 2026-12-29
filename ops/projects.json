@@ -13,7 +13,7 @@
  },
  "survival-kit": {
   "risk": "critical", "why": "A person can follow it in an emergency, so a wrong step can hurt someone.", "body": true,
-  "checks": ["node tools/cases.js apps/survival-kit", "node apps/survival-kit/check-library.js", "node apps/survival-kit/check-english.js", "node apps/check-pages.js"],
+  "checks": ["node tools/cases.js apps/survival-kit", "node apps/survival-kit/check-library.js", "node apps/survival-kit/check-english.js", "node apps/site/offline-test.js", "node apps/check-pages.js"],
   "browser": ["npm run test:portfolio"],
   "proposes": ["refresh/survival-kit.md"]
  },

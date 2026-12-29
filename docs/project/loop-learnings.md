@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261229: pictures five times too heavy, and a guide that needed the network
+
+- **Learned:** each picture was light enough alone, and nobody added them up. The first screen of a phone loaded 494 KB for three windows of 84 pixels.
+- **Learned:** a guide for a power cut could not open without a connection, and no check had asked. A saved copy brings a danger of its own: an old safety text that stays. So the network goes first, and a copy is one whole publish or none.
+- **Learned:** "saved" is a claim about a browser. The page says it only after the worker has read each file again and found the right bytes.
+- **Rule or check changed:** `npm run check:pictures` limits each small picture and the first screen, and the build stops with it. `npm run check:offline` runs the worker against a network that is down, slow, or in the middle of a publish. The plan is `docs/plan/261229-smaller-pictures-and-a-guide-without-a-connection.md`.
+- **Open:** a real phone in flight mode, and Safari, which deletes saved copies on its own.
+
 ## 261229: a small word that no check could see
 
 - **Learned:** the English page of Córdoba Cultural said "Next outing: hoy". The check of translations skips a word in small letters, because most of them are names in code. The place of the word tells the two apart: a value that stands beside other words is read by a person.

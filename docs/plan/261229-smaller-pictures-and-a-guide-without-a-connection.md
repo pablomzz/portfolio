@@ -19,8 +19,8 @@ Prompt: "smaller pictures, and a guide that works offline"
 2. `apps/portfolio/build.js`, `apps/portfolio/start.js`, `apps/portfolio/page.html`
 3. `apps/portfolio/smoke.js`, `apps/quality-smoke.js`
 4. `apps/site/offline-test.js`, `apps/site/offline-worker.js`, `apps/site/offline.js`, `apps/site/build.js`, `apps/site/smoke.js`
-5. `package.json`, `tools/check-all.js`, `docs/building.md`
-6. `apps/portfolio/README.md`, `apps/site/README.md`, `docs/project/loop-learnings.md`
+5. `package.json`, `ops/projects.json`, `tools/check-all.js`, `docs/building.md`
+6. `apps/portfolio/README.md`, `apps/site/README.md`, `apps/survival-kit/CLAUDE.md`, `docs/project/loop-learnings.md`
 
 ## Risk and the test that covers it
 - Risk: a corrected safety text stays behind an old copy. Test: `apps/site/offline-test.js` publishes a new text and asks for it with a connection, without one, and with a slow one.
