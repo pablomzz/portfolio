@@ -19,7 +19,7 @@ Each project says its status: published, prototype or decommissioned. A decommis
 The owner named three: Coreuta is decommissioned, and Job Funnel and Noche de los Museos are published. Every address keeps working, and what a person saved in Coreuta stays.
 
 ## Open questions
-- The other seven say "published" as a first value. The owner did not name them, and confirms or changes each one before the merge.
+- None. On 28 December 2026 the owner accepted "published" as the first value for the rest. Later that day the owner made four of them prototypes: AugenLoop Toolkit, Roleplay Academy, Vaivén and Clarita la Cuenta. The owner also asked for a sign around each icon that shows the status.
 
 ## Done when
 - [ ] Each slide shows the status, in both languages.
