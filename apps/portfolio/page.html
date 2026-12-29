@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pablo Mazzeo: AI transformation and enablement</title>
-<meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI transformation and enablement. It starts with a short introduction and three places to begin. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
-<meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. A short introduction, and 10+ projects to open and try.">
+<meta name="claude:search" content="The portfolio of Pablo Mazzeo, who works on AI transformation and enablement. It starts with three projects to try, each led by the question that it answers. Visitors swipe one large slide at a time, or press a name to go straight to one of his projects, and use it on the same page, with a bar to switch to another one. Each slide is a soft sky with hills in the colour of the project, with a calm serif title and a picture. Also called a portfolio, a carousel, a showcase or a project gallery.">
+<meta name="description" content="Pablo Mazzeo works on AI transformation and enablement. 10+ projects to open and try, each one made for a need.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
@@ -45,8 +45,8 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 calc(100% - var(--next) - var(--gap));scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:22px 20px 0;min-height:clamp(380px,58svh,520px)}
 .slide .d{display:none}
-.label,.me .what,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
-.label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.what{display:block}.me .what{margin-bottom:2px}.me :is(.what,.label){letter-spacing:.07em}
+.label,.slide .what,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
+.label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.what{display:block}.slide .what{margin-bottom:2px}.slide .what,.me .label{letter-spacing:.07em}
 /* How the project stands. A decommissioned one keeps its place and loses its weight: grey, last, and no filled button. */
 .status{display:inline-block;padding:1px 9px;border:1px solid color-mix(in oklab,var(--ink) 45%,transparent);border-radius:99px;font:500 12px/1.5 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 #stories .status{margin-top:14px}
@@ -65,25 +65,41 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .act .how,.past .act a{color:var(--ink)}.act button:hover,.act .how:hover,.past .act a:hover{background:var(--ground);filter:none}
 .uses{align-self:center;padding:0 4px;font-size:14px}
 
-/* The first slide is about Pablo: who, four places to start, and the facts that support it. */
+/* The first slide: three projects, each led by the question that it answers, and then the questions of the others. */
+.start .who-line{margin-bottom:8px;font-size:14px;line-height:1.4}.start .say{max-width:46ch;text-wrap:pretty}
+.cards{display:grid;gap:10px;margin:18px 0 20px}
+.cards li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;overflow:hidden;border-radius:14px;background:var(--ground);box-shadow:0 2px 10px #0000001a}
+.cards li:hover{box-shadow:0 6px 20px #0003}
+.cards div{padding:14px 12px 4px 16px}
+.cards h3{margin:0;font:400 20px/1.2 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.cards h3+p{margin-top:6px;color:var(--soft);font-size:14px}.cards .status{margin-left:4px;color:var(--soft)}
+@media(max-width:379px){.cards li{grid-template-columns:minmax(0,1fr) 60px}.cards div{padding-left:14px}}
+/* The whole card opens its project. "How it was built" stands above that. */
+.cards .act{gap:0 14px;margin:0}.cards .act a{position:static;padding:0;border:0;background:none;color:var(--link);font-size:14px}.cards .act .how{position:relative;z-index:1;color:var(--soft);font-weight:400}
+.cards .act a:hover{filter:none;background:none;text-decoration:underline;text-underline-offset:4px}
+.cards .act a:first-child::after{content:"";position:absolute;inset:0;border-radius:14px}
+.cards .act a:first-child:focus-visible{outline:0}.cards .act a:first-child:focus-visible::after{outline:2px solid var(--focus);outline-offset:-3px}
+/* The picture is a window into the project, as on its slide. On a phone it shows the part that "phone" names. */
+.pic{order:1;position:relative;overflow:hidden;border-left:4px solid var(--own)}
+.pic img{position:absolute;left:0;top:0;width:auto;height:calc(var(--k)*100%);max-width:none;translate:var(--l) var(--t)}
+.start>h3{margin:0 0 8px;font:600 12px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.asks button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 6px;border:0;border-radius:22px;background:color-mix(in oklab,var(--ground) 88%,transparent);color:var(--ink);font:500 15px/1.25 var(--sans);text-align:left;cursor:pointer}
+.asks button:hover{background:var(--ground);text-decoration:underline;text-underline-offset:4px}
+.slide .asks .d{display:grid;width:32px;height:32px;margin:0;background:color-mix(in oklab,var(--own) 12%,var(--ground))}.slide .asks .d::before{width:18px;height:18px}
+#all{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* The last slide is about Pablo: who, and the facts that support it. */
 .facts{display:grid;gap:10px;margin-bottom:20px}
 .facts b{display:block;font-weight:600;font-size:15px;line-height:1.35}.facts span{font-size:14px;line-height:1.4;display:block}
 .words{font-size:14px;line-height:1.5;margin-bottom:20px;max-width:92ch}
 .me h3{margin:0 0 6px}
-.first{list-style:none;margin:0 0 20px;padding:0 16px;border-radius:14px;background:color-mix(in oklab,var(--ground) 88%,transparent);counter-reset:first}
-.first li+li{border-top:1px solid var(--line)}
-.first button{width:100%;border:0;background:none;text-align:left;cursor:pointer}
-.first :is(a,button){counter-increment:first;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink);text-decoration:none;font:400 17px/1.2 var(--serif)}
-.first :is(a,button)::before{content:counter(first,decimal-leading-zero);flex:none;width:20px;font:500 12px var(--sans);letter-spacing:.1em;color:var(--soft)}
-.first :is(a,button)::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 auto;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}
-.first button::after{rotate:135deg}
-.first :is(a,button):hover span{text-decoration:underline;text-underline-offset:4px}
-.slide.me.light::before{inset:70% 0 0}
+.slide:is(.me,.start).light::before{inset:70% 0 0}
 /* The picture is a window into the project. On a phone it shows the part that a person can read there: "phone" in projects.json. */
 .shot{flex:1;position:relative;display:block;min-height:190px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
 .shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
 /* In the dark a picture of a light page is too bright beside the rest. */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .shot img{filter:brightness(.8)}}:root[data-theme=dark] .shot img{filter:brightness(.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.shot,.pic) img{filter:brightness(.8)}}:root[data-theme=dark] :is(.shot,.pic) img{filter:brightness(.8)}
 @media(max-width:599px){.who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .more{margin:0 0 20px;padding:16px;border-radius:12px;background:var(--ground);font-size:15px}
 .more dl{display:grid;gap:2px;margin-top:12px}
@@ -126,8 +142,8 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .by{padding:16px 12px 0 32px}
  h1{font-size:26px}
  .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
- .names{padding:8px 12px 0 22px}.names h2{margin:4px 10px 0}
- .names ul{display:block}.names .key{margin:0 10px 4px}
+ .names{padding:4px 12px 0 22px}.names h2{margin:4px 10px 0}
+ .names ul{display:block}.names .key{margin:2px 10px 0}.names .key [data-status=decommissioned]{display:none}
  .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
  .names [aria-labelledby=group-past]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.names [aria-labelledby=group-past] .d{width:26px;height:26px}.names [aria-labelledby=group-past] .d::before{width:14px;height:14px}.names [aria-labelledby=group-past] button{font-size:0!important;gap:7px;padding:3px 4px 3px 12px}.names [aria-labelledby=group-past] small{font-size:15px}   /* side by side, by their names alone, so the list fits in the window */
@@ -137,24 +153,29 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .slide{min-height:0;padding:28px clamp(28px,4vw,64px) 0;border-radius:24px}
  .slide .d{display:grid;width:48px;height:48px;background:color-mix(in oklab,var(--ground) 70%,transparent);margin-bottom:clamp(8px,3svh,32px)}
  .slide .d::before{width:26px;height:26px}
- .label{margin-bottom:10px}.me .what{display:none}   /* .here says it, beside the slide */
+ .label{margin-bottom:10px}.slide .what{display:none}   /* .here says it, beside the slide */
  .me{padding-top:clamp(24px,4svh,96px)}.me .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(14px,2.4svh,24px);max-width:1040px}.me .words{margin-bottom:clamp(18px,5svh,56px)}.me .facts li{padding-top:12px;border-top:1px solid color-mix(in oklab,var(--ink) 25%,transparent)}
- .me .intro{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;max-width:1040px;margin-bottom:clamp(16px,3svh,36px)}.me .first{margin-bottom:clamp(16px,3svh,32px)}
- .me .act{margin:20px 0 24px}.me h3{margin-bottom:8px}.me .first{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;max-width:1040px}.me .first li{border:0}.me .first a{align-items:flex-start;flex-wrap:wrap;gap:8px;height:100%;min-height:0;padding:14px 16px;border-radius:14px;background:var(--ground);font-size:19px}.me .first a::before{display:none}.me .first a span{flex:1}.me .first a::after{margin-top:8px}
- .slide.me.light::before{inset:58% 0 0}
+ .me .intro{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 40px;max-width:1040px;margin-bottom:clamp(16px,3svh,36px)}
+ .me .act{margin:20px 0 24px}.me h3{margin-bottom:8px}
+ .slide:is(.me,.start).light::before{inset:58% 0 0}
  .slide h2{font-size:clamp(56px,5.4vw,84px);font-weight:300;line-height:1;letter-spacing:-.035em}
  .slide .say{font-size:clamp(18px,1.4vw,21px);margin-top:14px;max-width:40ch}.slide.me .say{max-width:52ch}
  .act{margin:20px 0 clamp(20px,4svh,40px)}
- .first .all{display:none}
+ #all{display:none}
+ .start{padding-top:clamp(22px,4svh,64px)}.start h2{font-size:clamp(40px,3.7vw,64px)}.start :is(h2,.who-line){padding-right:150px}.start .say{max-width:60ch}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(16px,3svh,32px) 0;max-width:1180px}
+ .cards li{grid-template:clamp(100px,24svh,300px) 1fr/minmax(0,1fr)}.cards div{display:flex;flex-direction:column;padding:16px 18px 6px}.cards h3{font-size:clamp(20px,1.7vw,25px)}.cards .act{margin-top:auto}
+ .pic{order:0;border-left:0;border-bottom:4px solid var(--own)}.pic img{width:calc(var(--z)*100%);height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top}
+ .asks{max-width:1180px}
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
  .go span{display:block;min-width:52px;text-align:center}.go span:empty{display:none}
 }
-@media(min-width:900px) and (max-width:1139px){.me .facts,.me .first{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}.me .first a{min-height:0;padding:12px 16px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
+@media(min-width:900px) and (max-width:1139px){.me .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
 @media(min-width:900px) and (max-height:860px){.me .words{display:none}}
-@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .first a{min-height:0;padding:12px 16px}.me .words{display:none}.act{margin:14px 0 18px}.slide h2{font-size:56px;padding-right:190px}}
-@media(min-width:900px){.can{max-width:1040px}.slide.me{overflow:hidden auto;scrollbar-width:thin}}
+@media(min-width:900px) and (max-height:620px){.slide .d{display:none}.slide{padding-top:20px}.me .words{display:none}.act{margin:14px 0 18px}.slide h2{font-size:56px;padding-right:190px}}
+@media(min-width:900px){.can{max-width:1040px}.slide:is(.me,.start){overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] :is(.d,.ring),.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] :is(.d,.ring)::after{forced-color-adjust:none;background:CanvasText}}
@@ -242,7 +263,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 @media(max-width:1799px){#bar .to{display:none}}
 @media(min-width:1800px){#bar select{display:none}}
 /* On paper: all the projects, one under the other, with what each one does. */
-@media print{.how,.first .all,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
+@media print{#all,.pic,.asks .d,.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
 </head>
 <body>
@@ -283,7 +304,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 // On a site of its own (apps/site/) there is no claude.ai around the page. A project that needs it has a slide that leads there.
 const SITE={{site}};
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
-const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
+const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
 let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
@@ -301,7 +322,7 @@ function speak(l){
  if(begun)bring.show();
 }
 // The first page has the whole title, because that is what a shared link shows. A project, or how it was built, comes before the name of its author.
-function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':view!==item.id&&item===slides[0]?`${$(`[data-of=${view}] h1 b`).textContent} · Pablo Mazzeo`:item===slides[0]?`${es?'Sobre':'About'} ${name}`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
+function title(){const es=lang==='es',item=open||reading,name=item&&nameOf(item);document.title=!item?es?'Pablo Mazzeo: transformación y adopción de IA':'Pablo Mazzeo: AI transformation and enablement':view==='about'?`${es?'Sobre':'About'} ${nameOf(me)}`:item===slides[0]?`${$(`[data-of=${view}] h1 b`).textContent} · Pablo Mazzeo`:`${open?name:es?`Cómo se hizo ${name}`:`How ${name} was built`} · Pablo Mazzeo`}
 const nameOf=item=>$('h2',item).textContent;
 // A choice here is also the choice in the projects. An open one starts again in the new language, at the same place, from what it saved.
 const change=()=>{
@@ -331,11 +352,12 @@ const at=i=>Math.min(slides[i].offsetLeft-slides[0].offsetLeft,box.scrollWidth-b
 const off=i=>Math.abs(box.scrollLeft-at(i))>2;
 const nearest=()=>slides.reduce((best,_,i)=>Math.abs(at(i)-box.scrollLeft)<Math.abs(at(best)-box.scrollLeft)?i:best,0);
 // Only the picture that shows and its neighbours load, in one language, and none under an open project.
-function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1]){const img=slides[i]&&$('img',slides[i]);if(!img)continue;const src=`pictures/${slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1])for(const img of slides[i]?.querySelectorAll('img')||[]){const src=`pictures/${img.dataset.of||slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+const isProject=i=>i>0&&i<last;   // the first slide says where to start and the last one is about Pablo, so they have no number
 function mark(i){
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
- $('#count').textContent=i?`${i} / ${last}`:'';   // the first slide is about Pablo, so it has no number
+ $('#count').textContent=isProject(i)?`${i} / ${last-1}`:'';
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
  pictures();fit(true);
 }
@@ -364,7 +386,7 @@ function settle(){
  if(keyed){keyed=false;if(!desk.matches)setTimeout(()=>{if(names.includes(document.activeElement))document.activeElement.scrollIntoView({block:'nearest'})},300)}   // the row has its new height, and the names below it moved
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
  if(off(i))timer=setTimeout(()=>{if(!away()&&!hand&&off(i))show(i,{jump:true})},600);
- if(old&&begun)$('#told').textContent=nameOf(slides[i])+(i?`, ${i} ${lang==='es'?'de':'of'} ${last}`:'');
+ if(old&&begun)$('#told').textContent=nameOf(slides[i])+(isProject(i)?`, ${i} ${lang==='es'?'de':'of'} ${last-1}`:'');
 }
 // One step slides. A longer way jumps, so nobody watches eight slides pass.
 function show(i,{jump=false}={}){
@@ -389,7 +411,10 @@ addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;trie
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
 $('#all').onclick=()=>{names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
-names.forEach((b,i)=>b.onclick=()=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})});
+const visit=i=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})};
+names.forEach((b,i)=>b.onclick=()=>visit(i));
+// A question on the first slide goes to its project, and the focus goes along.
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>visit(slides.indexOf(byId(b.dataset.go)));
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
 document.addEventListener('keydown',e=>{
@@ -403,9 +428,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- what a project does, in the place of its picture ---- */
-function details(s,on){if(s===slides[0])return;   // it has none
+function details(s,on){if(!s.dataset.url)return;   // only a project has them
  $('.act button',s).setAttribute('aria-expanded',on);$('.more',s).hidden=!on;$('.shot',s).hidden=on}
-for(const s of slides.slice(1)){const b=$('.act button',s);b.onclick=()=>details(s,b.getAttribute('aria-expanded')!=='true')}
+for(const s of slides.slice(1,last)){const b=$('.act button',s);b.onclick=()=>details(s,b.getAttribute('aria-expanded')!=='true')}
 
 /* ---- an open project. It stays open behind the others, so a switch loses nothing ---- */
 function start(item){
@@ -448,7 +473,7 @@ function enter(item){
 function leave(){
  if(!away())return;
  quiet(null);
- const item=away(),way=reading&&reading!==slides[0]?'.how':'.act a';open=null;hand=false;
+ const item=away(),way=reading?.dataset.url?'.how':'.act a';open=null;hand=false;
  if(reading){unread();scrollTo(0,0)}
  root.classList.remove('open');app.hidden=true;title();
  show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
@@ -472,7 +497,7 @@ function quiet(next){
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
 const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],...(SITE?{}:{progress:['progress']})};   // views that no slide has
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
-const go=()=>{const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item)leave();else if(id!==name||item===slides[0])read(item);else if(item!==open||part)enter(item);part=''};
+const go=()=>{const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);part=''};
 addEventListener('hashchange',go);
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
