@@ -363,6 +363,8 @@ body.onhome .abar .brand{visibility:hidden}
 .hstart{margin:30px 0 0}
 .hstart a{display:inline-flex;gap:10px;align-items:center;padding:12px 0;border-radius:0;background:none;font-weight:500;font-size:16px;color:var(--ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);transition:gap .5s ease,border-color .5s}
 .hstart a:hover{gap:16px;border-color:var(--ink)}
+/* the first step leads; the ideas come second */
+.hstart{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.hstart a{font-size:18px;font-weight:600}.hstart a.hmir{font-size:15px;font-weight:400;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .ixw{max-width:1240px;width:100%;margin:0 auto;padding:0 max(6vw,20px)}
 .ix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .ix li{border-left:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -406,7 +408,7 @@ main details[id]{scroll-margin-top:84px}
 .abar .gnav a[aria-current]{background:var(--or);color:light-dark(#fff,#0d1a14)}
 .abar .gnav svg,.snav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(min-width:760px){.gnav{display:flex}}
-/* between a tablet and a computer the three names stay, without their drawings. Only a smaller screen keeps the drawings alone. */
+/* between a tablet and a computer the three names stay, without their drawings. A smaller screen has the drawings, each with a short word. */
 @media(min-width:760px) and (max-width:1059px){.abar .gnav svg{display:none}.abar .gnav a{padding:6px 8px}}
 @media(max-width:759px){.abar .gnav a:not([aria-current]) span{display:none}.abar .gnav a:not([aria-current]){padding:6px 10px}}
 .snav{position:fixed;z-index:29;top:66px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 24px));display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;overflow:hidden}
@@ -712,9 +714,13 @@ html.srchOn,html.srchOn body{overflow:hidden}
 .srchFlash{animation:srchFl 2.4s ease}
 @keyframes srchFl{0%,40%{background:color-mix(in srgb,var(--or) 18%,transparent)}100%{background:transparent}}
 @media(max-width:700px){.srch{padding-top:0}.srchPanel{width:100vw;max-height:none;height:100dvh;border-radius:0;border:0}.srchBar{padding-top:max(10px,env(safe-area-inset-top))}}
-/* v99: partes visibles también en el teléfono (solo íconos) */
+/* v99: partes visibles también en el teléfono */
 @media(max-width:759px){.abar .gnav{display:flex;margin:0 auto;padding:3px;gap:1px}.abar>.sp{display:none}.abar .gnav a{padding:0;width:38px;min-height:38px;justify-content:center;gap:0}.abar .gnav a span{display:none}.abar .gnav a svg{width:18px;height:18px}}
-@media(max-width:350px){.abar .gnav a{width:34px;min-height:36px}}
+/* On a phone each part has its word under the drawing. "Inicio" does the same on a small one, so there is room for the three. */
+.abar .gnav small{display:none}
+@media(max-width:759px){.abar .gnav{flex:1 1 auto;max-width:330px;border-radius:18px}.abar .gnav a{flex:1 1 0;flex-direction:column;gap:2px;width:auto;min-width:0;min-height:44px;border-radius:15px}.abar .gnav small{display:block;font-size:11px;line-height:1.1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}}
+@media(max-width:480px){.abar .homeG>a.brand.home-b{flex-direction:column;gap:2px;padding:4px 6px 4px 10px;font-size:11px;line-height:1.1;letter-spacing:-.01em}}
+@media(max-width:374px){.abar{gap:4px;padding-inline:6px}.abar .gnav small{font-size:10px;letter-spacing:-.02em}.abar .homeG>button,.abar .libB.homeG>button{padding-inline:7px}}
 /* v102: anterior y siguiente compactos, siempre en una sola línea */
 .vfoot{flex-wrap:nowrap;gap:8px;padding-bottom:28px}
 .vfoot a{min-height:40px;padding:6px 14px;gap:8px;min-width:0;font-size:15px;line-height:1.2}

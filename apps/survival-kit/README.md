@@ -14,10 +14,11 @@ The live page has had the safety repairs of 23 December 2026 since that day. `ca
 | `source/app.js`, `board.js`, `home.js`, `news.js` | The scripts: calendar, calculator and library; the neighbourhood board; the home view and search; the news list. |
 | `source/drawings.js` | The moving drawings of the cards. |
 | `source/library.json`, `source/library/` | The 29 chapters of the library, one file each, and their list. |
-| `source/library/en/` | The chapters in English, one file for each, and the names of all chapters. A chapter without a file stays in Spanish on the English page, with a line that says so. |
+| `source/library/en/` | The chapters in English, one file for each, and the names of all chapters. A chapter without a file stays in Spanish on the English page, with a line above its titles that says so, and a mark in the list of chapters. |
 | `source/news.json` | The good news list, one item in each line, with its source. |
 | `live.json` | The version and the hash of the last page at the older address. That address leads to the portfolio. |
 | `build.js` | Joins the parts into one page. |
+| `check-english.js` | Runs the scripts of the English page and fails on a Spanish word in what they write: lists, meter, months, news dates and chapter names. |
 | `check-library.js` | Compares the tags and the numbers of each English chapter with the Spanish one. It also reads the phone links and the style sheets. |
 
 The chapters were first written as Markdown notes. Those notes, their older versions and the screenshots stay in the owner's private project.

@@ -39,14 +39,14 @@ $('#menuL').innerHTML='<a href="#inicio">Inicio</a>'+G.map(g=>'<h3>'+g.t+'</h3>'
 function paintSeen(){document.querySelectorAll('.seed').forEach(a=>{const g=GV[a.dataset.g];a.classList.toggle('seen',g.secs.some(s=>vis.includes(s)))});
  const n=ORD.filter(s=>vis.includes(s)).length;const pc=Object.keys(st.get('prac',{})).length;$('#progI').hidden=!n;if(!n)progClose();$('#prog').textContent=n?('Descubriste '+n+' de '+ORD.length+' rincones'+(pc?' · practicaste '+pc+(pc===1?' ficha':' fichas'):'')+''):'Mové el mouse o el dedo: la luz te sigue'}
 paintSeen();
-const SH=['Orientarnos','Organizarnos','Prepararnos'];
+const SH=['Orientarnos','Organizarnos','Prepararnos'],SW=['Orientar','Organizar','Preparar'];   /* SW: la palabra debajo del dibujo, en un teléfono */
 const sv=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';
-$('#gnav').innerHTML=GV.map((g,i)=>'<a href="#'+g.secs[0]+'" data-g="'+i+'" aria-label="'+g.t+'" title="'+g.t+'">'+sv(g.ic)+'<span>'+SH[i]+'</span></a>').join('');
+$('#gnav').innerHTML=GV.map((g,i)=>'<a href="#'+g.secs[0]+'" data-g="'+i+'" aria-label="'+g.t+'" title="'+g.t+'">'+sv(g.ic)+'<span>'+SH[i]+'</span><small>'+SW[i]+'</small></a>').join('');
 const snav=$('#snav');
 const NS={calculadora:'Guardar',conversar:'Conversar',plata:'Economías',semaforo:'Entramado',semanas:'En 12 meses',especiales:'Cuidados',plan:'Plan familiar',escenarios:'Escenarios',empezar:'Primer paso'};
 const ARW={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',u:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'};
 function paintNav(id){
- {const lb=$('#libB');if(lb){if(id&&grpOf(id)&&grpOf(id).aux)lb.setAttribute('aria-current','true');else lb.removeAttribute('aria-current')}}$('#gnav').innerHTML=GV.map((g,i)=>{const on=!!(id&&g.secs.includes(id));return '<a href="#'+g.secs[0]+'" data-g="'+i+'"'+(on?' aria-current="true"':'')+' aria-label="'+g.t+'" title="'+g.t+'">'+sv(g.ic)+'<span>'+SH[i]+'</span></a>'}).join('');
+ {const lb=$('#libB');if(lb){if(id&&grpOf(id)&&grpOf(id).aux)lb.setAttribute('aria-current','true');else lb.removeAttribute('aria-current')}}$('#gnav').innerHTML=GV.map((g,i)=>{const on=!!(id&&g.secs.includes(id));return '<a href="#'+g.secs[0]+'" data-g="'+i+'"'+(on?' aria-current="true"':'')+' aria-label="'+g.t+'" title="'+g.t+'">'+sv(g.ic)+'<span>'+SH[i]+'</span><small>'+SW[i]+'</small></a>'}).join('');
  $('#gnav').classList.toggle('open',!!id);
  if(!id){snav.hidden=true;snavAlign();return}
  const g=grpOf(id);

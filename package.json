@@ -60,7 +60,7 @@
     "test:funnel": "node apps/job-funnel/smoke.js",
     "check:projects": "node tools/check-projects.js --self-test && node tools/check-projects.js",
     "check:pages": "node apps/check-pages.js --self-test && node apps/check-pages.js",
-    "check:languages": "node apps/languages/self-test.js && node apps/languages/build.js --check && node apps/survival-kit/check-library.js",
+    "check:languages": "node apps/languages/self-test.js && node apps/languages/build.js --check && node apps/survival-kit/check-library.js && node apps/survival-kit/check-english.js",
     "check:moved": "node apps/portfolio/moved/build.js --self-test",
     "check:public": "node apps/one-page/person-name.js --self-test && node apps/one-page/public-data.js --self-test && node apps/one-page/owner-data.js --self-test",
     "check:private": "node tools/check-private.js --self-test && node tools/check-private.js",
