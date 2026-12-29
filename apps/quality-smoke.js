@@ -637,6 +637,42 @@ const STORIES = [
     is(kept === "stays" && size > 300, { told, kept, size });
     await context.close();
   }],
+  ["augenloop-toolkit", "on a phone the names of the five stages can be read, and the storyboard stays inside the screen", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390]) for (const lang of ["", "es/"]) {
+      const { context, page, errors } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/kata-copilot.html`, { viewport: { width, height: 780 } });
+      const names = await page.$$eval(".stages a", (all) => all.map((a) => { const r = document.createRange(); r.selectNodeContents(a); const t = r.getBoundingClientRect(), b = a.getBoundingClientRect(); return { size: parseFloat(getComputedStyle(a).fontSize), height: b.height, inside: t.width > 0 && t.left >= b.left - 0.5 && t.right <= b.right + 0.5 && b.left >= 0 && b.right <= innerWidth }; }));
+      await page.click("#loadSample");
+      const sure = page.locator(".ask-main");
+      if (await sure.count()) await sure.click();
+      await page.click('[data-tab="board"]');
+      const cut = await page.$$eval("#board .card, #board .ob *, #board p", (all) => all.filter((e) => e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.outerHTML.slice(0, 90)));
+      if (names.length !== 5 || names.some((n) => n.size < 12 || n.height < 44 || !n.inside) || cut.length || errors.length) bad.push({ width, lang, names, cut: cut.slice(0, 3), errors });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
+  ["augenloop-toolkit", "no word breaks inside a table of the budget case", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390, 1440]) for (const lang of ["", "es/"]) {
+      const { context, page } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/budget-case.html`, { viewport: { width, height: 900 } });
+      const seen = await page.evaluate(() => {
+        const cells = [...document.querySelectorAll(".slide td, .slide th")].filter((e) => e.checkVisibility()), broken = [];
+        for (const cell of cells) {
+          const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) for (const m of node.data.matchAll(/[\p{L}\p{N}$%.,]+/gu)) {
+            const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) broken.push(m[0]);
+          }
+        }
+        return { cells: cells.length, broken };
+      });
+      const wide = await page.evaluate(sideways);
+      if (seen.cells < 20 || seen.broken.length || wide) bad.push({ width, lang, ...seen, wide });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
   ["portfolio", "a phone loads the three pictures of its first slide and the one of the next slide, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
@@ -768,6 +804,33 @@ const STORIES = [
       await context.close();
     }
     is(!wrong.length, wrong);
+  }],
+  // The menu showed three drawings with no word on a phone. Found on 29 December 2026.
+  ["survival-kit", "on a phone each part of the guide has its word under the drawing, whole and in one row", async (browser, origin, is) => {
+    const wrong = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) {
+      const { context, page } = await open(browser, origin, at);
+      for (const part of ["", "#plan"]) for (const width of [320, 360, 390, 480, 700]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.evaluate((x) => { location.hash = x || "inicio"; }, part);
+        await page.waitForTimeout(500);
+        const seen = await page.evaluate(() => {
+          const row = [...document.querySelectorAll(".abar .gnav,.abar #homeG,.abar #libB")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+          return { names: [...document.querySelectorAll(".abar .gnav a")].map((a) => a.innerText.trim()), cut: [...document.querySelectorAll(".abar .gnav a,.abar #homeB")].filter((a) => a.scrollWidth > a.clientWidth + 1).length, low: [...document.querySelectorAll(".abar .gnav a")].filter((a) => a.getBoundingClientRect().height < 44).length, over: row.some((r, i) => i && r.left < row[i - 1].right - 1), wide: document.documentElement.scrollWidth - innerWidth };
+        });
+        if (seen.names.length !== 3 || seen.names.some((n) => !n) || seen.cut || seen.low || seen.over || seen.wide > 0) wrong.push({ at, part, width, ...seen });
+      }
+      await context.close();
+    }
+    is(!wrong.length, wrong);
+  }],
+  ["survival-kit", "the cover leads with the first step, and the line on a chapter in Spanish comes before its titles", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
+    const links = await page.locator("#home .hstart a").evaluateAll((all) => all.map((a) => [a.getAttribute("href"), parseFloat(getComputedStyle(a).fontSize)]));
+    is(links.length === 2 && links[0][0] === "#empezar" && links[1][0] === "#colapso" && links[0][1] > links[1][1], links);
+    const marks = await page.evaluate(() => { document.querySelector('#libG [data-c="05"]').click(); const note = document.querySelector("#libR .note[lang]"), toc = document.querySelector("#libR .toc"); return { marked: [...document.querySelectorAll("#libG button .nn")].filter((x) => /in Spanish/.test(x.textContent)).length, first: !!(note.compareDocumentPosition(toc) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
+    is(marks.marked === 23 && marks.first, marks);
+    await context.close();
   }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
   ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "movie-picks", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {

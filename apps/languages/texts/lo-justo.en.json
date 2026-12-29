@@ -56,6 +56,8 @@
  "*Transferencias*": "*Transfers*",
  "alias: ${0}": "alias: ${0}",
  "Nadie le debe nada a nadie.": "Nobody owes anything.",
+  "Hay un pago sin descontar. Falta revisarlo antes de dar todo por saldado.": "One payment is not taken off. Check it before you call the bill settled.",
+  "Revisar un pago": "Check a payment",
  "*Detalle por persona*": "*Details for each person*",
  "${0}: consumió ${1}, puso ${2}": "${0}: had ${1}, paid ${2}",
  "Estos son datos de ejemplo, con alias inventados.": "This is an example, with made-up aliases.",
@@ -75,7 +77,6 @@
  "Debe ${0}": "Owes ${0}",
  "Recibe ${0}": "Receives ${0}",
  "Ver el detalle": "See the details",
- "Consumió ${2} · Puso ${3}": "Had ${2} · Paid ${3}",
  "Mandar al grupo": "Send to the group",
  "Mandar resumen por WhatsApp": "Send the summary on WhatsApp",
  "Copiar resumen": "Copy the summary",
@@ -132,5 +133,10 @@
  "Sumar a todos los gastos": "Add to all expenses",
  "${0} no está en ningún gasto.": "${0} is not in any expense.",
  "${0} está en todos los gastos.": "${0} is in all expenses.",
- "No está en ningún gasto.": "Not in any expense."
+ "No está en ningún gasto.": "Not in any expense.",
+ "*Falta transferir*": "*Still to send*",
+ "*Ya se transfirió*": "*Already sent*",
+ "· Ya transfirió ${0}": "· Already sent ${0}",
+ "· Ya recibió ${0}": "· Already got ${0}",
+ "Consumió ${2} · Puso ${3}${4}${5}": "Had ${2} · Paid ${3}${4}${5}"
 }

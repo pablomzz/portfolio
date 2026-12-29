@@ -7,7 +7,7 @@ One dinner for tonight, already chosen, for people who do not want to decide and
 - **One dinner a night.** The day and what the browser kept choose it, so a reload shows the same one. A night ends at 4 in the morning, and a dinner that is on the fire stays for three hours after the last press.
 - **Two changes at most.** The first gives a dinner that takes less time, and 15 minutes at most. The next one needs no fire. When nothing with a fire is shorter, the first change already gives one with no fire. Then the page says that ordering in is fine.
 - **Three things to buy at most.** Water, salt and oil count as things of the house.
-- **Steps for a person who has never cooked.** The tools come first, then the food, and only then the fire. One step shows at a time, and some have a timer.
+- **Steps for a person who has never cooked.** The tools come first, then the food, and only then the fire. One step shows at a time, and some have a timer. The timer goes on while a person looks at another step, and that step says how much is left.
 - **A drawing for each step.** It shows what the words say, for a person who has never seen "like fine rain". Three flames are the highest heat, and one is the lowest. It moves for less than five seconds, and then it is still.
 - **What went well comes back more often.** What a person refuses does not come back, until they say so in the settings.
 - **The settings are closed.** They hold the number of people, one or two, and what a person does not eat. The page works without them.

@@ -6,7 +6,7 @@ A map of the Noche de los Museos in Córdoba, Argentina: 97 places, 24 ready wal
 
 | Path | What it holds |
 |---|---|
-| `site/index.html` | The page, with the places, the walks and the streets of the map in it. It started as the live page, and takes Leaflet from `site/lib/`. After the UX pass of December 2026 it says that the night is over, keeps the focus, and offers an undo. |
+| `site/index.html` | The page, with the places, the walks and the streets of the map in it. It started as the live page, and takes Leaflet from `site/lib/`. After the UX pass of December 2026 it says that the walks work on any day and that the night is over, keeps the focus, and offers an undo. |
 | `site/lib/leaflet.js` | Leaflet 1.9.4 (BSD 2-Clause), so the map works without another server. |
 | `live.json` | The version and the hash of the live page when it was last read. |
 

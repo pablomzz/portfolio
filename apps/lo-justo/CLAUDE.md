@@ -11,6 +11,7 @@ It splits the bill of a night out, in Argentine pesos. A wrong sum makes one per
 - A deletion can be undone until the next change, with its sums. Check: `an undo brings back what was deleted, with its sums`, `an undo does not take back an alias that changed after the deletion`
 - A tick says that one sum was sent. When the sum changes, the tick goes. Check: `a transfer that changed is not marked as sent`, `a tick that an older page saved is still a tick, for the sum of that transfer`
 - Money that was marked as sent never leaves the page or the message without a word. Check: `money that was already sent stays on the page when the transfer goes away or turns round`, `the message for the group says what was already sent, also when the debt changed`
+- A sum that is marked as sent is not asked for again, in the message or on the card of a person. Check: `a sum that is marked as sent is not asked for again, on the card of a person or in the message`, `a payment that fits no debt keeps its own list and its warning, and changes no card`
 - Nobody becomes a payer without a word when the payer leaves, for an expense, the tip or the form. Check: `a tip whose payer leaves the bill has no payer`, `a form whose payer leaves the bill asks who paid, and an undo gives the payer back`
 - A bill that the browser cannot save is never lost without a word, and two tabs hold one bill. Check: `a browser that cannot save the bill says so, and the promise at the foot goes`, `a bill that is open in two tabs is one bill`
 - A name that a person types never becomes code in the page. Check: `a name cannot break the page`
@@ -27,7 +28,7 @@ It splits the bill of a night out, in Argentine pesos. A wrong sum makes one per
 - Never copy the live page over `source/index.html`. It has the old faults, such as "12,500" read as 12.50. The README lists what differs.
 - The undo keeps a copy of the bill and of the form (`copy`). Each change of the bill must end it: `touched`, or `noUndo` when the example stays an example.
 - Each change of the form saves it with `keepDraft`: a letter, a payer or a chip. `draft.payer` is null when the page must ask who paid.
-- `S.done` keeps the exact debt of each tick, in cents. Bills from before 23 December 2026 have `true` there, and the page turns it into the debt at the start. A tick is no payment in the sum: `compute` does not know it, and `sends` lists it.
+- `S.done` keeps the exact debt of each tick, in cents. Bills from before 23 December 2026 have `true` there, and the page turns it into the debt at the start. A tick is no payment in the sum: `compute` does not know it, and `sends` lists it. `rest` and `paidOff` take it off the transfer that it belongs to.
 - The place of an expense in the list decides who pays the extra cent.
 - `before` in `cases.json` is a stand-in for the screen. The cases fill in the forms and press the buttons there, then read the text.
 - A new Spanish text needs its English in `apps/languages/texts/lo-justo.en.json`. Run `node apps/languages/build.js --check lo-justo`.

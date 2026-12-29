@@ -32,7 +32,7 @@ main{position:relative;display:grid;grid-template:"by go" "slides slides" "names
 h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .here{display:none}
 .go{grid-area:go;display:flex;align-items:center;padding:6px calc(var(--gutter) - 8px) 0 0}
-.go span{display:none;font-size:14px;font-variant-numeric:tabular-nums}
+.go span{min-width:44px;margin:0 -7px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.go span:empty{display:none}
 .go button{border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .go button::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
 .go #next::before{rotate:225deg;translate:-2px}
@@ -133,7 +133,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}footer .fine .visits{align-self:center;font-size:14px}
 
 @media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
-@media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names :is(.d,.key){display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
+@media(max-width:359px){h1{font-size:18px}.by .tongue{padding:0 6px}.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names :is(.d,.key){display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
 
 /* On a computer: the names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
@@ -170,7 +170,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
- .go span{display:block;min-width:52px;text-align:center}.go span:empty{display:none}
+ .go span{min-width:52px;margin:0;font-size:14px}
 }
 @media(min-width:900px) and (max-width:1139px){.me .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
 @media(min-width:900px) and (max-height:860px){.me .words{display:none}}

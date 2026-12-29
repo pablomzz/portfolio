@@ -93,7 +93,8 @@ function whole(node) {
 
 // saved: the names of lists whose texts a person picks and the page saves, or that the code compares, so they are names too.
 // "ROWS.0" is the first text of each row in a list of rows, and a list at that place counts with all of its texts.
-function strings(code, saved = []) {
+// small: a word in small letters that stands as a value beside words, such as "hoy" in `Salida: ${d === day ? "hoy" : long(d)}`, is a text too.
+function strings(code, saved = [], small = false) {
   const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script" });
   const found = [], names = new Set();
   walk.fullAncestor(ast, (node, _, up) => {
@@ -132,11 +133,24 @@ function strings(code, saved = []) {
     if (logic) names.add(raw);
     else found.push({ node, raw, values: plain ? null : values, shown });
   });
+  if (small) {
+    const read = new Set();
+    for (const { raw, values } of found) {
+      if (!values || !(looksHtml(raw) || (SENTENCE.test(raw.trim()) && !CODE.test(raw.trim())))) continue;
+      const text = raw.replace(TAG, (tag) => (INLINE.test(tag) ? "" : "<>"));
+      for (const [, i] of text.matchAll(/\$\{(\d+)\}/g)) if (LETTERS.test(beside(text, i))) choices(values[i]).forEach((n) => read.add(n));
+    }
+    for (const f of found) f.shown = f.shown || read.has(f.node);
+  }
   return { found, names };
 }
+// The words around a value, up to the next tag on each side, and "" for a value inside a tag.
+const beside = (text, i) => { const [a, b] = text.split(`\${${i}}`); return /<[^>]*$/.test(a) ? "" : `${a.split(">").pop()} ${b.split("<")[0]}`.replace(/\$\{\d+\}|&\w+;/g, ""); };
+// The strings that a value can be: itself, or each side of a choice.
+const choices = (n) => (n.type === "Literal" && typeof n.value === "string" ? [n] : n.type === "ConditionalExpression" ? [n.consequent, n.alternate].flatMap(choices) : n.type === "LogicalExpression" ? [n.left, n.right].flatMap(choices) : []);
 
-function inScript(code, fix, seen = () => {}, also = [], saved = []) {
-  const { found, names } = strings(code, saved);
+function inScript(code, fix, seen = () => {}, also = [], saved = [], small = false) {
+  const { found, names } = strings(code, saved, small);
   names.forEach((n) => seen("name", n));
   const edits = [];
   for (const { node, raw, values, shown } of found) {
@@ -174,7 +188,7 @@ const toTemplate = (now, values) => (inner) => {
 };
 
 /* ---- a page: its HTML, and the scripts in it ---- */
-function inPage(html, fix, seen, also, saved) {
+function inPage(html, fix, seen, also, saved, small) {
   const pieces = html.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<svg\b[^>]*>[\s\S]*?<\/svg>)/i);
   return pieces.map((p) => {
     if (/^<style/i.test(p)) return p;
@@ -182,7 +196,7 @@ function inPage(html, fix, seen, also, saved) {
     const script = p.match(/^(<script\b[^>]*>)([\s\S]*)(<\/script>)$/i);
     if (!script) return inHtml(p, fix);
     if (/\bsrc=|type="(?!text\/javascript|module)/.test(script[1]) || !script[2].trim()) return p;
-    return script[1] + inScript(script[2], fix, seen, also, saved) + script[3];
+    return script[1] + inScript(script[2], fix, seen, also, saved, small) + script[3];
   }).join("");
 }
 
