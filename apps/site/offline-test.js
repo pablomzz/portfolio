@@ -8,7 +8,7 @@ const path = require("path");
 const vm = require("vm");
 const { build, offline } = require("./build.js");
 const cases = require("../../tools/cases.js");
-const real = require("./site.json");
+const real = { ...require("./site.json"), offline: true };   // also when the site has it off: the recipe of ops/runbooks.md must not turn this red
 
 const BASE = "https://example.github.io/portfolio/", ES = "projects/survival-kit/index.html", EN = "projects/survival-kit/en/index.html";
 let bad = 0, good = 0;
@@ -37,13 +37,14 @@ function worker(net, store) {
     if (net.state === "slow") return new Promise(() => {});
     if (net.state === "ill" || net.state === "busy") return new Response("no", { status: net.state === "ill" ? 503 : 429 });
     const file = new URL(url).pathname.slice(new URL(BASE).pathname.length).replace(/(^|\/)$/, "$1index.html"), body = net.files[file];
-    if (net.late?.[file]) await new Promise((done) => { wait(done, net.late[file], true); });
+    if (net.late?.[file]) await new Promise((done) => { later(done, net.late[file]); });
     return body === undefined ? new Response("none", { status: 404 }) : new Response(body);
   };
   const self = { addEventListener: (k, f) => { on[k] = f; }, skipWaiting: async () => {}, registration: reg, clients: { claim: async () => {} } };
   const FakeDate = class extends Date { static now() { return clock.now; } };
   // The waits end in the order of their time, and the clock goes along.
-  const wait = (f, ms, ofNet) => { if (!ofNet) clock.waits.push(ms); clock.due.push([clock.now + ms, f]); setTimeout(() => { const [at, next] = clock.due.sort((a, b) => a[0] - b[0]).shift(); clock.now = Math.max(clock.now, at); next(); }, 5); };
+  const later = (f, ms) => { clock.due.push([clock.now + ms, f]); setTimeout(() => { const [at, next] = clock.due.sort((a, b) => a[0] - b[0]).shift(); clock.now = Math.max(clock.now, at); next(); }, 5); };
+  const wait = (f, ms, ...more) => { clock.waits.push(ms); later(() => f(...more), ms); };
   vm.runInNewContext(net.files["sw.js"], { self, caches: store.api, fetch: fetchIt, crypto: crypto.webcrypto, URL, Response, Uint8Array, Promise, Date: FakeDate, setTimeout: wait });
   const event = async (k, more = {}) => { const waits = []; on[k]?.({ ...more, waitUntil: (p) => waits.push(p) }); await Promise.all(waits); };
   return {
@@ -70,7 +71,7 @@ async function screen(w, at) {
   let last = null;
   const active = { postMessage: (data, [port]) => { last = w.keep(data.keep, data.shows).then((yes) => port.onmessage({ data: yes })); } };
   class MessageChannel { constructor() { this.port1 = this.port2 = {}; } }
-  const make = () => ({ style: {}, dataset: {}, parts: [], append(...x) { this.parts.push(...x); }, get words() { return this.textContent || this.parts.map((x) => (typeof x === "string" ? x : x.words)).join(""); } });
+  const make = () => ({ style: {}, dataset: {}, parts: [], cloneNode() { return this; }, remove() {}, append(...x) { this.parts.push(...x); }, get words() { return this.textContent || this.parts.map((x) => (typeof x === "string" ? x : x.words)).join(""); } });
   vm.runInNewContext(code, { document: { documentElement: { lang: /<html[^>]* lang="([^"]*)"/.exec(page)[1] }, currentScript: { src: new URL(src, BASE + at).href, dataset: { guide } }, createElement: make, querySelector: spot, readyState: "complete" }, location: new URL(BASE + at), navigator: { serviceWorker: { ready: Promise.resolve({ active }), register: async () => {}, addEventListener: (k, f) => { heard[k] = f; } } }, MessageChannel, URL, Date, addEventListener() {} });
   for (let i = 0; i < 20 && !last; i++) await new Promise((done) => { setTimeout(done, 1); });
   await last;
@@ -110,7 +111,7 @@ async function oldCopies(one, two) {
   store.room = 1;
   ok("with no space for the new copy the page does not say saved", await worker(net, store).start() === false && !(await screen(w, ES)).saved);
   store.room = Infinity;
-  const w2 = worker(net, store); await w2.start();
+  const w2 = worker(net, store); w2.clock.now = w.clock.now; await w2.start();
   net.state = "down"; const now = await screen(w2, ES), other = await screen(w2, `${ES}?instead=en`); net.state = "up";
   ok("the new copy has its own day", now.page.includes("THE CORRECTION") && Object.values(now.lines).length === 4 && Object.values(now.lines).every((t) => t.includes("9 de enero de 2027")), now.lines);
   ok("a person who asked for English reads that it is not saved, in both languages", Object.values(other.lines).length === 4 && Object.values(other.lines).every((t) => /versión en inglés/.test(t) && /English version/.test(t) && /9 de enero/.test(t)), other.lines);

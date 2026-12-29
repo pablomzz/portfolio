@@ -14,7 +14,7 @@ const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
-const config = { address: "https://example.github.io/portfolio/", projects: real.projects, reviews: { url: DB, key: KEY } };
+const config = { address: "https://example.github.io/portfolio/", projects: real.projects, offline: true, reviews: { url: DB, key: KEY } };
 const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña" },
   en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review" } };
@@ -318,11 +318,29 @@ async function without(browser, origin, root, net) {
   };
   const first = await visitGuide("survival-kit/es/"), said = await (await first.frame.waitForSelector("#sobre #kept", { state: "attached" })).textContent();
   ok("without a connection: the guide says that it is saved, in its language", /aunque no haya conexión/.test(said), said);
+  // Where the emergency button stands, and what is in the panel, with no line of a copy and with it.
+  const places = async ({ frame }) => {
+    const box = (s) => frame.locator(s).first().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); });
+    await frame.evaluate(() => document.fonts.ready.then(() => true));
+    const button = await box("#sosBtn"), free = await frame.evaluate(() => { const r = document.querySelector("#sosBtn").getBoundingClientRect(); return Boolean(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest("#sosBtn")); });
+    await frame.click("#sosBtn");
+    return [button, free, await box('#sos a[href="tel:911"]'), await box('#sos a[href="tel:107"]'), await box("#sosTabs"), await box("#sosL")].join(" ");
+  };
+  const clean = await first.frame.locator(".copied").count(), before = await places(first);
   await first.page.close();
   net.down = true;
-  const second = await visitGuide("survival-kit/");
-  await second.frame.click("#sosBtn");
+  const second = await visitGuide("survival-kit/"), day = new Date().toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
+  const cover = await second.frame.locator("#home .copied").isVisible(), after = await places(second), lines = await second.frame.locator(".copied").allTextContents();
+  ok("without a connection: the guide says that it is a copy, and from which day", clean === 0 && cover && lines.length === 4 && lines.every((t) => t.includes(day)), { clean, cover, lines, day });
+  ok("without a connection: the line covers and moves neither the emergency button nor the panel", before === after && before.includes("true"), { before, after });
+  ok("without a connection: the line stays inside the screen, and can be read", await second.frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll(".copied")].every((e) => parseFloat(getComputedStyle(e).fontSize) >= 14)));
   ok("without a connection: the short address opens the guide, with its library and its emergency numbers", await second.frame.locator("#libG button").count() > 20 && await second.frame.locator('#sos a[href="tel:107"]').first().isVisible(), second.page.url());
+  // A press on "English", which this browser does not have: the Spanish guide stays.
+  await second.frame.click("#sosX");
+  await second.page.click("#bar .tongue"); await second.page.waitForTimeout(2500);
+  const stays = second.page.frames().find((f) => f.url().includes("/projects/survival-kit/"));
+  ok("without a connection: a press on English leaves the guide in the language that the browser has, and says so", Boolean(stays) && /[?&]instead=en/.test(stays.url()) && /English version/.test(await stays.locator("#home .copied").textContent()) && !(await second.page.locator("#note").textContent()), stays?.url());
+  await second.page.evaluate(() => { localStorage.setItem("portfolio/lang", "es"); });
   await second.page.close();
   net.down = false;
   // A correction: it shows at the next visit, and then without a connection too.
@@ -339,6 +357,7 @@ async function without(browser, origin, root, net) {
 
 async function main(shots) {
   const secret = "sb_" + "secret_x", needs = { ...config, projects: { coreuta: "coreuta" } };
+  ok("a site.json that does not say if the guide is kept stops the build", problems({ ...config, offline: undefined }).some((p) => /offline needs/.test(p)));
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
   ok("a project that needs claude.ai stops the build", problems(needs).some((p) => /needs claude\.ai/.test(p)));
   ok("a project that could open here, and has no place, stops the build", problems({ ...config, projects: { "mas-cerca": "vaiven" } }).some((p) => /site\.json can give it a place/.test(p)));

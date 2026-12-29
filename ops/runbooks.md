@@ -26,7 +26,7 @@ It has not happened. The site is on GitHub Pages, and `site.yml` builds it from 
 1. Read which job is red. `build` or `deploy`: the public site is still the one from before. `live`: the public page is wrong or old, and the log says which address and why.
 2. Ask again from your computer: `node apps/site/live.js https://pablomzz.github.io/portfolio/ <whole id of the last commit of main>`. Green here means that the page only needed more time.
 3. When the files are right and GitHub failed: Actions, "Site", "Run workflow", on `main`. It builds and publishes the last commit of `main` again. It does not bring an older site back.
-4. Owner: when the change is wrong, revert it. In its merged pull request press "Revert", and merge the new pull request when its checks are green. That merge publishes the site as it was before.
+4. Owner: when the change is wrong, revert it. In its merged pull request press "Revert", and merge the new pull request when its checks are green. That merge publishes the site as it was before. For the change that brought the guide without a connection, use "The saved copy of the survival guide does harm" and not a revert.
 5. When a revert takes too long: Actions, "Site", the last run that was right, "Re-run all jobs". It builds the commit of that run. GitHub allows this for 30 days, and nobody has tried it here. The next merge to `main` publishes `main` again, so revert the change all the same.
 6. This does not change the pages on claude.ai. The recipe above is for them.
 
@@ -38,6 +38,17 @@ It has not happened. Use it when a review does harm, or when the database gives 
 4. Owner: merge it. `site.yml` then publishes a site with no ratings box in any project, and with no count of visits, because both use the same database. The sentences on what leaves the browser go back to the shorter ones by themselves.
 5. The workflow `reviews-live.yml` is red on that pull request, because it has no database to ask. `reviews-awake.yml` stays green and asks nothing, so Supabase can pause the database after a week with little use.
 6. The ratings stay in the database, and the key of each visitor stays in the browser. To turn them on again, revert the change.
+
+## The saved copy of the survival guide does harm
+It has not happened. Use it when people get an old text of the guide while the site is up, or when the worker gives another trouble. The worker lives in the browser of each person, so a site without its file does not take it away.
+1. Do not revert the pull request that brought it, and do not delete `sw.js`. Then the old worker stays in each browser that has it, and shows its old copy when the connection is slow or lost.
+2. Set `"offline": false` in `apps/site/site.json`. Keep the entry: without it the build stops, and the old site stays.
+3. `npm run check:offline` starts the worker that removes itself in a stand-in for a browser with a copy. It says that the copies are gone, and that no page asks for a worker.
+4. Owner: merge it. `site.yml` publishes it.
+5. Read `https://pablomzz.github.io/portfolio/sw.js`. It must have the word `unregister`. An old copy can stay in a cache for some minutes.
+6. Each browser takes it at its next visit with a connection, and not before. A person who stays without one keeps the old copy, which says its day. So leave the entry at `false` for as long as the site exists, also when nobody uses the old worker any more.
+7. If somebody has to revert the change all the same, for example with "Re-run all jobs" of an older run, that site has no `sw.js`. Publish the site of step 2 right after it.
+8. To bring the copy back, set the entry to `true`. The next visit takes a new one.
 
 ## A scheduled run is red
 It happened from 23 November to 21 December 2026, and nobody saw it: `docs/incidents/261123-weekly-tests-red.md`.

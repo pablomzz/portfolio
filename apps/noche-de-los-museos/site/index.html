@@ -347,9 +347,9 @@ V.forEach(v=>{v.routes=R.filter(r=>r.stops.includes(v.i)).map(r=>r.id)});
 const wm=r=>Math.round(r.dist/state.pace),tot=r=>Math.round((wm(r)+state.stay*r.stops.length)/15)*15;
 
 /* ---------- map ---------- */
-/* The library of the map is a file of its own. When it does not come (a weak signal, or a page saved alone), this takes its place and does nothing, so that the walks and the lists still work. */
+/* The library of the map is a file of its own, and on the site the streets are another one. When one of them does not come (a weak signal, or a page saved alone), this takes its place and does nothing, so that the walks and the lists still work. */
 const noLib=()=>{const nil=new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:nil,apply:()=>nil,construct:()=>nil,set:()=>true});return nil};
-const noMap=!window.L;if(noMap){window.L=noLib();
+const noMap=!window.L||!B.w.length;if(noMap){window.L=noLib();
   $("#map").innerHTML='<p class="nomap"><b>El mapa no cargó.</b> Los recorridos y los museos funcionan igual, y cada uno tiene su enlace a Google Maps. Para ver el mapa, volvé a cargar la página con señal.</p>';document.querySelectorAll(".mapbtn,.overlay").forEach(x=>{x.hidden=true})}
 const map=L.map("map",{zoomControl:false,minZoom:12,maxZoom:19,zoomSnap:.5,maxBounds:[[-31.52,-64.40],[-31.28,-64.02]]}).setView([-31.4215,-64.1865],15);
 L.control.zoom({position:"topright",zoomInTitle:"Acercar",zoomOutTitle:"Alejar"}).addTo(map);

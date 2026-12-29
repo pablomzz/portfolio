@@ -465,7 +465,9 @@ function start(item){
  const come=()=>{if(!real())return false;f.classList.remove('coming');if(open===item)$('#note').replaceChildren();return true};
  // The button to go back of the browser can bring a page from before a change of language. It turns too, and one behind waits for its turn in enter().
  const tongue=()=>{try{const at=f.contentWindow.location.pathname.split(`projects/${item.id}/`)[1];if(at!==undefined)f.dataset.lang=/^(es|en)\//.test(at)?at.slice(0,2):item.dataset.language}catch(e){}};
- f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang)turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
+ // On the site, with no connection, the survival guide can come in the one language that the browser has. Asking again would not help.
+ const only=()=>{try{return/[?&]instead=/.test(f.contentWindow.location.search)}catch(e){return false}};
+ f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang&&!only())turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
  running.set(item.id,f);frames.append(f);
  return f;
 }

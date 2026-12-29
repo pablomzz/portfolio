@@ -23,7 +23,7 @@ Prompt: "fix its four important findings, each with a case that fails first"
 3. `apps/portfolio/page.html`: a guide that came in the other language is not asked for again and again
 4. `apps/noche-de-los-museos/site/index.html`, `apps/cordoba-cultural/source/index.html`
 5. `.github/workflows/site.yml`
-6. `apps/site/smoke.js`, `apps/site/README.md`, `apps/survival-kit/CLAUDE.md`, `ops/runbooks.md`, `docs/building.md`, `docs/project/loop-learnings.md`, `docs/reviews/261229-under-the-hood.md`
+6. `apps/site/smoke.js`, `apps/site/README.md`, `apps/survival-kit/CLAUDE.md`, `ops/projects.json`, `ops/runbooks.md`, `docs/building.md`, `docs/project/loop-learnings.md`, `docs/reviews/261229-under-the-hood.md`
 
 ## Risk and the test that covers it
 - Risk: a person reads a step from before a correction and does not know it. Test: `apps/site/offline-test.js` opens the copy on a slow, a lost and a failing connection, and reads the line of the page.

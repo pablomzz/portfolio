@@ -3,7 +3,7 @@ name: Site
 # Builds the site of apps/site/ and puts it on GitHub Pages. It runs after each merge to main, so the site and
 # the repository say the same. The gate is the pull request: nothing gets to main without its three checks and the yes of the owner.
 # After the deploy, the live job opens the public address, and it must be the site of this commit. When a job of a run on main
-# fails, intent-on-failure opens an issue labelled `intent`, or comments on the one that is still open. ops/runbooks.md has the way back.
+# fails or hits its time limit, intent-on-failure opens an issue labelled `intent`, or comments on the one that is still open. ops/runbooks.md has the way back.
 # In Settings > Pages, "Source" must be "GitHub Actions". The page has the public key of the reviews, and this job needs no secret.
 
 on:
@@ -58,7 +58,7 @@ jobs:
   live:
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # more than the script waits: a job at its limit is cancelled and not failed, and then no issue opens
+    timeout-minutes: 15 # more than the script waits, so that its log says which address is wrong
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -72,10 +72,11 @@ jobs:
 
   # The same as in full-tests.yml: one open issue at a time, with the run link and the names of the failed steps, and no log text.
   # It is the only job that can write an issue; actions: read lists the failed steps. It also runs when the build or the deploy
-  # failed: then the public site is still the one from before, and nobody would see it.
+  # failed: then the public site is still the one from before, and nobody would see it. A job at its time limit is cancelled and
+  # not failed, so failure() would miss it. A run that a person cancels opens no issue.
   intent-on-failure:
     needs: [build, deploy, live]
-    if: failure() && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.build.result != 'success' || needs.deploy.result != 'success' || needs.live.result != 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -89,7 +90,11 @@ jobs:
             const title = "Intent: the site was not published, or is not right";
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: context.runId });
-            const failed = jobs.flatMap((job) => (job.steps || []).filter((s) => s.conclusion === "failure").map((s) => `${job.name} / ${s.name}`));
+            const why = { failure: "", timed_out: " (time limit)", cancelled: " (stopped, probably at the time limit)" };
+            const failed = jobs.filter((job) => job.conclusion in why).flatMap((job) => {
+              const steps = (job.steps || []).filter((s) => s.conclusion in why).map((s) => `${job.name} / ${s.name}${why[s.conclusion]}`);
+              return steps.length ? steps : [`${job.name}${why[job.conclusion]}`];
+            });
             const steps = failed.length ? failed.map((s) => `- ${s}`).join("\n") : "- (no failed step was reported; read the run)";
             const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", labels: "intent", per_page: 100 });
             const found = open.find((i) => !i.pull_request && i.title === title && i.user.login === "github-actions[bot]"); // a stranger can open one with this title

@@ -6,7 +6,7 @@
 // there, and a person goes on to the project in the page. es/ and en/ do the same for the front page, in one language.
 // The build adds what a site of its own needs: texts for shared links, the ratings box, and a rule for the browser (Content-Security-Policy)
 // that lets a page talk to the reviews database and to nothing else.
-// The survival guide also opens here without a connection, after one visit: offline-worker.js.
+// The survival guide also opens here without a connection, after one visit: offline-worker.js. "offline": false in site.json takes that away.
 // With no database in site.json there is no ratings box. --stand-in puts one in that saves only in the browser: for a preview, never for the site.
 const crypto = require("crypto");
 const fs = require("fs");
@@ -72,6 +72,7 @@ function problems(config) {
     // A new project that could work here is not forgotten.
     ...list.filter((p) => !config.projects[p.id] && !["db", "sample", "user"].some((n) => p.needs?.[n])).map((p) => `${p.name} does not need claude.ai, so site.json can give it a place`),
     ...(shareIsNew() ? [] : ["the picture of a shared link shows an older first slide; run node apps/site/share.js"]),
+    ...(typeof config.offline === "boolean" ? [] : ["offline needs true or false: with false the worker of the guide takes itself away (ops/runbooks.md)"]),
     ...(Boolean(url) === Boolean(key) ? [] : ["reviews needs both a url and a key, or none"]),
     ...(!url || /^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url) ? [] : ["reviews.url is not the address of a Supabase project"]),
     ...(!key || /^sb_publishable_[\w-]+$/.test(key) ? [] : ["reviews.key is not a publishable key. A secret key never goes in a page or in this repository"]),
@@ -105,7 +106,7 @@ function addProject(p, dir, config, standIn) {
       if (TOO_MUCH.test(text)) throw new Error(`${file} still says that nothing leaves the browser, and a review does: ${TOO_MUCH.exec(text)[0]}`);
       fs.writeFileSync(file, text);
     }
-    const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`, kept = p.id === GUIDE && name === "index.html";
+    const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`, kept = config.offline && p.id === GUIDE && name === "index.html";
     add(file, {
       first: policy(has ? url : "", kept ? "; worker-src 'self'" : ""),
       look: has ? `<link rel="stylesheet" href="${up}reviews/reviews.css">` : "",
@@ -117,20 +118,28 @@ function addProject(p, dir, config, standIn) {
 }
 
 // The two projects of a map read the streets from one file, so a person who opens both, or changes the language, loads them once.
+// When that file does not arrive, the page has a map with no street, and shows its lists as it does with no Leaflet.
 function shareStreets(dest) {
   const pages = MAPS.map((id) => path.join(dest, "projects", id)).filter((d) => fs.existsSync(d)).flatMap(files).filter((f) => f.endsWith(".html")).map((file) => ({ file, text: fs.readFileSync(file, "utf8") }));
   const line = /^const B=\{"o":.*\n/m, map = /<script src="(?:\.\.\/)*lib\/leaflet\.js"><\/script>\n/, [streets] = line.exec(pages[0]?.text) || [];
   if (!streets || pages.length < 2 || pages.some(({ text }) => line.exec(text)?.[0] !== streets || !map.test(text))) return pages.length && console.warn("WARN the maps do not have the same streets, so each page keeps its own");
-  fs.writeFileSync(path.join(dest, "projects", "streets.js"), streets);
-  for (const { file, text } of pages) fs.writeFileSync(file, text.replace(line, "").replace(map, (tag) => `${tag}<script src="${"../".repeat(path.relative(path.join(dest, "projects"), file).split(path.sep).length - 1)}streets.js"></script>\n`));
+  fs.writeFileSync(path.join(dest, "projects", "streets.js"), streets.replace("const B=", "window.STREETS="));
+  for (const { file, text } of pages) fs.writeFileSync(file, text.replace(line, 'const B=window.STREETS||{"o":[0,0],"n":[],"w":[]};\n').replace(map, (tag) => `${tag}<script src="${"../".repeat(path.relative(path.join(dest, "projects"), file).split(path.sep).length - 1)}streets.js"></script>\n`));
 }
 
 // The worker that keeps the guide, with the mark of each file that the guide needs. It comes last, because it reads the finished files.
 // The fonts of Google and the ratings are not in the list: the guide shows without them.
+// Each page of the guide has a mark of its own text, so the worker can say if its copy is the text on the screen.
 function offline(dest, short = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8")).projects[GUIDE]) {
   const own = languages.PROJECTS[GUIDE].own, marks = (list) => Object.fromEntries(list.filter((f) => fs.existsSync(path.join(dest, f))).map((f) => [f, crypto.createHash("sha256").update(fs.readFileSync(path.join(dest, f))).digest("hex")]));
+  const pages = Object.fromEntries(["es", "en"].map((l) => [l, `projects/${GUIDE}/${l === own ? "" : l + "/"}index.html`])), texts = {};
   fs.copyFileSync(path.join(__dirname, "offline.js"), path.join(dest, "offline.js"));
-  const list = { all: marks(["index.html", "inside.js", "offline.js", "reviews/reviews.css", ...["", "es/", "en/"].map((l) => `${short}/${l}index.html`)]), pages: Object.fromEntries(["es", "en"].map((l) => [l, marks([`projects/${GUIDE}/${l === own ? "" : l + "/"}index.html`])])) };
+  for (const [l, page] of Object.entries(pages)) {
+    const file = path.join(dest, page), plain = fs.readFileSync(file, "utf8").replace(/(offline\.js") data-guide="\w+"/, "$1");
+    texts[l] = crypto.createHash("sha256").update(plain).digest("hex").slice(0, 12);
+    fs.writeFileSync(file, plain.replace(/offline\.js"/, `$& data-guide="${texts[l]}"`));
+  }
+  const list = { all: marks(["index.html", "inside.js", "offline.js", "reviews/reviews.css", ...["", "es/", "en/"].map((l) => `${short}/${l}index.html`)]), pages: Object.fromEntries(Object.entries(pages).map(([l, page]) => [l, marks([page])])), marks: texts };
   const version = crypto.createHash("sha256").update(JSON.stringify(list)).digest("hex").slice(0, 12);
   fs.writeFileSync(path.join(dest, "sw.js"), `const PUBLISH = ${JSON.stringify({ version, ...list }, null, 1)};\n${fs.readFileSync(path.join(__dirname, "offline-worker.js"), "utf8")}`);
 }
@@ -203,7 +212,8 @@ ${policy(url)}
 <link rel="canonical" href="${config.address}">${made}${url ? `\n<script defer src="visits.js" data-url="${esc(url)}" data-key="${esc(key)}" data-here="${here.join(" ")}"></script>` : ""}
 <link rel="alternate" hreflang="es" href="${config.address}es/"><link rel="alternate" hreflang="en" href="${config.address}en/">
 ${shared({ title: name, line, here: config.address, picture, lang: "en" })}`));
-  if (here.includes(GUIDE)) offline(dest, config.projects[GUIDE]);
+  if (config.offline && here.includes(GUIDE)) offline(dest, config.projects[GUIDE]);
+  else fs.copyFileSync(path.join(__dirname, "offline-remove.js"), path.join(dest, "sw.js"));   // never no sw.js: the old one would stay
   return list.length;
 }
 

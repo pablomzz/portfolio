@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261229: four ways that a second reader found around a promise
+
+- **Learned:** "a correction never waits behind that copy" was a rule of the project, and its test only had a network that was up, down or silent. A network that is slow for one file and good for the next one broke it. When a page cannot keep a promise, it has to say what it shows.
+- **Learned:** a service worker does not go away with its file, so a revert does not take it back. A change that leaves something in the browser of a person needs its way out in the same change.
+- **Learned:** a page cut into two files has a new way to fail: one of them arrives and the other does not. The code for a missing library was there, and nobody asked it about the new file.
+- **Learned:** the note about a job at its time limit stood in the same workflow, three lines from the condition that forgot it.
+- **Rule or check changed:** `npm run check:offline` reads the line of an old copy, starts the worker that removes itself, and opens both maps without their streets. `npm run check:live` asks `.github/workflows/site.yml` for each result of its jobs. The plan is `docs/plan/261229-an-old-copy-says-so.md`.
+- **Open:** a real browser, a real phone, and a real time limit on GitHub.
+
 ## 261229: pictures five times too heavy, and a guide that needed the network
 
 - **Learned:** each picture was light enough alone, and nobody added them up. The first screen of a phone loaded 494 KB for three windows of 84 pixels.
