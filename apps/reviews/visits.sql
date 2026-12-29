@@ -7,7 +7,7 @@
 create table if not exists private.visit_places (project text primary key, name text not null);
 insert into private.visit_places values
   ('site', 'The whole site'), ('augenloop-toolkit', 'AugenLoop Toolkit'), ('reinvention-kit', 'Reinvention Kit'), ('ai-native-sdlc', 'Tanteo'), ('survival-kit', 'Survival Kit'), ('job-funnel', 'Job Funnel'),
-  ('roleplay-academy', 'Roleplay Academy'), ('mas-cerca', 'Vaivén'), ('coreuta', 'Coreuta'), ('lo-justo', 'Clarita la Cuenta'), ('noche-de-los-museos', 'Noche de los Museos'), ('cordoba-cultural', 'Córdoba Cultural'), ('movie-picks', 'Movie picks'), ('test', 'Tests')
+  ('roleplay-academy', 'Roleplay Academy'), ('mas-cerca', 'Vaivén'), ('coreuta', 'Coreuta'), ('lo-justo', 'Clarita la Cuenta'), ('noche-de-los-museos', 'Noche de los Museos'), ('cordoba-cultural', 'Córdoba Cultural'), ('cena-resuelta', 'Dinner, Decided'), ('movie-picks', 'Movie picks'), ('test', 'Tests')
 on conflict (project) do update set name = excluded.name;
 create table if not exists private.visit_counts (day date, project text references private.visit_places, n int not null default 1, primary key (day, project));
 create table if not exists private.visit_marks (day date references private.review_days on delete cascade, project text, connection bytea, browser bytea, primary key (day, project, connection, browser));

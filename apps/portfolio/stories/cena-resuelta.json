@@ -1,0 +1,24 @@
+{
+ "need": {
+  "job": { "en": "When the evening comes and I am tired, I want dinner to be decided already, so I can cook it or order in.", "es": "Cuando llega la noche y estoy sin energía, quiero que la cena ya esté decidida, para cocinarla o pedir comida." },
+  "instead": { "en": "Ordering in, the same three meals, or an app that first asks what is in the fridge.", "es": "Pedir comida, las mismas tres cenas de siempre, o una app que primero pregunta qué hay en la heladera." },
+  "doubt": { "en": "A plan for the week is one more job. So the page speaks only about tonight, and nothing is lost when a person orders in.", "es": "Un plan para la semana es otra tarea más. Por eso la página habla solo de esta noche, y no se pierde nada si alguien pide comida." }
+ },
+ "why": { "en": "I do not mind what I eat, and I dislike the question. I asked Claude for help, and the answers grew into a shopping list for a week. It was too much, and I did not use it.", "es": "Me da igual qué comer, y me molesta la pregunta. Le pedí ayuda a Claude, y las respuestas crecieron hasta una lista de compras para una semana. Fue demasiado y no la usé." },
+ "choice": { "en": "The easy thing for an AI is to offer more. Here the limit is the feature: one dinner, three things to buy, two changes, and then an end.", "es": "Para una IA, lo fácil es ofrecer más. Acá el límite es la función: una cena, tres cosas para comprar, dos cambios y un final." },
+ "shows": { "en": "I notice when an AI answer is correct and still does not help. Then I change what we ask of it, and I turn the lesson into rules that a check can guard.", "es": "Me doy cuenta cuando una respuesta de la IA es correcta y aun así no ayuda. Entonces cambio lo que le pedimos, y convierto lo aprendido en reglas que una prueba puede cuidar." },
+ "with": [
+  { "en": "One page of plain JavaScript, with no library", "es": "Una página de JavaScript simple, sin bibliotecas" },
+  { "en": "A fixed list of dinners, so no AI invents a recipe while a person cooks", "es": "Una lista fija de cenas, así ninguna IA inventa una receta mientras alguien cocina" },
+  { "en": "The browser keeps what a person marks: no account and no Claude", "es": "El navegador guarda lo que cada persona marca: sin cuenta y sin Claude" }
+ ],
+ "stages": [
+  { "en": "The first version was a chat. One plain dinner worked, and the plan for a week did not. The intent says so, with what other products and the research say.", "es": "La primera versión fue un chat. Una cena simple funcionó, y el plan para una semana no. La intención lo cuenta, con lo que dicen otros productos y la investigación.", "see": "docs/intent/261228-cena-resuelta.md" },
+  { "en": "The rules came before the page: ask nothing first, three things to buy, and no raw meat for a person who has never cooked.", "es": "Las reglas llegaron antes que la página: no preguntar nada primero, tres cosas para comprar, y nada de carne cruda para quien nunca cocinó.", "see": "docs/plan/261228-cena-resuelta.md" },
+  { "en": "The steps suppose nothing. The tools come first, then the food, and only then the fire. That order comes from a question I asked in the chat.", "es": "Los pasos no dan nada por sabido. Primero van los utensilios, después la comida y recién ahí el fuego. Ese orden sale de una pregunta que hice en el chat.", "see": "apps/cena-resuelta/README.md" },
+  { "en": "{cases} cases read each dinner. They try every group of foods that a person can avoid, and look for an ingredient that no step uses.", "es": "{cases} casos leen cada cena. Prueban cada grupo de comidas que alguien puede evitar, y buscan ingredientes que ningún paso usa.", "see": "apps/cena-resuelta/cases.json" },
+  { "en": "Another Claude session read the change with a fresh context before it went out. The record says what it found, and what nobody has tried.", "es": "Otra sesión de Claude leyó el cambio con un contexto nuevo antes de que saliera. El registro dice qué encontró y qué cosas nadie probó.", "see": "docs/reviews/261228-cena-resuelta.md" },
+  { "en": "Each rule names the check that guards it, so a later change that breaks one shows up in red.", "es": "Cada regla nombra la prueba que la cuida, así un cambio futuro que rompe una se ve en rojo.", "see": "apps/cena-resuelta/CLAUDE.md" }
+ ],
+ "open": { "en": "I still have to cook from the page. The next step is three real nights, and a note of each step that was not clear.", "es": "Me falta cocinar con la página. El próximo paso son tres noches reales, y anotar cada paso que no se entendió." }
+}

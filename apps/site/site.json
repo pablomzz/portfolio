@@ -1,5 +1,5 @@
 {
  "address": "https://pablomzz.github.io/portfolio/",
- "projects": { "augenloop-toolkit": "augenloop", "ai-native-sdlc": "ai-native-sdlc", "survival-kit": "survival-kit", "mas-cerca": "vaiven", "lo-justo": "clarita", "noche-de-los-museos": "museos", "cordoba-cultural": "cordoba", "movie-picks": "movies" },
+ "projects": { "augenloop-toolkit": "augenloop", "ai-native-sdlc": "ai-native-sdlc", "survival-kit": "survival-kit", "mas-cerca": "vaiven", "lo-justo": "clarita", "noche-de-los-museos": "museos", "cordoba-cultural": "cordoba", "cena-resuelta": "cena", "movie-picks": "movies" },
  "reviews": { "url": "https://mrbspieljrzxvfetckwb.supabase.co", "key": "sb_publishable_qMYJ7Lql71y_9uPdlqwajA_Y2WbE1se" }
 }

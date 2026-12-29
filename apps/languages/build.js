@@ -33,6 +33,7 @@ const PROJECTS = {
   "movie-picks": { own: "en", also: [] },
   "coreuta": { own: "es", also: [] },
   "lo-justo": { own: "es", also: ["*Transferencias*"] },
+  "cena-resuelta": { own: "es", also: ["agua", "sal", "aceite", "arroz", "papas", "manteca", "huevo", "huevos", "leche", "tomate", "tomates", "yogur", "yogures", "granola", "banana", "bananas", "mediana", "medianas", "feta", "fetas", "taza", "tazas", "cucharada", "cucharadas"] },
 };
 const TAGS = { en: "en", es: "es-AR" };
 

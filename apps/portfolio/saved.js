@@ -29,6 +29,7 @@ const SAVED = (() => {
     "movie-picks": { keys: /^moviepicks\.(board|view)$/, work: [[/board$/, "your picks and your watchlist", "tus recomendadas y tu lista"]] },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
+    "cena-resuelta": { keys: /^cena-resuelta\.v1$/, work: [[/./, "your dinners", "tus cenas"]] },
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
   };
   // One old page can hold the work of a second project: the kit had the job board for a while.
