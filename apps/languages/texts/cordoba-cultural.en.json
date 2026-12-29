@@ -190,7 +190,5 @@
  "Capa encendida: ${0}.": "Layer on: ${0}.",
  "Sin mostrar: ${0}.": "Not shown: ${0}.",
  "1 lugar.": "1 place.",
- "${0} lugares.": "${0} places.",
- "Confirmá en la fuente antes de salir: una actividad puede ca…#4db201a2": "Confirm with the source before you go: an activity can change or be cancelled. This map does not belong to the organisers.",
- "Creció a partir del mapa de la <1>Noche de los Museos</1>, con recorridos entre 97 lugares.": "It grew from the map of the <1>Night of the Museums</1>, with walks between 97 places."
+ "${0} lugares.": "${0} places."
 }
