@@ -75,11 +75,12 @@ const es = (p, k) => `data-es="${esc(p.es[k])}"`;
 
 const status = (p, tag = "span") => `<${tag} class="status" data-es="${STATUS[p.status][1]}">${STATUS[p.status][0]}</${tag}>`;
 const mark = (p) => `--own:${isPast(p) ? QUIET : p.colour};--d:${drawings.url(p.drawing).replace(/'/g, "%27")}`;
-const name = (p) => `  <li><button type="button" aria-controls="${p.id}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span><span ${es(p, "label")}>${esc(p.label)}</span><small ${es(p, "name")}>${esc(p.name)}</small></span></button></li>`;
+const name = (p) => `  <li><button type="button" aria-controls="${p.id}" data-status="${p.status}" style='${mark(p)}'><i class="d" aria-hidden="true"></i><span><span ${es(p, "label")}>${esc(p.label)}</span><small ${es(p, "name")}>${esc(p.name)}</small><span class="vh">, ${status(p)}</span></span></button></li>`;
 const me = `--own:${about.COLOUR};--d:${drawings.url("people").replace(/'/g, "%27")}`;
 const names = (projects) => ` <ul>
   <li><button type="button" aria-controls="about" style='${me}'><i class="d" aria-hidden="true"></i><span data-es="Sobre mí">About me</span></button></li>
  </ul>
+ <ul class="key" aria-label="What the ring of an icon means" data-es-label="Qué dice el borde de cada ícono">${Object.entries(STATUS).map(([k, [en, spanish]]) => `<li data-status="${k}"><i class="ring" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></li>`).join("")}</ul>
 ` + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
  <ul aria-labelledby="group-${g}">
 ${list.map(name).join("\n")}
@@ -94,7 +95,7 @@ const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${p.id}" target="_bl
 const door = (p, site) => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : '<span data-es="Abrir">Open'}`;
 
 function slide(p, site) {
-  return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
+  return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" data-status="${p.status}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
    <i class="d" aria-hidden="true"></i>
    <p class="label"><span ${es(p, "label")}>${esc(p.label)}</span> ${status(p)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
