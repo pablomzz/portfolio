@@ -54,7 +54,7 @@ async function look(address, commit, { config = siteJson(), minutes = 10, pause 
 const JOBS = ["build", "deploy", "live"];
 function issueJob() {
   const text = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "site.yml"), "utf8"), job = text.slice(text.indexOf("\n  intent-on-failure:"));
-  const when = /\n    if: (?:\$\{\{ )?(.*?)(?: \}\})?\n/.exec(job)[1], script = /script: \|\n([\s\S]*)/.exec(job)[1].replace(/^ {12}/gm, "");
+  const when = /\n {4}if: (?:\$\{\{ )?(.*?)(?: \}\})?\n/.exec(job)[1], script = /script: \|\n([\s\S]*)/.exec(job)[1].replace(/^ {12}/gm, "");
   const runs = (results, { stopped = false, ref = "refs/heads/main" } = {}) => {
     const needs = Object.fromEntries(JOBS.map((n, i) => [n, { result: results[i] }])), any = (x) => results.includes(x);
     return Boolean(new Function("needs", "github", "failure", "cancelled", "success", "always", "contains", `return ${when.replaceAll("needs.*.result", "Object.values(needs).map((n) => n.result)")}`)(needs, { ref }, () => any("failure") && !stopped, () => stopped, () => results.every((x) => x === "success"), () => true, (list, x) => list.includes(x)));
