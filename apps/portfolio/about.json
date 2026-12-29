@@ -38,7 +38,7 @@
    "es": "Cómo mido si la IA ayuda"
   },
   {
-   "id": "reinvention-kit",
+   "id": "ai-coach-kit",
    "en": "How I teach people to use AI",
    "es": "Cómo enseño a usar la IA"
   },
@@ -289,7 +289,7 @@
    "es": "Veinte herramientas miden a un equipo antes y después de la IA. Un resultado cuenta como mejora solo si dos pruebas estadísticas coinciden."
   },
   {
-   "id": "reinvention-kit",
+   "id": "ai-coach-kit",
    "en": "A learning programme of 36 weeks, one hour a week. Each skill ends with something that a person can show.",
    "es": "Un programa de 36 semanas, una hora por semana. Cada habilidad termina con algo que se puede mostrar."
   },
@@ -399,8 +399,8 @@
  },
  "data": [
   {
-   "en": "What you write in a project stays in your browser. In the Reinvention Kit, the Job Funnel and Coreuta, claude.ai can also save it in a private part of this page. That part is yours, and I cannot open it. It does not work for every account, so keep a copy of what matters.",
-   "es": "Lo que escribís en un proyecto queda en tu navegador. En el Reinvention Kit, el Job Funnel y Coreuta, claude.ai también puede guardarlo en una parte privada de esta página. Esa parte es tuya, y yo no la puedo abrir. No funciona con todas las cuentas, así que guardá una copia de lo que te importe."
+   "en": "What you write in a project stays in your browser. In the AI Coach Kit, the Job Funnel and Coreuta, claude.ai can also save it in a private part of this page. That part is yours, and I cannot open it. It does not work for every account, so keep a copy of what matters.",
+   "es": "Lo que escribís en un proyecto queda en tu navegador. En el AI Coach Kit, el Job Funnel y Coreuta, claude.ai también puede guardarlo en una parte privada de esta página. Esa parte es tuya, y yo no la puedo abrir. No funciona con todas las cuentas, así que guardá una copia de lo que te importe."
   },
   {
    "en": "A text or a CV goes to Claude only when you press a button that sends it. If you dictate an answer, claude.ai turns your voice into text. A song that you record for Coreuta never leaves your device. I add no trackers. The letters come from Google Fonts, and the tool that opens a PDF can come from cdnjs. claude.ai, which shows this page, has its own privacy policy.",

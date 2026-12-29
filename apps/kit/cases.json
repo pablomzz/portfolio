@@ -213,7 +213,7 @@
    "run": "(()=>{const was=S.main.data,files=[],save=atOnce('fileSave','dlGet',()=>({save:(o)=>files.push(o)}));day('2026-12-23');S.main.data=normMain({startPicked:true,startDate:\"2026-10-05\",tracks:{ai:{notes:{\"3\":\"Ana said \\\"go\\\"\\nthen left\"}}}});S.first90.data=normF90({start:\"2026-12-01\",done:{\"0-1\":true}});dbOff=true;const kind=offlineHTML().match(/data-file=\"(\\w+)\">Save a backup/)[1],said=save(kind);S.main.data=was;const b=JSON.parse(files[0].data),again=normMain(b.stores.main);return [said,files[0].filename,Object.keys(b.stores).sort(),again.tracks.ai.notes[\"3\"],again.startDate,normF90(b.stores.first90)]})()",
    "want": [
     "saved",
-    "reinvention-kit-backup-ai-2026-12-23.json",
+    "ai-coach-kit-backup-ai-2026-12-23.json",
     [
      "change",
      "coach",
@@ -583,7 +583,7 @@
   },
   {
    "name": "in Spanish the spoken name of a tick box and of a time button is whole, with no English half",
-   "file": "../languages/texts/reinvention-kit.es.json",
+   "file": "../languages/texts/ai-coach-kit.es.json",
    "order": [
     "\"Mark \\{t\\} done\": \"Marcar \\{t\\} como hecho\"",
     "\"Log \\{b\\} time\": \"Registrar tiempo de \\{b\\}\""
@@ -764,7 +764,7 @@
   },
   {
    "name": "each checkpoint has the same minutes in Spanish as in English",
-   "file": "../languages/texts/reinvention-kit.es.json",
+   "file": "../languages/texts/ai-coach-kit.es.json",
    "never": "\"Control 1, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 10 minutos: )|\"Control 2, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 7 minutos: )|\"Control 3, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 8 minutos: )|\"Control 4, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 22 minutos: [^\"]*Siguientes 3 minutos: [^\"]*Últimos 8 minutos: )|\"Control 5, 40 minutos\\. (?!Primeros 18 minutos: [^\"]*Siguientes 10 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 7 minutos: )|\"Control 6, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 8 minutos: )|\"Control 7, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 16 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 10 minutos: )|\"Control 8, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 6 minutos: [^\"]*Últimos 7 minutos: )|\"Control 9, 40 minutos\\. (?!Primeros 7 minutos: [^\"]*Siguientes 17 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 8 minutos: )",
    "source": "The minutes of each step in docs/project/checkpoint-minutes.md. Each row adds up to 40.",
    "from": "The two languages of a text change in two files.",

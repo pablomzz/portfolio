@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["ai-coach-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -459,10 +459,10 @@ const STORIES = [
     is(seen && none === 0 && /^[1-9]/.test(told) && !/Referral first/.test(before) && /Referral first/.test(after), { seen, box, none, told, before: before.slice(0, 80), after: after.slice(0, 80) });
     await context.close();
   }],
-  ["reinvention-kit", "a new person gets the two quick steps in both languages, and keeps them after a change of language", async (browser, origin, is) => {
-    const { context, page, errors } = await open(browser, origin, "projects/reinvention-kit/index.html"), steps = () => page.locator(".welcome .wl-steps > li:not(.done)").count();
+  ["ai-coach-kit", "a new person gets the two quick steps in both languages, and keeps them after a change of language", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-coach-kit/index.html"), steps = () => page.locator(".welcome .wl-steps > li:not(.done)").count();
     const en = await steps();
-    await page.goto(`${origin}/projects/reinvention-kit/es/index.html`);
+    await page.goto(`${origin}/projects/ai-coach-kit/es/index.html`);
     await page.waitForTimeout(500);
     const es = await steps();
     await page.evaluate(() => localStorage.clear());
@@ -472,8 +472,8 @@ const STORIES = [
     is(en === 2 && es === 2 && fresh === 2 && !errors.length, { en, es, fresh, errors });
     await context.close();
   }],
-  ["reinvention-kit", "a narrow menu keeps its names for a reader, and the settings can be read in the dark", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { colorScheme: "dark", reducedMotion: "reduce" });
+  ["ai-coach-kit", "a narrow menu keeps its names for a reader, and the settings can be read in the dark", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/ai-coach-kit/index.html", { colorScheme: "dark", reducedMotion: "reduce" });
     await page.click("#nav-col");
     await page.evaluate(AXE);
     const names = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["button-name", "aria-required-children"], resultTypes: ["violations"] })).violations.flatMap((v) => v.nodes.map((n) => n.target.join(" "))));
@@ -511,8 +511,8 @@ const STORIES = [
     is(note === "Call Ana" && !over && !errors.length, { note, over, errors });
     await context.close();
   }],
-  ["reinvention-kit", "a typed start date waits until the person leaves the box", async (browser, origin, is) => {
-    const { context, page, errors } = await open(browser, origin, "projects/reinvention-kit/index.html", { locale: "en-US" });
+  ["ai-coach-kit", "a typed start date waits until the person leaves the box", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-coach-kit/index.html", { locale: "en-US" });
     await page.evaluate(() => document.querySelector('[data-tab="path"]').click());
     const box = page.locator("#start-date"), was = await box.inputValue();
     await box.focus();
@@ -525,8 +525,8 @@ const STORIES = [
     is(same && (!kept || kept === was) && now === "2027-02-08" && !errors.length, { same, kept, was, now, errors });
     await context.close();
   }],
-  ["reinvention-kit", "a start date that a person types stays the one that they typed", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html", { locale: "en-US" });
+  ["ai-coach-kit", "a start date that a person types stays the one that they typed", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/ai-coach-kit/index.html", { locale: "en-US" });
     await page.evaluate(() => document.querySelector('[data-tab="first90"]').click());
     const box = page.locator("#f90-start");
     await box.focus();
@@ -716,9 +716,9 @@ const STORIES = [
     is(names.length > 3 && !names.some((n) => /\(\d+\)$/.test(n)), names.slice(0, 4));
     await context.close();
   }],
-  ["reinvention-kit", "the name of the kit never lies under its date", async (browser, origin, is) => {
-    const { context, page } = await open(browser, origin, "projects/reinvention-kit/index.html"), wrong = [];
-    for (const at of ["projects/reinvention-kit/index.html", "projects/reinvention-kit/es/index.html"]) {
+  ["ai-coach-kit", "the name of the kit never lies under its date", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/ai-coach-kit/index.html"), wrong = [];
+    for (const at of ["projects/ai-coach-kit/index.html", "projects/ai-coach-kit/es/index.html"]) {
       await page.goto(`${origin}/${at}`);
       for (let width = 320; width <= 1280; width += 40) {
         await page.setViewportSize({ width, height: 700 });

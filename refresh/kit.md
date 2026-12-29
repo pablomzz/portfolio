@@ -1,6 +1,6 @@
 # The kit refresh
 
-It keeps the Reinvention Kit's news, Library, example postings and event sources current. It writes to the database of the Live portfolio (slug `1f64b0a1-5412-42db-879a-6aacbc079cbb`), and never to its code. There each collection has `reinvention-kit-` in front of its name: `news` is `reinvention-kit-news`. The older address of the kit leads to the portfolio, and a run leaves its database alone.
+It keeps the AI Coach Kit's news, Library, example postings and event sources current. It writes to the database of the Live portfolio (slug `1f64b0a1-5412-42db-879a-6aacbc079cbb`), and never to its code. There each collection has `reinvention-kit-` in front of its name, the id that the kit had before: `news` is `reinvention-kit-news`. The older address of the kit leads to the portfolio, and a run leaves its database alone.
 
 | Collection | What a run may do | At most |
 |---|---|---|
@@ -40,4 +40,4 @@ It deletes nothing, and it does not touch `cohort` or `backlog`.
 - The kit is for a coach who works alone. It does not speak of offers, sponsors, pilot teams or a job search.
 - Every fact comes from the page that is linked. When the page shows no date, leave `date` out.
 
-- In Spanish, the same short sentences, with "vos". Words that the kit already uses in Spanish are in `apps/languages/texts/reinvention-kit.es.json`: use the same ones.
+- In Spanish, the same short sentences, with "vos". Words that the kit already uses in Spanish are in `apps/languages/texts/ai-coach-kit.es.json`: use the same ones.

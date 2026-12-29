@@ -180,7 +180,7 @@ Before, what a new builder session needed to know was spread across the README, 
 `CLAUDE.md` is reshaped in this round into the article's sections, with two of the repo's own:
 
 ```
-# Reinvention Kit: notes for Claude builder sessions
+# AI Coach Kit: notes for Claude builder sessions
 ## Commands
 ## Conventions
 ## Architecture

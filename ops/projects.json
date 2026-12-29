@@ -1,5 +1,5 @@
 {
- "reinvention-kit": {
+ "ai-coach-kit": {
   "risk": "critical", "why": "People keep months of progress in it, and a mistake can lose that.",
   "checks": ["node tools/cases.js apps/kit", "node tests/unit/data-check.js", "node tools/check-copy.js"],
   "browser": ["npm run test:kit", "npm test"],

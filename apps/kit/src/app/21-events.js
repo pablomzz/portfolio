@@ -48,7 +48,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   const inSet=!!b.closest("#set-pop");if(!inSet)setOpen(true);b.disabled=true;await fileSave(k);setStep=0;renderSettings();if(!inSet)b.disabled=false;const f=$('#set-pop [data-file="'+k+'"]');if(f)f.focus();});
 /* v136: copy a note about something wrong in this week (backlog idea 35) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-copy-week]");if(!b)return;const n=+b.dataset.copyWeek,w=weekOf(n)||{};
-  const s=$t("Reinvention Kit ")+KIT_LABEL+" · "+(PACK.journey||GOAL)+" · "+calWeekName(n)+": "+(w.t||"")+"\n"+$t("What is wrong or out of date: ");
+  const s=$t("AI Coach Kit ")+KIT_LABEL+" · "+(PACK.journey||GOAL)+" · "+calWeekName(n)+": "+(w.t||"")+"\n"+$t("What is wrong or out of date: ");
   copyFlash(b,s,$t("Copied. Add what is wrong and send it."));});
 /* v135: copy a ready-made Field message (backlog ideas 14 and 16) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-copy-msg]");if(!b)return;const m=COPY_MSGS.find(x=>x[0]===b.dataset.copyMsg);if(!m)return;const vt=b.dataset.v&&m[4]?m[4][b.dataset.v]:"";

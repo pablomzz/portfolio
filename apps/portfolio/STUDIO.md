@@ -46,7 +46,7 @@ Each slide of the front page is a place, as the home of the survival kit is: a s
 
 | Project | What it takes | What it keeps |
 |---|---|---|
-| Reinvention Kit | Sky and hills over each view, the serif title, one quiet sentence, a drawing for each plan, the pill of views, and round buttons | Its short lists, its white space and its few words: it is minimal on purpose |
+| AI Coach Kit | Sky and hills over each view, the serif title, one quiet sentence, a drawing for each plan, the pill of views, and round buttons | Its short lists, its white space and its few words: it is minimal on purpose |
 | Job Funnel | A first visit that opens like a place, the opening on each inner tool, one violet in place of gradients, serif names on the cards of the tools, and a drawing in each empty column | The dense cards of the board, because they are data |
 | Survival Kit | Only the text font for its sentences: it is the source. The emergency pill was made in its own style | All the rest |
 | Roleplay Academy | Sky and hills in the colour of the chosen game, a drawing for each game, the pill of views, cards, a table to play on, and a close after each level | Its title face, Pip, the five stones, and the parchment choices |

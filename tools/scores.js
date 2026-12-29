@@ -64,7 +64,7 @@ const PROJECT = {
     ["its own signals draft the next intent", () => false],
   ],
   design: [
-    ["the README lists its limits", (f, p) => /^## .*(not here|Limits|limits|Before|Whose|Sources|Other people|saves|differs|What must)/m.test(f.text(p.readme)) || p.id === "reinvention-kit" && f.has("REVIEW.md")],
+    ["the README lists its limits", (f, p) => /^## .*(not here|Limits|limits|Before|Whose|Sources|Other people|saves|differs|What must)/m.test(f.text(p.readme)) || p.id === "ai-coach-kit" && f.has("REVIEW.md")],
     ["what must always hold is written down, for a reader and for Claude", (f, p) => holds(f, p).length >= 3],
     ["a check guards each of those rules", (f, p) => holds(f, p).length > 0 && holds(f, p).every((l) => /`[^`]+`/.test(l.split("Check:")[1] || ""))],
   ],
@@ -74,12 +74,12 @@ const PROJECT = {
     ["that command runs on its own when the project changes", (f, p) => one(f) && /tools\/project\.js/.test(f.text(".github/workflows/ci.yml")) && !!f.json("ops/projects.json", {})[p.id]],
   ],
   test: [
-    ["a check reads the page", (f, p) => f.text("apps/check-pages.js").includes(`"${p.id}"`) || f.has(p.folder + "/check.js") || p.id === "reinvention-kit"],
+    ["a check reads the page", (f, p) => f.text("apps/check-pages.js").includes(`"${p.id}"`) || f.has(p.folder + "/check.js") || p.id === "ai-coach-kit"],
     ["a browser uses its main path", (f, p) => f.has(p.folder + "/smoke.js") || new RegExp(`frameOf\\(\\w+, "${p.id}"\\)|"${p.id}"\\)`).test(f.text("apps/portfolio/smoke.js"))],
     ["ten or more cases have an expected result, and they catch at least one in three planted mistakes", (f, p) => cases(f, p).length >= 10 && caught(f, p) >= 1 / 3],
   ],
   deploy: [
-    ["the live version is on record", (f, p) => f.has(p.folder + "/live.json") || p.id === "reinvention-kit"],
+    ["the live version is on record", (f, p) => f.has(p.folder + "/live.json") || p.id === "ai-coach-kit"],
     ["it has a risk level, and its steps ask for green checks before a publish", (f, p) => !!f.json("ops/projects.json", {})[p.id]?.risk && /release-ready\.js/.test(f.text(p.readme))],
     ["its content went live by itself at least once, inside limits that the owner approved", (f, p) => { const e = f.json("ops/projects.json", {})[p.id] || {}; return (e.refresh || []).length > 0 && e.refresh.every((r) => f.has(r)) && /^\d{6}$/.test(e.refreshSeen || ""); }],
   ],
