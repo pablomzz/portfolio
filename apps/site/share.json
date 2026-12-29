@@ -1,0 +1,15 @@
+{
+ "title": {
+  "en": "AI starts with a need",
+  "es": "La IA empieza por una necesidad"
+ },
+ "line": {
+  "en": "Projects to open and try, each one made for a need.",
+  "es": "Proyectos para abrir y probar, cada uno hecho para una necesidad."
+ },
+ "cards": [
+  "ai-coach-kit",
+  "noche-de-los-museos",
+  "survival-kit"
+ ]
+}

@@ -14,6 +14,8 @@ const languages = require("../languages/build.js");
 const { about } = require("../portfolio/about.js");
 const { storeOf } = require("../portfolio/saved.js");
 const TOOLS = require("../reviews/tools.json");
+const start = require("../portfolio/start.json");
+const share = require("./share.js");
 
 const reviews = path.join(__dirname, "..", "reviews");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -45,6 +47,12 @@ const ONLY = { "survival-kit": "stars" };
 // The pages of a project that have a box, besides its first one.
 const ALSO = { "augenloop-toolkit": /^tools\/(?!method\.)[\w-]+\.html$/ };
 
+// What the picture of a shared link was made from, beside what the first slide says.
+function shareIsNew() {
+  const file = path.join(__dirname, "share.json");
+  return fs.existsSync(file) && JSON.stringify(JSON.parse(fs.readFileSync(file, "utf8"))) === JSON.stringify(share.madeFrom());
+}
+
 function problems(config) {
   const { url, key } = config.reviews, list = portfolio.readList(), known = list.map((p) => p.id);
   return [
@@ -56,6 +64,7 @@ function problems(config) {
     ]),
     // A new project that could work here is not forgotten.
     ...list.filter((p) => !config.projects[p.id] && !["db", "sample", "user"].some((n) => p.needs?.[n])).map((p) => `${p.name} does not need claude.ai, so site.json can give it a place`),
+    ...(shareIsNew() ? [] : ["the picture of a shared link shows an older first slide; run node apps/site/share.js"]),
     ...(Boolean(url) === Boolean(key) ? [] : ["reviews needs both a url and a key, or none"]),
     ...(!url || /^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(url) ? [] : ["reviews.url is not the address of a Supabase project"]),
     ...(!key || /^sb_publishable_[\w-]+$/.test(key) ? [] : ["reviews.key is not a publishable key. A secret key never goes in a page or in this repository"]),
@@ -135,7 +144,7 @@ function addDoors(dest, config) {
 }
 // pictures/ holds another picture for the shared link of a project: Tanteo's has no dates.
 const ownPicture = (id, lang) => fs.existsSync(path.join(__dirname, "pictures", `${id}.${lang}.jpg`));
-const front = (lang, config) => ({ name: `${about.name}: ${lang === "es" ? about.label.es.toLowerCase().replace("ia", "IA") : about.label.en}`, line: about.line[lang], picture: { url: `${config.address}share.${lang}.jpg`, wide: 1200, high: 627, alt: lang === "es" ? "Proyectos chicos, hechos con Claude" : "Small projects, built with Claude" } });
+const front = (lang, config) => ({ name: `${about.name}: ${lang === "es" ? about.label.es.toLowerCase().replace("ia", "IA") : about.label.en}`, line: about.line[lang], picture: { url: `${config.address}share.${lang}.jpg`, wide: 1200, high: 627, alt: `${start.title[lang]}. ${about.name}` } });
 
 function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8")) } = {}) {
   const bad = problems(config);
