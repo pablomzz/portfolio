@@ -637,6 +637,42 @@ const STORIES = [
     is(kept === "stays" && size > 300, { told, kept, size });
     await context.close();
   }],
+  ["augenloop-toolkit", "on a phone the names of the five stages can be read, and the storyboard stays inside the screen", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390]) for (const lang of ["", "es/"]) {
+      const { context, page, errors } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/kata-copilot.html`, { viewport: { width, height: 780 } });
+      const names = await page.$$eval(".stages a", (all) => all.map((a) => { const r = document.createRange(); r.selectNodeContents(a); const t = r.getBoundingClientRect(), b = a.getBoundingClientRect(); return { size: parseFloat(getComputedStyle(a).fontSize), height: b.height, inside: t.width > 0 && t.left >= b.left - 0.5 && t.right <= b.right + 0.5 && b.left >= 0 && b.right <= innerWidth }; }));
+      await page.click("#loadSample");
+      const sure = page.locator(".ask-main");
+      if (await sure.count()) await sure.click();
+      await page.click('[data-tab="board"]');
+      const cut = await page.$$eval("#board .card, #board .ob *, #board p", (all) => all.filter((e) => e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.outerHTML.slice(0, 90)));
+      if (names.length !== 5 || names.some((n) => n.size < 12 || n.height < 44 || !n.inside) || cut.length || errors.length) bad.push({ width, lang, names, cut: cut.slice(0, 3), errors });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
+  ["augenloop-toolkit", "no word breaks inside a table of the budget case", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390, 1440]) for (const lang of ["", "es/"]) {
+      const { context, page } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/budget-case.html`, { viewport: { width, height: 900 } });
+      const seen = await page.evaluate(() => {
+        const cells = [...document.querySelectorAll(".slide td, .slide th")].filter((e) => e.checkVisibility()), broken = [];
+        for (const cell of cells) {
+          const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) for (const m of node.data.matchAll(/[\p{L}\p{N}$%.,]+/gu)) {
+            const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) broken.push(m[0]);
+          }
+        }
+        return { cells: cells.length, broken };
+      });
+      const wide = await page.evaluate(sideways);
+      if (seen.cells < 20 || seen.broken.length || wide) bad.push({ width, lang, ...seen, wide });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
   ["portfolio", "a phone loads the three pictures of its first slide and the one of the next slide, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });

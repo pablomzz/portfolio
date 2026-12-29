@@ -24,5 +24,12 @@ check("a translation keeps its value", words.fits("Hello ${0}, welcome", "Hola $
 check("a translation cannot add a value", words.fits("Hello there", "Hola ${0}"), false);
 check("a translation cannot lose a tag", words.fits("Open <1>your list</1> now", "Abrí tu lista ahora"), false);
 
+// A word in small letters beside other words is read by a person. In a class, a key or alone, it is a name in code.
+const found = (code, small = true) => { const all = []; words.inScript(code, (t) => { all.push(t); return t; }, () => {}, [], [], small); return all.join("|"); };
+check("a small word that is a value in a sentence is a text", found('p.innerHTML="<p>"+`Próxima salida: ${d===day?"hoy":long(d)}`+"</p>";'), "Próxima salida: ${0}|hoy");
+check("a small word beside words of the same string of HTML is a text", found('p.innerHTML=`<p class="x">Sale <b>${d?"hoy":"mañana"}</b> a las ${h}</p>`;'), "Sale <b>${0}</b> a las ${1}|hoy|mañana");
+check("a small word in a class, in an address or alone is a name", found('p.innerHTML=`<p class="${a?"hoy":"otro"}">Sale a las ${h}</p>`;q.className="stage"+(b?" vuelve":"");go(c?"hoy":"nunca");'), "Sale a las ${0}");
+check("a project in English does not ask for them", found('p.textContent=`Next outing: ${d===day?"today":long(d)}`;', false), "Next outing: ${0}");
+
 console.log(bad ? `languages self-test: ${bad} failed` : "languages self-test: ok");
 process.exitCode = bad ? 1 : 0;
