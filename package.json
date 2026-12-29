@@ -76,6 +76,7 @@
     "test:kit": "node apps/kit/smoke.js",
     "test:crowd": "node apps/one-page/crowd.js",
     "check:reviews": "node apps/reviews/test.js",
+    "check:live": "node apps/site/live.js --self-test",
     "test:site": "node apps/site/smoke.js",
     "check:push": "node tools/check-push.js --self-test && node tools/check-push.js",
     "test:quality": "node apps/quality-smoke.js",

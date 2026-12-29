@@ -25,6 +25,8 @@ The guide on claude.ai has none of this.
 
 The workflow `site.yml` publishes it after each merge to main. The key in `site.json` is the publishable one, and it is public on purpose. The build refuses any other kind.
 
+After each publish, `live.js` opens the public address and says if it is the site of that commit. It finds the commit in `<meta name="site-commit">` of the front page, which only a build in GitHub Actions has. `ops/runbooks.md` says how to put the last good site back, and how to turn the ratings off.
+
 ## Visits
 
 `visits.js` counts a visit to the site and to each project. A project that opens on claude.ai counts when a person presses its button. There is no cookie, and an automated browser does not count.

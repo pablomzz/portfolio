@@ -179,7 +179,7 @@ function addDoors(dest, config) {
 const ownPicture = (id, lang) => fs.existsSync(path.join(__dirname, "pictures", `${id}.${lang}.jpg`));
 const front = (lang, config) => ({ name: `${about.name}: ${lang === "es" ? about.label.es.toLowerCase().replace("ia", "IA") : about.label.en}`, line: about.line[lang], picture: { url: `${config.address}share.${lang}.jpg`, wide: 1200, high: 627, alt: `${start.title[lang]}. ${about.name}` } });
 
-function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8")) } = {}) {
+function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8")), commit = process.env.GITHUB_SHA } = {}) {
   const bad = problems(config);
   if (bad.length) throw new Error(bad.join("; "));
   if (standIn) config.reviews = { url: "", key: "" };   // a preview never talks to the real database
@@ -196,10 +196,11 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
   const wrong = TOO_MUCH.exec(fs.readFileSync(path.join(dest, "index.html"), "utf8"));
   if (wrong) throw new Error(`the front page still says that nothing leaves the browser, and a review does: ${wrong[0]}`);
   const page = path.join(dest, "index.html"), { name, line, picture } = front("en", config), { url, key } = config.reviews;
+  const made = /^[0-9a-f]{40}$/.test(commit || "") ? `\n<meta name="site-commit" content="${commit}">` : "";   // live.js reads it in the published page
   if (url) fs.copyFileSync(path.join(__dirname, "visits.js"), path.join(dest, "visits.js"));
   fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/<meta name="claude:search"[^>]*>\n/, "").replace('<meta charset="utf-8">', (first) => `${first}
 ${policy(url)}
-<link rel="canonical" href="${config.address}">${url ? `\n<script defer src="visits.js" data-url="${esc(url)}" data-key="${esc(key)}" data-here="${here.join(" ")}"></script>` : ""}
+<link rel="canonical" href="${config.address}">${made}${url ? `\n<script defer src="visits.js" data-url="${esc(url)}" data-key="${esc(key)}" data-here="${here.join(" ")}"></script>` : ""}
 <link rel="alternate" hreflang="es" href="${config.address}es/"><link rel="alternate" hreflang="en" href="${config.address}en/">
 ${shared({ title: name, line, here: config.address, picture, lang: "en" })}`));
   if (here.includes(GUIDE)) offline(dest, config.projects[GUIDE]);
