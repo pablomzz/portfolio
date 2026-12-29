@@ -344,14 +344,17 @@ async function without(browser, origin, root, net) {
   await second.page.close();
   net.down = false;
   // A correction: it shows at the next visit, and then without a connection too.
-  const file = path.join(root, "projects", "survival-kit", "index.html"); fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<p id="corrected">x</p></body>')); offline(root);
+  // The mark of the correction is the last thing in a large page, so the check waits for the browser to read that far.
+  const corrected = (v) => v.frame.waitForSelector("#corrected", { state: "attached", timeout: 10000 }).then(() => true, () => false);
+    const file = path.join(root, "projects", "survival-kit", "index.html"); fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<p id="corrected">x</p></body>')); offline(root);
   const version = /"version": "(\w+)"/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"))[1], third = await visitGuide("#survival-kit");
-  ok("a corrected guide shows at the next visit", await third.frame.locator("#corrected").count() === 1);
+  ok("a corrected guide shows at the next visit", await corrected(third));
   await third.page.waitForFunction((v) => caches.keys().then((all) => all.some((k) => k.includes(v)) && all.every((k) => !k.startsWith("portfolio-guide ") || k.includes(v))), version);
   await third.page.close();
   net.down = true;
   const last = await visitGuide("#survival-kit");
-  ok("a corrected guide shows without a connection too", await last.frame.locator("#corrected").count() === 1 && !errors.length, errors);
+  const kept = await corrected(last);
+  ok("a corrected guide shows without a connection too", kept && !errors.length, { errors, url: last.frame.url(), boxes: await last.page.evaluate(() => caches.keys()), copy: await last.frame.locator(".copied").allTextContents() });
   net.down = false; await context.close();
 }
 
