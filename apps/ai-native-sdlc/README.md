@@ -7,7 +7,7 @@ A game that warms up a meeting, and the short story of how it was built with AI 
 | Path | What it holds |
 |---|---|
 | `source/game.html` | The live page of the game, without the lines that claude.ai puts around a page. |
-| `source/story.html` | How it was built, in six stages. The game puts them on its first screen, between the title and the names. The facts come from the project's own plan, design, review and version files. |
+| `source/story.html` | How it was built, in six stages. The game puts them on its first screen, between the title and the names. The facts come from the project's own plan, design, review and version files. Each stage has a drawing of what its words say. |
 | `build.js` | `node apps/ai-native-sdlc/build.js <new folder>` joins both, and keeps the round of a game when the page starts again. |
 | `live.json` | The version and the hash of the live page when it was last read. |
 
