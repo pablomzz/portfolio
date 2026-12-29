@@ -11,7 +11,7 @@ setTopH();window.addEventListener("resize",setTopH);
 if(window.ResizeObserver){const ro=new ResizeObserver(setTopH);ro.observe($("#top"));ro.observe($(".top"));}
 wide.addEventListener("change",()=>{if(wide.matches&&tab==="guide")setTab("today");applyPanel();});
 renderNav();renderTop();applyPanel();
-{const kf=$("#kit-foot");if(kf)kf.innerHTML=$t("<span>Reinvention Kit · Version ")+KIT_LABEL+"</span><span class=\"kit-quote\">\u201C"+esc(motivationOfToday())+"\u201D</span>"+$t("<span>Created by ")+esc(KIT_AUTHOR)+"</span>";}
+{const kf=$("#kit-foot");if(kf)kf.innerHTML=$t("<span>AI Coach Kit · Version ")+KIT_LABEL+"</span><span class=\"kit-quote\">\u201C"+esc(motivationOfToday())+"\u201D</span>"+$t("<span>Created by ")+esc(KIT_AUTHOR)+"</span>";}
 applyTheme();if(darkMQ.addEventListener)darkMQ.addEventListener("change",applyTheme);if(window.MutationObserver)new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 {const tb=$(".tabbar .tabs");if(tb){const f=()=>tb.classList.toggle("at-end",tb.scrollLeft+tb.clientWidth>=tb.scrollWidth-4);tb.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);f();}}
 const savedTab=LS.get("rs2.tab");setTab(RENDER[savedTab]?savedTab:"today",true);

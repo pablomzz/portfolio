@@ -1,4 +1,4 @@
-# Reinvention Kit, its own page
+# AI Coach Kit, its own page
 
 This folder builds the public page of the kit from `apps/kit/src/`, with a shorter menu and the first 90 days. People keep months of progress in it, and a mistake can lose that.
 
@@ -18,7 +18,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`
 
 ## Commands
-- `node tools/project.js reinvention-kit`: the checks of this project, in seconds.
+- `node tools/project.js ai-coach-kit`: the checks of this project, in seconds.
 - `node tools/cases.js apps/kit "<part of a name>"`: one case.
 - `node apps/kit/build.js <new folder>`: the public page. Then open its `index.html`.
 - `npm run test:kit`: this page in a browser. `npm test` uses the page of the root `build.js`, not this one.

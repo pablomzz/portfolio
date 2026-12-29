@@ -130,14 +130,14 @@ function page(projects, site) {
   return fs.readFileSync(path.join(__dirname, "page.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, name) => parts[name]);
 }
 
-// What the whole page needs: every part that one project needs. A rule for a shared collection gets the project's id, as inside.js does.
+// What the whole page needs: every part that one project needs. A rule for a shared collection gets the project's place, as inside.js does.
 function needs(projects) {
   const all = {};
   for (const p of projects) {
     for (const [name, asks] of Object.entries(p.needs || {})) {
       const { rules = [], ...rest } = asks;
       all[name] = { ...all[name], ...rest };
-      if (rules.length) all[name].rules = [...(all[name].rules || []), ...rules.map((r) => ({ ...r, path: `${p.id}-${r.path}` }))];
+      if (rules.length) all[name].rules = [...(all[name].rules || []), ...rules.map((r) => ({ ...r, path: `${SAVED.storeOf(p.id)}-${r.path}` }))];
     }
   }
   return all;
@@ -177,7 +177,7 @@ function addInside(p, dest) {
     const text = fs.readFileSync(f, "utf8");
     if (!/<head>/i.test(text)) throw new Error(`${f} has no <head>`);
     const up = "../".repeat(path.relative(dest, f).split(path.sep).length + 1);
-    fs.writeFileSync(f, text.replace(/<head>/i, (head) => `${head}<script src="${up}inside.js" data-project="${p.id}"${other && path.relative(dest, f).startsWith(other + path.sep) ? ` data-other="${other}"` : ""}></script>`).replace(/<\/head>/i, (end) => look + end));
+    fs.writeFileSync(f, text.replace(/<head>/i, (head) => `${head}<script src="${up}inside.js" data-project="${p.id}"${SAVED.storeOf(p.id) === p.id ? "" : ` data-store="${SAVED.storeOf(p.id)}"`}${other && path.relative(dest, f).startsWith(other + path.sep) ? ` data-other="${other}"` : ""}></script>`).replace(/<\/head>/i, (end) => look + end));
   }
 }
 

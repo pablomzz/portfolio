@@ -37,7 +37,7 @@ function evidencePack(){
   if(WO.length){o.push("",$t("## What others did without you (")+WO.length+")","");WO_KINDS.forEach(k=>{const c=woOf(k).length;if(c)o.push("- "+k.toLowerCase()+": "+c);});o.push($t("- the details stay private; the signed-off ones are logged as artifacts"));}
   o.push("",$t("## What is still missing"),"");
   if(fl.length)fl.forEach(f=>o.push("- "+anonTeams(f[0])));else o.push($t("- no notes from the log"));
-  o.push("",$t("_Generated from Reinvention Kit, version ")+KIT_LABEL+" (build "+KIT_PRINT.slice(0,12)+$t("). Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing._"));
+  o.push("",$t("_Generated from AI Coach Kit, version ")+KIT_LABEL+" (build "+KIT_PRINT.slice(0,12)+$t("). Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing._"));
   {const cp=certsPassed();if(cp.length){o.push("",$t("## Certifications (support, not proof)"),"");cp.forEach(c=>o.push("- "+c.name+(c.passed?" ("+c.passed+")":"")+((c.link||"").trim()?" — "+c.link.trim():"")));}}
   return o.join("\n");
 }

@@ -527,7 +527,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="gridbg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#board">Skip to job board</a>
-<nav class="projects" aria-label="Projects"><a href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto" target="_blank" rel="noopener noreferrer">Reinvention Kit<span class="vh"> (opens in a new tab)</span></a><b aria-current="page">Job Funnel</b></nav>
+<nav class="projects" aria-label="Projects"><a href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto" target="_blank" rel="noopener noreferrer">AI Coach Kit<span class="vh"> (opens in a new tab)</span></a><b aria-current="page">Job Funnel</b></nav>
 <header>
 <div class="ht"><h1 id="ttl">Your job funnel</h1><div class="vsw" role="group" aria-label="View"><button type="button" data-v="compass" aria-pressed="false" title="Your ikigai: the roles worth your energy, and the next step toward them (P)">Compass</button><button type="button" data-v="cv" aria-pressed="false" title="Edit, tailor and check your CV (C)">CV</button><button type="button" data-v="board" aria-pressed="true">Board</button><button type="button" data-v="coach" aria-pressed="false" title="Practise interviews and build your story bank (I)">Coach</button><button type="button" data-v="grow" aria-pressed="false" title="Roles you could grow into, the gaps in the way and a plan to close them (G)">Grow</button></div><button type="button" class="chip" id="profB">Profile</button><span class="live" id="liveTag">Live board</span></div>
 <p class="health" id="health" aria-label="Funnel health"></p>
@@ -577,7 +577,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <div class="pfw">
 <h2 id="pfh" tabindex="-1">Set up your search</h2>
 <div id="pfinfo" hidden><p>You are on the board's original setup: your scores, suggestions and stages.</p><p>To invite someone, use Share. They get the same job pool with their own city, ranking, CV and board.</p></div>
-<div id="pfown" hidden><p id="mvD">Do you have a board on another page, such as the Reinvention Kit? <button type="button" class="chip" data-mv="pick">Load my data file</button></p><p style="margin-top:0">This board collects open roles, ranks them against your CV and tracks each application. Four questions set it up for you.</p>
+<div id="pfown" hidden><p id="mvD">Do you have a board on another page, such as the AI Coach Kit? <button type="button" class="chip" data-mv="pick">Load my data file</button></p><p style="margin-top:0">This board collects open roles, ranks them against your CV and tracks each application. Four questions set it up for you.</p>
 <p class="pfhint">The roles are in AI, agile delivery, process, product and technology. They are checked for people who can work from Argentina. If you live elsewhere, check where each role hires first.</p>
 <p class="pfhint">Your answers, CV and board are saved in this browser and, when you are signed in to Claude, in your own account. Other visitors cannot see them.</p>
 <p><label for="pfname">Your name <span style="color:var(--mute)">(optional)</span></label><br><input id="pfname" type="text" maxlength="30" autocomplete="given-name"></p>
@@ -1449,7 +1449,7 @@ state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load(
 try{const f=JSON.parse(localStorage.getItem('jf-filt')||'null');if(f&&typeof f==='object'){Object.assign(filt,{elig:f.elig!==false,src:typeof f.src==='string'?f.src:'',where:['Córdoba','Argentina','LATAM','sure'].includes(f.where)?f.where:'',min:[50,60,70].includes(f.min)?f.min:0,age:[7,30].includes(f.age)?f.age:0,paid:f.paid===true,coT:typeof f.coT==='string'&&/^[A-Z]$/.test(f.coT)?f.coT:'',noLay:f.noLay===true,star:f.star===true,sort:SORTS[f.sort]?f.sort:'s',q:'',cats:new Set((Array.isArray(f.cats)?f.cats:[]).filter(c=>CATS.some(x=>x[0]===c)))});$('#sort').value=filt.sort}
   /* a board with no filter saved since the focus came starts with it */
   if(inKit&&(!f||f.v!==2&&!filt.cats.size))filt.cats=new Set(FOCUS);syncFilters()}catch(e){}
-/* a link that ends in a card of the Reinvention Kit, such as #team-champion, shows the role families that card prepares
+/* a link that ends in a card of the AI Coach Kit, such as #team-champion, shows the role families that card prepares
    for. The kit uses the same addresses for its plans; tools/check-projects.js compares them. The saved filter stays as it was. */
 const KIT_ROUTES={'engineering-enabler':['Eng Enablement','Dev Productivity','AI Enablement'],'atlassian-specialist':['Atlassian / Jira'],'field-consultant':['FD Engineer','AI Product & Solutions'],'safety-assessor':['AI Governance'],'team-champion':['AI Adoption','AI Enablement','AI Training & Eval']};
 {const r=location.hash.slice(1);if(Object.hasOwn(KIT_ROUTES,r)){filt.cats=new Set(KIT_ROUTES[r]);filt.star=false;filt.rec=false;syncFilters()}}

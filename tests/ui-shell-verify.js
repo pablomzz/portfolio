@@ -34,7 +34,7 @@ const NOW = D(2026, 9, 23);
       prog: w && w.querySelector(".wl-prog").textContent, lead: t.querySelector(".eyebrow").textContent, h2: t.querySelector("h2").textContent, eyebrowInCard: w ? w.querySelectorAll(".eyebrow,h2").length : -1,
       howLine: /New to this page\?/.test(t.innerText), btnInHeader: !!t.querySelector(".today-h [data-ask-week]"), askWeek: t.querySelectorAll("[data-ask-week]").length }; });
   check("the setup card is the first thing on Today", a1.w && a1.first === "welcome", a1);
-  check("it is titled 'Welcome to the Reinvention Kit' with two steps and 0 of 2 done (no time step: the loop is fixed at one hour)", a1.h3 === "Welcome to the Reinvention Kit" && a1.steps === 2 && /0 of 2 done/.test(a1.prog), a1);
+  check("it is titled 'Welcome to the AI Coach Kit' with two steps and 0 of 2 done (no time step: the loop is fixed at one hour)", a1.h3 === "Welcome to the AI Coach Kit" && a1.steps === 2 && /0 of 2 done/.test(a1.prog), a1);
   check("the week header is still the first eyebrow and first h2 on Today", /^Part 1 of 3 · this week · Sep 21/.test(a1.lead) && a1.h2 === "Week 1: Baseline and asks" && a1.eyebrowInCard === 0, a1);
   check("the card replaces the 'New to this page?' line, and the plan button sits in the header only", !a1.howLine && a1.btnInHeader && a1.askWeek === 1, a1);
 

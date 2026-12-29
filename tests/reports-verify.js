@@ -131,7 +131,7 @@ const SEED = () => {
   check("week by week lists weeks 1 to 7 and nothing after", /\| 1 \| Aug 10 – 14 \| done \| .* \| 5\.5 h \(1 h\) \|/.test(txt) && /\| 5 \| .* \| [\d.]+ h \([\d.]+ (h|min), minimum week\) \|/.test(txt) && /\| 7 \|/.test(txt) && !/\| 8 \|/.test(txt), txt.split("## Week by week")[1].slice(0, 700));
   check("skills and the shipped list are there, with links and who used what", /## Skills since the baseline \(2026-08-09\)/.test(txt) && txt.indexOf("- C1 ") >= 0 && txt.indexOf("Gate audit — https://example.org/audit — used by Marina") >= 0, txt.split("## Skills")[1].slice(0, 500));
   check("an unsigned team item is held back: no title, no team name, only the count", txt.indexOf("Secret team thing") < 0 && txt.indexOf("Data team") < 0 && /held back: 1 item from a team's work with no written sign-off yet/.test(txt));
-  check("it ends with the sign-off rule", /_Generated from Reinvention Kit, version [\d.]+ \(build [0-9a-f]{12}\)\. Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing\._$/.test(txt));
+  check("it ends with the sign-off rule", /_Generated from AI Coach Kit, version [\d.]+ \(build [0-9a-f]{12}\)\. Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing\._$/.test(txt));
 
   // ---------------- G ----------------
   /* v216: removed: the kit is solo only, and this part tested the cohort. */

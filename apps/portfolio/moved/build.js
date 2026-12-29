@@ -5,14 +5,14 @@
 // node apps/portfolio/moved/build.js --self-test
 const fs = require("fs");
 const path = require("path");
-const { HUB, readList, script } = require("../build.js");
+const { HUB, needs, readList, script } = require("../build.js");
 const { PROJECTS } = require("../../languages/build.js");
 const { both, plain } = require("../about.js");
 const studio = require("../studio/build.js");
 const SAVED = require("../saved.js");
 
 // The name on the old page, where it was another one. Without it, a person may think that they are in the wrong place.
-const WAS = { "survival-kit": "Guía Comunitaria de Preparación", "ai-native-sdlc": "Masomenos", "mas-cerca": "Más cerca: 36 preguntas", "lo-justo": "Lo Justo" };
+const WAS = { "ai-coach-kit": "Reinvention Kit", "survival-kit": "Guía Comunitaria de Preparación", "ai-native-sdlc": "Masomenos", "mas-cerca": "Más cerca: 36 preguntas", "lo-justo": "Lo Justo" };
 // The page of the guide is what somebody may open in an emergency. The numbers stay at the top, in the order of the guide.
 const HELP = [["911", "Police", "Policía"], ["107", "Medical emergency", "Emergencia médica"], ["100", "Fire brigade", "Bomberos"], ["103", "Civil defence", "Defensa Civil"]];
 
@@ -61,7 +61,7 @@ function build(dest) {
 
 function selfTest() {
   const list = older(readList()), kit = { "rs2.main": '{"goal":"aen"}', "rs2.main.dirty": "1", "rs2.demo": "1", "jf-star": '{"a":{}}', "jf-offer": "no", "someone-else": "x" };
-  const both = SAVED.collect("reinvention-kit", kit), back = SAVED.unpack(SAVED.pack(both, "2026-12-26")), text = (saved, more) => JSON.stringify({ app: "portfolio-progress", v: 1, day: "", saved, ...more });
+  const both = SAVED.collect("ai-coach-kit", kit), back = SAVED.unpack(SAVED.pack(both, "2026-12-26")), text = (saved, more) => JSON.stringify({ app: "portfolio-progress", v: 1, day: "", saved, ...more });
   const good = page(list[0]), refused = (t) => SAVED.unpack(t) === null;
   const tests = [
     ["every project has a page with no problem", list.every((p) => problems(page(p)).length === 0)],
@@ -71,9 +71,11 @@ function selfTest() {
     ["the guide has the four numbers, and no other page has them", list.every((p) => (page(p).match(/href="tel:/g) || []).length === (p.id === "survival-kit" ? 4 : 0))],
     ["a page that jumps, or that deletes, is a problem", problems(good.replace("part();", "location.replace(HUB);")).length === 1 && problems(good.replace("part();", "localStorage.clear();")).length === 1],
     ["an empty text is a problem", problems(good.replace(/data-es="Copialo\."/, 'data-es=""')).length === 1],
-    ["only the names of the project go along, without what belongs to one visit", Object.keys(both["reinvention-kit"]).join() === "rs2.main" && Object.keys(both["job-funnel"]).join() === "jf-star"],
-    ["what goes along comes back the same", back["reinvention-kit"].store["rs2.main"] === kit["rs2.main"] && JSON.parse(back["job-funnel"].file).store["jf-star"] === kit["jf-star"]],
-    ["a part that a person brings wins over an older copy in the account", SAVED.fresh("reinvention-kit", back["reinvention-kit"].store)["rs2.main.dirty"] === "1" && JSON.parse(SAVED.fresh("coreuta", { "coreuta.state": '{"at":5}' })["coreuta.state"]).at > 5],
+    ["only the names of the project go along, without what belongs to one visit", Object.keys(both["ai-coach-kit"]).join() === "rs2.main" && Object.keys(both["job-funnel"]).join() === "jf-star"],
+    ["what goes along comes back the same", back["ai-coach-kit"].store["rs2.main"] === kit["rs2.main"] && JSON.parse(back["job-funnel"].file).store["jf-star"] === kit["jf-star"]],
+    ["a part that a person brings wins over an older copy in the account", SAVED.fresh("ai-coach-kit", back["ai-coach-kit"].store)["rs2.main.dirty"] === "1" && JSON.parse(SAVED.fresh("coreuta", { "coreuta.state": '{"at":5}' })["coreuta.state"]).at > 5],
+    ["a copy that an old page made under the old id of the kit is read, and its data keeps its place", SAVED.unpack(text({ "reinvention-kit": { "rs2.main": "{}" } }))["ai-coach-kit"].store["rs2.main"] === "{}" && SAVED.storeOf("ai-coach-kit") === "reinvention-kit" && SAVED.storeOf("coreuta") === "coreuta"],
+    ["the database rules of the kit name the collections that hold its data", needs(readList()).db.rules.filter((r) => /^reinvention-kit-(checks|sources|backlog)$/.test(r.path)).length === 3 && !needs(readList()).db.rules.some((r) => r.path.startsWith("ai-coach-kit-"))],
     ["settings alone, or the example, are no work", !Object.keys(SAVED.collect("noche-de-los-museos", { "ndlm2026-intro": "false" })).length && !Object.keys(SAVED.collect("lo-justo", { "lojusto.v1": '{"sample":true}' })).length && !Object.keys(SAVED.collect("ai-native-sdlc", { x: "1" })).length],
     ["the Job Funnel's own file counts too", Boolean(SAVED.unpack('{"app":"job-funnel","v":1,"store":{},"docs":{}}')["job-funnel"].file)],
     ["any other text is refused whole", ["", "hello", "null", "[]", "{}", text({}), text({ nobody: { a: "1" } }), text({ constructor: { a: "1" } }), text({ "ai-native-sdlc": { a: "1" } }), text({ coreuta: { other: "1" } }), text({ coreuta: { "coreuta.state": 5 } }), text({ coreuta: {} }), text({ coreuta: { "coreuta.state": "{}" } }, { v: 2 }), text({ "augenloop-toolkit": { "jf-star": "1" } })].every(refused)],
