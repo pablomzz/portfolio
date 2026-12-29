@@ -683,5 +683,5 @@ What to do differently:
 - Learned: every case held, and a reader with a fresh context still found 14 problems. A case read the key "sausage" as cooked meat, and the word on the page can mean raw meat. For a page that tells people what to do, a reader takes each step as a person would.
 - Learned: a rule about the time of day has two sides. The case asked which night it is at 3:59 and at 4:00, and nobody asked what happens to a person who is cooking then.
 - Learned: a name in one more project no longer fitted in the bar of the portfolio. The test of the bar found it.
-- **Rule or check changed:** `apps/cena-resuelta/cases.json` has nine more cases, one for each kind of finding. The bar shows the names from 1640 pixels. The plan is `docs/plan/261228-cena-resuelta.md`.
+- **Rule or check changed:** `apps/cena-resuelta/cases.json` has nine more cases, one for each kind of finding. The bar shows the names only on a screen where they all fit. The plan is `docs/plan/261228-cena-resuelta.md`.
 - Open: three real nights in a kitchen.

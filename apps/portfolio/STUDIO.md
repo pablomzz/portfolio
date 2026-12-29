@@ -57,6 +57,7 @@ Each slide of the front page is a place, as the home of the survival kit is: a s
 | AI-Native SDLC | The opening on every screen, a drawing for each of the six stages and a line that joins them, numbered rounds, and a close | The bold scenarios, which people read aloud, and the scale |
 | AugenLoop Toolkit | One opening for the menu and the 20 tools, a pill with a drawing for each stage, cards, and a close | Its titles in two colours, and its own dark theme |
 | Coreuta | The text font, plain cards, one quiet sentence and one gold drawing on the inner views, and a close | The theatre with its curtain |
+| Movie picks | The opening with its hills, the serif title, one pill of views, round buttons and plain cards | The coloured cards of the films |
 | Clarita la Cuenta | The opening with a drawing, a label and a drawing for each step, cards, round buttons, and a pill that keeps the result in view | The numbers of the bill |
 
 ## How it works

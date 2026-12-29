@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -350,6 +350,36 @@ const STORIES = [
     await page.click("#tab-mio");
     const mine = await page.locator("#view").innerText(), saved = await page.evaluate(() => localStorage.getItem(Object.keys(localStorage).find((k) => k.endsWith("cordoba-cultural.plan"))));
     is(said.includes(title) && JSON.parse(saved).join() === stops.join() && mine.includes("Vaciar") && !errors.length, { said: said.slice(0, 200), saved, mine: mine.slice(0, 200), errors });
+    await context.close();
+  }],
+  ["movie-picks", "a pick is posted, marked, deleted and brought back, and a second tab keeps it", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/movie-picks/index.html", PHONE);
+    const two = await context.newPage();
+    await two.goto(`${origin}/projects/movie-picks/index.html`);
+    await page.click("#add");
+    await page.fill("#f-title", "<b>Metropolis</b>");
+    await page.fill("#f-year", "27");
+    await page.click("#save");
+    const refused = await page.locator("#formWarn").isVisible();
+    await page.fill("#f-year", "1927");
+    await page.locator("#rate input").nth(3).click();
+    await page.click("#save");
+    const mine = page.locator("#grid .card").filter({ hasText: "<b>Metropolis</b>" });
+    await mine.locator('[data-mark="want"]').click();
+    const focus = await page.evaluate(() => document.activeElement.dataset.mark);
+    await two.locator('#grid [data-mark="seen"]').last().click();   // the second tab saves its own change on top
+    await page.reload();
+    const after = { cards: await page.locator("#grid .card").count(), stars: await mine.locator(".stars").getAttribute("aria-label"), marked: await page.locator('#grid [aria-pressed="true"]').count() };
+    await mine.locator("[data-open]").click();
+    await page.click("[data-del]");
+    const gone = await mine.count();
+    await page.click("#toastUndo");
+    const back = await mine.locator('[data-mark="want"]').getAttribute("aria-pressed");
+    await page.locator("#grid [data-open]").last().click();
+    const example = await page.locator("#det [data-del], #det [data-edit]").count();
+    await page.keyboard.press("Escape");
+    const home = await page.evaluate(() => Boolean(document.activeElement.dataset.open));
+    is(refused && focus === "want" && after.cards === 9 && after.stars === "4 of 5 stars" && after.marked === 2 && gone === 0 && back === "true" && example === 0 && home && !errors.length, { refused, focus, after, gone, back, example, home, errors });
     await context.close();
   }],
   ["noche-de-los-museos", "the walks work when the map does not load, and Back closes a walk", async (browser, origin, is) => {
@@ -729,7 +759,7 @@ const STORIES = [
     is(!wrong.length, wrong);
   }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
-  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
+  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "movie-picks", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { forcedColors: "active", colorScheme: "dark" });
     const seen = await page.evaluate(() => {
       const all = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility());

@@ -26,6 +26,7 @@ const SAVED = (() => {
     "roleplay-academy": { keys: /^rpa-\w+$/, skip: /^rpa-lang$/, work: [[/^rpa-(?:v2|done)$/, "your progress as a player", "tu progreso en el juego"]] },
     "mas-cerca": { keys: /^(mas-cerca-36|vaiven-(cuatro|cancion))$/, work: [[/./, "the two names and your place", "los dos nombres y el lugar donde quedaron"]] },
     "coreuta": { keys: /^coreuta\.state$/, work: [[/./, "your range and your practice", "tu rango y tu práctica"]], fresh: (store) => ({ ...store, ...("coreuta.state" in store ? { "coreuta.state": again(store["coreuta.state"], { at: Date.now() }) } : {}) }), account: (name) => (name === "state" ? "coreuta.state" : null) },
+    "movie-picks": { keys: /^moviepicks\.(board|view)$/, work: [[/board$/, "your picks and your watchlist", "tus recomendadas y tu lista"]] },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
     "cena-resuelta": { keys: /^cena-resuelta\.v1$/, work: [[/./, "your dinners", "tus cenas"]] },

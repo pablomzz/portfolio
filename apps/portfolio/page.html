@@ -116,10 +116,11 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .by{padding:16px 12px 0 32px}
  h1{font-size:26px}
  .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
- .names{padding:8px 12px 0 22px}.names h2{margin:10px 10px 2px}
+ .names{padding:8px 12px 0 22px}.names h2{margin:4px 10px 0}
  .names ul{display:block}
- .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:12px;font:400 18px/1.15 var(--serif);letter-spacing:-.005em}
+ .names button{min-height:clamp(44px,5.6svh,54px);padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
+ .names [aria-labelledby=group-past]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.names [aria-labelledby=group-past] .d{display:none}.names [aria-labelledby=group-past] button{font-size:0!important;padding-left:10px}.names [aria-labelledby=group-past] small{font-size:15px}   /* side by side, by their names alone, so the list fits in the window */
  footer{align-self:end;padding:10px 12px 10px 32px}
  footer span{font-size:16px}footer a{padding:4px 0}footer .fine{margin-top:0}footer .fine a{min-height:26px;font-size:13px}footer .fine .visits{font-size:13px}
  .slides{position:sticky;top:0;height:100svh!important;align-items:stretch;transition:none;margin:0;padding:16px 16px 16px 8px;scroll-padding-inline:8px 16px}
@@ -228,8 +229,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
 #note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 #frames iframe.coming{opacity:0}
-@media(max-width:1639px){#bar .to{display:none}}
-@media(min-width:1640px){#bar select{display:none}}
+@media(max-width:1799px){#bar .to{display:none}}
+@media(min-width:1800px){#bar select{display:none}}
 /* On paper: all the projects, one under the other, with what each one does. */
 @media print{.how,.first .all,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>

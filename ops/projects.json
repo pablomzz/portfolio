@@ -55,6 +55,11 @@
   "checks": ["node tools/cases.js apps/augenloop-toolkit", "node apps/check-pages.js"],
   "browser": ["npm run test:portfolio"]
  },
+ "movie-picks": {
+  "risk": "exploration", "why": "It shows made-up picks, and saves a person's own in one browser. The real group's data must never come in.",
+  "checks": ["node tools/cases.js apps/movie-picks", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio"]
+ },
  "coreuta": {
   "risk": "routine", "why": "A wrong note or a range that is too high can tire a voice.",
   "checks": ["node tools/cases.js apps/coreuta", "node apps/check-pages.js"],

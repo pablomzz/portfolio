@@ -18,5 +18,6 @@ No project will reach 100%. Many places only draw, and some mistakes change noth
 | AugenLoop Toolkit | 12 of 60 | 20% |
 | Córdoba Cultural | 20 of 60 | 33% |
 | Dinner, Decided | 30 of 60 | 50% |
+| Movie picks | 29 of 60 | 48% |
 | Coreuta | 33 of 60 | 55% |
 | Clarita la Cuenta | 40 of 60 | 67% |
