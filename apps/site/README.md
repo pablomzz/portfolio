@@ -6,7 +6,7 @@
 - **The way back.** A link to claude.ai carries a mark (`#site--coreuta`), so the page there leads back here. A new kind of link needs a claude.ai page that knows it, so publish that page before the merge.
 - **One list.** Both pages are built from `apps/projects.json`. The build stops when a new project could open here and has no place in `site.json`.
 - **Short addresses.** `vaiven/` leads to the project in the page. `vaiven/es/` and `vaiven/en/` also choose the language, and `es/` and `en/` do it for the front page. They exist for shared links: LinkedIn and others run no script, and read the title, the line and the picture there.
-- **The picture of a shared link** is `share.en.jpg` or `share.es.jpg` (1200 by 627) for the front page, and the picture of its slide for a project, or the one in `pictures/` when it has one. No picture says how many projects there are, so it stays true.
+- **The picture of a shared link** is `share.en.jpg` or `share.es.jpg` (1200 by 627) for the front page, made by `node apps/site/share.js` from the first slide, and the picture of its slide for a project, or the one in `pictures/` when it has one. The build stops when the title or the three projects of the first slide changed and the picture did not. No picture says how many projects there are, so it stays true.
 - **Data.** The texts that say "nothing leaves your browser" change here, because a rating does leave it: `SAYS` in `build.js`. The build stops when a page still says the old line.
 
 `--stand-in` makes a preview whose reviews stay in the browser. `npm run test:site` opens the site in Chromium, in both languages.
