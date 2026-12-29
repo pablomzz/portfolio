@@ -9,8 +9,13 @@ A guide in Spanish for emergencies in Córdoba, Argentina. A tired person can fo
 - The emergency panel works alone: its script comes right after it, before the drawings and the library, and uses no other file. Check: `the emergency button works alone, before the drawings and the library come`, `the emergency script comes right after its panel, and before the other scripts`, `in each emergency of the panel, the first step is the one that saves a life`
 - One amount is the same in every chapter. Check: `each chapter gives the same bleach, wait and boil for safe water`
 - English has each number of the Spanish text, and the same order of steps. Check: `node apps/survival-kit/check-library.js`, `the brazier, in English: open air and 107 are the first answer of the scene`, `a baby who breathes fast, in English: 107 comes before any other help`, `a person whose oxygen stops, in English: 107 comes before any other solution`
+- One price and one amount of water: `PRECIOS` and `litros` in `source/app.js`. Check: `the pantry for 14 days and 4 people has one price: in the calculator, in the twelve months and in the three levels`, `the water of the list and of the months is the water of the calculator, and says what it counts`
+- The controls of the English page are in English. The Spanish name of a list is also the key of what a person saved, so `LN` has the name that shows. Check: `node apps/survival-kit/check-english.js`, `a tick and a tab saved under the Spanish name of a list are still there`
 - Each amount, time, temperature, and each "never", has an official source at the end of its chapter. Check: none, a person reads the source.
 - A person with medical training reads each new safety step. Check: none, nobody has done it yet, and the owner looks for that person.
+- On the site a browser keeps a copy for a time without a connection. The network goes first, and has four seconds to start its answer. When it does not, the copy shows, and it can be from before a correction. Then the page says that it is a copy, and from which day. Check: `node apps/site/offline-test.js`
+- The page says "saved" only when the copy has the text of the screen. Check: `node apps/site/offline-test.js`
+- The line of the copy covers and moves neither the emergency button nor the panel. Check: `npm run test:site`
 - The panel names the defibrillator after 107 and the compressions, and has a step for a person who talks about suicide. Check: `with a defibrillator at hand, the panel and the card of chapter 15 say to turn it on, after 107 and the compressions`, `the panel says what to do for a person who talks about suicide: the danger first, then company, then the line`
 
 ## Commands

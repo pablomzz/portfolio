@@ -339,7 +339,7 @@ function whenTxt(){const now=window.__ts||Date.now(),s=Date.UTC(2026,10,13,23,0)
   if(now>=e)return "Córdoba · 13 de noviembre de 2026";if(now>=s)return base+" · <b>Está pasando ahora</b>";
   const h=(s-now)/36e5;return base+" · <b>"+(h<=1?"Empieza en "+Math.max(1,Math.round(h*60))+" min":h<=20?"Es hoy: empieza en "+Math.round(h)+" h":"Faltan "+Math.ceil(h/24)+" días")+"</b>"}
 function paintWhen(){$("#when").innerHTML=whenTxt();$("#fin").textContent=over()?"La noche terminó. Los museos y las veredas siguen ahí.":"Con tres o cuatro lugares ya es una buena noche."}
-const pastHTML=()=>over()?'<p class="past"><b>Esta noche ya pasó</b> <span>Fue el 13 de noviembre de 2026. Los recorridos se pueden caminar igual, cualquier día. El programa y el colectivo gratuito eran solo para esa noche. Para otros días está <a href="https://pablomzz.github.io/portfolio/cordoba/">Córdoba Cultural</a>, el mapa de lo que hay en la ciudad.</span></p>':"";
+const pastHTML=()=>over()?'<p class="past"><b>Podés hacer estos recorridos cualquier día</b> <span>Elegí uno y salí a caminar. Antes, fijate qué días abre cada museo. La noche de 2026 fue el 13 de noviembre: el programa y el colectivo gratuito eran solo para esa noche. Lo que hay en la ciudad cada día está en <a href="https://pablomzz.github.io/portfolio/cordoba/">Córdoba Cultural</a>.</span></p>':"";
 const introHTML=()=>state.intro?'<section class="intro" aria-label="Qué es la Noche de los Museos"><h2>¿Qué es la Noche de los Museos?</h2><p>Una noche al año, los museos y espacios culturales de Córdoba abren de 20 a 01 h con música, visitas guiadas, talleres y muestras especiales. En la edición 2026 participaron '+V.length+' lugares: museos de la Universidad, de la Municipalidad, de la Provincia y espacios invitados. El programa oficial sumó además espacios del interior provincial, que este mapa no incluye.</p><p><b>Cómo se hace.</b> Elegís unos pocos lugares cercanos entre sí y vas caminando de uno a otro: entrás, mirás lo que hay y seguís. No hace falta ver todo; con tres o cuatro ya es una buena noche.</p><p><b>Este mapa</b> te propone caminatas ya armadas que salen de Patio Olmos, el shopping del centro (★ en el mapa). Cada punto de color es un lugar del programa: tocá uno para ver qué tiene.</p><p class="lg"><span style="--c:var(--unc)"><i></i>Universidad</span><span style="--c:var(--muni)"><i></i>Municipalidad</span><span style="--c:var(--prov)"><i></i>Provincia</span><span style="--c:var(--inv)"><i></i>Invitados</span><span><i class="s"></i>Parada del colectivo gratuito</span></p><p><b>Para empezar:</b></p><p class="btnrow" style="margin:6px 0"><button class="btn" data-route="manzana">Tengo una hora</button><button class="btn ghost" data-route="imprescindibles">Quiero lo más conocido</button><button class="btn ghost" data-route="primerachicos">Voy con chicos</button><button class="btn ghost" data-go="museos">Prefiero elegir yo</button></p><p class="note">'+(over()?"Esa noche la entrada fue gratuita. El resto del año, el horario y la entrada los pone cada museo. ":"La entrada es gratuita en todos los lugares. ")+'<button class="back" style="padding:0" data-act="introoff">Entendido, ocultar esto</button></p></section>':"";
 const TERM=D.terminal, RT=["Primera vez","Con chicos","Paso tranquilo","Música","Arte","Ciencia","Historia"];
 function schedule(r){let t=state.dep;const rows=[];r.stops.forEach((i,k)=>{const v=V[i];t+=Math.round(r.legs[k]/state.pace);const arr=t,free=over(),wait=free?0:Math.max(0,v.open-arr);rows.push({arr,wait,late:!free&&arr>=v.close-10});t=arr+wait+state.stay});return{rows,end:t}}
@@ -347,9 +347,9 @@ V.forEach(v=>{v.routes=R.filter(r=>r.stops.includes(v.i)).map(r=>r.id)});
 const wm=r=>Math.round(r.dist/state.pace),tot=r=>Math.round((wm(r)+state.stay*r.stops.length)/15)*15;
 
 /* ---------- map ---------- */
-/* The library of the map is a file of its own. When it does not come (a weak signal, or a page saved alone), this takes its place and does nothing, so that the walks and the lists still work. */
+/* The library of the map is a file of its own, and on the site the streets are another one. When one of them does not come (a weak signal, or a page saved alone), this takes its place and does nothing, so that the walks and the lists still work. */
 const noLib=()=>{const nil=new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:nil,apply:()=>nil,construct:()=>nil,set:()=>true});return nil};
-const noMap=!window.L;if(noMap){window.L=noLib();
+const noMap=!window.L||!B.w.length;if(noMap){window.L=noLib();
   $("#map").innerHTML='<p class="nomap"><b>El mapa no cargó.</b> Los recorridos y los museos funcionan igual, y cada uno tiene su enlace a Google Maps. Para ver el mapa, volvé a cargar la página con señal.</p>';document.querySelectorAll(".mapbtn,.overlay").forEach(x=>{x.hidden=true})}
 const map=L.map("map",{zoomControl:false,minZoom:12,maxZoom:19,zoomSnap:.5,maxBounds:[[-31.52,-64.40],[-31.28,-64.02]]}).setView([-31.4215,-64.1865],15);
 L.control.zoom({position:"topright",zoomInTitle:"Acercar",zoomOutTitle:"Alejar"}).addTo(map);
@@ -446,11 +446,11 @@ function placeOf(a){if(!a||!$("#view").contains(a))return null;if(a.id&&a.tagNam
 function toPlace(q){const b=q&&q!=="h2"?[].concat(q).map(x=>$("#view "+x)).find(x=>x&&!x.disabled):null;b?b.focus({preventScroll:true}):focusView()}
 /* The Back button of the phone closes a place or a walk, as the button on the screen does. Each one is a step in the history, with what the screen showed. */
 let steps=0,quiet=0;
-const hashOf=()=>state.tab==="recorridos"&&state.route?"r-"+state.route:state.tab;
+const hashOf=()=>state.venue!=null?"m-"+state.venue:state.tab==="recorridos"&&state.route?"r-"+state.route:state.tab;
 const shot=()=>({n:steps,tab:state.tab,route:state.route,venue:state.venue});
 function mark(add){try{if(add){steps++;history.pushState(shot(),"","#"+hashOf())}else history.replaceState(shot(),"","#"+hashOf())}catch(e){if(add)steps--}}
 /* In a frame the history is the one of the whole tab, and its last step can belong to the page around. So there this step becomes the place that it goes back to. */
-function unstep(){if(steps>0){steps--;if(parent!==window)return mark(false);quiet++;history.back()}}
+function unstep(){if(steps>0){steps--;if(parent!==window)return mark(false);quiet++;history.back()}else mark(false)}
 function onBack(e){if(quiet){quiet--;return}const s=e.state;if(!s||s.tab==null)return;steps=s.n;
   if(state.venue!=null&&s.venue==null&&s.tab===(state.from||{}).tab&&s.route===(state.from||{}).route)closeVenue(true);
   else if(state.route&&!s.route&&s.venue==null&&s.tab==="recorridos")closeRoute(true);
@@ -661,6 +661,7 @@ async function saveKml(){if(!dlCap){const a=document.createElement("a");a.href=U
   try{await dlCap.save({filename:KMLNAME,data:KML});$("#dlmsg").textContent="Listo. Ahora importalo en Google My Maps."}catch(e){$("#dlmsg").textContent="La descarga no se completó. Probá con «Copiar el KML»."}}
 if(window.claude&&window.claude.use){window.claude.use("downloads").then(d=>{dlCap=d}).catch(()=>{})}
 function fromHash(){const h=location.hash.slice(1);if(ready&&h===hashOf())return;if(h.startsWith("r-")&&R.some(r=>r.id===h.slice(2))){state.tab="recorridos";state.route=h.slice(2);state.venue=null;render();drawRoute(true)}
+  else if(/^m-\d+$/.test(h)&&V[+h.slice(2)]){const v=V[+h.slice(2)];back=null;Object.assign(state,{tab:"museos",route:null,venue:v.i,from:{tab:"museos",route:null}});render();drawRoute(false);fly([v.dlat,v.dlng],16)}
   else if(["recorridos","mi-recorrido","museos","agenda","colectivo","google-maps"].includes(h)){state.tab=h;state.route=null;state.venue=null;render();drawRoute(false)}
   else render();
   if(ready)mark(false);else try{history.replaceState(shot(),"")}catch(e){}}

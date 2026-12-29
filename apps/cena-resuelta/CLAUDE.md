@@ -13,6 +13,7 @@ It chooses one dinner for tonight and explains it to a person who has never cook
 - Each ingredient is in a step, and each step names only what the dinner has. Check: `each ingredient is used, and each step finds its amounts`
 - Every dinner that lights a fire says when to put it out. Check: `a dinner with a fire says when to put it out`
 - Boiling water, a gas oven and a timer with no sound each have their warning in the step. Check: `a pot of boiling water needs a dry cloth, and the colander in the sink first`, `the gas oven has its own step, with what to do when it does not light`, `the timer says that it makes no sound, and does not speak each second`
+- Another step never stops the timer, and says how much is left. One timer runs at a time. Check: `the next step and the way back keep the timer that runs, also after a reload`, `another step says how much is left, and one timer runs at a time`
 - Amounts can be measured in a kitchen. Check: `amounts are rounded to what a kitchen can measure`, `a tin is bought whole`
 - Each step has its drawing, and its flames say the heat of the step. A drawing has no words. Check: `each step has a drawing, and no drawing waits without a step`, `the flames of a drawing say the heat of its step`, `the drawing of a heat has its number of flames`, `a drawing is hidden from a screen reader and has no words`
 - Saved data that is damaged never stops the page. Check: `damaged data gives a page that works`

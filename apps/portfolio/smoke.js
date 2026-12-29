@@ -146,7 +146,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     // Below 900 pixels the row takes a moment to get the height of the slide.
     await page.waitForFunction((id) => innerWidth >= 900 || Math.abs(document.querySelector("#slides").getBoundingClientRect().bottom - document.getElementById(id).getBoundingClientRect().bottom) <= 1, p.id, { timeout: 3000 }).catch(() => {});
     const got = await page.evaluate(read);
-    check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.jpg` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
+    check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.1440.webp` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
     check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all the names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
     check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
@@ -229,6 +229,7 @@ async function moves(browser, url, projects) {
   await first();
   await page.evaluate(() => scrollTo(0, 0));
   await goes("the arrow from the first slide", ids[0], () => page.click("#next"));
+  check("a phone shows the place in the slides, between the arrows", await page.evaluate((all) => { const [a, c, b] = ["#prev", "#count", "#next"].map((x) => document.querySelector(x)), r = [a, c, b].map((x) => x.getBoundingClientRect()); return c.checkVisibility() && c.textContent === `1 / ${all}` && r[0].left < r[1].left && r[1].right < r[2].right && r[2].right <= innerWidth && r[0].width >= 44 && r[2].width >= 44 && document.documentElement.scrollWidth <= innerWidth; }, projects.length));
   await goes("a swipe shows the next one", ids[1], () => swipe(-230));
   await goes("a strong swipe moves one step only", ids[2], () => swipe(-300));
   await goes("a swipe back", ids[1], () => swipe(230));
@@ -713,7 +714,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   });
   check(at + "the projects come first, and the slide and the name about Pablo are the last ones", seen.order.join() === ["start", ...ids, "about"].join() && seen.names.join() === seen.order.join(), seen);
   check(at + "the first screen says who, and shows the questions of the three chosen projects", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && seen.text.includes(t(start.who)), seen);
-  check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id, `#${id}-built`].join()).join("|"), seen.cards);
+  check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id + (id === "survival-kit" ? "--plan" : ""), `#${id}-built`].join()).join("|"), seen.cards);
   check(at + "each other project has its question, the ones for work first, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
   check(at + "the slide says what a person can do here", seen.text.includes(t(start.here)), seen.text);
   check(at + "nothing is cut, no picture has a hole, and each button has its size", !seen.cut.length && !seen.pictures && !seen.low && seen.sideways <= 0, seen);
@@ -733,7 +734,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   await stands(page, "start");
   await page.click("#start .cards li:nth-child(2) .pic", { force: true });
   await frameOf(page, cards[1]);
-  check(at + "a press on the picture of a card opens its project", new URL(page.url()).hash === "#" + cards[1], page.url());
+  check(at + "a press on the picture of a card opens its project, at the part that the card asks about", new URL(page.url()).hash === "#" + cards[1] + "--plan" && await (await frameOf(page, cards[1])).waitForFunction(() => location.hash === "#plan" && document.querySelector("#plan").checkVisibility()).then(() => true, () => false), page.url());
   await page.evaluate(() => { location.hash = "start"; });
   check(at + "the address #start closes a project", await page.waitForFunction(() => document.querySelector("#app").hidden).then(() => true, () => false));
   check(at + "no page errors", !errors.length, errors);

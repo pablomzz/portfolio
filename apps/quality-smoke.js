@@ -273,7 +273,7 @@ const STORIES = [
     for (const h of ["coreuta", "survival-kit"]) { await page.evaluate((x) => { location.hash = x; }, h); await page.waitForTimeout(800); }
     await f.locator("#libMx").click();
     await page.waitForTimeout(500);
-    is(new URL(page.url()).hash === "#survival-kit" && await f.locator("#libM").isHidden(), page.url());
+    is(new URL(page.url()).hash === "#survival-kit--biblioteca" && await f.locator("#libM").isHidden(), page.url());
     await context.close();
   }],
   ["survival-kit", "in the winter of 2029 the plan marks one month and shows its detail", async (browser, origin, is) => {
@@ -289,7 +289,7 @@ const STORIES = [
     await page.evaluate(() => { location.hash = "noche-de-los-museos"; });
     await f.locator('[data-act="routes"]').click();
     await page.waitForTimeout(400);
-    const stays = page.url().endsWith("#noche-de-los-museos") && await f.locator(".cards").count() > 0;
+    const stays = page.url().endsWith("#noche-de-los-museos--recorridos") && await f.locator(".cards").count() > 0;
     await f.locator(".cards [data-route]").first().click();
     await page.click("#bar .tongue");
     await page.waitForTimeout(1500);
@@ -637,13 +637,49 @@ const STORIES = [
     is(kept === "stays" && size > 300, { told, kept, size });
     await context.close();
   }],
-  ["portfolio", "a phone loads the three pictures of its first slide and the one of the next slide, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
+  ["augenloop-toolkit", "on a phone the names of the five stages can be read, and the storyboard stays inside the screen", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390]) for (const lang of ["", "es/"]) {
+      const { context, page, errors } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/kata-copilot.html`, { viewport: { width, height: 780 } });
+      const names = await page.$$eval(".stages a", (all) => all.map((a) => { const r = document.createRange(); r.selectNodeContents(a); const t = r.getBoundingClientRect(), b = a.getBoundingClientRect(); return { size: parseFloat(getComputedStyle(a).fontSize), height: b.height, inside: t.width > 0 && t.left >= b.left - 0.5 && t.right <= b.right + 0.5 && b.left >= 0 && b.right <= innerWidth }; }));
+      await page.click("#loadSample");
+      const sure = page.locator(".ask-main");
+      if (await sure.count()) await sure.click();
+      await page.click('[data-tab="board"]');
+      const cut = await page.$$eval("#board .card, #board .ob *, #board p", (all) => all.filter((e) => e.checkVisibility() && e.getBoundingClientRect().right > innerWidth + 0.5).map((e) => e.outerHTML.slice(0, 90)));
+      if (names.length !== 5 || names.some((n) => n.size < 12 || n.height < 44 || !n.inside) || cut.length || errors.length) bad.push({ width, lang, names, cut: cut.slice(0, 3), errors });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
+  ["augenloop-toolkit", "no word breaks inside a table of the budget case", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [320, 390, 1440]) for (const lang of ["", "es/"]) {
+      const { context, page } = await open(browser, origin, `projects/augenloop-toolkit/${lang}tools/budget-case.html`, { viewport: { width, height: 900 } });
+      const seen = await page.evaluate(() => {
+        const cells = [...document.querySelectorAll(".slide td, .slide th")].filter((e) => e.checkVisibility()), broken = [];
+        for (const cell of cells) {
+          const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) for (const m of node.data.matchAll(/[\p{L}\p{N}$%.,]+/gu)) {
+            const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) broken.push(m[0]);
+          }
+        }
+        return { cells: cells.length, broken };
+      });
+      const wide = await page.evaluate(sideways);
+      if (seen.cells < 20 || seen.broken.length || wide) bad.push({ width, lang, ...seen, wide });
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
+  ["portfolio", "a phone loads the three pictures of its first slide in their small size, the one of the next slide after them, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
     await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
     await page.goto(`${origin}/index.html`);
     await page.waitForTimeout(500);
-    const early = [...pictures];
+    const early = [...pictures], late = await page.evaluate(() => { const [nav] = performance.getEntriesByType("navigation"); return performance.getEntriesByType("resource").filter((r) => /\/pictures\//.test(r.name) && r.startTime >= nav.loadEventStart).map((r) => r.name.split("/").pop()); });
     pictures.length = 0;
     await page.goto("about:blank");
     await page.goto(`${origin}/index.html#survival-kit`);
@@ -651,8 +687,96 @@ const STORIES = [
     await frame.waitForSelector("#libG button", { state: "attached" });
     const under = [...pictures];
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
-    is(early.sort().join() === "ai-coach-kit.es.jpg,augenloop-toolkit.es.jpg,noche-de-los-museos.es.jpg,survival-kit.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
+    is(early.sort().join() === "ai-coach-kit.es.720.webp,augenloop-toolkit.es.720.webp,noche-de-los-museos.es.720.webp,survival-kit.es.720.webp" && late.join() === "augenloop-toolkit.es.720.webp" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, late, under, tab: Boolean(tab), url: page.url() });
     await context.close();
+  }],
+  // Found by the review of 29 December 2026: the page read an address of a screen, and nothing wrote it.
+  ["portfolio", "each screen of a project has its address, and a reload opens it", async (browser, origin, is) => {
+    const seen = [], museum = async (f) => { await f.locator(".cards [data-route]").first().click(); await f.locator("#view [data-venue]").first().click(); };
+    for (const [id, go, part, there] of [
+      ["noche-de-los-museos", (f) => f.locator(".cards [data-route]").first().click(), /^r-[\w-]+$/, '#view [data-act="routes"]'],
+      ["noche-de-los-museos", museum, /^m-\d+$/, '#view [data-act="closevenue"]'],
+      ["noche-de-los-museos", (f) => f.locator("#tab-agenda").click(), /^agenda$/, '#tab-agenda[aria-selected="true"]'],
+      ["cordoba-cultural", async (f) => { await f.locator("#tab-lugares").click(); await f.locator('#view [data-open^="place:"]').first().click(); }, /^place-[\w-]+$/, "#view dl.facts"],
+      ["mas-cerca", (f) => f.locator('.tools [data-open="cuatro"]').click(), /^cuatro$/, "#home"],
+      ["survival-kit", async (f) => { await f.locator("body").evaluate(() => { location.hash = "biblioteca"; }); await f.locator('#libG button[data-c="02"]').click(); }, /^cap-02$/, "#libM:not([hidden])"],
+      ["augenloop-toolkit", (f) => f.locator('#map a[href="tools/kata-board.html"]').click(), /^kata-board$/, 'nav.home-bar a[href="../index.html"]'],
+      ["coreuta", (f) => f.locator('#nav a[href="#oido"]').click(), /^oido$/, "#v-oido.on"],
+    ]) {
+      const { context, page, errors } = await open(browser, origin, "index.html#" + id, { locale: "es-AR" }), f = page.frameLocator(`#frames iframe[src^="projects/${id}/"]`);
+      const hash = () => new URL(page.url()).hash, at = () => (hash().split("--")[0] === "#" + id ? hash().split("--")[1] || "" : "another project"), arrives = () => page.waitForFunction((x) => new RegExp(x).test(location.hash.split("--")[1] || ""), part.source, { timeout: 5000 }).then(() => true, () => false);
+      await f.locator("body").waitFor();
+      const first = hash();
+      await go(f);
+      const wrote = await arrives(), was = at();
+      await page.reload();
+      const opens = await f.locator(there).first().waitFor({ timeout: 8000 }).then(() => true, () => false);
+      await page.waitForTimeout(400);
+      seen.push({ id, first, wrote, was, opens, now: at(), errors, ok: first === "#" + id && wrote && opens && at() === was && !errors.length });
+      await context.close();
+    }
+    is(seen.every((x) => x.ok), seen.filter((x) => !x.ok));
+  }],
+  ["portfolio", "an address opens the part of a project that is open on another page of its own, and what a person types is never in it", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "index.html#augenloop-toolkit--kata-board", { locale: "en-US" }), tool = (name) => page.waitForFunction((x) => document.querySelector('#frames iframe[src^="projects/augenloop-toolkit/"]').contentWindow.location.pathname.endsWith(x), `/tools/${name}.html`).then(() => true, () => false);
+    const one = await tool("kata-board");
+    await page.evaluate(() => { location.hash = "augenloop-toolkit--roi-readout"; });
+    const two = await tool("roi-readout");
+    await page.click("#bar .tongue");
+    const turned = await page.waitForFunction(() => /\/es\/tools\/roi-readout\.html$/.test(document.querySelector('#frames iframe[src^="projects/augenloop-toolkit/"]').contentWindow.location.pathname)).then(() => true, () => false);
+    await page.evaluate(() => { location.hash = "lo-justo"; });
+    const bill = page.frameLocator('#frames iframe[src^="projects/lo-justo/"]');
+    await bill.locator("#outing").fill("Cena de Ana");
+    await bill.locator("#outing").blur();
+    is(one && two && turned && new URL(page.url()).hash === "#lo-justo" && !errors.length, { one, two, turned, url: page.url(), errors });
+    await context.close();
+  }],
+  ["portfolio", "Back to a project that waits behind another one finds it as it was, on its screen", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "index.html#coreuta", { viewport: { width: 1900, height: 900 }, locale: "es-AR" });   // wide enough for the names in the bar
+    const frame = () => page.frames().find((x) => x.url().includes("projects/coreuta/")), hash = () => new URL(page.url()).hash;
+    await frame().evaluate(() => { window.stillHere = true; });
+    await page.frameLocator('#frames iframe[src^="projects/coreuta/"]').locator('#nav a[href="#oido"]').click();
+    await page.waitForFunction(() => location.hash === "#coreuta--oido");
+    const steps = await page.evaluate(() => history.length);
+    await page.click('#bar .to[aria-current="page"]');
+    const same = steps === await page.evaluate(() => history.length);
+    await page.evaluate(() => { location.hash = "lo-justo"; });
+    await page.waitForTimeout(800);
+    await page.goBack();
+    await page.waitForTimeout(800);
+    const back = [hash(), await frame().evaluate(() => window.stillHere === true && location.hash)];
+    await page.evaluate(() => { location.hash = "lo-justo"; });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => { location.hash = "coreuta"; });
+    await page.waitForTimeout(500);
+    const again = [hash(), await frame().evaluate(() => window.stillHere === true && location.hash)];
+    is(same && back.join() === "#coreuta--oido,#oido" && again.join() === "#coreuta--oido,#oido" && !errors.length, { same, back, again, errors });
+    await context.close();
+  }],
+  ["portfolio", "a reload keeps the slide of the front page, and the slides add no step to the button to go back", async (browser, origin, is) => {
+    const bad = [];
+    for (const width of [390, 1280]) {
+      const { context, page, errors } = await open(browser, origin, "index.html", { viewport: { width, height: 800 }, locale: "en-US" }), hash = () => new URL(page.url()).hash, stands = (id) => page.waitForFunction((x) => !document.getElementById(x).inert && document.querySelectorAll(".slide:not([inert])").length === 1, id).then(() => true, () => false);
+      const start = [hash(), await page.evaluate(() => history.length)];
+      await page.click("#next"); await page.waitForTimeout(900); await page.click("#next"); await page.waitForTimeout(900);
+      const id = await page.evaluate(() => document.querySelector(".slide:not([inert])").id), wrote = hash();
+      await page.reload();
+      const kept = await stands(id), steps = await page.evaluate(() => history.length);
+      await page.click(`#${id} .act a`);
+      await page.waitForFunction(() => document.documentElement.classList.contains("open"));
+      const opened = hash().split("--")[0];
+      await page.goBack();
+      const back = await stands(id), now = hash();
+      await page.click('.names [aria-controls="about"]');
+      await stands("about");
+      await page.waitForFunction(() => location.hash === "#projects--about", null, { timeout: 3000 }).catch(() => {});
+      const last = hash();
+      await page.reload();
+      const about = await stands("about") && await page.evaluate(() => document.querySelector("#stories").hidden);
+      if (start[0] || wrote !== "#projects--" + id || !kept || steps !== start[1] || opened !== "#" + id || !back || now !== wrote || last !== "#projects--about" || !about || errors.length) bad.push({ width, start, id, wrote, kept, steps, opened, back, now, last, about, errors });
+      await context.close();
+    }
+    is(!bad.length, bad);
   }],
   // Found by the test with thirty new perspectives, on 24 December 2026.
   ["job-funnel", "a person in Córdoba gets the same roles in both languages, and none that is out of reach", async (browser, origin, is) => {
@@ -768,6 +892,33 @@ const STORIES = [
       await context.close();
     }
     is(!wrong.length, wrong);
+  }],
+  // The menu showed three drawings with no word on a phone. Found on 29 December 2026.
+  ["survival-kit", "on a phone each part of the guide has its word under the drawing, whole and in one row", async (browser, origin, is) => {
+    const wrong = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) {
+      const { context, page } = await open(browser, origin, at);
+      for (const part of ["", "#plan"]) for (const width of [320, 360, 390, 480, 700]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.evaluate((x) => { location.hash = x || "inicio"; }, part);
+        await page.waitForTimeout(500);
+        const seen = await page.evaluate(() => {
+          const row = [...document.querySelectorAll(".abar .gnav,.abar #homeG,.abar #libB")].map((e) => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+          return { names: [...document.querySelectorAll(".abar .gnav a")].map((a) => a.innerText.trim()), cut: [...document.querySelectorAll(".abar .gnav a,.abar #homeB")].filter((a) => a.scrollWidth > a.clientWidth + 1).length, low: [...document.querySelectorAll(".abar .gnav a")].filter((a) => a.getBoundingClientRect().height < 44).length, over: row.some((r, i) => i && r.left < row[i - 1].right - 1), wide: document.documentElement.scrollWidth - innerWidth };
+        });
+        if (seen.names.length !== 3 || seen.names.some((n) => !n) || seen.cut || seen.low || seen.over || seen.wide > 0) wrong.push({ at, part, width, ...seen });
+      }
+      await context.close();
+    }
+    is(!wrong.length, wrong);
+  }],
+  ["survival-kit", "the cover leads with the first step, and the line on a chapter in Spanish comes before its titles", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
+    const links = await page.locator("#home .hstart a").evaluateAll((all) => all.map((a) => [a.getAttribute("href"), parseFloat(getComputedStyle(a).fontSize)]));
+    is(links.length === 2 && links[0][0] === "#empezar" && links[1][0] === "#colapso" && links[0][1] > links[1][1], links);
+    const marks = await page.evaluate(() => { document.querySelector('#libG [data-c="05"]').click(); const note = document.querySelector("#libR .note[lang]"), toc = document.querySelector("#libR .toc"); return { marked: [...document.querySelectorAll("#libG button .nn")].filter((x) => /in Spanish/.test(x.textContent)).length, first: !!(note.compareDocumentPosition(toc) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
+    is(marks.marked === 23 && marks.first, marks);
+    await context.close();
   }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
   ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "movie-picks", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {

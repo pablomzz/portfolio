@@ -8,6 +8,7 @@
  "siteHere": {"en": "The projects that need Claude open on claude.ai. You can read how each one was built, mistakes included.", "es": "Los proyectos que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
  "all": {"en": "All the projects", "es": "Todos los proyectos"},
  "cards": ["noche-de-los-museos", "survival-kit", "ai-coach-kit"],
+ "parts": {"survival-kit": "plan"},
  "asks": {
   "augenloop-toolkit": {"en": "Is AI making our work better?", "es": "¿La IA mejora nuestro trabajo?"},
   "ai-coach-kit": {"en": "My work is changing. Where do I start?", "es": "Mi trabajo está cambiando. ¿Por dónde empiezo?"},
@@ -17,7 +18,7 @@
   "roleplay-academy": {"en": "How do I lead my first game?", "es": "¿Cómo dirijo mi primera partida?"},
   "mas-cerca": {"en": "How do I get closer to someone?", "es": "¿Cómo me acerco a alguien?"},
   "lo-justo": {"en": "Who pays for what?", "es": "¿Quién paga qué?"},
-  "noche-de-los-museos": {"en": "One night, 97 places. Where do I go?", "es": "Una noche, 97 lugares. ¿A cuáles voy?"},
+  "noche-de-los-museos": {"en": "Museums, any day. Where do I go?", "es": "Museos, cualquier día. ¿A cuáles voy?"},
   "cordoba-cultural": {"en": "What is on near me?", "es": "¿Qué hay para hacer cerca?"},
   "cena-resuelta": {"en": "What is for dinner?", "es": "¿Qué ceno hoy?"}
  }

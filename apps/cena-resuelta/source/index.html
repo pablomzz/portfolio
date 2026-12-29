@@ -292,7 +292,7 @@ function read(text) {
   s.ok = known(v.ok).filter((id) => !s.never.includes(id));
   s.nights = list(v.nights).filter((n) => n && /^\d{4}-\d\d-\d\d$/.test(n.d) && known(n.ids).length).slice(-KEPT).map((n) => {
     const ids = known(n.ids).slice(0, MOST), last = dinner(ids.at(-1)).steps.length;
-    return { d: n.d, ids, step: Number.isInteger(n.step) && n.step >= 0 && n.step <= last ? n.step : -1, end: ["ok", "never", "done", "out"].includes(n.end) ? n.end : "", until: Number.isFinite(n.until) ? n.until : 0, at: Number.isFinite(n.at) ? n.at : 0 };
+    return { d: n.d, ids, step: Number.isInteger(n.step) && n.step >= 0 && n.step <= last ? n.step : -1, end: ["ok", "never", "done", "out"].includes(n.end) ? n.end : "", until: Number.isFinite(n.until) ? n.until : 0, on: Number.isInteger(n.on) && n.on >= 1 && n.on <= last ? n.on : n.step, at: Number.isFinite(n.at) ? n.at : 0 };
   });
   return s;
 }
@@ -343,6 +343,7 @@ function tonight() {
     n.ids = n.ids.slice(0, -1).filter((id) => allowed(S, dinner(id)));
     const id = pick(S, d, n.ids);
     if (id) n.ids.push(id);
+    n.until = 0;
     if (!n.ids.length) { S.nights = S.nights.filter((x) => x !== n); n = null; }
   }
   if (!n) {
@@ -358,11 +359,32 @@ const button = (act, text, kind = "", more = "") => `<button type="button" data-
 const dish = (d) => `<svg class="dish" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="var(--rim)" stroke-width="3" stroke-linecap="round">${d.cold ? "" : '<path d="M46 26c-6-7 6-10 0-18M60 24c-6-7 6-10 0-18M74 26c-6-7 6-10 0-18"/>'}</g><ellipse cx="60" cy="74" rx="56" ry="36" fill="var(--plate)" stroke="var(--rim)" stroke-width="2"/><ellipse cx="60" cy="72" rx="37" ry="22" fill="${d.c}"/><path d="M36 68c8-9 18-11 28-10M50 82c12 3 22 0 30-8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg>`;
 const list = (items) => `<ul class="list">${items.map(([a, b]) => `<li><b>${a}</b>${b ? `<span class="muted">${b}</span>` : ""}</li>`).join("")}</ul>`;
 
+// The timer goes on while a person looks at another step. n.on is the step that it belongs to, and there is one at a time.
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const left = (n) => Math.max(0, Math.ceil((n.until - now()) / 1000));
+// The timer of the step on the screen: whether a person started it, and the seconds that are left.
+function clockOf(n, d) {
+  const on = Boolean(n.until) && n.on === n.step;
+  return { on, rest: on ? left(n) : d.steps[n.step - 1]?.[1] * 60 };
+}
+// What the other steps say about it, or "".
+function other(n, d) {
+  if (!n.until || n.on === n.step) return "";
+  if (!left(n)) return `Se cumplió el tiempo del paso ${n.on}. Mirá si ya está.`;
+  return `El reloj del paso ${n.on} sigue: ${clock(left(n))}.` + (d.steps[n.step - 1]?.[1] ? " Si empezás este, aquel se corta." : "");
+}
+const OTHER = '<p id="other" role="timer" hidden></p>';
+// To another step. A timer that ended has said so, and goes away unless the person goes back to its step.
+function go(n, to) {
+  if (n.until && n.until <= now() && n.on !== to) n.until = 0;
+  n.step = to;
+}
+
 function offer(n, d) {
   const k = n.ids.length, buy = toBuy(d, S.people), home = Object.keys(d.food).filter((f) => FOOD[f].home).map((f) => ({ water: "agua", salt: "sal", oil: "aceite" })[f]);
   const more = pick(S, n.d, n.ids);
   return `<div class="top"><div><p class="muted small">${k === 1 ? "Esta noche cenás" : d.cold ? "Entonces algo sin cocinar" : "Entonces algo más corto"}</p><h2 id="h" tabindex="-1">${d.n}</h2>
-    <p class="muted">${d.min} minutos · ${S.people === 1 ? "para una persona" : `para ${S.people} personas`}</p></div>${dish(d)}</div>
+    <p class="muted">${d.min} minutos · ${S.people === 1 ? "para una persona" : `para ${S.people} personas`}</p></div>${dish(d)}</div>${OTHER}
     <div><h3>Qué comprar, si no lo tenés</h3>${list(buy.map((b) => [b]))}${home.length ? `<p class="muted small">De la casa: ${home.join(", ")}.</p>` : ""}</div>
     <div class="go">${button("start", d.cold ? "Prepararla" : "Cocinarla", "primary")}${button("copy", "Copiar la lista")}</div>
     <div class="go">${more ? button("swap", "Esta noche no puedo con esta", "link") : ""}${k > 1 ? button("back", "Volver a la anterior", "link") : ""}${button("out", "Hoy pido comida", "link")}</div>
@@ -371,13 +393,13 @@ function offer(n, d) {
 function cook(n, d) {
   const last = d.steps.length;
   const bar = `<div class="bar" aria-hidden="true"><i style="width:${Math.round((n.step / last) * 100)}%"></i></div>`;
-  if (!n.step) return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Antes de empezar</h2>${bar}
+  if (!n.step) return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Antes de empezar</h2>${bar}${OTHER}
     <p>${d.cold ? "Lavate las manos y poné todo esto sobre la mesada." : "Lavate las manos y poné todo esto sobre la mesada. No prendas el fuego todavía."}</p>
     <div><h3>Con qué</h3><p>${d.tools}.</p></div>
     <div><h3>Los ingredientes</h3>${list(Object.entries(d.food).map(([id, each]) => [amount(id, each, S.people), handy(id, each, S.people)]))}</div>
     <div class="go">${button("next", "Ya tengo todo", "primary")}${button("prev", "Atrás")}</div>`;
   const t = d.steps[n.step - 1][1];
-  return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Paso ${n.step} de ${last}</h2>${bar}
+  return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Paso ${n.step} de ${last}</h2>${bar}${OTHER}
     ${picture(d.steps[n.step - 1][2])}
     <p class="step">${stepText(d, n.step - 1, S.people)}</p>
     ${t ? `<div class="clock"><span id="left" role="timer"></span>${button("timer", "")}</div><p class="muted small">Este reloj no suena. Poné también la alarma del teléfono, y quedate cerca del fuego.</p>` : ""}
@@ -401,14 +423,17 @@ function settings() {
     <div><h3>No vuelven</h3>${names(S.never, "unnever", "Que pueda volver")}</div>`;
 }
 function tick() {
-  const n = T, left = $("left");
-  if (!left || !n) return;
-  const t = dinner(n.ids.at(-1)).steps[n.step - 1]?.[1] * 60, rest = n.until ? Math.max(0, Math.ceil((n.until - now()) / 1000)) : t, b = document.querySelector('[data-act="timer"]');
-  const text = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}`;
-  if (left.textContent !== text) left.textContent = text;
-  const say = !n.until ? "Empezar el reloj" : rest ? "Parar el reloj" : "Reiniciar el reloj";
+  const n = T;
+  if (!n || n.end) return;
+  const d = dinner(n.ids.at(-1)), far = $("other"), here = $("left"), line = other(n, d);
+  if (far.textContent !== line) { far.textContent = line; far.hidden = !line; }
+  if (line && !left(n) && $("told").textContent === "") $("told").textContent = line;
+  if (!here) return;
+  const { on, rest } = clockOf(n, d), b = document.querySelector('[data-act="timer"]'), text = clock(rest);
+  if (here.textContent !== text) here.textContent = text;
+  const say = !on ? "Empezar el reloj" : rest ? "Parar el reloj" : "Reiniciar el reloj";
   if (b.textContent !== say) b.textContent = say;
-  if (n.until && !rest && $("told").textContent === "") $("told").textContent = "Se cumplió el tiempo. Mirá si ya está.";
+  if (on && !rest && $("told").textContent === "") $("told").textContent = "Se cumplió el tiempo. Mirá si ya está.";
 }
 function draw(focus) {
   const n = T = tonight();
@@ -424,15 +449,15 @@ function draw(focus) {
 const flip = (all, x) => (all.includes(x) ? all.filter((y) => y !== x) : [...all, x]);
 const ACTS = {
   start: (n) => { n.step = 0; },
-  next: (n, d) => { n.until = 0; if (n.step >= d.steps.length) n.end = "done"; else n.step += 1; },
-  prev: (n) => { n.until = 0; n.step -= 1; },
-  swap: (n) => { const id = pick(S, n.d, n.ids); if (id) n.ids.push(id); },
-  back: (n) => { if (n.ids.length > 1) n.ids.pop(); },
-  out: (n) => { n.end = "out"; },
+  next: (n, d) => { if (n.step >= d.steps.length) { n.until = 0; n.end = "done"; } else go(n, n.step + 1); },
+  prev: (n) => go(n, n.step - 1),
+  swap: (n) => { n.until = 0; const id = pick(S, n.d, n.ids); if (id) n.ids.push(id); },
+  back: (n) => { n.until = 0; if (n.ids.length > 1) n.ids.pop(); },
+  out: (n) => { n.until = 0; n.end = "out"; },
   reopen: (n, d) => { rate(n, d, ""); n.step = n.end === "out" ? -1 : d.steps.length; n.end = ""; },
   ok: (n, d) => rate(n, d, "ok"),
   never: (n, d) => rate(n, d, "never"),
-  timer: (n, d) => { n.until = n.until && n.until > now() ? 0 : now() + d.steps[n.step - 1][1] * 60000; },
+  timer: (n, d) => { const { on, rest } = clockOf(n, d); n.until = on && rest ? 0 : now() + d.steps[n.step - 1][1] * 60000; n.on = n.step; },
 };
 // What a person said about a dinner tonight. The same press again takes it back.
 function rate(n, d, said) {

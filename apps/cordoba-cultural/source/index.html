@@ -284,9 +284,9 @@ function shorter(ids){const total=o=>sum(legs(o));let left=ids.slice(1),o=ids.sl
   return total(o)<total(ids)?o:ids}
 
 /* ---------- map ---------- */
-/* The library of the map is a file of its own. When it does not come, this takes its place and does nothing, so that the lists still work. */
+/* The library of the map is a file of its own, and on the site the streets are another one. When one of them does not come, this takes its place and does nothing, so that the lists still work. */
 const noLib=()=>{const nil=new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:nil,apply:()=>nil,construct:()=>nil,set:()=>true});return nil};
-const noMap=!window.L;if(noMap){window.L=noLib();$("#map").innerHTML='<p class="nomap"><b>El mapa no cargó.</b> La agenda, los recorridos y los lugares funcionan igual, y cada uno tiene su enlace a Google Maps. Para ver el mapa, volvé a cargar la página con señal.</p>';$(".mapbtn").hidden=true;$("#legend").hidden=true}
+const noMap=!window.L||!B.w.length;if(noMap){window.L=noLib();$("#map").innerHTML='<p class="nomap"><b>El mapa no cargó.</b> La agenda, los recorridos y los lugares funcionan igual, y cada uno tiene su enlace a Google Maps. Para ver el mapa, volvé a cargar la página con señal.</p>';$(".mapbtn").hidden=true;$("#legend").hidden=true}
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const map=L.map("map",{zoomControl:false,minZoom:11,maxZoom:19,zoomSnap:.5,maxBounds:[[-31.54,-64.42],[-31.26,-64.00]]}).setView([-31.4205,-64.1865],14.5);
 L.control.zoom({position:"topright",zoomInTitle:"Acercar",zoomOutTitle:"Alejar"}).addTo(map);

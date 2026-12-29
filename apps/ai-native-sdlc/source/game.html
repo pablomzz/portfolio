@@ -940,6 +940,9 @@ let turned = -Infinity;
 function handle(e, el) {
   const act = el.dataset.act, before = state.screen;
   if (!actions[act] || (e.timeStamp - turned < 600 && (e.detail > 1 || e.pointerType === 'touch'))) return;
+  /* A number that is not on the scale is asked for again. If the game went on, that person would be lost without a word. */
+  const wrong = act === 'reveal' || act === 'toRecap' ? app.querySelector('input[aria-invalid="true"]') : null;
+  if (wrong) { wrong.focus(); return; }
   actions[act](el);
   if (state.screen !== before) turned = e.timeStamp;
   if (!LIVE_ONLY.has(act)) render();
@@ -953,7 +956,7 @@ function markValidity(el, ok) {
   el.classList.toggle('invalid', bad);
   el.setAttribute('aria-invalid', bad);
   const words = document.getElementById(el.getAttribute('aria-describedby'));
-  if (words) words.textContent = bad ? 'A whole number from 1 to 10' : '';
+  if (words) words.textContent = bad ? 'Write a whole number from 1 to 10, or leave it empty' : '';
 }
 
 function updateButtons() {

@@ -4,7 +4,7 @@ A game for the start of a meeting, and the story of how it was built. A mistake 
 ## Must hold
 - The number that a person presses is the number at the reveal, and the guesses are still there. Check: `the reveal shows the number that the person pressed, and each guess`, `a new round starts with no number marked and no guess`
 - The screen that everyone sees shows nothing about the secret number before the reveal. Also when the game opens again. Check: `the screens show no trace of the secret number`, `a game that opens again does not show the secret number that was already pressed`
-- Only a whole number from 1 to 10 counts. Another value is never cut to fit. Check: `only whole numbers from 1 to 10 count`, `a guess of 7.5 is not kept as 7, and the box says so`
+- Only a whole number from 1 to 10 counts. Another value is never cut to fit, and the game asks for it again before it goes on. Check: `only whole numbers from 1 to 10 count`, `a guess of 7.5 is not kept as 7, and the box says so`, `a number that is not on the scale is asked for again, and loses nobody`
 - Each person who ties gets the mark, and a tie for the best reader names everyone. Check: `each person who ties for the closest guess gets the mark`, `the best reader has the smallest mean distance, and a tie names everyone`
 - A new game brings new scenes, and first the people who did not pick a number. Check: `play again brings new scenes, and first the people who did not pick a number`
 - Two players with the same name stay two players, and a name never becomes code in the page. Check: `two players with one name stay two players`, `a name cannot put code in the page`

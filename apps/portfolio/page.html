@@ -32,7 +32,7 @@ main{position:relative;display:grid;grid-template:"by go" "slides slides" "names
 h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .here{display:none}
 .go{grid-area:go;display:flex;align-items:center;padding:6px calc(var(--gutter) - 8px) 0 0}
-.go span{display:none;font-size:14px;font-variant-numeric:tabular-nums}
+.go span{min-width:44px;margin:0 -7px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.go span:empty{display:none}
 .go button{border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
 .go button::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
 .go #next::before{rotate:225deg;translate:-2px}
@@ -133,7 +133,7 @@ footer a{color:var(--link);font-size:15px;text-underline-offset:4px;display:tabl
 footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:14px}footer .fine .visits{align-self:center;font-size:14px}
 
 @media(min-width:600px){.shot img{width:100%;min-height:100%;translate:none}.slide{padding:32px 32px 0}.shot{min-height:260px;margin-right:-32px}.more dl{grid-template-columns:auto minmax(0,1fr);gap:6px 16px}.more dd+dt{margin-top:0}.more dt{font-size:15px}}
-@media(max-width:359px){.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names :is(.d,.key){display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
+@media(max-width:359px){h1{font-size:18px}.by .tongue{padding:0 6px}.names ul{grid-template-columns:repeat(2,minmax(0,1fr))}.names :is(.d,.key){display:none}.names button{padding-left:12px}.act a,.act button{padding:0 16px}}
 
 /* On a computer: the names on the left, and the slides fill the rest of the window. */
 @media(min-width:900px){
@@ -170,7 +170,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
- .go span{display:block;min-width:52px;text-align:center}.go span:empty{display:none}
+ .go span{min-width:52px;margin:0;font-size:14px}
 }
 @media(min-width:900px) and (max-width:1139px){.me .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}h1{font-size:24px}.names button{font-size:17px;gap:10px;padding-right:8px}}
 @media(min-width:900px) and (max-height:860px){.me .words{display:none}}
@@ -308,6 +308,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 </div>
 <script>
 {{saved}}
+{{address}}
 {{bring}}
 {
 // On a site of its own (apps/site/) there is no claude.ai around the page. A project that needs it has a slide that leads there.
@@ -318,7 +319,7 @@ const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
-let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0;
+let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0,put=0;   // put: the slide in the address
 const away=()=>open||reading;
 
 /* ---- the language: the browser's one, or the one that the person chose here ---- */
@@ -353,7 +354,7 @@ function own(item,again){
 }
 function turn(item,f){
  if(!f||f.dataset.lang===lang)return;
- let at='';try{at=f.contentWindow.location.hash}catch(e){}
+ let at=f.dataset.spot?'#'+f.dataset.spot:'';if(!at)try{at=f.contentWindow.location.hash}catch(e){}
  f.dataset.lang=lang;f.title=nameOf(item);
  f.contentWindow.location.replace(pageOf(item)+at);
 }
@@ -363,10 +364,15 @@ function turn(item,f){
 const at=i=>Math.min(slides[i].offsetLeft-slides[0].offsetLeft,box.scrollWidth-box.clientWidth);
 const off=i=>Math.abs(box.scrollLeft-at(i))>2;
 const nearest=()=>slides.reduce((best,_,i)=>Math.abs(at(i)-box.scrollLeft)<Math.abs(at(best)-box.scrollLeft)?i:best,0);
-// Only the picture that shows and its neighbours load, in one language, and none under an open project.
-function pictures(){if(ready&&!away())for(const i of[now,now+1,now-1])for(const img of slides[i]?.querySelectorAll('img')||[]){const src=`pictures/${img.dataset.of||slides[i].id}.${lang}.jpg`;if(img.getAttribute('src')!==src)img.src=src}}
+// Only the picture that shows and its neighbours load, in one language, and none under an open project. The neighbours wait until the first screen is there, or the person moves.
+// The browser takes the width that fits (sizes comes from build.js).
+let beside=document.readyState==='complete';
+const WIDTHS={{widths}},pictureOf=(id,width)=>`pictures/${id}.${lang}.${width}.webp`;
+function pictures(){if(ready&&!away())for(const i of beside?[now,now+1,now-1]:[now])for(const img of slides[i]?.querySelectorAll('img')||[]){const id=img.dataset.of||slides[i].id,src=pictureOf(id,WIDTHS.at(-1));if(img.getAttribute('src')!==src){img.srcset=WIDTHS.map(w=>`${pictureOf(id,w)} ${w}w`).join();img.src=src}}}
+addEventListener('load',()=>{beside=true;pictures()},{once:true});
 const isProject=i=>i>0&&i<last;   // the first slide says where to start and the last one is about Pablo, so they have no number
 function mark(i){
+ if(begun&&i!==now)beside=true;
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  $('#count').textContent=isProject(i)?`${i} / ${last-1}`:'';
@@ -376,6 +382,8 @@ function mark(i){
 // On a phone the row takes the height of the slide that shows. During a swipe it only grows, from the middle of the way on.
 const desk=matchMedia('(min-width:900px)');
 function fit(grow){if(desk.matches||away())return;const high=slides[now].offsetHeight,was=parseFloat(box.style.height)||0;if(high)box.style.height=(grow?Math.max(high,was):high)+'px'}
+// #coreuta opens a project, so its slide is #projects--coreuta. A project that opens on another page has only its slide.
+const slideAt=i=>`#${marked}${'away'in slides[i].dataset?slides[i].id:'projects'+(i?'--'+slides[i].id:'')}`;
 // Only the slide that shows takes the focus and is read aloud. The names reach all the others.
 function settle(){
  clearTimeout(timer);
@@ -390,6 +398,7 @@ function settle(){
  clearTimeout(rest);tries=0;
  if(aim===i)rest=setTimeout(()=>{if(aim!==null&&!off(aim))aim=null;fit()},1000);else aim=null;   // a late movement of ours is put right, and is never taken for the person's
  if(i!==now)mark(i);
+ if(ready&&i!==put){put=i;ADDRESS.write(slideAt(i))}
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  fit();
  // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it. A person who walks along the names stays there.
@@ -447,7 +456,7 @@ for(const s of slides.slice(1,last)){const b=$('.act button',s);b.onclick=()=>de
 /* ---- an open project. It stays open behind the others, so a switch loses nothing ---- */
 function start(item){
  const f=document.createElement('iframe');
- f.title=nameOf(item);f.dataset.lang=lang;own(item);
+ f.title=nameOf(item);f.dataset.lang=lang;f.dataset.spot=part;own(item);
  f.allow='microphone; autoplay; clipboard-write; fullscreen';
  f.src=pageOf(item)+(part?'#'+part:'');
  // It comes in softly when it is ready, or after two seconds when something in it is slow. A page that is not a project (a lost connection, a missing file) stays hidden, and the note says so.
@@ -456,7 +465,9 @@ function start(item){
  const come=()=>{if(!real())return false;f.classList.remove('coming');if(open===item)$('#note').replaceChildren();return true};
  // The button to go back of the browser can bring a page from before a change of language. It turns too, and one behind waits for its turn in enter().
  const tongue=()=>{try{const at=f.contentWindow.location.pathname.split(`projects/${item.id}/`)[1];if(at!==undefined)f.dataset.lang=/^(es|en)\//.test(at)?at.slice(0,2):item.dataset.language}catch(e){}};
- f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang)turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
+ // On the site, with no connection, the survival guide can come in the one language that the browser has. Asking again would not help.
+ const only=()=>{try{return/[?&]instead=/.test(f.contentWindow.location.search)}catch(e){return false}};
+ f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang&&!only())turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200)});setTimeout(come,2000);
  running.set(item.id,f);frames.append(f);
  return f;
 }
@@ -471,22 +482,26 @@ function sorry(item,f){
 function enter(item){
  quiet(item);unread();
  let f=running.get(item.id);
+ const runs=Boolean(f),asked=runs&&part&&part!==f.dataset.spot;if(asked)f.dataset.spot=part;
  // While a project opens, its name is on the light of its colour.
  if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('.say',item).textContent));f=start(item)}
  else if(f.dataset.lang!==lang)turn(item,f);
- else if(part){f.contentWindow.location.hash=part;f.contentWindow.location.reload()}
+ else if(asked){const w=f.contentWindow;if(w.location.pathname.endsWith('/index.html')){w.location.hash=part;w.location.reload()}else w.location.replace(`${pageOf(item)}#${part}`)}   // or a page of its own, such as a tool
  part='';open=item;mark(slides.indexOf(item));
  root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
  for(const[id,x]of running)x.hidden=id!==item.id;
  for(const a of document.querySelectorAll('#bar .to'))a.dataset.id===item.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  pick.value=item.id;title();
  if(marked){$('#bar .back').href=`${HOME.address}#${item.id}`;$('#menu summary span').textContent=nameOf(item)}
+ if(runs&&!asked)follow();
  f.focus();
 }
+// The address follows the screen of the open project.
+function follow(){const spot=running.get(open.id)?.dataset.spot;ADDRESS.write(`#${marked}${open.id}${spot?'--'+spot:''}`)}
 function leave(){
  if(!away())return;
  quiet(null);
- const item=away(),way=reading?.dataset.url?'.how':'.act a';open=null;hand=false;
+ const item=away(),way=reading?.dataset.url?'.how':'.act a';open=null;hand=false;put=-1;
  if(reading){unread();scrollTo(0,0)}
  root.classList.remove('open');app.hidden=true;title();
  show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
@@ -510,7 +525,7 @@ function quiet(next){
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
 const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],...(SITE?{}:{progress:['progress']})};   // views that no slide has
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
-const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(spot&&!part&&item)part=spot;if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);part=''};
+const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(SAVED.idOf(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
 addEventListener('hashchange',go);
 /* ---- a person who came from the site: the way back goes there, and so does each project that opens there. Only a plain link can leave this page: claude.ai blocks window.open for most people. ---- */
 const there=id=>Boolean(marked)&&HOME.here.includes(id);
@@ -540,6 +555,8 @@ pick.addEventListener('keydown',e=>{if(e.key==='Enter'&&open&&pick.value!==open.
 pick.addEventListener('pointerdown',()=>{walk=false});
 pick.addEventListener('change',()=>{if(!walk)location.hash=pick.value;walk=false});
 pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
+// The name of the open project in the bar goes nowhere, so a press on it adds no step.
+for(const a of document.querySelectorAll('#bar .to'))a.addEventListener('click',e=>{if(a.getAttribute('aria-current')&&!a.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)e.preventDefault()});
 
 const bring=takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 /* What inside.js, in each page of a project, needs from this page. */
@@ -551,6 +568,8 @@ window.PORTFOLIO={
  // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
  byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
  brought:id=>bring.give(id),
+ // A project says which screen it shows, also while it waits behind another one.
+ at(from,name){for(const[id,f]of running)if(f.contentWindow===from){f.dataset.spot=ADDRESS.part(name);if(open?.id===id)follow()}},
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';const to='#'+marked+id;if(location.hash===to)go();else location.hash=to},
 };
 wide=box.clientWidth;settle();

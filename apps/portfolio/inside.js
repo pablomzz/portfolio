@@ -1,8 +1,9 @@
-/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does four things:
+/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does five things:
    - the project gets its own part of the browser storage, so two projects can use the same name for what they save;
    - the project gets its own part of the database, and the portfolio's connection to claude.ai;
    - a link to another project opens it in the portfolio;
-   - a project that reads a file of its own data can take the one that the person brought to the view #progress.
+   - a project that reads a file of its own data can take the one that the person brought to the view #progress;
+   - the address of the portfolio follows the screen of the project, so a reload or a shared link opens that screen.
    Outside the portfolio it does nothing, so a project's page also works alone. */
 (function () {
   const id = document.currentScript.dataset.project, store = document.currentScript.dataset.store || id, other = document.currentScript.dataset.other;
@@ -182,6 +183,19 @@
 
   /* ---- what the person brought from an old page (bring.js): the text of the project's own file, once ---- */
   window.PORTFOLIO_BRINGS = () => host.PORTFOLIO.brought(id);
+
+  /* ---- the address: the portfolio hears the name of the screen that shows, and writes it in its own address. It is what the project has after
+     its own #, or the name of its page when that is another one than index.html. A screen with no name there says it with PORTFOLIO_AT, and
+     "" when it closes. The first screen of a project adds nothing. Never give a name that a person typed: an address is for everyone. ---- */
+  if (window.parent === host) {
+    const began = location.hash, page = location.pathname.split("/").pop().replace(/\.html$/, ""), whole = page !== "" && page !== "index";
+    let said = null, up = false;
+    const tell = () => { if (up) host.PORTFOLIO.at(window, said && said.hash === location.hash ? said.name : whole ? page : location.hash.slice(1)); };
+    window.PORTFOLIO_AT = (name) => { said = name ? { name, hash: location.hash } : null; tell(); };
+    for (const kind of ["pushState", "replaceState"]) { const was = history[kind]; history[kind] = function (...a) { was.apply(this, a); tell(); }; }
+    for (const kind of ["hashchange", "popstate"]) window.addEventListener(kind, tell);
+    window.addEventListener("DOMContentLoaded", () => { up = true; if (began || whole) tell(); else host.PORTFOLIO.at(window, ""); });
+  }
 
   /* ---- links: another project opens here, and a page of the web opens in a new tab. In this frame it would take the place of
      the project, or stay blank, because many sites refuse a frame. ---- */

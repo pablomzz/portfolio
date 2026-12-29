@@ -205,5 +205,8 @@
  "mediana": "medium one",
  "medianas": "medium ones",
  "feta": "slice",
- "fetas": "slices"
+ "fetas": "slices",
+ "Se cumplió el tiempo del paso ${0}. Mirá si ya está.": "The time of step ${0} is up. See if it is ready.",
+ "Si empezás este, aquel se corta.": "If you start this one, that one stops.",
+ "El reloj del paso ${0} sigue: ${1}.${2}": "The timer of step ${0} is still on: ${1}.${2}"
 }

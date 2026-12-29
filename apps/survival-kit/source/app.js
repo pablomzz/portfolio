@@ -36,13 +36,28 @@ function drawCal(){
 $('#zona').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zona=b.dataset.z;store.set('zona',zona);drawCal()});
 drawCal();
 
-/* Listas */
+/* Los precios y las cantidades: un solo lugar. Los leen la calculadora, las listas, los doce meses y los tres niveles.
+   Relevados de octubre a diciembre de 2026 (la nota debajo de la calculadora dice dónde). Por persona y por día: cuánto, la unidad, su precio, y si se relevó (1) o es una estimación (0). */
+const PRECIOS=[
+ ['Arroz',0.2,'kg',4500,1],['Fideos secos',0.15,'kg',6440,1],['Legumbres secas o en lata',0.1,'kg',3500,1],
+ ['Verduras en lata / puré',0.3,'kg',3500,1],['Fruta en lata o seca',0.25,'kg',4000,0],['Leche larga vida',0.26,'L',1850,1],
+ ['Atún, caballa, picadillo',0.15,'kg',19000,1],['Aceite',0.036,'L',5400,1],['Yerba (si toman mate)',0.033,'kg',7900,1]];
+const FILTRO=37500;
+const money=n=>(/^en/.test(document.documentElement.lang)?'ARS ':'$')+fmt(n);
+const despensa=(p,d)=>PRECIOS.reduce((t,x)=>t+p*d*x[1]*x[3],0);
+const redondo=n=>Math.round(n/5000)*5000;   /* para un precio con ~ */
+const litros=(p,d,hig=false,masc=0)=>p*d*(3+(hig?1:0))+masc*d;   /* 3 L por persona por día para beber y cocinar, +1 L de higiene, 1 L por mascota */
+const hogar={p:4,m:1,hig:true};   /* lo que dice la calculadora */
+const aguaTxt=()=>(hogar.p===1?'Para 1 persona':'Para '+hogar.p+' personas')+', para beber y cocinar: '+fmt(litros(hogar.p,3))+' L para 3 días, '+fmt(litros(hogar.p,14))+' L para 14 días.'+(hogar.hig||hogar.m?' Con la higiene o las mascotas que marcaste en la calculadora: '+fmt(litros(hogar.p,3,hogar.hig,hogar.m))+' L y '+fmt(litros(hogar.p,14,hogar.hig,hogar.m))+' L.':'');
+
+/* Listas. El nombre en castellano de cada lista es también la clave de lo que se guarda (done, tab), así que no cambia. LN es el nombre que se ve, y se traduce. */
+const LN={'Agua':'Agua','Comida':'Comida','Luz y energía':'Luz y energía','Salud':'Salud','Papeles y red':'Papeles y red','Comunicación':'Comunicación','Casa':'Casa','Botiquín':'Botiquín','Auto':'Auto','Mochila':'Mochila'};
 const L={
  'Agua':[
-  ['Bidones o botellas aptas para alimentos llenos: 3–4 L por persona por día','Para 4 personas: 36 L para 3 días, 168 L para 14 días'],
+  ['Bidones o botellas aptas para alimentos llenos: 3–4 L por persona por día',aguaTxt],
   ['Rotar el agua guardada cada 6 meses','Anotá la fecha de llenado en cada bidón'],
   ['Lavandina común sin perfume para potabilizar','2 gotas por litro y esperar 30 minutos'],
-  ['Filtro de agua (tipo Sawyer Mini u otro de 0,1 micras)','~$37.500 importado, a precios de diciembre de 2026; no saca toxinas de algas'],
+  ['Filtro de agua (tipo Sawyer Mini u otro de 0,1 micras)','~'+money(FILTRO)+' importado, a precios de diciembre de 2026; no saca toxinas de algas'],
   ['Olla y combustible para hervir agua','Hervor fuerte 3 minutos'],
   ['Bolsas de consorcio y aserrín/arena para inodoro sin agua','Si no hay agua, no tires la cadena'],
   ['Saber cerrar la llave de paso de agua y gas','Probalo hoy, no el día del problema']],
@@ -129,35 +144,33 @@ const areas=Object.keys(L);/* nuevas áreas: Botiquín, Auto */
 let done=store.get('done',{});
 let cur=store.get('tab',areas[0]);if(!L[cur])cur=areas[0];
 const key=(a,i)=>a+'|'+i;
-function drawTabs(){const had=$('#tabs').contains(document.activeElement);$('#tabs').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;return '<button role="tab" aria-selected="'+(a===cur)+'" data-a="'+esc(a)+'">'+esc(a)+' · '+n+'/'+L[a].length+'</button>'}).join('');if(had)$('#tabs [aria-selected=true]').focus({preventScroll:true})}
-function drawList(){$('#lst').innerHTML=L[cur].map((x,i)=>'<li><label class="chk"><input type="checkbox" data-k="'+esc(key(cur,i))+'"'+(done[key(cur,i)]?' checked':'')+'><span>'+esc(x[0])+'</span></label>'+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</li>').join('')}
-function drawMeter(){let t=0,d=0;$('#bars').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;t+=L[a].length;d+=n;const p=Math.round(n/L[a].length*100);return '<div><span>'+esc(a)+'</span><span class="tr"><i style="width:'+p+'%"></i></span><span>'+p+'%</span></div>'}).join('');const p=t?Math.round(d/t*100):0;$('#ringPct').textContent=p+'%';$('#ringArc').setAttribute('stroke-dasharray',(p/100*106.8).toFixed(1)+' 107');$('#ringArc').style.opacity=p?1:0}
+function drawTabs(){const had=$('#tabs').contains(document.activeElement);$('#tabs').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;return '<button role="tab" aria-selected="'+(a===cur)+'" data-a="'+esc(a)+'">'+esc(LN[a])+' · '+n+'/'+L[a].length+'</button>'}).join('');if(had)$('#tabs [aria-selected=true]').focus({preventScroll:true})}
+function drawList(){$('#lst').innerHTML=L[cur].map((x,i)=>{const sm=typeof x[1]==='function'?x[1]():x[1];return '<li><label class="chk"><input type="checkbox" data-k="'+esc(key(cur,i))+'"'+(done[key(cur,i)]?' checked':'')+'><span>'+esc(x[0])+'</span></label>'+(sm?'<small>'+esc(sm)+'</small>':'')+'</li>'}).join('')}
+function drawMeter(){let t=0,d=0;$('#bars').innerHTML=areas.map(a=>{const n=L[a].filter((x,i)=>done[key(a,i)]).length;t+=L[a].length;d+=n;const p=Math.round(n/L[a].length*100);return '<div><span>'+esc(LN[a])+'</span><span class="tr"><i style="width:'+p+'%"></i></span><span>'+p+'%</span></div>'}).join('');const p=t?Math.round(d/t*100):0;$('#ringPct').textContent=p+'%';$('#ringArc').setAttribute('stroke-dasharray',(p/100*106.8).toFixed(1)+' 107');$('#ringArc').style.opacity=p?1:0}
 function allChk(){drawTabs();drawList();drawMeter()}
 store.on('done',()=>{done=store.get('done',done);tick('#lst input',c=>done[c.dataset.k]);drawTabs();drawMeter()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;store.set('tab',cur);allChk()});
 $('#lst').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];store.set('done',done);drawTabs();drawMeter()});
 $('#btnReset').addEventListener('click',()=>{if(!$('#btnReset').dataset.c){$('#btnReset').dataset.c=1;$('#btnReset').textContent='Tocá otra vez para confirmar';return}delete $('#btnReset').dataset.c;$('#btnReset').textContent='Borrar todas las marcas';done={};store.set('done',done);allChk()});
-$('#btnCopyList').addEventListener('click',async()=>{const t=areas.map(a=>{const f=L[a].filter((x,i)=>!done[key(a,i)]);return f.length?a.toUpperCase()+'\n'+f.map(x=>'[ ] '+x[0]).join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Copiado.'}catch(e){$('#copyMsg').textContent='No se pudo copiar en este navegador.'}});
+$('#btnCopyList').addEventListener('click',async()=>{const t=areas.map(a=>{const f=L[a].filter((x,i)=>!done[key(a,i)]);return f.length?LN[a].toUpperCase()+'\n'+f.map(x=>'[ ] '+x[0]).join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Copiado.'}catch(e){$('#copyMsg').textContent='No se pudo copiar en este navegador.'}});
 allChk();
 
 /* Calculadora */
 const cin=['cPer','cDias','cMas','cTorre','cHig'];
 const cs=store.get('calc',null,{});if(cs)cin.forEach(id=>{const el=$('#'+id);if(cs[id]!==undefined){if(el.type==='checkbox')el.checked=cs[id];else el.value=cs[id]}});
 /* Un número fuera de lugar no se usa en silencio: la cuenta toma el más cercano (o el último bueno, si no hay ninguno) y lo dice debajo. */
-const cGood={cPer:4,cMas:1};let cSaid='';
+const cGood={cPer:4,cMas:1};let cSaid='',aSaid=aguaTxt();
 function cNum(id,end){const el=$('#'+id),no=$('#'+id+'N'),lo=+el.min,hi=+el.max,v=el.value.trim(),n=v===''||isNaN(v)?cGood[id]:Math.min(hi,Math.max(lo,Math.round(+v))),ok=v!==''&&+v===n;
  cGood[id]=n;if(!ok)no.textContent='Va de '+lo+' a '+hi+'. Calculamos con '+n+'.';else if(!end)no.textContent='';
  if(end&&!ok)el.value=n;el.setAttribute('aria-invalid',String(!ok&&!end));return n}
 function calc(end){
  const p=cNum('cPer',end),d=+$('#cDias').value,m=cNum('cMas',end),hig=$('#cHig').checked,torre=$('#cTorre').checked;
  const st={};cin.forEach(id=>{const el=$('#'+id);st[id]=el.type==='checkbox'?el.checked:id in cGood?String(cGood[id]):el.value});store.set('calc',st);
- const agua=p*d*(3+(hig?1:0))+m*d;
- const items=[
-  ['Arroz',p*d*0.2,'kg',4500,1],['Fideos secos',p*d*0.15,'kg',6440,1],['Legumbres secas o en lata',p*d*0.1,'kg',3500,1],
-  ['Verduras en lata / puré',p*d*0.3,'kg',3500,1],['Fruta en lata o seca',p*d*0.25,'kg',4000,0],['Leche larga vida',p*d*0.26,'L',1850,1],
-  ['Atún, caballa, picadillo',p*d*0.15,'kg',19000,1],['Aceite',p*d*0.036,'L',5400,1],['Yerba (si toman mate)',p*d*0.033,'kg',7900,1]];
+ Object.assign(hogar,{p,m,hig});{const t=aguaTxt();if(t!==aSaid){aSaid=t;if(cur==='Agua')drawList()}}   /* solo si cambia: un toque en la lista no se pierde */
+ const agua=litros(p,d,hig,m);
+ const items=PRECIOS.map(x=>[x[0],p*d*x[1],...x.slice(2)]);
  let tot=0;
- $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?fmt1(q):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+'$'+fmt(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total a precios de diciembre de 2026</b></td><td></td><td class="n"><b>$'+fmt(tot)+'</b></td></tr></tbody>';
+ $('#cTab').innerHTML='<thead><tr><th>Producto</th><th style="text-align:right">Cantidad</th><th style="text-align:right">Costo aprox.</th></tr></thead><tbody>'+items.map(x=>{const q=x[1];const c=x[3]?q*x[3]:null;if(c)tot+=c;return '<tr><td>'+x[0]+'</td><td class="n">'+(q<10?fmt1(q):fmt(q))+' '+x[2]+'</td><td class="n">'+(c?(x[4]?'':'<span class="note" title="Estimado, sin relevamiento">≈ </span>')+money(c):'<span class="note">estimar</span>')+'</td></tr>'}).join('')+'<tr><td><b>Total a precios de diciembre de 2026</b></td><td></td><td class="n"><b>'+money(tot)+'</b></td></tr></tbody>';
  const bid=Math.ceil(agua/20);
  const said='<div><small>Agua total</small><span class="big">'+fmt(agua)+' L</span><small>≈ '+bid+' bidones de 20 L</small></div><div><small>Comida total</small><span class="big">'+fmt(p*d*1.45)+' kg</span><small>≈ 1,45 kg por persona por día</small></div>'+(torre?'<div style="grid-column:1/-1"><small>Edificio con bomba</small>En un apagón el tanque se vacía en horas. Guardá el agua en tu departamento, no en la terraza, y tené un balde para el inodoro.</div>':'');
  if(said!==cSaid){cSaid=said;$('#cRes').innerHTML=said}
@@ -247,18 +260,18 @@ const SA=[
 ];
 $('#saberL').innerHTML=SA.map((s,i)=>'<details><summary>'+s[0]+'</summary><ul>'+s[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
 
-/* 12 meses */
+/* 12 meses, para un hogar de 4 personas */
 const WK=[
- ['Agua para 3 días','Llenar y fechar bidones: 36 L para 4 personas. Comprar lavandina sin perfume. Anotar los teléfonos útiles en la heladera.',15000],
+ ['Agua para 3 días','Llenar y fechar bidones: '+fmt(litros(4,3))+' L para 4 personas, para beber y cocinar. Comprar lavandina sin perfume. Anotar los teléfonos útiles en la heladera.',15000],
  ['Luz sin red','Linterna o lámpara LED por persona, pilas, power banks y una radio a pilas. Enero y febrero traen calor extremo y cortes.',90000],
  ['Mosquitos fuera','Mosquiteros en ventanas, descacharrado semanal y repelente para todas las personas, antes del pico de dengue de marzo y abril.',40000],
  ['Plan familiar','Con la vuelta a la rutina, completar el plan de esta página con toda la familia y pegarlo en la heladera.',0],
- ['Despensa de 7 días','Arroz, fideos, polenta, legumbres, latas, aceite, yerba, leche larga vida. Se arma de a poco, sumando algo en cada compra.',110000],
+ ['Despensa de 7 días','Arroz, fideos, polenta, legumbres, latas, aceite, yerba, leche larga vida. Se arma de a poco, sumando algo en cada compra.',redondo(despensa(4,7))],
  ['Botiquín y medicación','Un mes de medicación crónica, sales de rehidratación, paracetamol, repelente. Antes del frío, revisar vacunas.',60000],
  ['Lo que sabés hacer','Anotar qué podés ofrecer a la red, copias de documentos en bolsa hermética y algo de efectivo chico por si se cae el sistema de pagos. En las Sierras, mochila de evacuación y perímetro limpio antes de julio.',0],
  ['Vecinas, vecinos y RCP','Una charla de vereda o un grupo del edificio o la vecindad; anotarse al curso gratuito de RCP de Defensa Civil.',0],
  ['Red de intercambio','Sumarte o armar un banco de tiempo, una feria de canje o una compra comunitaria en la vecindad.',0],
- ['Despensa a 14 días y agua a 7','Duplicar la despensa y llegar a ~84 L de agua, mejor si se compra en conjunto.',120000],
+ ['Despensa a 14 días y agua a 7','Duplicar la despensa y llegar a ~'+fmt(litros(4,7))+' L de agua para beber y cocinar, mejor si se compra en conjunto.',redondo(despensa(4,14))-redondo(despensa(4,7))],
  ['Casa lista para tormentas','Antes de la temporada de lluvias: limpiar canaletas, podar ramas, revisar el techo y subir papeles y objetos de valor.',0],
  ['Filtro, anafe y simulacro','Filtro de agua, anafe con cartuchos y un "apagón de prueba" de una tarde para ver qué falta. Después, a celebrar el año.',90000]];
 const MES=['Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre'];
@@ -266,9 +279,12 @@ const MES=['Diciembre','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio',
 const WK_OLD=[0,3,7,5,2,4,1,10,9,8,6,11];
 let wd=store.get('mes',null,{});
 if(!wd){wd={};const ow=store.get('wk',{});WK_OLD.forEach((o,m)=>{if(ow[o])wd[m]=1});store.set('mes',wd)}
-$('#wk').innerHTML=WK.map((w,i)=>'<label'+(i===nowM?' class="now"':'')+'><input type="checkbox" data-i="'+i+'"'+(wd[i]?' checked':'')+'><span class="w">'+MES[i]+(i===nowM?' · este mes':'')+(w[2]?' · ~$'+fmt(w[2]):' · sin costo')+'</span><b>'+w[0]+'</b><small>'+w[1]+'</small></label>').join('');
-function wkTot(){const t=WK.reduce((a,w)=>a+w[2],0),d=WK.reduce((a,w,i)=>a+(wd[i]?w[2]:0),0),n=Object.keys(wd).length;$('#wkTot').textContent='Hechos '+n+' de 12 pasos · Gasto total estimado en el año, a precios de diciembre de 2026, $'+fmt(t)+' (unos $'+fmt(Math.round(t/12/1000)*1000)+' por mes), ya cubierto $'+fmt(d)+' (se puede bajar mucho comprando en conjunto). Los montos de equipos son estimaciones: verificá precios.'}
+$('#wk').innerHTML=WK.map((w,i)=>'<label'+(i===nowM?' class="now"':'')+'><input type="checkbox" data-i="'+i+'"'+(wd[i]?' checked':'')+'><span class="w">'+MES[i]+(i===nowM?' · este mes':'')+(w[2]?' · ~'+money(w[2]):' · sin costo')+'</span><b>'+w[0]+'</b><small>'+w[1]+'</small></label>').join('');
+function wkTot(){const t=WK.reduce((a,w)=>a+w[2],0),d=WK.reduce((a,w,i)=>a+(wd[i]?w[2]:0),0),n=Object.keys(wd).length;$('#wkTot').textContent='Hechos '+n+' de 12 pasos · Gasto total estimado en el año, a precios de diciembre de 2026, '+money(t)+' (unos '+money(Math.round(t/12/1000)*1000)+' por mes), ya cubierto '+money(d)+' (se puede bajar mucho comprando en conjunto). Los montos de equipos son estimaciones: verificá precios.'}
 $('#wk').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;if(e.target.checked)wd[i]=1;else delete wd[i];store.set('mes',wd);wkTot()});wkTot();
+/* los tres niveles: la despensa y el filtro salen de los mismos precios, y los rangos llevan la moneda de la página */
+$('#lvPan').textContent=money(redondo(despensa(4,14)));$('#lvFil').textContent=money(FILTRO);
+document.querySelectorAll('[data-ars]').forEach(td=>{const[a,b]=td.dataset.ars.split('-').map(Number);td.textContent=money(a)+'–'+fmt(b)});
 store.on('mes',()=>{wd=store.get('mes',wd);tick('#wk input',c=>wd[c.dataset.i]);wkTot()});
 
 
@@ -349,7 +365,7 @@ const CH={{library}};
 let libC=store.get('libC',null,''),libF='';
 const LFN={es:['esencial','esenciales'],ut:['útil','útiles'],lp:['de largo plazo','de largo plazo']};
 function libCount(c,f){return(c.h.match(new RegExp('data-p="[^"]*\\b'+f+'\\b','g'))||[]).length}
-function libGrid(){$('#libG').innerHTML=CH.map(c=>{const k=libF?libCount(c,libF):0;if(libF&&!k)return'';return'<button data-c="'+c.n+'" aria-current="'+(c.n===libC)+'"><span class="nn">'+(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+(libF?' · '+k+(k===1?' ficha '+LFN[libF][0]:' fichas '+LFN[libF][1]):(c.es?' · '+c.es+' esenciales':''))+'</span><b>'+esc(c.t)+'</b><span title="'+esc(c.d)+'">'+esc(c.d)+'</span></button>'}).join('')}
+function libGrid(){$('#libG').innerHTML=CH.map(c=>{const k=libF?libCount(c,libF):0;if(libF&&!k)return'';return'<button data-c="'+c.n+'" aria-current="'+(c.n===libC)+'"><span class="nn">'+(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+(libF?' · '+k+(k===1?' ficha '+LFN[libF][0]:' fichas '+LFN[libF][1]):(c.es?' · '+c.es+' esenciales':''))+(c.l?' · en castellano':'')+'</span><b>'+esc(c.t)+'</b><span title="'+esc(c.d)+'">'+esc(c.d)+'</span></button>'}).join('')}
 /* lleva el foco (y la vista) a una ficha del lector, así la tecla Tab sigue desde ahí */
 function libGo(s){const b=$('#libMbody'),h=s.querySelector('h3,h4')||s;s.hidden=false;b.scrollTop=s.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-12;h.tabIndex=-1;h.focus({preventScroll:true})}
 /* en la página en inglés, un capítulo que sigue en castellano lleva su idioma (build.js); lo que agrega la página ahí adentro, no */
@@ -357,16 +373,18 @@ function libLang(){const own=$('#libR>div[lang]'),page=document.documentElement.
 function libOpen(n,sec,scroll){const c=CH.find(x=>x.n===n);if(!c)return;libC=n;store.set('libC',n);libGrid();
  $('#libR').innerHTML='<div class="rhead"><h3>'+(c.n==='00'?'Capítulo inicial':c.n)+' · '+esc(c.t)+'</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="rPrev">Anterior</button><button id="rNext">Siguiente</button></div></div>'+c.h;
  const fis=[...document.querySelectorAll('#libR h3.fi')];
- if(fis.length){const toc=document.createElement('nav');toc.className='toc';toc.setAttribute('aria-label','Fichas del capítulo');toc.innerHTML='<b>'+fis.length+' fichas en este capítulo</b><ol>'+fis.map(f=>'<li><a href="#'+f.parentElement.id+'">'+f.innerHTML+'</a></li>').join('')+'</ol>';$('#libR .rhead').after(toc);
+ if(fis.length){const toc=document.createElement('nav');toc.className='toc';toc.setAttribute('aria-label','Fichas del capítulo');toc.innerHTML='<b>'+fis.length+' fichas en este capítulo</b><ol>'+fis.map(f=>'<li><a href="#'+f.parentElement.id+'">'+f.innerHTML+'</a></li>').join('')+'</ol>';($('#libR>.rhead+.note[lang]')||$('#libR .rhead')).after(toc);
   toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const s=$('#libR #'+a.getAttribute('href').slice(1));if(s)libGo(s)})}
  if(window.prepFicPaint)window.prepFicPaint($('#libR'),c.n);libFilter();libLang();
  $('#rPrev').onclick=()=>{const i=CH.findIndex(x=>x.n===n);if(i>0){libOpen(CH[i-1].n,null,true);$('#rPrev').focus()}};
  $('#rNext').onclick=()=>{const i=CH.findIndex(x=>x.n===n);if(i<CH.length-1){libOpen(CH[i+1].n,null,true);$('#rNext').focus()}};
  const open=scroll||sec;if(open)libMopen(c,sec&&$('#libR #'+sec));
  const body=$('#libMbody');if(sec){const el=$('#libR #'+sec);if(el){el.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>libGo(el)))}}else if(open)body.scrollTop=0;}
-function libMopen(c,at){const m=$('#libM');$('#libMt').textContent=(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+' · '+c.t;if(m.hidden){libMy=scrollY;m.hidden=false;document.documentElement.classList.add('libMon');try{history.pushState({libM:1},'')}catch(e){}libMret=document.activeElement;if(!at)setTimeout(()=>$('#libMx').focus({preventScroll:true}),30)}}
+function libMopen(c,at){const m=$('#libM');$('#libMt').textContent=(c.n==='00'?'Capítulo inicial':'Capítulo '+c.n)+' · '+c.t;if(m.hidden){libMy=scrollY;m.hidden=false;document.documentElement.classList.add('libMon');try{history.pushState({libM:1},'')}catch(e){}libMret=document.activeElement;if(!at)setTimeout(()=>$('#libMx').focus({preventScroll:true}),30)}libAt('cap-'+c.n)}
+/* dentro del portfolio, su dirección sigue al capítulo abierto. Al cerrarlo queda la biblioteca, o la sección que dice la dirección */
+const libAt=n=>{if(window.PORTFOLIO_AT)window.PORTFOLIO_AT(n)};
 let libMret=null,libMy=0;
-function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)window.prepBack()}catch(e){}}const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
+function libMclose(fromPop){const m=$('#libM');if(m.hidden)return;m.hidden=true;document.documentElement.classList.remove('libMon');const y=libMy,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);setTimeout(rs,220);if(!fromPop){try{if(history.state&&history.state.libM)window.prepBack()}catch(e){}}libAt(/^#cap-/.test(location.hash)?'biblioteca':'');const g=$('#libG button[data-c="'+libC+'"]');(g||libMret)&&(g||libMret).focus({preventScroll:true})}
 $('#libMx').addEventListener('click',()=>libMclose());$('#libMc').addEventListener('click',()=>libMclose());$('#libMscrim').addEventListener('click',()=>libMclose());
 addEventListener('popstate',()=>{if(!$('#libM').hidden)libMclose(true)});
 addEventListener('hashchange',()=>{if(!$('#libM').hidden)libMclose(true)});
