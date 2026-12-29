@@ -1,5 +1,7 @@
 # Vaivén: a kit for getting closer
 
+**Status: decommissioned.** The portfolio still opens it, in its last group, and it gets no new work.
+
 The first screen shows five tools, and one tap starts one: Ocho minutos (a message that asks for a short call), Hace mucho (a message to someone you miss), Una canción (one song per person and its story), Cuatro (twelve questions for the table) and the 36 questions for two people. One more tap shows seven others. The page is a claude.ai artifact: https://claude.ai/artifact/PQwCrtzJ5JDzMan9ad3jnB. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here

@@ -1,6 +1,8 @@
 # Dinner, Decided (Cena Resuelta)
 
-One dinner for tonight, already chosen, for people who do not want to decide and who cook little. It is a prototype. It is in the portfolio, and its source is in Spanish.
+**Status: decommissioned.** The portfolio still opens it, in its last group, and it gets no new work.
+
+One dinner for tonight, already chosen, for people who do not want to decide and who cook little. It is in the portfolio, and its source is in Spanish.
 
 ## How it works
 
