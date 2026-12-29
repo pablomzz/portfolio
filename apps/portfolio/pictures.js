@@ -24,13 +24,15 @@ const { build: loJusto } = require("../lo-justo/build.js");
 // The width is for a page that needs a wider screen to show its cards well.
 const site = (id) => (dest) => fs.cpSync(path.join(__dirname, "..", id, "site"), dest, { recursive: true });
 const PROJECTS = {
-  "ai-coach-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; } },   // without claude.ai a line says that the advisors are off
+  // Without claude.ai a line says that the advisors are off. A browser that a script drives opens "Today", with two steps to set up. A person sees the Overview first, so the picture shows that.
+  "ai-coach-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; }, ready: async (page) => { await page.click("#tab-overview"); await page.waitForSelector("#sec-overview:not([hidden]) .pick-go"); await page.mouse.move(0, 0); } },
   "job-funnel": { build: jobFunnel, width: 1920, shared: ["jobs-core.json", "jobs-detail.json", "companies.json"], ready: async (page) => { await page.waitForSelector(".card", { state: "attached" }); await page.click('[data-pf="look"]'); } },
   "survival-kit": { build: survivalKit },
   "roleplay-academy": { build: site("roleplay-academy"),
     // The page needs window.claude to start. Here it gets one that never answers.
     claude: () => { window.claude = { use: async () => () => new Promise(() => {}) }; } },
-  "noche-de-los-museos": { build: site("noche-de-los-museos") },
+  // The picture shows a walk that is open, with its line on the map, because the walks work on any day.
+  "noche-de-los-museos": { build: site("noche-de-los-museos"), ready: async (page) => { await page.click('.cards [data-route="imprescindibles"]'); await page.waitForSelector("#view ol.stops li"); await page.mouse.move(0, 0); } },
    // The routes change each week: the picture shows the first one that goes out.
   "cordoba-cultural": { build: cordoba, ready: async (page) => { await page.click("#tab-recorridos"); await page.click('[data-open^="route:"]'); } },
   // The dinner changes each night: the picture shows the one with the polenta.

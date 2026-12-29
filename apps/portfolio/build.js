@@ -94,8 +94,8 @@ const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${
 
 // A site of its own cannot give a project what it needs from claude.ai, so there that project opens on claude.ai.
 const isAway = (p, site) => Boolean(site) && !site.here.includes(p.id);
-const wayTo = (p, site) => (isAway(p, site) ? `href="${HUB}#${MARK}${p.id}" target="_blank" rel="noopener"` : `href="#${p.id}"`);
-const door = (p, site, en = "Open", spanish = "Abrir") => `${wayTo(p, site)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : `<span data-es="${spanish}">${en}`}`;
+const wayTo = (p, site, part) => { const to = p.id + (part ? "--" + part : ""); return isAway(p, site) ? `href="${HUB}#${MARK}${to}" target="_blank" rel="noopener"` : `href="#${to}"`; };
+const door = (p, site, en = "Open", spanish = "Abrir", part = "") => `${wayTo(p, site, part)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : `<span data-es="${spanish}">${en}`}`;
 
 function slide(p, site) {
   return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" data-status="${p.status}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
