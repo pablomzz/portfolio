@@ -16,7 +16,7 @@ Prompt: "All three", on the card that asked which full sets to draw first
 ## Files to change, in order
 1. `apps/mas-cerca/cases.json`: the cases that fail first
 2. `apps/mas-cerca/site/index.html`, `apps/mas-cerca/site/preguntas.html`
-3. `apps/mas-cerca/CLAUDE.md`, `README.md`
+3. `apps/mas-cerca/CLAUDE.md`, `apps/mas-cerca/README.md`
 
 ## Risk and the test that covers it
 - Risk: the drawing pushes the crisis line under the fold. A later step shows a drawing and pushes its question down.
