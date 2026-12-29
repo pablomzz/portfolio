@@ -2,6 +2,25 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261228: thirteen projects, read side by side
+
+- **Learned:** each project passed its own checks, and the differences were between them. No check reads two projects together, so a person or a session has to do it after several of them change on the same day.
+- **Learned:** a count hides in other words. "10 projects" became "10+ projects" everywhere, and one story still said that the method went to "nine more projects". A search for a number needs the number in words, and the number less one.
+- **Learned:** a new project changes what an older one should say. Córdoba Cultural grew from the map of the museum night. That map says that its night is over, and does not lead to the new one.
+- **Learned:** a list outside the build goes out of date without a sound. The build stops when a new project has no story, no look or no status. The licence in the README names the projects by hand, and it lacks the last three.
+- **Learned:** what the README admits, the slide has to admit too. The README says that no person with first aid training has read the survival guide. The slide of that guide says "Published", and leaves this out.
+- **Learned:** four pieces of work changed the same list, bar and records on one day. The bar ran out of room twice, once with twelve names and once with thirteen. The last one to merge has to run the tests of the front page again, with all the names in it.
+- **Learned:** three entries of this file were at its end, although new ones go at the top. A session that adds with an append puts them there.
+- **Rule or check changed:** none. The three entries are at the top again. The learning stays a note until the owner chooses which repairs to make.
+- **Open:** the repairs themselves, and a check that each project of `apps/projects.json` is in the licence of the README.
+
+## 261228: a dinner that is already decided
+- Learned: every case held, and a reader with a fresh context still found 14 problems. A case read the key "sausage" as cooked meat, and the word on the page can mean raw meat. For a page that tells people what to do, a reader takes each step as a person would.
+- Learned: a rule about the time of day has two sides. The case asked which night it is at 3:59 and at 4:00, and nobody asked what happens to a person who is cooking then.
+- Learned: a name in one more project no longer fitted in the bar of the portfolio. The test of the bar found it.
+- **Rule or check changed:** `apps/cena-resuelta/cases.json` has nine more cases, one for each kind of finding. The bar shows the names only on a screen where they all fit. The plan is `docs/plan/261228-cena-resuelta.md`.
+- Open: three real nights in a kitchen.
+
 ## 261228: a project that began in the portfolio
 
 - **Learned:** every project before this one came from an older address on claude.ai. Four tools took that for granted: the page of a move, the weekly comparison, the list of saved pages and the browser suites. A new kind of member shows what a list assumed.
@@ -10,6 +29,19 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** the first tests used the activities of the week, so the first refresh would have broken them. A reader with a fresh context saw it. A test of a rule on dates needs data of its own.
 - **Rule or check changed:** `apps/portfolio/moved/build.js` and `refresh/weekly.js` know a project with no older address. `apps/cordoba-cultural/data-test.js` stops a place outside the city, a source from Spain and an address that is a script. The cases stop a route that gets late to its activity. The weekly refresh has a fifth part, `refresh/cordoba-cultural.md`. The plan is `docs/plan/261228-cordoba-cultural-map.md`.
 - **Open:** the first weekly run that reads the sources.
+
+## 261228: the whole portfolio on the site
+- Learned: a class name of the ratings box was also a name in a project, which hid it with an opacity of 0. The box was there for a test that counts it, and not for a person. A part that goes into many pages needs names of its own, and a look at each page.
+- Learned: "nothing leaves your browser" was true in ten texts until the ratings came. A new feature makes old promises false, so the build now stops on those words.
+- **Rule or check changed:** the build of the site stops when a project that could open there has no place, and `apps/site/smoke.js` opens each project in both languages at 320 pixels. The plan is `docs/plan/261228-the-whole-portfolio-on-the-site.md`.
+- Open: how LinkedIn itself reads the tags, and a real phone.
+
+## 261228: ratings for Vaivén, on a site of its own
+- Learned: the new workflow asked for `ubuntu-latest`, and Playwright could not install its browser there. The other workflows had that repair already. A new workflow starts from a copy of one that works.
+- Learned: a test waited half a second for two taps. On a busy machine that was too short, and it stopped a publish although the page was right. A test holds the answer until it did what it needs to do, and does not count time.
+- Learned: the settings of GitHub Pages are the owner's to change. A session can start the workflow, and not that switch.
+- **Rule or check changed:** the slow answer in `apps/site/smoke.js` waits for both taps. The plan is `docs/plan/261228-ratings-and-a-site.md`.
+- Open: a real phone, and a copy of the table outside Supabase.
 
 ## 261228: a refresh collects late postings itself
 
@@ -665,23 +697,3 @@ What to do differently:
 - Learned: axe has no high contrast mode. A drawing made with a mask disappears there, and so did the colours of the map.
 - **Rule or check changed:** `apps/quality-smoke.js` has 14 more questions, and compares the board in both languages. `apps/portfolio/smoke.js` asks what the owner sees. A list under `saved` in `apps/languages/build.js` keeps the words that the code reads. The plan is `docs/plan/261224-thirty-new-perspectives.md`.
 - Open: a real phone, Safari, a real screen reader, a printer and real answers of Claude. The own pages of the projects do not have these changes.
-
-## 261228: ratings for Vaivén, on a site of its own
-- Learned: the new workflow asked for `ubuntu-latest`, and Playwright could not install its browser there. The other workflows had that repair already. A new workflow starts from a copy of one that works.
-- Learned: a test waited half a second for two taps. On a busy machine that was too short, and it stopped a publish although the page was right. A test holds the answer until it did what it needs to do, and does not count time.
-- Learned: the settings of GitHub Pages are the owner's to change. A session can start the workflow, and not that switch.
-- **Rule or check changed:** the slow answer in `apps/site/smoke.js` waits for both taps. The plan is `docs/plan/261228-ratings-and-a-site.md`.
-- Open: a real phone, and a copy of the table outside Supabase.
-
-## 261228: the whole portfolio on the site
-- Learned: a class name of the ratings box was also a name in a project, which hid it with an opacity of 0. The box was there for a test that counts it, and not for a person. A part that goes into many pages needs names of its own, and a look at each page.
-- Learned: "nothing leaves your browser" was true in ten texts until the ratings came. A new feature makes old promises false, so the build now stops on those words.
-- **Rule or check changed:** the build of the site stops when a project that could open there has no place, and `apps/site/smoke.js` opens each project in both languages at 320 pixels. The plan is `docs/plan/261228-the-whole-portfolio-on-the-site.md`.
-- Open: how LinkedIn itself reads the tags, and a real phone.
-
-## 261228: a dinner that is already decided
-- Learned: every case held, and a reader with a fresh context still found 14 problems. A case read the key "sausage" as cooked meat, and the word on the page can mean raw meat. For a page that tells people what to do, a reader takes each step as a person would.
-- Learned: a rule about the time of day has two sides. The case asked which night it is at 3:59 and at 4:00, and nobody asked what happens to a person who is cooking then.
-- Learned: a name in one more project no longer fitted in the bar of the portfolio. The test of the bar found it.
-- **Rule or check changed:** `apps/cena-resuelta/cases.json` has nine more cases, one for each kind of finding. The bar shows the names only on a screen where they all fit. The plan is `docs/plan/261228-cena-resuelta.md`.
-- Open: three real nights in a kitchen.
