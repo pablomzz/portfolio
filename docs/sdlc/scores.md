@@ -13,7 +13,7 @@ A higher level is not always better. A page that one person uses once a year doe
 | | Plan | Design | Build | Test | Deploy | Maintain | Total of 18 |
 |---|---|---|---|---|---|---|---|
 | **The repository** | 3 run | 2 walk | 3 run | 3 run | 2 walk | 1 crawl | 14 (was 11) |
-| Reinvention Kit | 2 walk | 3 run | 3 run | 2 walk | 2 walk | 1 crawl | 13 (was 8) |
+| AI Coach Kit | 2 walk | 3 run | 3 run | 2 walk | 2 walk | 1 crawl | 13 (was 8) |
 | Job Funnel | 2 walk | 3 run | 3 run | 3 run | 2 walk | 1 crawl | 14 (was 8) |
 | Survival Kit | 1 crawl | 2 walk | 3 run | 2 walk | 2 walk | 1 crawl | 11 (was 7) |
 | Roleplay Academy | 2 walk | 3 run | 3 run | 2 walk | 2 walk | 1 crawl | 13 (was 8) |

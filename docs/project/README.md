@@ -1,6 +1,6 @@
 # Project docs in git
 
-This folder holds the Reinvention Kit project records that a builder must
+This folder holds the AI Coach Kit project records that a builder must
 read, kept in git so they can be checked and diffed. The claude.ai Project
 keeps copies of the same docs; where they differ, the newest commit here
 is the record. Each file is an addition, so no existing doc is retyped.
@@ -26,7 +26,7 @@ Each row names the record a builder reads or writes. The claude.ai Project keeps
 | Review rules | `REVIEW.md` | none | read before a review |
 | Open items of the kit | the decision for each theme in `docs/project/coach-panel-261025-findings.md`, the end of `docs/project/coach-panel-261025-rerun.md`, and the `Open` lines of the loop entries | none | read before a change to the kit |
 | Publishing rules and builder guide | `apps/kit/README.md` (release steps and rollback) | `claude/BUILDING.md`, `claude/reinvention-kit-current.md` | the release steps in `apps/kit/README.md` |
-| Live page | the kit's two pages in the portfolio, `https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#reinvention-kit` | none | generator tag, read by url |
+| Live page | the kit's two pages in the portfolio, `https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-coach-kit` | none | generator tag, read by url |
 | Guard baseline | not kept in git; recorded by `./release.sh --after <n>` in the session that publishes | none | the guard report |
 | Incident record | `docs/incidents/` (`TEMPLATE.md`) | none | `check:config` (loop entry and eval named) |
 | What waits now | made each time by `tools/signals.js`; limits in `ops/signals.json` | none | `npm run check:signals` |

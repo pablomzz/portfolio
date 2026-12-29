@@ -52,7 +52,7 @@ module.exports = [
     "let h=learnSw(\"side\")+'<div class=\"sec-h\">'+crumbs(\"side\")"],
   ["$t('<span class=\"stamp flat ok\">Nothing due</span>'))\n   +tile($t(\"Experiments\")",
     "'<button class=\"link-btn\" type=\"button\" data-goto=\"recall\">'+$t(\"Open\")+\"</button>\")\n   +tile($t(\"Experiments\")"],
-  ["kf.innerHTML=$t(\"<span>Reinvention Kit · Version \")+KIT_LABEL+\"</span>",
+  ["kf.innerHTML=$t(\"<span>AI Coach Kit · Version \")+KIT_LABEL+\"</span>",
     "kf.innerHTML='<span><button class=\"link-btn\" type=\"button\" data-goto=\"how\">'+$t(\"How it works\")+'</button> · <button class=\"link-btn\" type=\"button\" data-goto=\"notes\">'+$t(\"Version\")+\" \"+KIT_LABEL+\"</button></span>"],
   ["let panOff=LS.get(\"rs2.panel\")===\"off\"",
     "let panOff=LS.get(\"rs2.panel\")!==\"on\""],

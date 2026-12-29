@@ -9,7 +9,7 @@ const TEXT = {
   one: { en: "Open the old page in the same browser as always, and press Copy my work.", es: "Abrí la página vieja en el navegador de siempre y tocá Copiar lo mío." },
   two: { en: "Paste it in the box.", es: "Pegalo en el cuadro." },
   three: { en: "Press Bring it in. Then open the project and go on.", es: "Tocá Traer. Después abrí el proyecto y seguí." },
-  data: { en: "This happens in your browser, and I do not see it. The Reinvention Kit, the Job Funnel and Coreuta can also save it in your own part of claude.ai. The old page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. El Reinvention Kit, el Job Funnel y Coreuta también lo pueden guardar en tu parte privada de claude.ai. La página vieja conserva su copia." },
+  data: { en: "This happens in your browser, and I do not see it. The AI Coach Kit, the Job Funnel and Coreuta can also save it in your own part of claude.ai. The old page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. El AI Coach Kit, el Job Funnel y Coreuta también lo pueden guardar en tu parte privada de claude.ai. La página vieja conserva su copia." },
 };
 
 const problems = (t = TEXT) => Object.entries(t).flatMap(([at, x]) => ["en", "es"].flatMap((lang) => plain("the view of the progress", at, x?.[lang], lang)));

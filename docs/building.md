@@ -1,6 +1,6 @@
 # Building and checking
 
-This page is for a person or a session that changes something here. `CONTRIBUTING.md` has the steps of a change, and `apps/kit/README.md` the release of the Reinvention Kit.
+This page is for a person or a session that changes something here. `CONTRIBUTING.md` has the steps of a change, and `apps/kit/README.md` the release of the AI Coach Kit.
 
 ## Requirements
 

@@ -21,7 +21,7 @@ const COACH = [/^apps\/kit\/src\/packs\//, /^apps\/kit\/src\/app\//, /^apps\/kit
 // release.sh adds the Version history line to 87-releases.js; bump.js sets the version in 00-meta.js
 // and in two places in shell.html (and package.json, which is not coach-facing). The rest of those
 // files is coach-facing (00-meta.js holds the track labels), so only these lines are exempt.
-const SHELL_VERSION = /Reinvention Kit [\d.]+"|Reinvention Kit · Version [\d.]+/;
+const SHELL_VERSION = /AI Coach Kit [\d.]+"|AI Coach Kit · Version [\d.]+/;
 const META_VERSION = /const KIT_VERSION=\d+,KIT_DATE="\d{6}"/;
 const HISTORY_LINE = /^\+ \{v:/;
 
@@ -179,9 +179,9 @@ function selfTest() {
     ["bad: no Users line", good("Proposed").replace("- Users: coaches\n", ""), 1],
   ];
   const shellCases = [
-    ["release: shell.html version label only", '-<meta content="Reinvention Kit 261024.230">\n+<meta content="Reinvention Kit 261025.231">\n-<p>Reinvention Kit · Version 261024.230</p>\n+<p>Reinvention Kit · Version 261025.231</p>', true],
+    ["release: shell.html version label only", '-<meta content="AI Coach Kit 261024.230">\n+<meta content="AI Coach Kit 261025.231">\n-<p>AI Coach Kit · Version 261024.230</p>\n+<p>AI Coach Kit · Version 261025.231</p>', true],
     ["content: shell.html job line change", "-<p>Use this kit when</p>\n+<p>Use this card when</p>", false],
-    ["content: a head change beside the version label", '-<meta content="Reinvention Kit 261024.230"><title>A</title>\n+<meta content="Reinvention Kit 261025.231"><title>B</title>', false],
+    ["content: a head change beside the version label", '-<meta content="AI Coach Kit 261024.230"><title>A</title>\n+<meta content="AI Coach Kit 261025.231"><title>B</title>', false],
   ];
   let bad = 0;
   const expect = (name, want, got) => { if (want !== got) { bad += 1; console.log(`INTENT self-test ${name}: expected ${want}, got ${got}`); } };

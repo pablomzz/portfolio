@@ -307,9 +307,10 @@ async function main(shots) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-smoke-")), root = path.join(dir, "site");
   if (shots) fs.mkdirSync(shots, { recursive: true });
   build(root, { config });
+  ok("the old short address of the kit still leads to it, and to its new name", ["", "es/", "en/"].every((l) => /AI Coach Kit/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8")) && /location\.replace\("[./]+#ai-coach-kit"/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8"))));
   const files = fs.readdirSync(root, { recursive: true }).map(String);
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
-  ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(reinvention-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
+  ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
   const server = http.createServer((req, res) => {
     let f = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, "http://x").pathname))); if (f.endsWith(path.sep)) f += "index.html";

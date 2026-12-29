@@ -29,7 +29,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **Pictures:** a slide shows its picture under the words. A phone shows only the part in `phone`, so its words stay readable. Below 900 pixels the row is as high as the slide that shows (`fit` in `page.html`). With one height for all, the longest slide enlarged and cut each picture. Only the slide that shows and its neighbours load theirs.
 - **What went wrong:** `#mistakes` says what the AI got wrong here. The texts are in `mistakes.json`, and `mistakes.js` makes the view. Each one links to its record, and says no more than it. The build stops when a record is missing.
 - **Data and credits:** `#your-data` is the part of the page about Pablo that says what happens with the data of a visitor (`data` in `about.json`). Read it again when a project gets a new entry in `needs`. The foot leads to it, to the mistakes and to `THIRD-PARTY.md`.
-- **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. `#reinvention-kit--team-champion` opens a part of a project: the two hyphens stand for the second #, because claude.ai passes on only a plain name. The bar goes back to its slide.
+- **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. `#ai-coach-kit--team-champion` opens a part of a project: the two hyphens stand for the second #, because claude.ai passes on only a plain name. The bar goes back to its slide.
 - **On paper:** a print has all the projects one under the other, with what is behind Details.
 
 ## How each project was built
@@ -102,7 +102,7 @@ node apps/portfolio/build.js /tmp/portfolio <job files>      # with the real job
 
 1. Declare what is in `/tmp/portfolio.needs.json` for the portfolio's artifact, when it changed.
 2. Publish every file in the folder, after the owner approves.
-3. The kit's news, Library items, postings, checks and event sources are in its database, not in the files. They are in the portfolio's database with `reinvention-kit-` in front of the name of each collection, and with their Spanish.
+3. The kit's news, Library items, postings, checks and event sources are in its database, not in the files. They are in the portfolio's database with `reinvention-kit-` in front of the name of each collection, the id that the kit had before (`STORE` in `saved.js`), and with their Spanish.
 
 The page starts private, and only the owner can share it. To share it shares every project in it, also one whose own page is private.
 

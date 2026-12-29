@@ -4,7 +4,7 @@ Each project is a folder in `apps/`. `apps/portfolio/` puts them all on one page
 
 ## Commands
 - Install: `npm ci`. In a cloud container never run `playwright install`: use its own Chromium (`tools/setup-browser.sh`), or let the pull request run the browser tests.
-- One project, in seconds: `node tools/project.js <id>`. One case: `node tools/cases.js apps/<id> "part of its name"`. For the kit, the id is `reinvention-kit` and the folder is `apps/kit`.
+- One project, in seconds: `node tools/project.js <id>`. One case: `node tools/cases.js apps/<id> "part of its name"`. For the kit, the id is `ai-coach-kit` and the folder is `apps/kit`.
 - Everything that needs no browser, half a minute: `npm run check`. It shows the whole output of a red check only.
 - Lint: `npm run lint`. The page of them all: `node apps/portfolio/build.js <new folder>`.
 - In a browser: `npm run test:quality -- <id>` asks each page the same hard questions. `docs/building.md` lists the other tests.

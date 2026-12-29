@@ -8,8 +8,8 @@ if(!/^\d{6}$/.test(date||""))throw new Error("no publishing date: give one as th
 const label=date+"."+v;
 const ed=(f,re,rep)=>{const s=fs.readFileSync("apps/kit/src/"+f,"utf8");if(!re.test(s))throw new Error("pattern not found in "+f+": "+re);fs.writeFileSync("apps/kit/src/"+f,s.replace(re,rep));};
 ed("data/00-meta.js",/const KIT_VERSION=\d+,KIT_DATE="\d{6}"/,'const KIT_VERSION='+v+',KIT_DATE="'+date+'"');
-ed("shell.html",/content="Reinvention Kit [\d.]+"/,'content="Reinvention Kit '+label+'"');
-ed("shell.html",/Reinvention Kit · Version [\d.]+/,"Reinvention Kit · Version "+label);
+ed("shell.html",/content="AI Coach Kit [\d.]+"/,'content="AI Coach Kit '+label+'"');
+ed("shell.html",/AI Coach Kit · Version [\d.]+/,"AI Coach Kit · Version "+label);
 // package.json carries the same number as 0.<n>.0 for tools that expect semver (2026-10-22).
 if(fs.existsSync("package.json")){const pk=JSON.parse(fs.readFileSync("package.json","utf8"));pk.version="0."+v+".0";fs.writeFileSync("package.json",JSON.stringify(pk,null,2)+"\n");}
 console.log("version",label);

@@ -1,5 +1,5 @@
 
-/* Reinvention Kit. Created and written by Pablo Augusto Mazzeo, 2026: the plan, the library and its curation, the advisors and the code.
+/* AI Coach Kit. Created and written by Pablo Augusto Mazzeo, 2026: the plan, the library and its curation, the advisors and the code.
    KIT_PRINT is a SHA-256 fingerprint of a phrase only the author holds; revealing the phrase shows who wrote this page. */
 const KIT_VERSION=242,KIT_DATE="261222",KIT_LABEL=KIT_DATE+"."+KIT_VERSION,KIT_AUTHOR="Pablo Augusto Mazzeo",KIT_PRINT="e8ba9e408f5e14dd3f96b89ba3fa72c6a8a2a9d7c12490f63df9a2acc51766b3";
 const TRACKS = [

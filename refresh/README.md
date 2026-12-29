@@ -5,7 +5,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | Part | Steps | Which projects | What it changes |
 |---|---|---|---|
 | Jobs | `jobs.md` | Job Funnel | The three job files of the Live portfolio |
-| Kit | `kit.md` | Reinvention Kit | News, Library items, postings and check dates in the database of the Live portfolio, in English and in Spanish |
+| Kit | `kit.md` | AI Coach Kit | News, Library items, postings and check dates in the database of the Live portfolio, in English and in Spanish |
 | Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
 | Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
 | City activities | `cordoba-cultural.md` | Córdoba Cultural | Nothing live: it opens a pull request for the owner with the activities of the next weeks |
