@@ -14,10 +14,10 @@ Prompt: "do quick fixes and under the hood", item "run the long tests on the kit
 
 ## Files to change, in order
 1. `tests/pages.js`: new, builds both pages
-2. `.github/workflows/full-tests.yml`, `.github/workflows/ci.yml`, `release.sh`, `tools/impact.js`: they use it
-3. The suites in `tests/` whose clicks or texts differ on the public page
+2. `.github/workflows/full-tests.yml`, `.github/workflows/ci.yml`, `release.sh`, `tools/impact.js`, `tools/test-tools.js`: they use it, or know that it is no suite
+3. `tests/*-verify.js`, `tests/plr-smoke.js`: the suites whose clicks or texts differ on the public page
 4. `apps/journey-smoke.js`, `apps/projects-smoke.js`
-5. `docs/building.md`, `apps/kit/CLAUDE.md`, `docs/project/loop-learnings.md`
+5. `docs/building.md`, `apps/kit/README.md`, `apps/kit/CLAUDE.md`, `docs/project/loop-learnings.md`
 
 ## Risk and the test that covers it
 - Risk: a suite passes on the public page because a guarded click finds nothing. The changed suites click what a visitor can click, or fail.

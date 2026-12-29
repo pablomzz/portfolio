@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261229: the long suites tested a page that no visitor gets
+
+- **Learned:** the public page of the kit has had a build of its own since 23 December, and the 50 suites in `tests/` went on with the older build. All of them were green, and none of them saw the shorter texts, the other menu or the first 90 days.
+- **Learned:** 23 of the suites needed a change for the public page. In most of them a click or a name was different, and the rest of the suite passed as it was.
+- **Learned:** a guarded click (`if (x) x.click()`) passes when the page has no such button. One check compared the Library of two cards while the Library was hidden, so it compared nothing.
+- **Rule or check changed:** `tests/pages.js` builds the public page for the suites, the guard and `tools/impact.js`. A suite names the full page only for something that the public page does not have. The plan is `docs/plan/261229-suites-on-the-public-kit.md`.
+
 ## 261228: thirteen projects, read side by side
 
 - **Learned:** each project passed its own checks, and the differences were between them. No check reads two projects together, so a person or a session has to do it after several of them change on the same day.

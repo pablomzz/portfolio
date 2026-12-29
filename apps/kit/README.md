@@ -9,7 +9,7 @@ The kit is for coaches who work alone (since v216). It has five cards: AI enable
 The source is in `apps/kit/src/`.
 
 - **The public page:** `node apps/kit/build.js <new folder>` makes it, with a shorter menu, the first 90 days and its own look. `npm run test:kit` opens it in a browser.
-- **The full page:** `node build.js <file>`, from the root. The browser suites in `tests/` use this one.
+- **The full page:** `node build.js <file>`, from the root. A few checks in `tests/` use this one. The others use the public page, and `node tests/pages.js` builds both for them.
 
 `docs/building.md` has the tools, the checks and the hooks. `CLAUDE.md` in this folder has what must hold.
 
