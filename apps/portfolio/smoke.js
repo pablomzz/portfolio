@@ -706,14 +706,14 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
     const slide = document.querySelector("#start"), inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; };
     return {
       order: [...document.querySelectorAll(".slide")].map((s) => s.id), names: [...document.querySelectorAll(".names button")].map((b) => b.getAttribute("aria-controls")), inert: slide.inert,
-      ai: [...document.querySelectorAll(".here,#start .what")].filter(inView).map((e) => e.textContent), below: [...slide.querySelectorAll(".who-line,h2,.say,.cards h3")].filter((e) => !inView(e)).map((e) => e.textContent),
+      ai: [...document.querySelectorAll(".here,#start .what")].filter(inView).map((e) => e.textContent), below: [...slide.querySelectorAll("h2,.say,.cards h3")].filter((e) => !inView(e)).map((e) => e.textContent),
       cards: [...slide.querySelectorAll(".cards li")].map((c) => [c.querySelector("h3").textContent, ...[...c.querySelectorAll("a")].map((a) => a.hash)]), asks: [...slide.querySelectorAll("[data-go]")].map((b) => [b.dataset.go, b.querySelector("span:not(.vh)").textContent]),
       pictures: [...slide.querySelectorAll(".pic")].filter((p) => { const a = p.getBoundingClientRect(), b = p.firstElementChild.getBoundingClientRect(); return b.right < a.right - 1 || b.bottom < a.top + p.clientTop + p.clientHeight - 1 || b.left > a.left + 5 || b.top > a.top + 1; }).length,
       cut: [...slide.querySelectorAll("h2,h3,p,a,button")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent), low: [...slide.querySelectorAll("a,button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, text: slide.innerText,
     };
   });
   check(at + "the projects come first, and the slide and the name about Pablo are the last ones", seen.order.join() === ["start", ...ids, "about"].join() && seen.names.join() === seen.order.join(), seen);
-  check(at + "the first screen says who, and shows the questions of the three chosen projects", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && seen.text.includes(t(start.who)), seen);
+  check(at + "the first screen says who, and shows the questions of the three chosen projects", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && !seen.text.includes("Accenture"), seen);
   check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id + (id === "survival-kit" ? "--plan" : ""), `#${id}-built`].join()).join("|"), seen.cards);
   check(at + "each other project has its question, the ones for work first, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
   check(at + "the slide says what a person can do here", seen.text.includes(t(start.here)), seen.text);

@@ -7,7 +7,7 @@ const { about, plain } = require("./about.js");
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const both = (tag, t, more = "") => `<${tag}${more} data-es="${esc(t.es)}">${esc(t.en)}</${tag}>`;
-const LINES = ["name", "who", "title", "line", "more", "here", "siteHere", "all"];
+const LINES = ["name", "title", "line", "more", "here", "siteHere", "all"];
 const shown = (projects) => projects.filter((p) => p.status !== "decommissioned");
 
 // What is wrong with the texts, in words. The build stops on the first list that is not empty.
@@ -33,7 +33,6 @@ function slide(projects, { site, colour, door, status, mark, part, sizes }) {
   const list = shown(projects), first = start.cards.map((id) => list.find((p) => p.id === id));
   return `  <div class="slide light start" id="start" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="start-name" style="--own:${colour}" data-colour="${colour}">
    ${both("p", about.label, ' class="what"')}
-   ${both("p", start.who, ' class="who-line"')}
    ${both("h2", start.title, ' id="start-name"')}
    ${both("p", start.line, ' class="say"')}
    <ul class="cards">
