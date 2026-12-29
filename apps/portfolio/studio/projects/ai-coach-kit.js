@@ -5,13 +5,13 @@ module.exports = {
   band: "main>section>.sec-h,main>section>.today-h",
   label: ".sec-h .crumbs,.today-h .eyebrow,#sec-overview .sec-h .eyebrow", title: ".sec-h h2,.today-h h2", line: "main>section>.sec-h h2",
   quiet: "main>section>.sec-h>p:not(.crumbs,.eyebrow),.today-h .quiet", settle: "main>section:not([hidden])>*",
-  name: ".pick-card strong,.jn>h3,.jn-p,.jn-b h4,main .block>h3,.focus3>h3,#wl-h,.sp-t b,.intro h2",
+  name: ".pick-card strong,.nx strong,main .block>h3,.focus3>h3,#wl-h,.sp-t b,.intro h2",
   nav: ".subtabs", tab: ".subtab,.sidenav .tab,.tabs .tab", now: ".sidenav .tab[aria-selected=true],.tabs .tab[aria-selected=true]",
   main: ".btn:not(.ghost,.danger)", second: ".btn.ghost,.btn.danger,.trk,.tog",
-  card: "main .block,#sec-path .intro,.pick-card,.welcome,.filters,#cards .card", press: ".pick-card", close: ".kit-quote",
+  card: "main .block,#sec-path .intro,.pick-card,.nx li,.welcome,.filters,#cards .card", press: ".pick-card", close: ".kit-quote",
   marks: {
     '.pick-card[data-goal="aen"]': "people", '.pick-card[data-goal="ai"]': "wrench", '.pick-card[data-goal="safety"]': "shield", '.pick-card[data-goal="atl"]': "layers", '.pick-card[data-goal="fdpm"]': "path",
-    ".focus3>h3": "sun", "#wl-h": "seed", ".jn>h3": "compass", ".jn-p": "hills", "#sec-proof .block:nth-child(3)>h3": "flask", "#sec-proof .block:nth-child(4)>h3": "book", "#sec-field .block:nth-child(2)>h3": "people",
+    ".focus3>h3": "sun", "#wl-h": "seed", "#sec-proof .block:nth-child(3)>h3": "flask", "#sec-proof .block:nth-child(4)>h3": "book", "#sec-field .block:nth-child(2)>h3": "people",
   },
   own: `
 .st-band{--st-out:32px;--st-up:24px;--st-clear:92px;--st-hills:.66;--st-sky:light-dark(color-mix(in oklab,var(--st-own) 15%,var(--st-paper)),color-mix(in oklab,var(--st-own) 26%,var(--st-paper)))}
@@ -23,12 +23,11 @@ module.exports = {
 .sec-h,.today-h>div:first-child{display:flex;flex-direction:column;gap:12px!important}.today-h .eyebrow{margin:0!important}
 .st-quiet{max-width:58ch!important}.st-quiet .small{font-size:inherit}
 .today-h{align-items:flex-end}
-main .block>h3,.focus3>h3,.jn>h3,.jn-p,#wl-h{font-size:1.25rem!important;line-height:1.3!important;display:flex;align-items:center;gap:4px 10px;--st-mark:22px}
-.jn-b h4{font-size:1.125rem!important}.sp-t b{font-size:1rem!important}
+main .block>h3,.focus3>h3,#wl-h{font-size:1.25rem!important;line-height:1.3!important;display:flex;align-items:center;gap:4px 10px;--st-mark:22px}
+.nx strong{font-size:1.125rem!important}.sp-t b{font-size:1rem!important}
 .ov-grid .pick-card{--st-mark:34px;padding:22px!important;gap:10px!important}.ov-grid .pick-card strong{font-size:1.375rem!important;line-height:1.25!important}
 .ov-grid .pick-fit{font-size:.875rem!important}
 .ov-grid .pick-card.is-today{border-color:var(--st-deep)!important}
-.jn-r{border-block:1px solid var(--st-line);padding-block:8px}.jn-r button[aria-pressed=true]{border-radius:14px}
 .subtabs{gap:4px!important;padding:4px;width:max-content;max-width:100%}.subtab{padding:6px 14px!important;min-height:36px}.subtab::after{display:none}
 .subtab[aria-selected=true],.subtab[aria-selected=true] .n{color:var(--st-ink)!important}.subtab[aria-selected=true]{background:color-mix(in oklab,var(--st-own) 14%,var(--st-paper));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--st-own) 40%,transparent)}
 .st-now :is(svg,.n){color:inherit!important;opacity:1}.st-now .n{background:color-mix(in oklab,#000 24%,transparent)!important}

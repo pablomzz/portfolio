@@ -3,10 +3,11 @@
  "who": {"en": "Agile coach at Accenture. 1,000+ people in my AI workshops.", "es": "Agile coach en Accenture. Más de 1.000 personas en mis talleres de IA."},
  "title": {"en": "AI starts with a need", "es": "La IA empieza por una necesidad"},
  "line": {"en": "I am Pablo Mazzeo, a coach who builds. Each project here answers a question, and you can try it.", "es": "Soy Pablo Mazzeo: hago coaching y también construyo. Cada proyecto responde una pregunta, y lo podés probar."},
- "life": {"en": "And questions from everyday life", "es": "Y preguntas de todos los días"},
+ "more": {"en": "More questions, from work and daily life", "es": "Más preguntas, del trabajo y de la vida diaria"},
  "here": {"en": "You can read how each project was built, mistakes included.", "es": "Podés leer cómo se hizo cada proyecto, errores incluidos."},
  "siteHere": {"en": "The projects that need Claude open on claude.ai. You can read how each one was built, mistakes included.", "es": "Los proyectos que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
  "all": {"en": "All the projects", "es": "Todos los proyectos"},
+ "cards": ["ai-coach-kit", "survival-kit", "noche-de-los-museos"],
  "asks": {
   "augenloop-toolkit": {"en": "Is AI making our work better?", "es": "¿La IA mejora nuestro trabajo?"},
   "ai-coach-kit": {"en": "My work is changing. Where do I start?", "es": "Mi trabajo está cambiando. ¿Por dónde empiezo?"},

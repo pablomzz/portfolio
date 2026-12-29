@@ -83,12 +83,11 @@ const name = (p) => `  <li><button type="button" aria-controls="${p.id}" data-st
 const alone = (id, drawing, en, spanish) => ` <ul>
   <li><button type="button" aria-controls="${id}" style='--own:${about.COLOUR};--d:${drawings.url(drawing).replace(/'/g, "%27")}'><i class="d" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></button></li>
  </ul>`;
-const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + `
- <ul class="key" aria-label="What the ring of an icon means" data-es-label="Qué dice el borde de cada ícono">${Object.entries(STATUS).map(([k, [en, spanish]]) => `<li data-status="${k}"><i class="ring" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></li>`).join("")}</ul>
-` + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
+const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
  <ul aria-labelledby="group-${g}">
 ${list.map(name).join("\n")}
- </ul>`).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí");
+ </ul>`).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí") + `
+ <ul class="key" aria-label="What the ring of an icon means" data-es-label="Qué dice el borde de cada ícono">${Object.entries(STATUS).map(([k, [en, spanish]]) => `<li data-status="${k}"><i class="ring" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></li>`).join("")}</ul>`;
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
 const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;

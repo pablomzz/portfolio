@@ -1,5 +1,5 @@
 // node apps/kit/smoke.js [folder for screenshots]
-// Builds the kit as a project of its own and uses it in Chromium: the short menu, the eight steps, the link to the Job
+// Builds the kit as a project of its own and uses it in Chromium: the short menu, the one thing of the week, the link to the Job
 // Funnel, the first 90 days, and the way over for a person whose board, stars and CV are still saved under the kit's address.
 // It blocks requests to other sites, so it needs no network. CHROMIUM=<path> uses that browser.
 const fs = require("fs");
@@ -54,17 +54,18 @@ async function main(shots) {
     await go(page, "overview");
     const menu = await page.$$eval("#sidenav [data-tab]", (all) => all.filter((b) => b.checkVisibility()).map((b) => b.dataset.tab));
     check("the menu has eight views, and none of them is a job view", menu.length === 8 && !menu.some((id) => id.startsWith("jf-")), menu);
-    check("the Overview has eight steps", (await page.locator("[data-jn]").count()) === 8);
-    for (const [i, id] of [["0", "careers"], ["1", "skills"], ["2", "proof"], ["3", "path"], ["4", "field"], ["7", "first90"]]) {
+    check("the Overview has one main button and no steps to choose", (await page.locator("#sec-overview .btn:visible").count()) === 1 && (await page.locator("#sec-overview [aria-pressed]").count()) === 0);
+    check("the other four plans are in one closed line", (await page.locator("#sec-overview .ov-more:not([open]) .pick-card").count()) === 4);
+    await page.click("#sec-overview .nx-a .btn");
+    check("the main button opens Today", await page.locator("#sec-today").isVisible());
+    for (const id of ["careers", "change"]) {
       await go(page, "overview");
-      await page.click(`[data-jn="${i}"]`);
-      await page.click(`.jn-b [data-one-go="${id}"]`);
-      check(`step ${+i + 1} opens ${id}`, await page.locator(`#sec-${id}`).isVisible());
+      await page.click(`.nx-d [data-one-go="${id}"]`);
+      check(`a link on the Overview opens ${id}`, await page.locator(`#sec-${id}`).isVisible());
     }
     await go(page, "overview");
-    await page.click('[data-jn="6"]');
-    const link = await page.getAttribute(".jn-b a", "href");
-    check("step 7 links to the plan's roles in the Job Funnel", link === "https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm#engineering-enabler", link);
+    const link = await page.getAttribute(".nx-d a", "href");
+    check("the Overview links to the plan's roles in the Job Funnel", link === "https://claude.ai/artifact/SVMVBfwgqjdJdidkzrJXEm#engineering-enabler", link);
     check("a person who never used the job views reads nothing about a move", await page.locator("#jf-left").isHidden());
     await shot(page, "overview");
     await go(page, "first90");
@@ -74,6 +75,22 @@ async function main(shots) {
     await go(page, "first90");
     check("the first 90 days keep a tick", await page.isChecked('[data-f90="0-1"]'));
     await page.context().close();
+
+    const first = await open(kitAt, { browser: {}, docs: {} });
+    // The kit treats an automated browser as no first visit, so this one says that it is a person's.
+    await first.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => false }));
+    await first.reload();
+    await first.waitForSelector("main section:not([hidden]) h2");
+    check("a first visit starts on the Overview, with an example week", /example is week 1 of the plan/.test(await first.textContent("#sec-overview .sec-h")));
+    await first.click("#sec-overview .nx-a .btn");
+    await first.click('#sec-today [data-one-go="overview"]');
+    check("the link to the plans on Today opens the line with all five", (await first.locator("#sec-overview .ov-more[open] .pick-card:visible").count()) === 5);
+    check("a first visit has no plan saved", await first.evaluate(() => !localStorage.getItem("rs2.goal")));
+    await first.click('#sec-overview .pick-card[data-goal="aen"]');
+    await first.waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && document.querySelector("main section:not([hidden]) h2"));
+    await go(first, "overview");
+    check("a plan from the line becomes the plan of the Overview", /^Team Champion · /.test(await first.textContent("#sec-overview .eyebrow")));
+    await first.context().close();
 
     const phone = await open(kitAt, { browser: { "rs2.goal": "ai" }, docs: {} }, 390);
     await phone.waitForSelector("main section:not([hidden]) h2");

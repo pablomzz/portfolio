@@ -1,29 +1,37 @@
 /* ================= the kit as a project of its own (apps/kit) =================
    build.js puts this file in the kit's own scope, before the boot part. */
-/* The eight steps: short name, title, what to do, and the views that help. The reader picks the step they are on, and
-   this browser keeps it (rs2.step). Nothing counts or scores it. */
-const JOURNEY=[
-  ["Choose","Choose a direction","Read what real roles ask for, and pick the direction that is closest to what you like doing. Then open a plan below.",[["careers","Example roles"]]],
-  ["Gaps","Know your gaps","Set your level in each skill, and see where your plan starts.",[["skills","Skills"]]],
-  ["Test","Test it small","Try the work inside your current job before you commit to it.",[["proof","Experiments"]]],
-  ["Learn","Build the skill","Practise about one hour a week. Do more than you read.",[["path","Path"],["library","Learn"]]],
-  ["Proof","Collect proof","Finish work with a before and an after. Ask someone in the field to check it, and link it to a skill.",[["field","Field"],["skills","Skills"]]],
-  ["Story","Change your circle and your story","Meet people who do the work. Learn to explain your move in two sentences.",[["field","Field"],["change","Change"]]],
-  ["Role","Get the role","The search has its own page, the Job Funnel: open roles, a CV editor and interview practice.",[["roles","Open the Job Funnel"],["careers","Example roles"]]],
-  ["Start","Start your new role","Use a plan for your first 90 days. Then choose the next step.",[["first90","First 90 days"]]]];
-/* Without a choice, a reader who already works on a plan starts at step 4. */
-const jnStep=()=>{const v=LS.get("rs2.step"),n=+v;if(v&&n>=0&&n<JOURNEY.length)return Math.floor(n);return LS.get("rs2.goal")&&cardWeeksFor(GOAL).some(w=>w.dn||w.hrs>0)?3:0;};
-function stepHTML(){const n=jnStep(),[,name,line,links]=JOURNEY[n];
-  return String(html`<h4>${$f($t("Step {n}. {name}"),{n:n+1,name:$t(name)})}</h4><p>${$t(line)}</p><p class="jn-a">${links.map(([id,label],i)=>id==="roles"?html`<a class="btn sm" href="${FUNNEL_URL}#${CARD_SLUG[GOAL]}" target="_blank" rel="noopener noreferrer">${$t(label)}<span class="sr"> ${$t("(opens in a new tab)")}</span></a>`:html`<button class="btn sm${i?" ghost":""}" type="button" data-one-go="${id}">${$t(label)}</button>`)}</p>`);}
-function journeyHTML(){const n=jnStep();return String(html`<section class="jn" aria-labelledby="jn-h"><h3 id="jn-h">${$t("Where are you now?")}</h3><div class="jn-r" role="group" aria-labelledby="jn-h">${JOURNEY.map(([short,name],i)=>html`<button type="button" data-jn="${i}" aria-pressed="${i===n}" aria-label="${$f($t("{n} {short}. {name}"),{n:i+1,short:$t(short),name:$t(name)})}"><b>${i+1}</b> <span>${$t(short)}</span></button>`)}</div><div class="jn-b" id="jn-b" aria-live="polite">${trusted(stepHTML())}</div></section><h3 class="jn-p">${$t("Two plans for AI transformation and enablement")}</h3>`);}
-/* The kit's focus is the work of AI transformation and enablement. Its two plans come first, and the other three are one click away. */
+/* The Overview: the one thing of this week, from the plan that the person follows. It asks for no choice. A first visit sees
+   week 1 of the example that Today shows too, and no plan is saved for it. nextThing says what is true on this day, as
+   label, title, line, button and cards. A card is a label, the title of a week, and a word about its main target. */
+const firstSentence=s=>(s.match(/^.*?[.!?](?=\s|$)/)||[s])[0];
+const hasPlan=()=>!!LS.get("rs2.goal")||cardWeeksFor(GOAL).some(w=>w.dn||w.hrs>0)||M().startPicked;
+/* A pause can lie between two weeks, so a week is the last or the next one only when seven days separate them. */
+const sideBySide=(a,b)=>Math.round((weekRange(b)[0]-weekRange(a)[0])/864e5)===7;
+function nextThing(){
+  const cw=curWeek(),p=cw.part,plan=$t(OV_CARD[GOAL]),n=focusWeek(),end=partFirst(p)+11,w=weekOf(n);
+  if(!hasPlan())return{label:$t("AI Coach Kit"),title:$t("One hour a week, one thing done"),line:$f($t("You learn to lead AI work here, in small steps. This example is week 1 of the plan {c}."),{c:plan}),button:$t("Open week 1"),cards:[1,2,12].map(k=>[$f($t("Week {n}"),{n:k}),WEEKS[k-1].t,""])};
+  if(cw.after){const over=lapsed(cw);return{label:plan,title:over?$t("The twelve weeks are over"):p===3?$t("The three parts are over"):$f($t("Part {p} is over"),{p:p}),
+    line:over?$t("Everything that you ticked and wrote is still here. You can start the twelve weeks again."):p===3?$t("Today shows what keeps the new work alive."):$t("Today shows what to do before the next part."),button:$t("Open Today"),cards:[]};}
+  const s=partStart(p),live=cw.n>0&&!cw.paused,core=firstSentence(w.target[w.c]),wk=k=>$f($t("Week {n}"),{n:localOf(k)});
+  const when=cw.paused?$f($t("paused until {d}"),{d:MF.format(parseD(cw.resume))}):cw.n?$f($t("week {n} of 12"),{n:localOf(n)}):s?$f($t("week 1 starts {d}"),{d:MF.format(parseD(s))}):$t("week 1 has no date");
+  const line=cw.paused?$f($t("This week is a pause, and nothing is due. After it: {x}"),{x:core}):!cw.n?s?$f($t("Nothing is due before that day. The first thing will be: {x}"),{x:core}):$t("This part has no start date. You can set one on Path."):
+    coreDoneFor(GOAL,n)?$t("The core target of this week is done. The rest is extra."):$f($t("One thing this week: {x}"),{x:core});
+  const cards=[cw.n&&localOf(n)>1&&[live&&sideBySide(n-1,n)?$t("Last week"):wk(n-1),weekOf(n-1).t,coreDoneFor(GOAL,n-1)?$t("The core target is done"):$t("The core target is still open")],
+    n<end&&[live&&sideBySide(n,n+1)?$t("Next week"):wk(n+1),weekOf(n+1).t,""],n<end-1&&[live?$f($t("The last week of Part {p}"),{p:p}):wk(end),weekOf(end).t,""]].filter(Boolean);
+  return{label:plan+" · "+(p>1?$f($t("part {p}"),{p:p})+", ":"")+when,title:w.t,line:line,button:live?$t("Open this week"):$t("See the week"),cards:cards};}
+function nextHTML(){const x=nextThing();
+  return String(html`<div class="sec-h"><p class="eyebrow">${x.label}</p><h2>${x.title}</h2><p>${x.line}</p><div class="nx-a"><button class="btn" type="button" data-one-go="today">${x.button}</button></div></div>`);}
+function aheadHTML(){const L=nextThing().cards;
+  return L.length?String(html`<ul class="nx">${L.map(([label,title,state])=>html`<li><span class="small">${label}</span><strong>${title}</strong>${state?html`<span class="small">${state}</span>`:""}</li>`)}</ul>`):"";}
+/* These views have no place in the menu, so their doors are here. */
+function doorsHTML(){return String(html`<p class="small muted nx-d">${$t("Also here:")} <button class="link-btn" type="button" data-one-go="careers">${$t("Example roles")}</button> · <button class="link-btn" type="button" data-one-go="change">${$t("Change")}</button> · <a href="${FUNNEL_URL}#${CARD_SLUG[GOAL]}" target="_blank" rel="noopener noreferrer">${$t("Job Funnel")}<span class="sr"> ${$t("(opens in a new tab)")}</span></a></p>`);}
+/* The kit's focus is the work of AI transformation and enablement, so its two plans come first. All the plans that the person does not follow are in one closed line. */
 const MAIN_PLANS=["aen","ai"];
 function manyPlans(){return OV_SESSION.filter(g=>cardWeeksFor(g).some(w=>w.dn||w.hrs>0)).length>1;}
-function foldPlans(grid,cur){const rest=[...grid.children].filter(c=>!MAIN_PLANS.includes(c.dataset.goal));if(!rest.length)return;
-  const more=document.createElement("details");more.className="more ov-more";more.open=rest.some(c=>c.dataset.goal===cur);
-  more.innerHTML=String(html`<summary>${$f($t("Three more plans: {p}"),{p:rest.map(c=>$t(OV_CARD[c.dataset.goal])).join(", ")})}</summary><div class="pick-grid ov-grid"></div>`);
-  more.lastElementChild.append(...rest);grid.after(more);}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jn]");if(!b)return;LS.set("rs2.step",b.dataset.jn);$$("[data-jn]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("#jn-b").innerHTML=stepHTML();});
+function foldPlans(grid){const mine=hasPlan(),all=[...grid.children],main=c=>MAIN_PLANS.includes(c.dataset.goal),rest=all.filter(c=>!mine||c.dataset.goal!==GOAL);if(!rest.length)return;
+  const more=document.createElement("details");more.className="more ov-more";
+  more.innerHTML=String(html`<summary>${mine?$f($t("Your plan is {c}. See the other four plans"),{c:$t(OV_CARD[GOAL])}):$t("See all five plans")}</summary><div class="pick-grid ov-grid"></div>`);
+  more.lastElementChild.append(...rest.filter(main),...rest.filter(c=>!main(c)));grid.replaceWith(more);more.insertAdjacentHTML("afterend",doorsHTML());}
 
 /* ---- the way over for a person who used the job views while they were on this page ----
    A board, stars, notes, a CV, stories, Compass and Grow are still in this browser and in the account, under names that
@@ -65,7 +73,7 @@ function renderFirst90(){
   const day=d.start?Math.round((parseD(isoToday())-parseD(d.start))/864e5)+1:0;
   const when=!d.start?$t("Set a day to see the dates."):day<1?$f($t("You start in {n} days. Until then, ask your manager what to read, and list ten people to meet."),{n:1-day}):day>90?$t("Your first 90 days are over."):$f($t("Today is day {n} of 90."),{n:day});
   $("#sec-first90").innerHTML=String(html`<div class="sec-h">${trusted(crumbs("first90"))}<h2>${$t("First 90 days")}</h2></div>
-  <div class="block"><label class="fld f90-s">${$t("The day you start")}<input type="date" id="f90-start" value="${d.start}"></label><p class="small muted" role="status">${when} ${$f($t("{n} of {all} done."),{n:n,all:all})}</p>${day>90?html`<p><button class="btn sm" type="button" data-one-go="overview">${$t("Choose a direction again")}</button></p>`:""}</div>
+  <div class="block"><label class="fld f90-s">${$t("The day you start")}<input type="date" id="f90-start" value="${d.start}"></label><p class="small muted" role="status">${when} ${$f($t("{n} of {all} done."),{n:n,all:all})}</p>${day>90?html`<p><button class="btn sm" type="button" data-one-go="overview">${$t("See the other plans")}</button></p>`:""}</div>
   <div class="cols">${F90.map(([name,list],b)=>html`<div class="block"><h3>${$t(name)}</h3>${d.start?html`<p class="small muted">${fmtRange(addDays(parseD(d.start),b*30),addDays(parseD(d.start),b*30+29))}</p>`:""}<ul class="checks">${list.map((x,i)=>html`<li><label><input type="checkbox" data-f90="${b}-${i}"${d.done[b+"-"+i]?trusted(" checked"):""}><span>${$t(x)}</span></label></li>`)}</ul></div>`)}</div>
   <div class="block"><label class="fld">${$t("What you heard, and what you will do about it")}<textarea id="f90-note" rows="5" maxlength="8000">${d.note}</textarea></label></div>`);}
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest("#sec-first90"))return;const d=S.first90.data;
@@ -73,8 +81,10 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.cl
   else if(t.id==="f90-start"){if(t.value&&t.value<"2000")return;d.start=t.value;}else return;
   S.first90.save();const key=t.dataset.f90;renderFirst90();/* the date box gives the focus on by itself (dateDone, keepFocus) */if(key)document.querySelector('[data-f90="'+key+'"]')?.focus();});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="f90-note"){S.first90.data.note=e.target.value;S.first90.save();}});
+/* A button in another view that leads to the Overview promises the plans, so their line is open. */
+function openPlans(){const m=$("#sec-overview .ov-more");if(m){m.open=true;m.scrollIntoView({block:"nearest"});}}
 /* After a button inside a view opens another view, the focus goes to the new view, not to the hidden button. */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-one-go]");if(!b)return;setTab(b.dataset.oneGo);focusTitle();});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-one-go]");if(!b)return;setTab(b.dataset.oneGo);focusTitle();if(b.dataset.oneGo==="overview")openPlans();});
 
 /* Undo for six seconds after a removal in the kit, and for as long as the focus is on it. It compares the saved data before and after. */
 let undoT=null;

@@ -112,13 +112,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 .end .rows li::before{content:counter(r,decimal-leading-zero);font:500 0.8125rem/2.3 Manrope,sans-serif;letter-spacing:.08em;color:var(--soft)}
 .end .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .pill{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--soft);background:none;color:var(--ink);font:500 0.9375rem Manrope,sans-serif;cursor:pointer}
+/* The drawing on question 1, in the look of index.html. It moves for less than five seconds. */
+.pic{display:block;forced-color-adjust:none;width:100%;max-width:420px;height:clamp(100px,100dvh - 590px,190px);margin:6px 0 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,#fffaf7 82%,var(--b1))}
+@media(max-height:690px){.pic{display:none}}
+.pic .thin,.pic .face{fill:none;stroke:#2b0f1e;stroke-width:2;stroke-linecap:round}
+.pic .thin{opacity:.36}.pic .face{stroke:#3a2418;stroke-width:1.9}
+.pic .c1{fill:#a83a5c}.pic .c2{fill:#e3a446}.pic .k1{fill:#e9b78f}.pic .k2{fill:#b97a50}.pic .heart{fill:#d9584f}
+.pic .a-grow{animation:p-grow 2s ease-in-out 1;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes p-grow{0%{transform:scale(.4)}50%{transform:scale(1.15)}100%{transform:none}}
 @media(max-width:700px){.parts{gap:8px}.parts button{padding:12px 10px;min-height:128px;border-radius:14px}.parts b{font-size:1.3125rem}.parts small{font-size:0.8125rem}.idx ol{columns:1}}
 @media(max-height:500px){.app{padding-top:8px;padding-bottom:8px}main{padding:10px 0}.chap{font-size:4rem}}
 /* A low window: the buttons follow the text, and the clock is whole. */
 @media(max-height:480px){body{overflow:auto}.app{height:auto;min-height:100dvh}main{overflow:visible}}
 @media(forced-colors:active){h1{line-height:1.2!important}}
 @media(max-width:600px){.next{padding:0 22px;flex:1;justify-content:center}.count{display:none}.mark{font-size:1.25rem}}
-@media(prefers-reduced-motion:reduce){.blob,.w,.fade,.pulse,.breath .orb{animation:none!important}.stage{transition:opacity .2s}.stage.out{transform:none;filter:none}.idx{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.blob,.pic *,.w,.fade,.pulse,.breath .orb{animation:none!important}.stage{transition:opacity .2s}.stage.out{transform:none;filter:none}.idx{animation:none!important}}
 </style>
 </head>
 <body>
@@ -214,6 +222,8 @@ const words=(t,base=0)=>esc(t).split(" ").map((w,i)=>`<span class="w" style="--d
 
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;   // then the circle does not move, and the words do not name it
 
+// The drawing of this tool, on question 1 only. The other tools have theirs in index.html, in the same look.
+const PICTURE=`<svg class="pic" data-pic="preguntas" viewBox="0 0 240 120" aria-hidden="true"><path class="thin" d="M10 110H230"/><g transform="translate(62 70)"><path class="c1" d="M-19 40c0-17 8-24 19-24s19 7 19 24z"/><circle class="k1" cy="3" r="11"/><path class="face" d="M-4 6c2 3 6 3 8 0M-4 1h.1M4 1h.1"/></g><g transform="translate(178 70)"><path class="c2" d="M-19 40c0-17 8-24 19-24s19 7 19 24z"/><circle class="k2" cy="3" r="11"/><path class="face" d="M-4 6c2 3 6 3 8 0M-4 1h.1M4 1h.1"/></g><g class="a-grow"><g transform="translate(102 88)"><path class="heart" transform="scale(0.55)" d="M0 9c-9-6-11-11-7-15 3-3 6-1 7 2 1-3 4-5 7-2 4 4 2 9-7 15z"/></g></g><g class="a-grow" style="animation-delay:0.4s"><g transform="translate(116 66)"><path class="heart" transform="scale(0.9)" d="M0 9c-9-6-11-11-7-15 3-3 6-1 7 2 1-3 4-5 7-2 4 4 2 9-7 15z"/></g></g><g class="a-grow" style="animation-delay:0.8s"><g transform="translate(132 36)"><path class="heart" transform="scale(1.4)" d="M0 9c-9-6-11-11-7-15 3-3 6-1 7 2 1-3 4-5 7-2 4 4 2 9-7 15z"/></g></g></svg>`;
 function view(){
   const s=STEPS[st.p];
   root.dataset.mood=s.k==="end"?(done?5:4):s.k==="intro"?1:s.si+1;
@@ -230,7 +240,7 @@ function view(){
   if(s.k==="set"){const S=SETS[s.si];return `<p class="eyebrow fade"><span class="ic" data-ic="${s.si+1}" aria-hidden="true"></span>Preguntas ${s.si*12+1} a ${s.si*12+12}</p>
     <h1 class="chap" tabindex="-1">${words(S.name)}</h1>
     <p class="lede fade" style="--d:250ms"><i>${S.tag}.</i> ${S.lede}</p>`}
-  if(s.k==="q"){const first=s.n%2?"a":"b";return `<p class="eyebrow fade"><span class="ic" data-ic="${s.si+1}" aria-hidden="true"></span><b>${s.n}</b><span>·</span>${SETS[s.si].tag}</p>
+  if(s.k==="q"){const first=s.n%2?"a":"b";return `${s.n===1?PICTURE:""}<p class="eyebrow fade"><span class="ic" data-ic="${s.si+1}" aria-hidden="true"></span><b>${s.n}</b><span>·</span>${SETS[s.si].tag}</p>
     <h1 class="q${s.t.length>140?" long":""}" tabindex="-1">${words(s.t)}</h1>
     <p class="turn fade" style="--d:${Math.min(900,s.t.split(" ").length*32+200)}ms"><span class="pulse"></span>Responde primero <b>${nm(first)}</b></p>${s.n===1?`<p class="body fade" style="--d:600ms">Si una pregunta no es para hoy, sigan con la próxima.</p><p class="more fade" style="--d:600ms"><button class="pill" id="who">Poner nombres y ver cómo es</button></p>`:""}`}
   if(done)return `<div class="end"><p class="eyebrow fade"><span class="ic" data-ic="end" aria-hidden="true"></span>El cierre</p>

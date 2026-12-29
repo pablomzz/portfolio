@@ -698,7 +698,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   const es = locale.startsWith("es"), at = `where to start, ${width}, ${es ? "Spanish" : "English"}: `, errors = [], t = (x) => x[es ? "es" : "en"], ids = projects.map((p) => p.id);
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, locale });
   await context.addInitScript(claudeAi);
-  const page = await openPage(context, url, errors), work = ["augenloop-toolkit", "ai-coach-kit", "ai-native-sdlc"], life = projects.filter((p) => p.group === "life" && !["movie-picks", "coreuta"].includes(p.id)).map((p) => p.id);
+  const page = await openPage(context, url, errors), cards = ["ai-coach-kit", "survival-kit", "noche-de-los-museos"], others = ["augenloop-toolkit", "ai-native-sdlc", ...projects.filter((p) => p.group === "life" && ![...cards, "movie-picks", "coreuta"].includes(p.id)).map((p) => p.id)];   // The owner chose these three on 28 December 2026.
   await page.waitForFunction(() => [...document.querySelectorAll("#start img")].every((i) => i.complete && i.naturalWidth > 0));
   await page.waitForTimeout(400);
   const seen = await page.evaluate(() => {
@@ -707,33 +707,33 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
       order: [...document.querySelectorAll(".slide")].map((s) => s.id), names: [...document.querySelectorAll(".names button")].map((b) => b.getAttribute("aria-controls")), inert: slide.inert,
       ai: [...document.querySelectorAll(".here,#start .what")].filter(inView).map((e) => e.textContent), below: [...slide.querySelectorAll(".who-line,h2,.say,.cards h3")].filter((e) => !inView(e)).map((e) => e.textContent),
       cards: [...slide.querySelectorAll(".cards li")].map((c) => [c.querySelector("h3").textContent, ...[...c.querySelectorAll("a")].map((a) => a.hash)]), asks: [...slide.querySelectorAll("[data-go]")].map((b) => [b.dataset.go, b.querySelector("span:not(.vh)").textContent]),
-      pictures: [...slide.querySelectorAll(".pic")].filter((p) => { const a = p.getBoundingClientRect(), b = p.firstElementChild.getBoundingClientRect(); return b.right < a.right - 1 || b.bottom < a.bottom - 1 || b.left > a.left + 5 || b.top > a.top + 1; }).length,
+      pictures: [...slide.querySelectorAll(".pic")].filter((p) => { const a = p.getBoundingClientRect(), b = p.firstElementChild.getBoundingClientRect(); return b.right < a.right - 1 || b.bottom < a.top + p.clientTop + p.clientHeight - 1 || b.left > a.left + 5 || b.top > a.top + 1; }).length,
       cut: [...slide.querySelectorAll("h2,h3,p,a,button")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent), low: [...slide.querySelectorAll("a,button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, text: slide.innerText,
     };
   });
   check(at + "the projects come first, and the slide and the name about Pablo are the last ones", seen.order.join() === ["start", ...ids, "about"].join() && seen.names.join() === seen.order.join(), seen);
-  check(at + "the first screen says who, and shows the three questions of the projects for work", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && seen.text.includes(t(start.who)), seen);
-  check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === work.map((id) => [t(start.asks[id]), "#" + id, `#${id}-built`].join()).join("|"), seen.cards);
-  check(at + "each everyday project has its question, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === life.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
+  check(at + "the first screen says who, and shows the questions of the three chosen projects", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && seen.text.includes(t(start.who)), seen);
+  check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id, `#${id}-built`].join()).join("|"), seen.cards);
+  check(at + "each other project has its question, the ones for work first, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
   check(at + "the slide says what a person can do here", seen.text.includes(t(start.here)), seen.text);
   check(at + "nothing is cut, no picture has a hole, and each button has its size", !seen.cut.length && !seen.pictures && !seen.low && seen.sideways <= 0, seen);
   if (shots) await page.screenshot({ path: path.join(shots, `start-${width}-${colorScheme}.png`) });
   await page.addScriptTag({ content: AXE });
   const axeSays = await page.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] })).violations.map((v) => v.id + " " + v.nodes[0].target));
   check(at + "axe finds nothing", !axeSays.length, axeSays);
-  await page.click(`#start [data-go="${life.at(-1)}"]`);
-  check(at + "a question goes to the slide of its project, and the focus goes along", await stands(page, life.at(-1)).then(() => page.waitForFunction((id) => document.activeElement === document.querySelector(`#${id} .act a`) && document.querySelector(`#${id} h2`).getBoundingClientRect().top >= 0, life.at(-1))).then(() => true, () => false));
+  await page.click(`#start [data-go="${others.at(-1)}"]`);
+  check(at + "a question goes to the slide of its project, and the focus goes along", await stands(page, others.at(-1)).then(() => page.waitForFunction((id) => document.activeElement === document.querySelector(`#${id} .act a`) && document.querySelector(`#${id} h2`).getBoundingClientRect().top >= 0, others.at(-1))).then(() => true, () => false));
   await choose(page, "start");
   await stands(page, "start");
   await page.click("#start .cards .how");
-  check(at + "how it was built opens from a card", await page.waitForFunction((id) => document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), work[0]).then(() => true, () => false));
+  check(at + "how it was built opens from a card", await page.waitForFunction((id) => document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), cards[0]).then(() => true, () => false));
   await page.goBack();
   await page.waitForFunction(() => document.querySelector("#stories").hidden);
   await choose(page, "start");
   await stands(page, "start");
   await page.click("#start .cards li:nth-child(2) .pic", { force: true });
-  await frameOf(page, work[1]);
-  check(at + "a press on the picture of a card opens its project", new URL(page.url()).hash === "#" + work[1], page.url());
+  await frameOf(page, cards[1]);
+  check(at + "a press on the picture of a card opens its project", new URL(page.url()).hash === "#" + cards[1], page.url());
   await page.evaluate(() => { location.hash = "start"; });
   check(at + "the address #start closes a project", await page.waitForFunction(() => document.querySelector("#app").hidden).then(() => true, () => false));
   check(at + "no page errors", !errors.length, errors);
@@ -773,7 +773,9 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   });
   const SHAPES = { published: "solid", prototype: "dashed", decommissioned: "crossed" }, WORDS = es ? { published: "Publicado", prototype: "Prototipo", decommissioned: "Discontinuado" } : { published: "Published", prototype: "Prototype", decommissioned: "Decommissioned" };
   check(at + "the ring of each icon in the names shows the status, and the button says it in words", readList().every((p) => rings.names[p.id].shape === SHAPES[p.status] && rings.names[p.id].seen === width >= 360 && rings.names[p.id].heard.includes(WORDS[p.status])) && rings.names.about.shape === "none", rings.names);
-  check(at + "a key beside the names says what each ring means", rings.key.map((k) => k.slice(0, 2).join()).join("|") === Object.keys(SHAPES).map((k) => [WORDS[k], SHAPES[k]].join()).join("|") && rings.key.slice(0, 2).every((k) => k[2] === width >= 360), rings.key);
+  check(at + "a key says what each ring means", rings.key.map((k) => k.slice(0, 2).join()).join("|") === Object.keys(SHAPES).map((k) => [WORDS[k], SHAPES[k]].join()).join("|") && rings.key.every((k) => k[2] === width >= 360), rings.key);
+  // The owner asked for this place on 28 December 2026.
+  check(at + "the key is below the last name", await page.evaluate(() => { const key = document.querySelector(".key"), last = [...document.querySelectorAll(".names button")].at(-1); return !!(last.compareDocumentPosition(key) & Node.DOCUMENT_POSITION_FOLLOWING) && (!key.checkVisibility() || key.getBoundingClientRect().top >= last.getBoundingClientRect().bottom); }));
   check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).slice(-2).join() === "movie-picks,coreuta" && ["movie-picks", "coreuta"].every((id) => said[id].own !== readList().find((p) => p.id === id).colour && said[id].button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said[id].button)), said);
   const old = await page.evaluate(() => (document.documentElement.outerHTML.match(/\b(ten|10|diez)( small)? (projects|proyectos)\b[^.<]{0,20}/gi) || []));
   check(at + "no text has a number of projects that the next one makes false", !old.length, old);
