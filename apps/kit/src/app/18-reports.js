@@ -143,7 +143,7 @@ function reportText(p){
   if(held)o.push($t("- held back: ")+held+$t(" item")+(held===1?"":"s")+$t(" from a team's work with no written sign-off yet"));
   o.push("",$t("## Each card"),"");SIDE_CARDS.forEach(c=>{const S0=cardSumFor(c[0],p);o.push("- "+c[1]+": "+(S0.started?S0.hit+" of "+S0.core+" core targets, in "+S0.started+" weeks logged, "+S0.dn+" ticks, "+fmtH(S0.hrs):$t("not started")));});
   o.push("",$t("## Still open"),"");if(fl.length)fl.forEach(f=>o.push("- "+anonTeams(f[0])));else o.push($t("- no notes from the log"));
-  o.push("",$t("_Generated from Reinvention Kit, version ")+KIT_LABEL+" (build "+KIT_PRINT.slice(0,12)+$t("). Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing._"));
+  o.push("",$t("_Generated from AI Coach Kit, version ")+KIT_LABEL+" (build "+KIT_PRINT.slice(0,12)+$t("). Your own work on your own accounts, public or seeded data, and from a team's work only what that team signed off in writing._"));
   return o.join("\n");
 }
 /* one tooltip for every chart; values lead, labels follow; text only, never markup */

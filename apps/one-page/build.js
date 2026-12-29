@@ -105,7 +105,7 @@ function build(dest, jobFiles, { personal = false } = {}) {
         ["@media(min-width:1200px) and (min-height:640px){", "@media(min-width:920px) and (min-height:560px){"], ["@media(max-width:1199px),(max-height:639px){", "@media(max-width:919px),(max-height:559px){"]], f);
     }
     if (f === "index.html" && forAll) text = edit(text, [["const ORIGINAL=true;", "const ORIGINAL=false;"]], f);
-    if (f === "grow.html") text = edit(text, [["<b>Want a longer plan?</b> The Reinvention Kit has a 36-week plan, about one hour a week, for each of these roles:", "<b>Plans of 36 weeks:</b>"]], f).replaceAll(" (opens in a new tab)", "");
+    if (f === "grow.html") text = edit(text, [["<b>Want a longer plan?</b> The AI Coach Kit has a 36-week plan, about one hour a week, for each of these roles:", "<b>Plans of 36 weeks:</b>"]], f).replaceAll(" (opens in a new tab)", "");
     fs.writeFileSync(file, text);
   }
   for (const f of ["jobs-look.css", "jobs-look.js"]) fs.copyFileSync(path.join(__dirname, f), path.join(jobs, f));

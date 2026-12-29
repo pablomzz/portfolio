@@ -6,11 +6,16 @@
    - fresh: what to change so that an older copy in the account does not win over what the person just brought.
    - account: the name in the browser of a document that the project keeps in the person's own part of claude.ai. */
 const SAVED = (() => {
+  // A project that got a new id keeps the place of its data, in the browser and in the account, under the id that it had. So a new name loses nothing.
+  const STORE = { "ai-coach-kit": "reinvention-kit" };
+  const storeOf = (id) => (Object.hasOwn(STORE, id) ? STORE[id] : id);
+  // The id of today for a name that an old address or an old copy has.
+  const idOf = (name) => Object.keys(STORE).find((id) => STORE[id] === name) || name;
   const again = (text, more) => { try { const o = JSON.parse(text); return o && typeof o === "object" ? JSON.stringify({ ...o, ...more }) : text; } catch (e) { return text; } };
   const KIT = /^rs2\.(?:(?:atl|fdpm|safety|aen)-)?(?:main|growth|change|recall|coach|first90)$/;
   const LIST = {
     "augenloop-toolkit": { keys: /^(?:augenloop[.-]|augen_|al[-_])[\w.-]+$/, skip: /^al-open$/, work: [[/^(?!.*_sample$)/, "what you wrote in the tools", "lo que escribiste en las herramientas"]] },
-    "reinvention-kit": {
+    "ai-coach-kit": {
       keys: /^rs2\.[\w.-]+$/, skip: /\.dirty$|^rs2\.(?:demo|demoKind|jump|focus|jfleft)$/,
       work: [[/(?:main|change)$/, "your plan and its ticks", "tu plan y sus tildes"], [/growth$/, "your skills and your proof", "tus habilidades y tus evidencias"], [/(?:recall|coach|first90)$/, "your notes and cards", "tus notas y tarjetas"]],
       // A part with this mark goes to the account at the next visit, and is not replaced by the copy there.
@@ -33,7 +38,7 @@ const SAVED = (() => {
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
   };
   // One old page can hold the work of a second project: the kit had the job board for a while.
-  const ALSO = { "reinvention-kit": ["job-funnel"] };
+  const ALSO = { "ai-coach-kit": ["job-funnel"] };
   const MOST = 5e6;
   // Nothing is in it, or only the example that the page starts with.
   const empty = (v) => !v || /^(?:null|false|0|\{\}|\[\]|"")$/.test(v) || /^\{.*"sample":true/.test(v);
@@ -55,6 +60,7 @@ const SAVED = (() => {
     try { f = String(text).length <= MOST ? JSON.parse(String(text).trim()) : null; } catch (e) { return null; }
     if (isMap(f) && f.app === "job-funnel" && isMap(f.store)) return { "job-funnel": { file: String(text).trim() } };
     if (!isMap(f) || f.app !== "portfolio-progress" || f.v !== 1 || !isMap(f.saved)) return null;
+    f.saved = Object.fromEntries(Object.entries(f.saved).map(([id, store]) => [idOf(id), store]));
     const ids = Object.keys(f.saved);
     if (!ids.length || ids.some((id) => !Object.hasOwn(LIST, id) || !LIST[id] || !isMap(f.saved[id]) || !Object.keys(f.saved[id]).length)) return null;
     if (ids.some((id) => Object.keys(own(id, f.saved[id])).length !== Object.keys(f.saved[id]).length)) return null;
@@ -63,6 +69,6 @@ const SAVED = (() => {
   }
   const fresh = (id, store) => (LIST[id].fresh || ((s) => s))(store);
   const inAccount = (id, name) => LIST[id]?.account?.(name) || null;
-  return { LIST, own, says, collect, pack, unpack, fresh, inAccount };
+  return { LIST, storeOf, idOf, own, says, collect, pack, unpack, fresh, inAccount };
 })();
 if (typeof module !== "undefined") module.exports = SAVED;

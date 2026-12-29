@@ -26,6 +26,7 @@ const { about, problems: aboutProblems, LINKEDIN } = require("./about.js");
 const { mistakes, problems: mistakeProblems } = require("./mistakes.js");
 const { entry: studio } = require("./studio/build.js");
 const moved = require("./moved/smoke.js");
+const SAVED = require("./saved.js");
 
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
@@ -125,7 +126,7 @@ async function openPage(context, url, errors) {
 }
 
 // The part of each project that shows when it has started.
-const READY = { "reinvention-kit": "main section:not([hidden]) h2", "job-funnel": ".card", "survival-kit": "#libG button", "roleplay-academy": "#fac option" };
+const READY = { "ai-coach-kit": "main section:not([hidden]) h2", "job-funnel": ".card", "survival-kit": "#libG button", "roleplay-academy": "#fac option" };
 const frameOf = async (page, id) => {
   const f = await (await page.waitForSelector(`#frames iframe[src^="projects/${id}/"]:not([hidden])`)).contentFrame();
   await f.waitForSelector(READY[id] || "body", { state: "attached" });
@@ -354,7 +355,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   }
   check("each project reads back only what it saved", ids.every((id) => saw[id].join() === [id, id, id, id, id, id, true, true, true, true, null].join()), saw);
   await (await open("survival-kit")).evaluate(() => localStorage.clear());
-  check("a project that clears its storage leaves the others", await page.evaluate((all) => all.every((id) => localStorage.getItem(id + "/same-name") === (id === "survival-kit" ? null : id)), ids));
+  check("a project that clears its storage leaves the others", await page.evaluate((all) => all.every(([id, at]) => localStorage.getItem(at + "/same-name") === (id === "survival-kit" ? null : id)), ids.map((id) => [id, SAVED.storeOf(id)])));
 
   const funnel = await open("job-funnel");
   // The made-up person owns the page. The job files here have no scores for anybody, so the owner sets up a search too.
@@ -365,7 +366,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   check("the row of links in a project hides", !(await funnel.isVisible("nav.projects")));
   await funnel.evaluate(() => document.querySelector(".card .star, .card [data-a=star], .card [aria-label^=Star]").click());
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("job-funnel/jf-star") || "{}")).length === 1);
-  const kit = await open("reinvention-kit");
+  const kit = await open("ai-coach-kit");
   check("the kit has no job views, and says nothing about a move to a person who never used them", await kit.evaluate(() => !document.querySelector('[data-tab^="jf-"],#jobs-host') && document.querySelector("#jf-left")?.hidden !== false));
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.check('[data-f90="0-1"]');
@@ -376,16 +377,21 @@ async function keepApart(browser, url, projects, oldUrl) {
 
   // A link from one project to another one opens it here.
   await funnel.evaluate(() => { const a = document.createElement("a"); a.href = "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion"; a.target = "_blank"; document.body.append(a); a.click(); });
-  await page.waitForFunction(() => location.hash === "#reinvention-kit");
-  await (await frameOf(page, "reinvention-kit")).waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && !document.querySelector("#sec-path").hidden);
+  await page.waitForFunction(() => location.hash === "#ai-coach-kit");
+  await (await frameOf(page, "ai-coach-kit")).waitForFunction(() => localStorage.getItem("rs2.goal") === "aen" && !document.querySelector("#sec-path").hidden);
   check("a link to a plan opens the plan on this page", context.pages().length === 1);
 
   // A reload, then what was saved before is still there.
   await page.reload();
-  const again = await frameOf(page, "reinvention-kit");
+  const again = await frameOf(page, "ai-coach-kit");
   await again.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await again.waitForFunction(() => document.querySelector('[data-f90="0-1"]')?.checked);
   check("the kit keeps a tick after a reload", true);
+  // A person who used the kit under its old name: the data is where it was, and the old address leads to it.
+  await page.evaluate(() => { location.hash = "about"; });
+  await page.evaluate(() => { location.hash = "reinvention-kit--team-champion"; });
+  await page.waitForFunction(() => document.querySelector("#pick")?.value === "ai-coach-kit" && document.documentElement.classList.contains("open"));
+  check("the old address of the kit opens it, with what a person saved under its old name", await (await frameOf(page, "ai-coach-kit")).evaluate(() => JSON.parse(localStorage.getItem("rs2.first90") || localStorage.getItem("rs2.aen-first90")).done["0-1"] !== undefined) && await page.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith("reinvention-kit/rs2.")) && !Object.keys(localStorage).some((k) => k.startsWith("ai-coach-kit/"))));
   const stars = await (await open("job-funnel")).evaluate(() => Object.keys(JSON.parse(localStorage.getItem("jf-star"))).length);
   check("the Job Funnel keeps its star after a reload", stars === 1, stars);
 
@@ -436,7 +442,7 @@ async function useProjects(browser, origin) {
   const es = await openPage(esContext, origin + "/one/index.html", errors);
   const words = () => es.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent, document.querySelector("#survival-kit h2").textContent, [...document.querySelectorAll("[data-es]")].filter((el) => !el.dataset.es).length].join("|"));
   const uses = await es.evaluate(() => [...document.querySelectorAll(".slide")].filter((x) => [...x.querySelectorAll(".act *")].some((e) => e.textContent === "Usa Claude")).map((x) => x.id).join());
-  check("a slide says before it opens that its project uses Claude", uses === "reinvention-kit,job-funnel,roleplay-academy,coreuta", uses);
+  check("a slide says before it opens that its project uses Claude", uses === "ai-coach-kit,job-funnel,roleplay-academy,coreuta", uses);
   const who = await es.evaluate(() => [document.querySelector(".here").textContent, [...document.querySelectorAll("footer a")].map((a) => a.href).join(" ")].join(" "));
   check("the front page says what Pablo works on, and links the code", /adopción de IA/i.test(who) && /linkedin\.com\/in\/pablomzz/.test(who) && /github\.com\/pablomzz\/portfolio/.test(who), who);
   check("Spanish: the front page", (await words()) === "es-AR|Pablo Mazzeo|Guía de Preparación|0", await words());
@@ -528,11 +534,11 @@ async function changeLanguage(browser, url, projects) {
   await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account")), null, { timeout: 15000 });
   funnel = await turn("job-funnel", "es-AR");
   check("the Job Funnel keeps its star, in the browser and in the account", await funnel.evaluate(async () => { const db = await window.claude.use("db"), d = await db.doc("data/users/me/board").get(); return Object.keys(JSON.parse(localStorage.getItem("jf-star"))).length === 1 && d.exists; }));
-  let kit = await open("reinvention-kit");
+  let kit = await open("ai-coach-kit");
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.check('[data-f90="0-1"]');
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account"))).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
-  kit = await turn("reinvention-kit", "en");
+  kit = await turn("ai-coach-kit", "en");
   await kit.evaluate(() => document.querySelector('[data-tab="first90"]').click());
   await kit.waitForFunction(() => document.querySelector('[data-f90="0-1"]')?.checked);
   check("the kit keeps a tick after a change of language", true);
@@ -561,14 +567,14 @@ async function changeLanguage(browser, url, projects) {
     localStorage.setItem("test.account", JSON.stringify(all));
   });
   await page.reload();
-  kit = await open("reinvention-kit");
+  kit = await open("ai-coach-kit");
   const notes = await kit.evaluate(async () => { const db = await window.claude.use("db"), all = await db.collection("news").get(); return all.docs.map((d) => [d.data().why, "es" in d.data()].join()).sort(); });
   check("the kit's news are in Spanish, and a changed one is in English", notes.join("|") === "A course that changed.,false|En español 1,false", notes);
   // Claude gets the same question, and one line that asks for Spanish.
-  const asked = await (await open("reinvention-kit")).evaluate(async () => { const s = await window.claude.use("sample"); await s("Hello"); await s.json([{ role: "user", content: "Hi" }]); return window.top.lastAsked; });
+  const asked = await (await open("ai-coach-kit")).evaluate(async () => { const s = await window.claude.use("sample"); await s("Hello"); await s.json([{ role: "user", content: "Hi" }]); return window.top.lastAsked; });
   check("Claude is asked for Spanish in a page in Spanish", asked.length === 2 && /^Hello\n\n.*Spanish/.test(asked[0]) && /Spanish/.test(asked[1][0].content), asked);
   await page.reload();
-  check("the choice is there after a reload", (await (await frameOf(page, "reinvention-kit")).evaluate(() => document.documentElement.lang)) === "es-AR");
+  check("the choice is there after a reload", (await (await frameOf(page, "ai-coach-kit")).evaluate(() => document.documentElement.lang)) === "es-AR");
   check("a change of language: no page errors", !errors.length, errors);
   await context.close();
 }
@@ -781,7 +787,7 @@ async function main(shots) {
   check("the build stops when a project has no story", /has no story/.test(stop({ id: "nobody" })));
   check("the build stops when a story misses a stage, a language or a proof, or has a date or a sentence that is too long", !wrong({}) && /needs 6 stages/.test(wrong({ stages: story.stages.slice(1) })) && /no text in es/.test(wrong({ why: { en: "One." } })) && /not here/.test(wrong({ stages: story.stages.map((s) => ({ ...s, see: "docs/nothing.md" })) })) && /need: doubt" has no text in en/.test(wrong({ need: { ...story.need, doubt: {} } })) && /has a date/.test(wrong({ why: { en: "It began in December 2026.", es: "Empezó." } })) && /more than 25/.test(wrong({ open: { en: "word ".repeat(26), es: "x" } })), wrong({}));
   const rules = needs(projects).db.rules.map((r) => r.path);
-  check("each database rule has the project's id, and none is for a collection that nothing reads", rules.length && !rules.some((r) => /cohort/.test(r)) && rules.every((r) => projects.some((p) => r.startsWith(p.id + "-"))), rules);
+  check("each database rule names the place of its project, and none is for a collection that nothing reads", rules.length && !rules.some((r) => /cohort/.test(r)) && rules.every((r) => projects.some((p) => r.startsWith(SAVED.storeOf(p.id) + "-"))), rules);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-"));
   build(path.join(dir, "one"));

@@ -63,7 +63,7 @@ h2{font:400 24px/1.2 var(--serif);letter-spacing:-.01em}
 {
 const $=s=>document.querySelector(s),ID='{{id}}',HUB='{{hub}}';
 let lang='',told=['',''],store={},file=null;
-// The same part of the project: #team-champion on this page is #reinvention-kit--team-champion there.
+// The same part of the project: #team-champion on this page is #ai-coach-kit--team-champion there.
 const part=()=>{const h=location.hash.slice(1);$('#open').href=`${HUB}#${ID}${/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(h)?'--'+h:''}`};
 try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);store[k]=localStorage.getItem(k)}}catch(e){store={}}
 const mine=SAVED.collect(ID,store),has=Object.keys(mine).length>0,day=()=>new Date().toISOString().slice(0,10),text=()=>SAVED.pack(mine,day());

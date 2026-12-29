@@ -323,7 +323,7 @@ function roleHTML(r){const pet=Object.keys(CIRC).map(k=>`<div class="pt${k===r.w
       ${INPLAY.has(r.stage)?`<button type="button" class="btn sm" data-do="practise" data-id="${esc(r.id)}">Practise</button>`:''}
       ${r.stage!=='passed'?`<button type="button" class="btn sm" data-do="pass" data-id="${esc(r.id)}">Not for me</button>`:''}</div>
   </li>`;}
-/* which plan of the Reinvention Kit the reader's ten closest roles point to */
+/* which plan of the AI Coach Kit the reader's ten closest roles point to */
 const PLAN_AT='https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#';
 function planHTML(){if(!D.plans||!(C.updatedAt||D.cv))return'';const top=R.filter(r=>inScope(r)).slice(0,10),n=Object.entries(D.plans).map(([slug,f])=>[slug,top.filter(r=>r.fam.some(x=>f.includes(x))).length]).sort((a,b)=>b[1]-a[1])[0];
   if(!n||!n[1])return'';const name=n[0].split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');

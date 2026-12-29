@@ -1,6 +1,6 @@
-# Reinvention Kit
+# AI Coach Kit
 
-A coaching plan for agile coaches who are moving into AI-related work. It is one self-contained HTML page, inside the Live portfolio: [open the kit](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#reinvention-kit).
+A coaching plan for agile coaches who are moving into AI-related work. It is one self-contained HTML page, inside the Live portfolio: [open the kit](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-coach-kit).
 
 The kit is for coaches who work alone (since v216). It has five cards: AI enablement, Atlassian and Rovo, Forward Deployed Consultant, AI Safety, and non-technical AI enablement.
 
@@ -27,7 +27,7 @@ The source is in `apps/kit/src/`.
 1. Edit `apps/kit/src/`.
 2. `./release.sh <n> <yymmdd> "<Version history line>"`, then `./release.sh --wait <n>` until `DONE`.
 3. Read every failure. The guard may fail on views you changed on purpose.
-4. Commit the version, push its branch, and wait for the checks. `node tools/release-ready.js` must print `ready`: nothing changed after the commit, and each of its checks is green. Then back up the two live pages of the kit, `projects/reinvention-kit/index.html` and `projects/reinvention-kit/es/index.html` in the Live portfolio (for example as `live-v<n-1>.html` and `live-v<n-1>.es.html` in the scratchpad). Then publish the same two files of `node apps/portfolio/build.js <new folder>` to the portfolio (`out<n>.html` is only for the suites and the guard), then `./release.sh --after <n>`.
+4. Commit the version, push its branch, and wait for the checks. `node tools/release-ready.js` must print `ready`: nothing changed after the commit, and each of its checks is green. Then back up the two live pages of the kit, `projects/ai-coach-kit/index.html` and `projects/ai-coach-kit/es/index.html` in the Live portfolio (for example as `live-v<n-1>.html` and `live-v<n-1>.es.html` in the scratchpad). Then publish the same two files of `node apps/portfolio/build.js <new folder>` to the portfolio (`out<n>.html` is only for the suites and the guard), then `./release.sh --after <n>`.
 5. Run `npm run measures -- --since <last release date>` and paste the summary into the loop entry.
 6. `tools/pack-source.sh <file>`, restore it into an empty folder, rebuild there, and compare the page with `out<n>.html` before you upload the bundle. Only the list of document names may differ, because the bundle has no `docs/`.
 
@@ -36,7 +36,7 @@ The source is in `apps/kit/src/`.
 If a published page is wrong:
 
 1. Publish the two backups to the same two paths, as in step 4.
-2. Read both files and check that the generator tag is the previous version's (for example `Reinvention Kit 261023.228`).
+2. Read both files and check that the generator tag is the previous version's (for example `AI Coach Kit 261023.228`).
 3. Record the rollback in `docs/project/version-log.md` and the loop entry. The guard baseline recorded for `<n>` no longer matches the live page, so re-record it after the next publish.
 
 The rollback is rehearsed by rebuilding the previous version from its commit and checking that its page body matches the saved live page. The file headers differ, because the host adds a wrapper when a page is read.

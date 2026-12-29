@@ -12,7 +12,7 @@ const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const { root } = require("./lib");
 
-const SOURCES = { "reinvention-kit": ["apps/kit/src/app"] };
+const SOURCES = { "ai-coach-kit": ["apps/kit/src/app"] };
 const TEXTS = { "survival-kit": /^(?!.*[\\/]en[\\/]).*library[\\/].*\.html$/ };
 const SKIP = /[\\/](lib|fonts|en)[\\/]|\.min\.js$/;
 

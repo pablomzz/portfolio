@@ -14,7 +14,8 @@ Skills: none
 Prompt: "Update all that you can. I'm the only person using it"
 
 ## Files to change, in order
-1. `apps/portfolio/cases.json` or the self-tests beside the code: the cases for points 2 and 3, red first.
+0. `docs/intent/261228-ai-coach-kit.md`: the intent.
+1. `apps/portfolio/moved/build.js`, `apps/portfolio/smoke.js`, `apps/portfolio/moved/smoke.js`: the cases for points 2 and 3.
 2. `apps/projects.json`, `apps/languages/`, `apps/portfolio/`, `apps/site/`, `apps/reviews/visits.sql`: the id, the name, the pictures, the story, the place of the saved data and the old address.
 3. `apps/kit/`, `apps/job-funnel/`, `apps/one-page/`: the name in the texts, the reports, the prompts and the backup.
 4. `build.js`, `bump.js`, `release.sh`, `tools/`, `refresh/`, `ops/`, `.github/workflows/`, `.claude/rules/`, `.claude/skills/`, `README.md`, `REVIEW.md`, `CLAUDE.md`, `docs/building.md`: the instructions and the checks that name the kit.

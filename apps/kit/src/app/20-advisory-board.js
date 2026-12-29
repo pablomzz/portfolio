@@ -61,7 +61,7 @@ function setComposer(){
   if(ok)inp.placeholder=$t("Ask ")+persona().n+"…";
 }
 function askOffline(text){const a=document.activeElement,wk=focusWeek(),w=weekOf(wk)||{};
-  const ctx=$f("I am following a 36-week plan called the Reinvention Kit ({j}). This week is {wk}: {t}.",{j:PACK.journey||GOAL,wk:"week "+localOf(wk)+" of Part "+partOf(wk),t:w.t||""});
+  const ctx=$f("I am following a 36-week plan called the AI Coach Kit ({j}). This week is {wk}: {t}.",{j:PACK.journey||GOAL,wk:"week "+localOf(wk)+" of Part "+partOf(wk),t:w.t||""});
   copyText(ctx+"\n\n"+text).then(()=>{status($t("Prompt copied. Paste it into any AI chat."));if(a&&a.tagName==="BUTTON"&&!a.closest("#guide"))a.textContent=$t("Prompt copied");},()=>{status($t("Could not copy here."));});}
 function gNote(t){$("#g-note").textContent=t||"";}
 function guideOff(msg){guideDead=true;$("#g-in").placeholder=$t("The AI advisory board is unavailable in this view");gNote(msg);setComposer();}
@@ -110,7 +110,7 @@ function catalog(level){const foc=catFocus();
 }
 function buildInput(){
   const p=persona();
-  const head=['You are an advisor inside "Reinvention Kit", a private page that belongs to the person you are talking to. It holds their plan, in three parts of twelve weeks (Part 1 Build, Part 2 Specialise, Part 3 Lead), a tiered library, a skills profile, a change plan, field evidence, spaced recall and this AI advisory board.',
+  const head=['You are an advisor inside "AI Coach Kit", a private page that belongs to the person you are talking to. It holds their plan, in three parts of twelve weeks (Part 1 Build, Part 2 Specialise, Part 3 Lead), a tiered library, a skills profile, a change plan, field evidence, spaced recall and this AI advisory board.',
    "","WHO THEY ARE",M().profile.slice(0,3500),
    "","YOUR ROLE NOW: "+p.n,p.brief,p.id==="panel"?"":PERSONA_BRIEFS_SHORT,
    "","RULES FOR EVERY ADVISOR",

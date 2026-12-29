@@ -20,8 +20,8 @@
   "needs": {"downloads": {}}
  },
  {
-  "id": "reinvention-kit",
-  "name": "Reinvention Kit",
+  "id": "ai-coach-kit",
+  "name": "AI Coach Kit",
   "url": "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto",
   "folder": "apps/kit",
   "page": "apps/kit/src/shell.html",
@@ -36,7 +36,7 @@
   "start": "Choose a plan, then follow the two quick steps.",
   "note": "The advisors need a Claude account. The job search is in the Job Funnel.",
   "account": "The advisors and the news need a Claude account",
-  "es": {"name": "Reinvention Kit", "label": "Enseñar a usar la IA", "line": "36 semanas para agile coaches que quieren aprender a trabajar con IA, una hora por semana, con evidencia de cada habilidad.", "idea": "Aprender pide estructura, no solo ganas. Cada habilidad termina con algo que se puede mostrar.", "about": "Elegís una de cinco direcciones y seguís sus 36 semanas de lectura, práctica y pruebas. Después planeás los primeros 90 días en el puesto nuevo.", "for": "Agile coaches y personas que ayudan a los equipos a cambiar", "start": "Elegí un plan y seguí los dos pasos cortos.", "note": "Los consejeros necesitan una cuenta de Claude. La búsqueda de empleo está en el Job Funnel.", "account": "Los consejeros y las novedades necesitan una cuenta de Claude"},
+  "es": {"name": "AI Coach Kit", "label": "Enseñar a usar la IA", "line": "36 semanas para agile coaches que quieren aprender a trabajar con IA, una hora por semana, con evidencia de cada habilidad.", "idea": "Aprender pide estructura, no solo ganas. Cada habilidad termina con algo que se puede mostrar.", "about": "Elegís una de cinco direcciones y seguís sus 36 semanas de lectura, práctica y pruebas. Después planeás los primeros 90 días en el puesto nuevo.", "for": "Agile coaches y personas que ayudan a los equipos a cambiar", "start": "Elegí un plan y seguí los dos pasos cortos.", "note": "Los consejeros necesitan una cuenta de Claude. La búsqueda de empleo está en el Job Funnel.", "account": "Los consejeros y las novedades necesitan una cuenta de Claude"},
   "drawing": "rocket",
     "colour": "#1868db",
   "phone": {"left": 224, "top": 60, "width": 700},
