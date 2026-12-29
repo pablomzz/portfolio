@@ -24,6 +24,23 @@
 .stage-text { margin: 12px 0 24px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .stage-text h3 { font-size: 22px; margin-bottom: 6px; }
 .stage-text .row { justify-content: space-between; margin-top: 10px; }
+/* The drawing of a stage. It shows what the words under it say, and it moves for less than five seconds. */
+.pic { display: block; forced-color-adjust: none; width: 100%; height: auto; max-height: 200px; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--stage, #206a83) 9%, var(--surface)); --stage: light-dark(#206a83, #7cc3dc); }
+.pic .line, .pic .thin, .pic .fine, .pic .face, .pic .title, .pic .tick, .pic .cross, .pic .arrow, .pic .code, .pic .code2, .pic .hand { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pic .line { opacity: .82; } .pic .thin { opacity: .36; } .pic .fine { stroke-width: 1; opacity: .5; } .pic .less { opacity: .55; }
+.pic .face { stroke: #3a2418; stroke-width: 1.9; } .pic .title { stroke: var(--stage); stroke-width: 4.5; } .pic .tick { stroke: #fff; stroke-width: 2.2; } .pic .cross { stroke: #c8553c; stroke-width: 2.8; } .pic .arrow { stroke: var(--stage); stroke-width: 2.6; }
+.pic .code { stroke: var(--stage); stroke-width: 3; } .pic .code2 { stroke: #e3a446; stroke-width: 3; } .pic .hand { stroke: #b07a45; stroke-width: 6; }
+.pic .c1 { fill: var(--stage); } .pic .c2 { fill: #e3a446; } .pic .c3 { fill: #d9785f; } .pic .k1 { fill: #e9b78f; } .pic .k2 { fill: #b97a50; } .pic .k3 { fill: #8a5636; }
+.pic .paper, .pic .box { fill: var(--surface); } .pic .box { stroke: var(--ink); stroke-opacity: .5; } .pic .soft { fill: color-mix(in srgb, var(--stage) 28%, var(--surface)); } .pic .new { fill: color-mix(in srgb, #e3a446 45%, var(--surface)); } .pic .off { fill: color-mix(in srgb, var(--ink) 18%, var(--surface)); } .pic .glass { fill: #5aa1c4; opacity: .18; } .pic .ok { fill: #2f8a5b; } .pic .bad { fill: #c8553c; }
+.pic text { font: 700 17px system-ui, sans-serif; text-anchor: middle; fill: var(--ink); } .pic .mud { font-size: 26px; opacity: .38; } .pic .wrong { fill: #c8553c; }
+.pic [class^="a-"] { animation: 2s ease-in-out 1; transform-box: fill-box; transform-origin: 50% 50%; }
+.pic .a-stamp { animation-name: p-stamp; } .pic .a-slide { animation-name: p-slide; } .pic .a-look { animation: p-look 4.5s ease-in-out 1; } .pic .a-near { animation-name: p-near; } .pic .a-glow { animation-name: p-glow; animation-iteration-count: 2; }
+@keyframes p-stamp { 0%, 30% { transform: scale(0); } 60% { transform: scale(1.3); } 100% { transform: none; } }
+@keyframes p-slide { 0% { transform: translateX(-40px); opacity: 0; } 60%, 100% { transform: none; opacity: 1; } }
+@keyframes p-look { 0%, 15%, 100% { transform: none; } 35%, 50% { transform: translateX(60px); } 65%, 85% { transform: translateX(120px); } }
+@keyframes p-near { 0% { transform: translateX(20px); } }
+@keyframes p-glow { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .pic * { animation: none !important; } }
 .stage-hint { text-align: center; font-size: 15px; color: var(--ink-soft); margin: 4px 0 26px; }
 .learned { margin-top: 18px; }
 .learned p + p { margin-top: 10px; }
@@ -63,6 +80,23 @@
 <p class="note">The six stages come from Anthropic's <a href="https://claude.com/blog/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">AI-native SDLC playbook</a>.</p>
 </section>
 <script>
+// The drawing of each stage, in the order of the story. A drawing shows what the words of its stage say, and nothing else.
+const STAGE_PICTURES = (() => {
+const F='<path class="thin" d="M10 110H230"/>',put=(x,y,s)=>`<g transform="translate(${x} ${y})">${s}</g>`;
+const who=(x,c,more="")=>put(x,70,`<path class="c${c}" d="M-19 40c0-17 8-24 19-24s19 7 19 24z"/><circle class="k${c}" cy="3" r="11"/><path class="face" d="M-4 6c2 3 6 3 8 0M-4 1h.1M4 1h.1"/>${more}`);
+const ok=(x,y,m="a-stamp")=>put(x,y,`<g class="${m}"><circle class="ok" r="10"/><path class="tick" d="M-5 0l3.5 3.5 7-7"/></g>`);
+const bad=(x,y)=>put(x,y,'<circle class="bad" r="5.5"/><path class="tick" d="M0-2.500v2M0 2.500h.1"/>');
+const DRAW={
+plan:()=>F+who(46,1)+who(194,2)+'<path class="paper" d="M88 14h52l14 14v76H88z"/><path class="line" d="M88 14h52l14 14v76H88zM140 14v14h14"/><path class="title" d="M97 30h30"/><path class="thin" d="M97 42h46M97 51h40M97 60h46M97 69h28"/>'+ok(136,86),
+design:()=>F+'<g class="less"><path class="paper" d="M22 40h16v28H22zM46 32h16v28H46zM70 40h16v28H70z"/><path class="line" d="M22 40h16v28H22zM46 32h16v28H46zM70 40h16v28H70zM30 74l18 14M54 66v20M78 74L60 88"/><path class="cross" d="M46 88l16 14M62 88l-16 14"/></g><path class="paper" d="M126 20h88v54h-88z"/><path class="line" d="M126 20h88v54h-88zM170 74v8M154 82h32"/><path class="title" d="M138 34h28"/><path class="thin" d="M138 44h60"/>'+[0,1,2,3,4].map(i=>`<circle class="${i===3?"c2":"soft"}" cx="${142+i*14}" cy="59" r="4.5"/>`).join("")+ok(212,22)+[[140,1],[160,2],[180,3],[200,1]].map(([x,c],i)=>`<path class="c${c}" d="M${x-9} 110c0-9 4-12 9-12s9 3 9 12z"/><circle class="k${i%3+1}" cx="${x}" cy="94" r="6"/>`).join(""),
+build:()=>F+'<path class="paper" d="M30 14h62v90H30z"/><path class="line" d="M30 14h62v90H30z"/><path class="title" d="M40 28h28"/><path class="thin" d="M40 40h42M40 49h36M40 94h30"/><g class="a-slide"><path class="new" d="M36 57h66v28H36z"/><path class="line" d="M36 57h66v28H36zM43 66l3 3 5-6M43 77l3 3 5-6M58 67h34M58 78h26"/></g><path class="arrow" d="M112 60h20M126 53l7 7-7 7"/><path class="paper" d="M144 26h72v66h-72z"/><path class="line" d="M144 26h72v66h-72zM144 38h72"/><path class="thin" d="M151 32h.1M158 32h.1"/><path class="code" d="M152 48h20M160 58h32M160 68h24M152 78h14"/><path class="code2" d="M178 48h16M198 58h8M190 68h16M172 78h24"/>'+ok(214,92),
+test:()=>F+'<path class="paper" d="M30 18h180v80H30z"/><path class="line" d="M30 18h180v80H30z"/><path class="thin" d="M30 32h180M90 32v66M150 32v66M38 25h.1M45 25h.1"/><rect class="off" x="40" y="56" width="40" height="18" rx="9"/><path class="thin" d="M50 65h20"/><text class="mud" x="120" y="75">7</text><path class="thin" d="M160 66h40"/>'+[0,1,2,3].map(i=>`<circle class="soft" cx="${163+i*11.3}" cy="66" r="4"/><circle class="fine" cx="${163+i*11.3}" cy="66" r="4"/>`).join("")+'<g class="a-look"><circle class="glass" cx="60" cy="64" r="21"/><circle class="line" cx="60" cy="64" r="21"/><path class="hand" d="M75 79l15 16"/></g>'+bad(82,44)+bad(142,44)+bad(202,44),
+deploy:()=>F+'<g class="less">'+who(40,3)+ok(62,62,"was")+'</g><path class="paper" d="M80 20h88v78H80z"/><path class="line" d="M80 20h88v78H80zM80 34h88"/><path class="thin" d="M87 27h.1M94 27h.1M110 104l-6 6M138 104l6 6"/><rect class="box" x="90" y="44" width="68" height="20" rx="4"/><text class="num" x="124" y="60">7.5</text><path class="arrow" d="M124 68v7M120 72l4 4 4-4"/><text class="num wrong" x="124" y="94">7</text>'+bad(142,86)+who(202,1)+'<g class="a-near"><circle class="glass" cx="172" cy="76" r="14"/><circle class="line" cx="172" cy="76" r="14"/><path class="hand" d="M182 86l8 9"/></g>',
+maintain:()=>F+[34,142].map(x=>`<path class="paper" d="M${x} 20h64v80h-64z"/><path class="line" d="M${x} 20h64v80h-64z"/><path class="title" d="M${x+10} 34h26"/><path class="thin" d="M${x+10} 46h44M${x+10} 56h36M${x+10} 78h44M${x+10} 88h24"/>`).join("")+'<path class="thin" d="M44 67h40"/><g class="a-glow"><path class="new" d="M147 60h54v14h-54z"/></g><path class="cross" d="M152 67h30"/><path class="arrow" d="M106 48h28M128 42l6 6-6 6M134 80h-28M112 74l-6 6 6 6"/>'};
+const picture=k=>`<svg class="pic" data-pic="${k}" viewBox="0 0 240 120" aria-hidden="true">${DRAW[k]()}</svg>`;
+return Object.keys(DRAW).map(picture);
+})();
+STAGE_PICTURES.forEach((svg, i) => { const box = document.getElementById(`s${i + 1}`); box.innerHTML = svg + box.innerHTML; });
 document.querySelectorAll('.stages button').forEach((b, i, all) => {
   b.onclick = () => {
     const open = b.getAttribute('aria-expanded') !== 'true';
