@@ -1,5 +1,7 @@
 # Clarita la Cuenta
 
+**Status: decommissioned.** The portfolio still opens it, in its last group, and it gets no new work.
+
 It splits the bill of a night out, so that each person pays for what they had. The page is a claude.ai artifact: https://claude.ai/artifact/7QwSecdBZsAQQahkQG9avq. Its owner decides who can open it, so the link may not open for you.
 
 ## What is here

@@ -20,5 +20,5 @@
   { "en": "Another Claude session read the change with a fresh context before it went out. The record says what it found, and what nobody has tried.", "es": "Otra sesión de Claude leyó el cambio con un contexto nuevo antes de que saliera. El registro dice qué encontró y qué cosas nadie probó.", "see": "docs/reviews/261228-cena-resuelta.md" },
   { "en": "Each rule names the check that guards it, so a later change that breaks one shows up in red.", "es": "Cada regla nombra la prueba que la cuida, así un cambio futuro que rompe una se ve en rojo.", "see": "apps/cena-resuelta/CLAUDE.md" }
  ],
- "open": { "en": "I still have to cook from the page. The next step is three real nights, and a note of each step that was not clear.", "es": "Me falta cocinar con la página. El próximo paso son tres noches reales, y anotar cada paso que no se entendió." }
+ "open": { "en": "This project is decommissioned, so it gets no new work. It still opens, and it gives one dinner for tonight.", "es": "Este proyecto está discontinuado, así que no recibe trabajo nuevo. Todavía se puede abrir, y da una cena para esta noche." }
 }
