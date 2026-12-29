@@ -30,6 +30,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `apps/kit/src/` does not know.
 - The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
 - `planDate` in `21-events.js` lists the date boxes whose change draws the page again. A new one goes there.
+- `apps/one-page/` uses `texts.js` too. After a change there, also run `npm run test:one-page`.
 - `texts.js` takes out the label for a late check and the way to an empty News. The root page keeps both, because the suites in `tests/` read them.
 - A text box needs a `maxlength` that is the number in its `slice` or `norm`. Without it the save cuts words that the person still sees.
 - All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.

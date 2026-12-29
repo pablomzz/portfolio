@@ -1,5 +1,6 @@
 // The shorter texts of the kit's page, and the places that lead to the views outside the menu. Each pair is a text in the
 // kit's source and its replacement on the page. The build stops when the source does not have that text once.
+// apps/one-page/build.js uses this list too. A text for one of the two pages goes into its own build.js.
 module.exports = [
   ["You choose when each part starts. You can look at Parts 2 and 3 from the first day, and anything you tick there is saved. With Week 0, a prep week before Parts 2 and 3, and a closing week at the end, the whole journey is 40 weeks.",
     "You choose when each part starts. The whole journey is 40 weeks."],
@@ -31,12 +32,9 @@ module.exports = [
     "Set your levels now. Above level 1, add a link to your work. From level 4, add the name of a reviewer."],
   ["Log it as it happens: who used your work, who reviewed it, who you talked to, and what you published.",
     "Log it as it happens."],
-  // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
-  ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
-    "nextHTML()"],
   // One plan is enough for most readers, so the days of the five plans show only to a person who has started more than one.
   [".forEach(c=>grid.appendChild(c));\n  sec.querySelectorAll(\".pick-card\")",
-    ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid);\n  sec.querySelectorAll(\".pick-card\")"],
+    ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid,cur);\n  sec.querySelectorAll(\".pick-card\")"],
   ["c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+' · '+$t(\"1 hour\")+'</span>');",
     "if(manyPlans()){c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+'</span>');}"],
   ["const n=x.n;if(!(n>=1))return\"\";\n  const i=parseD",
@@ -68,7 +66,7 @@ module.exports = [
   ["esc(PACK.journey)+'</b><small>'",
     "esc(LS.get(\"rs2.goal\")?OV_CARD[GOAL]:$t(\"No plan chosen yet\"))+'</b><small>'"],
   ["$t(\"Your hour this week\")+'</h3><ul class=\"checks\">'",
-    "$f(LS.get(\"rs2.goal\")?$t(\"Your hour this week: {c}\"):$t(\"An example hour, from the plan {c}\"),{c:OV_CARD[GOAL]})+'</h3>'+(LS.get(\"rs2.goal\")?\"\":'<p class=\"small\"><button class=\"link-btn\" type=\"button\" data-one-go=\"overview\">'+$t(\"See all five plans\")+'</button></p>')+'<ul class=\"checks\">'"],
+    "$f(LS.get(\"rs2.goal\")?$t(\"Your hour this week: {c}\"):$t(\"An example hour, from the plan {c}\"),{c:OV_CARD[GOAL]})+'</h3>'+(LS.get(\"rs2.goal\")?\"\":'<p class=\"small\"><button class=\"link-btn\" type=\"button\" data-one-go=\"overview\">'+$t(\"Choose your own plan\")+'</button></p>')+'<ul class=\"checks\">'"],
   // Today opens with its title and one sentence. The two steps for a new reader come after it.
   ["h+todayDayHTML(x)+todayTitleHTML(x)+",
     "todayTitleHTML(x)+h+todayDayHTML(x)+"],

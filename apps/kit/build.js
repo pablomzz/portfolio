@@ -64,6 +64,10 @@ function kit() {
     // A person whose last view was a job view starts on the Overview, because the note about the move is there.
     ['setTab(RENDER[savedTab]?savedTab:"today",true);', 'setTab(RENDER[savedTab]?savedTab:/^jf-/.test(savedTab||"")?"overview":"today",true);'],
     ...require("./texts.js"),
+    // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
+    ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
+      "nextHTML()"],
+    ['$t("Choose your own plan")', '$t("See all five plans")'],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
     ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script id="theme-early">`],
   ]);

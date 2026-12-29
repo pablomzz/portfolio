@@ -18,6 +18,7 @@ Prompt: "i notice that I do not like so much the overview screen, in particular 
 ## Files to change, in order
 1. `apps/kit/cases.json`: new cases for points 1 to 5. The case about saved work loses its part about the picked step, because the step is gone.
 2. `apps/kit/page.js`, `apps/kit/texts.js`, `apps/kit/build.js`, `apps/kit/page.css`: the new Overview, without the steps.
+   `apps/one-page/build.js` takes the old texts of the Overview from `apps/kit/texts.js`, so the older page stays as it is. `npm run test:one-page` found this on GitHub.
 3. `apps/portfolio/studio/projects/ai-coach-kit.js`: the look of the new parts, without the old ones.
 4. `apps/languages/texts/ai-coach-kit.es.json`: the Spanish.
 5. `apps/kit/CLAUDE.md`: the name of the changed case, and a rule for the new one.
