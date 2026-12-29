@@ -16,7 +16,7 @@ Prompt: "All three", on the card that asked which full sets to draw first
 ## Files to change, in order
 1. `apps/ai-native-sdlc/cases.json`: the case that fails first
 2. `apps/ai-native-sdlc/source/story.html`
-3. `apps/ai-native-sdlc/CLAUDE.md`, `README.md`
+3. `apps/ai-native-sdlc/CLAUDE.md`, `apps/ai-native-sdlc/README.md`
 
 ## Risk and the test that covers it
 - Risk: a drawing tells something that the story does not. A stage has the drawing of another one.
