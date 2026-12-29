@@ -21,7 +21,8 @@ Prompt: "I would like that the portfolio gets more importance than the about me 
 1. `apps/portfolio/smoke.js`: what the first screen has to show, and the new order
 2. `apps/portfolio/start.json` and `apps/portfolio/start.js`: the first slide
 3. `apps/portfolio/about.json`, `apps/portfolio/about.js`, `apps/portfolio/build.js` and `apps/portfolio/page.html`
-4. `apps/portfolio/README.md`, and the smoke test of `apps/site/` if it asks for the old order
+4. `apps/quality-smoke.js`: a phone loads three pictures at the start, because the first slide shows three projects. The rule stays that it loads no other one
+5. `apps/portfolio/README.md`, and the smoke test of `apps/site/` if it asks for the old order
 
 ## Risk and the test that covers it
 - Risk: the script took the first slide for the one about Pablo, so a view can go back to the wrong slide, or an address can open nothing.
