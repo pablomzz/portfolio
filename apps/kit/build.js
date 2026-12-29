@@ -1,6 +1,6 @@
 // node apps/kit/build.js <new folder>
-// Builds the AI Coach Kit as a project of its own: index.html is the kit from apps/kit/src/ with a short menu, eight steps on
-// the Overview and a plan for the first 90 days. The job search is in the Job Funnel (apps/job-funnel), and the kit only
+// Builds the AI Coach Kit as a project of its own: index.html is the kit from apps/kit/src/ with a short menu, the one
+// thing of this week on the Overview, and a plan for the first 90 days. The job search is in the Job Funnel (apps/job-funnel), and the kit only
 // links to it. apps/one-page/ is the older page that holds both. The kit's public page has this one since 23 December 2026.
 // It does not change the source: each edit names the text it needs, and the build stops when that text is not there once.
 const fs = require("fs");
@@ -8,7 +8,7 @@ const path = require("path");
 const { page: kitPage } = require("../../tools/assemble.js");
 
 const own = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
-// A step on the Overview, a tab in Learn, a button on Today or the footer opens these views, so the menu leaves them out.
+// A link on the Overview, a tab in Learn, a button on Today or the footer opens these views, so the menu leaves them out.
 const QUIET = ["recall", "change", "side", "careers", "how", "notes"];
 const TAB_ORDER = ["overview", "today", "path", "skills", "library", "proof", "field", "first90", "guide", "recall", "report", "news", "change", "side", "careers", "how", "notes"];
 const NAV = `const NAV=[
@@ -60,10 +60,14 @@ function kit() {
     ["careers:renderCareers,", 'careers:renderCareers,"first90":renderFirst90,'],
     [row, tabRow(row)],
     ['<section id="sec-careers"', '<section id="sec-first90" aria-labelledby="tab-first90" hidden></section>\n      <section id="sec-careers"'],
-    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+journeyHTML()+'<div class="pick-grid ov-grid">'`],
+    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+aheadHTML()+'<div class="pick-grid ov-grid">'`],
     // A person whose last view was a job view starts on the Overview, because the note about the move is there.
     ['setTab(RENDER[savedTab]?savedTab:"today",true);', 'setTab(RENDER[savedTab]?savedTab:/^jf-/.test(savedTab||"")?"overview":"today",true);'],
     ...require("./texts.js"),
+    // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
+    ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
+      "nextHTML()"],
+    ['$t("Choose your own plan")', '$t("See all five plans")'],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
     ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script id="theme-early">`],
   ]);

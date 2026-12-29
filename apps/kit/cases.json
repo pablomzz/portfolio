@@ -336,8 +336,8 @@
    "source": "The page says that dark mode stays. A saved job search and the data of other pages are not part of the kit."
   },
   {
-   "name": "a tick, logged time, a reading, a level and a step are saved, and a tick can be taken back",
-   "run": "(()=>{const r=[],now=()=>{visit();const t=TRK();r.push(clone([t.checks2[\"1\"],t.hours[\"1\"],loopHTML(1).match(/Logged this week: <strong>(.*?)<\\/strong>/)[1]]))};start('main',{startPicked:true,startDate:'2026-12-21'});change({dataset:{check:'1:t0'},checked:true});click({dataset:{hr:'1:practice:0.5'}});click({dataset:{hr:'1:practice:0.25'}});click({dataset:{hr:'1:consume:1'}});now();const id=RESOURCES[0].id,skill=COMPETENCIES[0].id;day('2026-12-23');change({dataset:{done:id},checked:true});click({dataset:{lvl:skill+':3'}});click({dataset:{jn:'5'}});visit();r.push([M().done[id],S.growth.data.levels[skill].l,jnStep(),weekText(1).split('\\r\\n').filter((l)=>/\\(core\\)/.test(l)).map((l)=>l.slice(0,10)).join(),TRK().checks2['1'].build===undefined&&/\\r\\nBuild\\r\\n\\[ \\] /.test(weekText(1))]);change({dataset:{done:id},checked:false});start('growth',{});LS.set('rs2.step','');visit();r.push(M().done[id]===undefined);change({dataset:{check:'1:t0'},checked:false});for(let i=0;i<5;i++)click({dataset:{hr:'1:practice:-0.25'}});now();return r})()",
+   "name": "a tick, logged time, a reading and a level are saved, and a tick can be taken back",
+   "run": "(()=>{const r=[],now=()=>{visit();const t=TRK();r.push(clone([t.checks2[\"1\"],t.hours[\"1\"],loopHTML(1).match(/Logged this week: <strong>(.*?)<\\/strong>/)[1]]))};start('main',{startPicked:true,startDate:'2026-12-21'});change({dataset:{check:'1:t0'},checked:true});click({dataset:{hr:'1:practice:0.5'}});click({dataset:{hr:'1:practice:0.25'}});click({dataset:{hr:'1:consume:1'}});now();const id=RESOURCES[0].id,skill=COMPETENCIES[0].id;day('2026-12-23');change({dataset:{done:id},checked:true});click({dataset:{lvl:skill+':3'}});visit();r.push([M().done[id],S.growth.data.levels[skill].l,weekText(1).split('\\r\\n').filter((l)=>/\\(core\\)/.test(l)).map((l)=>l.slice(0,10)).join(),TRK().checks2['1'].build===undefined&&/\\r\\nBuild\\r\\n\\[ \\] /.test(weekText(1))]);change({dataset:{done:id},checked:false});start('growth',{});visit();r.push(M().done[id]===undefined);change({dataset:{check:'1:t0'},checked:false});for(let i=0;i<5;i++)click({dataset:{hr:'1:practice:-0.25'}});now();return r})()",
    "want": [
     [
      {
@@ -352,7 +352,6 @@
     [
      "2026-12-23",
      3,
-     5,
      "[x] (core)",
      true
     ],
@@ -769,6 +768,142 @@
    "source": "The minutes of each step in docs/project/checkpoint-minutes.md. Each row adds up to 40.",
    "from": "The two languages of a text change in two files.",
    "find": "^(?=[^]*\"Control 1, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 10 minutos: )(?=[^]*\"Control 2, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 3, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 4, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 22 minutos: [^\"]*Siguientes 3 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 5, 40 minutos\\. Primeros 18 minutos: [^\"]*Siguientes 10 minutos: [^\"]*Siguientes 5 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 6, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 18 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 8 minutos: )(?=[^]*\"Control 7, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 16 minutos: [^\"]*Siguientes 7 minutos: [^\"]*Últimos 10 minutos: )(?=[^]*\"Control 8, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 20 minutos: [^\"]*Siguientes 6 minutos: [^\"]*Últimos 7 minutos: )(?=[^]*\"Control 9, 40 minutos\\. Primeros 7 minutos: [^\"]*Siguientes 17 minutos: [^\"]*Siguientes 8 minutos: [^\"]*Últimos 8 minutos: )"
+  },
+  {
+   "name": "the Overview names the week, its core target and the weeks around it",
+   "run": "(()=>{LS.set('rs2.goal','ai');const see=(d,more={})=>{day(d);start('main',{startPicked:true,startDate:'2026-10-05',...more});const x=nextThing();return [x.label,x.title,x.line.slice(0,37),x.cards.map((c)=>c.join(' | '))]};const T=(n)=>WEEKS[n-1].t,core=(n)=>WEEKS[n-1].target[WEEKS[n-1].c];const one=see('2026-10-05'),three=see('2026-10-20'),last=see('2026-12-22'),near=see('2026-12-15');const done=see('2026-10-20',{tracks:{ai:{checks2:{'2':{['t'+WEEKS[1].c]:true},'3':{['t'+WEEKS[2].c]:true}}}}});LS.set('rs2.goal','');const ok=(x,n)=>x[1]===T(n)&&core(n).startsWith(x[2].replace('One thing this week: ',''));return [ok(one,1),ok(three,3),ok(last,12),one[0],three[0],last[0],[one,three,near,last,done].map((x)=>x[3].map((c)=>c.replace(T(1),'T1').replace(T(2),'T2').replace(T(4),'T4').replace(T(10),'T10').replace(T(11),'T11').replace(T(12),'T12'))),done[2]]})()",
+   "want": [
+    true,
+    true,
+    true,
+    "Engineering Enabler · week 1 of 12",
+    "Engineering Enabler · week 3 of 12",
+    "Engineering Enabler · week 12 of 12",
+    [
+     [
+      "Next week | T2 | ",
+      "The last week of Part 1 | T12 | "
+     ],
+     [
+      "Last week | T2 | The core target is still open",
+      "Next week | T4 | ",
+      "The last week of Part 1 | T12 | "
+     ],
+     [
+      "Last week | T10 | The core target is still open",
+      "Next week | T12 | "
+     ],
+     [
+      "Last week | T11 | The core target is still open"
+     ],
+     [
+      "Last week | T2 | The core target is done",
+      "Next week | T4 | ",
+      "The last week of Part 1 | T12 | "
+     ]
+    ],
+    "The core target of this week is done."
+   ],
+   "source": "By hand on a calendar: from Monday 5 October 2026, 20 October is in week 3, 15 December in week 11 and 22 December in week 12. The titles are those of the plan."
+  },
+  {
+   "name": "the Overview is true before week 1, in a pause and after a part, and never empty",
+   "run": "(()=>{LS.set('rs2.goal','ai');const see=(d,more={})=>{day(d);start('main',{startPicked:true,startDate:'2026-10-05',...more});const x=nextThing();return [x.label,x.title,x.line.slice(0,37),x.cards.map((c)=>c.join(' | '))]};const r=[see('2026-10-01')[0],see('2026-10-13',{pauses:{'1':[2]}})[0],see('2027-01-05').slice(0,2),see('2027-06-01').slice(0,2),see('2027-09-10',{starts:{'2':'2027-01-11','3':'2027-04-19'}}).slice(0,2)];const empty=[];for(let i=0;i<330;i+=3){const d=iso(addDays(new Date(2026,8,20),i)),x=see(d,{starts:{'2':'2027-01-11','3':'2027-04-19'}});if(!x[0]||!x[1]||!x[2]||/undefined|null|NaN|\\{/.test(JSON.stringify(x)))empty.push(d)}LS.set('rs2.goal','');return [...r,empty]})()",
+   "want": [
+    "Engineering Enabler · week 1 starts Oct 5",
+    "Engineering Enabler · paused until Oct 19",
+    [
+     "Engineering Enabler",
+     "Part 1 is over"
+    ],
+    [
+     "Engineering Enabler",
+     "The twelve weeks are over"
+    ],
+    [
+     "Engineering Enabler",
+     "The three parts are over"
+    ],
+    []
+   ],
+   "source": "By hand on a calendar: twelve weeks from 5 October 2026 end on 27 December. A pause of week 2 ends on Monday 19 October. After 90 days with few ticks, Today says that the twelve weeks are over."
+  },
+  {
+   "name": "a first visit reads what the kit is, sees an example week, and has no plan saved",
+   "run": "(()=>{day('2026-12-28');start('main',{});LS.set('rs2.goal','');const x=nextThing();renderOverview();return [x.label,x.title,x.line,x.cards[0].slice(0,1).concat(x.cards[0][1]===WEEKS[0].t),LS.get('rs2.goal')||'']})()",
+   "want": [
+    "AI Coach Kit",
+    "One hour a week, one thing done",
+    "You learn to lead AI work here, in small steps. This example is week 1 of the plan Engineering Enabler.",
+    [
+     "Week 1",
+     true
+    ],
+    ""
+   ],
+   "source": "The choice of the owner, 28 December 2026: the Overview asks for nothing first."
+  },
+  {
+   "name": "the sentence with the core target ends where its first sentence ends, in every week of every plan",
+   "run": "(()=>{const bad=[];let n=0;for(const p of [AIPACK,AENPACK,ATL,FDPM,SAFETY])for(const w of p.weeks){n++;const s=firstSentence(w.target[w.c]);if(!w.target[w.c].startsWith(s)||!/[.!?]$/.test(s)||s.split(' ').length>30||s.split(' ').length<4)bad.push([p.id,w.n,s])}return [n,bad,firstSentence('Use v1.2 today. Then stop.'),firstSentence('No end')]})()",
+   "want": [
+    180,
+    [],
+    "Use v1.2 today.",
+    "No end"
+   ],
+   "source": "Five plans of 36 weeks are 180 weeks. The full target is on Today."
+  },
+  {
+   "name": "before week 1 and in a pause the Overview asks for nothing, and it calls no week the last or the next one when it is not",
+   "run": "(()=>{LS.set('rs2.goal','ai');const T=(n)=>WEEKS[n-1].t,see=(d,more={})=>{day(d);start('main',{startPicked:true,startDate:'2026-10-05',...more});const x=nextThing();return [x.line.split(': ')[0],x.button,x.cards.map((c)=>c[0]+' | '+c[1])]};const name=(r)=>[r[0],r[1],r[2].map((c)=>[1,2,3,12,14,24].reduce((s,n)=>s.replace('| '+T(n),'| T'+n),c))];const r=[see('2026-10-01'),see('2026-10-13',{pauses:{'1':[2]}}),see('2026-10-20',{pauses:{'1':[2]}}),see('2026-10-06',{pauses:{'1':[2]}}),see('2026-10-20',{placed:{'1':'2026-10-01'}})].map(name);LS.set('rs2.goal','');day('2027-01-20');start('main',{startPicked:true,startDate:'2027-01-04'});r.push(nextThing().label);return r})()",
+   "want": [
+    [
+     "Nothing is due before that day. The first thing will be",
+     "See the week",
+     [
+      "Week 2 | T2",
+      "Week 12 | T12"
+     ]
+    ],
+    [
+     "This week is a pause, and nothing is due. After it",
+     "See the week",
+     [
+      "Week 1 | T1",
+      "Week 3 | T3",
+      "Week 12 | T12"
+     ]
+    ],
+    [
+     "One thing this week",
+     "Open this week",
+     [
+      "Week 1 | T1",
+      "Next week | T3",
+      "The last week of Part 1 | T12"
+     ]
+    ],
+    [
+     "One thing this week",
+     "Open this week",
+     [
+      "Week 2 | T2",
+      "The last week of Part 1 | T12"
+     ]
+    ],
+    [
+     "This part has no start date. You can set one on Path.",
+     "See the week",
+     [
+      "Week 2 | T14",
+      "Week 12 | T24"
+     ]
+    ],
+    "Engineering Enabler · week 3 of 12"
+   ],
+   "source": "By hand on a calendar: week 1 starts on Monday 5 October 2026. With week 2 paused, 12 to 18 October has no week, and week 2 starts on 19 October. From 4 January 2027, 20 January is in week 3.",
+   "from": "The first version called week 2 the next week before week 1 had started, and asked for a task in a pause. Found by the review of the branch, 28 December 2026."
   }
  ],
  "known": []

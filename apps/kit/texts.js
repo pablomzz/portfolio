@@ -1,5 +1,6 @@
 // The shorter texts of the kit's page, and the places that lead to the views outside the menu. Each pair is a text in the
 // kit's source and its replacement on the page. The build stops when the source does not have that text once.
+// apps/one-page/build.js uses this list too. A text for one of the two pages goes into its own build.js.
 module.exports = [
   ["You choose when each part starts. You can look at Parts 2 and 3 from the first day, and anything you tick there is saved. With Week 0, a prep week before Parts 2 and 3, and a closing week at the end, the whole journey is 40 weeks.",
     "You choose when each part starts. The whole journey is 40 weeks."],
@@ -31,13 +32,7 @@ module.exports = [
     "Set your levels now. Above level 1, add a link to your work. From level 4, add the name of a reviewer."],
   ["Log it as it happens: who used your work, who reviewed it, who you talked to, and what you published.",
     "Log it as it happens."],
-  ["$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")",
-    "$t(\"Choose the step you are on. Then open one plan. It takes about one hour a week.\")"],
-  // One plan is enough for most readers, so the timetable of five shows only to a person who has started more than one.
-  ["(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")",
-    "(manyPlans()?di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")"],
-  ["c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
-    "c:$t(OV_CARD[OV_SESSION[di]])}):\"\")+'</p>'"],
+  // One plan is enough for most readers, so the days of the five plans show only to a person who has started more than one.
   [".forEach(c=>grid.appendChild(c));\n  sec.querySelectorAll(\".pick-card\")",
     ".forEach(c=>grid.appendChild(c));\n  foldPlans(grid,cur);\n  sec.querySelectorAll(\".pick-card\")"],
   ["c.classList.toggle(\"is-today\",i===di);c.insertAdjacentHTML(\"afterbegin\",'<span class=\"ov-when\">'+esc($t(OV_DAYS[i].slice(0,3)))+' · '+$t(\"1 hour\")+'</span>');",
