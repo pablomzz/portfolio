@@ -32,6 +32,7 @@ Leave out `"selector": true`. It is only for a page that has the row of links at
 - **What went wrong:** `#mistakes` says what the AI got wrong here. The texts are in `mistakes.json`, and `mistakes.js` makes the view. Each one links to its record, and says no more than it. The build stops when a record is missing.
 - **Data and credits:** `#your-data` is the part of the page about Pablo that says what happens with the data of a visitor (`data` in `about.json`). Read it again when a project gets a new entry in `needs`. The foot leads to it, to the mistakes and to `THIRD-PARTY.md`.
 - **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. `#ai-coach-kit--team-champion` opens a part of a project: the two hyphens stand for the second #, because claude.ai passes on only a plain name. The bar goes back to its slide.
+- **The address follows the screen:** a walk, a museum, a place, a tool or a chapter writes its part into the address, and a slide writes `#projects--coreuta`. So a reload or a shared link opens the same screen. `address.js` changes the address in place, with no new step for the button to go back. `inside.js` tells it what the project has after its own #, or the name of its page. A project that has no name there calls `window.PORTFOLIO_AT`, when that exists. Only a short name of a public screen goes in, never what a person typed, picked or saved. `node apps/portfolio/address-test.js` tests it.
 - **On paper:** a print has all the projects one under the other, with what is behind Details.
 
 ## How each project was built
