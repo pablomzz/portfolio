@@ -98,7 +98,7 @@ const head = (t) => { out.push(""); out.push(t); };
   check("all thirteen have a real https link", hrefs.length === 13 && hrefs.every(h => /^https:\/\//.test(h)), hrefs);
 
   head("How it works: enriched Cohort guide text");
-  await p.locator('[data-tab="how"]:visible').first().click();
+  await p.locator('#kit-foot [data-goto="how"]').click(); // the public page opens it from the footer
   await p.waitForTimeout(300);
   const howText = await p.locator("#sec-how").innerText();
   /* v216: the cohort sentences on How it works were removed (solo only) */

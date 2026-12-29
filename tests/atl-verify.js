@@ -24,6 +24,6 @@ const { chromium } = require("playwright");
   await r.locator('.pick-go[data-goal="atl"]').click();await r.waitForTimeout(1500);
   ok(await r.evaluate(()=>localStorage.getItem("rs2.goal"))==="atl"&&await r.locator("#pick").isHidden(),"card 2 opens from the first screen");
   ok(/Atlassian Specialist/.test(await r.locator("#kit-tagline").innerText()),"header line says Atlassian Specialist");
-  await r.locator("#pick-back").click();await r.locator("#jump-pop [data-jump-overview]").click();await r.locator('#sec-overview .pick-go[data-goal="ai"]').click();await r.waitForTimeout(1500);
+  await r.locator("#pick-back").click();await r.locator("#jump-pop [data-jump-overview]").click();await r.locator("#sec-overview .ov-more > summary").click();/* the public Overview keeps the other plans in one closed line */await r.locator('#sec-overview .pick-go[data-goal="ai"]').click();await r.waitForTimeout(1500);
   ok(await r.evaluate(()=>localStorage.getItem("rs2.goal"))==="ai"&&/Engineering Enabler/.test(await r.locator("#kit-tagline").innerText()),"card 1 comes back");}
  await b.close();console.log(fail?"=== ATL-VERIFY FAIL":"=== ATL-VERIFY SUMMARY: ALL PASS ===");process.exit(fail?1:0);})();

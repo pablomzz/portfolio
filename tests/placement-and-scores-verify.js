@@ -130,17 +130,17 @@ const D = (y, m, d) => new Date(y, m - 1, d, 10, 0, 0).getTime();
   }
   await wait("u7", 300);
   const g1c = await P("u7", () => ({ a32: (document.querySelector('.card[data-card="ATL-32"] .ck') || {}).textContent, a01: (document.querySelector('.card[data-card="ATL-01"] .ck') || {}).textContent, chg: (document.querySelector('.card[data-card="ATL-33"] .chg') || {}).textContent, mine: Array.from(document.querySelectorAll(".card")).filter(c => /10 Lessons/.test(c.innerText)).map(c => (c.querySelector(".ck") || {}).textContent)[0], evil: document.body.innerHTML.indexOf("<script>x</script>") >= 0 }));
-  check("six months on, ATL-32 is Due a check", g1c.a32 === "Due a check · last checked Sep 2026", g1c.a32);
+  /* A late check is work for the person who keeps the kit, so the public page has no label and no filter for it (apps/kit/texts.js). */
+  check("six months on, ATL-32 still says when it was checked, with no reproach", g1c.a32 === "Checked Sep 2026", g1c.a32);
   check("a re-check from the daily job resets ATL-01 to Mar 2027, labelled Re-checked on its page", g1c.a01 === "Re-checked on its page Mar 2027", g1c.a01);
   check("a failed re-check shows what changed on ATL-33", g1c.chg === "Changed since it was addedThe exam price changed.", g1c.chg);
-  check("a resource added through the collection takes its date from its id", g1c.mine === "Due a check · last checked Sep 2026", g1c.mine);
-  check("a check record with a malformed id is ignored", !g1c.evil && (await P("u7", () => window.__p.ck("ATL-32"))).stale === true);
-  await changeSel("u7", "#f-status", "due"); await wait("u7", 300);
-  const due = await P("u7", () => Array.from(document.querySelectorAll(".card")).map(c => c.dataset.card));
-  check("the Due a check filter lists stale and changed items, not re-checked ones", due.indexOf("ATL-32") >= 0 && due.indexOf("ATL-33") >= 0 && due.indexOf("ATL-01") < 0, due.length);
-  await changeSel("u7", "#f-status", ""); await gotoTab("u7", "path"); await clickSel("u7", '[data-view-part="1"]'); await wait("u7", 300);
+  check("a resource added through the collection takes its date from its id", g1c.mine === "Checked Sep 2026", g1c.mine);
+  check("a check record with a malformed id is ignored", !g1c.evil && (await P("u7", () => { const k = window.__p.ck("ATL-32"); return k.stale === false && !k.chg; })));
+  const due = await P("u7", () => ({ opts: Array.from(document.querySelectorAll("#f-status option")).map(o => o.value), said: /due a check/i.test(document.querySelector("#sec-library").textContent) }));
+  check("the Library has no Due a check filter and does not say the words", JSON.stringify(due.opts) === '["","todo","saved","done"]' && !due.said, due);
+  await gotoTab("u7", "path"); await clickSel("u7", '[data-view-part="1"]'); await wait("u7", 300);
   const rl = await P("u7", () => { const d = document.querySelector('details.week[data-week="1"]'); d.open = true; return Array.from(d.querySelectorAll(".rl small")).map(s => s.textContent); });
-  check("reading lines on Path say due a check too", rl.some(s => / · due a check$/.test(s)), rl.slice(0, 2));
+  check("reading lines on Path do not say due a check either", rl.length > 0 && !rl.some(s => /due a check/i.test(s)), rl.slice(0, 2));
 
   // ---------------- H. wording ----------------
   head("H. Wording");

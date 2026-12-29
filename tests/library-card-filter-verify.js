@@ -48,7 +48,7 @@ const { chromium } = require("playwright");
   await clickChip("safety");
   await p.locator('#tracks [data-track=""]').click();await p.waitForTimeout(250);
   ok(await shownCount()===nS,"All shelves with safety picked shows the "+nS+" safety resources (shows "+(await shownCount())+")");
-  await p.locator('#tab-side').click();await p.waitForTimeout(400);
+  await p.evaluate(()=>document.querySelector('#tab-side').click());/* not in the public menu */await p.waitForTimeout(400);
   await p.locator('#sec-side [data-sq-card=""]').click();await p.waitForTimeout(250);
   await library();
   ok((await pressed()).join()==="safety","a side-quest card chip does not clear the library card filter");

@@ -120,7 +120,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: node build.js tests/reinvention-kit.html
+      - run: node tests/pages.js
       - name: Smoke suites
         run: ONLY="parts-verify demo-packs-verify safety-verify help-tour-stamps-verify" NOGUARD=1 bash tests/run.sh | tee run.out && grep -q "DONE bad=0" run.out
       - name: Job Funnel smoke test

@@ -1,4 +1,5 @@
-/* Verification for v23: the dark mode toggle. */
+/* Verification for v23: the dark mode toggle. The public page follows the light or dark setting of the device until the toggle is used
+   (apps/kit/texts.js). The page of the root build.js opens light. */
 const fs = require("fs");
 const { makeSim } = require("./simlib");
 const ANCHOR = "initGuide();initDb();initUser();";
@@ -24,28 +25,28 @@ const D = (y, m, d) => new Date(y, m - 1, d, 10, 0, 0).getTime();
     return { inTop: !!b.closest(".top-in"), vis: r.width >= 32 && r.height >= 32 && r.right <= innerWidth && r.bottom <= top.bottom, rightOfWhen: r.left >= when.right, label: b.getAttribute("aria-label"), focusable: b.tabIndex >= 0, type: b.type, icons: b.querySelectorAll("svg").length }; });
   check("a 32 px button sits at the right end of the top bar, labelled 'Dark mode', keyboard-reachable", a1.inTop && a1.vis && a1.rightOfWhen && a1.label === "Dark mode" && a1.focusable && a1.type === "button" && a1.icons === 2, a1);
 
-  head("B. With no choice made, the page is light, whatever the device or the host says (v32)");
+  head("B. With no choice made, the page follows the device, whatever the host says");
   await p.emulateMedia({ colorScheme: "light" }); await wait();
   let s = await state();
   check("light device: light page, button not pressed, offers dark", s.kit === "light" && s.bg === LIGHT && s.pressed === "false" && s.title === "Switch to dark mode", s);
   await p.emulateMedia({ colorScheme: "dark" }); await wait();
   s = await state();
-  check("dark device: still a light page until the switch is used", s.kit === "light" && s.bg === LIGHT && s.pressed === "false" && s.title === "Switch to dark mode", s);
+  check("dark device: a dark page, button pressed, offers light, and no choice is saved", s.kit === "dark" && s.bg === DARK && s.pressed === "true" && s.title === "Switch to light mode" && s.ls === null, s);
   await p.emulateMedia({ colorScheme: "light" }); await P(() => document.documentElement.setAttribute("data-theme", "dark")); await wait();
   s = await state();
   check("a host stamp of dark does not turn the page dark either", s.bg === LIGHT && s.pressed === "false" && s.now === "light", s);
   await P(() => document.documentElement.removeAttribute("data-theme")); await wait();
 
   head("C. The toggle turns dark mode on, and is remembered");
-  await p.emulateMedia({ colorScheme: "dark" }); await wait();
-  await clickT(); s = await state();
+  await clickT(); s = await state(); // the device is light here
   check("one click gives a dark page and saves 'dark'", s.kit === "dark" && s.bg === DARK && s.pressed === "true" && s.ls === "dark", s);
   await p.reload(); await wait(600); s = await state();
   check("after a reload the page is still dark", s.kit === "dark" && s.bg === DARK && s.pressed === "true", s);
   const early = await P(() => !!document.querySelector("script#theme-early") && document.querySelector("script#theme-early").compareDocumentPosition(document.querySelector("script#app")) === Node.DOCUMENT_POSITION_FOLLOWING);
   check("the saved choice is applied by a tiny script before the page's content, so there is no flash", early);
+  await p.emulateMedia({ colorScheme: "dark" }); await wait();
   await clickT(); s = await state();
-  check("a second click goes back to light and saves 'light'", s.kit === "light" && s.bg === LIGHT && s.pressed === "false" && s.ls === "light", s);
+  check("a second click goes back to light and saves 'light', also on a dark device", s.kit === "light" && s.bg === LIGHT && s.pressed === "false" && s.ls === "light", s);
   await clickT();
   await p.emulateMedia({ colorScheme: "light" }); await P(() => document.documentElement.setAttribute("data-theme", "light")); await wait();
   s = await state();
@@ -77,9 +78,9 @@ const D = (y, m, d) => new Date(y, m - 1, d, 10, 0, 0).getTime();
 
   head("E. Phone");
   await p.setViewportSize({ width: 390, height: 844 }); await wait(400);
-  const e1 = await P(() => { const b = document.querySelector("#theme-tg").getBoundingClientRect(), w = document.querySelector("#when").getBoundingClientRect(), sh = document.querySelector("#shelf").getBoundingClientRect();
-    return { right: Math.round(b.right), vw: innerWidth, sameRow: Math.abs((b.top + b.bottom) / 2 - (w.top + w.bottom) / 2) < 14, aboveShelf: b.bottom <= sh.top + 1, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h: Math.round(b.height) }; });
-  check("on a phone the button sits beside the week counter, above the spines, with no sideways scroll", e1.right <= e1.vw && e1.sameRow && e1.aboveShelf && e1.sw <= e1.cw + 1, e1);
+  const e1 = await P(() => { const b = document.querySelector("#theme-tg").getBoundingClientRect(), w = document.querySelector(".brand").getBoundingClientRect(), sh = document.querySelector("#shelf").getBoundingClientRect();
+    return { right: Math.round(b.right), vw: innerWidth, sameRow: b.left >= w.left && b.top < w.bottom && b.bottom > w.top, counter: getComputedStyle(document.querySelector("#when")).display, aboveShelf: b.bottom <= sh.top + 1, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h: Math.round(b.height) }; });
+  check("on a phone the button sits beside the name, above the spines, with no sideways scroll (the public page has no week counter there)", e1.right <= e1.vw && e1.sameRow && e1.counter === "none" && e1.aboveShelf && e1.sw <= e1.cw + 1, e1);
   await p.setViewportSize({ width: 1280, height: 1000 });
 
   head("F. How it works says where the choice lives");

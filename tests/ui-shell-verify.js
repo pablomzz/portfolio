@@ -30,10 +30,10 @@ const NOW = D(2026, 9, 23);
   await P("u1", () => { ["rs2.wl1", "rs2.wl2", "rs2.welcome", "rs2.how"].forEach(k => localStorage.removeItem(k)); });
   await gotoTab("u1", "path"); await gotoTab("u1", "today");
   const a1 = await P("u1", () => { const t = document.querySelector("#sec-today"), w = t.querySelector(".welcome");
-    return { w: !!w, first: t.firstElementChild && t.firstElementChild.className, h3: w && w.querySelector("h3").textContent, steps: w ? w.querySelectorAll(".wl-steps>li").length : 0,
+    return { w: !!w, first: [...t.children].slice(0, 2).map(x => x.className).join(), h3: w && w.querySelector("h3").textContent, steps: w ? w.querySelectorAll(".wl-steps>li").length : 0,
       prog: w && w.querySelector(".wl-prog").textContent, lead: t.querySelector(".eyebrow").textContent, h2: t.querySelector("h2").textContent, eyebrowInCard: w ? w.querySelectorAll(".eyebrow,h2").length : -1,
       howLine: /New to this page\?/.test(t.innerText), btnInHeader: !!t.querySelector(".today-h [data-ask-week]"), askWeek: t.querySelectorAll("[data-ask-week]").length }; });
-  check("the setup card is the first thing on Today", a1.w && a1.first === "welcome", a1);
+  check("the setup card comes right after the title of Today (the public page puts the title first)", a1.w && a1.first === "today-h,welcome", a1);
   check("it is titled 'Welcome to the AI Coach Kit' with two steps and 0 of 2 done (no time step: the loop is fixed at one hour)", a1.h3 === "Welcome to the AI Coach Kit" && a1.steps === 2 && /0 of 2 done/.test(a1.prog), a1);
   check("the week header is still the first eyebrow and first h2 on Today", /^Part 1 of 3 · this week · Sep 21/.test(a1.lead) && a1.h2 === "Week 1: Baseline and asks" && a1.eyebrowInCard === 0, a1);
   check("the card replaces the 'New to this page?' line, and the plan button sits in the header only", !a1.howLine && a1.btnInHeader && a1.askWeek === 1, a1);
@@ -86,7 +86,8 @@ const NOW = D(2026, 9, 23);
 
   // ---------------- C. page headers ----------------
   head("C. Page headers: breadcrumbs, then a headline");
-  const expect = { path: ["The plan", "Path"], library: ["More", "Library"], skills: ["The plan", "Skills"], change: ["More", "Change"], field: ["More", "Field"], proof: ["The plan", "Experiments"], recall: ["Daily", "Recall"], news: ["More", "News"], how: ["More", "How it works"] };
+  // The groups of the public menu (apps/kit/build.js). How it works is in the footer, so it has no group.
+  const expect = { path: ["Prepare", "Path"], library: ["Prepare", "Learn"], skills: ["Prepare", "Skills"], change: ["Daily", "Change"], field: ["Make the move", "Field"], proof: ["Make the move", "Experiments"], recall: ["Daily", "Recall"], news: ["Prepare", "News"], how: ["How it works"] };
   for (const t of Object.keys(expect)) {
     await gotoTab("u2", t);
     const c = await P("u2", (t) => { const h = document.querySelector("#sec-" + t + " .sec-h"); return h ? { cr: Array.from(h.querySelectorAll(".crumbs span")).map(x => x.textContent), h2: (h.querySelector("h2") || {}).textContent, eyebrow: !!h.querySelector(".eyebrow") } : null; }, t);

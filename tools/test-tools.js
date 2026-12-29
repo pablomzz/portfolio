@@ -98,7 +98,7 @@ const tests = [
   ["each suite gives an exit code, and each part of one that opens a plan or a check of a fixed day also fixes its clock", () => {
     // Read on 26 December 2026: what these look at is the same in each week of the plan and after it.
     const read = ["changemgmt-verify.js", "commitverify.js", "nav-more-verify.js", "reports-card-flags-verify.js", "part-start-words-verify.js"];
-    const suites = fs.readdirSync(path.join(root, "tests")).filter((f) => /\.js$/.test(f) && !["serve.js", "simlib.js", "stub.js"].includes(f));
+    const suites = fs.readdirSync(path.join(root, "tests")).filter((f) => /\.js$/.test(f) && !["pages.js", "serve.js", "simlib.js", "stub.js"].includes(f));
     const wrong = suites.filter((f) => {
       const text = fs.readFileSync(path.join(root, "tests", f), "utf8");
       const starts = /(startDate|ck): ?"20\d\d-|ensurePage\([^)]*"20\d\d-/, clock = /clock\.(install|setFixedTime)|setFakeNow/;

@@ -13,7 +13,8 @@ const setText=p=>p.evaluate(()=>{const t=document.querySelector("#set-pop .set-c
 
 /* 1. card 4, week 1: the 900-minute core read counts as one slice */
 let p=await page("safety",{startDate:"2026-10-12"});
-const lb=await txt(p,"#sec-today .learn-block");const m=lb.match(/About (\d+) minutes, inside your (\d+)-minute reading budget/);
+/* textContent: where the week has See more this week, the public page hides this line (apps/kit/page.css) */
+const lb=await p.evaluate(()=>document.querySelector("#sec-today .learn-block").textContent);const m=lb.match(/About (\d+) minutes, inside your (\d+)-minute reading budget/);
 check("a core read longer than the budget is read as its named part (about 15 minutes, inside the budget) (idea 49; v185)",m&&+m[1]===15&&+m[1]<=+m[2],lb.slice(0,300));
 check("no week has more than three required reads (idea 50)",await p.evaluate(()=>document.querySelectorAll("#sec-today .learn-block > ul.checks > li").length)<=3);
 let p5=await page("safety",{startDate:"2026-09-14"});

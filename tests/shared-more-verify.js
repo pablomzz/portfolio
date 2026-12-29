@@ -16,13 +16,15 @@ const url="file://"+path.resolve(__dirname,"reinvention-kit.html");
  await p.$('[data-ch="ik_love"],#ik-love,[data-ik="ik_love"]');
  await go("side");const sq=await p.evaluate(()=>{const c=document.querySelector("#sec-side input[data-sq]");if(!c)return"";c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}));return c.dataset.sq;});
  ok(!!sq,"a Side Quests step was ticked in card 1 ("+sq+")");
- const snap={};for(const t of ["library","news","how","notes","side","change"])snap[t]=await text(t);
+ // The Library opens on what the plan of the card needs, so the lists are compared with all the tiers on.
+ const items=async()=>{await go("library");await p.selectOption("#f-tier","3");await p.waitForTimeout(400);return p.evaluate(()=>[...document.querySelectorAll("#cards .card")].map(c=>c.dataset.card+" "+c.querySelector("h3").textContent).sort().join("\n"));};
+ const snap={};for(const t of ["news","how","notes","side","change"])snap[t]=await text(t);snap.library=await items();ok(snap.library.split("\n").length>300,"card 1: the Library lists all its items");
  await p.evaluate(()=>document.querySelector('.subtabs [data-goto="library"] .n, [data-goto="library"] .n')?.textContent||"");
  for(const g of ["atl","fdpm"]){await open(g);
   const ch=await text("change");ok(ch.includes("Shared job statement")||(await p.evaluate(()=>[...document.querySelectorAll("#sec-change textarea,#sec-change input")].some(x=>x.value==="Shared job statement"))),g+": the job statement from card 1 is in Change");
   ok(await p.evaluate(()=>{const el=document.querySelector('[data-kata="challenge"]');return !!el&&el.value==="Shared challenge from card one";}),g+": the kata challenge from card 1 is in Change");
   await go("side");ok(await p.evaluate(sq=>{const c=document.querySelector('#sec-side input[data-sq="'+sq+'"]');return !!c&&c.checked;},sq),g+": the Side Quests tick from card 1 is there");
-  const lib=await text("library");ok(lib===snap.library,g+": Library reads the same as in card 1");
+  ok((await items())===snap.library,g+": Library holds the same items as in card 1");
   ok((await text("news"))===snap.news,g+": News reads the same as in card 1");
   ok((await text("how"))===snap.how,g+": How it works reads the same as in card 1");
   ok((await text("notes"))===snap.notes,g+": Version history reads the same as in card 1");}

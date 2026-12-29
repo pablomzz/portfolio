@@ -46,11 +46,11 @@ const SEED = () => {
   head("A. The tab and its place");
   await prep("u1", "New coach", "2026-09-21");
   const a1 = await P("u1", () => { const g = Array.from(document.querySelectorAll("#sidenav .navgroup")).map(x => [x.querySelector("span").textContent, Array.from(x.querySelectorAll(".tab")).map(b => b.dataset.tab)]);
-    return { ev: (g.find(x => x[0] === "The plan") || [])[1], bar: Array.from(document.querySelectorAll(".tabbar .tab")).map(b => b.dataset.tab) }; });
-  check("v175: Reports lives inside Experiments: The plan group is Path, Skills and Experiments (Trying is gone; Field is under More), and the report tab stays in the page for links", JSON.stringify(a1.ev) === JSON.stringify(["path", "skills", "proof"]) && a1.bar.indexOf("report") >= 0, a1);
+    return { ev: (g.find(x => x[0] === "Make the move") || [])[1], bar: Array.from(document.querySelectorAll(".tabbar .tab")).map(b => b.dataset.tab) }; });
+  check("v175: Reports lives inside Experiments: the Make the move group of the public menu is Experiments, Field and First 90 days, and the report tab stays in the page for links", JSON.stringify(a1.ev) === JSON.stringify(["proof", "field", "first90"]) && a1.bar.indexOf("report") >= 0, a1);
   await gotoTab("u1", "report");
   const a2 = await P("u1", () => ({ cr: Array.from(document.querySelectorAll("#sec-report .sec-h .crumbs span")).map(x => x.textContent), h2: document.querySelector("#sec-report h2").textContent, copy: !!document.querySelector("#sec-report .sec-h #rep-copy"), vis: !document.querySelector("#sec-report").hidden }));
-  check("the page opens with 'The plan / Reports', 'How it is going' and the copy action in its header", a2.vis && JSON.stringify(a2.cr) === '["The plan","Reports"]' && a2.h2 === "How it is going" && a2.copy, a2);
+  check("the page opens with 'Make the move / Reports', 'How it is going' and the copy action in its header", a2.vis && JSON.stringify(a2.cr) === '["Make the move","Reports"]' && a2.h2 === "How it is going" && a2.copy, a2);
 
   // ---------------- B ----------------
   head("B. The first week of Part 1");

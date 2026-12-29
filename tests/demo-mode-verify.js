@@ -33,7 +33,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok " : "  FAIL ") + m); 
   const v69 = await P(() => { document.querySelector('[data-tab="proof"]').click(); const sw = !!document.querySelector("#sec-proof .pv-switch [data-goto=report]");
     const pathTxt = (document.querySelector('[data-tab="path"]').click(), document.querySelector("#sec-path").textContent);
     return { sw, opt: /Publish \(optional this week\)/.test(pathTxt), side: [...document.querySelectorAll(".sidenav [data-tab]")].map(b => b.dataset.tab).join(",") }; });
-  ok(v69.sw && v69.opt && !/report/.test(v69.side) && /,more?|notes/.test(v69.side), "v69: Proof has the Over time view, Reports left the sidebar, and even weeks mark the post as optional " + JSON.stringify(v69));
+  ok(v69.sw && v69.opt && v69.side === "overview,today,path,skills,library,proof,field,first90", "v69: Proof has the Over time view, the sidebar has the eight views of the public page and no Reports, and even weeks mark the post as optional " + JSON.stringify(v69));
   await P(() => document.querySelector("[data-demo-off]").click()); await w(800);
   const off = { rep: await txt("report"), field: await txt("field") };
   ok(!/Marta|Nico/.test(off.field) && !(await P(() => { const b = document.querySelector("#demo-bar"); return b && !b.hidden; })), "turning it off brings the coach's own data back");
