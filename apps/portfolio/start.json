@@ -7,7 +7,7 @@
  "here": {"en": "You can read how each project was built, mistakes included.", "es": "Podés leer cómo se hizo cada proyecto, errores incluidos."},
  "siteHere": {"en": "The projects that need Claude open on claude.ai. You can read how each one was built, mistakes included.", "es": "Los proyectos que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
  "all": {"en": "All the projects", "es": "Todos los proyectos"},
- "cards": ["ai-coach-kit", "survival-kit", "noche-de-los-museos"],
+ "cards": ["noche-de-los-museos", "survival-kit", "ai-coach-kit"],
  "asks": {
   "augenloop-toolkit": {"en": "Is AI making our work better?", "es": "¿La IA mejora nuestro trabajo?"},
   "ai-coach-kit": {"en": "My work is changing. Where do I start?", "es": "Mi trabajo está cambiando. ¿Por dónde empiezo?"},
