@@ -770,13 +770,12 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   // The ring of an icon says the status by its shape, so a person who does not see its colour reads it too.
   const rings = await page.evaluate(() => {
     const shape = (i) => { const s = getComputedStyle(i), line = getComputedStyle(i, "::after"); return parseFloat(s.borderTopWidth) < 1.5 ? "none" : line.content !== "none" && line.content !== "normal" ? "crossed" : s.borderTopStyle; };
-    return { key: [...document.querySelectorAll(".key li")].map((li) => [li.textContent.trim(), shape(li.querySelector("i")), li.checkVisibility()]), names: Object.fromEntries([...document.querySelectorAll(".names button")].map((b) => { const i = b.querySelector(".d"); return [b.getAttribute("aria-controls"), { shape: shape(i), seen: i.checkVisibility(), heard: b.textContent }]; })) };
+    return { key: [...document.querySelectorAll(".names .key")].map((k) => k.textContent.trim()), names: Object.fromEntries([...document.querySelectorAll(".names button")].map((b) => { const i = b.querySelector(".d"); return [b.getAttribute("aria-controls"), { shape: shape(i), seen: i.checkVisibility(), heard: b.textContent }]; })) };
   });
   const SHAPES = { published: "solid", prototype: "dashed", decommissioned: "crossed" }, WORDS = es ? { published: "Publicado", prototype: "Prototipo", decommissioned: "Discontinuado" } : { published: "Published", prototype: "Prototype", decommissioned: "Decommissioned" };
   check(at + "the ring of each icon in the names shows the status, and the button says it in words", readList().every((p) => rings.names[p.id].shape === SHAPES[p.status] && rings.names[p.id].seen === width >= 360 && rings.names[p.id].heard.includes(WORDS[p.status])) && rings.names.about.shape === "none", rings.names);
-  check(at + "a key says what each ring means", rings.key.map((k) => k.slice(0, 2).join()).join("|") === Object.keys(SHAPES).map((k) => [WORDS[k], SHAPES[k]].join()).join("|") && rings.key.every((k) => k[2] === width >= 360), rings.key);
-  // The owner asked for this place on 28 December 2026.
-  check(at + "the key is below the last name", await page.evaluate(() => { const key = document.querySelector(".key"), last = [...document.querySelectorAll(".names button")].at(-1); return !!(last.compareDocumentPosition(key) & Node.DOCUMENT_POSITION_FOLLOWING) && (!key.checkVisibility() || key.getBoundingClientRect().top >= last.getBoundingClientRect().bottom); }));
+  // The owner asked to take the key away on 29 December 2026. The ring stays, and each button and slide says the status in words.
+  check(at + "the menu has no key to the rings", !rings.key.length, rings.key);
   check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).slice(-2).join() === "movie-picks,coreuta" && ["movie-picks", "coreuta"].every((id) => said[id].own !== readList().find((p) => p.id === id).colour && said[id].button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said[id].button)), said);
   const old = await page.evaluate(() => (document.documentElement.outerHTML.match(/\b(ten|10|diez)( small)? (projects|proyectos)\b[^.<]{0,20}/gi) || []));
   check(at + "no text has a number of projects that the next one makes false", !old.length, old);

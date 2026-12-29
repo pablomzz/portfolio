@@ -28,4 +28,4 @@ No version bump, no Version history entry and no artifact publish. The claude.ai
 - Lagging measure (read after the change lands): the live page shows no key.
 
 ## Status
-Accepted 261229 by owner, PR #73
+Proposed
