@@ -1,8 +1,13 @@
-// node apps/cena-resuelta/build.js <new folder>   copies the page, index.html, from source/index.html
+// node apps/cena-resuelta/build.js <new folder>   makes the page, index.html, from source/index.html with the drawings in it
 const fs = require("fs");
 const path = require("path");
 
-const html = () => fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8");
+const read = (name) => fs.readFileSync(path.join(__dirname, "source", name), "utf8");
+const html = () => {
+  const parts = read("index.html").split("{{drawings.js}}");
+  if (parts.length !== 2) throw new Error("source/index.html needs {{drawings.js}} once");
+  return parts.join(read("drawings.js").trim());
+};
 
 function build(dest) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");

@@ -492,6 +492,39 @@
     "done"
    ],
    "source": "The review: the end screen still said the old answer."
+  },
+  {
+   "name": "each step has a drawing, and no drawing waits without a step",
+   "run": "(()=>{const used=new Set(DINNERS.flatMap(d=>d.steps.map(t=>t[2])));return [DINNERS.every(d=>d.steps.every(t=>typeof DRAW[t[2]]==='function')),Object.keys(DRAW).filter(k=>!used.has(k)),DINNERS.every(d=>d.steps.every((t,i)=>cook({step:i+1},d).includes('data-pic=\"'+t[2]+'\"')))]})()",
+   "want": [
+    true,
+    [],
+    true
+   ],
+   "source": "The plan: a person who has never cooked sees each step. A new step with no drawing would stop the page."
+  },
+  {
+   "name": "the flames of a drawing say the heat of its step",
+   "run": "(()=>{const bad=[],named=/(al máximo)|(fuego medio)|(al mínimo|fuego bajo)/;for(const d of DINNERS){let on='off';for(const [i,t] of d.steps.entries()){const m=t[0].match(named);if(/^Apagá/.test(t[0]))on='off';else if(m)on=m[1]?'high':m[2]?'medium':'low';const h=[...DRAW[t[2]]().matchAll(/data-heat=\"(\\w+)\"/g)].map(x=>x[1]);if(h.some(x=>x!==on)&&!(h.every(x=>x==='off')&&/apagad|Apagá/.test(t[0])))bad.push(d.id+i);if(/[Aa]pagá/.test(t[0]))on='off'}}return bad})()",
+   "want": [],
+   "source": "The words of each step name the heat, and a heat stays until a step changes it. A high fire under a step that says the lowest burns the food."
+  },
+  {
+   "name": "the drawing of a heat has its number of flames",
+   "run": "['high','medium','low','off'].map(h=>(fire(h).match(/class=\"flame/g)||[]).length)",
+   "want": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "source": "The plan: three flames for the highest, two for medium, one for the lowest, none when it is off."
+  },
+  {
+   "name": "a drawing is hidden from a screen reader and has no words",
+   "run": "Object.keys(DRAW).filter(k=>{const p=picture(k);return !p.includes('aria-hidden=\"true\"')||/<(text|title|image)/.test(p)||/undefined|NaN/.test(p)})",
+   "want": [],
+   "source": "The words of the step say it all, in both languages. A drawing with words would need a translation."
   }
  ]
 }
