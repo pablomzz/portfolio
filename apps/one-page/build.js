@@ -40,6 +40,13 @@ function edit(text, pairs, name) {
 // The kit's own shorter texts are in apps/kit/texts.js. These are for the page that also has the job views.
 const TEXTS = [
   ...require("../kit/texts.js"),
+  ["$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")",
+    "$t(\"Choose the step you are on. Then open one plan. It takes about one hour a week.\")"],
+  // One plan is enough for most readers, so the timetable of five shows only to a person who has started more than one.
+  ["(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")",
+    "(manyPlans()?di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\")"],
+  ["c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
+    "c:$t(OV_CARD[OV_SESSION[di]])}):\"\")+'</p>'"],
   ["const NAV_ALIAS={report:\"proof\",news:\"library\",cohort:\"change\"};",
     "const NAV_ALIAS={report:\"proof\",news:\"library\",cohort:\"overview\",recall:\"today\",side:\"library\",careers:\"jf-board\",change:\"overview\",first90:\"overview\"};"],
   ["if(wl)h+=welcomeHTML();",
