@@ -414,12 +414,12 @@ function run(id,seconds){
 }
 const talk=()=>{run("ocho",480);step()};
 function forward(){
-  if(view==="ocho"){if(!now.ocho.end)return talk();now.ocho={};stopClock();open("home")}
+  if(view==="ocho"){if(!now.ocho.end)return talk();if(running()===view)stopClock();now.ocho={};open("home")}
   else if(LINES[view]||view==="buendia"){now[view]={};open("home")}
   else if(view==="mesa"){const c=now.mesa.p||0;if(c>=MENU.length){now.mesa={};open("home")}else{now.mesa={...now.mesa,p:c+1};step()}}
   else if(PLAN[view]){
     const o=now[view],p=o.p||0,x=PLAN[view].steps[p];
-    if(p===PLAN[view].steps.length-1){stopClock();now[view]={};open("home")}
+    if(p===PLAN[view].steps.length-1){if(running()===view)stopClock();now[view]={};open("home")}
     else if(starts(o,x)){run(view,x.min*60);step();say(`Empezó el tiempo. ${x.l}`)}
     else{now[view]=to(o,p+1);step()}
   }

@@ -56,6 +56,8 @@
  "*Transferencias*": "*Transfers*",
  "alias: ${0}": "alias: ${0}",
  "Nadie le debe nada a nadie.": "Nobody owes anything.",
+  "Hay un pago sin descontar. Falta revisarlo antes de dar todo por saldado.": "One payment is not taken off. Check it before you call the bill settled.",
+  "Revisar un pago": "Check a payment",
  "*Detalle por persona*": "*Details for each person*",
  "${0}: consumió ${1}, puso ${2}": "${0}: had ${1}, paid ${2}",
  "Estos son datos de ejemplo, con alias inventados.": "This is an example, with made-up aliases.",

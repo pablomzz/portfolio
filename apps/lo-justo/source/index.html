@@ -432,7 +432,9 @@ function buildText(r){
   });
   return L.join('\n');
 }
-function even(r){return r.small&&!r.transfers.length?'Solo quedan deudas de menos de '+money(S.step/2)+', y el redondeo las deja afuera.':'Nadie le debe nada a nadie.'}
+// A payment that fits no debt any more is in no sum. While one stays, nothing may say that all is settled.
+function astray(r){return sends().filter(function(x){return !r.transfers.some(function(t){return pair(t)===x[3]})})}
+function even(r){if(astray(r).length)return 'Hay un pago sin descontar. Falta revisarlo antes de dar todo por saldado.';return r.small&&!r.transfers.length?'Solo quedan deudas de menos de '+money(S.step/2)+', y el redondeo las deja afuera.':'Nadie le debe nada a nadie.'}
 var shown=null;
 function say(t){$('say').textContent=t}
 // The first transfer that is still open, in one line at the foot of the screen.
@@ -476,7 +478,8 @@ function renderResults(){
   h+='<div class="card"><h3>Qué consumió cada persona</h3><div class="stack" style="gap:10px">'+S.people.map(function(p){
     var a=r.acc[p.id],b=a.balance,out=0,got=0;
     r.transfers.forEach(function(t){if(t.from===p.id){b+=paidOff(t);out+=sent(pair(t))}if(t.to===p.id){b-=paidOff(t);got+=sent(pair(t))}});
-    var pill=Math.abs(b)<100?'<span class="pill ok">Está al día</span>'
+    var odd=astray(r).some(function(x){return x[0]===p.id||x[1]===p.id});
+    var pill=Math.abs(b)<100?(odd?'<span class="pill owe">Revisar un pago</span>':'<span class="pill ok">Está al día</span>')
       :b<0?'<span class="pill owe num">Debe '+money(-b)+'</span>':'<span class="pill get num">Recibe '+money(b)+'</span>';
     return '<div class="who"><span class="name">'+esc(p.name||'Sin nombre')+'</span>'+pill+
       '<span class="gsub num">Consumió '+money(a.consumed)+' · Puso '+money(a.paid)+(out?' · Ya transfirió '+money(out):'')+(got?' · Ya recibió '+money(got):'')+'</span>'+
