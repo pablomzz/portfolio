@@ -11,8 +11,8 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** what the README admits, the slide has to admit too. The README says that no person with first aid training has read the survival guide. The slide of that guide says "Published", and leaves this out.
 - **Learned:** four pieces of work changed the same list, bar and records on one day. The bar ran out of room twice, once with twelve names and once with thirteen. The last one to merge has to run the tests of the front page again, with all the names in it.
 - **Learned:** three entries of this file were at its end, although new ones go at the top. A session that adds with an append puts them there.
-- **Rule or check changed:** none. The three entries are at the top again. The learning stays a note until the owner chooses which repairs to make.
-- **Open:** the repairs themselves, and a check that each project of `apps/projects.json` is in the licence of the README.
+- **Rule or check changed:** eight new cases in five projects guard the repairs of texts and links. The three entries are at the top again. The plan is `docs/plan/261228-side-by-side.md`.
+- **Open:** a check that each project of `apps/projects.json` is in the licence of the README.
 
 ## 261228: a dinner that is already decided
 - Learned: every case held, and a reader with a fresh context still found 14 problems. A case read the key "sausage" as cooked meat, and the word on the page can mean raw meat. For a page that tells people what to do, a reader takes each step as a person would.

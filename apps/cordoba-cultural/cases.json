@@ -113,6 +113,7 @@
   { "name": "without the library of the map the lists still work",
     "run": "(()=>{const l=noLib();return [String(+l.x.y()),[...l].length,routesHTML().includes('card')]})()",
     "want": ["0", 0, true],
-    "source": "The map of the museums stayed empty when its library did not come. This is the same map." }
+    "source": "The map of the museums stayed empty when its library did not come. This is the same map." },
+  {"name":"the foot names the map of the museum night, and no gender","file":"source/index.html","find":"de quienes organizan[\\s\\S]*Creció a partir del mapa de la Noche de los Museos","never":"los organizadores","source":"The README says that it grew from that map, and the rule of this repository on gender.","from":"Neither map led to the other. Found on 28 December 2026, when the projects were read side by side."}
  ]
 }
