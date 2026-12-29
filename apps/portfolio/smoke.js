@@ -372,7 +372,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem("test.account"))).some((k) => k === "data/users/tester/reinvention-kit/own/first90"));
   await page.waitForFunction(() => "data/users/tester/job-funnel/own/board" in JSON.parse(localStorage.getItem("test.account")), null, { timeout: 15000 });
   const names = Object.keys(await account());
-  check("the account has one part for each project", names.every((k) => /^data\/users\/tester\/[a-z-]+\/own\/[\w-]+$/.test(k) || /^(reinvention-kit|job-funnel|survival-kit|roleplay-academy|noche-de-los-museos|cordoba-cultural|mas-cerca|ai-native-sdlc|augenloop-toolkit|coreuta|lo-justo)-[\w-]+\//.test(k)), names);
+  check("the account has one part for each project", names.every((k) => /^data\/users\/tester\/[a-z-]+\/own\/[\w-]+$/.test(k) || /^(reinvention-kit|job-funnel|survival-kit|roleplay-academy|noche-de-los-museos|cordoba-cultural|cena-resuelta|movie-picks|mas-cerca|ai-native-sdlc|augenloop-toolkit|coreuta|lo-justo)-[\w-]+\//.test(k)), names);
 
   // A link from one project to another one opens it here.
   await funnel.evaluate(() => { const a = document.createElement("a"); a.href = "https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion"; a.target = "_blank"; document.body.append(a); a.click(); });
@@ -650,12 +650,12 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide:not(.me)")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
   check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
   check(at + "the first slide says what a person can do here", !!about.here && seen.text.includes(t(about.here)), seen.text);
-  check(at + "four places to start, and the names in their groups, the decommissioned ones last", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 7,Discontinuados 1" : "AI at work 3,More, in everyday apps 7,Decommissioned 1"), seen.groups);
+  check(at + "four places to start, and the names in their groups, the decommissioned ones last", seen.first.join() === about.first.map((f) => (f.id === "about" ? "#about" : `#${f.id}-built`)).join() && seen.groups === (es ? "IA en el trabajo 3,Más, en apps cotidianas 8,Discontinuados 2" : "AI at work 3,More, in everyday apps 8,Decommissioned 2"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 2 * readList().length && new Set(seen.names).size === seen.names.length, seen.names);
   // The owner named these three on 28 December 2026.
   const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".slide:not(.me)")].map((s) => [s.id, { slide: s.querySelector(".status")?.textContent, built: document.querySelector(`[data-of="${s.id}"] .status`)?.textContent, own: getComputedStyle(s).getPropertyValue("--own"), button: getComputedStyle(s.querySelector(".act a")).backgroundColor }])));
-  check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && said.coreuta.slide === (es ? "Discontinuado" : "Decommissioned") && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")), said);
-  check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).at(-1) === "coreuta" && said.coreuta.own !== readList().find((p) => p.id === "coreuta").colour && said.coreuta.button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said.coreuta.button), said.coreuta);
+  check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && ["movie-picks", "coreuta"].every((id) => said[id].slide === (es ? "Discontinuado" : "Decommissioned")) && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")), said);
+  check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).slice(-2).join() === "movie-picks,coreuta" && ["movie-picks", "coreuta"].every((id) => said[id].own !== readList().find((p) => p.id === id).colour && said[id].button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said[id].button)), said);
   const old = await page.evaluate(() => (document.documentElement.outerHTML.match(/\b(ten|10|diez)( small)? (projects|proyectos)\b[^.<]{0,20}/gi) || []));
   check(at + "no text has a number of projects that the next one makes false", !old.length, old);
   const tab = await page.title();
@@ -791,7 +791,7 @@ async function main(shots) {
   const origin = "http://127.0.0.1:" + server.address().port, url = origin + "/one/index.html";
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   try {
-    const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1500, "light"]];
+    const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1800, "light"]];
     await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
     await Promise.all([ownerPart(browser, url, "en-US", shots), ownerPart(browser, url, "es-AR", shots)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.

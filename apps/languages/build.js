@@ -30,8 +30,10 @@ const PROJECTS = {
   "mas-cerca": { own: "es", also: [] },
   "ai-native-sdlc": { own: "en", also: ["exact"] },
   "augenloop-toolkit": { own: "en", also: { includes: (t) => TOOLKIT.has(t) || /^(#+ |\| [#A-Z]|(- )?\*{1,2}[A-Z]|Median\(|\$\{\d+\}% [a-z])/.test(t) } },
+  "movie-picks": { own: "en", also: [] },
   "coreuta": { own: "es", also: [] },
   "lo-justo": { own: "es", also: ["*Transferencias*"] },
+  "cena-resuelta": { own: "es", also: ["agua", "sal", "aceite", "arroz", "papas", "manteca", "huevo", "huevos", "leche", "tomate", "tomates", "yogur", "yogures", "granola", "banana", "bananas", "mediana", "medianas", "feta", "fetas", "taza", "tazas", "cucharada", "cucharadas"] },
 };
 const TAGS = { en: "en", es: "es-AR" };
 

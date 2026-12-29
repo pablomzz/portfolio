@@ -7,7 +7,7 @@
 //   - the Tab key shows where it is (WCAG 2.2, 2.4.7), and nothing moves for ever for a person who asked for less motion.
 // Then it does a few things that only a browser can show, each from a real mistake: see STORIES below. The numbers of the projects come last.
 // The pages stand alone here, as in a clone of the repository: there is no claude.ai around them. CHROMIUM=<path> uses that browser.
-/* global state */
+/* global S, T, draw, state */
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["reinvention-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -300,6 +300,42 @@ const STORIES = [
     is(stays && /^en/.test(before) && /^en/.test(after) && list > 0 && !errors.length, { stays, before, after, list, errors });
     await context.close();
   }],
+  ["cena-resuelta", "a night from the offer to the end: two changes, a step after a reload, two tabs, and what is said is kept", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/cena-resuelta/index.html", PHONE);
+    const title = () => page.locator("#h").innerText(), press = (act) => page.click(`[data-act="${act}"]`);
+    const first = await title();
+    await press("swap"); await press("swap");
+    const changes = await page.locator('[data-act="swap"]').count();
+    await press("back"); await press("back");
+    const again = await title();
+    await press("start"); await press("next");
+    const focus = await page.evaluate(() => document.activeElement.id);
+    await page.reload();
+    const step = await title(), other = await context.newPage();
+    await other.goto(page.url());
+    while (await other.locator('[data-act="next"]').count()) await other.click('[data-act="next"]');
+    await other.click('[data-act="ok"]');
+    await page.waitForFunction(() => document.querySelector('[data-act="ok"][aria-pressed="true"]'));
+    const ends = await title(), kept = await page.evaluate(() => S.ok.length);
+    is(changes === 0 && first === again && focus === "h" && /^Paso 1 de/.test(step) && ends === "La cena de hoy ya está" && kept === 1 && !errors.length, { changes, first, again, focus, step, ends, kept, errors });
+    await context.close();
+  }],
+  ["cena-resuelta", "each view of a night passes axe, in light and in dark, at 320 pixels", async (browser, origin, is) => {
+    const bad = [];
+    for (const colorScheme of ["light", "dark"]) {
+      const { context, page, errors } = await open(browser, origin, "projects/cena-resuelta/index.html", { viewport: { width: 320, height: 640 }, colorScheme, reducedMotion: "reduce" });
+      await page.click("#set summary");
+      for (const act of ["start", "next", "back to the end", "never", "out"]) {
+        if (act === "back to the end") while (await page.locator('[data-act="next"]').count()) await page.click('[data-act="next"]');
+        else if (act === "out") await page.evaluate(() => { T.end = "out"; draw(); });
+        else await page.click(`[data-act="${act}"]`);
+        bad.push(...(await axe(page)), ...[await page.evaluate(sideways)].filter(Boolean).map((x) => JSON.stringify(x)));
+      }
+      bad.push(...errors);
+      await context.close();
+    }
+    is(!bad.length, bad);
+  }],
   ["cordoba-cultural", "without the map a route opens, goes into the own route, and is there after a reload", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/index.html", PHONE);
     await context.route("**/leaflet*.js", (r) => r.abort());
@@ -325,6 +361,36 @@ const STORIES = [
     await page.click('#view [data-layer="comida"]');
     const back = await points(), onPressed = await pressed(), list = await page.locator("#found").innerText();
     is(all > 100 && off < all - 30 && back === all && kept === "comida" && offPressed === "false,false" && onPressed === "true,true" && said.includes("Not shown: Food") && list.includes("closed") && !/cerrado|\d (AM|PM) a \d/.test(list) && !errors.length, { all, off, back, kept, offPressed, onPressed, said, errors });
+    await context.close();
+  }],
+  ["movie-picks", "a pick is posted, marked, deleted and brought back, and a second tab keeps it", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/movie-picks/index.html", PHONE);
+    const two = await context.newPage();
+    await two.goto(`${origin}/projects/movie-picks/index.html`);
+    await page.click("#add");
+    await page.fill("#f-title", "<b>Metropolis</b>");
+    await page.fill("#f-year", "27");
+    await page.click("#save");
+    const refused = await page.locator("#formWarn").isVisible();
+    await page.fill("#f-year", "1927");
+    await page.locator("#rate input").nth(3).click();
+    await page.click("#save");
+    const mine = page.locator("#grid .card").filter({ hasText: "<b>Metropolis</b>" });
+    await mine.locator('[data-mark="want"]').click();
+    const focus = await page.evaluate(() => document.activeElement.dataset.mark);
+    await two.locator('#grid [data-mark="seen"]').last().click();   // the second tab saves its own change on top
+    await page.reload();
+    const after = { cards: await page.locator("#grid .card").count(), stars: await mine.locator(".stars").getAttribute("aria-label"), marked: await page.locator('#grid [aria-pressed="true"]').count() };
+    await mine.locator("[data-open]").click();
+    await page.click("[data-del]");
+    const gone = await mine.count();
+    await page.click("#toastUndo");
+    const back = await mine.locator('[data-mark="want"]').getAttribute("aria-pressed");
+    await page.locator("#grid [data-open]").last().click();
+    const example = await page.locator("#det [data-del], #det [data-edit]").count();
+    await page.keyboard.press("Escape");
+    const home = await page.evaluate(() => Boolean(document.activeElement.dataset.open));
+    is(refused && focus === "want" && after.cards === 9 && after.stars === "4 of 5 stars" && after.marked === 2 && gone === 0 && back === "true" && example === 0 && home && !errors.length, { refused, focus, after, gone, back, example, home, errors });
     await context.close();
   }],
   ["noche-de-los-museos", "the walks work when the map does not load, and Back closes a walk", async (browser, origin, is) => {
@@ -704,7 +770,7 @@ const STORIES = [
     is(!wrong.length, wrong);
   }],
   // Forced colours take each ground away: a drawing is a ground with a mask, and the colours of the map are grounds too.
-  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
+  ...["roleplay-academy", "coreuta", "noche-de-los-museos", "cordoba-cultural", "movie-picks", "ai-native-sdlc", "mas-cerca", "lo-justo"].map((id) => [id, "in high contrast the drawings and the view that is open can be seen", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { forcedColors: "active", colorScheme: "dark" });
     const seen = await page.evaluate(() => {
       const all = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility());

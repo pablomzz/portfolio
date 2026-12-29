@@ -52,10 +52,12 @@ Each slide of the front page is a place, as the home of the survival kit is: a s
 | Roleplay Academy | Sky and hills in the colour of the chosen game, a drawing for each game, the pill of views, cards, a table to play on, and a close after each level | Its title face, Pip, the five stones, and the parchment choices |
 | Noche de los Museos | A panel that opens under a night sky with a moon and low hills, the pill of views, a drawing and a colour for each walk, serif names on the stops, and a close at the foot | The map at night, its stars, the colours by organiser and the numbers of a walk |
 | Córdoba Cultural | A panel that opens under a light sky with two low hills, the pill of views with a drawing for each one, cards, and the serif title | The map with its pins, and the colour of each route |
+| Dinner, Decided | Sky and low hills behind the name, one large card, the serif for each title and each step, and a close at the foot | The plate of each dinner, in the colour of its food |
 | Vaivén | Two hills in the colour of each part, a drawing for each part, an index of cards and numbered rows, and a close after the four minutes | Its title face, its three glows, and the dark for the four minutes |
 | AI-Native SDLC | The opening on every screen, a drawing for each of the six stages and a line that joins them, numbered rounds, and a close | The bold scenarios, which people read aloud, and the scale |
 | AugenLoop Toolkit | One opening for the menu and the 20 tools, a pill with a drawing for each stage, cards, and a close | Its titles in two colours, and its own dark theme |
 | Coreuta | The text font, plain cards, one quiet sentence and one gold drawing on the inner views, and a close | The theatre with its curtain |
+| Movie picks | The opening with its hills, the serif title, one pill of views, round buttons and plain cards | The coloured cards of the films |
 | Clarita la Cuenta | The opening with a drawing, a label and a drawing for each step, cards, round buttons, and a pill that keeps the result in view | The numbers of the bill |
 
 ## How it works

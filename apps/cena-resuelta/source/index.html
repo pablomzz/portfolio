@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cena Resuelta</title>
+<style>
+/* One column: the dinner of tonight, then its steps. The settings stay closed at the foot, because the page asks nothing first. */
+:root{
+  --bg:#F7F6EA;--surface:#FFFEF8;--ink:#23260F;--muted:#5A5F42;--line:#DCDCC0;--accent:#56610F;--accent-ink:#FFFFFF;--soft:#E9ECC9;--warn:#8F4700;--plate:#FFFFFF;--rim:#D5D6BC;
+  --display:Georgia,"Times New Roman",serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14160B;--surface:#1F2213;--ink:#EEF0DC;--muted:#B4B896;--line:#3B4023;--accent:#C6D266;--accent-ink:#1A1D07;--soft:#343A17;--warn:#FFCF70;--plate:#2D311D;--rim:#4B5130;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14160B;--surface:#1F2213;--ink:#EEF0DC;--muted:#B4B896;--line:#3B4023;--accent:#C6D266;--accent-ink:#1A1D07;--soft:#343A17;--warn:#FFCF70;--plate:#2D311D;--rim:#4B5130;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+main{max-width:620px;margin:0 auto;padding:0 16px 64px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:var(--display);text-wrap:balance;font-weight:400}
+h1{font-size:clamp(34px,9vw,46px);line-height:1.08}
+h2{font-size:clamp(30px,8vw,40px);line-height:1.12}
+h2:focus{outline:none}
+h3{font-size:16px;font-weight:600}
+header{padding-top:36px;display:flex;flex-direction:column;gap:8px}
+.say,.muted{color:var(--muted)}
+.small{font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.top>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dish{flex:none;width:clamp(88px,26vw,148px);height:auto}
+ul.list{list-style:none;padding:0}
+ul.list li{border-top:1px solid var(--line);padding:9px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+ul.list li:first-child{border-top:0}
+ul.list b{font-weight:600}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:600;min-height:46px;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.link{border-color:transparent;background:none;color:var(--muted);padding:9px 0;margin-right:14px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.step{font-family:var(--display);font-size:clamp(22px,5.6vw,27px);line-height:1.38}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.clock{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clock [role="timer"]{font:600 30px/1 var(--body);font-variant-numeric:tabular-nums}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px}
+details{border-top:1px solid var(--line);padding-top:6px}
+summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::after{content:"+";margin-left:8px;color:var(--accent)}
+details[open] summary::after{content:"–"}
+.set{display:flex;flex-direction:column;gap:18px;padding:8px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{padding:9px 16px}
+[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+[aria-pressed="true"]::before{content:"✓ "}
+#bad{color:var(--warn)}
+@media print{details,.go,#bad{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="say small where">Una cena por noche, sin elegir</p>
+    <h1>Cena Resuelta</h1>
+  </header>
+  <p id="bad" role="alert" hidden>Este navegador no puede guardar. Si cerrás la página, se pierde por dónde ibas.</p>
+  <section id="view" class="card" aria-labelledby="h"></section>
+  <details id="set">
+    <summary>Ajustes</summary>
+    <div class="set" id="settings"></div>
+  </details>
+  <footer class="muted small">
+    <p>Para quien no quiere decidir y cocina poco. No cuenta calorías ni da consejos de salud. Lo que marques queda en este navegador.</p>
+  </footer>
+</main>
+<p id="told" role="status" class="small" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<script>
+// An ingredient. u is how it is counted: g, ml, or a pair of words for one and for many. cup: how much of it fits in a cup of 250 ml.
+// piece: the grams of one, and its word. pack: the grams of the usual packet, for a food that no cup measures.
+// has: the kinds of food that a person may avoid. home: most kitchens have it, so it is not on the list to buy.
+const FOOD = {
+  water: { n: "agua", u: "ml", cup: 250, home: 1 },
+  salt: { n: "una pizca de sal", home: 1 },
+  oil: { n: "aceite", u: "ml", spoon: 15, home: 1 },
+  cornmeal: { n: "polenta instantánea", u: "g", cup: 160 },
+  rice: { n: "arroz", u: "g", cup: 200 },
+  pasta: { n: "fideos secos", u: "g", pack: 500, has: ["wheat", "egg"] },
+  gnocchi: { n: "ñoquis comprados", u: "g", pack: 500, has: ["wheat", "egg", "milk"] },
+  potato: { n: "papas", u: "g", piece: [150, "mediana", "medianas"] },
+  grated: { n: "queso rallado", u: "g", cup: 100, has: ["milk"] },
+  sliced: { n: "queso en fetas", u: "g", piece: [20, "feta", "fetas"], has: ["milk"] },
+  butter: { n: "manteca", u: "g", spoon: 15, has: ["milk"] },
+  sauce: { n: "salsa de tomate lista, sin carne ni queso", u: "g", cup: 250 },
+  soy: { n: "salsa de soja", u: "ml", spoon: 15, has: ["wheat"] },
+  eggs: { u: ["huevo", "huevos"], has: ["egg"] },
+  bread: { u: ["rodaja de pan", "rodajas de pan"], has: ["wheat", "milk"] },
+  wraps: { u: ["tortilla de trigo", "tortillas de trigo"], has: ["wheat"] },
+  ham: { u: ["feta de jamón cocido", "fetas de jamón cocido"], has: ["meat"] },
+  sausage: { u: ["salchicha tipo Viena", "salchichas tipo Viena"], has: ["meat", "milk", "wheat"] },
+  flakes: { n: "puré instantáneo", u: "g", cup: 60, has: ["milk"] },
+  milk: { n: "leche", u: "ml", cup: 250, has: ["milk"] },
+  tuna: { u: ["lata chica de atún", "latas chicas de atún"], has: ["fish"] },
+  chickpea: { u: ["lata de garbanzos", "latas de garbanzos"] },
+  lentil: { u: ["lata de lentejas", "latas de lentejas"] },
+  tomatoes: { u: ["tomate", "tomates"] },
+  yoghurt: { u: ["yogur", "yogures"], has: ["milk"] },
+  oats: { n: "granola", u: "g", cup: 100, has: ["wheat", "milk"] },
+  fruit: { u: ["banana", "bananas"] },
+};
+// A dinner for one person. min: the minutes until it is on the table. cold: it needs no fire. In a step, {rice} is the amount and the name,
+// and t is a timer in minutes. No dinner has raw meat, chicken or fish, because a person who never cooked cannot tell when they are done.
+const DINNERS = [
+  { id: "polenta-queso", n: "Polenta con queso", min: 15, c: "#E3B23C", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, butter: 15, grated: 45 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
+    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
+    ["Apagá el fuego. Sumá {butter} y {grated}, y mezclá hasta que no se vean."],
+    ["Servila en el plato hondo y esperá unos minutos, porque guarda mucho calor."]] },
+  { id: "papas-jamon", n: "Papas al horno con jamón y queso", min: 55, c: "#D99A3D", tools: "Una fuente grande para horno, un cuchillo, una tabla, un tenedor y un repasador seco", food: { potato: 300, oil: 15, salt: 1, ham: 2, sliced: 40 }, steps: [
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
+    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
+    ["Poné las papas en la fuente, sin encimarlas. Agregá {oil} y {salt}, y mezclá con las manos."],
+    ["Llevá la fuente al horno. Están listas cuando el tenedor entra sin fuerza.", 40],
+    ["Sacá la fuente con el repasador seco. Poné arriba {ham} y {sliced}, y volvé a meterla hasta que el queso se derrita.", 5],
+    ["Apagá el horno, sacá la fuente con el repasador y serví."]] },
+  { id: "revueltos", n: "Huevos revueltos con pan y queso", min: 10, c: "#F0C24B", tools: "Una sartén, un tenedor, un plato hondo y un plato", food: { eggs: 2, salt: 1, oil: 5, sliced: 30, bread: 2 }, steps: [
+    ["Rompé {eggs} en el plato hondo. Agregá {salt}, batí con el tenedor y después lavate las manos."],
+    ["Poné {oil} en la sartén, a fuego medio. Esperá un minuto."],
+    ["Volcá los huevos. Revolvé despacio hasta que no quede nada líquido, unos 3 minutos."],
+    ["Apagá el fuego. Poné {sliced} arriba y esperá a que se ablande."],
+    ["Servilos en el plato limpio, con {bread}. No uses el plato hondo, porque tuvo huevo crudo."]] },
+  { id: "fideos-queso", n: "Fideos con manteca y queso", min: 20, c: "#EBCB7A", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, butter: 20, grated: 30 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Devolvé los fideos a la olla vacía. Sumá {butter} y {grated}, mezclá y serví."]] },
+  { id: "fideos-tomate", n: "Fideos con salsa de tomate", min: 20, c: "#CE4A32", tools: "Una olla grande, un colador, un tenedor, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, pasta: 120, sauce: 150 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {pasta} y revolvé una vez. Cocinalos los minutos que dice el paquete."],
+    ["Sacá uno con el tenedor, dejalo enfriar un poco y probalo. Si está duro, esperá 2 minutos y probá otro. Cuando esté blando, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Devolvé los fideos a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 2],
+    ["Apagá el fuego y serví."]] },
+  { id: "arroz-atun", n: "Arroz con atún", min: 25, c: "#E7D9B8", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco y un plato hondo", food: { water: 750, salt: 1, rice: 90, tuna: 1, oil: 10 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Abrí {tuna}, con cuidado porque la tapa corta. Volcá el líquido en la pileta, y mezclá el atún con el arroz en el plato."],
+    ["Agregá {oil} por arriba. Ya está."]] },
+  { id: "arroz-huevo", n: "Arroz con huevo y salsa de soja", min: 30, c: "#C98B4A", tools: "Una olla mediana, un colador, una sartén, una espátula, una cuchara, un repasador seco y un plato hondo", food: { water: 750, rice: 90, oil: 10, eggs: 2, soy: 15 }, steps: [
+    ["Poné {water} en la olla, sin sal, porque la soja ya es salada. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Poné {oil} en la sartén, a fuego medio. Rompé adentro {eggs}, y después lavate las manos."],
+    ["Dejalos hasta que la clara esté blanca y la yema firme. Si hace falta, dalos vuelta con la espátula.", 4],
+    ["Apagá el fuego. Poné el arroz en el plato, los huevos arriba y {soy}."]] },
+  { id: "quesadillas", n: "Quesadillas de queso y tomate", min: 12, c: "#E2A24A", tools: "Una sartén, una espátula, un cuchillo, una tabla y un plato", food: { tomatoes: 1, sliced: 60, wraps: 2 }, steps: [
+    ["Lavá y cortá en rodajas finas {tomatoes}."],
+    ["Abrí {wraps}. En una mitad de cada una, repartí {sliced} y el tomate. Doblalas al medio."],
+    ["Calentá la sartén vacía a fuego medio, un minuto. Poné las tortillas dobladas. Si no entran todas, hacelas en dos tandas.", 3],
+    ["Dalas vuelta con la espátula y esperá a que el queso se derrita.", 2],
+    ["Apagá el fuego y serví."]] },
+  { id: "tostados", n: "Tostados de jamón y queso", min: 10, c: "#CF8E3F", tools: "Una sartén, una espátula y un plato", food: { bread: 4, ham: 2, sliced: 40 }, steps: [
+    ["Con {bread}, armá sándwiches. Adentro van {ham} y {sliced}."],
+    ["Ponelos en la sartén vacía, a fuego bajo. Si no entran todos, hacelos en dos tandas.", 3],
+    ["Dalos vuelta con la espátula y apretá un poco.", 3],
+    ["Apagá el fuego y serví."]] },
+  { id: "pure-salchichas", n: "Puré con salchichas", min: 15, c: "#E8C66A", tools: "Una olla mediana, una olla chica, una cuchara, un tenedor, un cuchillo y un plato", food: { water: 600, sausage: 2, milk: 150, salt: 1, flakes: 30 }, steps: [
+    ["Poné {water} en la olla mediana. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Bajá el fuego al mínimo y meté {sausage}.", 5],
+    ["Sacá una con el tenedor y cortala al medio en el plato. Si el centro larga vapor, apagá el fuego. Si no, volvé a meterla 2 minutos más."],
+    ["En la olla chica, calentá {milk} y {salt} a fuego bajo. Apagá apenas largue vapor, antes de que suba."],
+    ["Echá {flakes} en la leche y mezclá. Si queda duro, sumá una cucharada del agua de las salchichas."],
+    ["Fijate que las dos hornallas estén apagadas. Sacá las salchichas con el tenedor y servilas con el puré."]] },
+  { id: "noquis-tomate", n: "Ñoquis con salsa de tomate", min: 15, c: "#D65F3E", tools: "Una olla grande, un colador, una cuchara, un repasador seco y un plato hondo", food: { water: 1000, salt: 1, gnocchi: 250, sauce: 150 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {gnocchi}. Cuando suban a la superficie, esperá un minuto más y apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Devolvé los ñoquis a la olla y agregá {sauce}. Volvé a prender el fuego, al mínimo, y revolvé despacio hasta que largue vapor.", 2],
+    ["Apagá el fuego y serví."]] },
+  { id: "arroz-lentejas", n: "Arroz con lentejas y tomate", min: 25, c: "#8A5A34", tools: "Una olla mediana, un colador, un abrelatas, una cuchara, un repasador seco, un plato y un plato hondo", food: { water: 750, salt: 1, rice: 90, lentil: 0.5, sauce: 100 }, steps: [
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {lentil} en el colador y pasá todo al plato. Si sobra, va a la heladera, en un recipiente con tapa."],
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Echá {rice} y bajá a fuego medio. Revolvé una vez.", 16],
+    ["Sacá unos granos con la cuchara, dejalos enfriar un poco y probalos. Si están duros, esperá 2 minutos y probá otra vez. Cuando estén blandos, apagá el fuego."],
+    ["Poné el colador en la pileta. Agarrá la olla con el repasador seco y volcá todo ahí, lejos de la cara, por el vapor."],
+    ["Poné en la olla el arroz, las lentejas y {sauce}. Volvé a prender el fuego, al mínimo, y revolvé hasta que largue vapor.", 3],
+    ["Apagá el fuego y serví."]] },
+  { id: "polenta-tomate", n: "Polenta con salsa de tomate", min: 15, c: "#D8752F", tools: "Una olla mediana, una cuchara de madera y un plato hondo", food: { water: 430, salt: 1, cornmeal: 70, oil: 10, sauce: 150 }, steps: [
+    ["Poné {water} y {salt} en la olla. Prendé el fuego al máximo y esperá hasta ver burbujas grandes."],
+    ["Bajá el fuego al mínimo. Echá {cornmeal} de a poco, como lluvia fina, mientras revolvés con la cuchara en la otra mano."],
+    ["Seguí revolviendo el tiempo que dice el paquete. Está lista cuando queda espesa y se despega de la olla. Cuidado: salpica y quema."],
+    ["Apagá el fuego. Agregá {oil}, mezclá y pasala al plato hondo."],
+    ["Poné {sauce} en la misma olla. Volvé a prender el fuego, al mínimo, hasta que largue vapor. Apagalo y servila arriba de la polenta.", 2]] },
+  { id: "papas-garbanzos", n: "Papas al horno con garbanzos", min: 55, c: "#C79A52", tools: "Una fuente grande para horno, un cuchillo, una tabla, un abrelatas, un colador, un tenedor y un repasador seco", food: { potato: 300, chickpea: 0.5, oil: 20, salt: 1 }, steps: [
+    ["Sacá lo que haya guardado adentro del horno. Si es eléctrico, prendelo a 200 °C."],
+    ["Si es a gas, abrí la puerta, acercá la llama y recién ahí abrí el gas, como dice el manual. Mirá que quede prendido, cerrá la puerta y dejalo en fuego medio. Si no prende en 15 segundos, cerrá el gas, dejá la puerta abierta y esperá un minuto antes de probar otra vez."],
+    ["Lavá {potato}. Cortalas en rodajas de un dedo de ancho, con la cáscara puesta."],
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua. Si sobra, va a la heladera, en un recipiente con tapa."],
+    ["Poné todo en la fuente, sin encimar las papas. Agregá {oil} y {salt}, y mezclá con las manos."],
+    ["Llevá la fuente al horno. Está listo cuando el tenedor entra en una papa sin fuerza.", 40],
+    ["Apagá el horno, sacá la fuente con el repasador seco y serví."]] },
+  { id: "pan-queso", n: "Pan con queso y tomate", min: 5, cold: 1, c: "#D9694A", tools: "Un cuchillo, una tabla y un plato", food: { tomatoes: 1, bread: 3, sliced: 60 }, steps: [
+    ["Lavá y cortá en rodajas {tomatoes}."],
+    ["Poné {sliced} y el tomate sobre {bread}. Ya está."]] },
+  { id: "yogur-banana", n: "Yogur con banana y granola", min: 3, cold: 1, c: "#EADFC8", tools: "Un plato hondo, un cuchillo y una cuchara", food: { yoghurt: 2, fruit: 1, oats: 50 }, steps: [
+    ["Poné {yoghurt} en el plato hondo."],
+    ["Pelá {fruit} y cortá rodajas. Ponelas arriba, con {oats}. Ya está."]] },
+  { id: "ensalada-garbanzos", n: "Ensalada de garbanzos y tomate", min: 7, cold: 1, c: "#CFA45B", tools: "Un abrelatas, un colador, un cuchillo, una tabla y un plato hondo", food: { chickpea: 1, tomatoes: 1, oil: 15, salt: 1 }, steps: [
+    ["Abrí la lata, con cuidado porque la tapa corta. Enjuagá {chickpea} en el colador y sacudí el agua."],
+    ["Lavá y cortá en cubos {tomatoes}."],
+    ["Mezclá todo en el plato hondo con {oil} y {salt}. Ya está."]] },
+];
+const AVOID = [["meat", "Carne y fiambre"], ["fish", "Pescado"], ["egg", "Huevo"], ["milk", "Lácteos"], ["wheat", "Trigo"]];
+const KEY = "cena-resuelta.v1", QUICK = 15, MOST = 3, KEPT = 60, PEOPLE = [1, 2], STAY = 3 * 3600000;
+
+const dinner = (id) => DINNERS.find((d) => d.id === id);
+const contains = (d) => Object.keys(d.food).flatMap((f) => FOOD[f].has || []);
+const allowed = (s, d) => !s.never.includes(d.id) && !contains(d).some((x) => s.avoid.includes(x));
+
+// The night goes on until 4 in the morning, in the clock of the person.
+function dayOf(ts) {
+  const t = new Date(ts);
+  t.setHours(t.getHours() - 4);
+  return [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-");
+}
+// A number from a text, the same each time, so a reload shows the same dinner.
+function mix(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return (h ^ (h >>> 13)) >>> 0;
+}
+// The dinner for a night. offers: what the page already gave tonight. First any that needs fire, then a shorter one, then one with no fire.
+// When nothing with a fire is shorter, the first change is already one with no fire.
+function pick(s, day, offers) {
+  const kinds = [(d) => !d.cold, (d) => !d.cold && d.min <= QUICK && d.min < (dinner(offers[0])?.min ?? 99), (d) => d.cold];
+  for (let k = offers.length; k < MOST; k++) {
+    const pool = DINNERS.filter((d) => kinds[k](d) && allowed(s, d) && !offers.includes(d.id));
+    if (!pool.length) continue;
+    // The ones of the last nights rest, but at least half of them can always come.
+    const last = [...new Set(s.nights.filter((n) => n.d < day).map((n) => n.ids.at(-1)).reverse())].filter((id) => pool.some((d) => d.id === id)).slice(0, Math.floor(pool.length / 2));
+    const rested = pool.filter((d) => !last.includes(d.id));
+    const list = rested.flatMap((d) => (s.ok.includes(d.id) ? [d, d] : [d]));
+    return list[mix(day + "/" + k) % list.length].id;
+  }
+  return "";
+}
+
+const blank = () => ({ people: 1, avoid: [], ok: [], never: [], nights: [] });
+// What the browser kept, with anything that this page does not know left out.
+function read(text) {
+  let v = null;
+  try { v = JSON.parse(text); } catch { /* damaged: start again */ }
+  const s = blank(), list = (x) => (Array.isArray(x) ? x : []), known = (x) => list(x).filter((id, i, all) => dinner(id) && all.indexOf(id) === i);
+  if (!v || typeof v !== "object") return s;
+  if (PEOPLE.includes(v.people)) s.people = v.people;
+  s.avoid = AVOID.map((a) => a[0]).filter((a) => list(v.avoid).includes(a));
+  s.never = known(v.never);
+  s.ok = known(v.ok).filter((id) => !s.never.includes(id));
+  s.nights = list(v.nights).filter((n) => n && /^\d{4}-\d\d-\d\d$/.test(n.d) && known(n.ids).length).slice(-KEPT).map((n) => {
+    const ids = known(n.ids).slice(0, MOST), last = dinner(ids.at(-1)).steps.length;
+    return { d: n.d, ids, step: Number.isInteger(n.step) && n.step >= 0 && n.step <= last ? n.step : -1, end: ["ok", "never", "done", "out"].includes(n.end) ? n.end : "", until: Number.isFinite(n.until) ? n.until : 0, at: Number.isFinite(n.at) ? n.at : 0 };
+  });
+  return s;
+}
+
+const lang = () => document.documentElement.lang || "es-AR";
+const num = (n) => n.toLocaleString(lang(), { maximumFractionDigits: 1 });
+// A half is a half: "½", "1½", "2".
+const halves = (n) => (Math.floor(n) || "") + ({ 0.25: "¼", 0.5: "½", 0.75: "¾" }[n % 1] || "") || "0";
+// How much of a food for these people, rounded to what a kitchen can measure.
+function amount(id, each, people) {
+  const f = FOOD[id], n = each * people;
+  if (!f.u) return f.n;
+  if (Array.isArray(f.u)) return `${halves(n)} ${n > 1 ? f.u[1] : f.u[0]}`;
+  const round = f.u === "ml" && n >= 20 ? Math.round(n / 10) * 10 : Math.round(n / 5) * 5;
+  return round >= 1000 ? (f.u === "ml" ? `${num(round / 1000)} l de ${f.n}` : `${num(round / 1000)} kg de ${f.n}`) : `${round} ${f.u} de ${f.n}`;
+}
+// The most is two people: with more, the pots, the pans and the minutes change too.
+// The same amount for a person with no scale, or nothing when a cup or a spoon does not help.
+function handy(id, each, people) {
+  const f = FOOD[id], n = each * people;
+  if (f.cup) { const q = Math.round((n / f.cup) * 4) / 4; return q ? `${halves(q)} ${q > 1 ? "tazas" : "taza"}` : ""; }
+  if (f.piece) { const q = Math.round((n / f.piece[0]) * 2) / 2; return `${halves(q)} ${q > 1 ? f.piece[2] : f.piece[1]}`; }
+  if (f.pack) return `${halves(Math.round((n / f.pack) * 4) / 4)} paquete de ${f.pack} g`;
+  if (f.spoon) { const q = Math.round((n / f.spoon) * 2) / 2 || 0.5; return `${halves(q)} ${q > 1 ? "cucharadas" : "cucharada"}`; }
+  return "";
+}
+// What a person has to buy: a tin is whole, and the things of the house stay out.
+const toBuy = (d, people) => Object.entries(d.food).filter(([id]) => !FOOD[id].home).map(([id, each]) => amount(id, Array.isArray(FOOD[id].u) ? Math.ceil(each * people) / people : each, people));
+const stepText = (d, i, people) => d.steps[i][0].replace(/\{(\w+)\}/g, (_, id) => amount(id, d.food[id], people));
+
+const $ = (id) => document.getElementById(id);
+const now = () => window.__ts || Date.now();
+let S = blank(), T = null;   // T: the night on the screen
+try { S = read(localStorage.getItem(KEY)); } catch { /* no storage: the page still works */ }
+
+function save() {
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { ok = false; }
+  $("bad").hidden = ok;
+}
+// The night of today, and a new one when there is none. A dinner that a person began or ended stays, whatever they change in the settings.
+// The one on the fire at 4 in the morning stays too, for three hours after the last press.
+function tonight() {
+  const d = dayOf(now()), on = S.nights.find((x) => x.d !== d && x.step >= 0 && x.end !== "out" && Math.abs(now() - x.at) < STAY);
+  if (on) return on;
+  let n = S.nights.find((x) => x.d === d);
+  if (n && !n.end && n.step < 0 && !allowed(S, dinner(n.ids.at(-1)))) {
+    n.ids = n.ids.slice(0, -1).filter((id) => allowed(S, dinner(id)));
+    const id = pick(S, d, n.ids);
+    if (id) n.ids.push(id);
+    if (!n.ids.length) { S.nights = S.nights.filter((x) => x !== n); n = null; }
+  }
+  if (!n) {
+    const id = pick(S, d, []);
+    if (!id) return null;
+    n = { d, ids: [id], step: -1, end: "", until: 0, at: 0 };
+    S.nights = [...S.nights, n].slice(-KEPT);
+  }
+  return n;
+}
+
+const button = (act, text, kind = "", more = "") => `<button type="button" data-act="${act}" class="${kind}"${more}>${text}</button>`;
+const dish = (d) => `<svg class="dish" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="var(--rim)" stroke-width="3" stroke-linecap="round">${d.cold ? "" : '<path d="M46 26c-6-7 6-10 0-18M60 24c-6-7 6-10 0-18M74 26c-6-7 6-10 0-18"/>'}</g><ellipse cx="60" cy="74" rx="56" ry="36" fill="var(--plate)" stroke="var(--rim)" stroke-width="2"/><ellipse cx="60" cy="72" rx="37" ry="22" fill="${d.c}"/><path d="M36 68c8-9 18-11 28-10M50 82c12 3 22 0 30-8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></svg>`;
+const list = (items) => `<ul class="list">${items.map(([a, b]) => `<li><b>${a}</b>${b ? `<span class="muted">${b}</span>` : ""}</li>`).join("")}</ul>`;
+
+function offer(n, d) {
+  const k = n.ids.length, buy = toBuy(d, S.people), home = Object.keys(d.food).filter((f) => FOOD[f].home).map((f) => ({ water: "agua", salt: "sal", oil: "aceite" })[f]);
+  const more = pick(S, n.d, n.ids);
+  return `<div class="top"><div><p class="muted small">${k === 1 ? "Esta noche cenás" : d.cold ? "Entonces algo sin cocinar" : "Entonces algo más corto"}</p><h2 id="h" tabindex="-1">${d.n}</h2>
+    <p class="muted">${d.min} minutos · ${S.people === 1 ? "para una persona" : `para ${S.people} personas`}</p></div>${dish(d)}</div>
+    <div><h3>Qué comprar, si no lo tenés</h3>${list(buy.map((b) => [b]))}${home.length ? `<p class="muted small">De la casa: ${home.join(", ")}.</p>` : ""}</div>
+    <div class="go">${button("start", d.cold ? "Prepararla" : "Cocinarla", "primary")}${button("copy", "Copiar la lista")}</div>
+    <div class="go">${more ? button("swap", "Esta noche no puedo con esta", "link") : ""}${k > 1 ? button("back", "Volver a la anterior", "link") : ""}${button("out", "Hoy pido comida", "link")}</div>
+    ${more ? "" : '<p class="note">No hay más cambios por hoy, así esto no se vuelve otra lista para elegir. Pedir comida también vale.</p>'}`;
+}
+function cook(n, d) {
+  const last = d.steps.length;
+  const bar = `<div class="bar" aria-hidden="true"><i style="width:${Math.round((n.step / last) * 100)}%"></i></div>`;
+  if (!n.step) return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Antes de empezar</h2>${bar}
+    <p>${d.cold ? "Lavate las manos y poné todo esto sobre la mesada." : "Lavate las manos y poné todo esto sobre la mesada. No prendas el fuego todavía."}</p>
+    <div><h3>Con qué</h3><p>${d.tools}.</p></div>
+    <div><h3>Los ingredientes</h3>${list(Object.entries(d.food).map(([id, each]) => [amount(id, each, S.people), handy(id, each, S.people)]))}</div>
+    <div class="go">${button("next", "Ya tengo todo", "primary")}${button("prev", "Atrás")}</div>`;
+  const t = d.steps[n.step - 1][1];
+  return `<p class="muted small">${d.n}</p><h2 id="h" tabindex="-1">Paso ${n.step} de ${last}</h2>${bar}
+    <p class="step">${stepText(d, n.step - 1, S.people)}</p>
+    ${t ? `<div class="clock"><span id="left" role="timer"></span>${button("timer", "")}</div><p class="muted small">Este reloj no suena. Poné también la alarma del teléfono, y quedate cerca del fuego.</p>` : ""}
+    <div class="go">${button("next", n.step === last ? "Terminé" : "Siguiente", "primary")}${button("prev", "Atrás")}</div>`;
+}
+function done(n, d) {
+  const out = n.end === "out", said = n.end === "ok" ? "Anotada: va a volver más seguido." : n.end === "never" ? "Listo: no vuelve más." : "";
+  return `<h2 id="h" tabindex="-1">${out ? "Hoy se pide, y está bien" : "La cena de hoy ya está"}</h2>
+    <p>Mañana hay otra, y no la tenés que pensar.</p>
+    ${out ? "" : `<div><h3>${d.n}</h3><p class="muted">${said || "Si querés, dejá anotado cómo salió. También podés cerrar la página."}</p></div>
+    <div class="go">${button("ok", "Salió bien", "", ` aria-pressed="${n.end === "ok"}"`)}${button("never", "No la quiero más", "", ` aria-pressed="${n.end === "never"}"`)}</div>
+    <p class="muted small">Si sobró comida, guardala en la heladera antes de dos horas y comela dentro de los tres días.</p>`}
+    <div class="go">${button("reopen", out ? "Al final cocino" : "Volver a los pasos", "link")}</div>`;
+}
+function settings() {
+  const names = (ids, act, text) => (ids.length ? `<div class="chips">${ids.map((id) => button(act, `${dinner(id).n} ×`, "", ` data-id="${id}" aria-label="${text}: ${dinner(id).n}"`)).join("")}</div>` : '<p class="muted small">Todavía ninguna.</p>');
+  $("settings").innerHTML = `<div><h3 id="s-people">Cuántas personas cenan</h3><div class="chips" role="group" aria-labelledby="s-people">${PEOPLE.map((p) => button("people", p, "", ` data-id="${p}" aria-pressed="${S.people === p}"`)).join("")}</div></div>
+    <div><h3 id="s-avoid">Lo que no comés</h3><div class="chips" role="group" aria-labelledby="s-avoid">${AVOID.map(([id, text]) => button("avoid", text, "", ` data-id="${id}" aria-pressed="${S.avoid.includes(id)}"`)).join("")}</div>
+    <p class="note small" style="margin-top:12px">Esto no alcanza para una alergia ni para la celiaquía. Un producto envasado puede tener otras cosas, y algunos panes y tortillas tienen grasa de vaca. Leé cada etiqueta.</p></div>
+    <div><h3>Salieron bien</h3>${names(S.ok, "unok", "Sacar de esta lista")}</div>
+    <div><h3>No vuelven</h3>${names(S.never, "unnever", "Que pueda volver")}</div>`;
+}
+function tick() {
+  const n = T, left = $("left");
+  if (!left || !n) return;
+  const t = dinner(n.ids.at(-1)).steps[n.step - 1]?.[1] * 60, rest = n.until ? Math.max(0, Math.ceil((n.until - now()) / 1000)) : t, b = document.querySelector('[data-act="timer"]');
+  const text = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}`;
+  if (left.textContent !== text) left.textContent = text;
+  const say = !n.until ? "Empezar el reloj" : rest ? "Parar el reloj" : "Reiniciar el reloj";
+  if (b.textContent !== say) b.textContent = say;
+  if (n.until && !rest && $("told").textContent === "") $("told").textContent = "Se cumplió el tiempo. Mirá si ya está.";
+}
+function draw(focus) {
+  const n = T = tonight();
+  if (!n) $("view").innerHTML = '<h2 id="h" tabindex="-1">No queda ninguna cena</h2><p>Con lo que marcaste en Ajustes, no hay ninguna que sirva. Sacá una marca y aparece una.</p>';
+  else { const d = dinner(n.ids.at(-1)); $("view").innerHTML = n.end ? done(n, d) : n.step >= 0 ? cook(n, d) : offer(n, d); }
+  $("told").textContent = "";
+  settings();
+  save();
+  tick();
+  if (focus) $("h").focus();
+}
+
+const flip = (all, x) => (all.includes(x) ? all.filter((y) => y !== x) : [...all, x]);
+const ACTS = {
+  start: (n) => { n.step = 0; },
+  next: (n, d) => { n.until = 0; if (n.step >= d.steps.length) n.end = "done"; else n.step += 1; },
+  prev: (n) => { n.until = 0; n.step -= 1; },
+  swap: (n) => { const id = pick(S, n.d, n.ids); if (id) n.ids.push(id); },
+  back: (n) => { if (n.ids.length > 1) n.ids.pop(); },
+  out: (n) => { n.end = "out"; },
+  reopen: (n, d) => { rate(n, d, ""); n.step = n.end === "out" ? -1 : d.steps.length; n.end = ""; },
+  ok: (n, d) => rate(n, d, "ok"),
+  never: (n, d) => rate(n, d, "never"),
+  timer: (n, d) => { n.until = n.until && n.until > now() ? 0 : now() + d.steps[n.step - 1][1] * 60000; },
+};
+// What a person said about a dinner tonight. The same press again takes it back.
+function rate(n, d, said) {
+  if (n.end === "out") return;
+  if (["ok", "never"].includes(n.end)) S[n.end] = S[n.end].filter((id) => id !== d.id);
+  n.end = said && n.end !== said ? said : "done";
+  if (n.end !== "done") { S.ok = S.ok.filter((id) => id !== d.id); S.never = S.never.filter((id) => id !== d.id); S[n.end].push(d.id); }
+}
+// Out of one of the two lists, and out of what tonight says about it.
+function forget(said, id) {
+  S[said] = S[said].filter((x) => x !== id);
+  for (const n of S.nights) if (n.end === said && n.ids.at(-1) === id) n.end = "done";
+}
+const SETS = {
+  people: (id) => { S.people = Number(id); },
+  avoid: (id) => { S.avoid = flip(S.avoid, id); },
+  unok: (id) => forget("ok", id),
+  unnever: (id) => forget("never", id),
+};
+// A press is about the night on the screen, also when the clock has just passed 4.
+function act(name, id) {
+  if (SETS[name]) { SETS[name](id); return; }
+  const n = S.nights.includes(T) ? T : tonight();
+  if (n && ACTS[name]) { ACTS[name](n, dinner(n.ids.at(-1))); n.at = now(); }
+}
+async function copy(b) {
+  const d = dinner(T.ids.at(-1));
+  try { await navigator.clipboard.writeText([d.n, ...toBuy(d, S.people).map((x) => "- " + x)].join("\n")); b.textContent = "Lista copiada"; } catch { b.textContent = "No se pudo copiar"; }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const { act: name, id } = b.dataset;
+  if (name === "copy") { copy(b); return; }
+  act(name, id);
+  const same = SETS[name] || ["ok", "never", "timer"].includes(name);
+  draw(!same);
+  if (same) (document.querySelector(`[data-act="${name}"]${id ? `[data-id="${id}"]` : ""}`) || document.querySelector("#set summary")).focus();
+});
+// Another tab of the same page: the last change is the one that counts, in both.
+addEventListener("storage", (e) => { if (e.key === KEY) { S = read(e.newValue); draw(); } });
+// A page that stayed open since yesterday shows the dinner of today.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && T?.d !== dayOf(now())) draw(); });
+setInterval(tick, 500);
+draw();
+</script>
+</body>
+</html>
