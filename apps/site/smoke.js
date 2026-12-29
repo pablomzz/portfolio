@@ -349,7 +349,13 @@ async function without(browser, origin, root, net) {
     const file = path.join(root, "projects", "survival-kit", "index.html"); fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("</body>", '<p id="corrected">x</p></body>')); offline(root);
   const version = /"version": "(\w+)"/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"))[1], third = await visitGuide("#survival-kit");
   ok("a corrected guide shows at the next visit", await corrected(third));
-  await third.page.waitForFunction((v) => caches.keys().then((all) => all.some((k) => k.includes(v)) && all.every((k) => !k.startsWith("portfolio-guide ") || k.includes(v))), version);
+  // The new worker takes its whole copy, and then removes the old one. waitForFunction does not wait for a promise to be true, so this asks again.
+  let boxes = [];
+  for (const until = Date.now() + 15000; Date.now() < until; await third.page.waitForTimeout(200)) {
+    boxes = (await third.page.evaluate(() => caches.keys())).filter((k) => k.startsWith("portfolio-guide "));
+    if (boxes.length && boxes.every((k) => k.includes(version))) break;
+  }
+  ok("a corrected guide replaces the saved copy", boxes.length > 0 && boxes.every((k) => k.includes(version)), { boxes, version });
   await third.page.close();
   net.down = true;
   const last = await visitGuide("#survival-kit");
