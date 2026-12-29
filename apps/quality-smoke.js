@@ -760,7 +760,7 @@ const STORIES = [
       const start = [hash(), await page.evaluate(() => history.length)];
       // The page marks the new slide only when the row stands still, which takes longer on a busy machine. So each press waits for that, not for a fixed time.
       const shows = () => page.evaluate(() => document.querySelector(".slide:not([inert])").id);
-      for (const press of [1, 2]) { const was = await shows(); await page.click("#next"); await page.waitForFunction((x) => document.querySelector(".slide:not([inert])").id !== x, was); }
+      for (const _press of [1, 2]) { const was = await shows(); await page.click("#next"); await page.waitForFunction((x) => document.querySelector(".slide:not([inert])").id !== x, was); }
       const id = await page.evaluate(() => document.querySelector(".slide:not([inert])").id), wrote = hash();
       await page.reload();
       const kept = await stands(id), steps = await page.evaluate(() => history.length);
