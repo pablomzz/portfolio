@@ -18,7 +18,7 @@ let p=await page({});
 const wl=await txt(p,".welcome");
 check("a new coach's week 1 starts on Monday 26 October, a week after the coming Week 0 (idea 39)",/Week 1 is set for Oct 26 – 30/.test(wl)&&/Keep Oct 26/.test(wl),wl.slice(0,400));
 check("no quiet-weeks question or welcome back for a coach who has not started",await p.locator("#sec-today .fire-q, #sec-today .back-q").count()===0);
-check("the why question sits inside the welcome card's step 3, with no second block (idea 41)",await p.locator(".welcome [data-why]").count()>3&&await p.locator("#sec-today .why-now").count()===0);
+check("the welcome card of the public page asks no why question, and no other block asks it",await p.locator(".welcome").count()===1&&await p.locator("[data-why]").count()===0&&await p.locator("#sec-today .why-now").count()===0);
 check("the experiments tile says nothing logged this week, with a link to log one (v160)",/0 this week/.test(await txt(p,"#sec-today .sumstrip"))&&/Log one/.test(await txt(p,"#sec-today .sumstrip")),await txt(p,"#sec-today .sumstrip"));
 check("outside Claude Today says the progress stays in this browser, with a backup button (idea 47)",/kept in this browser only/.test(await txt(p,"#sec-today .offline-note"))&&await p.locator("#sec-today .offline-note [data-file=backup]").count()===1);
 await p.locator("#sec-today .offline-note [data-file=backup]").click();await p.waitForTimeout(500);

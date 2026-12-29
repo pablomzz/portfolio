@@ -7,7 +7,7 @@ const http = require("http");
 const os = require("os");
 const path = require("path");
 const { chromium } = require("playwright");
-const { page: kitPage } = require("../tools/assemble.js");
+const { build: buildKit } = require("./kit/build.js"); // the public page of the kit
 const { build } = require("./job-funnel/build.js");
 
 const WIDTHS = [320, 390, 1280];
@@ -39,14 +39,14 @@ const measure = () => {
 async function main(shots) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "projects-"));
   build(path.join(dir, "funnel"));
-  fs.writeFileSync(path.join(dir, "kit.html"), kitPage().out);
+  buildKit(path.join(dir, "kit"));
   if (shots) fs.mkdirSync(shots, { recursive: true });
   const server = await serve(dir);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
   let bad = 0;
   try {
-    for (const [name, url, ready] of [["kit", "/kit.html", "main section:not([hidden]) h2"], ["funnel", "/funnel/index.html", ".card"]]) {
+    for (const [name, url, ready] of [["kit", "/kit/index.html", "main section:not([hidden]) h2"], ["funnel", "/funnel/index.html", ".card"]]) {
       for (const width of WIDTHS) {
         for (const colorScheme of ["light", "dark"]) {
           const page = await browser.newPage({ viewport: { width, height: 800 }, colorScheme });

@@ -11,7 +11,7 @@
 # pipefail (2026-10-25): a fast check piped to tail now stops the script, before the page is copied or the suites start.
 set -euo pipefail; cd "$(dirname "$0")"
 if [ "${1:-}" = "--wait" ]; then exec tests/wait.sh "run${2:-}.out"; fi
-if [ "${1:-}" = "--after" ]; then cd tests && node guard/snap.js "../out${2:-}.html" base && echo "Baseline recorded here. It is not kept in the project (claude/BUILDING.md)."; exit; fi
+if [ "${1:-}" = "--after" ]; then cd tests && node pages.js && node guard/snap.js reinvention-kit.html base && echo "Baseline recorded here. It is not kept in the project (claude/BUILDING.md)."; exit; fi
 DRY=""; if [ "${1:-}" = "--dry-run" ]; then DRY=1; shift; fi
 N="${1:-}"; D="${2:-}"; LINE="${3:-}"
 [[ "$N" =~ ^[0-9]+$ && "$D" =~ ^[0-9]{6}$ ]] || { echo "usage: ./release.sh [--dry-run] <n> <yymmdd> \"<history line>\""; exit 2; }
@@ -49,6 +49,6 @@ if [ -n "$DRY" ]; then
 fi
 
 prepare
-cp "out$N.html" tests/reinvention-kit.html; cp "out$N.html" ../reinvention-kit.html
+node tests/pages.js; cp "out$N.html" ../reinvention-kit.html
 (cd tests && setsid nohup ./run.sh > "run$N.out" 2>&1 < /dev/null & ) > /dev/null 2>&1
 echo "suites started: ./release.sh --wait $N   (about 20 minutes; one run at a time, and no other browser work meanwhile)"

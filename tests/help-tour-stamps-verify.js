@@ -83,7 +83,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok " : "  FAIL ") + m); 
     ok(f2.g.revPast.length === 1 && f2.g.revPast[0].name === "Ana" && f2.g.reviewers[1].name === "" && /Ana/.test(f2.past) && f2.foc === "growth|reviewers|1|name", "v53 swap keeps Ana in past reviewers and empties the row");
     // v55: Under the hood
     await P(() => document.querySelector('[data-tab="notes"]').click()); await pg.waitForTimeout(500);
-    const n1 = await P(() => ({ n: document.querySelectorAll("#sec-notes .rel li").length, first: (document.querySelector("#sec-notes .rel li") || {}).textContent || "", side: !!document.querySelector('.sidenav [data-tab="notes"]') }));
+    const n1 = await P(() => ({ n: document.querySelectorAll("#sec-notes .rel li").length, first: (document.querySelector("#sec-notes .rel li") || {}).textContent || "", side: !!document.querySelector('#kit-foot [data-goto="notes"]') /* the public page opens it from the footer, not from the menu */ }));
     ok(await P(() => !document.querySelector("#sec-notes .tok")), "v59 token total block is no longer on Version history (removed in v116)");
     ok(n1.n >= 45 && /Version \d+/.test(n1.first) && n1.side, "v55 Under the hood lists every version, newest first");
     ok(await P(() => !document.querySelector("[data-listen],.ls-btn")), "v70 no Listen buttons anywhere");

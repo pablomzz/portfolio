@@ -14,7 +14,7 @@ const { chromium } = require("playwright");
     return {n:sk.length,comps:sk.map(q=>q.comp),ids:sk.map(q=>q.id),titles:sk.map(q=>q.n),lvl:COMPETENCIES.map(c=>c.l[0]),cids:COMPETENCIES.map(c=>c.id)};},goal);
   ok(info.n===8,goal+" has 8 skill journeys (got "+info.n+")");
   ok(new Set(info.comps).size===info.n&&info.comps.every(c=>info.cids.includes(c)),goal+" journeys use its own competencies once each");
-  await p.locator('[data-tab="side"]:visible').first().click();await p.waitForTimeout(600);
+  await p.evaluate(()=>document.querySelector('[data-tab="side"]').click());/* not in the public menu */await p.waitForTimeout(600);
   await p.evaluate(()=>document.querySelectorAll("details.sq-all").forEach(d=>d.open=true));
   for(let i=0;i<info.n;i++){
     const title=info.titles[i],own=info.lvl[info.cids.indexOf(info.comps[i])];

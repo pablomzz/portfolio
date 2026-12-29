@@ -140,7 +140,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   await pages.a1.setViewportSize({ width: 1280, height: 1000 }); await wait("a1", 300);
   const h4 = await P("a1", () => getComputedStyle(document.querySelector("#g-hide")).display);
   check("on a wide screen Hide is still there", h4 !== "none", h4);
-  const wd = (src.match(/offer/gi) || []).length;
+  const wd = (src.replace(/undoOffer|the Overview offers them/g, "").match(/offer/gi) || []).length; // apps/kit/page.js has a function and a comment with the word: no coach reads them
   check("no 'offer' left in anything a coach reads (3 remain: two panel instructions and one library verb)", wd === 3, wd);
 
   }
@@ -343,26 +343,28 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
 
   /* ================= v32: authorship, the AI advisory board, light by default ================= */
   if (on(32)) {
-  head("v32 · a footer with the version and the author, marks that survive a copy, the AI advisory board, light mode by default");
+  head("v32 · a footer with the version and the author, marks that survive a copy, the AI advisory board, the light or dark mode of the device by default");
   await ensurePage("k1", "Demo Viewer", "2026-09-28"); await pages.k1.emulateMedia({ colorScheme: "dark" }); await setFakeNow("k1", D(2026, 9, 23, 12));
   const ft = await P("k1", () => { const f = document.querySelector("#kit-foot"); return { t: f ? f.innerText.replace(/\s+/g, " ") : "", build: f && f.dataset.build, inMain: !!(f && f.closest("main")), vis: !!(f && f.offsetParent) }; });
   const ver = ((src.match(/KIT_DATE="(\d{6})"/) || [])[1] || "") + "." + ((src.match(/const KIT_VERSION=(\d+)/) || [])[1] || "");
-  check("every tab ends with 'AI Coach Kit · Version N' and 'Created by Pablo Augusto Mazzeo'", ft.inMain && ft.vis && ft.t.startsWith("AI Coach Kit · Version " + ver + " \u201C") && ft.t.endsWith("\u201D Created by Pablo Augusto Mazzeo"), ft);
+  /* the footer of the public page starts with a link to How it works, and its version opens Version history */
+  check("every tab ends with 'How it works · Version N' and 'Created by Pablo Augusto Mazzeo'", ft.inMain && ft.vis && ft.t.startsWith("How it works · Version " + ver + " \u201C") && ft.t.endsWith("\u201D Created by Pablo Augusto Mazzeo"), ft);
   const marks = { meta: /<meta name="author" content="Pablo Augusto Mazzeo">/.test(src), print: src.indexOf('KIT_PRINT="e8ba9e408f5e14dd3f96b89ba3fa72c6a8a2a9d7c12490f63df9a2acc51766b3"') > 0, app: /<script id="app">\n\/\* AI Coach Kit by Pablo Augusto Mazzeo\. Build e8ba9e408f5e14dd\. \*\//.test(src), build: ft.build === "e8ba9e408f5e14dd" };
   const packEnd = await P("k1", () => window.__p.pack().split("\n").pop());
   check("the marks are in place: author meta tag, the fingerprint in the data, the app's first line, the footer's build id, and the pack's last line", marks.meta && marks.print && marks.app && marks.build && /_Generated from AI Coach Kit, version \d{6}\.\d+ \(build e8ba9e408f5e\)\./.test(packEnd), { marks, packEnd: packEnd.slice(0, 90) });
   const th = await P("k1", () => ({ kit: document.documentElement.getAttribute("data-kit-theme"), bg: getComputedStyle(document.body).backgroundColor }));
+  await pages.k1.emulateMedia({ colorScheme: "light" }); await wait("k1", 200);
   await P("k1", () => document.documentElement.setAttribute("data-theme", "dark")); await wait("k1", 200);
-  const th2 = await P("k1", () => getComputedStyle(document.body).backgroundColor);
+  const th1 = await P("k1", () => ({ kit: document.documentElement.getAttribute("data-kit-theme"), bg: getComputedStyle(document.body).backgroundColor }));
   await P("k1", () => document.documentElement.removeAttribute("data-theme"));
-  check("light by default, even on a dark device and under a dark host stamp", th.kit === "light" && th.bg === "rgb(247, 248, 249)" && th2 === "rgb(247, 248, 249)", { th, th2 });
+  check("the public page is dark on a dark device and light on a light one, also under a dark host stamp", th.kit === "dark" && th.bg === "rgb(22, 22, 24)" && th1.kit === "light" && th1.bg === "rgb(247, 248, 249)", { th, th1 });
   await click("k1", "#theme-tg", 250); await sim.reloadKeep(pages.k1); await wait("k1", 600);
   const th3 = await P("k1", () => ({ kit: document.documentElement.getAttribute("data-kit-theme"), ls: localStorage.getItem("rs2.theme") }));
   check("the switch turns dark mode on and it stays on after a reload", th3.kit === "dark" && th3.ls === "dark", th3);
   await click("k1", "#theme-tg", 250);
   const nm1 = await P("k1", () => ({ h2: document.querySelector("#guide h2").textContent, aside: document.querySelector("#guide").getAttribute("aria-label"), tab: document.querySelector('.tabbar [data-tab="guide"]').textContent, full: [...document.querySelectorAll(".who-row button")].map(b => b.textContent).pop(), btn: (document.querySelector("#sec-today [data-ask-week]") || {}).textContent || "" }));
   const leftover = await P("k1", () => { const t = document.body.innerText; return (t.match(/.{0,30}\bthe panel\b.{0,20}/gi) || []).slice(0, 3); });
-  check("the panel is now the AI advisory board: its heading, its label, the phone tab 'AI board', 'Full board', and no 'the panel' left on the page", nm1.h2 === "AI advisory board" && nm1.aside === "AI advisory board" && nm1.tab === "AI board" && nm1.full === "Full board" && leftover.length === 0, { nm1, leftover });
+  check("the panel is now the AI advisory board: its heading, its label, the phone tab 'Advisors' (its name on the public page), 'Full board', and no 'the panel' left on the page", nm1.h2 === "AI advisory board" && nm1.aside === "AI advisory board" && nm1.tab === "Advisors" && nm1.full === "Full board" && leftover.length === 0, { nm1, leftover });
   const mig = await P("k1", () => { const M = window.__p.M(); return M.profile.indexOf("Fill this in before you ask the advisory board anything.") === 0; });
   check("the setup template now says 'ask the advisory board'", mig, mig);
   }
@@ -378,7 +380,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   /* ================= v34: every tab's description in plainer English ================= */
   if (on(34)) {
   head("v34 · the description under every tab's heading is in plain English: short sentences, common words");
-  const OPEN = { recall: "Reading something again feels like learning", news: "News about AI-native engineering", path: "You choose when each part starts.", skills: "A level is something you do that another person can check.", change: "You have led change programs for other people", field: "Log it as it happens", proof: "Try one small thing.", report: "How your part is going", library: "Everything the plan asks you to read or watch", how: "Part 1 has one goal." };
+  const OPEN = { recall: "Reading something again feels like learning", news: "News about AI-native engineering", path: "You choose when each part starts.", skills: "Set your levels now.", change: "You have led change programs for other people", field: "Log it as it happens", proof: "Try one small thing.", report: "How your part is going", library: "All that the plan asks you to read or watch", how: "Part 1 has one goal." };
   const got = {}; let longest = [0, ""];
   for (const t of Object.keys(OPEN)) {
     await tab("k1", t);
@@ -389,7 +391,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   const old = Object.values(got).join(" ").match(/Rereading|genuinely|vetted|changes hands|travelling with you|re-level|electives|Baseline now|on the rest|skipped past|fortnight/g) || [];
   check("all eleven descriptions are the new plain ones, with none of the old idioms left", !miss.length && !old.length, { miss, old });
   check("no sentence in them runs past 30 words", longest[0] <= 30, longest);
-  check("the facts are unchanged: 6 reviews and 2 new cards a day, the 1-3-7-16-35-90 day steps, level 4 (shown 1 to 5 since v73) needs a named reviewer, and the Bridges phases", /at most 6 reviews and 2 new cards a day/.test(got.recall) && /1, 3, 7, 16, 35 and then 90 days/.test(got.recall) && /From level 4, you also need the name of a person who reviewed it/.test(got.skills) && /Weeks 1 and 2 are the ending/.test(got.change) && /Weeks 5 to 8 are the neutral zone/.test(got.change) && /Weeks 9 to 12 are the new beginning/.test(got.change), { recall: got.recall.slice(0, 200) });
+  check("the facts are unchanged: 6 reviews and 2 new cards a day, the 1-3-7-16-35-90 day steps, level 4 (shown 1 to 5 since v73) needs a named reviewer, and the Bridges phases", /at most 6 reviews and 2 new cards a day/.test(got.recall) && /1, 3, 7, 16, 35 and then 90 days/.test(got.recall) && /From level 4, add the name of a reviewer/.test(got.skills) && /Weeks 1 and 2 are the ending/.test(got.change) && /Weeks 5 to 8 are the neutral zone/.test(got.change) && /Weeks 9 to 12 are the new beginning/.test(got.change), { recall: got.recall.slice(0, 200) });
   }
 
   /* ================= v35: plain headings, plain How it works cards, no "fortnight" ================= */
@@ -401,11 +403,13 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   const hbad = Object.keys(HEAD).filter(t => hg[t] !== HEAD[t]);
   check("the tab headings say what the tab is for, without idioms", !hbad.length, hbad.map(t => t + ": " + hg[t]));
   await tab("k1", "how");
+  const newsCard = await P("k1", () => document.querySelectorAll('#sec-how .gtab [data-goto="news"]').length);
   const cards = await P("k1", () => Array.from(document.querySelectorAll("#sec-how .gtab")).map(g => [g.querySelector(".when"), g.querySelector("p")].map(e => e ? e.textContent : "").join(". ")));
   let lg = [0, ""]; cards.join(" ").split(/(?<=[.:?])\s+/).forEach(x => { const w = x.split(/\s+/).filter(Boolean).length; if (w > lg[0]) lg = [w, x]; });
   const cold = cards.join(" ").match(/fortnight|changes hands|into the void|need a hand|sends you|Skim|overnight pass|fooling yourself|movement instead of mood|one employee|Baseline now/g) || [];
   /* v83 added a twelfth card, for Side Quests */
-  check("the eleven How it works cards are plain (v216: the Cohort card is gone): none of the old idioms, and no sentence past 30 words", cards.length === 11 && !cold.length && lg[0] <= 30, { n: cards.length, cold, lg });
+  /* the public page has no news, so it has no News card */
+  check("the ten How it works cards are plain (v216: the Cohort card is gone): none of the old idioms, and no sentence past 30 words", cards.length === 10 && newsCard === 0 && !cold.length && lg[0] <= 30, { n: cards.length, cold, lg });
   const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "");
   const ft = (noComments.match(/.{0,40}fortnight.{0,20}/gi) || []);
   check("no 'fortnight' is left anywhere a reader can see it (only in code comments)", ft.length === 0, ft.slice(0, 4));
@@ -664,7 +668,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   /* ================= v49: certifications on the Skills tab ================= */
   if (on(49)) {
   if (sim.dropAll) await sim.dropAll();
-  head("v49 · track certifications on Skills; booked exams show on Today; passed ones in the evidence pack and, if chosen, on the cohort card");
+  head("v49 · track certifications on Skills; booked exams show on Today; passed ones in the evidence pack and no badge for a cohort card");
   await ensurePage("ce", "Cora Cert", "2026-10-05");
   await P("ce", () => { try { localStorage.setItem("rs2.welcome", "1"); } catch (e) {} });
   await setFakeNow("ce", D(2026, 10, 7, 12)); 
@@ -672,7 +676,8 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   const q = await P("ce", () => [...document.querySelectorAll("[data-cert-add]")].map(b => b.dataset.certAdd));
   await click("ce", '[data-cert-add="ATL-05"]', 400); await click("ce", '[data-cert-add="CTX-11"]', 400);
   await P("ce", () => { const C = window.__p.G().certs; C[0].status = "Booked"; C[0].exam = "2026-10-15"; C[1].status = "Passed"; C[1].passed = "2026-10-06"; C[1].link = "https://example.org/cred"; window.__p.save(); }); await wait("ce", 1400);
-  await tab("ce", "skills"); await P("ce", () => { const s = document.querySelector('[data-le="growth|certs|1|show"]'); s.value = "Yes"; s.dispatchEvent(new Event("change", { bubbles: true })); }); await wait("ce", 1400);
+  await tab("ce", "skills"); const badge = await P("ce", () => document.querySelectorAll('[data-le="growth|certs|1|exam"]').length + "," + document.querySelectorAll('[data-le="growth|certs|1|show"]').length);
+  check("a certification asks nothing about a badge on a cohort card, because the public page has no cohort", badge === "1,0", badge);
   const sk = await P("ce", () => ({ rows: document.querySelectorAll("#certs .le-row").length, left: [...document.querySelectorAll("[data-cert-add]")].map(b => b.dataset.certAdd) }));
   check("the Skills tab lists the Library's certifications to add in one click, including the new Claude Certified Architect card (CTX-11), and tracks their status", JSON.stringify(q) === '["ATL-05","ATL-29","ATL-32","ATL-33","ATL-48","CTX-11","CTX-12","CTX-13","CTX-14","CTX-15","ENB-26","OPS-10"]' && sk.rows === 2 && sk.left.indexOf("ATL-05") < 0, { q, sk });
   await tab("ce", "today");
@@ -759,19 +764,20 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   /* ================= v83: Side Quests ================= */
   if (on(83)) {
   if (sim.dropAll) await sim.dropAll();
-  head("v83 · Side Quests under More: optional journeys that save privately and never touch evidence, flags or the verdict");
+  head("v83 · Side Quests, from How it works: optional journeys that save privately and never touch evidence, flags or the verdict");
   await ensurePage("sq", "Sasha Quest", "2026-10-05");
   await P("sq", () => { try { localStorage.setItem("rs2.welcome", "1"); } catch (e) {} });
-  await setFakeNow("sq", D(2026, 10, 14, 12)); await tab("sq", "side"); await wait("sq", 300);
+  await setFakeNow("sq", D(2026, 10, 14, 12)); await tab("sq", "how");
+  await click("sq", '#sec-how .gtab [data-goto="side"]', 300); // the public menu has no Side Quests, so a visitor opens it here
   const shape = await P("sq", () => {
     const more = [...document.querySelectorAll("#sidenav .navgroup")].find(g => g.querySelector('[data-tab="side"]'));
     const s = document.getElementById("sec-side");
-    return { group: more ? [...more.querySelectorAll("[data-tab]")].map(b => b.dataset.tab).join(",") + "|" + more.getAttribute("aria-label") : "", crumbs: (s.querySelector(".crumbs") || {}).textContent, h2: (s.querySelector("h2") || {}).textContent,
+    return { open: !s.hidden, group: more ? [...more.querySelectorAll("[data-tab]")].map(b => b.dataset.tab).join(",") + "|" + more.getAttribute("aria-label") : "", crumbs: (s.querySelector(".crumbs") || {}).textContent, h2: (s.querySelector("h2") || {}).textContent,
       groups: [...s.querySelectorAll(".sq-group>h3")].map(x => x.textContent), cards: s.querySelectorAll("details.sq").length,
       missing: [].concat(...SIDE_QUESTS.map(q => q.steps.filter(st => st.ref && !RESOURCES.some(r => r.id === st.ref)).map(st => q.id + "/" + st.ref))) };
   });
-  check("Side Quests sits under More, between Change and How it works, with its breadcrumb and three groups",
-    shape.group === "field,library,change,side,careers,how,notes|More" && /More.*Side Quests/.test(shape.crumbs) && shape.h2 === "Side Quests"
+  check("How it works opens Side Quests, which is not in the public menu, with its breadcrumb and its groups",
+    shape.open && shape.group === "" && /^Prepare.*Side Quests/.test(shape.crumbs) && shape.h2 === "Side Quests"
       && shape.groups.join("|") === "For this week|Specialist routes|Certification journeys|Journeys by path|Journeys by skill|Journeys by situation" && shape.cards === SIDE_N, JSON.stringify(shape).slice(0, 160));
   check("every step that points at a Library card finds it", shape.missing.length === 0, shape.missing.join(" "));
   const before = await P("sq", () => ({ flags: JSON.stringify(window.__p.flags()), verdict: JSON.stringify(window.__p.verdict ? window.__p.verdict() : "") }));

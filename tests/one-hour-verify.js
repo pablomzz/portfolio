@@ -14,7 +14,7 @@ async function today(mvw){const b=await chromium.launch();
     localStorage.setItem("rs2.atl-main",JSON.stringify({v:2,startDate:s,startPicked:true,done:{},saved:{},tracks:{atl:{checks2:{},hours:{},mvw:m,notes:{},trail:{},walk:{}}}}));},[start,mvw]);
   await p.goto(url);await p.waitForTimeout(1300);
   const r=await p.evaluate(()=>{const l=document.querySelector("#sec-today .learn-block"),f=document.querySelector("#sec-today .focus3");
-    return{head:(document.querySelector("#sec-today .today-h h2")||{}).textContent||"",learn:l?l.innerText:"",focusReads:f?[...f.querySelectorAll(".rl .cn")].map(x=>x.textContent):null};});
+    return{head:(document.querySelector("#sec-today .today-h h2")||{}).textContent||"",learn:l?l.textContent:""/* textContent: where the week has See more this week, the public page hides this line (apps/kit/page.css) */,focusReads:f?[...f.querySelectorAll(".rl .cn")].map(x=>x.textContent):null};});
   r.errs=p.errs;await b.close();return r;}
 (async()=>{
   const a=await today({});

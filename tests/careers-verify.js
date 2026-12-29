@@ -15,7 +15,7 @@ const { chromium } = require("playwright");
  console.log("== careers");
  await nav("careers");
  ok(await cards()===total,"all "+total+" postings are listed with no card picked (shows "+(await cards())+")");
- ok((await p.evaluate(()=>document.querySelector('[data-tab="careers"]').textContent.trim()))==="Careers","the tab is named Careers");
+ ok((await p.evaluate(()=>document.querySelector('[data-tab="careers"]').textContent.trim()))==="Example roles","the tab is named Example roles, its name on the public page");
  ok(await p.evaluate(()=>{const s=[...document.querySelectorAll("#sec-careers article a")];return s.length>0&&s.every(a=>/^https:\/\//.test(a.href)&&a.target==="_blank"&&/noopener/.test(a.rel));}),"every posting link is https, opens in a new tab and has rel noopener");
  ok(await p.evaluate(()=>[...document.querySelectorAll("#sec-careers article.cr-card")].every(a=>/Page opened \d{4}-\d{2}-\d{2}/.test(a.innerText))),"every posting says the day its page was opened");
  ok(await p.evaluate(()=>{const u=CAREER_ROLES.find(r=>r.open==="unconfirmed");return!!u&&[...document.querySelectorAll("#sec-careers article.cr-card")].some(a=>a.innerText.includes("Not confirmed")&&a.innerText.includes(u.t));}),"a posting the page does not confirm says so");

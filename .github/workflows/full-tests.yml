@@ -4,6 +4,7 @@ name: Full tests
 # requests to main, weekly, and by hand. tools/impact.js compares the built page with the page of the base commit
 # and says which suites the change can affect (ops/impact.json: in shadow mode it only says so, and all of them run).
 # The weekly run always runs everything: it is the net under that choice.
+# The suites and the guard use the public page of the kit (tests/pages.js).
 # The guard baseline is recorded from the page built at the base commit (the PR base,
 # or the previous commit), so the guard shows exactly what this change does to the page.
 # When a scheduled or hand-started run fails, the intent-on-failure job opens an issue labelled
@@ -74,8 +75,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Build this page
-        run: node build.js tests/reinvention-kit.html
+      - name: Build this page, the public one and the full one
+        run: node tests/pages.js
       - name: Suites of this group
         env:
           ONLY: ${{ matrix.group.names }}
@@ -132,10 +133,10 @@ jobs:
           [ -n "$BASE" ] || BASE="$(git rev-parse HEAD^ 2>/dev/null || git rev-parse HEAD)"
           git fetch --depth=1 origin "$BASE"
           git worktree add ../base "$BASE"
-          (cd ../base && ln -s "$GITHUB_WORKSPACE/node_modules" node_modules && node build.js "$GITHUB_WORKSPACE/base.html")
-          (cd tests && node guard/snap.js ../base.html base)
-      - name: Build this page
-        run: node build.js tests/reinvention-kit.html
+          (cd ../base && ln -s "$GITHUB_WORKSPACE/node_modules" node_modules && node apps/kit/build.js "$GITHUB_WORKSPACE/base-kit")
+          (cd tests && node guard/snap.js ../base-kit/index.html base)
+      - name: Build this page, the public one and the full one
+        run: node tests/pages.js
       - name: Visual guard (informational)
         continue-on-error: true
         run: cd tests && node guard/snap.js reinvention-kit.html check | tee ../guard.out

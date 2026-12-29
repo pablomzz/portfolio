@@ -9,7 +9,7 @@ async function page(init,vw){const c=await b.newContext({viewport:vw||{width:120
   const p=await c.newPage();p.errs=[];p.on("pageerror",e=>p.errs.push(String(e)));await p.clock.install({time:T});
   await p.addInitScript(i=>{if(sessionStorage.getItem("v136init"))return;sessionStorage.setItem("v136init","1");localStorage.setItem("rs2.goal","ai");localStorage.setItem("rs2.solo","0");localStorage.setItem("rs2.wl1","1");localStorage.setItem("rs2.how","1");Object.keys(i).forEach(k=>localStorage.setItem(k,i[k]));},init||{});
   await p.goto(url);await p.waitForTimeout(1200);return p;}
-const tab=async(p,t)=>{await p.evaluate(t=>{const x=[...document.querySelectorAll('.tab[data-tab="'+t+'"]')].find(e=>e.offsetParent);if(x)x.click();},t);await p.waitForTimeout(500);};
+const tab=async(p,t)=>{await p.evaluate(t=>{const x=[...document.querySelectorAll('.tab[data-tab="'+t+'"]')].find(e=>e.offsetParent)||document.querySelector('#kit-foot [data-goto="'+t+'"], .tab[data-tab="'+t+'"]');x.click();/* the public menu leaves out How it works and Change */},t);await p.waitForTimeout(500);};
 const clip=p=>p.evaluate(()=>navigator.clipboard.readText());
 
 /* 1. coming back after a long break */

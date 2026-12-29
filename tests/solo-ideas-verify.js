@@ -36,7 +36,7 @@ const ev=(p,f,a)=>p.evaluate(f,a);
   /* welcome card and How it works */
   const w=await page(plain,FRI,false);
   const wt=await ev(w,()=>(document.querySelector(".welcome")||{}).innerText||"");
-  check("87: the welcome card says the plan can be finished alone", /You can do this alone\./.test(wt), wt.slice(0,160));
+  check("87: the welcome card of the public page asks for two quick steps only (How it works says that the plan can be finished alone)", /Two quick steps\. Everything else can wait for week 1\./.test(wt), wt.slice(0,160));
   await go(w,"how");
   const ht=await ev(w,()=>(document.querySelector("#sec-how")||{}).innerText||"");
   check("87: How it works says the plan can be finished alone", /You can finish the plan alone/.test(ht), ht.slice(0,120));

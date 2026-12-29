@@ -6,10 +6,11 @@
 // node tools/impact.js --replay <empty folder>   asks the same question about every merged pull request in git
 // node tools/impact.js --self-test
 //
-// The rule. Nearly all suites read one file, the page that build.js makes. A few also read apps/kit/src/ or run a tool. So:
+// The rule. Nearly all suites read the public page of the kit (apps/kit/build.js). A few also read the page of build.js,
+// apps/kit/src/, or run a tool. So:
 //   1. A changed file outside the short list HARMLESS: all suites. That includes apps/kit/src/, also when the page is the same.
 //      A file in tools/ is harmless when nothing in the test run names it. toolsNeeded() finds that out.
-//   2. Only harmless files changed, and the page is the same, byte for byte: no suite can give another result.
+//   2. Only harmless files changed, and both pages are the same, byte for byte: no suite can give another result.
 //   3. Only harmless files changed, and only the list of document names in the page differs: only the Ideas board reads it.
 //   4. Anything else: all suites.
 // No suite reads docs/, apps/ or another folder of HARMLESS today. One that starts to needs its folder off that list.
@@ -29,7 +30,7 @@ const { root, git, tryGit, lines, readText, baseRef } = require("./lib");
 const TIMES = path.join(__dirname, "impact-times.json");
 const WORKFLOW = ".github/workflows/full-tests.yml";
 const HARMLESS = /^((docs|apps(?!\/kit\/src\/)|evals|refresh|ops|tools|\.claude|\.github)\/|[^/]+\.md$|LICENSE[^/]*$)/;
-const DOC_NAMES = /^const REPO_DOCS=.*;$/m;
+const DOC_NAMES = /^const REPO_DOCS=.*;$/gm;
 const READS_DOC_NAMES = ["backlog-board-verify"];
 const IN_A_ROW = 10;
 
@@ -84,11 +85,16 @@ function suitesOf(dir) {
   return [...new Set(names)].filter((n) => n !== "guard").sort();
 }
 
+// The page of build.js and the public page of the kit, one after the other.
 function pageOf(dir) {
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "impact-")), "page.html");
   try {
-    execFileSync("node", ["build.js", out], { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
-    return fs.readFileSync(out, "utf8");
+    const run = (...args) => execFileSync("node", args, { cwd: dir, stdio: ["ignore", "ignore", "inherit"] });
+    run("build.js", out);
+    const full = fs.readFileSync(out, "utf8"), script = path.join("apps", "kit", "build.js"), folder = path.join(path.dirname(out), "public");
+    if (!fs.existsSync(path.join(dir, script))) return full; // a commit from before the kit had a page of its own
+    run(script, folder);
+    return full + "\n" + fs.readFileSync(path.join(folder, "index.html"), "utf8");
   } finally { fs.rmSync(path.dirname(out), { recursive: true }); }
 }
 
@@ -247,6 +253,8 @@ function selfTest() {
     ["the same page runs nothing", pick(["docs/a.md"], page("1", "b"), page("1", "b")).suites.length === 0],
     ["a new plan runs the Ideas board only", pick(["docs/plan/a.md"], page("1", "b"), page("2", "b")).suites.join() === "backlog-board-verify"],
     ["a new page runs everything and the guard", pick(["apps/kit/src/a.js"], page("1", "b"), page("1", "c")).suites.length === 3 && pick(["apps/kit/src/a.js"], "a", "b").guard],
+    ["a change of the document names in both pages runs the Ideas board only", pick(["docs/plan/a.md"], page("1", "b") + "\n" + page("1", "c"), page("2", "b") + "\n" + page("2", "c")).suites.join() === "backlog-board-verify"],
+    ["a change of the public page only runs everything", pick(["apps/kit/texts.js"], page("1", "b") + "\n" + page("1", "c"), page("1", "b") + "\n" + page("1", "d")).suites.length === 3],
     ["a page that a harmless file changed runs everything", pick(["docs/a.md"], page("1", "b"), page("1", "c")).suites.length === 3],
     ["a source change that leaves the page as it was runs everything", runsAll("apps/kit/src/a.js")],
     ["the other files of apps/ stay harmless", !runsAll("apps/kit/README.md") && !runsAll("apps/coreuta/site/index.html")],

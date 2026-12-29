@@ -22,7 +22,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - `node tools/project.js ai-coach-kit`: the checks of this project, in seconds.
 - `node tools/cases.js apps/kit "<part of a name>"`: one case.
 - `node apps/kit/build.js <new folder>`: the public page. Then open its `index.html`.
-- `npm run test:kit`: this page in a browser. `npm test` uses the page of the root `build.js`, not this one.
+- `npm run test:kit`: this page in a browser, in a minute. `node tests/pages.js && npm test`: the long suites, on this page too.
 
 ## Before you change it
 - The page is in `apps/kit/src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
@@ -31,7 +31,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
 - `planDate` in `21-events.js` lists the date boxes whose change draws the page again. A new one goes there.
 - `apps/one-page/` uses `texts.js` too. After a change there, also run `npm run test:one-page`.
-- `texts.js` takes out the label for a late check and the way to an empty News. The root page keeps both, because the suites in `tests/` read them.
+- `texts.js` takes out the label for a late check and the way to an empty News. The page of the root `build.js` keeps both.
 - A text box needs a `maxlength` that is the number in its `slice` or `norm`. Without it the save cuts words that the person still sees.
 - All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.
 - `normMain` keeps only the names that it lists. A new part of the main store is lost at the next visit without a line there. `normTrack` does the same for the part of each plan, where `tickTime` lives.
