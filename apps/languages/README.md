@@ -24,6 +24,7 @@ npm run check:languages
 - `null` means that the text stays as it is, such as a name.
 - A text that the code also compares, or reads the first words of, is a name. Put it in a list, and name the list under `saved` in `build.js`: then it changes on the screen only. `ROWS.0` names the first text of each row in a list of rows.
 - A key that starts with `screen: ` is for a word that changes only on the screen. `screen: due *` also changes what comes after the word.
+- In a project written in Spanish, a word in small letters that stands as a value beside other words is a text too, such as "hoy" in `Salida: ${d ? "hoy" : day}`. In a class or alone it stays a name in code.
 - A long text has a short key: its first 60 characters and a code.
 
 ## Voice

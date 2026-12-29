@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261229: a small word that no check could see
+
+- **Learned:** the English page of Córdoba Cultural said "Next outing: hoy". The check of translations skips a word in small letters, because most of them are names in code. The place of the word tells the two apart: a value that stands beside other words is read by a person.
+- **Learned:** the same rule on the projects in English also finds words of prompts and files, so it reads only the projects in Spanish. There it found this one word, and nothing that nobody reads.
+- **Rule or check changed:** `npm run check:languages` reads such a word in a project written in Spanish. The plan is `docs/plan/261229-quick-fixes-in-the-small-apps.md`.
+- **Open:** the Spanish pages of the projects in English, where a person has to look for such words.
+
 ## 261228: thirteen projects, read side by side
 
 - **Learned:** each project passed its own checks, and the differences were between them. No check reads two projects together, so a person or a session has to do it after several of them change on the same day.

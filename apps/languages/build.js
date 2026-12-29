@@ -46,11 +46,12 @@ const isPage = (f) => /\.(html|js)$/.test(f) && !/(^|\/)lib\//.test(f);
 
 // Every page of a project in one language. It calls missing(text) for each text without a translation.
 function change(dir, id, lang, missing = () => {}) {
-  const own = PROJECTS[id], out = {}, dict = textsOf(id, lang), files = filesIn(dir), pages = files.filter(isPage);
+  // A project in English writes such words in its prompts and files too, so only the ones in Spanish are read for them.
+  const own = PROJECTS[id], small = own.own === "es", out = {}, dict = textsOf(id, lang), files = filesIn(dir), pages = files.filter(isPage);
   const read = Object.fromEntries(files.filter((f) => isPage(f) || (own.json && own.json[f])).map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]));
   const kept = [], keep = (text) => (own.data ? text.split("\n").map((l) => { const s = own.data.find((d) => l.startsWith(d)); return s ? `${s}${kept.push(l.slice(s.length)) - 1}${s.endsWith("[") ? "]" : ""}` : l; }).join("\n") : text);
   const back = (text) => (own.data ? text.split("\n").map((l) => { const s = own.data.find((d) => l.startsWith(d)); return s ? s + (own.put && own.put[s] ? own.put[s](lang) : kept[parseInt(l.slice(s.length), 10)]) : l; }).join("\n") : text);
-  const go = (f, fix, seen) => back(f.endsWith(".html") ? words.inPage(keep(read[f]), fix, seen, own.also, own.saved) : words.inScript(keep(read[f]), fix, seen, own.also, own.saved));
+  const go = (f, fix, seen) => back(f.endsWith(".html") ? words.inPage(keep(read[f]), fix, seen, own.also, own.saved, small) : words.inScript(keep(read[f]), fix, seen, own.also, own.saved, small));
   const names = new Set();
   for (const f of pages) go(f, (t) => t, (kind, t) => kind === "name" && names.add(t));
   const late = Object.fromEntries(Object.entries(dict).filter(([t]) => t.startsWith("screen: ")).map(([t, to]) => [t.slice(8), to]));

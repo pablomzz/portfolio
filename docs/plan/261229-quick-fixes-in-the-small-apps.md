@@ -24,6 +24,7 @@ Prompt: "do quick fixes and under the hood", after the review of the whole portf
 7. `apps/languages/words.js`, `apps/languages/build.js`, `apps/languages/README.md`
 8. `apps/languages/texts/*.json`: the new texts in the other language
 9. `apps/lo-justo/CLAUDE.md`, `apps/cena-resuelta/CLAUDE.md`, `apps/mas-cerca/CLAUDE.md`, `apps/ai-native-sdlc/CLAUDE.md`: the case that guards each new rule
+10. `docs/project/loop-learnings.md`: what the check of translations could not see
 
 ## Risk and the test that covers it
 - Risk: a payment that no longer fits a debt goes away, or counts twice. Test: `node tools/project.js lo-justo`, with a debt that went up, went down and turned round.
