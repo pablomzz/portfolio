@@ -109,7 +109,7 @@ const read = () => {
     cut: [...slide.querySelectorAll("h2,.say,.act a,.act button"), ...names.map((b) => b.lastElementChild), document.querySelector("h1")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent),
     // 1 is the size that "phone" in projects.json asks for. More is a picture that a high slide has enlarged. Then its title is cut.
     zoom: innerWidth < 900 && img.naturalWidth ? +(Math.max(pic.width / img.naturalWidth, pic.height / img.naturalHeight) / (pic.width / img.naturalWidth)).toFixed(2) : 1, empty: innerWidth < 900 ? Math.round(view.bottom - frame.bottom) : 0,
-    away: innerWidth < 900 ? [] : names.filter((b) => b.getBoundingClientRect().bottom > innerHeight).map((b) => b.textContent),
+    away: innerWidth < 900 ? [] : names.filter((b) => !b.closest("[aria-labelledby=group-past]") && b.getAttribute("aria-controls") !== "about" && b.getBoundingClientRect().bottom > innerHeight).map((b) => b.textContent),   // the end of the list can need a scroll in a low window
     sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     low: [...document.querySelectorAll("button,.act a,#bar a,#bar select")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length,
   };
@@ -140,6 +140,13 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   await context.addInitScript(claudeAi);
   const page = await openPage(context, url, errors);
   const shot = (name) => (shots ? page.screenshot({ path: path.join(shots, `portfolio-${name}-${width}-${colorScheme}.png`) }) : null);
+  // The owner asked on 29 December 2026 for the decommissioned ones in one column, as the others. A computer 900 pixels high still shows every name.
+  if (width >= 900) {
+    await page.setViewportSize({ width, height: 900 });
+    check(at + "a computer 900 pixels high shows all the names", await page.waitForFunction(() => [...document.querySelectorAll(".names button")].every((b) => b.getBoundingClientRect().bottom <= innerHeight), null, { timeout: 3000 }).then(() => true, () => false));
+    check(at + "the decommissioned names are in one column", await page.evaluate(() => new Set([...document.querySelectorAll(".names [aria-labelledby=group-past] button")].map((b) => b.getBoundingClientRect().left)).size === 1));
+    await page.setViewportSize({ width, height: 800 });
+  }
   for (const p of projects) {
     await choose(page, p.id);
     await stands(page, p.id);
@@ -147,7 +154,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     await page.waitForFunction((id) => innerWidth >= 900 || Math.abs(document.querySelector("#slides").getBoundingClientRect().bottom - document.getElementById(id).getBoundingClientRect().bottom) <= 1, p.id, { timeout: 3000 }).catch(() => {});
     const got = await page.evaluate(read);
     check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.1440.webp` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
-    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows all the names", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows the names of the projects that are not decommissioned", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
     check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
