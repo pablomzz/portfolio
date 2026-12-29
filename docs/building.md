@@ -22,7 +22,7 @@ npm run lint             # ESLint on the build, tools and tests
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the kit's full page to `../reinvention-kit.html`. `node build.js <file>` builds to another path. |
-| `npm run check` | Runs the 41 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
+| `npm run check` | Runs the 42 checks that need no browser, four at a time (`tools/check-all.js`). A green one gives one line and its warnings, and a red one its whole output. A new `check:` script that this file does not name stops the run. |
 | `npm run later` | The same with a clock that is 400 days ahead, to see what turns red by itself. |
 | `npm run test:quality` | Asks each page of the 10+ projects the same hard questions in Chromium, in both languages: a phone of 320 pixels, axe in light and dark, the Tab key, less motion, no storage, damaged storage, and other sites that never answer. Then it plays a few real mistakes again. `npm run test:quality -- <id>` does one project, and `npm run test:quality -- all "part of a name"` runs only the stories with that name. |
 | `npm run check:intent` | Checks each intent's format, that a coach-facing change links an Accepted intent, and the issue form against the template. |
@@ -44,6 +44,7 @@ npm run lint             # ESLint on the build, tools and tests
 | `npm run check:projects` | Checks the project selector on each page against `apps/projects.json`. |
 | `npm run test:projects` | Opens both pages in Chromium at three widths and checks the selector. |
 | `npm run check:pages` | Checks the survival kit and the Roleplay Academy: no personal details, every script parses, and whether each page is the same as the live one. |
+| `npm run check:pictures` | Fails when a small picture of a slide is missing, too heavy, or older than the JPEG that it comes from. |
 | `npm run test:portfolio` | Opens the live portfolio in Chromium at three widths, opens each project in it, and checks that what one project saves never touches another one. |
 | `npm run check:languages` | Fails when a text of a project has no translation, or when a translated chapter of the survival kit has other tags or numbers than its source. |
 | `npm run test:kit` | Opens the kit on its own page in Chromium, without the job board. |

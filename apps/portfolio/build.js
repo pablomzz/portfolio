@@ -1,5 +1,5 @@
 // node apps/portfolio/build.js <new folder> [folder with job files]
-// Builds the live portfolio from apps/projects.json: index.html, the picture of each project in pictures/, and each
+// Builds the live portfolio from apps/projects.json: index.html, the pictures of each project in pictures/ (small.js), and each
 // project in projects/<id>/. Without a folder of job files the job board has the made-up jobs of apps/job-funnel/sample.
 // Beside the folder it writes <new folder>.needs.json: what the page asks claude.ai for, for the declaration at a publish.
 // apps/site/ builds the same page for a site of its own. There "site" says which projects open on it. The others have a slide that leads to claude.ai.
@@ -14,6 +14,7 @@ const drawings = require("./studio/drawings.js");
 const stories = require("./stories.js");
 const about = require("./about.js");
 const start = require("./start.js");
+const small = require("./small.js");
 const mistakes = require("./mistakes.js");
 const progress = require("./progress.js");
 const SAVED = require("./saved.js");
@@ -35,6 +36,9 @@ const WIDE = 1440, HIGH = 900;   // the pixels of a picture
 const NEEDS = ["db", "user", "sample", "downloads", "dictation", "tts"];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const picture = (id, lang = "en") => `pictures/${id}.${lang}.jpg`;
+// How wide a picture is on the screen, so the browser takes the file that fits. It follows .shot and .pic in page.html: --z is how much a phone enlarges it, and a computer enlarges a card in the same way.
+const zoom = ({ width }) => +(WIDE / width).toFixed(3);
+const SIZES = { slide: (p) => `(min-width:900px) calc(76vw - 130px),(min-width:600px) calc(100vw - 100px),calc(${zoom(p.phone)} * (100vw - 90px))`, card: (p) => `(min-width:900px) calc(${zoom(p.phone)} * (25vw - 70px)),300px` };
 const readList = () => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "projects.json"), "utf8"));
 
 // The two languages of the Job Funnel read the same three files, so the page has them once, in projects/jobs-data/.
@@ -68,7 +72,7 @@ function problems(projects) {
   ]);
   const ids = projects.map((p) => p.id), at = projects.map((p) => (isPast(p) ? GROUPS.length : GROUPS.findIndex(([g]) => g === p.group)));
   if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides, and the decommissioned ones come last");
-  return found.concat(about.problems(projects), start.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
+  return found.concat(small.problems(ids, start.start.cards), about.problems(projects), start.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
 const source = (p, name) => [path.join(repo, p.folder, name)].find((f) => fs.existsSync(f));
@@ -90,7 +94,7 @@ ${list.map(name).join("\n")}
  <ul class="key" aria-label="What the ring of an icon means" data-es-label="Qué dice el borde de cada ícono">${Object.entries(STATUS).map(([k, [en, spanish]]) => `<li data-status="${k}"><i class="ring" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></li>`).join("")}</ul>`;
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
-const part = ({ left, top, width }) => `--z:${+(WIDE / width).toFixed(3)};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
+const part = ({ left, top, width }) => `--z:${zoom({ width })};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
 
 // A site of its own cannot give a project what it needs from claude.ai, so there that project opens on claude.ai.
 const isAway = (p, site) => Boolean(site) && !site.here.includes(p.id);
@@ -105,7 +109,7 @@ function slide(p, site) {
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
    <p class="idea" ${es(p, "idea")}>${esc(p.idea)}</p>
    <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${isAway(p, site) ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
-   <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" width="${WIDE}" height="${HIGH}"></a>
+   <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" sizes="${SIZES.slide(p)}" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd>${isPast(p) ? '<dt data-es="Estado">Status</dt><dd data-es="Está discontinuado: todavía se puede abrir, y no recibe trabajo nuevo.">It is decommissioned: it still opens, and it gets no new work.</dd>' : ""}</dl></div>
   </div>`;
@@ -120,7 +124,7 @@ function page(projects, site) {
   const parts = {
     shapes: studio.shapes(),
     names: names(projects),
-    slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
+    slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part, sizes: SIZES.card }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
     hub: site ? site.address : HUB,
     site: Boolean(site),
     home: JSON.stringify(site ? null : { address: HOME.address, here: Object.keys(HOME.projects) }),
@@ -128,6 +132,7 @@ function page(projects, site) {
     bring: script("bring.js"),
     stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
+    widths: JSON.stringify(small.WIDTHS),
     links: projects.map((p) => `  <a class="to" href="#${p.id}" data-id="${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
     options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
   };
@@ -221,7 +226,7 @@ function build(dest, jobFiles, { oneLanguage = false, site } = {}) {
   const html = page(projects, site), open = projects.filter((p) => !site || site.here.includes(p.id));
   fs.mkdirSync(path.join(dest, "pictures"), { recursive: true });
   for (const p of projects) {
-    for (const lang of ["en", "es"]) fs.copyFileSync(path.join(__dirname, picture(p.id, lang)), path.join(dest, picture(p.id, lang)));
+    for (const lang of ["en", "es"]) for (const width of small.WIDTHS) fs.copyFileSync(path.join(small.dir, small.file(p.id, lang, width)), path.join(dest, "pictures", small.file(p.id, lang, width)));
   }
   for (const p of open) addProject(p, path.join(dest, "projects", p.id));
   forEveryone(path.join(dest, "projects"));

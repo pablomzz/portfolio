@@ -1,6 +1,7 @@
-// node apps/portfolio/pictures.js [id ...]
+// node apps/portfolio/pictures.js [--small] [id ...]
 // Takes the picture of each project for the portfolio, from this repository: no live page and no real job data.
-// It writes apps/portfolio/pictures/<id>.en.jpg and <id>.es.jpg. Run it after a project changes its look. It needs the network for the fonts.
+// It writes apps/portfolio/pictures/<id>.en.jpg and <id>.es.jpg, and from each one the two WebP files that a slide and a card show (small.js).
+// Run it after a project changes its look. It needs the network for the fonts. With --small it only makes the WebP files, from the JPEG ones.
 // CHROMIUM=<path> uses that browser in place of the one that Playwright finds.
 const fs = require("fs");
 const os = require("os");
@@ -10,6 +11,7 @@ const { serve } = require("../one-page/test-page.js");
 const languages = require("../languages/build.js");
 const studio = require("./studio/build.js");
 const { text: inInter } = require("./studio/text.js");
+const small = require("./small.js");
 const { build: kit } = require("../kit/build.js");
 const { build: jobFunnel } = require("../job-funnel/build.js");
 const { build: survivalKit } = require("../survival-kit/build.js");
@@ -47,12 +49,36 @@ const PROJECTS = {
 
 const colours = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "projects.json"), "utf8")).map((p) => [p.id, p.colour]));
 
-async function main(only) {
+// The two small files of a picture, made on a canvas of the browser, and a note of the JPEG that they come from.
+async function shrink(browser, id) {
+  const page = await browser.newPage(), made = {};
+  for (const lang of ["en", "es"]) {
+    const jpeg = fs.readFileSync(path.join(small.dir, `${id}.${lang}.jpg`));
+    for (const width of small.WIDTHS) {
+      const url = await page.evaluate(async ([src, wide, quality]) => {
+        const image = new Image(); image.src = src; await image.decode();
+        const canvas = Object.assign(document.createElement("canvas"), { width: wide, height: Math.round(wide * image.naturalHeight / image.naturalWidth) }), at = canvas.getContext("2d", { alpha: false });
+        at.imageSmoothingQuality = "high"; at.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL("image/webp", quality);
+      }, ["data:image/jpeg;base64," + jpeg.toString("base64"), width, small.QUALITY]);
+      if (!url.startsWith("data:image/webp;base64,")) throw new Error("this browser does not write WebP");
+      fs.writeFileSync(path.join(small.dir, small.file(id, lang, width)), Buffer.from(url.split(",")[1], "base64"));
+    }
+    made[`${id}.${lang}`] = small.markOf(jpeg);
+  }
+  await page.close();
+  const all = { ...small.record(), ...made };
+  fs.writeFileSync(small.RECORD, JSON.stringify(Object.fromEntries(Object.keys(all).sort().map((k) => [k, all[k]])), null, 1) + "\n");
+}
+
+async function main(args) {
+  const only = args.filter((a) => a !== "--small"), onlySmall = args.includes("--small"), ids = Object.keys(PROJECTS).filter((id) => !only.length || only.includes(id));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pictures-"));
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const server = await serve(dir);
   try {
-    await Promise.all(Object.entries(PROJECTS).filter(([id]) => !only.length || only.includes(id)).map(async ([id, { build, ready, claude, width = 1440, shared = [] }]) => {
+    if (!onlySmall) await Promise.all(ids.map(async (id) => {
+      const { build, ready, claude, width = 1440, shared = [] } = PROJECTS[id];
       build(path.join(dir, id));
       languages.build(path.join(dir, id), id);
       const look = studio.layer(id, colours[id]);   // as in the portfolio
@@ -71,6 +97,7 @@ async function main(only) {
       }));
       console.log("pictures of " + id);
     }));
+    for (const id of ids) await shrink(browser, id);
   } finally {
     await browser.close();
     server.close();

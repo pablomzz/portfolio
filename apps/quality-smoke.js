@@ -673,13 +673,13 @@ const STORIES = [
     }
     is(!bad.length, bad);
   }],
-  ["portfolio", "a phone loads the three pictures of its first slide and the one of the next slide, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
+  ["portfolio", "a phone loads the three pictures of its first slide in their small size, the one of the next slide after them, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
     await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
     await page.goto(`${origin}/index.html`);
     await page.waitForTimeout(500);
-    const early = [...pictures];
+    const early = [...pictures], late = await page.evaluate(() => { const [nav] = performance.getEntriesByType("navigation"); return performance.getEntriesByType("resource").filter((r) => /\/pictures\//.test(r.name) && r.startTime >= nav.loadEventStart).map((r) => r.name.split("/").pop()); });
     pictures.length = 0;
     await page.goto("about:blank");
     await page.goto(`${origin}/index.html#survival-kit`);
@@ -687,7 +687,7 @@ const STORIES = [
     await frame.waitForSelector("#libG button", { state: "attached" });
     const under = [...pictures];
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
-    is(early.sort().join() === "ai-coach-kit.es.jpg,augenloop-toolkit.es.jpg,noche-de-los-museos.es.jpg,survival-kit.es.jpg" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, under, tab: Boolean(tab), url: page.url() });
+    is(early.sort().join() === "ai-coach-kit.es.720.webp,augenloop-toolkit.es.720.webp,noche-de-los-museos.es.720.webp,survival-kit.es.720.webp" && late.join() === "augenloop-toolkit.es.720.webp" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, late, under, tab: Boolean(tab), url: page.url() });
     await context.close();
   }],
   // Found by the test with thirty new perspectives, on 24 December 2026.

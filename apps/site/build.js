@@ -130,14 +130,21 @@ ${shared({ title: name, line, here, picture, lang })}
 `;
 };
 
+// The JPEG of a project is only for its shared link: LinkedIn and others may not read a WebP. The slides have pictures of their own.
+function linkPicture(dest, id, lang) {
+  const own = ownPicture(id, lang), file = own ? `share-${id}.${lang}.jpg` : `${id}.${lang}.jpg`;
+  fs.copyFileSync(own ? path.join(__dirname, "pictures", `${id}.${lang}.jpg`) : path.join(__dirname, "..", "portfolio", "pictures", file), path.join(dest, "pictures", file));
+  return { file: `pictures/${file}`, wide: 1440, high: own ? 754 : 900 };
+}
+
 function addDoors(dest, config) {
   const url = (file) => config.address + file, write = (at, d) => { fs.mkdirSync(path.join(dest, at), { recursive: true }); fs.writeFileSync(path.join(dest, at, "index.html"), door({ ...d, at, config })); };
   for (const p of portfolio.readList()) {
     const now = `${config.projects[p.id] || p.id}/`, was = `${storeOf(p.id)}/`;
     // A project that got a new id keeps its old short address too, for a link that somebody shared.
     for (const to of storeOf(p.id) === p.id ? [now] : [now, was]) for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
-      const t = lang === "es" ? p.es : p;
-      write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: ownPicture(p.id, lang) ? { url: url(`pictures/share-${p.id}.${lang}.jpg`), wide: 1440, high: 754, alt: t.name } : { url: url(`pictures/${p.id}.${lang}.jpg`), wide: 1440, high: 900, alt: t.name } });
+      const t = lang === "es" ? p.es : p, { file, ...size } = linkPicture(dest, p.id, lang);
+      write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: { url: url(file), ...size, alt: t.name } });
     }
   }
   for (const lang of ["es", "en"]) write(`${lang}/`, { ...front(lang, config), lang, chosen: true, to: "", spot: "" });
@@ -159,7 +166,6 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
   }
   addDoors(dest, config);
   for (const lang of ["es", "en"]) fs.copyFileSync(path.join(__dirname, `share.${lang}.jpg`), path.join(dest, `share.${lang}.jpg`));
-  for (const f of fs.readdirSync(path.join(__dirname, "pictures"))) fs.copyFileSync(path.join(__dirname, "pictures", f), path.join(dest, "pictures", `share-${f}`));
   const wrong = TOO_MUCH.exec(fs.readFileSync(path.join(dest, "index.html"), "utf8"));
   if (wrong) throw new Error(`the front page still says that nothing leaves the browser, and a review does: ${wrong[0]}`);
   const page = path.join(dest, "index.html"), { name, line, picture } = front("en", config), { url, key } = config.reviews;
