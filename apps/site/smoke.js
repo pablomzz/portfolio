@@ -118,7 +118,7 @@ async function language(browser, origin, lang, shots) {
 
 // A like and a comment on a story of the news page: what a tap sends, what stays when a call fails, and what a person takes back.
 async function news(browser, origin) {
-  const db = memory(), { context, page, seen } = await visit(browser, origin, "projects/ai-signals/en/", { db, width: 320, wait: ".rv-story" });
+  const db = memory(), { context, page, seen } = await visit(browser, origin, "projects/ai-signals/", { db, width: 320, wait: ".rv-story" });
   const box = page.locator(".story .rv-story").first(), like = box.locator(".rv-like"), say = box.locator(".rv-row > button").nth(1), text = box.locator("textarea");
   const says = (words) => page.waitForFunction((w) => new RegExp(w).test(document.querySelector(".story .rv-told").textContent), words.source);
   const after = (pressed) => page.waitForFunction((v) => document.querySelector(".rv-like").getAttribute("aria-pressed") === v && !document.querySelector("[aria-busy]"), pressed);
@@ -195,13 +195,13 @@ async function others(browser, origin) {
   await Promise.all(all);
 }
 
-// The box in each of the other projects: where it is, what it sends, and what it never does.
+// The box in each of the other projects: where it is, what it sends, and what it never does. The news page has its own test, news().
 async function boxes(browser, origin) {
   const at = {
     "lo-justo": { tool: "cuenta", asks: true }, "ai-native-sdlc": { tool: "tanteo" }, "survival-kit": { tool: "guia", hash: "#sobre", only: true },
     "noche-de-los-museos": { tool: "mapa", first: "#tab-google-maps" }, "augenloop-toolkit": { tool: "dot-vote", page: "tools/dot-vote.html" },
   };
-  ok("each project with a box has its test", Object.keys(tools).every((p) => at[p] || p === "mas-cerca"), Object.keys(tools));
+  ok("each project with a box has its test", Object.keys(tools).every((p) => at[p] || p === "mas-cerca" || p === "ai-signals"), Object.keys(tools));
   // The contrast of a text with what is behind it, in the picture itself: the darkest and the lightest point of its place.
   const contrast = (rgb) => { const l = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
   const all = [];

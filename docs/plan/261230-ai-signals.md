@@ -29,6 +29,7 @@ Prompt: none
 6. Added the same day, at the owner's ask: AI Adoption Signals is the fourth card of the first slide, with a "New" stamp (`apps/portfolio/start.json`, `start.js`, `page.html`, `apps/site/share.js`).
 7. From the review: `.github/workflows/reviews-awake.yml` counts the comments that wait in every project.
 8. `docs/reviews/261230-ai-signals.md`: who read the change, and what became of each finding.
+9. At the owner's ask, the learnings for a next project: `apps/portfolio/README.md` and `docs/project/loop-learnings.md`.
 
 ## Risk and the test that covers it
 - Risk: a number that a source does not say. Test: a person opens each link, and `node apps/ai-signals/data-test.js` asks for the source and the limit of each story.
