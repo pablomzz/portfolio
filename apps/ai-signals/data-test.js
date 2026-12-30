@@ -1,4 +1,6 @@
 // node apps/ai-signals/data-test.js   the rules of data.js, each one with a story that breaks it, and then the real data.
+const fs = require("fs");
+const path = require("path");
 const { load, problems } = require("./data.js");
 
 const text = { title: "A title", says: "A fact.", why: "A reason.", try: "A step.", care: "A limit." };
@@ -22,6 +24,7 @@ const tests = [
   ["a field that the page does not know fails", breaks((s) => { s.note = "x"; }) && breaks((s) => { s.es.note = "x"; }) && breaks((s, d) => { d.note = "x"; })],
   ["a contraction fails", breaks((s) => { s.en.says = "It doesn't say."; })],
   ["a long sentence fails", breaks((s) => { s.en.says = "word ".repeat(26).trim() + "."; })],
+  ["the page says that the notes for AI champions are its own view", fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8").includes("The notes for AI champions are the view of this page, not of the source.")],
   ["the real stories pass", load().stories.length > 0],
 ];
 const failed = tests.filter(([, ok]) => !ok);

@@ -56,7 +56,6 @@ h3:focus,h2:focus{outline:none}
 .champ{background:var(--tint);border-radius:12px;padding:12px 14px;margin:12px 0}
 .champ p{margin:0}.champ p+p{margin-top:8px}
 .champ .who{font-weight:700;color:var(--accent);font-size:.875rem}
-.champ .who span{font-weight:400;color:var(--soft);display:block}
 .care{font-size:.9375rem;color:var(--soft)}
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:.9375rem}
 .src a{display:inline-block;padding:8px 0}
@@ -174,7 +173,7 @@ function card(s){
     <h3 tabindex="-1">${esc(t.title)}</h3>
     <p>${esc(t.says)}</p>
     <div class="champ">
-      <p class="who">For AI champions <span>The view of this page</span></p>
+      <p class="who">For AI champions</p>
       <p>${esc(t.why)}</p>
       ${t.try?`<p><strong>Try this:</strong> ${esc(t.try)}</p>`:""}
     </div>
