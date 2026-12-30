@@ -63,8 +63,9 @@ h3:focus,h2:focus{outline:none}
 .story .sells{margin-top:-4px;font-size:.875rem;font-weight:700}
 .kind{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.8125rem;color:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.share .note{flex-basis:100%;margin:0;font-size:.875rem;color:var(--soft)}
-.share input{flex-basis:100%;min-height:44px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:8px 10px;font-size:.875rem}
+.share .note,.share .hint{flex-basis:100%;margin:0;font-size:.875rem;color:var(--soft)}
+.share textarea{height:9em}
+.share input,.share textarea{flex-basis:100%;min-height:44px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:8px 10px;font-size:.875rem}
 .more{display:flex;justify-content:center;margin:20px 0 0}
 .none{margin:24px 0;padding:18px;border:1px dashed var(--edge);border-radius:14px}
 .foot{margin-top:32px;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:.875rem}
@@ -153,14 +154,21 @@ const STORIES=D.stories.map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a
 const fits=(s)=>(!state.topic||s.topic===state.topic)&&(!state.age||daysSince(s.date)<=Number(state.age))&&(!state.kind||s.kind===state.kind)&&(!state.region||Boolean(s.latam));
 const found=()=>STORIES.filter(fits);
 const addressOf=(s)=>`${D.site}${D.folder}${s.id}/${LANG}/`;
-function shareLinks(s){
+/* LinkedIn's share page takes an address and no text. Its feed page takes a text too, but the phone app may drop it. So a computer
+   gets the feed page, a phone gets the share page, and both get the text of the post in the clipboard. */
+const PHONE=typeof matchMedia==="function"&&matchMedia("(pointer:coarse)").matches;
+function postOf(s){
+  const t=s[LANG];
+  return [t.title,`For AI champions: ${t.why}`,t.try?`Try this: ${t.try}`:"",`Before you repeat it: ${t.care}`,`Source: ${s.source}`,addressOf(s)].filter(Boolean).join("\n\n");
+}
+function shareLinks(s,phone=PHONE){
   const at=encodeURIComponent(addressOf(s)),title=encodeURIComponent(s[LANG].title);
-  return {linkedin:`https://www.linkedin.com/sharing/share-offsite/?url=${at}`,whatsapp:`https://wa.me/?text=${title}%20${at}`,x:`https://x.com/intent/post?text=${title}&url=${at}`};
+  return {linkedin:phone?`https://www.linkedin.com/sharing/share-offsite/?url=${at}`:`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postOf(s))}`,whatsapp:`https://wa.me/?text=${title}%20${at}`,x:`https://x.com/intent/post?text=${title}&url=${at}`};
 }
 
 function card(s){
   const t=s[LANG],n=daysSince(s.date),to=shareLinks(s);
-  const out=(href,cls,label,say)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(say)}: ${esc(t.title)}">${label}</a>`;
+  const out=(href,cls,label,say,more="")=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(say)}: ${esc(t.title)}"${more}>${label}</a>`;
   return `<li class="story" id="${s.id}">
     <p class="when"><span class="fresh" data-level="${level(n)}"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="age">${ageText(n)}</span></span><time datetime="${s.date}">${fullDay(s.date)}</time><span>${TOPIC[s.topic]}</span></p>
     <h3 tabindex="-1">${esc(t.title)}</h3>
@@ -175,10 +183,11 @@ function card(s){
     ${s.sells?`<p class="sells">This comes from a company that sells what it reports on.</p>`:""}
     <div data-story="${s.id}" data-name="${esc(t.title)}"></div>
     <div class="share">
-      ${out(to.linkedin,"main","Share on LinkedIn","Share on LinkedIn")}
+      ${out(to.linkedin,"main","Share on LinkedIn","Share on LinkedIn",` data-post="${s.id}"`)}
       <button type="button" class="btn" data-copy="${s.id}" aria-label="Copy the link: ${esc(t.title)}">Copy the link</button>
       ${out(to.whatsapp,"btn","WhatsApp","Share on WhatsApp")}
       ${out(to.x,"btn","X","Share on X")}
+      ${PHONE?`<p class="hint">The LinkedIn button also copies a post text. Paste it above the link.</p>`:""}
       <p class="note" role="status" hidden></p>
     </div>
   </li>`;
@@ -222,21 +231,25 @@ function fromHash(){
   return true;
 }
 
-async function copy(button){
-  const s=STORIES.find((x)=>x.id===button.dataset.copy),box=button.closest(".share"),note=box.querySelector(".note"),at=addressOf(s);
-  box.querySelector("input")?.remove();
+/* Puts a text in the clipboard. A browser that does not allow it gets the text in a field, to copy by hand. */
+async function copy(box,text,done,failed,name){
+  const note=box.querySelector(".note");
+  box.querySelector("input,textarea")?.remove();
   note.hidden=false;
   try{
-    await navigator.clipboard.writeText(at);
-    note.textContent="The link is copied.";
+    await navigator.clipboard.writeText(text);
+    note.textContent=done;
   }catch(e){
-    note.textContent="This browser did not copy it. Select the link and copy it.";
-    const input=Object.assign(document.createElement("input"),{readOnly:true,value:at});
-    input.setAttribute("aria-label","Link of the story");
-    box.append(input);
-    input.select();
+    note.textContent=failed;
+    const field=Object.assign(document.createElement(text.includes("\n")?"textarea":"input"),{readOnly:true,value:text});
+    field.setAttribute("aria-label",name);
+    box.append(field);
+    field.select();
   }
 }
+const storyOf=(id)=>STORIES.find((x)=>x.id===id);
+const copyLink=(button)=>copy(button.closest(".share"),addressOf(storyOf(button.dataset.copy)),"The link is copied.","This browser did not copy it. Select the link and copy it.","Link of the story");
+const copyPost=(link)=>copy(link.closest(".share"),postOf(storyOf(link.dataset.post)),"The post text is copied too. If LinkedIn opens with no text, paste it.","This browser did not copy the post. Select the text and copy it.","Text of the post");
 
 function start(){
   $("#topics").innerHTML=[["","All topics"],...Object.entries(TOPIC)].map(([id,name])=>`<button type="button" class="chip" data-topic="${id}" aria-pressed="false">${name}</button>`).join("");
@@ -247,10 +260,12 @@ function start(){
 }
 
 document.addEventListener("click",(e)=>{
+  const post=e.target.closest&&e.target.closest("a[data-post]");
+  if(post){copyPost(post);return}   // the link still opens LinkedIn
   const b=e.target.closest&&e.target.closest("button");
   if(!b)return;
   if(b.dataset.topic!==undefined){state.topic=b.dataset.topic;state.shown=PAGE;show();return}
-  if(b.dataset.copy){copy(b);return}
+  if(b.dataset.copy){copyLink(b);return}
   if(b.id==="clear"){clear();show();$("#topics button").focus();return}
   if(b.closest("#more")){
     const next=found()[state.shown];

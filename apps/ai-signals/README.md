@@ -9,7 +9,7 @@ The page has no AI inside. The summaries and the notes are written with Claude b
 - **Read:** the newest stories first, each with its age, its day and its topic.
 - **Filter:** by topic, by how recent, by kind of evidence and by region.
 - **Like and comment:** on the site of `apps/site/`. A comment waits until the owner approves it. `apps/reviews/README.md` has the rules.
-- **Share:** each story has its own address, so a link on LinkedIn shows its title.
+- **Share:** each story has its own address, so a link on LinkedIn shows its title. The LinkedIn button also brings a post text: in the post box on a computer, and in the clipboard everywhere.
 
 ## What is here
 
@@ -25,4 +25,5 @@ The page has no AI inside. The summaries and the notes are written with Claude b
 - A summary can be wrong, and a source can change after it was read. Each story links its source.
 - Some sources are companies that sell what they report on. Each of their stories says so.
 - The stories are a choice, and not all of the news.
+- LinkedIn does not promise to take a text from an address. When it opens with none, the person pastes it.
 - The page on claude.ai has no likes and no comments, because it cannot talk to the database.

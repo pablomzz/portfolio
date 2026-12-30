@@ -60,5 +60,13 @@
  "Kind of evidence": "Tipo de evidencia",
  "Usage data": "Datos de uso",
  "This comes from a company that sells what it reports on.": "Esto viene de una empresa que vende aquello de lo que informa.",
- "Copy the link: ${19}": "Copiar el enlace: ${19}"
+ "Copy the link: ${19}": "Copiar el enlace: ${19}",
+ "For AI champions: ${0}": "Para quienes impulsan la IA: ${0}",
+ "Try this: ${0}": "Probá esto: ${0}",
+ "Before you repeat it: ${0}": "Antes de repetirlo: ${0}",
+ "Source: ${0}": "Fuente: ${0}",
+ "The LinkedIn button also copies a post text. Paste it above the link.": "El botón de LinkedIn también copia un texto para la publicación. Pegalo arriba del enlace.",
+ "The post text is copied too. If LinkedIn opens with no text, paste it.": "El texto de la publicación también quedó copiado. Si LinkedIn abre sin texto, pegalo.",
+ "This browser did not copy the post. Select the text and copy it.": "Este navegador no copió la publicación. Seleccioná el texto y copialo.",
+ "Text of the post": "Texto de la publicación"
 }

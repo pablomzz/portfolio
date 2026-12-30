@@ -7,6 +7,7 @@ News on how teams take up AI, for AI champions. A number that its source does no
 - Newest first, by the day of the source, and each filter keeps what fits it. Check: `the stories stand newest first, by the day of their source`, `each filter keeps the stories that fit it`
 - How old a story is comes from the day of Córdoba, and no story leaves because it is old. Check: `the age of a story is counted from the day of Córdoba`, `a year later the page still shows its stories, and says how old they are`
 - A shared link opens its story, also when a filter hides it. Check: `each story has its own address to share, on the site and in the language of the page`, `a shared link opens its story, whatever the filters say`
+- A share on LinkedIn brings a post text with the limit of the story in it. Check: `a share on LinkedIn brings a post text with the headline, the note for AI champions, the limit and the link`
 - A story stays on the page, so a link that somebody shared keeps working. Check: none, the steps of the refresh say it
 - A story of a company that sells what it reports on says so. The filter sorts by evidence only. Check: `a story of a company that sells what it reports on says so, and no other story does`
 - Each text is for any reader, not for one person. Check: `node apps/ai-signals/data-test.js`
