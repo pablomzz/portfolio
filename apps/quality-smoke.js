@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["ai-coach-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["ai-coach-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo", "ai-signals"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -216,6 +216,21 @@ const STORIES = [
     }
     is(!weak.length, weak);
   }]),
+  ["ai-signals", "on a small phone the reading font loads, a shared link opens its story, and the choice of Inter stays", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-signals/index.html", { ...PHONE, reducedMotion: "reduce" });
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "OpenDyslexic" && f.status === "loaded"));
+    // The oldest story is not on the first screen, so its link must bring it there.
+    const last = await page.evaluate(() => [...document.querySelectorAll(".story")].pop().id);
+    await page.evaluate((id) => { location.hash = id; }, last);
+    await page.waitForTimeout(300);
+    const seen = await page.evaluate((id) => { const li = document.getElementById(id); return { shown: li.checkVisibility(), focus: document.activeElement === li.querySelector("h3"), top: Math.round(li.getBoundingClientRect().top) }; }, last);
+    await page.click('[data-face="inter"]');
+    await page.reload();
+    const face = await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily);
+    is(loaded && seen.shown && seen.focus && Math.abs(seen.top) < 200 && /^"?Inter/.test(face) && !errors.length, { loaded, seen, face, errors });
+    await context.close();
+  }],
   ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/survival-kit/index.html", PHONE);
     await page.locator("[data-sos]:visible").first().click();

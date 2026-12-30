@@ -7,9 +7,13 @@
     "ai-native-sdlc": ["tanteo"],
     "survival-kit": ["guia"],
     "noche-de-los-museos": ["mapa"],
+    "ai-signals": [],   // its tools are the stories, by the shape of their id
     "augenloop-toolkit": ["adoption-index", "baseline-diff", "budget-case", "current-condition", "devex-radar", "dot-vote", "first-90-days", "focus-ledger", "friction-hunter", "future-retro", "guardrail-auditor", "jargon-decoder", "kata-board", "kata-copilot", "metrics-catalog", "one-pager", "roi-readout", "skilling-planner", "target-condition", "team-designer"],
   };
   const CONTACT = /https?:|www\.|(?<![\p{L}\p{N}_-])[\p{L}\p{N}-]+\.(com|net|org|ar|io|ru|cn|xyz|top|info|shop|site|online|link|ly)(?![\p{L}\p{N}_])|[\p{L}\p{N}]@[\p{L}\p{N}]|(\d[ ().+-]*){9,}/iu;
+  // A story of the news page: n, its day as yymmdd, a hyphen and one digit, and "c" for its comment. No day after tomorrow.
+  const STORY = /^n(\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))-[1-9]c?$/;
+  const story = (project, tool) => { const day = project === "ai-signals" && STORY.exec(tool || "")?.[1]; return Boolean(day) && day >= "261101" && day <= new Date(Date.now() + 864e5).toISOString().slice(2, 10).replace(/-/g, ""); };
   const NAME = "reviews-stand-in";
   function database(box) {
     const read = () => { try { return JSON.parse(box.getItem(NAME)) || []; } catch (e) { return []; } };
@@ -20,7 +24,7 @@
       leave_review(a) {
         if (String(a.p_comment ?? "").length > 2000) return { ok: false, why: "long" };
         const words = String(a.p_comment ?? "").replace(/\s+/g, " ").trim() || null;
-        if (!TOOLS[a.p_project]?.includes(a.p_tool) || !Number.isInteger(a.p_stars) || a.p_stars < 1 || a.p_stars > 5 || !["es", "en"].includes(a.p_lang) || !(a.p_key?.length >= 32 && a.p_key.length <= 64)) return { ok: false, why: "wrong" };
+        if (!(TOOLS[a.p_project]?.includes(a.p_tool) || story(a.p_project, a.p_tool)) || !Number.isInteger(a.p_stars) || a.p_stars < 1 || a.p_stars > 5 || !["es", "en"].includes(a.p_lang) || !(a.p_key?.length >= 32 && a.p_key.length <= 64)) return { ok: false, why: "wrong" };
         if (words && [...words].length > 500) return { ok: false, why: "long" };
         if (words && CONTACT.test(words)) return { ok: false, why: "contact" };
         let rows = read();

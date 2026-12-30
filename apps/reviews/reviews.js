@@ -13,6 +13,7 @@
     none: "Dejar la primera reseña", head: "Reseñas: ", few: (n) => (n === 1 ? "1 reseña" : `${n} reseñas`), some: (a, n) => `${a.toLocaleString("es-AR", { minimumFractionDigits: 1 })} de 5 (${n})`, zero: "sin reseñas",
     all: "Reseñas de cada herramienta", add: "Agregar un comentario", more: "Tu comentario", hint: "Sin nombres ni datos de nadie. Se publica después de que Pablo lo lea.",
     send: "Mandar comentario", undo: "Borrar mi reseña", gone: "Tu reseña se borró.", sending: "Mandando…", state: { stars: "Gracias, ya cuenta.", waits: "Llegó. Se va a ver cuando Pablo lo apruebe.", shown: "Gracias. Tu comentario ya se ve.", hidden: "Esta reseña no se publica." }, yours: "Tu reseña",
+    like: "Me gusta", comment: "Comentar", comments: (n) => (n === 1 ? "1 comentario" : `${n} comentarios`), drop: "Borrar mi comentario",
     kept: "Qué se guarda", keeps: (only === "stars" ? "Las estrellas, el idioma y el día." : "Las estrellas, el comentario, el idioma y el día.") + " No se guarda quién sos: este navegador tiene una clave al azar, y con ella podés cambiar o borrar tu reseña. Para frenar el spam queda, hasta el día siguiente, una marca cifrada de la conexión.",
     care: "Nadie lee esto en el momento. Si necesitás ayuda ahora, llamá al ", or: ", o al 107 o 911.",
     why: { later: "Hoy llegaron muchas. Probá mañana.", contact: "Sin links, mails ni teléfonos, por favor.", long: "Es muy largo: hasta 500 letras.", wrong: "No se pudo guardar.", net: "No sabemos si llegó. Probá otra vez: no se cuenta dos veces." },
@@ -21,6 +22,7 @@
     none: "Leave the first review", head: "Reviews: ", few: (n) => (n === 1 ? "1 review" : `${n} reviews`), some: (a, n) => `${a.toFixed(1)} of 5 (${n})`, zero: "no reviews",
     all: "Reviews of each tool", add: "Add a comment", more: "Your comment", hint: "No names, and nothing private about anyone. It is published after Pablo reads it.",
     send: "Send the comment", undo: "Delete my review", gone: "Your review is deleted.", sending: "Sending…", state: { stars: "Thank you, it counts.", waits: "It arrived. It shows when Pablo approves it.", shown: "Thank you. Your comment shows.", hidden: "This review is not published." }, yours: "Your review",
+    like: "Like", comment: "Comment", comments: (n) => (n === 1 ? "1 comment" : `${n} comments`), drop: "Delete my comment",
     kept: "What is saved", keeps: (only === "stars" ? "The stars, the language and the day." : "The stars, the comment, the language and the day.") + " Who you are is not saved: this browser holds a random key, and with it you can change or delete your review. To stop spam, a coded mark of the connection stays until the next day.",
     care: "Nobody reads this right away. If you need help now, in Argentina call ", or: ", or 107 or 911.",
     why: { later: "Many arrived today. Please try tomorrow.", contact: "No links, emails or phone numbers, please.", long: "It is too long: up to 500 letters.", wrong: "It could not be saved.", net: "We do not know if it arrived. Please try again: it never counts twice." },
@@ -150,10 +152,66 @@
     return d;
   }
 
+  // A like and a comment for one story. The like is the tool "<story>" and the comment the tool "<story>c", so each has its own count,
+  // and taking one back leaves the other. A like counts at once, and a comment waits, as everywhere.
+  function story(item, name) {
+    const talk = `${item}c`, box = of(el("div", { className: "reviews rv-story" })), n = `rv-${item}`;
+    const like = el("button", { type: "button", className: "rv-send rv-like" }), say = el("button", { type: "button", className: "rv-send" });
+    const told = el("p", { className: "rv-told", role: "status" }), panel = el("div", { className: "rv-in", id: n, hidden: true });
+    const list = el("div"), lab = el("label", { htmlFor: `${n}-text` }, T.more), text = el("textarea", { id: `${n}-text`, maxLength: 500, rows: 2 });
+    const hint = el("p", { className: "rv-small", id: `${n}-hint` }, T.hint), send = el("button", { type: "button", className: "rv-send" }, T.send), drop = el("button", { type: "button", className: "rv-quiet" }, T.drop);
+    let busy = false;
+    text.setAttribute("aria-describedby", hint.id);
+    say.setAttribute("aria-controls", n);
+    const draw = () => {
+      const liked = Boolean(mineOf(item)), likes = all[item]?.n || 0, mine = mineOf(talk), shown = all[talk]?.comments?.length || 0;
+      // The words of a button with two states stay the same: the heart and the frame say which one it is.
+      like.textContent = `${liked ? "♥" : "♡"} ${T.like}${likes ? ` · ${likes}` : ""}`;
+      like.setAttribute("aria-pressed", String(liked));
+      like.setAttribute("aria-label", `${T.like}: ${name}${likes ? ` (${likes})` : ""}`);
+      say.textContent = shown ? T.comments(shown) : T.comment;
+      say.setAttribute("aria-label", `${say.textContent}: ${name}`);
+      say.setAttribute("aria-expanded", String(!panel.hidden));
+      drop.hidden = !mine;
+      if (mine && !text.value) text.value = text.defaultValue = mine.comment;
+      list.replaceChildren(comments(talk));
+    };
+    // One call at a time. A tap while one is on its way does nothing, so a double tap does not take the like back.
+    const go = async (work, done) => {
+      if (busy) return;
+      busy = true; box.setAttribute("aria-busy", "true"); told.textContent = T.sending;
+      let why, answer = null;
+      try { answer = await work(); why = answer.ok ? "" : T.why[answer.why] || T.why.wrong; } catch (e) { why = T.why.net; }
+      busy = false; box.removeAttribute("aria-busy");
+      if (why) { told.textContent = why; return; }
+      told.textContent = done(answer) || "";
+      try { await load(); } catch (e) { /* the numbers stay as they were */ }
+      draw();
+    };
+    const leave = (tool, comment) => call("leave_review", { p_project: project, p_tool: tool, p_stars: 5, p_comment: comment, p_lang: es ? "es" : "en", p_key: myKey() });
+    const back = (tool) => call("take_back_review", { p_project: project, p_tool: tool, p_key: myKey() });
+    const forget = (tool) => keep((m) => { delete m.own[id(tool)]; });
+    like.onclick = () => (mineOf(item)
+      ? go(() => back(item), () => forget(item))
+      : go(() => leave(item, null), () => keep((m) => { m.own[id(item)] = { stars: 5, comment: "" }; })));
+    say.onclick = () => { panel.hidden = !panel.hidden; draw(); if (!panel.hidden) text.focus(); };
+    send.onclick = () => {
+      const words = text.value.trim();
+      if (!words) return text.focus();
+      return go(() => leave(talk, words), (r) => { keep((m) => { m.own[id(talk)] = { stars: 5, comment: words }; }); text.defaultValue = text.value; return T.state[r.state]; });
+    };
+    drop.onclick = () => go(() => back(talk), () => { forget(talk); text.value = text.defaultValue = ""; text.focus(); return T.gone; });
+    panel.append(list, lab, text, hint, el("div", { className: "rv-row" }, send, drop));
+    box.append(el("div", { className: "rv-row" }, like, say), told, panel);
+    draw();
+    return box;
+  }
+
   // Call these after "ready". put() receives the box and says where it goes.
   window.Reviews = {
     ready,
     about: (tool, name, put) => put(about(tool, name)),
+    story: (item, name, put) => put(story(item, name)),
     // Asks once for each tool, in one row that goes away by itself with the next screen.
     ask(tool, name, put) {
       if (mineOf(tool) || mem.asked.includes(id(tool))) return;

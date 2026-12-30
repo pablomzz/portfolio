@@ -13,7 +13,7 @@ The projects in the portfolio come from one studio. They share a feeling, not a 
 
 1. **The light.** A screen opens under a sky in the project's own colour. Soft hills lie below the sky, and they fade into plain paper before the work begins. No text sits on the edge of a hill.
 2. **The voice.** The title of a screen is in a light serif face, with a short line under it. There is one title on a screen.
-3. **The text.** Everything that a person reads is in Inter, upright, in every project and in both languages. The owner chose it. Only the title of a screen and the name of a thing have another face. Numbers in columns, codes and typed text keep the face where all letters are equally wide.
+3. **The text.** Everything that a person reads is in Inter, upright, in every project and in both languages. The owner chose it. One exception: AI Adoption Signals is read in OpenDyslexic, and one button gives Inter. Only the title of a screen and the name of a thing have another face. Numbers in columns, codes and typed text keep the face where all letters are equally wide.
 4. **The pace.** A screen settles in half a second, once. A person who asks for less motion sees none.
 5. **The work stays plain.** Lists, boards, forms and long texts have no decoration behind them that a reader can notice while reading.
 6. **A project keeps its character.** A project with its own title face keeps it. A project with its own landscape needs nothing.

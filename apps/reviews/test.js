@@ -29,6 +29,8 @@ const QUESTIONS = (() => {
     leave({ p_stars: 0 }), leave({ p_stars: 6 }), leave({ p_tool: "x" }), leave({ p_project: "x" }), leave({ p_lang: "fr" }), leave({ p_key: "short" }), leave({ p_comment: "ñ".repeat(500) }), leave({ p_comment: "ñ".repeat(501) }), leave({ p_comment: "   " }),
     ...["https://x.test", "www.algo", "mirá barato.shop!", "ana@mail", "351 555 01 99", "+54 9 351 555-0199", "2020-2024", "a las 21:30, 3 de 10", "casa.arbol", "genial.me encantó", "ñandu.com", "1.2.3", "Sofía.ar dijo", "a.comer ya"].map((t) => leave({ p_comment: t })),
     "hide", look, leave({ p_comment: "Vuelvo" }), look, ["take_back_review", { p_project: "mas-cerca", p_tool: "cuatro", p_key: "c".repeat(36) }], ["take_back_review", { p_project: "mas-cerca", p_tool: "cuatro", p_key: a }], look,
+    ...["n261228-1", "n261228-1c", "n261101-9", "n261031-1", "n991231-1", "n261228-0", "n261228-10", "n261328-1", "n261228-1cc", "261228-1", "n261228-1; drop"].map((t) => leave({ p_project: "ai-signals", p_tool: t })),
+    leave({ p_tool: "n261228-1" }), ["read_reviews", { p_project: "ai-signals" }],
     ...[1, 2, 3, 4, 5, 6].flatMap((n) => [leave({ p_tool: "mesa", p_stars: (n * 2) % 5 + 1, p_key: String(n).repeat(36) }), look])];
 })();
 const q = (v) => (v === null ? "null" : typeof v === "number" ? String(v) : `'${v.replace(/'/g, "''")}'`);

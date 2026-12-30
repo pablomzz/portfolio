@@ -9,6 +9,7 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
 | Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
 | City activities | `cordoba-cultural.md` | Córdoba Cultural | Nothing live: it opens a pull request for the owner with the activities of the next weeks |
+| AI news | `ai-signals.md` | AI Adoption Signals | Nothing live: it opens a pull request for the owner with new stories |
 
 `node refresh/weekly.js list` prints the projects, and which of them have a refresh of their own. `ops/projects.json` says so: `refresh` names steps that publish data, and `proposes` names steps that end in a pull request. A new project with content that grows old gets its steps here and one of these two lines there. The others need nothing.
 

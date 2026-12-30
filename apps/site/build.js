@@ -53,6 +53,10 @@ const ALSO = { "augenloop-toolkit": /^tools\/(?!method\.)[\w-]+\.html$/ };
 const GUIDE = "survival-kit";
 // The projects with the same map of the streets, which is 1 MB of each page.
 const MAPS = ["noche-de-los-museos", "cordoba-cultural"];
+// A project that brings its own font files. Its pages may load them, and nothing else of the site changes.
+const OWN_FONTS = ["ai-signals"];
+// A project with stories gives each one a short address of its own, so a shared link shows the title of the story.
+const STORIES = { "ai-signals": () => require("../ai-signals/build.js").shares() };
 
 // What the picture of a shared link was made from, beside what the first slide says.
 function shareIsNew() {
@@ -79,7 +83,7 @@ function problems(config) {
   ];
 }
 
-const policy = (connect, more = "") => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${connect || "'none'"}; base-uri 'none'; form-action 'none'${more}">`;
+const policy = (connect, more = "", fonts = "") => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com${fonts}; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${connect || "'none'"}; base-uri 'none'; form-action 'none'${more}">`;
 const shared = ({ title, line, here, picture, lang }) => `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(line)}"><meta property="og:url" content="${here}"><meta property="og:type" content="website"><meta property="og:image" content="${picture.url}"><meta property="og:image:width" content="${picture.wide}"><meta property="og:image:height" content="${picture.high}"><meta property="og:image:alt" content="${esc(picture.alt)}"><meta property="og:site_name" content="${esc(about.name)}"><meta property="og:locale" content="${lang === "es" ? "es_AR" : "en_US"}"><meta name="twitter:card" content="summary_large_image">`;
 
 // Some tools write a whole page of their own, for a report, so the page itself has the first <head> and the last </body>.
@@ -108,7 +112,7 @@ function addProject(p, dir, config, standIn) {
     }
     const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`, kept = config.offline && p.id === GUIDE && name === "index.html";
     add(file, {
-      first: policy(has ? url : "", kept ? "; worker-src 'self'" : ""),
+      first: policy(has ? url : "", kept ? "; worker-src 'self'" : "", OWN_FONTS.includes(p.id) ? " 'self'" : ""),
       look: has ? `<link rel="stylesheet" href="${up}reviews/reviews.css">` : "",
       last: (kept ? `<script defer src="${up}offline.js"></script>\n` : "") + (has ? (standIn ? one("stand-in.js") : "") + one("reviews.js", ` data-project="${p.id}" data-url="${esc(url)}" data-key="${esc(key)}"${ONLY[p.id] ? ` data-only="${ONLY[p.id]}"` : ""}`) + one(`projects/${p.id}.js`) : ""),
     });
@@ -180,6 +184,13 @@ function addDoors(dest, config) {
     for (const to of storeOf(p.id) === p.id ? [now] : [now, was]) for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
       const t = lang === "es" ? p.es : p, { file, ...size } = linkPicture(dest, p.id, lang);
       write(to + (chosen ? `${lang}/` : ""), { name: `${t.name} · ${about.name}`, line: t.line, lang, chosen, to, spot: `#${p.id}`, picture: { url: url(file), ...size, alt: t.name } });
+    }
+    for (const story of config.projects[p.id] ? STORIES[p.id]?.() || [] : []) {
+      const to = `${now}${story.id}/`;
+      for (const [lang, chosen] of [[languages.PROJECTS[p.id].own, false], ["es", true], ["en", true]]) {
+        const { file, ...size } = linkPicture(dest, p.id, lang);
+        write(to + (chosen ? `${lang}/` : ""), { name: story[lang].title, line: story[lang].line, lang, chosen, to, spot: `#${p.id}--${story.id}`, picture: { url: url(file), ...size, alt: (lang === "es" ? p.es : p).name } });
+      }
     }
   }
   for (const lang of ["es", "en"]) write(`${lang}/`, { ...front(lang, config), lang, chosen: true, to: "", spot: "" });

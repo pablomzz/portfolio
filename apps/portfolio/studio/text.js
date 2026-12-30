@@ -14,6 +14,7 @@ const FACES = {
   "lo-justo": ["IBM Plex Sans", "Bricolage Grotesque"],
   "noche-de-los-museos": ["Alegreya Sans"],
   "cordoba-cultural": [],
+  "ai-signals": [],   // Inter, and OpenDyslexic by default, which its own style keeps
   "cena-resuelta": [],
 };
 

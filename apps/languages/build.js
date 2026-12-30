@@ -27,6 +27,7 @@ const PROJECTS = {
   "survival-kit": { own: "es", also: ["esencial", "esenciales", "útil", "útiles", "ficha", "fichas", "intercambios", "huertas", "bajo", "medio", "alto"], data: ["const CH=["], put: { "const CH=[": (lang) => require("../survival-kit/build.js").library(lang).slice(1) + ";" } },
   "noche-de-los-museos": { own: "es", also: ["lugar", "lugares"], data: ["const B=", "const KML="] },
   "cordoba-cultural": { own: "es", also: [], data: ["const B=", "const D="] },
+  "ai-signals": { own: "en", also: [], data: ["const D="] },
   "mas-cerca": { own: "es", also: [] },
   "ai-native-sdlc": { own: "en", also: ["exact"] },
   "augenloop-toolkit": { own: "en", also: { includes: (t) => TOOLKIT.has(t) || /^(#+ |\| [#A-Z]|(- )?\*{1,2}[A-Z]|Median\(|\$\{\d+\}% [a-z])/.test(t) } },

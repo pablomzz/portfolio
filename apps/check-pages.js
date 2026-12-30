@@ -12,6 +12,7 @@ const path = require("path");
 const vm = require("vm");
 const cordoba = require("./cordoba-cultural/build.js");
 const cena = require("./cena-resuelta/build.js");
+const aiSignals = require("./ai-signals/build.js");
 const loJusto = require("./lo-justo/build.js");
 const moviePicks = require("./movie-picks/build.js");
 const sdlc = require("./ai-native-sdlc/build.js");
@@ -24,6 +25,7 @@ const PAGES = {
   "roleplay-academy": site("roleplay-academy"),
   "noche-de-los-museos": site("noche-de-los-museos"),
   "cordoba-cultural": cordoba.html,
+  "ai-signals": aiSignals.html,
   "cena-resuelta": cena.html,
   "mas-cerca": () => ["index.html", "preguntas.html"].map((f) => fs.readFileSync(path.join(__dirname, "mas-cerca", "site", f), "utf8")).join("\n"),
   "ai-native-sdlc": sdlc.html,
