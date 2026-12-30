@@ -17,6 +17,7 @@ No project will reach 100%. Many places only draw, and some mistakes change noth
 | AI-Native SDLC | 22 of 60 | 37% |
 | AugenLoop Toolkit | 12 of 60 | 20% |
 | Córdoba Cultural | 21 of 60 | 35% |
+| AI Adoption Signals | 25 of 60 | 42% |
 | Dinner, Decided | 30 of 60 | 50% |
 | Movie picks | 29 of 60 | 48% |
 | Coreuta | 33 of 60 | 55% |

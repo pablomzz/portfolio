@@ -42,7 +42,8 @@ try {
   // One thing of each other project: the database knows them all, and gives the numbers of each one alone.
   const tools = JSON.parse(fs.readFileSync(new URL("./tools.json", import.meta.url), "utf8"));
   for (const [project, list] of Object.entries(tools).filter(([p]) => p !== "mas-cerca")) {
-    const tool = Array.isArray(list) ? list[0] : Object.keys(list)[0], n = async () => (await rpc("read_reviews", { p_project: project })).data[tool]?.n || 0, was = await n();
+    // The stories of the news page have no list: any id of their shape is one.
+    const tool = project === "ai-signals" ? "n261207-9" : Array.isArray(list) ? list[0] : Object.keys(list)[0], n = async () => (await rpc("read_reviews", { p_project: project })).data[tool]?.n || 0, was = await n();
     const r = await rpc("leave_review", review({ p_project: project, p_tool: tool, p_comment: null })), now = await n();
     await rpc("take_back_review", { p_project: project, p_tool: tool, p_key: mine });
     ok(`${project} takes a rating, and gives it back`, r.data.ok === true && now === was + 1 && await n() === was, r);

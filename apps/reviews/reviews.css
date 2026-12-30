@@ -37,4 +37,10 @@ details.reviews+details.reviews,details.reviews>details.reviews{margin-top:0}
 .rv-ask{position:relative;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--rv-ink) 16%,transparent);border-radius:18px;background:var(--rv-paper)}
 .rv-ask .rv-q{padding-right:88px}
 .rv-no{position:absolute;top:0;right:16px}
-@media(forced-colors:active){.rv-stars .on svg{fill:Highlight}}
+/* A story: a like and a comment side by side. */
+.rv-story{margin-top:12px}
+.rv-story .rv-row{margin-top:0}
+.rv-like[aria-pressed=true]{border-color:var(--rv-ink);font-weight:700}
+.rv-story .rv-told:empty{display:none}
+.rv-story .rv-list{margin-top:8px}
+@media(forced-colors:active){.rv-stars .on svg{fill:Highlight}.rv-like[aria-pressed=true]{outline:2px solid Highlight}}

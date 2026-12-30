@@ -14,10 +14,41 @@ One page that holds the projects of this repository. It starts with a slide abou
 
 Leave out `"selector": true`. It is only for a page that has the row of links at its top, now the kit and the Job Funnel.
 
+### Settle these with the owner
+
+Ask at the start, because each one changes the build. They come from what the owner asked for on the news page, in December 2026.
+
+- **The need:** which question does the project answer, and for whom? It gives the card its title.
+- **The place:** its group, its place in the menu, and whether it gets a card on the first slide. A new card can carry the "New" stamp (`new` in `start.json`), until the owner takes it off.
+- **On the site or on claude.ai:** a page with no AI inside can open on the site. Say so to the owner, and give it a folder name in `apps/site/site.json`.
+- **Sharing:** does one item of the project need an address of its own? The site makes one with a title for LinkedIn (`STORIES` in `apps/site/build.js`).
+- **Order and age:** for content that gets old, show the newest first, and say how old each item is.
+- **Filters:** which ones help a reader find an item?
+- **Reactions:** stars for a tool, or a like and a comment for an item (`apps/reviews/README.md`). The page says what they save.
+- **What never goes public:** the repository is public. A view of the page can stand, marked as a view. Private notes cannot.
+- **A look of its own:** a font or a colour that the other projects do not have. Write it in `docs/decisions.md`.
+
+### Passes before the pull request
+
+- **Screen and access:** a phone of 320 pixels, contrast in light and dark, buttons of 44 pixels, names of buttons, high contrast, and a keyboard.
+- **Engineering:** rules for the data that stop the build, cases, and only the rights that the page needs.
+- **The subject:** read it as an expert would. For news, that is an editor: a headline says whose claim it is, and each item links its source. The page names no expert who did not read it.
+- **A second reader:** for a critical change, a reader with a fresh context, and its record in `docs/reviews/`.
+
+### Lists that name each project
+
+The build or a check stops on most of these, some only in CI. Search for the id of a similar project to find them.
+
+- `apps/portfolio/saved.js`, `start.json`, `stories/`, `studio/`, `pictures.js` and `about.json` (what happens with a visitor's data).
+- `ops/projects.json`, `refresh/`, `apps/README.md` (the count of projects), `apps/check-pages.js`, `docs/sdlc/breaks.md` and `THIRD-PARTY.md`.
+- With reactions: `apps/reviews/` (`tools.json`, `setup.sql`, `visits.sql`, `visits-test.sql`, `stand-in.js`). The database changes first, and the merge comes after it.
+- The browser tests. `apps/portfolio/smoke.js` has the cards, the count in each group of names and the saved parts. `apps/quality-smoke.js` has the pictures that a phone loads. `apps/site/smoke.js` needs a test for each box of reactions.
+- The pictures of the first slide have a limit of weight (`small.js`). The picture of a shared link has room for three cards (`apps/site/share.js`).
+
 ## The front page
 
 - **Who:** the last slide and the page `#about` say who Pablo is. The texts are in `about.json`, and `about.js` makes both. Each fact is in the owner's own CV, and the owner reads a new one before a publish. The build stops when a text or its Spanish is missing.
-- **The first screen:** the projects come first, and the slide about Pablo is the last one. The first slide has one card for each of the three projects in `cards` of `start.json`, led by the question that it answers. The owner chooses them. `parts` in the same file names the part of a project that its card opens: the Survival Kit opens its family plan. Above them stand the line on AI and the name. The owner removed the role and the number from work from this slide on 29 December 2026, to put less focus on him. The last slide has them. `npm run test:portfolio` asks for all of it on a phone and on a computer.
+- **The first screen:** the projects come first, and the slide about Pablo is the last one. The first slide has one card for each project in `cards` of `start.json`, four now, led by the question that it answers. The owner chooses them. `new` puts a "New" stamp on a card. `parts` in the same file names the part of a project that its card opens: the Survival Kit opens its family plan. Above them stand the line on AI and the name. The owner removed the role and the number from work from this slide on 29 December 2026, to put less focus on him. The last slide has them. `npm run test:portfolio` asks for all of it on a phone and on a computer.
 - **The questions:** they are in `start.json`, and `start.js` makes the slide. Each one is a short form of `need` in the story of its project. The build stops when a project has none. A decommissioned one has no question there. The questions are a reading of the design, so no text calls them research.
 - **Where to start:** a card opens its project, or how it was built. The question of each other project goes to its slide, and the ones for work come first. On a phone the slide also leads to the names, which stand below it. The foot, each story and `#about` have a way to write to Pablo.
 - **The idea:** under its line, each slide says the idea behind the project, in the words of its story. The line says what it does, and the idea says why it is in this portfolio. The first slide says what a person can do here (`here` in `start.json`).
@@ -67,7 +98,7 @@ The projects look like the work of one studio. The look comes from the survival 
 
 - **On each slide and while a project opens:** the class `light` in `page.html`. It is behind the picture of a project and behind its name.
 - **Inside a project:** `studio/`. The build adds it as one style, so no project changes its source.
-- **The text font:** `studio/text.js` puts Inter behind every text, on the page and in each project. Titles keep the face of their project.
+- **The text font:** `studio/text.js` puts Inter behind every text, on the page and in each project. Titles keep the face of their project. AI Adoption Signals is the exception: it is read in OpenDyslexic.
 
 It does not move for a person who asks for less motion. High contrast takes each ground away, so there the drawings get the colour of the text, and an outline shows the view that is open.
 

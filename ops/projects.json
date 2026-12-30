@@ -34,6 +34,13 @@
   "browser": ["npm run test:portfolio"],
   "proposes": ["refresh/cordoba-cultural.md"]
  },
+ "ai-signals": {
+  "risk": "routine",
+  "why": "A number that its source does not say can be repeated by a reader. A shared link must keep working.",
+  "checks": ["node tools/cases.js apps/ai-signals", "node apps/ai-signals/data-test.js", "node apps/check-pages.js"],
+  "browser": ["npm run test:portfolio", "npm run test:site"],
+  "proposes": ["refresh/ai-signals.md"]
+ },
  "cena-resuelta": {
   "risk": "routine",
   "why": "It tells a person who never cooked what to do with fire, eggs and tins. A food that somebody avoids must not show.",

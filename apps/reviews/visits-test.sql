@@ -19,7 +19,7 @@ begin
     end loop;
     reset role;
     seen := seen || format('%s|one person counts once a day for each project', (select jsonb_object_agg(project, n) from private.visit_counts) = '{"site":1,"mas-cerca":1}');
-    seen := seen || format('%s|the owner sees each project with its name, and those with no visit too', (select total from public.visits_total where project = 'Vaivén') = 1 and (select total from public.visits_total where project = 'Coreuta') = 0 and (select count(*) from public.visits_total) = 14);
+    seen := seen || format('%s|the owner sees each project with its name, and those with no visit too', (select total from public.visits_total where project = 'Vaivén') = 1 and (select total from public.visits_total where project = 'Coreuta') = 0 and (select count(*) from public.visits_total) = 15);
     seen := seen || format('%s|the owner sees each day', (select visits from public.visits_by_day where day = current_date and project = 'The whole site') = 1);
 
     perform set_config('request.headers', '{"cf-connecting-ip":"203.0.113.7",' || laptop || '}', true);

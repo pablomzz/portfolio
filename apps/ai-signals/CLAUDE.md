@@ -1,0 +1,24 @@
+# AI Adoption Signals
+News on how teams take up AI, for AI champions. A number that its source does not say can end in a slide of somebody else.
+
+## Must hold
+- Each story names its source, links it and says what it does not show. Check: `each story on the screen links its source, names its kind and says what it does not show`
+- The note for AI champions is marked as the view of the page. Check: `the note for AI champions says that it is the view of the page`
+- Newest first, by the day of the source, and each filter keeps what fits it. Check: `the stories stand newest first, by the day of their source`, `each filter keeps the stories that fit it`
+- How old a story is comes from the day of Córdoba, and no story leaves because it is old. Check: `the age of a story is counted from the day of Córdoba`, `a year later the page still shows its stories, and says how old they are`
+- A shared link opens its story, also when a filter hides it. Check: `each story has its own address to share, on the site and in the language of the page`, `a shared link opens its story, whatever the filters say`
+- A story stays on the page, so a link that somebody shared keeps working. Check: none, the steps of the refresh say it
+- OpenDyslexic is the reading font by default, on this page only, as the owner asked. Check: `the reading face is OpenDyslexic until a person chooses another`
+- Each text is for any reader, not for one person. Check: `node apps/ai-signals/data-test.js`
+- A headline that holds a claim of its source says who makes it. Check: none, a person reads each headline
+- The summaries are our own words, and they say no more than the source. Check: none, a person opens each link
+
+## Commands
+- `node tools/project.js ai-signals`: the checks of this project, in seconds.
+- `node apps/ai-signals/build.js <new folder>`: the page. `refresh/ai-signals.md` has the steps for new stories.
+
+## Before you change it
+- The id of a story is `n`, its day as yymmdd, a hyphen and a digit. The ratings database takes a like for that shape only.
+- Never change the id of a story: its link and its likes hang on it.
+- The data has both languages side by side. Only the texts of `source/index.html` need `apps/languages/`.
+- Set `window.__ts` to a time to see another day.

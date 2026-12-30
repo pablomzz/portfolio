@@ -116,6 +116,31 @@ async function language(browser, origin, lang, shots) {
   await context.close();
 }
 
+// A like and a comment on a story of the news page: what a tap sends, what stays when a call fails, and what a person takes back.
+async function news(browser, origin) {
+  const db = memory(), { context, page, seen } = await visit(browser, origin, "projects/ai-signals/", { db, width: 320, wait: ".rv-story" });
+  const box = page.locator(".story .rv-story").first(), like = box.locator(".rv-like"), say = box.locator(".rv-row > button").nth(1), text = box.locator("textarea");
+  const says = (words) => page.waitForFunction((w) => new RegExp(w).test(document.querySelector(".story .rv-told").textContent), words.source);
+  const after = (pressed) => page.waitForFunction((v) => document.querySelector(".rv-like").getAttribute("aria-pressed") === v && !document.querySelector("[aria-busy]"), pressed);
+  ok("news: what a like and a comment save is said once, and no stars show", await page.locator(".rv-rate").count() === 0 && await page.getByText("What is saved").count() === 1);
+  await like.click(); await after("true");
+  ok("news: a like sends no words, and counts", db.read().length === 1 && db.read()[0].comment === null && /1/.test(await like.innerText()), db.read());
+  await say.click(); await text.fill("www.compra.test"); await box.locator(".rv-in .rv-send").click(); await says(W.en.contact);
+  ok("news: a link is refused, and the text stays", await text.inputValue() === "www.compra.test" && db.read().length === 1, db.read());
+  seen.down = true;
+  await text.fill("Very useful"); await box.locator(".rv-in .rv-send").click(); await says(W.en.net);
+  ok("news: with no connection the page says so, and the text stays", await text.inputValue() === "Very useful" && db.read().length === 1);
+  seen.down = false;
+  await box.locator(".rv-in .rv-send").click(); await says(W.en.wait);
+  ok("news: a comment waits, apart from the like", db.read().length === 2 && db.read().some((r) => r.comment === "Very useful" && r.shown === null), db.read());
+  ok("news: nothing sticks out, and each target is high enough", !(await page.evaluate(wide)) && !(await page.evaluate(small)).length, await page.evaluate(small));
+  await like.click(); await after("false");
+  ok("news: taking the like back leaves the comment", db.read().length === 1 && db.read()[0].comment === "Very useful", db.read());
+  await box.locator(".rv-quiet").click(); await says(/Your comment is deleted/);
+  ok("news: a person deletes their comment", db.read().length === 0 && await text.inputValue() === "" && !seen.errors.length, seen.errors);
+  await context.close();
+}
+
 async function others(browser, origin) {
   const all = [];
   // A pair that closes the 36 questions comes back to the first screen, and one that only goes back does not get asked.
@@ -170,13 +195,13 @@ async function others(browser, origin) {
   await Promise.all(all);
 }
 
-// The box in each of the other projects: where it is, what it sends, and what it never does.
+// The box in each of the other projects: where it is, what it sends, and what it never does. The news page has its own test, news().
 async function boxes(browser, origin) {
   const at = {
     "lo-justo": { tool: "cuenta", asks: true }, "ai-native-sdlc": { tool: "tanteo" }, "survival-kit": { tool: "guia", hash: "#sobre", only: true },
     "noche-de-los-museos": { tool: "mapa", first: "#tab-google-maps" }, "augenloop-toolkit": { tool: "dot-vote", page: "tools/dot-vote.html" },
   };
-  ok("each project with a box has its test", Object.keys(tools).every((p) => at[p] || p === "mas-cerca"), Object.keys(tools));
+  ok("each project with a box has its test", Object.keys(tools).every((p) => at[p] || p === "mas-cerca" || p === "ai-signals"), Object.keys(tools));
   // The contrast of a text with what is behind it, in the picture itself: the darkest and the lightest point of its place.
   const contrast = (rgb) => { const l = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
   const all = [];
@@ -388,7 +413,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }

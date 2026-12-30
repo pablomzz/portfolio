@@ -200,7 +200,7 @@ const UNDER_THE_LIGHT = {
 
 const STORIES = [
   // The owner saw it on a phone: a golden light behind a white title. axe reads one colour for each ground, so it cannot see a light.
-  ...["ai-coach-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
+  ...["ai-coach-kit", "job-funnel", "survival-kit", "roleplay-academy", "noche-de-los-museos", "cordoba-cultural", "cena-resuelta", "movie-picks", "mas-cerca", "ai-native-sdlc", "augenloop-toolkit", "coreuta", "lo-justo", "ai-signals"].map((id) => [id, "each text can be read on the light behind it, in the dark", async (browser, origin, is) => {
     const weak = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
       const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { viewport, colorScheme: "dark", reducedMotion: "reduce" });
@@ -216,6 +216,21 @@ const STORIES = [
     }
     is(!weak.length, weak);
   }]),
+  ["ai-signals", "on a small phone the reading font loads, a shared link opens its story, and the choice of Inter stays", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-signals/index.html", { ...PHONE, reducedMotion: "reduce" });
+    await page.evaluate(() => document.fonts.ready);
+    const loaded = await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "OpenDyslexic" && f.status === "loaded"));
+    // The oldest story is not on the first screen, so its link must bring it there.
+    const last = await page.evaluate(() => [...document.querySelectorAll(".story")].pop().id);
+    await page.evaluate((id) => { location.hash = id; }, last);
+    await page.waitForTimeout(300);
+    const seen = await page.evaluate((id) => { const li = document.getElementById(id); return { shown: li.checkVisibility(), focus: document.activeElement === li.querySelector("h3"), top: Math.round(li.getBoundingClientRect().top) }; }, last);
+    await page.click('[data-face="inter"]');
+    await page.reload();
+    const face = await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily);
+    is(loaded && seen.shown && seen.focus && Math.abs(seen.top) < 200 && /^"?Inter/.test(face) && !errors.length, { loaded, seen, face, errors });
+    await context.close();
+  }],
   ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/survival-kit/index.html", PHONE);
     await page.locator("[data-sos]:visible").first().click();
@@ -673,7 +688,7 @@ const STORIES = [
     }
     is(!bad.length, bad);
   }],
-  ["portfolio", "a phone loads the three pictures of its first slide in their small size, the one of the next slide after them, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
+  ["portfolio", "a phone loads the four pictures of its first slide in their small size, the one of the next slide after them, and no other one, none under an open project, and a link of a project opens a new tab", async (browser, origin, is) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 780 }, locale: "es-AR" }), page = await context.newPage(), pictures = [];
     page.on("request", (r) => { if (/\/pictures\//.test(r.url())) pictures.push(r.url().split("/").pop()); });
     await page.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (route) => route.abort());
@@ -687,7 +702,7 @@ const STORIES = [
     await frame.waitForSelector("#libG button", { state: "attached" });
     const under = [...pictures];
     const [tab] = await Promise.all([context.waitForEvent("page", { timeout: 5000 }).catch(() => null), frame.evaluate(() => { const a = document.createElement("a"); a.href = "https://example.org/"; document.body.append(a); a.click(); })]);
-    is(early.sort().join() === "ai-coach-kit.es.720.webp,augenloop-toolkit.es.720.webp,noche-de-los-museos.es.720.webp,survival-kit.es.720.webp" && late.join() === "augenloop-toolkit.es.720.webp" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, late, under, tab: Boolean(tab), url: page.url() });
+    is(early.sort().join() === "ai-coach-kit.es.720.webp,ai-signals.es.720.webp,augenloop-toolkit.es.720.webp,noche-de-los-museos.es.720.webp,survival-kit.es.720.webp" && late.join() === "augenloop-toolkit.es.720.webp" && !under.length && Boolean(tab) && page.url().endsWith("#survival-kit"), { early, late, under, tab: Boolean(tab), url: page.url() });
     await context.close();
   }],
   // Found by the review of 29 December 2026: the page read an address of a screen, and nothing wrote it.

@@ -12,6 +12,7 @@ The two licences of this repository, MIT for the code and CC BY 4.0 for the cont
 | JSZip 3.10.1 | `apps/job-funnel/site/lib/jszip.min.js` | [MIT or GPLv3](LICENSES/jszip-3.10.1-MIT-or-GPLv3.md), used here under MIT |
 | PDF.js 3.11.174 | `apps/job-funnel/site/lib/pdf.min.js`, `pdf.worker.min.js` | [Apache 2.0](LICENSES/pdfjs-3.11.174-Apache-2.0.txt) |
 | IBM Plex Sans and Mono | `apps/job-funnel/site/fonts/ibm-plex-*.woff2` | [SIL Open Font License 1.1](LICENSES/ibm-plex-OFL-1.1.txt) |
+| OpenDyslexic 0.91, from the package `@fontsource/opendyslexic` 6.0.0 | `apps/ai-signals/fonts/*.woff2` | [SIL Open Font License 1.1](apps/ai-signals/fonts/OFL.txt) |
 | DejaVu Sans | `apps/job-funnel/site/fonts/DejaVuSans*.ttf` | [Bitstream Vera and Arev licences](LICENSES/dejavu-fonts.txt) |
 
 None of these files was changed.

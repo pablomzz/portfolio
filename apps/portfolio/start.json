@@ -6,7 +6,9 @@
  "here": {"en": "You can read how each project was built, mistakes included.", "es": "Podés leer cómo se hizo cada proyecto, errores incluidos."},
  "siteHere": {"en": "The projects that need Claude open on claude.ai. You can read how each one was built, mistakes included.", "es": "Los proyectos que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
  "all": {"en": "All the projects", "es": "Todos los proyectos"},
- "cards": ["noche-de-los-museos", "survival-kit", "ai-coach-kit"],
+ "cards": ["noche-de-los-museos", "survival-kit", "ai-coach-kit", "ai-signals"],
+ "new": ["ai-signals"],
+ "stamp": {"en": "New", "es": "Nuevo"},
  "parts": {"survival-kit": "plan"},
  "asks": {
   "augenloop-toolkit": {"en": "Is AI making our work better?", "es": "¿La IA mejora nuestro trabajo?"},
@@ -16,6 +18,7 @@
   "job-funnel": {"en": "Hundreds of jobs. Which ones fit me?", "es": "Cientos de empleos. ¿Cuáles van conmigo?"},
   "roleplay-academy": {"en": "How do I lead my first game?", "es": "¿Cómo dirijo mi primera partida?"},
   "noche-de-los-museos": {"en": "So many museums. Where do I go?", "es": "Tantos museos. ¿A cuáles voy?"},
-  "cordoba-cultural": {"en": "What is on near me?", "es": "¿Qué hay para hacer cerca?"}
+  "cordoba-cultural": {"en": "What is on near me?", "es": "¿Qué hay para hacer cerca?"},
+  "ai-signals": {"en": "What in the AI news matters to my team?", "es": "¿Qué noticia de IA le sirve a mi equipo?"}
  }
 }

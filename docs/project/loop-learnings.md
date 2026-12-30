@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261230: a new project is in more lists than its own folder
+
+- **Learned:** the news page needed edits in many places outside its folder. The local checks passed, and then CI stopped on lists inside the browser tests: the count in each group of names, the pictures a phone loads, and a test for each box of reactions.
+- **Learned:** a fourth card changed three things that nobody listed: the grid of the first slide, the weight of the first pictures and the picture of a shared link.
+- **Learned:** a reader with a fresh context found that the page broke its own rule on who counts as a seller. The rules for data did not ask that question.
+- **Rule or check changed:** `apps/portfolio/README.md` has, under "Add a project", what to settle with the owner, the passes before the pull request, and the lists that name each project. No check reads that list, so it stays a note.
+- **Open:** one test that compares each list with `apps/projects.json`. Pull request 79.
+
 ## 261229: the long suites tested a page that no visitor gets
 
 - **Learned:** the public page of the kit has had a build of its own since 23 December, and the 50 suites in `tests/` went on with the older build. All of them were green, and none of them saw the shorter texts, the other menu or the first 90 days.

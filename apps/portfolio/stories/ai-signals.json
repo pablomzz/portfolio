@@ -1,0 +1,25 @@
+{
+ "need": {
+  "job": { "en": "When I help a team take up AI, I want to know what changed this week, so I can bring them something that holds up.", "es": "Cuando ayudo a un equipo a adoptar la IA, quiero saber qué cambió esta semana, para llevarle algo que se sostenga." },
+  "instead": { "en": "A social feed, a newsletter from a company that sells tools, or a headline that a colleague forwards.", "es": "El muro de una red social, el boletín de una empresa que vende herramientas, o un titular que alguien reenvía." },
+  "doubt": { "en": "A number travels faster than its limits. So each story names its source, its kind and what it does not show.", "es": "Un número viaja más rápido que sus límites. Por eso cada noticia dice su fuente, qué tipo de fuente es y qué no muestra." }
+ },
+ "why": { "en": "I follow AI news, and a headline alone does not help a team. A short page can add the limits and one thing to try.", "es": "Sigo las noticias de IA, y un titular solo no ayuda a un equipo. Una página corta puede sumar los límites y una cosa para probar." },
+ "choice": { "en": "The risk is to repeat a number that nobody checked. So the source is one tap away, and the view of the page stays apart from it.", "es": "El riesgo es repetir un número que nadie revisó. Por eso la fuente está a un toque, y la mirada de la página queda aparte." },
+ "shows": { "en": "I can turn a stream of news into something that a team can act on, and keep evidence and opinion apart.", "es": "Puedo convertir un torrente de noticias en algo que un equipo puede usar, sin mezclar evidencia con opinión." },
+ "with": [
+  { "en": "Plain JavaScript, with no AI inside the page", "es": "JavaScript simple, sin IA dentro de la página" },
+  { "en": "One data file in English and in Spanish, checked before each build", "es": "Un archivo de datos en inglés y en español, revisado antes de cada armado" },
+  { "en": "The ratings database of the portfolio, for the likes and the comments", "es": "La base de reseñas del portfolio, para los me gusta y los comentarios" },
+  { "en": "OpenDyslexic, a free reading font, with a button for another one", "es": "OpenDyslexic, una tipografía libre de lectura, con un botón para cambiarla" }
+ ],
+ "stages": [
+  { "en": "I asked for the news that I follow as a page, with filters, likes and a link for each story. The plan came first.", "es": "Pedí las noticias que sigo en una página, con filtros, me gusta y un enlace para cada una. Primero fue el plan.", "see": "docs/plan/261230-ai-signals.md" },
+  { "en": "The rules came with the page: a source and a limit for each story, and nothing that is only for me.", "es": "Las reglas llegaron con la página: fuente y límite en cada noticia, y nada que sea solo para mí.", "see": "apps/ai-signals/CLAUDE.md" },
+  { "en": "Claude wrote each summary in new words from the page of the source. The page itself has no AI inside.", "es": "Claude escribió cada resumen con otras palabras a partir de la página de la fuente. La página no tiene IA adentro.", "see": "apps/ai-signals/source/news.json" },
+  { "en": "A story with no source, no limit or a made-up kind stops the build. Cases check the order, the filters and the links.", "es": "Una noticia sin fuente, sin límite o con un tipo inventado frena el armado. Hay casos que revisan el orden, los filtros y los enlaces.", "see": "apps/ai-signals/cases.json" },
+  { "en": "It is a prototype, and I accept each change before it goes public. A comment waits for my approval too.", "es": "Es un prototipo, y acepto cada cambio antes de que sea público. Cada comentario también espera mi aprobación.", "see": "apps/ai-signals/README.md" },
+  { "en": "New stories come from a refresh that proposes them. Old ones stay, so a shared link keeps working.", "es": "Las noticias nuevas llegan con una actualización que las propone. Las viejas quedan, así un enlace compartido sigue funcionando.", "see": "refresh/ai-signals.md" }
+ ],
+ "open": { "en": "The refresh has to prove itself, and nobody has tried the page on a real phone.", "es": "La actualización tiene que demostrar que funciona, y nadie probó la página en un teléfono real." }
+}

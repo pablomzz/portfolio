@@ -5,11 +5,12 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 ## The front page
 
 - The projects come first. The slide about Pablo is the last one.
+- On 30 December 2026, AI Adoption Signals became the fourth card of the first slide, after the AI Coach Kit, with a "New" stamp. The stamp stays until the owner takes it off.
 - Less text about Pablo, not more. On 29 December 2026 the line about his role left the first slide. The last slide keeps its line on job and workshops.
 - The menu has no key to the rings. Each button and slide says the status in words.
 - "About me" stands apart from the projects, with a line above it.
 - On a computer, each group of names is one column, the decommissioned ones too.
-- The text font is Inter, in every project. [The studio](../apps/portfolio/STUDIO.md) has the other rules of the look.
+- The text font is Inter, in every project. One exception since 30 December 2026: AI Adoption Signals is read in OpenDyslexic, and one button gives Inter. [The studio](../apps/portfolio/STUDIO.md) has the other rules of the look.
 - Each text is in English and in Spanish. The Spanish says "vos" and names no gender ([conventions](../CLAUDE.md)).
 
 ## The projects
@@ -17,6 +18,17 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 - A decommissioned project still opens. It gets no new work.
 - On 29 December 2026, Vaivén, Clarita la Cuenta and Dinner, Decided joined Movie picks and Coreuta as decommissioned.
 - The status of each project has one home: [`apps/projects.json`](../apps/projects.json).
+
+## The news page
+
+On 30 December 2026 the owner asked for these:
+
+- A page of AI news for AI champions, newest first, with filters and a sign of age.
+- A note on each story for AI champions, and a link of its own to share.
+- A like and a comment on each story.
+- No text that is only for him. The repository is public.
+
+[Its rules](../apps/ai-signals/CLAUDE.md) say how each one holds.
 
 ## Publishing
 

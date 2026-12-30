@@ -1,0 +1,578 @@
+{
+ "checked": "2026-12-30",
+ "stories": [
+  {
+   "id": "n261228-1",
+   "date": "2026-12-28",
+   "topic": "governance",
+   "kind": "survey",
+   "source": "ZME Science",
+   "url": "https://www.zmescience.com/future/companies-are-already-treating-ai-agents-like-employees-and-hiring-fewer-humans-even-when-they-dont-trust-ai/",
+   "en": {
+    "title": "In a US survey, most firms use AI agents and few let them work alone",
+    "says": "TECHnalysis asked 1,006 technology decision makers at medium and large US firms. 74% use AI agents. 7% let them work fully alone, and 61% keep a person involved.",
+    "why": "Agents reach teams faster than rules for them. You can help a team say what an agent does alone, and where a person approves.",
+    "try": "List the agents that your team uses. Next to each one, write what it does alone and who approves the rest.",
+    "care": "The answers are self-reported, and the article does not describe the sampling method."
+   },
+   "es": {
+    "title": "En una encuesta en EE. UU., la mayoría usa agentes de IA y pocos los dejan solos",
+    "says": "TECHnalysis encuestó a 1.006 personas que deciden sobre tecnología en empresas medianas y grandes de EE. UU. El 74% usa agentes de IA. El 7% los deja trabajar solos del todo, y el 61% mantiene a una persona involucrada.",
+    "why": "Los agentes llegan a los equipos antes que las reglas para usarlos. Podés ayudar a que un equipo diga qué hace solo un agente y dónde aprueba una persona.",
+    "try": "Hacé la lista de los agentes que usa tu equipo. Al lado de cada uno, anotá qué hace solo y quién aprueba el resto.",
+    "care": "Son respuestas sobre sí mismas, y la nota no describe cómo se armó la muestra."
+   }
+  },
+  {
+   "id": "n261228-2",
+   "date": "2026-12-28",
+   "topic": "adoption",
+   "kind": "survey",
+   "source": "Examedia (in Spanish)",
+   "latam": true,
+   "url": "https://www.examedia.com.ar/portada/post/88513596",
+   "en": {
+    "title": "A survey in three Argentine provinces: AI use often starts with one person",
+    "says": "A public observatory asked 2,552 firms in Córdoba, Santa Fe and Entre Ríos. 72% use free AI tools, mostly on the initiative of single workers.",
+    "why": "Use that nobody planned is still use. A champion can find what people already do, and help the team agree on how to do it.",
+    "try": "Ask your team which AI tools they use, and for what. Say first that nobody is in trouble.",
+    "care": "An earlier survey found 17% using AI. The article does not say that both surveys asked the same thing."
+   },
+   "es": {
+    "title": "Encuesta en tres provincias argentinas: el uso de IA suele empezar por una persona",
+    "says": "Un observatorio público consultó a 2.552 empresas de Córdoba, Santa Fe y Entre Ríos. El 72% usa herramientas de IA gratuitas, casi siempre por iniciativa de cada persona.",
+    "why": "El uso que nadie planeó también es uso. Quien impulsa la IA puede descubrir lo que la gente ya hace y ayudar al equipo a acordar cómo hacerlo.",
+    "try": "Preguntale a tu equipo qué herramientas de IA usa y para qué. Aclará antes que no es para retar a nadie.",
+    "care": "Una encuesta anterior había dado 17% de uso. La nota no dice que las dos hayan preguntado lo mismo."
+   }
+  },
+  {
+   "id": "n261223-1",
+   "date": "2026-12-23",
+   "topic": "measurement",
+   "kind": "opinion",
+   "source": "Ámbito (in Spanish)",
+   "latam": true,
+   "url": "https://www.ambito.com/opiniones/el-problema-las-empresas-2027-no-va-ser-la-tecnologia-n6359182",
+   "en": {
+    "title": "Most Argentine small firms that use AI do not measure it, a survey says",
+    "says": "A column by the head of Ricoh LATAM cites a national survey of small and medium firms. 41.6% use AI, and 57% of those do not measure its impact.",
+    "why": "Without a number from before, a team cannot say what got better. Champions are well placed to ask for that number early.",
+    "try": "Before your next AI change, write down one number that you expect to move, and its value today.",
+    "care": "It is an opinion column by a company that sells technology. Read the survey before you quote it."
+   },
+   "es": {
+    "title": "La mayoría de las pymes argentinas que usan IA no la mide, según una encuesta",
+    "says": "Una columna de quien preside Ricoh LATAM cita una encuesta nacional a pymes. El 41,6% usa IA, y el 57% de esas no mide su impacto.",
+    "why": "Sin un número de antes, un equipo no puede decir qué mejoró. Quien impulsa la IA está en buen lugar para pedir ese número temprano.",
+    "try": "Antes de tu próximo cambio con IA, anotá un número que esperás mover y cuánto vale hoy.",
+    "care": "Es una columna de opinión de una empresa que vende tecnología. Leé la encuesta antes de citarla."
+   }
+  },
+  {
+   "id": "n261223-2",
+   "date": "2026-12-23",
+   "topic": "change",
+   "kind": "opinion",
+   "source": "InformationWeek",
+   "url": "https://www.informationweek.com/it-leadership/10-cios-share-their-ai-and-security-new-year-s-resolutions",
+   "en": {
+    "title": "Ten CIOs say that 2027 is for showing value and explaining why",
+    "says": "Ten chief information officers shared their plans. The one at Chase wants to show the value of AI, and to explain the reason for each change.",
+    "why": "People fill a silence with guesses. A champion can carry the reason for a change to the team while it happens.",
+    "try": "When a tool or a rule changes, send the reason with it, in three lines.",
+    "care": "These are the plans of ten leaders, and not results."
+   },
+   "es": {
+    "title": "Diez CIO dicen que 2027 es para mostrar valor y explicar el porqué",
+    "says": "Diez responsables de tecnología contaron sus planes. En Chase quieren mostrar el valor de la IA y explicar el motivo de cada cambio.",
+    "why": "La gente llena el silencio con suposiciones. Quien impulsa la IA puede llevar el motivo de un cambio al equipo mientras ocurre.",
+    "try": "Cuando cambie una herramienta o una regla, mandá el motivo junto con el aviso, en tres líneas.",
+    "care": "Son los planes de diez personas que lideran, no resultados."
+   }
+  },
+  {
+   "id": "n261223-3",
+   "date": "2026-12-23",
+   "topic": "adoption",
+   "kind": "vendor",
+   "source": "EIN Presswire",
+   "url": "https://www.einpresswire.com/article/964461164/enhans-report-finds-a-gap-between-individual-and-organizational-ai-adoption",
+   "en": {
+    "title": "A Korean vendor survey: much daily AI use, and few shared ways of working",
+    "says": "In South Korea, 85.6% of 1,035 professionals used AI daily or for almost every task. Only 20% of frequent users said it was part of standard department procedures.",
+    "why": "Teams with AI in their procedures reported large time savings more often: 55.2%, against 40.1%. Shared practice is where a champion adds the most.",
+    "try": "Pick one task that several people do with AI. Write the shared steps, with the check that a person makes.",
+    "care": "A company that sells AI products ran it, with volunteers. It shows a link, and not a cause."
+   },
+   "es": {
+    "title": "Encuesta de una empresa coreana: mucho uso diario de IA y pocas formas compartidas",
+    "says": "En Corea del Sur, el 85,6% de 1.035 profesionales usaba IA a diario o en casi todas las tareas. Solo el 20% de quienes la usan seguido dijo que era parte de los procedimientos de su área.",
+    "why": "Los equipos con IA en sus procedimientos reportaron grandes ahorros de tiempo más seguido: 55,2% contra 40,1%. La práctica compartida es donde más suma quien impulsa la IA.",
+    "try": "Elegí una tarea que varias personas hagan con IA. Escriban los pasos en común, con la revisión que hace una persona.",
+    "care": "Lo hizo una empresa que vende productos de IA, con participación voluntaria. Muestra una relación, no una causa."
+   }
+  },
+  {
+   "id": "n261222-1",
+   "date": "2026-12-22",
+   "topic": "skills",
+   "kind": "survey",
+   "source": "Indeed Hiring Lab",
+   "url": "https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/",
+   "en": {
+    "title": "55% of AI users in eight countries say they need more training",
+    "says": "A YouGov survey for Indeed had 82,762 answers from eight countries in 2026. 55% of AI users say they have not had enough AI training.",
+    "why": "Access to a tool is not a skill. This is the gap that champions can fill with practice on real work.",
+    "try": "Run a 30 minute practice on a real task of the team, not on a demo.",
+    "care": "The answers are self-reported. The question changed from 2025, so do not compare the two years."
+   },
+   "es": {
+    "title": "El 55% de quienes usan IA en ocho países dice que le falta capacitación",
+    "says": "Una encuesta de YouGov para Indeed juntó 82.762 respuestas de ocho países en 2026. El 55% de quienes usan IA dice que no tuvo suficiente capacitación.",
+    "why": "Tener acceso a una herramienta no es saber usarla. Ese es el hueco que quien impulsa la IA puede llenar con práctica sobre trabajo real.",
+    "try": "Armá una práctica de 30 minutos sobre una tarea real del equipo, no sobre una demo.",
+    "care": "Son respuestas sobre sí mismas. La pregunta cambió desde 2025, así que no compares los dos años."
+   }
+  },
+  {
+   "id": "n261222-2",
+   "date": "2026-12-22",
+   "topic": "measurement",
+   "kind": "opinion",
+   "source": "Allwork.Space",
+   "url": "https://allwork.space/2026/12/why-are-employers-still-squandering-the-time-ai-saves-their-employees",
+   "en": {
+    "title": "Time that AI saves may not move to other work, a column argues",
+    "says": "In Gallup data, 52% of frequent AI users spend less time gathering information. 78% see no change in the time that they spend working with colleagues.",
+    "why": "Saved time is a promise until the team decides what it is for. Ask that question before anyone counts hours saved.",
+    "try": "Ask your team what they would do with two free hours a week. Agree on one thing.",
+    "care": "It is a column that joins several studies. It warns that more actions in office tools are not more profit."
+   },
+   "es": {
+    "title": "El tiempo que ahorra la IA quizá no pase a otro trabajo, plantea una columna",
+    "says": "En datos de Gallup, el 52% de quienes usan IA seguido dedica menos tiempo a buscar información. El 78% no ve cambios en el tiempo que pasa trabajando con colegas.",
+    "why": "El tiempo ahorrado es una promesa hasta que el equipo decide para qué es. Hacé esa pregunta antes de que alguien cuente horas ahorradas.",
+    "try": "Preguntale a tu equipo qué haría con dos horas libres por semana. Acuerden una sola cosa.",
+    "care": "Es una columna que junta varios estudios. Advierte que más acciones en herramientas de oficina no son más ganancia."
+   }
+  },
+  {
+   "id": "n261222-3",
+   "date": "2026-12-22",
+   "topic": "adoption",
+   "kind": "study",
+   "source": "Examedia (in Spanish)",
+   "latam": true,
+   "url": "https://www.examedia.com.ar/portada/post/88477883",
+   "en": {
+    "title": "A regional index: large Latin American firms use AI far more than small ones",
+    "says": "The 2026 index of CEPAL and CENIA measures productive AI use. It finds 27.6% of large firms, 12.8% of medium ones and 6.8% of small ones.",
+    "why": "A plan that works in a large company may not fit a small team. Champions in small firms often have nobody to hand the work to.",
+    "care": "The page repeats a story from another outlet. Open the index before you quote it."
+   },
+   "es": {
+    "title": "Índice regional: en América Latina las empresas grandes usan IA mucho más que las chicas",
+    "says": "El índice regional 2026 de la CEPAL y el CENIA ubica el uso productivo de IA en 27,6% de las empresas grandes, 12,8% de las medianas y 6,8% de las chicas.",
+    "why": "Un plan que funciona en una empresa grande puede no servirle a un equipo chico. En las empresas chicas, quien impulsa la IA muchas veces no tiene a quién pasarle el trabajo.",
+    "care": "La página repite una nota de otro medio. Abrí el índice antes de citarlo."
+   }
+  },
+  {
+   "id": "n261221-1",
+   "date": "2026-12-21",
+   "topic": "change",
+   "kind": "vendor",
+   "source": "Fortune",
+   "url": "https://fortune.com/2026/12/21/executives-are-bullish-on-workplace-ai-frontline-workers-want-to-quit/",
+   "en": {
+    "title": "In a vendor survey, leaders and frontline workers see AI very differently",
+    "says": "UKG asked 7,400 frontline workers and 1,770 executives. 91% of executives whose firm uses AI there say it makes work easier. 49% of workers say it added to their load.",
+    "why": "A champion often sits between both views. Nearly six in ten frontline workers say that nobody asked them how AI affects them.",
+    "try": "Ask three people who do the daily work what AI made harder. Listen before you answer.",
+    "care": "UKG sells software to manage workers, and the study is about frontline jobs, not about engineering."
+   },
+   "es": {
+    "title": "Según una empresa de software, la dirección y la primera línea ven distinto la IA",
+    "says": "UKG encuestó a 7.400 personas de primera línea y 1.770 de dirección. En las empresas que usan IA ahí, el 91% de la dirección dice que facilita el trabajo. El 49% de la primera línea dice que le sumó carga.",
+    "why": "Quien impulsa la IA suele quedar entre las dos miradas. Casi seis de cada diez personas de primera línea dicen que nadie les preguntó cómo les afecta.",
+    "try": "Preguntales a tres personas que hacen el trabajo diario qué les complicó la IA. Escuchá antes de responder.",
+    "care": "UKG vende software para gestionar personal, y el estudio trata de puestos de primera línea, no de ingeniería."
+   }
+  },
+  {
+   "id": "n261218-1",
+   "date": "2026-12-18",
+   "topic": "measurement",
+   "kind": "survey",
+   "source": "CIO Dive",
+   "url": "https://www.ciodive.com/news/how-ai-cost-management-shaped-finops-2026/886228/",
+   "en": {
+    "title": "Two studies point to AI cost as a concern for technology leaders",
+    "says": "The FinOps Foundation says that 78% of cloud cost teams report to the CTO or CIO, up from 61% in 2023. EY finds that more than four in five firms worry about AI costs.",
+    "why": "Sooner or later someone asks what the licences bring. Champions who show cost next to results keep the trust of the people who pay.",
+    "try": "Put the monthly cost of your AI tools next to the one result that you expect from them.",
+    "care": "The story joins two different studies, and gives no method for either."
+   },
+   "es": {
+    "title": "Dos estudios muestran que el costo de la IA preocupa a quienes lideran tecnología",
+    "says": "La FinOps Foundation dice que el 78% de los equipos de costos de nube reporta al CTO o CIO, frente al 61% en 2023. Según EY, a más de cuatro de cada cinco empresas les preocupan los costos de la IA.",
+    "why": "Tarde o temprano alguien pregunta qué traen las licencias. Quien muestra el costo al lado del resultado conserva la confianza de quienes pagan.",
+    "try": "Poné el costo mensual de tus herramientas de IA al lado del único resultado que esperás de ellas.",
+    "care": "La nota junta dos estudios distintos y no explica el método de ninguno."
+   }
+  },
+  {
+   "id": "n261217-1",
+   "date": "2026-12-17",
+   "topic": "skills",
+   "kind": "vendor",
+   "source": "GlobeNewswire",
+   "url": "https://globenewswire.com/news-release/2026/12/17/3423448/0/en/more-critical-thinking-less-networking-how-ai-reshaped-corporate-training-priorities-in-2026.html",
+   "en": {
+    "title": "A course seller says that few AI courses are made for a role",
+    "says": "OpenSesame, which sells online courses, says that enrolments in AI agent courses rose 527%. Courses for a specific role are 1.5% of its AI enrolments.",
+    "why": "A developer, a tester and a manager need different practice. Champions know the roles, and a course catalogue does not.",
+    "try": "Write one practice exercise for each role in your team, on the work of that role.",
+    "care": "It is the data of one course seller, with no sample size. An enrolment is not a finished course or a new habit."
+   },
+   "es": {
+    "title": "Una vendedora de cursos dice que pocos cursos de IA son para un rol",
+    "says": "OpenSesame, que vende cursos en línea, dice que las inscripciones en cursos de agentes de IA subieron 527%. Los cursos para un rol específico son el 1,5% de sus inscripciones de IA.",
+    "why": "Desarrollo, pruebas y gestión necesitan prácticas distintas. Quien impulsa la IA conoce los roles, y un catálogo de cursos no.",
+    "try": "Escribí un ejercicio de práctica para cada rol de tu equipo, sobre el trabajo de ese rol.",
+    "care": "Son datos de una sola vendedora de cursos, sin tamaño de muestra. Inscribirse no es terminar el curso ni cambiar un hábito."
+   }
+  },
+  {
+   "id": "n261217-2",
+   "date": "2026-12-17",
+   "topic": "governance",
+   "kind": "policy",
+   "source": "Latin Times",
+   "url": "https://latintimes.com/eu-quality-jobs-act-ai-dismissals-right-disconnect-602903",
+   "en": {
+    "title": "The EU proposes that software cannot make the final call on a dismissal",
+    "says": "The draft Quality Jobs Act asks for a person to decide on dismissals and serious discipline. Workers could ask for an explanation and a human review.",
+    "why": "It is a clear example of a human check that a rule may require. It helps to talk about where your own AI steps need one.",
+    "try": "For each AI step that affects a person, name who decides and how to ask for a review.",
+    "care": "It is a proposal, and not law. The European Parliament and the Council must agree on a text."
+   },
+   "es": {
+    "title": "La UE propone que un software no tenga la última palabra en un despido",
+    "says": "El proyecto de Quality Jobs Act pide que una persona decida sobre despidos y sanciones graves. Quienes trabajan podrían pedir una explicación y una revisión humana.",
+    "why": "Es un ejemplo claro de revisión humana que una norma puede exigir. Sirve para conversar dónde la necesitan tus propios pasos con IA.",
+    "try": "Para cada paso con IA que afecte a una persona, anotá quién decide y cómo se pide una revisión.",
+    "care": "Es una propuesta, no una ley. El Parlamento Europeo y el Consejo tienen que acordar un texto."
+   }
+  },
+  {
+   "id": "n261217-3",
+   "date": "2026-12-17",
+   "topic": "impact",
+   "kind": "vendor",
+   "source": "Business Today",
+   "url": "https://www.businesstoday.in/technology/artificial-intelligence/story/ai-boosts-worker-productivity-by-20-but-where-are-the-jobs-wage-gains-anthropic-explains-573885-2026-12-17",
+   "en": {
+    "title": "Anthropic: output per hour grew faster where AI use is highest",
+    "says": "Output per hour in the US industries most exposed to AI rose over 20% since late 2022. In less exposed industries it rose about 3%.",
+    "why": "People will quote a number like this to your team. A champion can say that it describes industries, and not what one team will gain.",
+    "try": "When someone quotes a big productivity number, ask where it was measured, and for whom.",
+    "care": "Anthropic makes Claude, which helped to build this page. It says itself that AI does not explain all of the rise."
+   },
+   "es": {
+    "title": "Anthropic: la producción por hora creció más donde más se usa IA",
+    "says": "La producción por hora en las industrias de EE. UU. más expuestas a la IA subió más de 20% desde fines de 2022. En las menos expuestas subió cerca de 3%.",
+    "why": "Alguien le va a citar un número así a tu equipo. Quien impulsa la IA puede aclarar que describe industrias, no lo que va a ganar un equipo.",
+    "try": "Cuando alguien cite un gran número de productividad, preguntá dónde se midió y para quiénes.",
+    "care": "Anthropic hace Claude, que ayudó a construir esta página. La propia empresa dice que la IA no explica toda la suba."
+   }
+  },
+  {
+   "id": "n261217-4",
+   "date": "2026-12-17",
+   "topic": "change",
+   "kind": "opinion",
+   "source": "InfoQ",
+   "url": "https://www.infoq.com/news/2026/12/human-tech-teams-AI/",
+   "en": {
+    "title": "A speaker argues that AI makes teams faster, and not wiser",
+    "says": "At a conference, Seemin Suleri said that psychological safety means being able to have uncomfortable talks without fear of the cost.",
+    "why": "If nobody can say that an AI answer looks wrong, speed only moves mistakes faster. A champion can make doubt welcome.",
+    "try": "In your next retrospective, ask for one case where an AI answer was wrong. Thank the person who brings it.",
+    "care": "It is the view of a speaker, told in an article. It brings no study of its own."
+   },
+   "es": {
+    "title": "Una charla plantea que la IA hace equipos más rápidos, no más sabios",
+    "says": "En una conferencia, Seemin Suleri dijo que la seguridad psicológica es poder tener conversaciones incómodas sin miedo a pagar un costo.",
+    "why": "Si nadie puede decir que una respuesta de la IA parece mal, la velocidad solo mueve los errores más rápido. Quien impulsa la IA puede hacer que dudar sea bienvenido.",
+    "try": "En tu próxima retrospectiva, pedí un caso en que la IA se haya equivocado. Agradecé a quien lo traiga.",
+    "care": "Es la mirada de quien expuso, contada en una nota. No trae un estudio propio."
+   }
+  },
+  {
+   "id": "n261216-1",
+   "date": "2026-12-16",
+   "topic": "change",
+   "kind": "vendor",
+   "source": "PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/companies-rethinking-work-talent-and-operating-model-fully-report-stronger-ai-results-yet-only-9-have-done-so---bain--co-survey-302967668.html",
+   "en": {
+    "title": "In a Bain survey, few large firms check how people judge AI output",
+    "says": "Bain asked more than 600 executives at large firms that use AI. 69% watch the cost of licences, and 26% formally check judgment and oversight.",
+    "why": "Seats and costs are easy to count, and judgment is not. Champions can help define what good checking looks like.",
+    "try": "Take one AI answer that looked right and was wrong. Ask the team how they would catch it.",
+    "care": "Bain sells consulting on this change. Its figure of 1.5 times more value is a link, and not a cause."
+   },
+   "es": {
+    "title": "Según Bain, pocas empresas grandes evalúan el criterio al usar IA",
+    "says": "Bain encuestó a más de 600 personas en cargos de dirección de empresas grandes que usan IA. El 69% sigue el costo de las licencias, y el 26% evalúa formalmente el criterio y la supervisión.",
+    "why": "Las licencias y los costos son fáciles de contar, y el criterio no. Quien impulsa la IA puede ayudar a definir cómo es revisar bien.",
+    "try": "Tomá una respuesta de IA que parecía correcta y no lo era. Preguntale al equipo cómo la detectaría.",
+    "care": "Bain vende consultoría sobre este cambio. Su cifra de 1,5 veces más valor es una relación, no una causa."
+   }
+  },
+  {
+   "id": "n261216-2",
+   "date": "2026-12-16",
+   "topic": "governance",
+   "kind": "vendor",
+   "source": "GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422645/0/en/fortinet-2026-security-awareness-report-reveals-ai-threats-are-rising-faster-than-workforce-readiness.html",
+   "en": {
+    "title": "A security vendor: most firms have an AI policy, fewer trust it is followed",
+    "says": "Fortinet asked 1,850 security leaders. 73% have a security policy for generative AI tools, and 46% are very sure that employees follow it.",
+    "why": "A policy in a folder changes little. Champions are the people who turn a rule into something a colleague can do on a normal day.",
+    "try": "Pick one rule of your AI policy. Ask how a person follows it in a normal day.",
+    "care": "Fortinet sells security products, and the answers are what leaders believe."
+   },
+   "es": {
+    "title": "Según Fortinet, hay más políticas de IA que confianza en que se cumplan",
+    "says": "Fortinet encuestó a 1.850 responsables de seguridad. El 73% tiene una política de seguridad para herramientas de IA generativa, y el 46% está muy seguro de que se cumple.",
+    "why": "Una política guardada cambia poco. Quien impulsa la IA convierte una regla en algo que se puede hacer en un día normal.",
+    "try": "Elegí una regla de tu política de IA. Preguntá cómo se cumple en un día normal.",
+    "care": "Fortinet vende productos de seguridad, y las respuestas son lo que cree quien las dio."
+   }
+  },
+  {
+   "id": "n261215-1",
+   "date": "2026-12-15",
+   "topic": "adoption",
+   "kind": "vendor",
+   "source": "OpenAI",
+   "url": "https://openai.com/index/enterprise-ai-in-2027/",
+   "en": {
+    "title": "OpenAI says the gap between its heaviest users and the rest grew",
+    "says": "In its own data, the top tenth of firms used 8.1 times more output tokens per active user than typical firms. In May it was 4.9 times.",
+    "why": "An average hides the spread. Your company may have teams that use AI in very different ways, and both ends can teach you something.",
+    "try": "Compare how two teams use AI, and ask the heavier users what they do differently.",
+    "care": "Tokens measure use, and not value. OpenAI sells the product that it measures."
+   },
+   "es": {
+    "title": "OpenAI dice que creció la distancia entre quienes más la usan y el resto",
+    "says": "En sus propios datos, el 10% de empresas que más la usa generó 8,1 veces más tokens de salida por usuario activo que las típicas. En mayo eran 4,9 veces.",
+    "why": "Un promedio esconde las diferencias. En tu empresa puede haber equipos que usan la IA de formas muy distintas, y los dos extremos enseñan algo.",
+    "try": "Compará cómo usan la IA dos equipos y preguntá a quienes más la usan qué hacen distinto.",
+    "care": "Los tokens miden uso, no valor. OpenAI vende el producto que mide."
+   }
+  },
+  {
+   "id": "n261214-1",
+   "date": "2026-12-14",
+   "topic": "change",
+   "kind": "vendor",
+   "source": "Fast Company",
+   "url": "https://www.fastcompany.com/91657880/what-are-companies-getting-wrong-about-ai-heres-what-a-survey-of-21500-workers-found",
+   "en": {
+    "title": "In an EY survey, more people want new workflows than see them",
+    "says": "EY asked 21,500 employees in more than 70 countries. 63% say that workflows must be redesigned, and 35% say that their firm has done it.",
+    "why": "Most people already expect the work to change. Champions can turn that into one redesigned workflow that others can see.",
+    "try": "Map one workflow with the people who run it, and mark the step that hurts most.",
+    "care": "These are views of employees, in a survey run by a consulting firm."
+   },
+   "es": {
+    "title": "Según EY, más gente pide nuevas formas de trabajar que la que las ve",
+    "says": "EY encuestó a 21.500 personas empleadas en más de 70 países. El 63% dice que hay que rediseñar los flujos de trabajo, y el 35% dice que su empresa ya lo hizo.",
+    "why": "La mayoría ya espera que el trabajo cambie. Quien impulsa la IA puede convertir eso en un flujo rediseñado que otros puedan ver.",
+    "try": "Dibujen un flujo de trabajo con quienes lo hacen y marquen el paso que más duele.",
+    "care": "Son opiniones de quienes trabajan, en una encuesta de una consultora."
+   }
+  },
+  {
+   "id": "n261214-2",
+   "date": "2026-12-14",
+   "topic": "change",
+   "kind": "vendor",
+   "source": "The AI Innovator",
+   "url": "https://theaiinnovator.com/ai-is-speeding-up-business-but-not-transforming-it-deloitte-exec-says/",
+   "en": {
+    "title": "Deloitte: fewer firms aim for deep change with AI than in January",
+    "says": "Deloitte asked 3,500 senior leaders in 25 countries. The share that aims for deep change fell from 34% to 25%. 23% say that accountability for bad AI outcomes is not clear.",
+    "why": "Ambition can shrink while use grows. Keep a small change moving, and make clear who answers for what an AI system does.",
+    "try": "Give each AI agent or automation a named owner.",
+    "care": "Deloitte sells consulting on this, and the numbers are what leaders say about their own firms."
+   },
+   "es": {
+    "title": "Deloitte: menos empresas apuntan a un cambio profundo con IA que en enero",
+    "says": "Deloitte encuestó a 3.500 personas que lideran empresas en 25 países. La porción que busca un cambio profundo bajó de 34% a 25%. El 23% dice que no está claro quién responde por los malos resultados de la IA.",
+    "why": "La ambición puede achicarse mientras el uso crece. Mantené en marcha un cambio chico y dejá claro quién responde por lo que hace un sistema de IA.",
+    "try": "Asignale a cada agente o automatización de IA una persona responsable.",
+    "care": "Deloitte vende consultoría sobre esto, y las cifras son lo que dice la propia dirección sobre sus empresas."
+   }
+  },
+  {
+   "id": "n261214-3",
+   "date": "2026-12-14",
+   "topic": "adoption",
+   "kind": "study",
+   "source": "Carrier Management",
+   "url": "https://www.carriermanagement.com/news/2026/12/14/294737.htm",
+   "en": {
+    "title": "Only 6% of workers in a large OECD survey used AI every day",
+    "says": "The OECD used answers of 71,652 people in 62 countries, from February to July 2026. 6% of those with a job used AI daily for work.",
+    "why": "Champions often live among heavy users. Much of the company may be far behind them.",
+    "try": "Run a short, anonymous count of who uses AI each day, before you plan training.",
+    "care": "The answers are months older than the story, and use can move quickly."
+   },
+   "es": {
+    "title": "En una gran encuesta de la OCDE, solo el 6% usaba IA todos los días",
+    "says": "La OCDE usó respuestas de 71.652 personas de 62 países, de febrero a julio de 2026. El 6% de quienes tenían empleo usaba IA a diario para trabajar.",
+    "why": "Quien impulsa la IA suele moverse entre quienes más la usan. Buena parte de la empresa puede estar muy atrás.",
+    "try": "Hacé un conteo corto y anónimo de quién usa IA cada día, antes de planear capacitaciones.",
+    "care": "Las respuestas son de meses antes que la nota, y el uso puede cambiar rápido."
+   }
+  },
+  {
+   "id": "n261213-1",
+   "date": "2026-12-13",
+   "topic": "governance",
+   "kind": "policy",
+   "source": "PPC Land",
+   "url": "https://ppc.land/nist-drops-diversity-and-harmful-bias-clauses-from-renamed-ai-framework/",
+   "en": {
+    "title": "A NIST draft renames its AI risk framework and speaks about agents",
+    "says": "The draft keeps the 72 parts of the framework, and names scope limits, logs and least privilege for agents. Comments close on 8 February 2027.",
+    "why": "Many teams use this framework to check their own rules. Its words on agents give champions a plain list to start from.",
+    "try": "Check what one agent can access. Remove what its task does not need.",
+    "care": "It is a draft, read here through an analysis. The draft also drops parts on diversity and harmful bias."
+   },
+   "es": {
+    "title": "Un borrador del NIST renombra su marco de riesgos de IA y habla de agentes",
+    "says": "El borrador mantiene las 72 partes del marco y menciona límites de alcance, registros y permisos mínimos para los agentes. Se puede comentar hasta el 8 de febrero de 2027.",
+    "why": "Muchos equipos usan este marco para revisar sus reglas. Lo que dice sobre agentes da una lista simple para empezar.",
+    "try": "Revisá a qué puede acceder un agente. Sacale lo que su tarea no necesita.",
+    "care": "Es un borrador, leído acá a través de un análisis. El borrador también quita partes sobre diversidad y sesgos dañinos."
+   }
+  },
+  {
+   "id": "n261211-1",
+   "date": "2026-12-11",
+   "topic": "measurement",
+   "kind": "opinion",
+   "source": "Banking Dive",
+   "url": "https://www.bankingdive.com/news/citi-ally-charles-schwab-gain-value-ai-investments/877063/",
+   "en": {
+    "title": "Citi says that it sets the value and the baseline before it builds",
+    "says": "An AI lead at Citi says that the best results came from naming the value drivers and the baseline first. Ally gave all its engineering teams agentic coding tools.",
+    "why": "A baseline costs little at the start and is hard to rebuild later. A champion can ask for it before the first prompt.",
+    "try": "For one use case, write the baseline and the value that you expect, before you build.",
+    "care": "It is what leaders of banks say about their own work. The article gives no measured result for these points."
+   },
+   "es": {
+    "title": "Citi dice que define el valor y la línea de base antes de construir",
+    "says": "Quien lidera la IA en Citi dice que los mejores resultados salieron de definir primero el valor esperado y la línea de base. Ally dio herramientas de programación con agentes a todos sus equipos de ingeniería.",
+    "why": "Una línea de base cuesta poco al principio y es difícil de reconstruir después. Quien impulsa la IA puede pedirla antes del primer prompt.",
+    "try": "Para un caso de uso, anotá la línea de base y el valor que esperás, antes de construir.",
+    "care": "Es lo que dice la dirección de unos bancos sobre su propio trabajo. La nota no da un resultado medido de estos puntos."
+   }
+  },
+  {
+   "id": "n261210-1",
+   "date": "2026-12-10",
+   "topic": "measurement",
+   "kind": "study",
+   "source": "Help Net Security",
+   "url": "https://helpnetsecurity.com/2026/12/10/nvidia-ai-generated-cuda-kernels",
+   "en": {
+    "title": "In an NVIDIA study, some AI code passed its tests and was still unsafe",
+    "says": "NVIDIA researchers had eight models write GPU code. Of 2,876 pieces that passed the tests, 5.9% had a confirmed memory or thread safety bug.",
+    "why": "A green test run is not a review. Champions in engineering can show which checks come after the tests.",
+    "try": "Add one check beyond tests for code written by AI, such as a memory checker or a second reviewer.",
+    "care": "It is about one kind of code, CUDA kernels. Do not stretch the number to all code."
+   },
+   "es": {
+    "title": "En un estudio de NVIDIA, código de IA pasó las pruebas y era inseguro",
+    "says": "Un equipo de NVIDIA hizo que ocho modelos escribieran código para GPU. De 2.876 piezas que pasaron las pruebas, el 5,9% tenía un error confirmado de memoria o de hilos.",
+    "why": "Las pruebas en verde no son una revisión. Quien impulsa la IA en ingeniería puede mostrar qué controles van después de las pruebas.",
+    "try": "Sumá un control además de las pruebas para el código escrito por IA, como un verificador de memoria o una segunda revisión.",
+    "care": "Trata de un solo tipo de código, kernels de CUDA. No extiendas el número a todo el código."
+   }
+  },
+  {
+   "id": "n261210-2",
+   "date": "2026-12-10",
+   "topic": "impact",
+   "kind": "vendor",
+   "source": "McKinsey",
+   "url": "https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai",
+   "en": {
+    "title": "McKinsey survey: many firms use AI, and few see it in their profit",
+    "says": "In a McKinsey survey, nearly nine in ten organisations use AI regularly. About 6% say that 5% or more of their earnings come from it, and call the impact significant.",
+    "why": "Use is the first step, and not the result. Champions earn trust when they name the business measure that should move.",
+    "try": "Ask which number of the business moves if this works. Write it next to the use case.",
+    "care": "McKinsey sells consulting on this, and the answers are what firms say about themselves."
+   },
+   "es": {
+    "title": "Encuesta de McKinsey: muchas empresas usan IA y pocas la ven en sus ganancias",
+    "says": "En una encuesta de McKinsey, casi nueve de cada diez organizaciones usan IA con regularidad. Cerca del 6% dice que el 5% o más de sus ganancias viene de ella y que el impacto es significativo.",
+    "why": "El uso es el primer paso, no el resultado. Quien impulsa la IA gana confianza cuando nombra la medida del negocio que debería moverse.",
+    "try": "Preguntá qué número del negocio se mueve si esto funciona. Anotalo al lado del caso de uso.",
+    "care": "McKinsey vende consultoría sobre esto, y las respuestas son lo que las empresas dicen de sí mismas."
+   }
+  },
+  {
+   "id": "n261208-1",
+   "date": "2026-12-08",
+   "topic": "skills",
+   "kind": "study",
+   "source": "LeadDev",
+   "url": "https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder",
+   "en": {
+    "title": "Fewer junior hires may put the path to senior developer at risk",
+    "says": "LeadDev cites a study of 5,414 firms. A year after they adopted GitHub Copilot, technical hiring fell by an estimated 29%, with no clear change in existing staff. Much of the drop was in junior roles.",
+    "why": "AI adoption changes who learns, not only how fast. A champion can protect real work for people who are starting.",
+    "try": "Pair a junior person with a senior one on a task with AI, and let the junior explain the review.",
+    "care": "It is an estimate from one study, told by a news article."
+   },
+   "es": {
+    "title": "Menos ingresos junior pueden poner en riesgo el camino a senior",
+    "says": "LeadDev cita un estudio de 5.414 empresas. Un año después de adoptar GitHub Copilot, la contratación técnica bajó cerca de 29%, sin cambios claros en la planta. Buena parte de la baja fue en puestos junior.",
+    "why": "Adoptar IA cambia quién aprende, no solo la velocidad. Quien impulsa la IA puede cuidar el trabajo real para quienes recién empiezan.",
+    "try": "Juntá a una persona junior con una senior en una tarea con IA, y que la junior explique la revisión.",
+    "care": "Es una estimación de un solo estudio, contada por una nota periodística."
+   }
+  },
+  {
+   "id": "n261207-1",
+   "date": "2026-12-07",
+   "topic": "change",
+   "kind": "survey",
+   "source": "KQED",
+   "url": "https://www.kqed.org/news/12112891/ai-is-making-tech-workers-anxious-and-overworked-new-report-says",
+   "en": {
+    "title": "In a small survey, most tech workers say AI added stress",
+    "says": "TechEquity asked 373 tech workers in the US. 78% said that AI increased stress at work.",
+    "why": "Adoption has a human cost that usage numbers do not show. Champions hear it first, if they ask.",
+    "try": "In your next check-in, ask what AI added to the week, and what it took away.",
+    "care": "Most people came through social networks, so the group does not stand for all tech workers."
+   },
+   "es": {
+    "title": "En una encuesta chica, la mayoría en tecnología dice que la IA sumó estrés",
+    "says": "TechEquity encuestó a 373 personas del sector tecnológico en EE. UU. El 78% dijo que la IA aumentó el estrés en el trabajo.",
+    "why": "Adoptar IA tiene un costo humano que los números de uso no muestran. Quien impulsa la IA lo escucha primero, si pregunta.",
+    "try": "En tu próximo encuentro de seguimiento, preguntá qué sumó la IA a la semana y qué sacó.",
+    "care": "La mayoría llegó por redes sociales, así que el grupo no representa a todo el sector."
+   }
+  }
+ ]
+}
