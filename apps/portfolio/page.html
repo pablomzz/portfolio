@@ -47,25 +47,33 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
  .go:has(#where:not([hidden])) #prev{margin-left:auto}
  #count{min-width:48px;margin:0}
  .slides{order:2;margin-top:4px}.names{order:3}footer{order:4}
- #where{display:flex;align-items:center;gap:10px;min-height:44px;max-width:calc(100% - 140px);margin-right:8px;padding:4px 16px 4px 14px;border:0;border-radius:99px;background:var(--own);color:#fff;font:500 14px/1.2 var(--sans);text-align:left;cursor:pointer}
- #where i{flex:none;width:16px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
- #where small{display:block;font:400 12px/1.25 var(--sans)}
- #index[popover]{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0 0 24px;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 40px #0006}
- #index::backdrop{background:#0009}
- #index:popover-open{transition:translate .2s}@starting-style{#index:popover-open{translate:-100% 0}}
- html:has(#index:popover-open){overflow:hidden}
- /* A press outside only closes the list: what lies under it takes no press. */
- main:has(#index:popover-open){pointer-events:none}#index:popover-open{pointer-events:auto}
- #index .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 8px 6px 22px;background:var(--ground);font:400 21px/1.2 var(--serif)}
- .shut{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
- .shut::before,.shut::after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2px;background:currentColor;rotate:45deg}.shut::after{rotate:-45deg}
- /* As on a computer: one column, the same type, and the decommissioned ones by their names alone. */
- #index[popover] .names{padding:0 12px}#index .names h2{margin:12px 10px 2px}
- #index[popover] .names ul{display:block}#index[popover] .names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
- #index[popover] .names button{padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif)}
- #index[popover] .names [aria-labelledby=group-past] .d{width:26px;height:26px}#index[popover] .names [aria-labelledby=group-past] .d::before{width:14px;height:14px}
- #index[popover] .names [aria-labelledby=group-past] button{gap:14px;padding-left:11px;font-size:0}#index[popover] .names [aria-labelledby=group-past] small{font-size:15px}
+ .go #where{max-width:calc(100% - 140px);margin-right:8px}
 }
+
+/* The button that opens the list: in the bar of a phone, in the bar of an open project and at the top of a story. */
+#where{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;padding:4px 16px 4px 14px;border:0;border-radius:99px;background:var(--own);color:#fff;font:500 14px/1.2 var(--sans);text-align:left;cursor:pointer}
+#where i{flex:none;width:16px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+#here-now,#here-now>span{display:block;min-width:0}
+#where small{display:block;font:400 12px/1.25 var(--sans)}
+/* There, one line is enough: the name of the project. */
+:is(#bar,#stories) #where span:has(+small){display:none}
+:is(#bar,#stories) #where small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.2 var(--sans)}
+#bar #where{margin:2px 0}#bar .back,#bar .tongue{flex:none}
+#index[popover]{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0 0 24px;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 40px #0006}
+#index::backdrop{background:#0009}
+#index:popover-open{transition:translate .2s}@starting-style{#index:popover-open{translate:-100% 0}}
+html:has(#index:popover-open){overflow:hidden}
+/* A press outside only closes the list: what lies under it takes no press. */
+body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index:popover-open{pointer-events:auto}
+#index .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 8px 6px 22px;background:var(--ground);font:400 21px/1.2 var(--serif)}
+.shut{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.shut::before,.shut::after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2px;background:currentColor;rotate:45deg}.shut::after{rotate:-45deg}
+/* As on a computer: one column, the same type, and the decommissioned ones by their names alone. */
+#index[popover] .names{padding:0 12px}#index[popover] .names h2{margin:12px 10px 2px}
+#index[popover] .names ul{display:block}#index[popover] .names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
+#index[popover] .names button{padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif)}
+#index[popover] .names [aria-labelledby=group-past] .d{width:26px;height:26px}#index[popover] .names [aria-labelledby=group-past] .d::before{width:14px;height:14px}
+#index[popover] .names [aria-labelledby=group-past] button{gap:14px;padding-left:11px;font-size:0}#index[popover] .names [aria-labelledby=group-past] small{font-size:15px}
 
 /* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows.
    Below 900 pixels the row is as high as the slide that shows (fit), so a long slide does not enlarge the pictures of the others. */
@@ -137,6 +145,10 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 /* The names. The one that shows is filled with its colour, as the views in the survival kit are. */
 .names{grid-area:names;padding:14px calc(var(--gutter) - 6px) 0}
 .names h2{margin:14px 6px 4px;font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.names summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding-right:14px;border-radius:99px;list-style:none;cursor:pointer}.names summary::-webkit-details-marker{display:none}.names summary:hover{background:var(--hover)}
+.names summary h2,#index[popover] .names summary h2{margin:0 6px}#index[popover] .names summary{margin-top:8px}
+.names summary::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--soft);border-width:0 2px 2px 0;rotate:45deg}.names details[open]>summary::after{margin-top:4px;rotate:225deg}
+@media(min-width:900px){.names summary{min-height:24px}.names summary h2{margin:0 10px}}
 .names small{display:block;margin-top:1px;color:var(--soft);font:400 13px/1.25 var(--sans);letter-spacing:0}.names [aria-current] small{color:#fff}
 .names ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 4px}
 .names>ul:last-child{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}   /* About me is not a project */
@@ -223,9 +235,11 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 /* How a project was built: a page to read, under the light of its project. The hills end before the text begins. */
 .story>body>main{display:none}
 #stories{line-height:1.6}
-#stories .light{padding:4px max(var(--gutter),50% - 560px + var(--gutter)) clamp(90px,14vw,150px)}
+#stories .light{z-index:2;padding:52px max(var(--gutter),50% - 560px + var(--gutter)) clamp(90px,14vw,150px)}
 #stories .light::before{inset:auto 0 0;height:clamp(110px,17vw,190px)}#stories .light::after{display:none}
-#stories .top{display:flex;justify-content:space-between;align-items:center;margin:0 -12px}
+#stories .top{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:2px calc(max(var(--gutter),50% - 560px + var(--gutter)) - 12px)}
+#stories .top.stuck{background:var(--ground);box-shadow:0 1px 0 var(--line)}
+#stories [id]{scroll-margin-top:56px}
 #stories .back{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
 #stories .back:hover{text-decoration:underline}
 #stories .back::before{content:"";width:7px;height:7px;margin-right:9px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
@@ -275,13 +289,12 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #bar{display:flex;align-items:center;gap:4px;padding:0 8px;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--own),var(--line) 70%) 1;font-size:14px;font-weight:500}
 #bar a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--soft);text-decoration:none;white-space:nowrap;border-block:3px solid transparent}
 #bar a:hover{color:var(--ink);background:var(--hover)}
-#bar a:focus-visible,#bar select:focus-visible{outline-offset:-3px}
+#bar a:focus-visible{outline-offset:-3px}
 #bar .back{color:var(--ink)}
 #bar .back::before{content:"";flex:none;width:7px;height:7px;margin-right:9px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
 #bar a[aria-current]{color:var(--ink);border-bottom-color:var(--own)}
-#bar select{flex:1;min-width:0;height:44px;padding:0 8px;border:0;background:var(--ground);color:var(--ink);font:500 16px var(--sans);text-align-last:right;text-overflow:ellipsis}
-@media(max-width:480px){#bar{padding:0 4px;gap:0}#bar a{padding:0 8px}#bar select{padding:0 0 0 4px}}
-@media(max-width:340px){#bar{padding:0 2px}#bar a{padding:0 4px}#bar select{padding:0}}
+@media(max-width:480px){#bar{padding:0 4px;gap:0}#bar a{padding:0 8px}}
+@media(max-width:340px){#bar{padding:0 2px}#bar a{padding:0 4px}}
 #frames{position:relative}
 #frames p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 max(24px,8vw) 12vh;color:var(--soft)}
 #frames p:empty{display:none}
@@ -298,8 +311,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #menu div{position:absolute;z-index:2;top:100%;right:0;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 60px);overflow:auto;padding:6px 0;background:var(--ground);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 12px 32px #0003}
 #bar #menu .to{display:flex;padding:0 20px;border:0;color:var(--ink);font-size:16px}#bar #menu .to[aria-current]{background:var(--hover);font-weight:600}
 #menu .to[target]::after{content:"↗";content:"↗"/"";margin-left:auto;padding-left:20px;color:var(--soft)}
-@media(max-width:1799px){#bar .to{display:none}}
-@media(min-width:1800px){#bar select{display:none}}
+#bar .to{display:none}   /* the links of the list for a person from the site */
 /* On paper: all the projects, one under the other, with what each one does. */
 @media print{#all,.pic,.asks .d,.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}}
 </style>
@@ -332,9 +344,6 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
  <nav id="bar" aria-label="Projects" data-es-label="Proyectos">
   <a class="back" href="#projects" data-es="Proyectos">Projects</a>
 {{links}}
-  <select id="pick" aria-label="Open another project" data-es-label="Abrir otro proyecto">
-{{options}}
-  </select>
   <details id="menu" hidden><summary><span></span></summary><div></div></details>
   <button type="button" class="tongue" lang="es">Español</button>
  </nav>
@@ -350,7 +359,7 @@ const SITE={{site}};
 // On claude.ai: the site, and the projects that open on it. marked is "site--" for a person who came from there (#site--coreuta).
 const HUB='{{hub}}',HOME={{home}};let marked='';
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
-const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],index=$('#index'),where=$('#where'),last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
+const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],index=$('#index'),where=$('#where'),last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
 let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0,put=0;   // put: the slide in the address
@@ -409,6 +418,7 @@ const isProject=i=>i>0&&i<last;   // the first slide says where to start and the
 function mark(i){
  if(begun&&i!==now)beside=true;
  now=i;
+ if(past.contains(names[i]))past.open=true;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  named();
  $('#count').textContent=isProject(i)?`${i} / ${last-1}`:'';
@@ -418,13 +428,28 @@ function mark(i){
 /* ---- on a phone: the bar stays at the top with the name of the slide, and a press on it opens the list of a computer ---- */
 // The bar has the same words and colour as the filled name in the list.
 function named(){
- const b=names[now];
+ const b=names[now],all=reading===slides[0];   // a view such as #mistakes belongs to no one name
  where.style.setProperty('--own',b.style.getPropertyValue('--own'));
- $('#here-now').replaceChildren(...[...b.children].filter(c=>c.tagName!=='I').map(c=>c.cloneNode(true)));
+ $('#here-now').replaceChildren(...all?[$('#index .top span').cloneNode(true)]:[...b.children].filter(c=>c.tagName!=='I').map(c=>c.cloneNode(true)));
 }
 const listed=()=>index.hasAttribute('popover')&&index.matches(':popover-open');
 const shut=()=>{if(listed())index.hidePopover()};
-function list(i){index.showPopover();names[i].focus()}
+function list(i){folds();index.showPopover();names[i].focus()}
+// The decommissioned names are folded away where the list is long for the window, unless one of them shows.
+const past=$('.names details'),tight=matchMedia('(max-width:899px),(max-height:899px)');
+function folds(){past.open=!tight.matches||past.contains(names[now])}
+// The button and the list go where the person is: the bar of the phone, the bar of an open project or the top of a story.
+const can='popover'in HTMLElement.prototype;
+function place(){
+ if(!can)return;
+ shut();
+ const at=open?$('#bar'):reading?$(`[data-of="${view}"] .top`,stories):$('.go');
+ at.insertBefore(where,at.querySelector(':scope>.tongue,:scope>#prev'));
+ if(away())document.body.append(index);else if(index.parentElement===document.body)$('main').insertBefore(index,$('.go'));
+ const pop=Boolean(away())||!desk.matches;
+ if(pop)index.popover='auto';else index.removeAttribute('popover');
+ where.hidden=!pop||Boolean(open&&marked);   // a person from the site has the list of links there
+}
 const bar=()=>desk.matches?0:$('.go').offsetHeight;   // what the bar covers at the top of the window
 // On a phone the row takes the height of the slide that shows. During a swipe it only grows, from the middle of the way on.
 const desk=matchMedia('(min-width:900px)');
@@ -480,10 +505,17 @@ $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
 $('#all').onclick=()=>{if(index.hasAttribute('popover'))return list(1);names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
 const visit=i=>{show(i);const far=bar()-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})};
-names.forEach((b,i)=>b.onclick=()=>{shut();visit(i)});
-if('popover'in HTMLElement.prototype){
- const fits=()=>{shut();where.hidden=desk.matches;if(desk.matches)index.removeAttribute('popover');else index.popover='auto'};
- desk.addEventListener('change',fits);fits();
+// A name goes to its slide. With a project open it opens that one, and from a story it leaves the story.
+function choose(i){
+ if(!away())return visit(i);
+ const s=slides[i];
+ if(open){if(s===open)return;if(isProject(i)&&!('away'in s.dataset)){location.hash=s.id;return}}
+ if(!i){addEventListener('hashchange',()=>show(0,{jump:true}),{once:true});location.hash='#projects'}else location.hash=slideAt(i);
+}
+names.forEach((b,i)=>b.onclick=()=>{shut();choose(i)});
+tight.addEventListener('change',folds);folds();
+if(can){
+ desk.addEventListener('change',place);place();
  where.onclick=()=>list(now);
  index.addEventListener('toggle',e=>where.setAttribute('aria-expanded',e.newState==='open'));
  index.addEventListener('focusout',e=>{if(e.relatedTarget&&!index.contains(e.relatedTarget))shut()});   // the Tab key went on to the page
@@ -493,12 +525,16 @@ for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>visit(slides
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.
 box.addEventListener('click',e=>{if(e.target!==box)return;const i=slides.findIndex(s=>{const r=s.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(i>=0&&i!==now)show(i)});
 document.addEventListener('keydown',e=>{
- if(away()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const listed=names.includes(document.activeElement);
+ if(away()&&!listed)return;
  const from=listed?names.indexOf(document.activeElement):now;   // the Tab key can stand on another name than the slide that shows
  const to={ArrowRight:from+1,ArrowLeft:from-1,...(listed?{ArrowDown:from+1,ArrowUp:from-1,Home:0,End:last}:{})}[e.key];
  if(to===undefined)return;
- e.preventDefault();show(to);
+ e.preventDefault();
+ // With a project open, or a story, the keys only walk along the names. Enter goes there.
+ if(away()){const b=names[Math.max(0,Math.min(last,to))];if(past.contains(b))past.open=true;b.focus();return}
+ show(to);
  if(listed){keyed=true;names[now].focus()}
 });
 
@@ -545,7 +581,7 @@ function enter(item){
  root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
  for(const[id,x]of running)x.hidden=id!==item.id;
  for(const a of document.querySelectorAll('#bar .to'))a.dataset.id===item.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
- pick.value=item.id;title();
+ title();place();
  if(marked){$('#bar .back').href=`${HOME.address}#${item.id}`;$('#menu summary span').textContent=nameOf(item)}
  if(runs&&!asked)follow();
  f.focus();
@@ -557,7 +593,7 @@ function leave(){
  quiet(null);
  const item=away(),way=reading?.dataset.url?'.how':'.act a';open=null;hand=false;put=-1;
  if(reading){unread();scrollTo(0,0)}
- root.classList.remove('open');app.hidden=true;title();
+ root.classList.remove('open');app.hidden=true;title();place();
  show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
 }
 /* ---- how a project was built, before it opens. A project behind it stays as it was ---- */
@@ -568,6 +604,7 @@ function read(item,which=item.id,spot=''){
  reading=item;view=which;mark(slides.indexOf(item));
  root.classList.add('story');stories.hidden=false;stories.setAttribute('role','main');
  for(const a of stories.children)a.hidden=a.dataset.of!==which;
+ place();$('article:not([hidden]) .top',stories)?.classList.remove('stuck');
  title();if(which==='progress')bring.show();scrollTo(0,0);const start=spot?byName(spot):$('article:not([hidden]) h1',stories);start.focus({preventScroll:true});if(spot)start.scrollIntoView({behavior:'instant'});
 }
 function unread(){reading=null;view='';root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
@@ -594,7 +631,7 @@ function fromSite(){
   else a.href='#'+marked+a.dataset.id;
   $('div',menu).append(a);
  }
- pick.hidden=true;menu.hidden=false;
+ menu.hidden=false;place();
  menu.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>{menu.open=false})});
  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;$('summary',menu).focus()}});
  addEventListener('blur',()=>{menu.open=false});   // the person went on in the project
@@ -603,12 +640,7 @@ function fromSite(){
 }
 // The glow follows the pointer, as in the survival kit.
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const el of document.querySelectorAll('.light'))el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
-// With the arrow keys a person walks along the closed list, and Enter opens the choice. With a pointer the choice opens at once.
-let walk=false;
-pick.addEventListener('keydown',e=>{if(e.key==='Enter'&&open&&pick.value!==open.id){e.preventDefault();walk=false;location.hash=pick.value}else walk=/^(Arrow|Home|End|Page)|^.$/.test(e.key)&&!e.altKey&&e.key!==' '});
-pick.addEventListener('pointerdown',()=>{walk=false});
-pick.addEventListener('change',()=>{if(!walk)location.hash=pick.value;walk=false});
-pick.addEventListener('blur',()=>{if(open)pick.value=open.id});
+addEventListener('scroll',()=>{if(reading)$('article:not([hidden]) .top',stories)?.classList.toggle('stuck',scrollY>8)},{passive:true});
 // The name of the open project in the bar goes nowhere, so a press on it adds no step.
 for(const a of document.querySelectorAll('#bar .to'))a.addEventListener('click',e=>{if(a.getAttribute('aria-current')&&!a.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)e.preventDefault()});
 

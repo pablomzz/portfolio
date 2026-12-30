@@ -87,10 +87,11 @@ const name = (p) => `  <li><button type="button" aria-controls="${p.id}" data-st
 const alone = (id, drawing, en, spanish) => ` <ul>
   <li><button type="button" aria-controls="${id}" style='--own:${about.COLOUR};--d:${drawings.url(drawing).replace(/'/g, "%27")}'><i class="d" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></button></li>
  </ul>`;
-const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>
- <ul aria-labelledby="group-${g}">
+// The decommissioned ones open and close. page.html folds them away where the list is long for the window.
+const folding = (group, title, list) => (group === "past" ? ` <details open>\n <summary>${title.trim()}</summary>\n${list}\n </details>` : `${title}\n${list}`);
+const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => folding(g, ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>`, ` <ul aria-labelledby="group-${g}">
 ${list.map(name).join("\n")}
- </ul>`).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí");
+ </ul>`)).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí");
 
 // The corner and the size of the part of the picture that a phone shows, in per cent of the picture. --k makes the picture higher when the window is high, so no hole shows below it.
 const part = ({ left, top, width }) => `--z:${zoom({ width })};--k:${+(HIGH / (HIGH - top)).toFixed(4)};--l:${+(-100 * left / WIDE).toFixed(2)}%;--t:${+(-100 * top / HIGH).toFixed(2)}%`;
@@ -134,7 +135,6 @@ function page(projects, site) {
     total: projects.length,
     widths: JSON.stringify(small.WIDTHS),
     links: projects.map((p) => `  <a class="to" href="#${p.id}" data-id="${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
-    options: projects.map((p) => `   <option value="${p.id}" ${es(p, "name")}>${esc(p.name)}</option>`).join("\n"),
   };
   return fs.readFileSync(path.join(__dirname, "page.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, name) => parts[name]);
 }
