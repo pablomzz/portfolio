@@ -373,7 +373,7 @@ async function staysOpen(browser, url, projects) {
   await context.close();
 }
 
-// A person who came from the site of apps/site/ goes back there, and opens there what works there. The links are plain ones, because claude.ai blocks window.open.
+// A person who came from the site of apps/site/ has the same list as every other person. What lives on the site is a plain link there, because claude.ai blocks window.open.
 async function fromTheSite(browser, url, projects, width, locale, shots) {
   const { address, projects: here } = require("../site/site.json"), es = locale.startsWith("es"), errors = [], say = `from the site, ${locale} ${width}`;
   const context = await browser.newContext({ viewport: { width, height: 760 }, locale, reducedMotion: "reduce" });
@@ -383,28 +383,31 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   const page = await openPage(context, url + "#site--coreuta", errors), hash = () => new URL(page.url()).hash;
   const goes = async (press) => { const [tab] = await Promise.all([context.waitForEvent("page"), press()]); await tab.waitForURL(address + "**"); const at = tab.url(); await tab.close(); return at; };
   await frameOf(page, "coreuta");
-  const bar = () => page.evaluate(() => ({ back: document.querySelector("#bar .back").innerText, select: !!document.querySelector("#where")?.checkVisibility(), now: document.querySelector("#menu summary").innerText, over: document.documentElement.scrollWidth > innerWidth || document.querySelector("#bar").scrollWidth > document.querySelector("#bar").clientWidth, low: [...document.querySelectorAll("#bar a,#bar button,#bar summary")].filter((x) => x.checkVisibility() && x.getBoundingClientRect().height < 44).length }));
+  const bar = () => page.evaluate(() => ({ back: document.querySelector("#bar .back").innerText, list: !!document.querySelector("#where")?.checkVisibility(), now: document.querySelector("#here-now small")?.textContent, over: document.documentElement.scrollWidth > innerWidth || document.querySelector("#bar").scrollWidth > document.querySelector("#bar").clientWidth, low: [...document.querySelectorAll("#bar a,#bar button")].filter((x) => x.checkVisibility() && x.getBoundingClientRect().height < 44).length }));
+  const shown = () => page.evaluate(() => document.querySelector("#index").matches(":popover-open"));
+  const list = async () => { await page.click("#bar #where"); await unfold(page); };
   const first = await bar();
-  check(`${say}: the bar names the portfolio and the open project, and fits`, first.back === "Portfolio" && first.now === "Coreuta" && !first.select && !first.over && !first.low, first);
+  check(`${say}: the bar names the portfolio and the open project, opens the list, and fits`, first.back === "Portfolio" && first.now === "Coreuta" && first.list && !first.over && !first.low, first);
   const back = await goes(() => page.click("#bar .back"));
   check(`${say}: the way back goes to the slide of the project on the site`, back === address + "#coreuta", back);
-  await page.click("#menu summary");
+  await list();
   if (shots) await page.screenshot({ path: path.join(shots, `from-site-${es ? "es" : "en"}-${width}.png`) });
-  const list = await page.evaluate(() => [...document.querySelectorAll("#menu a")].map((a) => ({ href: a.href, blank: a.target === "_blank", name: a.textContent, seen: a.checkVisibility(), high: a.getBoundingClientRect().height, right: a.getBoundingClientRect().right <= innerWidth })));
-  const wrong = projects.filter((p, i) => { const a = list[i], out = p.id in here; return a?.name !== (es ? p.es : p).name || !a.seen || !a.right || a.high < 44 || a.blank !== out || (out ? a.href !== `${address}#${p.id}` : !a.href.endsWith(`#site--${p.id}`)); }).map((p) => p.id);
-  check(`${say}: the list opens on the site what works there, and the others here`, list.length === projects.length && !wrong.length, [wrong, list]);
+  const names = await page.evaluate(() => [...document.querySelectorAll(".names [aria-controls]")].map((a) => ({ id: a.getAttribute("aria-controls"), link: a.tagName === "A", href: a.href || "", blank: a.target === "_blank", arrow: getComputedStyle(a, "::after").content.includes("↗"), seen: a.checkVisibility(), high: a.getBoundingClientRect().height, right: a.getBoundingClientRect().right <= innerWidth })));
+  const there = { start: address, about: address + "#about", ...Object.fromEntries(Object.keys(here).map((id) => [id, `${address}#${id}`])) };
+  const wrong = names.filter((n) => { const to = there[n.id]; return !n.seen || !n.right || n.high < 44 || n.link !== Boolean(to) || n.arrow !== Boolean(to) || (to ? n.href !== to || !n.blank : false); });
+  check(`${say}: it is the list of every screen, and what lives on the site is a link there`, names.length === projects.length + 2 && !wrong.length, wrong);
   await page.addScriptTag({ content: AXE });
-  const found = await page.evaluate(async () => (await axe.run("#bar")).violations.map((v) => v.id));
-  check(`${say}: axe finds nothing in the bar`, !found.length, found);
-  const site = await goes(() => page.click(`#menu a[href$="#lo-justo"]`));
-  check(`${say}: a project of the site opens there, and the open one stays`, site === address + "#lo-justo" && hash() === "#site--coreuta" && !(await page.evaluate(() => document.querySelector("#menu").open)), [site, hash()]);
-  await page.click("#menu summary");
+  const found = await page.evaluate(async () => (await axe.run("#index")).violations.map((v) => v.id));
+  check(`${say}: axe finds nothing in the list`, !found.length, found);
+  const site = await goes(() => page.click('.names a[aria-controls="lo-justo"]'));
+  check(`${say}: a project of the site opens there, and the open one stays`, site === address + "#lo-justo" && hash() === "#site--coreuta" && !(await shown()), [site, hash()]);
+  await page.click("#bar #where");
   await page.keyboard.press("Escape");
-  check(`${say}: Escape closes the list, and the focus stays on it`, await page.evaluate(() => !document.querySelector("#menu").open && document.activeElement.tagName === "SUMMARY"));
-  await page.click("#menu summary");
-  await page.click('#menu a[href$="#site--job-funnel"]');
+  check(`${say}: Escape closes the list, and the focus goes back to its button`, !(await shown()) && await page.evaluate(() => document.activeElement.id === "where"));
+  await list();
+  await page.click('.names button[aria-controls="job-funnel"]');
   const funnel = await frameOf(page, "job-funnel");
-  check(`${say}: a project that needs claude.ai opens here, and the way back follows it`, hash() === "#site--job-funnel" && await page.getAttribute("#bar .back", "href") === address + "#job-funnel" && await page.innerText("#menu summary") === "Job Funnel" && context.pages().length === 1, hash());
+  check(`${say}: a project that needs claude.ai opens here, and the way back follows it`, hash() === "#site--job-funnel" && await page.getAttribute("#bar .back", "href") === address + "#job-funnel" && (await bar()).now === "Job Funnel" && !(await shown()) && context.pages().length === 1, hash());
   // A link inside a project follows the same rule.
   await funnel.evaluate(() => { (document.querySelector("dialog[open]") || document.body).insertAdjacentHTML("afterbegin", '<a id="out" href="https://claude.ai/artifact/PQwCrtzJ5JDzMan9ad3jnB#cuatro" style="position:fixed;z-index:9999;top:0;left:0">x</a><a id="in" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion" style="position:fixed;z-index:9999;top:0;left:40px">y</a>'); });
   const inside = await goes(() => funnel.click("#out"));
@@ -413,7 +416,7 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   await (await frameOf(page, "ai-coach-kit")).waitForFunction(() => localStorage.getItem("rs2.goal") === "aen");
   check(`${say}: and one to a project that needs claude.ai opens here`, hash() === "#site--ai-coach-kit" && context.pages().length === 1, hash());
   await page.click("#bar .tongue");
-  const turned = await page.evaluate(() => [document.querySelector("#bar .back").innerText, document.querySelector("#menu summary").innerText, document.querySelector('#menu a[href$="#cena-resuelta"]').textContent]);
+  const turned = await page.evaluate(() => [document.querySelector("#bar .back").innerText, document.querySelector("#here-now small").textContent, document.querySelector('.names [aria-controls="cena-resuelta"] small').textContent]);
   check(`${say}: a change of language changes the list`, turned.join() === `Portfolio,AI Coach Kit,${es ? "Dinner, Decided" : "Cena Resuelta"}`, turned);
   await page.reload();
   await frameOf(page, "ai-coach-kit");
@@ -421,7 +424,7 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   await page.goto("about:blank");
   await page.goto(url + "#coreuta");
   await frameOf(page, "coreuta");
-  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects" && !(await page.isVisible("#menu")) && await page.evaluate(() => [...document.querySelectorAll("#bar .to")].every((a) => a.getAttribute("href").startsWith("#") && !a.target)));
+  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects" && await page.isVisible("#where") && !(await page.evaluate(() => document.querySelectorAll(".names a").length)));
   check(`${say}: no page errors`, !errors.length, errors);
   await context.close();
 }
