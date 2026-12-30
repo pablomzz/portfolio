@@ -32,12 +32,40 @@ main{position:relative;display:grid;grid-template:"by go" "slides slides" "names
 h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .here{display:none}
 .go{grid-area:go;display:flex;align-items:center;padding:6px calc(var(--gutter) - 8px) 0 0}
-.go span{min-width:44px;margin:0 -7px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}.go span:empty{display:none}
-.go button{border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
-.go button::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
+#count{min-width:44px;margin:0 -7px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}#count:empty{display:none}
+.go button:where(#prev,#next){border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+.go button:where(#prev,#next)::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
 .go #next::before{rotate:225deg;translate:-2px}
-.go button:hover{background:var(--hover)}
+.go button:where(#prev,#next):hover{background:var(--hover)}
 .go [aria-disabled=true]{opacity:.35;cursor:default}
+
+/* A computer has the list on the page, and so does a browser without popovers. A phone has it behind the name in the bar. */
+#index:not([popover]){display:contents}#index:not([popover]) .top,#where[hidden]{display:none}
+@media(max-width:899px){
+ main{display:flex;flex-direction:column;align-items:stretch}
+ .go{order:1;position:sticky;top:0;z-index:3;gap:0;padding:6px calc(var(--gutter) - 8px) 6px var(--gutter);background:var(--ground)}
+ .go:has(#where:not([hidden])) #prev{margin-left:auto}
+ #count{min-width:48px;margin:0}
+ .slides{order:2;margin-top:4px}.names{order:3}footer{order:4}
+ #where{display:flex;align-items:center;gap:10px;min-height:44px;max-width:calc(100% - 140px);margin-right:8px;padding:4px 16px 4px 14px;border:0;border-radius:99px;background:var(--own);color:#fff;font:500 14px/1.2 var(--sans);text-align:left;cursor:pointer}
+ #where i{flex:none;width:16px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+ #where small{display:block;font:400 12px/1.25 var(--sans)}
+ #index[popover]{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0 0 24px;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 40px #0006}
+ #index::backdrop{background:#0009}
+ #index:popover-open{transition:translate .2s}@starting-style{#index:popover-open{translate:-100% 0}}
+ html:has(#index:popover-open){overflow:hidden}
+ /* A press outside only closes the list: what lies under it takes no press. */
+ main:has(#index:popover-open){pointer-events:none}#index:popover-open{pointer-events:auto}
+ #index .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 8px 6px 22px;background:var(--ground);font:400 21px/1.2 var(--serif)}
+ .shut{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+ .shut::before,.shut::after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2px;background:currentColor;rotate:45deg}.shut::after{rotate:-45deg}
+ /* As on a computer: one column, the same type, and the decommissioned ones by their names alone. */
+ #index[popover] .names{padding:0 12px}#index .names h2{margin:12px 10px 2px}
+ #index[popover] .names ul{display:block}#index[popover] .names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
+ #index[popover] .names button{padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif)}
+ #index[popover] .names [aria-labelledby=group-past] .d{width:26px;height:26px}#index[popover] .names [aria-labelledby=group-past] .d::before{width:14px;height:14px}
+ #index[popover] .names [aria-labelledby=group-past] button{gap:14px;padding-left:11px;font-size:0}#index[popover] .names [aria-labelledby=group-past] small{font-size:15px}
+}
 
 /* A native scroller: a finger, a trackpad and the arrow keys all work. The edge of the next slide always shows.
    Below 900 pixels the row is as high as the slide that shows (fit), so a long slide does not enlarge the pictures of the others. */
@@ -166,7 +194,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .shot{min-height:0;margin-right:calc(-1*clamp(28px,4vw,64px));border-radius:14px 0 0 0}
  .more{overflow:auto;padding:24px 28px;margin-bottom:28px;font-size:16px}.more p{max-width:64ch}
  .go{grid-area:slides;justify-self:end;position:sticky;z-index:1;top:44px;margin:44px calc(var(--next) + 16px + var(--gap) + 28px) 0 0;padding:0;border-radius:99px;background:color-mix(in oklab,var(--ground) 78%,transparent)}
- .go span{min-width:52px;margin:0;font-size:14px}
+ #count{min-width:52px;margin:0;font-size:14px}
 }
 /* Four cards. With room, each one has its picture on top: four in a row, or two and two on a tall window. A small window keeps the row of the phone, two by two. */
 @media(min-width:1200px),(min-width:900px) and (min-height:1000px){
@@ -180,7 +208,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
 @media(min-width:900px){.can{max-width:1040px}.slide:is(.me,.start){overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(forced-colors:active){.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] .d,.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] .d::after{forced-color-adjust:none;background:CanvasText}}
+@media(forced-colors:active){#where,#index[popover]{border:1px solid}.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] .d,.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] .d::after{forced-color-adjust:none;background:CanvasText}}
 /* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
    It is on each slide, and on the screen while a project opens. A slide has no lines of light, because so many of them slow down a phone. */
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
@@ -280,10 +308,14 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 <main>
  <div class="by"><h1>Pablo Mazzeo</h1><button type="button" class="tongue" lang="es">Español</button></div>
  <p class="here" data-es="Transformación y adopción de IA">AI transformation and enablement</p>
- <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos">
+ <div id="index">
+  <p class="top"><span data-es="Todos los proyectos">All projects</span><button type="button" class="shut" popovertarget="index" popovertargetaction="hide" aria-label="Close the list" data-es-label="Cerrar la lista"></button></p>
+  <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos">
 {{names}}
- </nav>
+  </nav>
+ </div>
  <div class="go">
+  <button type="button" id="where" aria-controls="index" aria-expanded="false" hidden><i aria-hidden="true"></i><span class="vh" data-es="Todos los proyectos. Ahora:">All projects. Now:</span> <span id="here-now"></span></button>
   <button type="button" id="prev" aria-label="Previous project" data-es-label="Proyecto anterior"></button><span id="count" aria-hidden="true"></span><button type="button" id="next" aria-label="Next project" data-es-label="Proyecto siguiente"></button>
  </div>
  <section class="slides" id="slides" aria-roledescription="carousel" data-es-role="carrusel" aria-label="Projects" data-es-label="Proyectos">
@@ -318,7 +350,7 @@ const SITE={{site}};
 // On claude.ai: the site, and the projects that open on it. marked is "site--" for a person who came from there (#site--coreuta).
 const HUB='{{hub}}',HOME={{home}};let marked='';
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
-const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
+const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],index=$('#index'),where=$('#where'),last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames'),pick=$('#pick');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
 // away: the carousel does not show, because a project is open or a person reads how one was built.
 let now=0,open=null,reading=null,view='',part='',lang='en',aim=null,tries=0,seen=-1,hand=false,swiped=false,keyed=false,ready=false,begun=false,timer=0,rest=0,wide=0,put=0;   // put: the slide in the address
@@ -332,6 +364,7 @@ function speak(l){
  for(const[key,name]of[['Label','aria-label'],['Role','aria-roledescription']])for(const el of document.querySelectorAll(`[data-es-${key.toLowerCase()}]`)){el.dataset['en'+key]??=el.getAttribute(name);el.setAttribute(name,el.dataset[l+key])}
  for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
  title();
+ named();
  if(open)$('#menu summary span').textContent=nameOf(open);
  pictures();
  if(begun)bring.show();
@@ -377,10 +410,22 @@ function mark(i){
  if(begun&&i!==now)beside=true;
  now=i;
  names.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+ named();
  $('#count').textContent=isProject(i)?`${i} / ${last-1}`:'';
  $('#prev').setAttribute('aria-disabled',i===0);$('#next').setAttribute('aria-disabled',i===last);
  pictures();fit(true);
 }
+/* ---- on a phone: the bar stays at the top with the name of the slide, and a press on it opens the list of a computer ---- */
+// The bar has the same words and colour as the filled name in the list.
+function named(){
+ const b=names[now];
+ where.style.setProperty('--own',b.style.getPropertyValue('--own'));
+ $('#here-now').replaceChildren(...[...b.children].filter(c=>c.tagName!=='I').map(c=>c.cloneNode(true)));
+}
+const listed=()=>index.hasAttribute('popover')&&index.matches(':popover-open');
+const shut=()=>{if(listed())index.hidePopover()};
+function list(i){index.showPopover();names[i].focus()}
+const bar=()=>desk.matches?0:$('.go').offsetHeight;   // what the bar covers at the top of the window
 // On a phone the row takes the height of the slide that shows. During a swipe it only grows, from the middle of the way on.
 const desk=matchMedia('(min-width:900px)');
 function fit(grow){if(desk.matches||away())return;const high=slides[now].offsetHeight,was=parseFloat(box.style.height)||0;if(high)box.style.height=(grow?Math.max(high,was):high)+'px'}
@@ -404,7 +449,7 @@ function settle(){
  slides.forEach((s,n)=>{s.inert=n!==i;if(n!==i)details(s,false)});
  fit();
  // A swipe from far down a long slide arrives at the start of the new one, not at what stands below it. A person who walks along the names stays there.
- if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<-40&&(swiped||!names.includes(document.activeElement)))scrollTo({top:0,behavior:'instant'});
+ if(old&&begun&&!desk.matches&&box.getBoundingClientRect().top<bar()-40&&(swiped||!names.includes(document.activeElement)))scrollTo({top:0,behavior:'instant'});
  if(old)swiped=false;
  if(keyed){keyed=false;if(!desk.matches)setTimeout(()=>{if(names.includes(document.activeElement))document.activeElement.scrollIntoView({block:'nearest'})},300)}   // the row has its new height, and the names below it moved
  if(held&&begun)$('.act a',slides[i]).focus({preventScroll:true});
@@ -433,9 +478,16 @@ new ResizeObserver(()=>{if(box.clientWidth>99&&!away()&&(desk.matches||box.clien
 addEventListener('resize',()=>{if(away()||hand)return;if(aim===null)aim=now;tries=0;clearTimeout(rest);clearTimeout(timer);timer=setTimeout(settle,140)});
 $('#prev').onclick=()=>show(now-1);
 $('#next').onclick=()=>show(now+1);
-$('#all').onclick=()=>{names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
-const visit=i=>{show(i);const far=-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})};
-names.forEach((b,i)=>b.onclick=()=>visit(i));
+$('#all').onclick=()=>{if(index.hasAttribute('popover'))return list(1);names[1].focus({preventScroll:true});$('.names h2').scrollIntoView({behavior:still.matches?'instant':'smooth'})};
+const visit=i=>{show(i);const far=bar()-box.getBoundingClientRect().top;if(far>0)scrollTo({top:0,behavior:still.matches||far>600?'instant':'smooth'})};
+names.forEach((b,i)=>b.onclick=()=>{shut();visit(i)});
+if('popover'in HTMLElement.prototype){
+ const fits=()=>{shut();where.hidden=desk.matches;if(desk.matches)index.removeAttribute('popover');else index.popover='auto'};
+ desk.addEventListener('change',fits);fits();
+ where.onclick=()=>list(now);
+ index.addEventListener('toggle',e=>where.setAttribute('aria-expanded',e.newState==='open'));
+ index.addEventListener('focusout',e=>{if(e.relatedTarget&&!index.contains(e.relatedTarget))shut()});   // the Tab key went on to the page
+}
 // A question on the first slide goes to its project, and the focus goes along.
 for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>visit(slides.indexOf(byId(b.dataset.go)));
 // The edge of a neighbour is a button too. It is inert, so the press arrives at the scroller.

@@ -809,12 +809,14 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".slide[data-url]")].map((s) => [s.id, { slide: s.querySelector(".status")?.textContent, built: document.querySelector(`[data-of="${s.id}"] .status`)?.textContent, own: getComputedStyle(s).getPropertyValue("--own"), button: getComputedStyle(s.querySelector(".act a")).backgroundColor }])));
   check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && ["mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].every((id) => said[id].slide === (es ? "Discontinuado" : "Decommissioned")) && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")) && ["augenloop-toolkit", "roleplay-academy", "cordoba-cultural"].every((id) => said[id].slide === (es ? "Prototipo" : "Prototype")), said);
   // The ring of an icon says the status by its shape, so a person who does not see its colour reads it too.
+  await openList(page);
   const rings = await page.evaluate(() => {
     const shape = (i) => { const s = getComputedStyle(i), line = getComputedStyle(i, "::after"); return parseFloat(s.borderTopWidth) < 1.5 ? "none" : line.content !== "none" && line.content !== "normal" ? "crossed" : s.borderTopStyle; };
     return { key: [...document.querySelectorAll(".names .key")].map((k) => k.textContent.trim()), names: Object.fromEntries([...document.querySelectorAll(".names button")].map((b) => { const i = b.querySelector(".d"); return [b.getAttribute("aria-controls"), { shape: shape(i), seen: i.checkVisibility(), heard: b.textContent }]; })) };
   });
   const SHAPES = { published: "solid", prototype: "dashed", decommissioned: "crossed" }, WORDS = es ? { published: "Publicado", prototype: "Prototipo", decommissioned: "Discontinuado" } : { published: "Published", prototype: "Prototype", decommissioned: "Decommissioned" };
   check(at + "the ring of each icon in the names shows the status, and the button says it in words", readList().every((p) => rings.names[p.id].shape === SHAPES[p.status] && rings.names[p.id].seen === width >= 360 && rings.names[p.id].heard.includes(WORDS[p.status])) && rings.names.about.shape === "none", rings.names);
+  if (await listed(page)) await page.keyboard.press("Escape");
   // The owner asked to take the key away on 29 December 2026. The ring stays, and each button and slide says the status in words.
   check(at + "the menu has no key to the rings", !rings.key.length, rings.key);
   // The owner asked for this on 29 December 2026: About me is not one more project.
