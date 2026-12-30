@@ -749,7 +749,8 @@ const STORIES = [
     await page.frameLocator('#frames iframe[src^="projects/coreuta/"]').locator('#nav a[href="#oido"]').click();
     await page.waitForFunction(() => location.hash === "#coreuta--oido");
     const steps = await page.evaluate(() => history.length);
-    await page.click('#bar .to[aria-current="page"]');
+    await page.click("#bar #where");
+    await page.click('.names [aria-current="true"]');
     const same = steps === await page.evaluate(() => history.length);
     await page.evaluate(() => { location.hash = "lo-justo"; });
     await page.waitForTimeout(800);
