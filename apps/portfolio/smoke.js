@@ -114,7 +114,10 @@ const read = () => {
     low: [...document.querySelectorAll("button,.act a,#bar a,#bar select")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length,
   };
 };
-const choose = (page, id) => page.click(`.names [aria-controls="${id}"]`);
+// On a phone the list is closed, and the bar opens it. A browser without the bar, or a computer, has the list on the page.
+const openList = async (page) => { if (await page.isVisible("#where") && !(await page.isVisible("#index"))) await page.click("#where"); };
+const choose = async (page, id) => { await openList(page); await page.click(`.names [aria-controls="${id}"]`); };
+const listed = (page) => page.evaluate(() => Boolean(document.querySelector("#index:popover-open")));
 const stands = (page, id) => page.waitForFunction((x) => { const s = document.getElementById(x), i = s.querySelector("img"), box = s.parentElement; return !s.inert && document.querySelectorAll(".slide:not([inert])").length === 1 && (!i || (i.complete && i.naturalWidth > 0)) && Math.abs(box.scrollLeft - Math.min(s.offsetLeft - box.firstElementChild.offsetLeft, box.scrollWidth - box.clientWidth)) < 2; }, id);
 
 async function openPage(context, url, errors) {
@@ -228,6 +231,7 @@ async function moves(browser, url, projects) {
   await first();
   await page.click("#all");
   await page.waitForTimeout(700);
+  check("All the projects opens the list", await listed(page));
   check("All the projects goes to the names, and the focus goes along", await page.evaluate(() => { const b = document.querySelector(".names [aria-controls]:not([aria-controls=start])"), r = b.getBoundingClientRect(); return document.activeElement === b && r.top >= 0 && r.bottom <= innerHeight; }));
   await page.addStyleTag({ content: "*{overflow-anchor:none}" });   // Safari does not hold the place of what a person looks at
   await page.keyboard.press("ArrowDown");
@@ -248,6 +252,7 @@ async function moves(browser, url, projects) {
   await goes("the arrow key", ids[3], () => page.keyboard.press("ArrowRight"));
   check("the focus goes along to the new slide", await page.evaluate((id) => document.activeElement === document.querySelector(`#${id} .act a`), ids[3]));
   check("a change is told to a person who does not see it", (await page.textContent("#told")) === `${projects[3].name}, 4 of ${projects.length}`, await page.textContent("#told"));
+  await openList(page);
   await page.focus(`.names [aria-controls="${ids[3]}"]`);
   // The focus can be on another name than the slide that shows, because the Tab key goes through all of them.
   await page.focus(`.names [aria-controls="${ids[7]}"]`);
@@ -257,6 +262,33 @@ async function moves(browser, url, projects) {
   check("the slide about Pablo has no number", (await page.textContent("#count")) === "" && (await page.textContent("#told")) === about.name, await page.textContent("#told"));
   await goes("no way past the last one", "about", () => page.keyboard.press("ArrowRight"));
   check("the arrow says that it is the end", (await page.getAttribute("#next", "aria-disabled")) === "true" && (await page.getAttribute("#prev", "aria-disabled")) === "false");
+  // The owner asked on 30 December 2026 for better navigation on a phone: the list of a computer, one press away from anywhere.
+  await page.keyboard.press("Escape");
+  check("Escape closes the list, and the slide stays", !(await listed(page)) && await stands(page, "about").then(() => true, () => false));
+  await goes("the last project", ids.at(-1), () => page.click("#prev"));
+  check("the place lies on neither arrow, with two numbers on each side", await page.evaluate(() => { const [a, c, b] = ["#prev", "#count", "#next"].map((x) => document.querySelector(x).getBoundingClientRect()); return a.right <= c.left && c.right <= b.left; }));
+  await page.evaluate(() => scrollTo(0, 500));
+  const bar = await page.evaluate(() => { const w = document.querySelector("#where"), r = w?.getBoundingClientRect(); return { far: scrollY, top: r?.top, bottom: r?.bottom, text: w?.textContent }; });
+  check("from far down a slide, the bar stays and names the slide that shows", bar.far > 100 && bar.top >= 0 && bar.bottom <= 80 && bar.text.includes(projects.at(-1).name), bar);
+  await page.click("#where", { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(400);
+  const list = await page.evaluate(() => { const i = document.querySelector("#index")?.getBoundingClientRect(), f = document.activeElement, r = f.getBoundingClientRect(); return { left: i?.left, width: i?.width, focus: f.getAttribute("aria-controls"), seen: r.top >= 0 && r.bottom <= innerHeight, open: document.querySelector("#where")?.getAttribute("aria-expanded") }; });
+  check("a press on the name opens the list at the left, on the name of that slide", await listed(page) && list.left === 0 && list.width < 390 && list.focus === ids.at(-1) && list.seen && list.open === "true", list);
+  await goes("a name in the list goes to its project", ids[2], () => choose(page, ids[2]));
+  check("and the list closes, at the top of the new slide", !(await listed(page)) && await page.evaluate((id) => document.querySelector(`#${id} h2`).getBoundingClientRect().top >= document.querySelector("#where").getBoundingClientRect().bottom, ids[2]));
+  await openList(page);
+  await page.mouse.click(380, 400);
+  check("a press outside closes the list, and the slide stays", !(await listed(page)) && await stands(page, ids[2]).then(() => true, () => false));
+  await openList(page);
+  await page.click("#index .shut", { timeout: 2000 }).catch(() => {});
+  check("the close button closes the list", !(await listed(page)));
+  await openList(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(400);
+  check("a window that gets wide has the list on the page again, and no bar", await page.evaluate(() => !document.querySelector("#index:popover-open") && document.querySelector(".names").checkVisibility() && !document.querySelector("#where").checkVisibility()));
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.waitForTimeout(400);
+  await goes("a name far away, again", "about", () => choose(page, "about"));
   await goes("a name far away", ids[4], () => choose(page, ids[4]));
   // What a project does stands in the place of its picture, and closes when its slide goes.
   const details = `#${ids[4]} .act button`, more = `#${ids[4]}-more`;
