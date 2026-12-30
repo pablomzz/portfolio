@@ -34,7 +34,7 @@ const SAVED = (() => {
     "movie-picks": { keys: /^moviepicks\.(board|view)$/, work: [[/board$/, "your picks and your watchlist", "tus recomendadas y tu lista"]] },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
-    "ai-signals": { keys: /^ai-signals\.font$/ },   // the reading face, which is no work of a person
+    "ai-signals": null,   // the page keeps nothing of its own in the browser
     "cena-resuelta": { keys: /^cena-resuelta\.v1$/, work: [[/./, "your dinners", "tus cenas"]] },
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
   };

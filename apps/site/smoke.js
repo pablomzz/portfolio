@@ -246,6 +246,7 @@ async function whole(browser, origin, root, shots) {
     const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script, serviceWorkers: "block" }), errors = [];
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
     const page = await context.newPage(); page.setDefaultTimeout(6000);
+    page.setDefaultNavigationTimeout(15000);   // the pages load side by side, and the guide is heavy
     page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
     page.on("response", (r) => { if (r.url().startsWith(origin) && r.status() >= 400) errors.push(r.url()); });
     await page.goto(`${origin}/${at}`); if (script) await page.waitForSelector("body[data-ready], #slides, main", { state: "attached" }); await page.waitForTimeout(500);

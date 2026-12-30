@@ -10,7 +10,7 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 - The menu has no key to the rings. Each button and slide says the status in words.
 - "About me" stands apart from the projects, with a line above it.
 - On a computer, each group of names is one column, the decommissioned ones too.
-- The text font is Inter, in every project. One exception since 30 December 2026: AI Adoption Signals is read in OpenDyslexic, and one button gives Inter. [The studio](../apps/portfolio/STUDIO.md) has the other rules of the look.
+- The text font is Inter, in every project. AI Adoption Signals tried OpenDyslexic on 30 December 2026, and the owner went back to Inter the same day. [The studio](../apps/portfolio/STUDIO.md) has the other rules of the look.
 - Each text is in English and in Spanish. The Spanish says "vos" and names no gender ([conventions](../CLAUDE.md)).
 
 ## The projects

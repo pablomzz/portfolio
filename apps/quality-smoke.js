@@ -216,19 +216,15 @@ const STORIES = [
     }
     is(!weak.length, weak);
   }]),
-  ["ai-signals", "on a small phone the reading font loads, a shared link opens its story, and the choice of Inter stays", async (browser, origin, is) => {
+  ["ai-signals", "on a small phone a shared link opens its story, and a story of a seller says so", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/ai-signals/index.html", { ...PHONE, reducedMotion: "reduce" });
-    await page.evaluate(() => document.fonts.ready);
-    const loaded = await page.evaluate(() => [...document.fonts].some((f) => f.family.replace(/"/g, "") === "OpenDyslexic" && f.status === "loaded"));
     // The oldest story is not on the first screen, so its link must bring it there.
     const last = await page.evaluate(() => [...document.querySelectorAll(".story")].pop().id);
     await page.evaluate((id) => { location.hash = id; }, last);
     await page.waitForTimeout(300);
     const seen = await page.evaluate((id) => { const li = document.getElementById(id); return { shown: li.checkVisibility(), focus: document.activeElement === li.querySelector("h3"), top: Math.round(li.getBoundingClientRect().top) }; }, last);
-    await page.click('[data-face="inter"]');
-    await page.reload();
-    const face = await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily);
-    is(loaded && seen.shown && seen.focus && Math.abs(seen.top) < 200 && /^"?Inter/.test(face) && !errors.length, { loaded, seen, face, errors });
+    const marked = await page.evaluate(() => [document.querySelectorAll(".story .sells").length, [...document.querySelectorAll("#kind option")].map((o) => o.value).includes("vendor")]);
+    is(seen.shown && seen.focus && Math.abs(seen.top) < 200 && marked[0] > 0 && !marked[1] && !errors.length, { seen, marked, errors });
     await context.close();
   }],
   ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {

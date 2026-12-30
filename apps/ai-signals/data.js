@@ -3,10 +3,10 @@ const fs = require("fs");
 const path = require("path");
 
 const TOPICS = ["adoption", "impact", "measurement", "skills", "change", "governance"];
-const KINDS = ["study", "survey", "vendor", "opinion", "policy"];
+const KINDS = ["study", "survey", "usage", "opinion", "policy"];
 const TEXTS = ["title", "says", "why", "care"];
 // The whole data goes into the page, so no field that is not on this list gets in.
-const FIELDS = ["id", "date", "topic", "kind", "source", "url", "latam", "en", "es"];
+const FIELDS = ["id", "date", "topic", "kind", "source", "url", "latam", "sells", "en", "es"];
 // The page is for any reader, so no text speaks of one person's own plans.
 const PRIVATE = /\b(job search|your interview|hiring manager|recruiter|b[úu]squeda laboral|tu entrevista)\b/i;
 const CONTRACTION = /\b\w+(n't|'re|'ve|'ll|'d|'m)\b|\b(it|that|there|what|who)'s\b/i;
@@ -29,6 +29,7 @@ function problems(data) {
     if (!KINDS.includes(s.kind)) bad(`needs a kind of source: ${KINDS.join(", ")}`);
     if (!/^https:\/\/[\w.-]+\/\S*$/.test(s.url || "")) bad("needs the https address of its source");
     if (!String(s.source || "").trim()) bad("needs the name of its source");
+    if ("sells" in s && s.sells !== true) bad("has \"sells\" that is not true: leave it out when nobody in the story sells what it reports on");
     for (const k of Object.keys(s)) if (!FIELDS.includes(k)) bad(`has a field that is not known: ${k}`);
     if (PRIVATE.test(`${s.source} ${s.url}`)) bad("has a source that is not for any reader");
     for (const lang of ["en", "es"]) {
