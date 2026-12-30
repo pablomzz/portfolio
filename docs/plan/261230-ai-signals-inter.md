@@ -14,6 +14,13 @@ The filter mixed two questions: what sort of evidence a story rests on, and who 
 - `kind` is the sort of evidence only: study, survey, usage data, opinion or interviews, draft rule or standard.
 - `sells: true` marks a story of a company that sells what it reports on. The story says it in one sentence. It is not a filter.
 
+Added the same day: the owner found the share on LinkedIn poor, with no text.
+
+- The LinkedIn button brings a post text: headline, note for AI champions, step, limit, source and link.
+- A computer opens LinkedIn's feed page with the text in the post box. LinkedIn does not promise this, so the text is in the clipboard too.
+- A phone opens LinkedIn's share page, which shows the link. The person pastes the text.
+- A shared link of the project shows a picture that can be read when small (`apps/site/pictures/`).
+
 Skills: none
 Prompt: none
 
