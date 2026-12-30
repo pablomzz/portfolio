@@ -19,7 +19,7 @@ Skills: none
 Prompt: none
 
 ## Files to change, in order
-1. `apps/portfolio/smoke.js`: the cases, which fail first.
+1. `apps/portfolio/smoke.js` and `apps/quality-smoke.js`: the cases, which fail first.
 2. `apps/portfolio/page.html`: the bar, the list and their script.
 3. `apps/portfolio/README.md` and `docs/decisions.md`.
 
