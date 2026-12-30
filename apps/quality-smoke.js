@@ -780,6 +780,7 @@ const STORIES = [
       const opened = hash().split("--")[0];
       await page.goBack();
       const back = await stands(id), now = hash();
+      if (width < 900) await page.click("#where");   // on a phone the list is closed, and the bar opens it
       await page.click('.names [aria-controls="about"]');
       await stands("about");
       await page.waitForFunction(() => location.hash === "#projects--about", null, { timeout: 3000 }).catch(() => {});
