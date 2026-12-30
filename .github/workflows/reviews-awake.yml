@@ -25,7 +25,11 @@ jobs:
           set -euo pipefail
           url=$(jq -r .reviews.url apps/site/site.json); key=$(jq -r .reviews.key apps/site/site.json)
           if [ -z "$url" ]; then echo "No database in site.json"; exit 0; fi
-          curl --fail --silent --show-error --retry 3 -H "apikey: $key" -H "content-type: application/json" -d '{"p_project":"mas-cerca"}' "$url/rest/v1/rpc/read_reviews" -o numbers.json
-          jq 'map_values({n, average, waiting})' numbers.json
-          waiting=$(jq '[.[].waiting] | add // 0' numbers.json)
+          # Every project that has ratings, so a comment that waits in any of them is counted.
+          waiting=0
+          for project in $(jq -r 'keys[]' apps/reviews/tools.json); do
+            curl --fail --silent --show-error --retry 3 -H "apikey: $key" -H "content-type: application/json" -d "{\"p_project\":\"$project\"}" "$url/rest/v1/rpc/read_reviews" -o numbers.json
+            echo "== $project"; jq 'map_values({n, average, waiting})' numbers.json
+            waiting=$((waiting + $(jq '[.[].waiting] | add // 0' numbers.json)))
+          done
           if [ "$waiting" -gt 0 ]; then echo "::notice title=Comments wait for the owner::$waiting comment(s) wait in the table reviews"; fi

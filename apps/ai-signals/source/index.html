@@ -159,7 +159,7 @@ function ageText(n){
   return "Over a year old";
 }
 const level=(n)=>(n<=2?3:n<=7?2:n<=30?1:0);
-const GROUPS=[{id:"week",upTo:7,title:"This week"},{id:"month",upTo:30,title:"Earlier this month"},{id:"older",upTo:Infinity,title:"Older"}];
+const GROUPS=[{id:"week",upTo:7,title:"This week"},{id:"month",upTo:30,title:"Earlier, in the last 30 days"},{id:"older",upTo:Infinity,title:"Older"}];
 
 /* ---- which stories show: newest first, by the day of the source ---- */
 const STORIES=D.stories.map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date)||a.i-b.i).map((x)=>x.s);

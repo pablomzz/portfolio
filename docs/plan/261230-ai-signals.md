@@ -24,12 +24,19 @@ Prompt: none
 1. `apps/ai-signals/`: data, rules, cases, page and build.
 2. `apps/reviews/`: the like and the comment of a story, and the rule of the database for the ids of stories.
 3. `apps/site/`: the short address of each story.
-4. `apps/projects.json`, `apps/languages/`, `apps/portfolio/` (story, look, pictures, question), `ops/projects.json`, `refresh/`.
+4. `apps/projects.json`, `apps/languages/`, `apps/portfolio/` (story, look, pictures, card), `ops/projects.json`, `refresh/`.
+5. What comes with a new project: `apps/README.md`, `apps/check-pages.js`, `apps/quality-smoke.js`, `THIRD-PARTY.md`, `docs/decisions.md`, `docs/sdlc/breaks.md`, `refresh/README.md`, `refresh/ai-signals.md`.
+6. Added the same day, at the owner's ask: AI Adoption Signals is the fourth card of the first slide, with a "New" stamp (`apps/portfolio/start.json`, `start.js`, `page.html`, `apps/site/share.js`).
+7. From the review: `.github/workflows/reviews-awake.yml` counts the comments that wait in every project.
+8. `docs/reviews/261230-ai-signals.md`: who read the change, and what became of each finding.
 
 ## Risk and the test that covers it
 - Risk: a number that a source does not say. Test: a person opens each link, and `node apps/ai-signals/data-test.js` asks for the source and the limit of each story.
 - Risk: the new rule of the database lets through more than stories. Test: `npm run check:reviews` asks the real rules and the stand-in the same questions.
 - Removed callers: none.
+
+## Order of release
+The new `setup.sql` and `visits.sql` run on the database before the merge, because a merge publishes the site.
 
 ## Not in this change
 A merge or a publish. The owner says yes first. The migration of the database is run by the owner's assistant, not by this change.
@@ -39,4 +46,4 @@ A merge or a publish. The owner says yes first. The migration of the database is
 - Lagging measure: visits, likes and comments of the page.
 
 ## Status
-Proposed
+Built, waiting for the owner

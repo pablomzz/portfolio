@@ -314,7 +314,7 @@
    "id": "n261216-1",
    "date": "2026-12-16",
    "topic": "change",
-   "kind": "survey",
+   "kind": "vendor",
    "source": "PR Newswire",
    "url": "https://www.prnewswire.com/news-releases/companies-rethinking-work-talent-and-operating-model-fully-report-stronger-ai-results-yet-only-9-have-done-so---bain--co-survey-302967668.html",
    "en": {
@@ -380,7 +380,7 @@
    "id": "n261214-1",
    "date": "2026-12-14",
    "topic": "change",
-   "kind": "survey",
+   "kind": "vendor",
    "source": "Fast Company",
    "url": "https://www.fastcompany.com/91657880/what-are-companies-getting-wrong-about-ai-heres-what-a-survey-of-21500-workers-found",
    "en": {
@@ -402,7 +402,7 @@
    "id": "n261214-2",
    "date": "2026-12-14",
    "topic": "change",
-   "kind": "survey",
+   "kind": "vendor",
    "source": "The AI Innovator",
    "url": "https://theaiinnovator.com/ai-is-speeding-up-business-but-not-transforming-it-deloitte-exec-says/",
    "en": {
@@ -512,7 +512,7 @@
    "id": "n261210-2",
    "date": "2026-12-10",
    "topic": "impact",
-   "kind": "survey",
+   "kind": "vendor",
    "source": "McKinsey",
    "url": "https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai",
    "en": {
@@ -539,14 +539,14 @@
    "url": "https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder",
    "en": {
     "title": "Fewer junior hires may put the path to senior developer at risk",
-    "says": "LeadDev cites a study of 5,414 firms. A year after they adopted GitHub Copilot, technical hiring fell by an estimated 29%, with no clear change in existing staff.",
+    "says": "LeadDev cites a study of 5,414 firms. A year after they adopted GitHub Copilot, technical hiring fell by an estimated 29%, with no clear change in existing staff. Much of the drop was in junior roles.",
     "why": "AI adoption changes who learns, not only how fast. A champion can protect real work for people who are starting.",
     "try": "Pair a junior person with a senior one on a task with AI, and let the junior explain the review.",
     "care": "It is an estimate from one study, told by a news article."
    },
    "es": {
     "title": "Menos ingresos junior pueden poner en riesgo el camino a senior",
-    "says": "LeadDev cita un estudio de 5.414 empresas. Un año después de adoptar GitHub Copilot, la contratación técnica bajó cerca de 29%, sin cambios claros en la planta.",
+    "says": "LeadDev cita un estudio de 5.414 empresas. Un año después de adoptar GitHub Copilot, la contratación técnica bajó cerca de 29%, sin cambios claros en la planta. Buena parte de la baja fue en puestos junior.",
     "why": "Adoptar IA cambia quién aprende, no solo la velocidad. Quien impulsa la IA puede cuidar el trabajo real para quienes recién empiezan.",
     "try": "Juntá a una persona junior con una senior en una tarea con IA, y que la junior explique la revisión.",
     "care": "Es una estimación de un solo estudio, contada por una nota periodística."

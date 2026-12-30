@@ -15,7 +15,7 @@ Five stars and an optional comment for any project of the portfolio, with no acc
 
 ## Decisions
 
-- AI Adoption Signals asks for a like and a comment on each story, not for stars. Its tools are the stories, by the shape of their id (`n261228-1`, and `n261228-1c` for the comment), so a new story needs no change in the database.
+- AI Adoption Signals asks for a like and a comment on each story, not for stars. Its tools are the stories, by the shape of their id (`n261228-1`, and `n261228-1c` for the comment), so a new story needs no change in the database. Words go to the comment id only.
 - Stars count at once. A comment waits until the owner sets `shown` to TRUE. FALSE hides a review and takes its stars out.
 - The average shows from five ratings on. In an experiment with 101,281 comments, one first positive vote raised the final ratings by 25% (Muchnik, Aral and Taylor, 2013).
 - A comment with a link, an email or a phone is refused.

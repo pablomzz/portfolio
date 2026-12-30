@@ -72,10 +72,11 @@ begin
   if char_length(p_comment) > 2000 then return jsonb_build_object('ok', false, 'why', 'long'); end if;
   words := nullif(btrim(regexp_replace(p_comment, '\s+', ' ', 'g')), '');
   -- The stories of the news page are tools by the shape of their id: n, the day as yymmdd, a hyphen and one digit, and "c" for the comment.
-  -- So a new story needs no change here. No day before November 2026 and none after tomorrow, which keeps the list short.
+  -- So a new story needs no change here. The day must exist, from November 2026 to tomorrow. Words go to the id with "c", and only there.
   if not (exists (select 1 from private.review_tools t where t.project = p_project and t.tool = p_tool)
-          or coalesce(p_project = 'ai-signals' and p_tool ~ '^n[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-[1-9]c?$'
-                      and substr(p_tool, 2, 6) between '261101' and to_char(current_date + 1, 'YYMMDD'), false))
+          or coalesce(p_project = 'ai-signals' and p_tool ~ '^n[0-9]{2}((0[13578]|1[02])(0[1-9]|[12][0-9]|3[01])|(0[469]|11)(0[1-9]|[12][0-9]|30)|02(0[1-9]|1[0-9]|2[0-9]))-[1-9]c?$'
+                      and substr(p_tool, 2, 6) between '261101' and to_char(current_date + 1, 'YYMMDD')
+                      and (right(p_tool, 1) = 'c') = (words is not null), false))
      or p_stars is null or p_stars not between 1 and 5 or p_lang is null or p_lang not in ('es', 'en')
      or coalesce(char_length(p_key), 0) not between 32 and 64 then
     return jsonb_build_object('ok', false, 'why', 'wrong');

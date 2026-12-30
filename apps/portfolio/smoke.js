@@ -1,6 +1,6 @@
 // node apps/portfolio/smoke.js [folder for screenshots]
 // Builds the live portfolio with made-up jobs and uses it in Chromium at three widths, in light and dark mode:
-//   - the first slide leads with three projects and the questions that they answer, the last one says who Pablo is, and #about has the page about Pablo, in two languages;
+//   - the first slide leads with four projects and the questions that they answer, the last one says who Pablo is, and #about has the page about Pablo, in two languages;
 //   - #mistakes says what the AI got wrong here, #your-data says what happens with a visitor's data, and the foot leads to both;
 //   - the carousel: each project has its slide, with its text, its picture and its button, and its name goes straight to it;
 //   - a finger, the arrow keys, the two arrows and the edge of the next slide each move one step;
@@ -702,29 +702,30 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
   await context.close();
 }
 
-// The first screen, with no press: what Pablo works on, his role, and three projects, each led by the question that it answers.
+// The first screen, with no press: what Pablo works on, his role, and four projects, each led by the question that it answers.
 // Then the ways from there: a card opens its project, or how it was built, and a question goes to the slide of its project.
 async function whereToStart(browser, url, projects, { width, height, colorScheme, locale }, shots) {
   const es = locale.startsWith("es"), at = `where to start, ${width}, ${es ? "Spanish" : "English"}: `, errors = [], t = (x) => x[es ? "es" : "en"], ids = projects.map((p) => p.id);
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, locale });
   await context.addInitScript(claudeAi);
-  const page = await openPage(context, url, errors), cards = ["noche-de-los-museos", "survival-kit", "ai-coach-kit"], others = ["augenloop-toolkit", "ai-native-sdlc", ...projects.filter((p) => p.group === "life" && ![...cards, "mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].includes(p.id)).map((p) => p.id)];   // The owner chose these three, and their order, on 28 December 2026.
+  const page = await openPage(context, url, errors), cards = ["noche-de-los-museos", "survival-kit", "ai-coach-kit", "ai-signals"], others = ["augenloop-toolkit", "ai-native-sdlc", ...projects.filter((p) => p.group === "life" && ![...cards, "mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].includes(p.id)).map((p) => p.id)];   // The owner chose the first three, and their order, on 28 December 2026, and the fourth on 30 December.
   await page.waitForFunction(() => [...document.querySelectorAll("#start img")].every((i) => i.complete && i.naturalWidth > 0));
   await page.waitForTimeout(400);
   const seen = await page.evaluate(() => {
     const slide = document.querySelector("#start"), inView = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; };
     return {
       order: [...document.querySelectorAll(".slide")].map((s) => s.id), names: [...document.querySelectorAll(".names button")].map((b) => b.getAttribute("aria-controls")), inert: slide.inert,
-      ai: [...document.querySelectorAll(".here,#start .what")].filter(inView).map((e) => e.textContent), below: [...slide.querySelectorAll("h2,.say,.cards h3")].filter((e) => !inView(e)).map((e) => e.textContent),
+      ai: [...document.querySelectorAll(".here,#start .what")].filter(inView).map((e) => e.textContent), below: [...slide.querySelectorAll(innerWidth < 900 ? "h2,.say,.cards li:nth-child(-n+3) h3" : "h2,.say,.cards h3")].filter((e) => !inView(e)).map((e) => e.textContent),
       cards: [...slide.querySelectorAll(".cards li")].map((c) => [c.querySelector("h3").textContent, ...[...c.querySelectorAll("a")].map((a) => a.hash)]), asks: [...slide.querySelectorAll("[data-go]")].map((b) => [b.dataset.go, b.querySelector("span:not(.vh)").textContent]),
       pictures: [...slide.querySelectorAll(".pic")].filter((p) => { const a = p.getBoundingClientRect(), b = p.firstElementChild.getBoundingClientRect(); return b.right < a.right - 1 || b.bottom < a.top + p.clientTop + p.clientHeight - 1 || b.left > a.left + 5 || b.top > a.top + 1; }).length,
       cut: [...slide.querySelectorAll("h2,h3,p,a,button")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline").map((e) => e.textContent), low: [...slide.querySelectorAll("a,button")].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, text: slide.innerText,
     };
   });
   check(at + "the projects come first, and the slide and the name about Pablo are the last ones", seen.order.join() === ["start", ...ids, "about"].join() && seen.names.join() === seen.order.join(), seen);
-  check(at + "the first screen says who, and shows the questions of the three chosen projects", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && !seen.text.includes("Accenture"), seen);
+  check(at + "the first screen says who, and shows the questions of the chosen projects, three of them on a phone", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && !seen.text.includes("Accenture"), seen);
   check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id + (id === "survival-kit" ? "--plan" : ""), `#${id}-built`].join()).join("|"), seen.cards);
   check(at + "each other project has its question, the ones for work first, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
+  check(at + "the fourth card is marked as new, in the language of the page", (await page.evaluate(() => [...document.querySelectorAll("#start .cards li")].map((c) => c.querySelector(".stamp")?.textContent || ""))).join() === ["", "", "", es ? "Nuevo" : "New"].join());
   check(at + "the slide says what a person can do here", seen.text.includes(t(start.here)), seen.text);
   check(at + "nothing is cut, no picture has a hole, and each button has its size", !seen.cut.length && !seen.pictures && !seen.low && seen.sideways <= 0, seen);
   if (shots) await page.screenshot({ path: path.join(shots, `start-${width}-${colorScheme}.png`) });

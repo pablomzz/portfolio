@@ -1,6 +1,6 @@
 // node apps/site/share.js
 // Makes the picture that a shared link of the front page shows: share.en.jpg and share.es.jpg, 1200 by 627.
-// It says the title of the first slide and shows its projects ("cards" of apps/portfolio/start.json), from the pictures of the portfolio.
+// It says the title of the first slide and shows its first three projects ("cards" of apps/portfolio/start.json), from the pictures of the portfolio.
 // share.json keeps what it was made from, and the build of the site stops when that changed. It needs the network for the fonts.
 // CHROMIUM=<path> uses that browser in place of the one that Playwright finds.
 const fs = require("fs");
@@ -12,8 +12,9 @@ const { readList } = require("../portfolio/build.js");
 
 const SIZE = { width: 1200, height: 627 };
 const LINE = { en: "Projects to open and try, each one made for a need.", es: "Proyectos para abrir y probar, cada uno hecho para una necesidad." };
-// The order of the cards does not count: the picture shows the same projects.
-const madeFrom = () => ({ title: start.title, line: LINE, cards: [...start.cards].sort() });
+// The picture has room for the first three cards. Their order does not count: the picture shows the same projects.
+const SHOWN = start.cards.slice(0, 3);
+const madeFrom = () => ({ title: start.title, line: LINE, cards: [...SHOWN].sort() });
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const photo = (id, lang) => "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "..", "portfolio", "pictures", `${id}.${lang}.jpg`)).toString("base64");
@@ -21,7 +22,7 @@ const photo = (id, lang) => "data:image/jpeg;base64," + fs.readFileSync(path.joi
 function page(lang) {
   const list = readList(), open = list.filter((p) => p.status !== "decommissioned");
   // Each picture shows the part that a phone shows, because it has the title of the project in it.
-  const cards = start.cards.map((id, i) => {
+  const cards = SHOWN.map((id, i) => {
     const p = list.find((x) => x.id === id), { left, top, width } = p.phone, wide = 410, k = wide / width;
     return `<i class="card" style="--n:${i};--own:${p.colour};background-image:url(${photo(id, lang)});background-size:${1440 * k}px;background-position:${-left * k}px ${-top * k}px"></i>`;
   });

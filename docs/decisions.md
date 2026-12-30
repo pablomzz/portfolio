@@ -5,6 +5,7 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 ## The front page
 
 - The projects come first. The slide about Pablo is the last one.
+- On 30 December 2026, AI Adoption Signals became the fourth card of the first slide, after the AI Coach Kit, with a "New" stamp. The stamp stays until the owner takes it off.
 - Less text about Pablo, not more. On 29 December 2026 the line about his role left the first slide. The last slide keeps its line on job and workshops.
 - The menu has no key to the rings. Each button and slide says the status in words.
 - "About me" stands apart from the projects, with a line above it.

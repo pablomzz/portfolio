@@ -18,6 +18,7 @@ const tests = [
   ["a step in one language only fails", breaks((s) => { delete s.es.try; })],
   ["a title too long for a shared link fails", breaks((s) => { s.en.title = "x".repeat(91); })],
   ["a note that is not for any reader fails", breaks((s) => { s.en.why = "Use it in your interview."; }) && breaks((s) => { s.es.why = "Sirve para tu búsqueda laboral."; })],
+  ["a field that the page does not know fails", breaks((s) => { s.note = "x"; }) && breaks((s) => { s.es.note = "x"; }) && breaks((s, d) => { d.note = "x"; })],
   ["a contraction fails", breaks((s) => { s.en.says = "It doesn't say."; })],
   ["a long sentence fails", breaks((s) => { s.en.says = "word ".repeat(26).trim() + "."; })],
   ["the real stories pass", load().stories.length > 0],

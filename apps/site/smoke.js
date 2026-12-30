@@ -116,6 +116,31 @@ async function language(browser, origin, lang, shots) {
   await context.close();
 }
 
+// A like and a comment on a story of the news page: what a tap sends, what stays when a call fails, and what a person takes back.
+async function news(browser, origin) {
+  const db = memory(), { context, page, seen } = await visit(browser, origin, "projects/ai-signals/en/", { db, width: 320, wait: ".rv-story" });
+  const box = page.locator(".story .rv-story").first(), like = box.locator(".rv-like"), say = box.locator(".rv-row > button").nth(1), text = box.locator("textarea");
+  const says = (words) => page.waitForFunction((w) => new RegExp(w).test(document.querySelector(".story .rv-told").textContent), words.source);
+  const after = (pressed) => page.waitForFunction((v) => document.querySelector(".rv-like").getAttribute("aria-pressed") === v && !document.querySelector("[aria-busy]"), pressed);
+  ok("news: what a like and a comment save is said once, and no stars show", await page.locator(".rv-rate").count() === 0 && await page.getByText("What is saved").count() === 1);
+  await like.click(); await after("true");
+  ok("news: a like sends no words, and counts", db.read().length === 1 && db.read()[0].comment === null && /1/.test(await like.innerText()), db.read());
+  await say.click(); await text.fill("www.compra.test"); await box.locator(".rv-in .rv-send").click(); await says(W.en.contact);
+  ok("news: a link is refused, and the text stays", await text.inputValue() === "www.compra.test" && db.read().length === 1, db.read());
+  seen.down = true;
+  await text.fill("Very useful"); await box.locator(".rv-in .rv-send").click(); await says(W.en.net);
+  ok("news: with no connection the page says so, and the text stays", await text.inputValue() === "Very useful" && db.read().length === 1);
+  seen.down = false;
+  await box.locator(".rv-in .rv-send").click(); await says(W.en.wait);
+  ok("news: a comment waits, apart from the like", db.read().length === 2 && db.read().some((r) => r.comment === "Very useful" && r.shown === null), db.read());
+  ok("news: nothing sticks out, and each target is high enough", !(await page.evaluate(wide)) && !(await page.evaluate(small)).length, await page.evaluate(small));
+  await like.click(); await after("false");
+  ok("news: taking the like back leaves the comment", db.read().length === 1 && db.read()[0].comment === "Very useful", db.read());
+  await box.locator(".rv-quiet").click(); await says(/Your comment is deleted/);
+  ok("news: a person deletes their comment", db.read().length === 0 && await text.inputValue() === "" && !seen.errors.length, seen.errors);
+  await context.close();
+}
+
 async function others(browser, origin) {
   const all = [];
   // A pair that closes the 36 questions comes back to the first screen, and one that only goes back does not get asked.
@@ -388,7 +413,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }
