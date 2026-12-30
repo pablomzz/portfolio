@@ -36,4 +36,5 @@ No publish of the claude.ai page. The owner asks for it on its own.
 - Lagging measure (read after the change lands): the owner on the owner's phone.
 
 ## Status
-Proposed
+Accepted 261230 by owner, PR #83
+The owner saw the screens before and after, and said to publish.
