@@ -171,8 +171,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     const has = await f.evaluate((l) => ({ style: Boolean(document.querySelector("#studio")), light: !l?.ground || getComputedStyle(document.querySelector(l.ground), "::after").pointerEvents === "none", hidden: [...document.querySelectorAll("h1,h2")].filter((h) => h.checkVisibility() && getComputedStyle(h).color === "rgba(0, 0, 0, 0)" && getComputedStyle(h).backgroundImage === "none").length }), look && { ground: look.ground });
     check(at + p.name + " has the look of the studio, or none on purpose", has.style === Boolean(look) && has.light && !has.hidden, has);
     // A paragraph, a row, a button and a field are texts to read, so they are in Inter. Amounts and codes keep a face with equal widths.
-    // AI Adoption Signals is read in OpenDyslexic, with Inter one button away.
-    const faces = p.id === "ai-signals" ? ["Inter", "OpenDyslexic"] : ["Inter"];
+    const faces = ["Inter"];
     const odd = await f.evaluate((faces) => [...document.querySelectorAll("p,li,button,label,input,select,textarea")].filter((e) => e.checkVisibility() && (e.matches("input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea") || [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim())))
       .map((e) => [getComputedStyle(e).fontFamily.split(",")[0].replace(/"/g, ""), e]).filter(([face, e]) => !faces.includes(face) && !/mono/i.test(face) && !e.closest("h1,h2,h3,.names,.mark,.leaflet-container")).map(([face, e]) => `${face}: ${e.tagName} ${(e.textContent || e.id).trim().slice(0, 30)}`).slice(0, 5), faces);
     check(at + p.name + " has its texts in " + faces.join(" or "), !odd.length, odd);

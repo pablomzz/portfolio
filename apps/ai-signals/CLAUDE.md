@@ -8,7 +8,7 @@ News on how teams take up AI, for AI champions. A number that its source does no
 - How old a story is comes from the day of Córdoba, and no story leaves because it is old. Check: `the age of a story is counted from the day of Córdoba`, `a year later the page still shows its stories, and says how old they are`
 - A shared link opens its story, also when a filter hides it. Check: `each story has its own address to share, on the site and in the language of the page`, `a shared link opens its story, whatever the filters say`
 - A story stays on the page, so a link that somebody shared keeps working. Check: none, the steps of the refresh say it
-- OpenDyslexic is the reading font by default, on this page only, as the owner asked. Check: `the reading face is OpenDyslexic until a person chooses another`
+- A story of a company that sells what it reports on says so. The filter sorts by evidence only. Check: `a story of a company that sells what it reports on says so, and no other story does`
 - Each text is for any reader, not for one person. Check: `node apps/ai-signals/data-test.js`
 - A headline that holds a claim of its source says who makes it. Check: none, a person reads each headline
 - The summaries are our own words, and they say no more than the source. Check: none, a person opens each link

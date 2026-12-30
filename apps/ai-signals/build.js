@@ -1,10 +1,8 @@
-// node apps/ai-signals/build.js <new folder>   makes the page, index.html, and its reading font in fonts/
+// node apps/ai-signals/build.js <new folder>   makes the page, index.html
 const fs = require("fs");
 const path = require("path");
 const { load } = require("./data.js");
 
-// The licence of the font goes with its files.
-const FONTS = ["opendyslexic-latin-400-normal.woff2", "opendyslexic-latin-700-normal.woff2", "OFL.txt"];
 // The site of the portfolio, and the folder of this page on it. They stay apart: the build of the portfolio replaces the whole
 // address of a project with its address on claude.ai, and a shared link must lead to the site.
 const site = () => require("../site/site.json");
@@ -21,9 +19,8 @@ const shares = () => load().stories.map((s) => ({ id: s.id, ...Object.fromEntrie
 
 function build(dest) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");
-  fs.mkdirSync(path.join(dest, "fonts"), { recursive: true });
+  fs.mkdirSync(dest, { recursive: true });
   fs.writeFileSync(path.join(dest, "index.html"), html());
-  for (const f of FONTS) fs.copyFileSync(path.join(__dirname, "fonts", f), path.join(dest, "fonts", f));
 }
 
 if (require.main === module) {

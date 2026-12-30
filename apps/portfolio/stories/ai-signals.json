@@ -10,8 +10,7 @@
  "with": [
   { "en": "Plain JavaScript, with no AI inside the page", "es": "JavaScript simple, sin IA dentro de la página" },
   { "en": "One data file in English and in Spanish, checked before each build", "es": "Un archivo de datos en inglés y en español, revisado antes de cada armado" },
-  { "en": "The ratings database of the portfolio, for the likes and the comments", "es": "La base de reseñas del portfolio, para los me gusta y los comentarios" },
-  { "en": "OpenDyslexic, a free reading font, with a button for another one", "es": "OpenDyslexic, una tipografía libre de lectura, con un botón para cambiarla" }
+  { "en": "The ratings database of the portfolio, for the likes and the comments", "es": "La base de reseñas del portfolio, para los me gusta y los comentarios" }
  ],
  "stages": [
   { "en": "I asked for the news that I follow as a page, with filters, likes and a link for each story. The plan came first.", "es": "Pedí las noticias que sigo en una página, con filtros, me gusta y un enlace para cada una. Primero fue el plan.", "see": "docs/plan/261230-ai-signals.md" },

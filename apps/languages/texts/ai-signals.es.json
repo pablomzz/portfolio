@@ -4,8 +4,6 @@
  "Skip to the stories": "Saltar a las noticias",
  "AI news for AI champions": "Noticias para quienes impulsan la IA",
  "Using AI is not the same as working better. So each story sa…#07716c2d": "Usar IA no es lo mismo que trabajar mejor. Por eso cada noticia dice quién lo midió y qué no muestra. Las notas para quienes impulsan la IA son la mirada de esta página, no de la fuente.",
- "Reading font": "Letra de lectura",
- "OpenDyslexic": null,
  "Inter": null,
  "Filters": "Filtros",
  "Topic": "Tema",
@@ -13,7 +11,6 @@
  "Any time": "Cuando sea",
  "The last 7 days": "Los últimos 7 días",
  "The last 30 days": "Los últimos 30 días",
- "Kind of source": "Tipo de fuente",
  "Every kind": "Todos los tipos",
  "Region": "Región",
  "Everywhere": "Todo el mundo",
@@ -31,7 +28,6 @@
  "Rules and control": "Reglas y control",
  "Study": "Estudio",
  "Survey": "Encuesta",
- "From a company that sells this": "De una empresa que vende esto",
  "Opinion or interviews": "Opinión o entrevistas",
  "Draft rule or standard": "Borrador de norma o estándar",
  "UTC": null,
@@ -52,7 +48,6 @@
  "The view of this page": "La mirada de esta página",
  "Before you repeat it:": "Antes de repetirlo:",
  "Read the source: ${12}": "Leer la fuente: ${12}",
- "Copy the link: ${18}": "Copiar el enlace: ${18}",
  "Copy the link": "Copiar el enlace",
  "1 story": "1 noticia",
  "${0} stories": "${0} noticias",
@@ -61,5 +56,9 @@
  "This browser did not copy it. Select the link and copy it.": "Este navegador no lo copió. Seleccioná el enlace y copialo.",
  "Link of the story": "Enlace de la noticia",
  "All topics": "Todos los temas",
- "Newest story: ${0}. Sources read on ${1}.": "Noticia más nueva: ${0}. Fuentes leídas el ${1}."
+ "Newest story: ${0}. Sources read on ${1}.": "Noticia más nueva: ${0}. Fuentes leídas el ${1}.",
+ "Kind of evidence": "Tipo de evidencia",
+ "Usage data": "Datos de uso",
+ "This comes from a company that sells what it reports on.": "Esto viene de una empresa que vende aquello de lo que informa.",
+ "Copy the link: ${19}": "Copiar el enlace: ${19}"
 }

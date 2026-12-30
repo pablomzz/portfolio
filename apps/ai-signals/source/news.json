@@ -51,6 +51,7 @@
    "date": "2026-12-23",
    "topic": "measurement",
    "kind": "opinion",
+   "sells": true,
    "source": "Ámbito (in Spanish)",
    "latam": true,
    "url": "https://www.ambito.com/opiniones/el-problema-las-empresas-2027-no-va-ser-la-tecnologia-n6359182",
@@ -95,7 +96,8 @@
    "id": "n261223-3",
    "date": "2026-12-23",
    "topic": "adoption",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "EIN Presswire",
    "url": "https://www.einpresswire.com/article/964461164/enhans-report-finds-a-gap-between-individual-and-organizational-ai-adoption",
    "en": {
@@ -182,7 +184,8 @@
    "id": "n261221-1",
    "date": "2026-12-21",
    "topic": "change",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "Fortune",
    "url": "https://fortune.com/2026/12/21/executives-are-bullish-on-workplace-ai-frontline-workers-want-to-quit/",
    "en": {
@@ -226,7 +229,8 @@
    "id": "n261217-1",
    "date": "2026-12-17",
    "topic": "skills",
-   "kind": "vendor",
+   "kind": "usage",
+   "sells": true,
    "source": "GlobeNewswire",
    "url": "https://globenewswire.com/news-release/2026/12/17/3423448/0/en/more-critical-thinking-less-networking-how-ai-reshaped-corporate-training-priorities-in-2026.html",
    "en": {
@@ -270,7 +274,8 @@
    "id": "n261217-3",
    "date": "2026-12-17",
    "topic": "impact",
-   "kind": "vendor",
+   "kind": "study",
+   "sells": true,
    "source": "Business Today",
    "url": "https://www.businesstoday.in/technology/artificial-intelligence/story/ai-boosts-worker-productivity-by-20-but-where-are-the-jobs-wage-gains-anthropic-explains-573885-2026-12-17",
    "en": {
@@ -314,7 +319,8 @@
    "id": "n261216-1",
    "date": "2026-12-16",
    "topic": "change",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "PR Newswire",
    "url": "https://www.prnewswire.com/news-releases/companies-rethinking-work-talent-and-operating-model-fully-report-stronger-ai-results-yet-only-9-have-done-so---bain--co-survey-302967668.html",
    "en": {
@@ -336,7 +342,8 @@
    "id": "n261216-2",
    "date": "2026-12-16",
    "topic": "governance",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "GlobeNewswire",
    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422645/0/en/fortinet-2026-security-awareness-report-reveals-ai-threats-are-rising-faster-than-workforce-readiness.html",
    "en": {
@@ -358,7 +365,8 @@
    "id": "n261215-1",
    "date": "2026-12-15",
    "topic": "adoption",
-   "kind": "vendor",
+   "kind": "usage",
+   "sells": true,
    "source": "OpenAI",
    "url": "https://openai.com/index/enterprise-ai-in-2027/",
    "en": {
@@ -380,7 +388,8 @@
    "id": "n261214-1",
    "date": "2026-12-14",
    "topic": "change",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "Fast Company",
    "url": "https://www.fastcompany.com/91657880/what-are-companies-getting-wrong-about-ai-heres-what-a-survey-of-21500-workers-found",
    "en": {
@@ -402,7 +411,8 @@
    "id": "n261214-2",
    "date": "2026-12-14",
    "topic": "change",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "The AI Innovator",
    "url": "https://theaiinnovator.com/ai-is-speeding-up-business-but-not-transforming-it-deloitte-exec-says/",
    "en": {
@@ -512,7 +522,8 @@
    "id": "n261210-2",
    "date": "2026-12-10",
    "topic": "impact",
-   "kind": "vendor",
+   "kind": "survey",
+   "sells": true,
    "source": "McKinsey",
    "url": "https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai",
    "en": {

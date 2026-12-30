@@ -23,9 +23,9 @@
     "want": [],
     "source": "The note is not of the source, and a reader must not take it for one." },
   { "name": "each filter keeps the stories that fit it",
-    "run": "(()=>{const n=(o)=>{Object.assign(state,{topic:'',age:'',kind:'',region:''},o);return found().length};const r=[n({}),n({age:'7'}),n({age:'30'}),n({region:'latam'}),n({kind:'vendor'}),n({topic:'skills'}),n({topic:'skills',age:'7'})];n({});return r})()",
-    "want": [26, 5, 26, 3, 10, 3, 0],
-    "source": "Counted by hand in news.json, on 30 December 2026: 5 stories from 23 December on, 3 of Latin America, 10 of companies that sell, 3 of skills." },
+    "run": "(()=>{const n=(o)=>{Object.assign(state,{topic:'',age:'',kind:'',region:''},o);return found().length};const r=[n({}),n({age:'7'}),n({age:'30'}),n({region:'latam'}),n({kind:'survey'}),n({topic:'skills'}),n({topic:'skills',age:'7'})];n({});return r})()",
+    "want": [26, 5, 26, 3, 12, 3, 0],
+    "source": "Counted by hand in news.json, on 30 December 2026: 5 stories from 23 December on, 3 of Latin America, 12 surveys, 3 of skills." },
   { "name": "each story has its own address to share, on the site and in the language of the page",
     "run": "(()=>{const s=STORIES.find(x=>x.id==='n261228-1');return [addressOf(s),shareLinks(s).linkedin,new Set(STORIES.map(addressOf)).size]})()",
     "want": ["https://pablomzz.github.io/portfolio/signals/n261228-1/en/", "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpablomzz.github.io%2Fportfolio%2Fsignals%2Fn261228-1%2Fen%2F", 26],
@@ -34,9 +34,9 @@
     "run": "(()=>{state.topic='skills';state.shown=10;location.hash='#n261207-1';const a=fromHash(),r=[a,state.topic,state.shown];location.hash='#gone';r.push(fromHash());location.hash='';return r})()",
     "want": [true, "", 26, false],
     "source": "The oldest story is the 26th, so it needs all of them on the screen." },
-  { "name": "the reading face is OpenDyslexic until a person chooses another",
-    "run": "(()=>{const a=savedFace();localStorage.setItem(KEY,'inter');const b=savedFace();localStorage.setItem(KEY,'x');const c=savedFace();localStorage.removeItem(KEY);return [a,b,c]})()",
-    "want": ["od", "inter", "od"],
-    "source": "The owner asked on 30 December 2026 to try OpenDyslexic by default." }
+  { "name": "a story of a company that sells what it reports on says so, and no other story does",
+    "run": "[STORIES.filter(s=>card(s).includes('This comes from a company that sells what it reports on.')!==Boolean(s.sells)).map(s=>s.id),STORIES.filter(s=>s.sells).length]",
+    "want": [[], 11],
+    "source": "Counted by hand in news.json, on 30 December 2026: ten surveys, studies and data of sellers, and one column of a seller." }
  ]
 }
