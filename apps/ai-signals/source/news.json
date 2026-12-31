@@ -89,21 +89,21 @@
    "url": "https://arxiv.org/abs/2612.45694",
    "region": "latam",
    "en": {
-    "title": "In a Brazilian firm, agents using an AI copilot got fewer repeat calls",
-    "says": "The firm studied its own customer service. In months when agents used an AI copilot, fewer callers came back about the same problem. Call time and satisfaction showed no clear change.",
+    "title": "At a Brazilian firm, staff with an AI copilot had slightly fewer repeat calls",
+    "says": "The firm studied its own customer service. In months when staff used an AI copilot, slightly fewer callers came back about the same problem. The gap was about one percentage point or less. Call time and satisfaction showed no clear change.",
     "why": "One number can hide what a tool does. You can agree with a team on a few outcomes before the tool arrives.",
     "try": "Pick two outcomes for one AI tool: one about speed and one about quality.",
-    "care": "The authors work at the firm. Agents chose whether to use the tool, so this is a link, not a cause. It is a preprint.",
-    "sample": "1,219 agents who served a Brazilian firm, over 12 months.",
+    "care": "It is a preprint, not yet peer reviewed. The authors work at the firm. Staff chose whether to use the tool, so this is a link, not a cause.",
+    "sample": "1,219 customer service staff who served a Brazilian firm, over 12 months.",
     "paid": "Not said. The authors work at Sem Parar Corpay."
    },
    "es": {
-    "title": "En una empresa de Brasil, quienes usaban un copiloto de IA recibieron menos rellamadas",
-    "says": "La empresa estudió su propia atención al cliente. En los meses con uso del copiloto de IA, hubo menos llamadas repetidas por el mismo problema. La duración y la satisfacción no cambiaron claramente.",
+    "title": "En una empresa de Brasil, con copiloto de IA hubo un poco menos de rellamadas",
+    "says": "La empresa estudió su propia atención al cliente. En los meses con uso del copiloto de IA, hubo un poco menos de llamadas repetidas por el mismo problema. La diferencia fue de un punto porcentual o menos. La duración y la satisfacción no cambiaron claramente.",
     "why": "Un solo número puede esconder lo que hace una herramienta. Podés acordar con un equipo unos pocos resultados antes de que llegue.",
     "try": "Elegí dos resultados para una herramienta de IA: uno de velocidad y otro de calidad.",
-    "care": "Quienes firman trabajan en la empresa. Cada agente eligió si usarlo, así que es un vínculo y no una causa. Es un preprint.",
-    "sample": "1.219 agentes que atendían para una empresa de Brasil, durante 12 meses.",
+    "care": "Es un preprint, todavía sin revisión de pares. Quienes firman trabajan en la empresa. Cada persona eligió si usarlo, así que es un vínculo y no una causa.",
+    "sample": "1.219 personas que atendían clientes para una empresa de Brasil, durante 12 meses.",
     "paid": "No se dice. Quienes firman trabajan en Sem Parar Corpay."
    }
   },
@@ -174,7 +174,7 @@
     "says": "About half use AI for at least one key task. More than half use it for at most one key task in ten. Only 3.5% of users say that AI does any key task entirely alone.",
     "why": "Low use has many causes, and training fixes only some. Workers name rules, access, the need for people and doubts about quality.",
     "try": "Ask three people which key task they do without AI, and why.",
-    "care": "The people came from an online platform for research participants, and an AI ran the interviews. The figures are weighted to the US workforce. It is a preprint.",
+    "care": "It is a preprint, not yet peer reviewed. The people came from an online platform for research participants, and an AI ran the interviews. The figures are weighted to the US workforce.",
     "sample": "769 US workers, recruited online in September and October 2026.",
     "paid": "The UK Economic and Social Research Council, through the CAGE research centre."
    },
@@ -183,7 +183,7 @@
     "says": "Cerca de la mitad usa IA en al menos una tarea clave. Más de la mitad la usa en no más de una de cada diez. Solo el 3,5% de quienes la usan dice que hace sola alguna tarea clave.",
     "why": "El poco uso tiene muchas causas, y la capacitación resuelve solo algunas. Aparecen reglas, acceso, la necesidad de personas y dudas sobre la calidad.",
     "try": "Preguntales a tres personas qué tarea clave hacen sin IA, y por qué.",
-    "care": "Las personas salieron de una plataforma en línea de participantes para investigación, y una IA hizo las entrevistas. Las cifras se ponderan según la fuerza laboral de EE. UU. Es un preprint.",
+    "care": "Es un preprint, todavía sin revisión de pares. Las personas salieron de una plataforma en línea de participantes para investigación, y una IA hizo las entrevistas. Las cifras se ponderan según la fuerza laboral de EE. UU.",
     "sample": "769 personas que trabajan en EE. UU., convocadas en línea en septiembre y octubre de 2026.",
     "paid": "El Consejo de Investigación Económica y Social del Reino Unido, a través del centro de investigación CAGE."
    }
@@ -201,16 +201,16 @@
     "says": "In jobs more exposed to AI, people aged 20 to 29 became a smaller share. Most of that came from more workers aged 35 to 54.",
     "why": "A headline about juniors and AI can come from a share alone. You can ask whether fewer juniors were hired, or other groups grew.",
     "try": "Before you quote a fall in junior roles, ask for the head counts behind the share.",
-    "care": "Exposure to AI is not use of AI. The authors say that these figures cannot be read as proof of a cause. It is a preprint.",
+    "care": "It is a preprint, not yet peer reviewed. Exposure to AI is not use of AI. The authors say that these figures cannot be read as proof of a cause.",
     "sample": "8 million records from a Korean labour force survey, 2016 to 2026.",
     "paid": "No specific grant, the authors say."
    },
    "es": {
-    "title": "En Corea, que baje la proporción de jóvenes puede no significar que la IA les sacó empleo",
+    "title": "En Corea, menos proporción de jóvenes no prueba que la IA les haya sacado empleo",
     "says": "En los empleos más expuestos a la IA, bajó la proporción de 20 a 29 años. La mayor parte vino de más personas de 35 a 54.",
     "why": "Un titular sobre juniors e IA puede salir solo de una proporción. Podés preguntar si entraron menos juniors o si crecieron otros grupos.",
     "try": "Antes de citar una caída de puestos junior, pedí las cantidades detrás de la proporción.",
-    "care": "Estar expuesto a la IA no es usarla. Quienes firman dicen que estas cifras no prueban una causa. Es un preprint.",
+    "care": "Es un preprint, todavía sin revisión de pares. Estar expuesto a la IA no es usarla. Quienes firman dicen que estas cifras no prueban una causa.",
     "sample": "8 millones de registros de una encuesta laboral de Corea, de 2016 a 2026.",
     "paid": "Sin financiamiento específico, según quienes firman."
    }
@@ -255,7 +255,7 @@
     "says": "Workers did tasks with no AI, or with AI before, after or throughout. With AI throughout, quality was rated higher and tasks felt easier. People also reported less engagement and ownership, and their answers looked more alike.",
     "why": "The moment when AI joins a task is a choice that a team can make. For learning, you can ask for a first try without it.",
     "try": "On one task, write your own draft first, and then ask AI to review it.",
-    "care": "It was 103 people in one company. It does not show what people learned later. It is a preprint.",
+    "care": "It is a preprint, not yet peer reviewed. It was 103 people in one company. It does not show what people learned later.",
     "sample": "103 workers in an experiment, and 251 in a survey, at one large company.",
     "paid": "Not said. The authors have ties to eBay."
    },
@@ -264,7 +264,7 @@
     "says": "Hicieron tareas sin IA, o con IA antes, después o durante todo. Con IA todo el tiempo, la calidad se evaluó mejor y la tarea se sintió más fácil. También hubo menos involucramiento y sentido de autoría, y respuestas más parecidas.",
     "why": "El momento en que la IA entra en una tarea es algo que un equipo puede decidir. Para aprender, podés pedir un primer intento sin ella.",
     "try": "En una tarea, escribí primero tu borrador y después pedile a la IA que lo revise.",
-    "care": "Fueron 103 personas de una sola empresa. No muestra qué aprendieron después. Es un preprint.",
+    "care": "Es un preprint, todavía sin revisión de pares. Fueron 103 personas de una sola empresa. No muestra qué aprendieron después.",
     "sample": "103 personas en un experimento y 251 en una encuesta, en una sola empresa grande.",
     "paid": "No se dice. Quienes firman tienen vínculos con eBay."
    }
@@ -436,20 +436,20 @@
    "url": "https://arxiv.org/abs/2612.35367",
    "region": "emea",
    "en": {
-    "title": "In a Porto experiment, a short security guide made AI-assisted code much safer",
+    "title": "In a small Porto experiment, a one-page guide cut insecure code written with AI",
     "says": "People who used AI freely wrote insecure code in 16.8% of their answers. With a one-page guide on prompting and checking, the figure was 1.1%.",
     "why": "A short guide is something that a team can try this week. It asks for the security need in the prompt and a check before the code goes in.",
     "try": "Add one line to your next coding prompt that names the security need.",
-    "care": "It was 53 people, mostly students, on five short tasks with one small model. It is a preprint.",
+    "care": "It is a preprint, not yet peer reviewed. It was 53 people, mostly students, on five short tasks with one small model.",
     "sample": "53 developers in an experiment, mostly students.",
     "paid": "Not said. INESC TEC researchers ran it."
    },
    "es": {
-    "title": "En un experimento en Oporto, una guía breve hizo mucho más seguro el código hecho con IA",
+    "title": "En Oporto, una guía de una página redujo el código inseguro escrito con IA",
     "says": "Quienes usaron IA sin guía escribieron código inseguro en el 16,8% de sus respuestas. Con una guía de una página para pedir y revisar, fue el 1,1%.",
     "why": "Una guía corta es algo que un equipo puede probar esta semana. Pide nombrar la seguridad en el pedido y revisar antes de sumar el código.",
     "try": "En tu próximo pedido de código, sumá una línea que nombre la necesidad de seguridad.",
-    "care": "Fueron 53 personas, en su mayoría estudiantes, en cinco tareas cortas y con un solo modelo chico. Es un preprint.",
+    "care": "Es un preprint, todavía sin revisión de pares. Fueron 53 personas, en su mayoría estudiantes, en cinco tareas cortas y con un solo modelo chico.",
     "sample": "53 personas que programan, en su mayoría estudiantes, en un experimento.",
     "paid": "No se dice. Lo hizo un equipo de INESC TEC."
    }
@@ -516,20 +516,20 @@
    "source": "arXiv, HKUST, Wharton and CityU",
    "url": "https://arxiv.org/abs/2612.32963",
    "en": {
-    "title": "At one tech firm, teams with an AI coding assistant shipped 7% more releases",
-    "says": "Code submissions and review requests rose 92%, far more than releases. The gain was larger in teams with wider time-zone gaps between junior and senior people.",
+    "title": "At one tech firm, AI raised the code sent for review far more than releases",
+    "says": "Code submissions and review requests rose 92%, and releases rose 7%. The gain was larger in teams with wider time-zone gaps between junior and senior people.",
     "why": "More code is not the same as more delivered work. You can watch releases and review load, not only how much code is written.",
     "try": "Compare code written with work released for one team, before and after AI.",
-    "care": "One firm and one tool, and teams chose when to adopt it. The rise in releases is weak by the usual statistical test. It is a preprint.",
+    "care": "It is a preprint, not yet peer reviewed. One firm and one tool, and teams chose when to adopt it. The rise in releases is weak by the usual statistical test.",
     "sample": "7,074 teams and 75,912 developers at one firm, over 17 months.",
     "paid": "Not said. University researchers wrote it, with one author from industry."
    },
    "es": {
-    "title": "En una empresa tecnológica, los equipos con un asistente de código con IA lanzaron 7% más",
-    "says": "Los envíos de código y los pedidos de revisión subieron 92%, mucho más que los lanzamientos. La mejora fue mayor donde juniors y seniors estaban en husos más distantes.",
+    "title": "En una tecnológica, la IA sumó mucho más código enviado que lanzamientos",
+    "says": "Los envíos de código y los pedidos de revisión subieron 92%, y los lanzamientos 7%. La mejora fue mayor donde juniors y seniors estaban en husos más distantes.",
     "why": "Más código no es lo mismo que más trabajo entregado. Podés mirar lanzamientos y carga de revisión, no solo cuánto código se escribe.",
     "try": "Compará el código escrito con el trabajo entregado en un equipo, antes y después de la IA.",
-    "care": "Es una sola empresa y herramienta, y cada equipo eligió cuándo sumarla. La suba de lanzamientos es débil según la prueba estadística habitual. Es un preprint.",
+    "care": "Es un preprint, todavía sin revisión de pares. Es una sola empresa y herramienta, y cada equipo eligió cuándo sumarla. La suba de lanzamientos es débil según la prueba estadística habitual.",
     "sample": "7.074 equipos y 75.912 personas que programan en una empresa, durante 17 meses.",
     "paid": "No se dice. Lo firman especialistas de universidades y una persona de la industria."
    }
@@ -609,7 +609,7 @@
     "why": "Es un ejemplo claro de revisión humana que una norma puede exigir. Sirve para conversar dónde la necesitan tus propios pasos con IA.",
     "try": "Para cada paso con IA que afecte a una persona, anotá quién decide y cómo se pide una revisión.",
     "care": "Es una propuesta, no una ley. El Parlamento Europeo y el Consejo tienen que acordar un texto.",
-    "sample": "No se mide nada: es un proyecto de ley."
+    "sample": "No se mide nada. Es un proyecto de ley."
    }
   },
   {
@@ -661,7 +661,7 @@
     "why": "Si nadie puede decir que una respuesta de la IA parece mal, la velocidad solo mueve los errores más rápido. Quien impulsa la IA puede hacer que dudar sea bienvenido.",
     "try": "En tu próxima retrospectiva, pedí un caso en que la IA se haya equivocado. Agradecé a quien lo traiga.",
     "care": "Es la mirada de quien expuso, contada en una nota. No trae un estudio propio.",
-    "sample": "No se mide nada: es una charla."
+    "sample": "No se mide nada. Es una charla."
    }
   },
   {
@@ -759,7 +759,7 @@
     "why": "An average hides the spread. Your company may have teams that use AI in very different ways, and both ends can teach you something.",
     "try": "Compare how two teams use AI, and ask the heavier users what they do differently.",
     "care": "Tokens measure use, and not value. OpenAI sells the product that it measures.",
-    "sample": "Not said: no count of firms or users.",
+    "sample": "Not said. There is no count of firms or users.",
     "paid": "Not said. It is OpenAI data."
    },
    "es": {
@@ -794,7 +794,7 @@
     "why": "Un punto de partida común puede ayudar a que un equipo hable de la IA con las mismas palabras. Un curso corto compartido antes de practicar en trabajo real es una forma.",
     "try": "Elegí tres palabras sobre IA que use tu equipo y acuerden qué significa cada una.",
     "care": "Es un curso para el público, no para un puesto. El comunicado no dice cuánto dura ni qué se puede hacer después.",
-    "sample": "No se mide nada: anuncia un curso."
+    "sample": "No se mide nada. Anuncia un curso."
    }
   },
   {
@@ -819,7 +819,7 @@
     "why": "Los niveles con nombre ayudan a que un equipo hable de habilidades. Podés usar pocos niveles como estos para preguntar quién necesita qué, en lugar de un curso único.",
     "try": "Escribí una línea sobre qué significan uso básico y uso avanzado de IA en tu equipo.",
     "care": "Todavía no hay inscripción y se espera que el dictado crezca durante 2027. Nadie midió qué cambian estas unidades.",
-    "sample": "No se mide nada: anuncia unidades de formación."
+    "sample": "No se mide nada. Anuncia unidades de formación."
    }
   },
   {
@@ -924,7 +924,7 @@
     "why": "Muchos equipos usan este marco para revisar sus reglas. Lo que dice sobre agentes da una lista simple para empezar.",
     "try": "Revisá a qué puede acceder un agente. Sacale lo que su tarea no necesita.",
     "care": "Es un borrador, leído acá a través de un análisis. El borrador también quita partes sobre diversidad y sesgos dañinos.",
-    "sample": "No se mide nada: es un borrador."
+    "sample": "No se mide nada. Es un borrador."
    }
   },
   {
@@ -948,7 +948,7 @@
     "why": "Una línea de base cuesta poco al principio y es difícil de reconstruir después. Quien impulsa la IA puede pedirla antes del primer prompt.",
     "try": "Para un caso de uso, anotá la línea de base y el valor que esperás, antes de construir.",
     "care": "Es lo que dice la dirección de unos bancos sobre su propio trabajo. La nota no da un resultado medido de estos puntos.",
-    "sample": "No se mide nada: son dichos en un panel."
+    "sample": "No se mide nada. Son dichos en un panel."
    }
   },
   {
