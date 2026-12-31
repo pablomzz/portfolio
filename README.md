@@ -60,6 +60,8 @@ node apps/portfolio/build.js /tmp/portfolio # all of them on one page, in a new 
 python3 -m http.server -d /tmp/portfolio 8000   # then open http://localhost:8000
 ```
 
+These commands build the page with all the projects, not the public site. [Rebuild the public site](docs/building.md#rebuild-the-public-site-from-a-clean-clone) has that one.
+
 You need Node.js 20 or later, and Python 3. [Building and checking](docs/building.md) has the rest: the scripts, the layout, the hooks and the tests. [CONTRIBUTING.md](CONTRIBUTING.md) says how a change gets in.
 
 Three short records: [what is decided](docs/decisions.md), [what must never fail](docs/never-fails.md) and [what to check before publishing](docs/before-publishing.md).
