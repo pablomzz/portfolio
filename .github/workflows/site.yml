@@ -54,20 +54,22 @@ jobs:
       - id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-  # It builds the site of this commit again, and compares each file with the public one. It also opens a few addresses as a visitor does.
-  # It goes on for up to ten minutes, because an older copy can stay in a cache for a while.
+  # It takes the folder that this run published, and compares each file with the public one. It also opens a few addresses as a visitor does.
+  # It goes on for up to twelve minutes, because an older copy can stay in a cache for ten.
   live:
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # more than the script waits, so that its log says which address is wrong
+    timeout-minutes: 16 # more than the script waits, so that its log says which address is wrong
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: node apps/site/build.js out-site
+      # No npm ci: the script needs only node.
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: github-pages
+      - run: mkdir out-site && tar -xf artifact.tar -C out-site
       - name: Open the published site
         env:
           ADDRESS: ${{ needs.deploy.outputs.address }}

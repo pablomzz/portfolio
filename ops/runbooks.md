@@ -23,7 +23,7 @@ This is for the pages on claude.ai. The next recipe is for the public site.
 
 ## The public site is wrong or down
 It has not happened. The site is on GitHub Pages, and `site.yml` builds it from `main`. The job `live` of that workflow opens the address after each deploy, and a red run opens an issue labelled `intent`.
-1. Read which job is red. `build` or `deploy`: the public site is still the one from before. `live`: the public page is wrong or old, and the log says which address and why.
+1. Read which job is red. `build` or `deploy`: the public site is still the one from before. The step `live / Open the published site`: the public page is wrong or old, and the log says which address and why. Another step of `live`: nobody looked, so do step 2. A run keeps the published folder for one day. After that, use "Re-run all jobs" and not only the failed one.
 2. Ask again from your computer: `node apps/site/live.js https://pablomzz.github.io/portfolio/ <whole id of the last commit of main>`. Green here means that the page only needed more time. With the folder of a build of that commit as a third word, it compares each file too (`docs/building.md`).
 3. When the files are right and GitHub failed: Actions, "Site", "Run workflow", on `main`. It builds and publishes the last commit of `main` again. It does not bring an older site back.
 4. Owner: when the change is wrong, revert it. In its merged pull request press "Revert", and merge the new pull request when its checks are green. That merge publishes the site as it was before. For the change that brought the guide without a connection, use "The saved copy of the survival guide does harm" and not a revert.
