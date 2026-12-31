@@ -1,6 +1,6 @@
 # AI Adoption Signals
 
-News on how teams take up AI, newest first. It is for an AI champion, or for anyone who helps a team to take up AI and wants to bring it something that holds up. Each story shows its sample and, for research, who paid. It says what its source says, what it does not show, and one thing to try where one fits.
+News on how teams take up AI, newest first. It is for an AI champion, or for anyone who helps a team to take up AI and wants to bring it something that holds up. Each story shows who is behind it and its sample. It says what its source says, what it does not show, and one thing to try where one fits.
 
 The page has no AI inside. The summaries and the notes are written with Claude before a publish, and the owner says yes to each change.
 
@@ -23,7 +23,7 @@ The page has no AI inside. The summaries and the notes are written with Claude b
 ## Limits
 
 - A summary can be wrong, and a source can change after it was read. Each story links its source.
-- Most sources do not say who paid. Those stories say "Not said", and name who ran the work when the source does.
+- Most sources do not say who paid, so each story says who is behind it: who published it and, when it sells something, what it sells. Funding shows only when the source names it.
 - Some studies are preprints on arXiv. Their limits say so.
 - Some sources are companies that sell what they report on. Each of their stories says so.
 - The stories are a choice, and not all of the news.

@@ -6,11 +6,11 @@ const TOPICS = ["adoption", "impact", "measurement", "skills", "change", "govern
 const KINDS = ["study", "survey", "usage", "opinion", "policy"];
 // Where the people or the rules of a story are. A story about many countries, or one that does not say, has none.
 const REGIONS = ["latam", "us-canada", "emea", "apac"];
-const TEXTS = ["title", "says", "why", "care", "sample"];
-// The kinds that measure something: each one says who paid, as far as its source does.
-const MEASURED = ["study", "survey", "usage"];
-// A step and who paid are there in both languages or in neither.
-const MAYBE = ["try", "paid"];
+const TEXTS = ["title", "says", "why", "care", "sample", "behind"];
+// A step is there in both languages or in neither.
+const MAYBE = ["try"];
+// Who is behind a story names what a seller sells, since no other line on the card does.
+const SAYS_IT_SELLS = { en: /\bsells\b/, es: /\bvende\b/ };
 // The whole data goes into the page, so no field that is not on this list gets in.
 const FIELDS = ["id", "date", "topic", "kind", "source", "url", "region", "sells", "en", "es"];
 // The page is for any reader, so no text speaks of one person's own plans.
@@ -47,7 +47,7 @@ function problems(data) {
       for (const [k, v] of Object.entries(t)) if (PRIVATE.test(v)) bad(`"${k}" in ${lang} is not for any reader: ${PRIVATE.exec(v)[0]}`);
     }
     for (const k of MAYBE) if (Boolean(String(s.en?.[k] || "").trim()) !== Boolean(String(s.es?.[k] || "").trim())) bad(`has "${k}" in one language only`);
-    if (MEASURED.includes(s.kind) && !String(s.en?.paid || "").trim()) bad("does not say who paid: write \"Not said.\" when the source does not");
+    if (s.sells) for (const lang of ["en", "es"]) if (!SAYS_IT_SELLS[lang].test(s[lang]?.behind || "")) bad(`is from a seller, and "behind" in ${lang} does not say what it sells`);
     for (const v of Object.values(s.en || {})) {
       if (CONTRACTION.test(v)) bad(`has a contraction: ${CONTRACTION.exec(v)[0]}`);
       for (const x of SENTENCES(v)) if (x.split(/\s+/).length > 25) bad(`has a sentence of more than 25 words: ${x.slice(0, 80)}`);

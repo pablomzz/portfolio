@@ -13,7 +13,7 @@
    Give it a `region` when its source says where its people or rules are: `latam`, `us-canada`, `emea` or `apac`.
    Leave it out for a story about many countries, or one that does not say.
    Give it a `sample`: how many were measured and who they are. A view or a rule says that nothing is measured.
-   Give a study, a survey or usage data `paid`: who paid for it. A column that cites research may say it too.
+   Give it `behind`: who published it, in one line. Name what a seller sells. Add who paid only when the source names it. Do not guess a stake.
    Take both only from the source, opened again. When the source does not say, write "Not said." and then who ran it, if it says that.
    Add no score of strength.
 5. Write `says` in our own words, with the number and who it describes. Write `care`: what the number does not show.

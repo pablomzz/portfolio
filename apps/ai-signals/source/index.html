@@ -61,7 +61,6 @@ h3:focus,h2:focus{outline:none}
 .care{font-size:.9375rem;color:var(--soft)}
 .src{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:.9375rem}
 .src a{display:inline-block;padding:8px 0}
-.story .sells{margin-top:-4px;font-size:.875rem;font-weight:700}
 .kind{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.8125rem;color:var(--soft)}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .share .note,.share .hint{flex-basis:100%;margin:0;font-size:.875rem;color:var(--soft)}
@@ -84,7 +83,7 @@ h3:focus,h2:focus{outline:none}
     <p class="label">AI news for AI champions</p>
     <h1>AI Adoption Signals</h1>
     <p class="say">News on how teams take up AI, with its source, its limits and one thing to try.</p>
-    <p class="about">Using AI is not the same as working better. So each story shows its sample, who paid and what it does not show. “Not said” means that the source does not say. The notes for AI champions are the view of this page, not of the source.</p>
+    <p class="about">Using AI is not the same as working better. So each story shows who is behind it, its sample and what it does not show. Funding appears when the source names it. “Not said” means that the source does not say. The notes for AI champions are the view of this page, not of the source.</p>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -179,7 +178,7 @@ function card(s){
   return `<li class="story" id="${s.id}">
     <p class="when"><span class="fresh" data-level="${level(n)}"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="age">${ageText(n)}</span></span><time datetime="${s.date}">${fullDay(s.date)}</time><span>${TOPIC[s.topic]}</span></p>
     <h3 tabindex="-1">${esc(t.title)}</h3>
-    <dl class="facts"><div><dt>Sample:</dt> <dd>${esc(t.sample)}</dd></div>${t.paid?`<div><dt>Who paid:</dt> <dd>${esc(t.paid)}</dd></div>`:""}</dl>
+    <dl class="facts"><div><dt>Who is behind it:</dt> <dd>${esc(t.behind)}</dd></div><div><dt>Sample:</dt> <dd>${esc(t.sample)}</dd></div></dl>
     <p>${esc(t.says)}</p>
     <div class="champ">
       <p class="who">For AI champions</p>
@@ -188,7 +187,6 @@ function card(s){
     </div>
     <p class="care"><strong>Before you repeat it:</strong> ${esc(t.care)}</p>
     <p class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">Read the source: ${esc(s.source)}</a><span class="kind">${KIND[s.kind]}</span></p>
-    ${s.sells?`<p class="sells">This comes from a company that sells what it reports on.</p>`:""}
     <div data-story="${s.id}" data-name="${esc(t.title)}"></div>
     <div class="share">
       ${out(to.linkedin,"main","Share on LinkedIn","Share on LinkedIn",` data-post="${s.id}"`)}

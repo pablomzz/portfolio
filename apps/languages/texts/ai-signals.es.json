@@ -60,7 +60,6 @@
  "Newest story: ${0}. Sources read on ${1}.": "Noticia más nueva: ${0}. Fuentes leídas el ${1}.",
  "Kind of evidence": "Tipo de evidencia",
  "Usage data": "Datos de uso",
- "This comes from a company that sells what it reports on.": "Esto viene de una empresa que vende aquello de lo que informa.",
  "For AI champions: ${0}": "Para quienes impulsan la IA: ${0}",
  "Try this: ${0}": "Probá esto: ${0}",
  "Before you repeat it: ${0}": "Antes de repetirlo: ${0}",
@@ -69,9 +68,9 @@
  "The post text is copied too. If LinkedIn opens with no text, paste it.": "El texto de la publicación también quedó copiado. Si LinkedIn abre sin texto, pegalo.",
  "This browser did not copy the post. Select the text and copy it.": "Este navegador no copió la publicación. Seleccioná el texto y copialo.",
  "Text of the post": "Texto de la publicación",
- "Using AI is not the same as working better. So each story sh…#d8c8e352": "Usar IA no es lo mismo que trabajar mejor. Por eso cada noticia dice cuál fue la muestra, quién pagó y lo que no prueba. “No se dice” significa que la fuente no lo dice. Las notas para quienes impulsan la IA son la mirada de esta página, no de la fuente.",
- "Who paid:": "Quién pagó:",
+ "Using AI is not the same as working better. So each story sh…#3fb30283": "Usar IA no es lo mismo que trabajar mejor. Por eso cada noticia dice quién está detrás, cuál fue la muestra y lo que no prueba. La financiación aparece cuando la fuente la nombra. “No se dice” significa que la fuente no lo dice. Las notas para quienes impulsan la IA son la mirada de esta página, no de la fuente.",
+ "Who is behind it:": "Quién está detrás:",
  "Sample:": "Muestra:",
  "Read the source: ${14}": "Leer la fuente: ${14}",
- "Copy the link: ${21}": "Copiar el enlace: ${21}"
+ "Copy the link: ${20}": "Copiar el enlace: ${20}"
 }
