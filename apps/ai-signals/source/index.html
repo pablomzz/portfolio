@@ -102,7 +102,10 @@ h3:focus,h2:focus{outline:none}
       <label>Region
         <select id="region">
           <option value="">Everywhere</option>
+          <option value="americas">Americas</option>
           <option value="latam">Latin America</option>
+          <option value="emea">EMEA</option>
+          <option value="apac">APAC</option>
         </select>
       </label>
     </div>
@@ -110,6 +113,7 @@ h3:focus,h2:focus{outline:none}
       <p id="count" role="status"></p>
       <button type="button" class="btn" id="clear" hidden>Clear the filters</button>
     </div>
+    <p class="about" id="wide" hidden>A story about many countries, or with no place named, shows only under Everywhere.</p>
     <p class="about" id="read"></p>
   </section>
   <div id="list" tabindex="-1"></div>
@@ -128,7 +132,9 @@ const D=0;
 const LANG=document.documentElement.lang.startsWith("es")?"es":"en";
 const LOCALE=LANG==="es"?"es-AR":"en-GB";
 const TOPIC={adoption:"Adoption",impact:"Results",measurement:"Measurement",skills:"Skills",change:"Change",governance:"Rules and control"};
-const KIND={study:"Study",survey:"Survey",usage:"Usage data",opinion:"Opinion or interviews",policy:"Draft rule or standard"};
+const KIND={study:"Study",survey:"Survey",usage:"Usage data",opinion:"Opinion or interviews",policy:"Rule or public programme"};
+/* Each pick of the region filter, with the regions of the stories that it keeps. */
+const AREA={americas:["latam","us-canada"],latam:["latam"],emea:["emea"],apac:["apac"]};
 const PAGE=10;
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -150,7 +156,7 @@ const GROUPS=[{id:"week",upTo:7,title:"This week"},{id:"month",upTo:30,title:"Ea
 
 /* ---- which stories show: newest first, by the day of the source ---- */
 const STORIES=D.stories.map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date)||a.i-b.i).map((x)=>x.s);
-const fits=(s)=>(!state.topic||s.topic===state.topic)&&(!state.age||daysSince(s.date)<=Number(state.age))&&(!state.kind||s.kind===state.kind)&&(!state.region||Boolean(s.latam));
+const fits=(s)=>(!state.topic||s.topic===state.topic)&&(!state.age||daysSince(s.date)<=Number(state.age))&&(!state.kind||s.kind===state.kind)&&(!state.region||AREA[state.region].includes(s.region));
 const found=()=>STORIES.filter(fits);
 const addressOf=(s)=>`${D.site}${D.folder}${s.id}/${LANG}/`;
 /* LinkedIn's share page takes an address and no text. Its feed page takes a text too, but the phone app may drop it. So a computer
@@ -207,6 +213,7 @@ function show(){
   $("#count").textContent=list.length===1?"1 story":`${list.length} stories`;
   const filtered=Boolean(state.topic||state.age||state.kind||state.region);
   $("#clear").hidden=!filtered;
+  $("#wide").hidden=!state.region;
   $("#more").hidden=list.length<=state.shown;
   $("#none").hidden=list.length>0;
   $("#none").textContent=list.length?"":`No story fits these filters. The newest one is from ${fullDay(STORIES[0].date)}.`;
