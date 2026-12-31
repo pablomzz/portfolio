@@ -81,6 +81,33 @@
    }
   },
   {
+   "id": "n261230-4",
+   "date": "2026-12-30",
+   "jobs": ["rules", "people"],
+   "kind": "policy",
+   "source": "Kyunghyang Shinmun",
+   "url": "https://khan.co.kr/en/article/202612301451037",
+   "region": "apac",
+   "en": {
+    "title": "Korea's labour ministry says AI alone should not decide hiring or reviews",
+    "says": "South Korea's labour ministry published AI principles for work. People should lead major decisions, such as hiring, reviews and work assignments. Employers should also consult workers and avoid unfair surveillance.",
+    "why": "A short list of decisions that stay with people is easy to discuss. A champion can ask a team to write its own.",
+    "try": "List three decisions in your team that a person will always make.",
+    "care": "These are principles, not law. The article says that they set no penalties and no way to apply them.",
+    "sample": "Nothing measured. It is a government guideline.",
+    "behind": "South Korea's Ministry of Employment and Labor."
+   },
+   "es": {
+    "title": "Corea: según el ministerio de Trabajo, la IA sola no debería decidir a quién contratar",
+    "says": "El ministerio de Empleo de Corea del Sur publicó principios sobre IA en el trabajo. Las decisiones importantes, como contratar, evaluar o asignar tareas, deberían estar en manos de personas. También pide consultar al personal y evitar la vigilancia injusta.",
+    "why": "Una lista corta de decisiones que quedan en manos de personas es fácil de conversar. Podés proponerle a tu equipo que escriba la suya.",
+    "try": "Anotá tres decisiones de tu equipo que siempre va a tomar una persona.",
+    "care": "Son principios, no una ley. Según la nota, no fijan sanciones ni cómo aplicarlos.",
+    "sample": "No se mide nada. Es una guía del gobierno.",
+    "behind": "El Ministerio de Empleo y Trabajo de Corea del Sur."
+   }
+  },
+  {
    "id": "n261229-1",
    "date": "2026-12-29",
    "jobs": ["value"],
@@ -186,6 +213,58 @@
     "care": "Es un preprint, todavía sin revisión de pares. Las personas salieron de una plataforma en línea de participantes para investigación, y una IA hizo las entrevistas. Las cifras se ponderan según la fuerza laboral de EE. UU.",
     "sample": "769 personas que trabajan en EE. UU., convocadas en línea en septiembre y octubre de 2026.",
     "behind": "Un equipo de Warwick y LSE, con fondos del Economic and Social Research Council británico."
+   }
+  },
+  {
+   "id": "n261225-1",
+   "date": "2026-12-25",
+   "jobs": ["value", "check"],
+   "kind": "study",
+   "source": "arXiv, Valahia University",
+   "url": "https://arxiv.org/abs/2612.41889",
+   "en": {
+    "title": "A study: counting agent work as human inflates what coding agents seem to change",
+    "says": "Agents such as Claude Code and Codex open pull requests from a person's account. With only bot accounts removed, the share merged with no second person seemed to rise 3.1 points. With known agent pull requests also removed, the rise was 1.8 points.",
+    "why": "A before and after number can be wrong if nobody knows which work an agent did. Agree how to mark it before you measure.",
+    "try": "Before your next measure, pick one way to mark agent work, such as a label.",
+    "care": "It is a preprint, not yet peer reviewed. It covers public GitHub projects. The rise that remains is small, and not detected in the largest third.",
+    "sample": "More than 1,600 open-source projects, and 1,106 more to test the result.",
+    "behind": "Researchers at Valahia University of Târgoviște, Romania."
+   },
+   "es": {
+    "title": "Un estudio: contar como humano el trabajo de agentes infla lo que parecen cambiar",
+    "says": "Agentes como Claude Code y Codex abren pull requests desde la cuenta de una persona. Si solo se sacan las cuentas bot, la parte fusionada sin una segunda persona parece subir 3,1 puntos. Al sacar también los pull requests de agentes conocidos, la suba es de 1,8 puntos.",
+    "why": "Un antes y después puede fallar si nadie sabe qué trabajo hizo un agente. Conviene acordar cómo marcarlo antes de medir.",
+    "try": "Antes de tu próxima medición, elegí una forma de marcar el trabajo de agentes, como una etiqueta.",
+    "care": "Es un preprint, sin revisión de pares. Mira proyectos públicos de GitHub. La suba que queda es chica y no aparece en el tercio de proyectos más grandes.",
+    "sample": "Más de 1.600 proyectos de código abierto, y otros 1.106 para comprobar el resultado.",
+    "behind": "Equipo de investigación de la Universidad Valahia de Târgoviște, Rumania."
+   }
+  },
+  {
+   "id": "n261225-2",
+   "date": "2026-12-25",
+   "jobs": ["check"],
+   "kind": "study",
+   "source": "arXiv, TU Delft",
+   "url": "https://arxiv.org/abs/2612.42292",
+   "en": {
+    "title": "A study: merged agent code had code smells more often than merged human code",
+    "says": "Researchers compared 321,986 merged pull requests. At least one code smell appeared in 76.7% of those by agents and 67.5% of those by people. Most maintainability measures changed little.",
+    "why": "A merge is not the end of a review. A champion can help a team decide what to check in agent changes, such as smells and size.",
+    "try": "Add one code smell check to the review of agent pull requests.",
+    "care": "It is a preprint, not yet peer reviewed. The smells include ones that were there before the change. It shows a link, not a cause.",
+    "sample": "321,986 merged pull requests on GitHub, from May to December 2025.",
+    "behind": "Researchers at Delft University of Technology."
+   },
+   "es": {
+    "title": "Un estudio: el código fusionado de agentes tuvo más code smells que el de personas",
+    "says": "El equipo comparó 321.986 pull requests fusionados. Había al menos un code smell en el 76,7% de los de agentes y en el 67,5% de los de personas. La mayoría de las medidas de mantenibilidad cambió poco.",
+    "why": "Fusionar no termina la revisión. Podés ayudar a tu equipo a decidir qué mirar en los cambios de agentes, como los smells y el tamaño.",
+    "try": "Sumá un control de code smells a la revisión de los pull requests de agentes.",
+    "care": "Es un preprint, sin revisión de pares. Los smells incluyen los que ya estaban antes del cambio. Muestra una relación, no una causa.",
+    "sample": "321.986 pull requests fusionados en GitHub, de mayo a diciembre de 2025.",
+    "behind": "Equipo de investigación de la Universidad Tecnológica de Delft."
    }
   },
   {
@@ -430,6 +509,32 @@
    }
   },
   {
+   "id": "n261222-4",
+   "date": "2026-12-22",
+   "jobs": ["check", "rules"],
+   "kind": "study",
+   "source": "arXiv, Stevens and UMass Boston",
+   "url": "https://arxiv.org/abs/2612.36092",
+   "en": {
+    "title": "Developers used an agent's approval prompts to say how the work should be done",
+    "says": "Researchers read logs of 88,787 tasks with the coding agent Claude Code. In refusals with a typed note, 64% asked for another approach, scope or order. Only 5% named a danger.",
+    "why": "An approval prompt is also a moment to guide the work. If a team turns approvals off, it can plan another moment for that.",
+    "try": "Before a long agent task, ask to see the plan and say what you would change.",
+    "care": "It is a preprint, not yet peer reviewed. It covers one agent, in open-source work that developers chose to share. Refusals were rare.",
+    "sample": "88,787 tasks in 579 open-source repositories, January to September 2026.",
+    "behind": "Researchers at Stevens Institute of Technology and UMass Boston."
+   },
+   "es": {
+    "title": "Al aprobar pasos de un agente, quienes programan también dicen cómo hacer el trabajo",
+    "says": "El estudio analizó registros de 88.787 tareas con el agente de código Claude Code. En los rechazos con una nota escrita, el 64% pedía otro enfoque, alcance u orden. Solo el 5% mencionaba un peligro.",
+    "why": "Un pedido de permiso también es un momento para guiar el trabajo. Si el equipo apaga las aprobaciones, puede planear otro momento para eso.",
+    "try": "Antes de una tarea larga de un agente, pedile el plan y decile qué cambiarías.",
+    "care": "Es un preprint, sin revisión de pares. Es un solo agente, en trabajo de código abierto que se compartió por decisión propia. Los rechazos fueron pocos.",
+    "sample": "88.787 tareas en 579 repositorios de código abierto, de enero a septiembre de 2026.",
+    "behind": "Equipo de investigación del Stevens Institute of Technology y de UMass Boston."
+   }
+  },
+  {
    "id": "n261221-3",
    "date": "2026-12-21",
    "jobs": ["check", "skills"],
@@ -560,6 +665,34 @@
     "care": "La nota junta dos estudios distintos y no explica el método de ninguno.",
     "sample": "No se dice, en ninguno de los dos estudios.",
     "behind": "Dos fuentes: la FinOps Foundation y la consultora EY."
+   }
+  },
+  {
+   "id": "n261218-2",
+   "date": "2026-12-18",
+   "jobs": ["rules", "skills"],
+   "kind": "survey",
+   "sells": true,
+   "source": "El Cronista (in Spanish)",
+   "url": "https://www.cronista.com/infotechnology/actualidad/el-41-de-los-argentinos-ya-usa-ia-personal-en-el-trabajo-y-preocupa-la-falta-de-reglas-claras/",
+   "region": "latam",
+   "en": {
+    "title": "A Google study: in Argentina, 23% of firms have clear rules on AI agents",
+    "says": "A study surveyed over 3,200 professionals at large firms in five Latin American countries. In Argentina, 41% use personal AI agents for work and 30% get them through the firm. The share of firms with clear rules is 23%, against 28% regionally.",
+    "why": "People often start before their firm sets rules. A champion can ask what people already use, and turn it into a shared rule.",
+    "try": "Write one line on which AI agents are allowed for work, and who to ask.",
+    "care": "Google Cloud sells AI tools. The answers are from mid-2026 and self-reported. Regional results came out in November; these are the Argentine ones.",
+    "sample": "Over 3,200 professionals at firms with more than 500 staff, 600 of them in Argentina.",
+    "behind": "Google Cloud, which sells AI tools, with IDC and Provokers."
+   },
+   "es": {
+    "title": "Estudio de Google: el 23% de las empresas argentinas tiene reglas claras sobre agentes",
+    "says": "El estudio encuestó a más de 3.200 profesionales de grandes empresas de cinco países de América Latina. En Argentina, el 41% usa agentes personales de IA para trabajar y el 30% accede por la empresa. Tiene políticas claras el 23% de las empresas, contra el 28% regional.",
+    "why": "Mucha gente empieza antes de que la empresa ponga reglas. Podés preguntar qué se usa hoy y convertirlo en una regla compartida.",
+    "try": "Escribí en una línea qué agentes de IA se pueden usar para trabajar y a quién preguntar.",
+    "care": "Google Cloud vende herramientas de IA. Las respuestas son de mediados de 2026 y autodeclaradas. Los resultados regionales salieron en noviembre; estas son las cifras argentinas.",
+    "sample": "Más de 3.200 profesionales de empresas de más de 500 personas, 600 en Argentina.",
+    "behind": "Google Cloud, que vende herramientas de IA, con IDC y Provokers."
    }
   },
   {
