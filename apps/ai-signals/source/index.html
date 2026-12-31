@@ -53,6 +53,8 @@ h3:focus,h2:focus{outline:none}
 .fresh[data-level="1"] b:nth-child(-n+1),.fresh[data-level="2"] b:nth-child(-n+2),.fresh[data-level="3"] b{background:var(--accent);border-color:var(--accent)}
 .story h3{margin:8px 0;font-size:1.1875rem}
 .story p{margin:10px 0}
+.facts{margin:10px 0;padding-left:10px;border-left:3px solid var(--edge);font-size:.9375rem}
+.facts div+div{margin-top:4px}.facts dt,.facts dd{display:inline;margin:0}.facts dt{font-weight:700}
 .champ{background:var(--tint);border-radius:12px;padding:12px 14px;margin:12px 0}
 .champ p{margin:0}.champ p+p{margin-top:8px}
 .champ .who{font-weight:700;color:var(--accent);font-size:.875rem}
@@ -82,7 +84,7 @@ h3:focus,h2:focus{outline:none}
     <p class="label">AI news for AI champions</p>
     <h1>AI Adoption Signals</h1>
     <p class="say">News on how teams take up AI, with its source, its limits and one thing to try.</p>
-    <p class="about">Using AI is not the same as working better. So each story says who measured it and what it does not show. The notes for AI champions are the view of this page, not of the source.</p>
+    <p class="about">Using AI is not the same as working better. So each story shows its sample, who paid and what it does not show. “Not said” means that the source does not say. The notes for AI champions are the view of this page, not of the source.</p>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -177,6 +179,7 @@ function card(s){
   return `<li class="story" id="${s.id}">
     <p class="when"><span class="fresh" data-level="${level(n)}"><i aria-hidden="true"><b></b><b></b><b></b></i><span class="age">${ageText(n)}</span></span><time datetime="${s.date}">${fullDay(s.date)}</time><span>${TOPIC[s.topic]}</span></p>
     <h3 tabindex="-1">${esc(t.title)}</h3>
+    <dl class="facts"><div><dt>Sample:</dt> <dd>${esc(t.sample)}</dd></div>${t.paid?`<div><dt>Who paid:</dt> <dd>${esc(t.paid)}</dd></div>`:""}</dl>
     <p>${esc(t.says)}</p>
     <div class="champ">
       <p class="who">For AI champions</p>

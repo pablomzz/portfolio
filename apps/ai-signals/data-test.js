@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { load, problems } = require("./data.js");
 
-const text = { title: "A title", says: "A fact.", why: "A reason.", try: "A step.", care: "A limit." };
+const text = { title: "A title", says: "A fact.", why: "A reason.", try: "A step.", care: "A limit.", sample: "10 people.", paid: "Not said." };
 const good = () => ({ checked: "2026-12-30", stories: [{ id: "n261229-1", date: "2026-12-29", topic: "skills", kind: "survey", source: "S", url: "https://example.com/a", en: { ...text }, es: { ...text } }] });
 const breaks = (change) => { const d = good(); change(d.stories[0], d); return problems(d).length > 0; };
 const tests = [
@@ -20,6 +20,9 @@ const tests = [
   ["a source with no https fails", breaks((s) => { s.url = "http://example.com/a"; })],
   ["a story with no limit fails", breaks((s) => { s.es.care = " "; })],
   ["a step in one language only fails", breaks((s) => { delete s.es.try; })],
+  ["a story with no sample fails", breaks((s) => { delete s.en.sample; }) && breaks((s) => { s.es.sample = " "; })],
+  ["research says who paid, and a view or a rule may leave it out", ["study", "survey", "usage"].every((k) => breaks((s) => { s.kind = k; delete s.en.paid; delete s.es.paid; })) && ["opinion", "policy"].every((k) => !breaks((s) => { s.kind = k; delete s.en.paid; delete s.es.paid; }))],
+  ["who paid in one language only fails", breaks((s) => { s.kind = "opinion"; delete s.es.paid; })],
   ["a title too long for a shared link fails", breaks((s) => { s.en.title = "x".repeat(91); })],
   ["a note that is not for any reader fails", breaks((s) => { s.en.why = "Use it in your interview."; }) && breaks((s) => { s.es.why = "Sirve para tu búsqueda laboral."; })],
   ["a field that the page does not know fails", breaks((s) => { s.note = "x"; }) && breaks((s) => { s.es.note = "x"; }) && breaks((s, d) => { d.note = "x"; })],
