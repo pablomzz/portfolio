@@ -2,6 +2,50 @@
  "checked": "2026-12-30",
  "stories": [
   {
+   "id": "n261230-1",
+   "date": "2026-12-30",
+   "topic": "governance",
+   "kind": "survey",
+   "sells": true,
+   "source": "Progress Software and SlashData",
+   "url": "https://investors.progress.com/news-releases/news-release-details/ai-adoption-outpacing-governance-organizations-scale-ai",
+   "en": {
+    "title": "A vendor survey finds that agents with more freedom do more things nobody asked for",
+    "says": "Progress Software and SlashData surveyed nearly 900 people who do AI engineering. Unintended actions were reported by 7% where agents only recommend. The figure was 18% where they act within set limits, and 25% where they plan and act on goals.",
+    "why": "Autonomy is a choice that a team can make step by step. You can help a team agree which actions an agent may take alone before it gets more room.",
+    "try": "Pick one agent that your team uses. Write the actions that need a person's approval.",
+    "care": "A company that sells tools in this field published the survey. The release does not give countries or roles, and the figures are self-reported."
+   },
+   "es": {
+    "title": "Según un proveedor, los agentes con más libertad hacen más cosas que nadie pidió",
+    "says": "Progress Software y SlashData encuestaron a casi 900 personas que hacen ingeniería de IA. Reportaron acciones no buscadas el 7% donde los agentes solo recomiendan, el 18% donde actúan dentro de límites y el 25% donde planifican y actúan por objetivos.",
+    "why": "La autonomía es algo que un equipo puede decidir paso a paso. Podés ayudar a un equipo a acordar qué puede hacer solo un agente antes de darle más margen.",
+    "try": "Elegí un agente que use tu equipo. Anotá qué acciones necesitan la aprobación de una persona.",
+    "care": "La encuesta la publicó una empresa que vende herramientas de este campo. El comunicado no da países ni roles, y son respuestas sobre sí mismos."
+   }
+  },
+  {
+   "id": "n261230-2",
+   "date": "2026-12-30",
+   "topic": "change",
+   "kind": "survey",
+   "sells": true,
+   "source": "El Siglo de Torreón",
+   "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/la-ia-llega-a-las-empresas-pero-estan-preparados-sus-trabajadores.html",
+   "en": {
+    "title": "ManpowerGroup research: few firms call their leaders ready for AI-driven teams",
+    "says": "A Mexican report quotes two ManpowerGroup studies. One says 54% of technology leaders see returns on AI. The other says 3% of organizations consider their leaders ready for AI-driven teams, and 63% meet resistance after tools are rolled out.",
+    "why": "Buying tools does not prepare the people who lead with them. An AI champion can ask for practice time for leads, not only licenses.",
+    "care": "The two studies are different, so do not compare their numbers. The article gives no sample or method, and ManpowerGroup sells talent services."
+   },
+   "es": {
+    "title": "Según ManpowerGroup, pocas empresas ven a sus líderes listos para equipos con IA",
+    "says": "Una nota mexicana cita dos estudios de ManpowerGroup. Uno dice que el 54% de los líderes de tecnología ya ve retornos de la IA. El otro, que el 3% de las organizaciones considera listos a sus líderes para equipos con IA, y que el 63% encuentra resistencia después de implementar las herramientas.",
+    "why": "Comprar herramientas no prepara a quienes lideran con ellas. Un champion de IA puede pedir tiempo de práctica para los líderes, no solo licencias.",
+    "care": "Son dos estudios distintos, así que no compares sus números. La nota no da muestra ni método, y ManpowerGroup vende servicios de talento."
+   }
+  },
+  {
    "id": "n261228-1",
    "date": "2026-12-28",
    "topic": "governance",
