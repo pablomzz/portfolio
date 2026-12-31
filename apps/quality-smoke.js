@@ -223,7 +223,7 @@ const STORIES = [
     await page.evaluate((id) => { location.hash = id; }, last);
     await page.waitForTimeout(300);
     const seen = await page.evaluate((id) => { const li = document.getElementById(id); return { shown: li.checkVisibility(), focus: document.activeElement === li.querySelector("h3"), top: Math.round(li.getBoundingClientRect().top) }; }, last);
-    const marked = await page.evaluate(() => [document.querySelectorAll(".story .sells").length, [...document.querySelectorAll("#kind option")].map((o) => o.value).includes("vendor")]);
+    const marked = await page.evaluate(() => [[...document.querySelectorAll(".story .facts")].filter((f) => /\bsells\b/.test(f.textContent)).length, [...document.querySelectorAll("#kind option")].map((o) => o.value).includes("vendor")]);
     is(seen.shown && seen.focus && Math.abs(seen.top) < 200 && marked[0] > 0 && !marked[1] && !errors.length, { seen, marked, errors });
     await context.close();
   }],
