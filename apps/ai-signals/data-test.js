@@ -4,7 +4,7 @@ const path = require("path");
 const { load, problems } = require("./data.js");
 
 const text = { title: "A title", says: "A fact.", why: "A reason.", try: "A step.", care: "A limit.", sample: "10 people.", behind: "A university that sells and vende." };
-const good = () => ({ checked: "2026-12-30", stories: [{ id: "n261229-1", date: "2026-12-29", topic: "skills", kind: "survey", source: "S", url: "https://example.com/a", en: { ...text }, es: { ...text } }] });
+const good = () => ({ checked: "2026-12-30", stories: [{ id: "n261229-1", date: "2026-12-29", jobs: ["skills"], kind: "survey", source: "S", url: "https://example.com/a", en: { ...text }, es: { ...text } }] });
 const breaks = (change) => { const d = good(); change(d.stories[0], d); return problems(d).length > 0; };
 const tests = [
   ["a story that meets each rule passes", problems(good()).length === 0],
@@ -13,7 +13,8 @@ const tests = [
   ["a day after the day of reading fails", breaks((s, d) => { d.checked = "2026-12-28"; })],
   ["two stories with one id fail", breaks((s, d) => d.stories.push({ ...s, url: "https://example.com/b" }))],
   ["two stories with one source fail", breaks((s, d) => d.stories.push({ ...s, id: "n261229-2" }))],
-  ["a topic of its own fails", breaks((s) => { s.topic = "hype"; })],
+  ["a job of its own fails", breaks((s) => { s.jobs = ["hype"]; })],
+  ["a story has one to three jobs, each one once", !breaks((s) => { s.jobs = ["skills", "value", "rules"]; }) && breaks((s) => { s.jobs = []; }) && breaks((s) => { delete s.jobs; }) && breaks((s) => { s.jobs = "skills"; }) && breaks((s) => { s.jobs = ["skills", "skills"]; }) && breaks((s) => { s.jobs = ["skills", "value", "rules", "check"]; })],
   ["a kind of its own fails", breaks((s) => { s.kind = "rumour"; })],
   ["a seller mark is true or it is not there", !breaks((s) => { s.sells = true; }) && breaks((s) => { s.sells = false; }) && breaks((s) => { s.sells = "yes"; })],
   ["a region is one of the list or it is not there", !breaks((s) => { s.region = "emea"; }) && breaks((s) => { s.region = "europe"; }) && breaks((s) => { s.region = ""; }) && breaks((s) => { s.latam = true; })],

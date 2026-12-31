@@ -2,14 +2,16 @@
 
 `apps/ai-signals/` is a page of news on how teams take up AI. This refresh proposes new stories. It ends in a pull request for the owner, and nothing goes live by itself.
 
-1. Collect candidates from the last two weeks: adoption, results, measurement, skills, change and rules, for engineering teams. The owner's daily digest is a good start.
+1. Collect candidates from the last two weeks on each hashtag of the page, for engineering teams. The owner's daily digest is a good start.
    Then search each region on its own: Latin America, the US and Canada, EMEA and APAC. The digest does not cover them all.
    Aim for a new story in each. When a region has none that passes the checks, say so in the pull request.
    Search research sites on their own too: arXiv, statistics offices and research institutes.
    Aim for no more stories of sellers than of studies. Say in the pull request how many of each are new.
 2. Open each link. Keep a story only when the page says what the summary says, with its day. Drop a source that does not say who measured.
 3. Add each story at the top of `source/news.json`, in English and in Spanish, and set `checked` to the day of reading.
-4. Give it a `kind`, for the evidence: `study`, `survey`, `usage` (figures of a product), `opinion` or `policy`. Add `"sells": true` when a company behind the story sells what it reports on.
+4. Give it `jobs`, one to three jobs of an AI champion that the story helps with. The page shows them as hashtags:
+   `spread` (#SpreadUse), `support` (#WinSupport), `redesign` (#RedesignWork), `skills` (#BuildSkills), `value` (#ProveValue), `check` (#CheckTheOutput), `rules` (#SetRules) or `people` (#LookAfterPeople).
+   Give it a `kind`, for the evidence: `study`, `survey`, `usage` (figures of a product), `opinion` or `policy`. Add `"sells": true` when a company behind the story sells what it reports on.
    Give it a `region` when its source says where its people or rules are: `latam`, `us-canada`, `emea` or `apac`.
    Leave it out for a story about many countries, or one that does not say.
    Give it a `sample`: how many were measured and who they are. A view or a rule says that nothing is measured.

@@ -2,7 +2,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const TOPICS = ["adoption", "impact", "measurement", "skills", "change", "governance"];
+// The jobs of an AI champion. A story stands under each one that it helps with, as a hashtag.
+const JOBS = ["spread", "support", "redesign", "skills", "value", "check", "rules", "people"];
 const KINDS = ["study", "survey", "usage", "opinion", "policy"];
 // Where the people or the rules of a story are. A story about many countries, or one that does not say, has none.
 const REGIONS = ["latam", "us-canada", "emea", "apac"];
@@ -12,7 +13,7 @@ const MAYBE = ["try"];
 // Who is behind a story names what a seller sells, since no other line on the card does.
 const SAYS_IT_SELLS = { en: /\bsells\b/, es: /\bvende\b/ };
 // The whole data goes into the page, so no field that is not on this list gets in.
-const FIELDS = ["id", "date", "topic", "kind", "source", "url", "region", "sells", "en", "es"];
+const FIELDS = ["id", "date", "jobs", "kind", "source", "url", "region", "sells", "en", "es"];
 // The page is for any reader, so no text speaks of one person's own plans.
 const PRIVATE = /\b(job search|your interview|hiring manager|recruiter|b[úu]squeda laboral|tu entrevista)\b/i;
 const CONTRACTION = /\b\w+(n't|'re|'ve|'ll|'d|'m)\b|\b(it|that|there|what|who)'s\b/i;
@@ -31,7 +32,7 @@ function problems(data) {
     if (ids.has(s.id)) bad("has the id of another story");
     if (urls.has(s.url)) bad("has the source of another story");
     ids.add(s.id); urls.add(s.url);
-    if (!TOPICS.includes(s.topic)) bad(`needs a topic: ${TOPICS.join(", ")}`);
+    if (!Array.isArray(s.jobs) || !s.jobs.length || s.jobs.length > 3 || new Set(s.jobs).size !== s.jobs.length || s.jobs.some((j) => !JOBS.includes(j))) bad(`needs one to three jobs, each one once: ${JOBS.join(", ")}`);
     if (!KINDS.includes(s.kind)) bad(`needs a kind of source: ${KINDS.join(", ")}`);
     if (!/^https:\/\/[\w.-]+\/\S*$/.test(s.url || "")) bad("needs the https address of its source");
     if (!String(s.source || "").trim()) bad("needs the name of its source");
@@ -62,4 +63,4 @@ function load() {
   return data;
 }
 
-module.exports = { load, problems, TOPICS, KINDS, REGIONS };
+module.exports = { load, problems, JOBS, KINDS, REGIONS };
