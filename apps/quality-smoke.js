@@ -227,6 +227,14 @@ const STORIES = [
     is(seen.shown && seen.focus && Math.abs(seen.top) < 200 && marked[0] > 0 && !marked[1] && !errors.length, { seen, marked, errors });
     await context.close();
   }],
+  ["ai-signals", "on a small phone the hashtags stand in one row, and a hashtag on a story picks its button", async (browser, origin, is) => {
+    const { context, page, errors } = await open(browser, origin, "projects/ai-signals/index.html", { ...PHONE, reducedMotion: "reduce" });
+    const row = await page.evaluate(() => { const box = document.querySelector("#jobs"), tops = new Set([...box.children].map((b) => b.offsetTop)); return { rows: tops.size, moves: box.scrollWidth > box.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; });
+    await page.locator(".story .tag").first().click();
+    const picked = await page.evaluate(() => { const b = document.activeElement, box = document.querySelector("#jobs").getBoundingClientRect(), at = b.getBoundingClientRect(); return { pressed: b.getAttribute("aria-pressed"), name: b.getAttribute("aria-label"), seen: at.left >= box.left && at.right <= box.right + 1 }; });
+    is(row.rows === 1 && row.moves && row.page && picked.pressed === "true" && /, \d+ stor/.test(picked.name) && picked.seen && !errors.length, { row, picked, errors });
+    await context.close();
+  }],
   ["survival-kit", "the first aid steps fit a small phone, and 107 can be called from them", async (browser, origin, is) => {
     const { context, page, errors } = await open(browser, origin, "projects/survival-kit/index.html", PHONE);
     await page.locator("[data-sos]:visible").first().click();
