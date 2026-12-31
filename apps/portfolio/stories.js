@@ -4,6 +4,7 @@
 // Each stage has "see": a file of this repository, or commit/<id>. {cases} and {caught} are counted at the build, so no text keeps an old number.
 const fs = require("fs");
 const path = require("path");
+const { LINKEDIN } = require("./about.js");
 
 const repo = path.join(__dirname, "..", "..");
 const CODE = "https://github.com/pablomzz/portfolio";
@@ -105,7 +106,7 @@ ${s.stages.map(stage).join("\n")}
    </ol></section>
   <section class="left"><h2 data-es="Lo que sigue">What comes next</h2>${both("p", s.open)}</section>
   <footer><p><span data-es="Las etapas son las de">The stages are those of</span> <a href="${PLAYBOOK}" target="_blank" rel="noopener" data-es="la guía de Anthropic para el SDLC nativo de IA">Anthropic's AI-native SDLC playbook</a>. <span data-es="Este trabajo es independiente: Anthropic no lo hizo, no lo revisó ni lo respalda.">This work is independent: Anthropic did not make, review or endorse it.</span> <a href="${CODE}/blob/main/docs/sdlc/tour.md" target="_blank" rel="noopener" data-es="Un recorrido de cinco minutos por todo el trabajo">A tour of the whole work in five minutes</a></p>
-   <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre mí">About me</a></p></footer>
+   <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a><a class="how" href="#${next.id}-built"><span data-es="Sigue:">Next:</span>&nbsp;${both("span", { en: next.name, es: next.es.name })}</a><a class="how" href="#about" data-es="Sobre mí">About me</a><a class="how" href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a></p></footer>
  </article>`;
 }
 
