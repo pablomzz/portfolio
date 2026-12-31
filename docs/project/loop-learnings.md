@@ -5,7 +5,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 ## 261231: the job after a publish reads every file
 
 - **Learned:** the job after a publish opened 7 addresses of the site. A file that none of them showed could be old or gone, and the run stayed green.
-- **Rule or check changed:** the job `live` of `.github/workflows/site.yml` takes the folder that the run published, and `apps/site/live.js` compares each file of it with the public one. It asks for an `index.html` as its folder, because a cache keeps the two addresses apart. `npm run check:live` changes one byte of a file, takes one away, and runs the command of the job. The plan is `docs/plan/261231-compare-every-live-file.md`.
+- **Rule or check changed:** the job `live` of `.github/workflows/site.yml` takes the folder that the run published, and `apps/site/live.js` compares each file of it with the public one. It asks for the start page of a folder at the folder address, because a cache keeps the two addresses apart. `npm run check:live` changes one byte of a file, takes one away, and runs the command of the job. The plan is `docs/plan/261231-compare-every-live-file.md`.
 - **Learned from the second reader:** a test of a function did not test the command. The script could forget the folder, and each case still passed.
 - **Open:** the first run on `main`.
 
