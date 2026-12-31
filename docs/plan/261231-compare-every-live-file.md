@@ -33,4 +33,4 @@ No version bump, no publish on claude.ai, and no visual baseline. No page of the
 - Lagging measure (read after the change lands): the first run of `site.yml` on `main` says how many files it compared, and is green.
 
 ## Status
-Proposed
+Accepted 261231 by owner, PR #92
