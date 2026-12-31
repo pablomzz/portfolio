@@ -3,9 +3,13 @@
 `apps/ai-signals/` is a page of news on how teams take up AI. This refresh proposes new stories. It ends in a pull request for the owner, and nothing goes live by itself.
 
 1. Collect candidates from the last two weeks: adoption, results, measurement, skills, change and rules, for engineering teams. The owner's daily digest is a good start.
+   Then search each region on its own: Latin America, the US and Canada, EMEA and APAC. The digest does not cover them all.
+   Aim for a new story in each. When a region has none that passes the checks, say so in the pull request.
 2. Open each link. Keep a story only when the page says what the summary says, with its day. Drop a source that does not say who measured.
 3. Add each story at the top of `source/news.json`, in English and in Spanish, and set `checked` to the day of reading.
 4. Give it a `kind`, for the evidence: `study`, `survey`, `usage` (figures of a product), `opinion` or `policy`. Add `"sells": true` when a company behind the story sells what it reports on.
+   Give it a `region` when its source says where its people or rules are: `latam`, `us-canada`, `emea` or `apac`.
+   Leave it out for a story about many countries, or one that does not say.
 5. Write `says` in our own words, with the number and who it describes. Write `care`: what the number does not show.
 6. Write `why` for an AI champion. Add `try` only when one small step follows from the story.
 7. Keep a headline honest when it travels alone: it says whose finding it is.

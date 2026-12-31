@@ -7,7 +7,7 @@ The page has no AI inside. The summaries and the notes are written with Claude b
 ## What a person can do
 
 - **Read:** the newest stories first, each with its age, its day and its topic.
-- **Filter:** by topic, by how recent, by kind of evidence and by region.
+- **Filter:** by topic, by how recent, by kind of evidence and by region: Americas, Latin America, EMEA or APAC. A story about many countries shows only under Everywhere.
 - **Like and comment:** on the site of `apps/site/`. A comment waits until the owner approves it. `apps/reviews/README.md` has the rules.
 - **Share:** each story has its own address, so a link on LinkedIn shows its title. The LinkedIn button also brings a post text: in the post box on a computer, and in the clipboard everywhere.
 

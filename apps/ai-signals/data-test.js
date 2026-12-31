@@ -16,6 +16,7 @@ const tests = [
   ["a topic of its own fails", breaks((s) => { s.topic = "hype"; })],
   ["a kind of its own fails", breaks((s) => { s.kind = "rumour"; })],
   ["a seller mark is true or it is not there", !breaks((s) => { s.sells = true; }) && breaks((s) => { s.sells = false; }) && breaks((s) => { s.sells = "yes"; })],
+  ["a region is one of the list or it is not there", !breaks((s) => { s.region = "emea"; }) && breaks((s) => { s.region = "europe"; }) && breaks((s) => { s.region = ""; }) && breaks((s) => { s.latam = true; })],
   ["a source with no https fails", breaks((s) => { s.url = "http://example.com/a"; })],
   ["a story with no limit fails", breaks((s) => { s.es.care = " "; })],
   ["a step in one language only fails", breaks((s) => { delete s.es.try; })],
