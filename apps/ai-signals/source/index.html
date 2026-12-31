@@ -113,6 +113,7 @@ h3:focus,h2:focus{outline:none}
       <p id="count" role="status"></p>
       <button type="button" class="btn" id="clear" hidden>Clear the filters</button>
     </div>
+    <p class="about" id="wide" hidden>A story about many countries, or with no place named, shows only under Everywhere.</p>
     <p class="about" id="read"></p>
   </section>
   <div id="list" tabindex="-1"></div>
@@ -131,7 +132,7 @@ const D=0;
 const LANG=document.documentElement.lang.startsWith("es")?"es":"en";
 const LOCALE=LANG==="es"?"es-AR":"en-GB";
 const TOPIC={adoption:"Adoption",impact:"Results",measurement:"Measurement",skills:"Skills",change:"Change",governance:"Rules and control"};
-const KIND={study:"Study",survey:"Survey",usage:"Usage data",opinion:"Opinion or interviews",policy:"Draft rule or standard"};
+const KIND={study:"Study",survey:"Survey",usage:"Usage data",opinion:"Opinion or interviews",policy:"Rule or public programme"};
 /* Each pick of the region filter, with the regions of the stories that it keeps. */
 const AREA={americas:["latam","us-canada"],latam:["latam"],emea:["emea"],apac:["apac"]};
 const PAGE=10;
@@ -212,6 +213,7 @@ function show(){
   $("#count").textContent=list.length===1?"1 story":`${list.length} stories`;
   const filtered=Boolean(state.topic||state.age||state.kind||state.region);
   $("#clear").hidden=!filtered;
+  $("#wide").hidden=!state.region;
   $("#more").hidden=list.length<=state.shown;
   $("#none").hidden=list.length>0;
   $("#none").textContent=list.length?"":`No story fits these filters. The newest one is from ${fullDay(STORIES[0].date)}.`;

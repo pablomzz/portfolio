@@ -13,6 +13,7 @@
 5. Write `says` in our own words, with the number and who it describes. Write `care`: what the number does not show.
 6. Write `why` for an AI champion. Add `try` only when one small step follows from the story.
 7. Keep a headline honest when it travels alone: it says whose finding it is.
+   It claims no more than the source: exposure to AI is not use of it, and one leader's plan is not the plan of all.
 8. Read the headlines and notes as an editor would. No AI that "thinks" or "wants", no hype, and no doom.
 9. Write for any reader. Put no private note of the owner and no company data in the repository.
 10. Never remove a story and never change its id: a shared link must keep working.
