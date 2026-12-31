@@ -117,7 +117,7 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
     check("the address of a part opens that part", await f.waitForFunction(() => location.hash === "#team-champion" || localStorage.getItem("rs2.goal")).then(() => true, () => false), await f.evaluate(() => location.href));
     await page.evaluate(() => { location.hash = "survival-kit--cap-02"; });
     const guide = await frameOf(page, "survival-kit");
-    check("the address of a chapter opens the guide", await guide.evaluate(() => location.hash) === "#cap-02" || await page.inputValue("#pick") === "survival-kit");
+    check("the address of a chapter opens the guide", await guide.evaluate(() => location.hash) === "#cap-02" || await page.evaluate(() => document.querySelector(".names [aria-current=true]").getAttribute("aria-controls")) === "survival-kit");
     const link = await guide.evaluate((u) => { const a = document.createElement("a"); a.href = u + "#compass"; document.body.append(a); a.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); return a.href; }, projects.find((p) => p.id === "job-funnel").url);
     check("a link to an old address becomes its place in the portfolio", link === `${HUB}#job-funnel--compass`, link);
     check("the address of a part: no page errors", !errors.length, errors);

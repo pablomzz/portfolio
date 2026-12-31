@@ -116,7 +116,11 @@ const read = () => {
 };
 // On a phone the list is closed, and the bar opens it. A browser without the bar, or a computer, has the list on the page.
 const openList = async (page) => { if (await page.isVisible("#where") && !(await page.isVisible("#index"))) await page.click("#where"); };
-const choose = async (page, id) => { await openList(page); await page.click(`.names [aria-controls="${id}"]`); };
+// The decommissioned names are folded away on a phone and on a low window.
+const unfold = (page) => page.evaluate(() => { const d = document.querySelector(".names details"); if (d) d.open = true; });
+const choose = async (page, id) => { await openList(page); await unfold(page); await page.click(`.names [aria-controls="${id}"]`); };
+// The project that the list marks as the one that shows.
+const current = (page) => page.evaluate(() => document.querySelector(".names [aria-current=true]")?.getAttribute("aria-controls"));
 const listed = (page) => page.evaluate(() => Boolean(document.querySelector("#index:popover-open")));
 const stands = (page, id) => page.waitForFunction((x) => { const s = document.getElementById(x), i = s.querySelector("img"), box = s.parentElement; return !s.inert && document.querySelectorAll(".slide:not([inert])").length === 1 && (!i || (i.complete && i.naturalWidth > 0)) && Math.abs(box.scrollLeft - Math.min(s.offsetLeft - box.firstElementChild.offsetLeft, box.scrollWidth - box.clientWidth)) < 2; }, id);
 
@@ -187,12 +191,12 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   await page.click(`#${projects[0].id} .act a`);
   const first = await frameOf(page, projects[0].id);
   await first.evaluate(() => { window.stillHere = true; });
-  // The bar shows the names when they all fit, and a list when they do not.
-  const names = await page.evaluate(() => [...document.querySelectorAll("#bar .to")].filter((a) => a.checkVisibility()).filter((a, i, all) => a.scrollWidth > a.clientWidth + 1 || (i && a.getBoundingClientRect().left < all[i - 1].getBoundingClientRect().right - 1)).map((a) => a.textContent));
-  check(at + "no name in the bar is cut", !names.length, names);
-  if (await page.locator("#pick").isVisible()) await page.selectOption("#pick", projects[2].id); else await page.click(`#bar a[href="#${projects[2].id}"]`);
+  // The bar has the button of the phone, with the name of the open project. It opens the list of a computer.
+  const named = await page.evaluate(() => { const w = document.querySelector("#bar #where"); return { seen: !!w?.checkVisibility(), text: w?.textContent || "", cut: w ? w.scrollWidth - w.clientWidth : 0 }; });
+  check(at + "the bar names the open project", named.seen && named.text.includes(projects[0].name) && named.cut <= 1, named);
+  await choose(page, projects[2].id);
   await frameOf(page, projects[2].id);
-  check(at + "the bar opens another project", (await page.inputValue("#pick")) === projects[2].id && (await page.getAttribute(`#bar a[href="#${projects[2].id}"]`, "aria-current")) === "page");
+  check(at + "the list opens another project from the bar", (await current(page)) === projects[2].id && !(await listed(page)));
   await page.goBack();
   check(at + "Back returns to the first one, as it was", await (await frameOf(page, projects[0].id)).evaluate(() => window.stillHere === true));
   check(at + "no page errors", !errors.length, errors);
@@ -354,22 +358,22 @@ async function staysOpen(browser, url, projects) {
   for (const [address, p] of [[one.id[0].toUpperCase() + one.id.slice(1), one], [two.id + "/", two], [one.id + "?x=1", one], [two.id + "/cv", two]]) {
     await page.evaluate((x) => { location.hash = x; }, address);
     await page.waitForTimeout(300);
-    if (!await page.evaluate((id) => document.querySelector("#pick").value === id && document.documentElement.classList.contains("open"), p.id)) typed.push(address);
+    if ((await current(page)) !== p.id || !await page.evaluate(() => document.documentElement.classList.contains("open"))) typed.push(address);
   }
   check("an address with a capital letter, a last slash or more words opens its project", !typed.length, typed);
   await page.evaluate((id) => { location.hash = id; }, last.id);
   await page.waitForTimeout(300);
-  await page.focus("#pick");
+  await openList(page);
   await page.keyboard.press("ArrowUp");
   await page.waitForTimeout(200);
-  check("an arrow key on the closed list of projects opens nothing", new URL(page.url()).hash === "#" + last.id && await page.evaluate(() => document.activeElement.id) === "pick", page.url());
+  check("an arrow key in the list of an open project opens nothing", new URL(page.url()).hash === "#" + last.id && await page.evaluate(() => document.activeElement.getAttribute("aria-controls")) === projects.at(-2).id, page.url());
   await page.keyboard.press("Enter");
   await page.waitForFunction((id) => location.hash === "#" + id, projects.at(-2).id);
   check("no page errors when a project fails", !errors.filter((e) => !/404/.test(String(e))).length, errors);
   await context.close();
 }
 
-// A person who came from the site of apps/site/ goes back there, and opens there what works there. The links are plain ones, because claude.ai blocks window.open.
+// A person who came from the site of apps/site/ has the same list as every other person. What lives on the site is a plain link there, because claude.ai blocks window.open.
 async function fromTheSite(browser, url, projects, width, locale, shots) {
   const { address, projects: here } = require("../site/site.json"), es = locale.startsWith("es"), errors = [], say = `from the site, ${locale} ${width}`;
   const context = await browser.newContext({ viewport: { width, height: 760 }, locale, reducedMotion: "reduce" });
@@ -379,28 +383,31 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   const page = await openPage(context, url + "#site--coreuta", errors), hash = () => new URL(page.url()).hash;
   const goes = async (press) => { const [tab] = await Promise.all([context.waitForEvent("page"), press()]); await tab.waitForURL(address + "**"); const at = tab.url(); await tab.close(); return at; };
   await frameOf(page, "coreuta");
-  const bar = () => page.evaluate(() => ({ back: document.querySelector("#bar .back").innerText, select: document.querySelector("#pick").checkVisibility(), now: document.querySelector("#menu summary").innerText, over: document.documentElement.scrollWidth > innerWidth || document.querySelector("#bar").scrollWidth > document.querySelector("#bar").clientWidth, low: [...document.querySelectorAll("#bar a,#bar button,#bar summary")].filter((x) => x.checkVisibility() && x.getBoundingClientRect().height < 44).length }));
+  const bar = () => page.evaluate(() => ({ back: document.querySelector("#bar .back").innerText, list: !!document.querySelector("#where")?.checkVisibility(), now: document.querySelector("#here-now small")?.textContent, over: document.documentElement.scrollWidth > innerWidth || document.querySelector("#bar").scrollWidth > document.querySelector("#bar").clientWidth, low: [...document.querySelectorAll("#bar a,#bar button")].filter((x) => x.checkVisibility() && x.getBoundingClientRect().height < 44).length }));
+  const shown = () => page.evaluate(() => document.querySelector("#index").matches(":popover-open"));
+  const list = async () => { await page.click("#bar #where"); await unfold(page); };
   const first = await bar();
-  check(`${say}: the bar names the portfolio and the open project, and fits`, first.back === "Portfolio" && first.now === "Coreuta" && !first.select && !first.over && !first.low, first);
+  check(`${say}: the bar names the portfolio and the open project, opens the list, and fits`, first.back === "Portfolio" && first.now === "Coreuta" && first.list && !first.over && !first.low, first);
   const back = await goes(() => page.click("#bar .back"));
   check(`${say}: the way back goes to the slide of the project on the site`, back === address + "#coreuta", back);
-  await page.click("#menu summary");
+  await list();
   if (shots) await page.screenshot({ path: path.join(shots, `from-site-${es ? "es" : "en"}-${width}.png`) });
-  const list = await page.evaluate(() => [...document.querySelectorAll("#menu a")].map((a) => ({ href: a.href, blank: a.target === "_blank", name: a.textContent, seen: a.checkVisibility(), high: a.getBoundingClientRect().height, right: a.getBoundingClientRect().right <= innerWidth })));
-  const wrong = projects.filter((p, i) => { const a = list[i], out = p.id in here; return a?.name !== (es ? p.es : p).name || !a.seen || !a.right || a.high < 44 || a.blank !== out || (out ? a.href !== `${address}#${p.id}` : !a.href.endsWith(`#site--${p.id}`)); }).map((p) => p.id);
-  check(`${say}: the list opens on the site what works there, and the others here`, list.length === projects.length && !wrong.length, [wrong, list]);
+  const names = await page.evaluate(() => [...document.querySelectorAll(".names [aria-controls]")].map((a) => ({ id: a.getAttribute("aria-controls"), link: a.tagName === "A", href: a.href || "", blank: a.target === "_blank", arrow: getComputedStyle(a, "::after").content.includes("↗"), seen: a.checkVisibility(), high: a.getBoundingClientRect().height, right: a.getBoundingClientRect().right <= innerWidth })));
+  const there = { start: address, about: address + "#about", ...Object.fromEntries(Object.keys(here).map((id) => [id, `${address}#${id}`])) };
+  const wrong = names.filter((n) => { const to = there[n.id]; return !n.seen || !n.right || n.high < 44 || n.link !== Boolean(to) || n.arrow !== Boolean(to) || (to ? n.href !== to || !n.blank : false); });
+  check(`${say}: it is the list of every screen, and what lives on the site is a link there`, names.length === projects.length + 2 && !wrong.length, wrong);
   await page.addScriptTag({ content: AXE });
-  const found = await page.evaluate(async () => (await axe.run("#bar")).violations.map((v) => v.id));
-  check(`${say}: axe finds nothing in the bar`, !found.length, found);
-  const site = await goes(() => page.click(`#menu a[href$="#lo-justo"]`));
-  check(`${say}: a project of the site opens there, and the open one stays`, site === address + "#lo-justo" && hash() === "#site--coreuta" && !(await page.evaluate(() => document.querySelector("#menu").open)), [site, hash()]);
-  await page.click("#menu summary");
+  const found = await page.evaluate(async () => (await axe.run("#index")).violations.map((v) => v.id));
+  check(`${say}: axe finds nothing in the list`, !found.length, found);
+  const site = await goes(() => page.click('.names a[aria-controls="lo-justo"]'));
+  check(`${say}: a project of the site opens there, and the open one stays`, site === address + "#lo-justo" && hash() === "#site--coreuta" && !(await shown()), [site, hash()]);
+  await page.click("#bar #where");
   await page.keyboard.press("Escape");
-  check(`${say}: Escape closes the list, and the focus stays on it`, await page.evaluate(() => !document.querySelector("#menu").open && document.activeElement.tagName === "SUMMARY"));
-  await page.click("#menu summary");
-  await page.click('#menu a[href$="#site--job-funnel"]');
+  check(`${say}: Escape closes the list, and the focus goes back to its button`, !(await shown()) && await page.evaluate(() => document.activeElement.id === "where"));
+  await list();
+  await page.click('.names button[aria-controls="job-funnel"]');
   const funnel = await frameOf(page, "job-funnel");
-  check(`${say}: a project that needs claude.ai opens here, and the way back follows it`, hash() === "#site--job-funnel" && await page.getAttribute("#bar .back", "href") === address + "#job-funnel" && await page.innerText("#menu summary") === "Job Funnel" && context.pages().length === 1, hash());
+  check(`${say}: a project that needs claude.ai opens here, and the way back follows it`, hash() === "#site--job-funnel" && await page.getAttribute("#bar .back", "href") === address + "#job-funnel" && (await bar()).now === "Job Funnel" && !(await shown()) && context.pages().length === 1, hash());
   // A link inside a project follows the same rule.
   await funnel.evaluate(() => { (document.querySelector("dialog[open]") || document.body).insertAdjacentHTML("afterbegin", '<a id="out" href="https://claude.ai/artifact/PQwCrtzJ5JDzMan9ad3jnB#cuatro" style="position:fixed;z-index:9999;top:0;left:0">x</a><a id="in" href="https://claude.ai/artifact/HxSSYTY4iVv8kg5gsUqmto#team-champion" style="position:fixed;z-index:9999;top:0;left:40px">y</a>'); });
   const inside = await goes(() => funnel.click("#out"));
@@ -409,7 +416,7 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   await (await frameOf(page, "ai-coach-kit")).waitForFunction(() => localStorage.getItem("rs2.goal") === "aen");
   check(`${say}: and one to a project that needs claude.ai opens here`, hash() === "#site--ai-coach-kit" && context.pages().length === 1, hash());
   await page.click("#bar .tongue");
-  const turned = await page.evaluate(() => [document.querySelector("#bar .back").innerText, document.querySelector("#menu summary").innerText, document.querySelector('#menu a[href$="#cena-resuelta"]').textContent]);
+  const turned = await page.evaluate(() => [document.querySelector("#bar .back").innerText, document.querySelector("#here-now small").textContent, document.querySelector('.names [aria-controls="cena-resuelta"] small').textContent]);
   check(`${say}: a change of language changes the list`, turned.join() === `Portfolio,AI Coach Kit,${es ? "Dinner, Decided" : "Cena Resuelta"}`, turned);
   await page.reload();
   await frameOf(page, "ai-coach-kit");
@@ -417,7 +424,7 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   await page.goto("about:blank");
   await page.goto(url + "#coreuta");
   await frameOf(page, "coreuta");
-  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects" && !(await page.isVisible("#menu")) && await page.evaluate(() => [...document.querySelectorAll("#bar .to")].every((a) => a.getAttribute("href").startsWith("#") && !a.target)));
+  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects" && await page.isVisible("#where") && !(await page.evaluate(() => document.querySelectorAll(".names a").length)));
   check(`${say}: no page errors`, !errors.length, errors);
   await context.close();
 }
@@ -486,7 +493,7 @@ async function keepApart(browser, url, projects, oldUrl) {
   // A person who used the kit under its old name: the data is where it was, and the old address leads to it.
   await page.evaluate(() => { location.hash = "about"; });
   await page.evaluate(() => { location.hash = "reinvention-kit--team-champion"; });
-  await page.waitForFunction(() => document.querySelector("#pick")?.value === "ai-coach-kit" && document.documentElement.classList.contains("open"));
+  await page.waitForFunction(() => document.querySelector(".names [aria-current=true]")?.getAttribute("aria-controls") === "ai-coach-kit" && document.documentElement.classList.contains("open"));
   check("the old address of the kit opens it, with what a person saved under its old name", await (await frameOf(page, "ai-coach-kit")).evaluate(() => JSON.parse(localStorage.getItem("rs2.first90") || localStorage.getItem("rs2.aen-first90")).done["0-1"] !== undefined) && await page.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith("reinvention-kit/rs2.")) && !Object.keys(localStorage).some((k) => k.startsWith("ai-coach-kit/"))));
   const stars = await (await open("job-funnel")).evaluate(() => Object.keys(JSON.parse(localStorage.getItem("jf-star"))).length);
   check("the Job Funnel keeps its star after a reload", stars === 1, stars);
@@ -797,7 +804,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     return {
       inert: slide.inert, below: [...slide.querySelectorAll(".label,h2,.say,.act a,.facts li")].filter((e) => !inView(e)).map((e) => e.textContent), ai: [...document.querySelectorAll(".here,#about .what")].filter(inView).map((e) => e.textContent), cut: [...slide.querySelectorAll("*")].filter((e) => e.scrollWidth > e.clientWidth + 1 && !["inline", "contents"].includes(getComputedStyle(e).display)).map((e) => e.className || e.tagName),
       low: [...slide.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height < 44).length, sideways: document.documentElement.scrollWidth - innerWidth, write: slide.querySelector(".how").href, text: slide.innerText,
-      groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + h.nextElementSibling.querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide[data-url] .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
+      groups: [...document.querySelectorAll(".names h2")].map((h) => h.textContent + " " + (h.closest("details") || h.parentElement).querySelector(`ul[aria-labelledby="${h.id}"]`).querySelectorAll("button").length).join(), names: [...document.querySelectorAll(".slide[data-url] .act :is(button,.how)")].map((x) => x.getAttribute("aria-label")).filter(Boolean),
     };
   });
   check(at + "the first screen of its slide says who, what and where, and how to write", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
@@ -810,6 +817,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && ["mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].every((id) => said[id].slide === (es ? "Discontinuado" : "Decommissioned")) && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")) && ["augenloop-toolkit", "roleplay-academy", "cordoba-cultural"].every((id) => said[id].slide === (es ? "Prototipo" : "Prototype")), said);
   // The ring of an icon says the status by its shape, so a person who does not see its colour reads it too.
   await openList(page);
+  await unfold(page);
   const rings = await page.evaluate(() => {
     const shape = (i) => { const s = getComputedStyle(i), line = getComputedStyle(i, "::after"); return parseFloat(s.borderTopWidth) < 1.5 ? "none" : line.content !== "none" && line.content !== "normal" ? "crossed" : s.borderTopStyle; };
     return { key: [...document.querySelectorAll(".names .key")].map((k) => k.textContent.trim()), names: Object.fromEntries([...document.querySelectorAll(".names button")].map((b) => { const i = b.querySelector(".d"); return [b.getAttribute("aria-controls"), { shape: shape(i), seen: i.checkVisibility(), heard: b.textContent }]; })) };
@@ -928,6 +936,50 @@ async function ownerPart(browser, url, locale, shots) {
   }
 }
 
+// The owner asked on 30 December 2026 for better navigation on a computer and on a phone: one list everywhere.
+async function oneList(browser, url, projects, width, height) {
+  const at = `one list, ${width} by ${height}: `, errors = [], phone = width < 900;
+  const context = await browser.newContext({ viewport: { width, height }, locale: "en-US", reducedMotion: "reduce", hasTouch: phone, isMobile: phone });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors), ids = projects.map((p) => p.id), past = projects.filter((p) => p.status === "decommissioned"), live = projects.filter((p) => p.status !== "decommissioned");
+  const inView = () => page.evaluate(() => { const r = document.querySelector('.names [aria-controls="about"]').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight; });
+  const folded = () => page.evaluate(() => !document.querySelector(".names details")?.open);
+  await openList(page);
+  check(at + "the decommissioned names start folded, and About me is in view", await folded() && (height < 700 || await inView()));   // the smallest phone scrolls to it
+  await page.click(".names summary", { timeout: 2000 }).catch(() => {});
+  check(at + "a press shows them", !(await folded()) && await page.locator(`.names [aria-controls="${past[0].id}"]`).isVisible());
+  if (phone) await page.keyboard.press("Escape");
+  await page.evaluate((id) => { location.hash = id; }, live[0].id);
+  await frameOf(page, live[0].id);
+  await page.click("#bar #where", { timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(300);
+  const list = await page.evaluate(() => { const [r, w, t] = ["#index", "#where", "#bar .tongue"].map((x) => document.querySelector(x).getBoundingClientRect()); return { left: r.left, width: r.width, under: r.top >= w.bottom && r.bottom <= innerHeight, seen: r.left >= 8 && r.right <= innerWidth - 8, beside: t.left - w.right >= 0 && t.left - w.right <= 8 && t.right >= innerWidth - 16, focus: document.activeElement.getAttribute("aria-controls") }; });
+  check(at + "in an open project, its name is at the top right, beside the language", list.beside, list);
+  check(at + "a press on it drops the list down under it, and the left of the project stays in view", await listed(page) && list.under && list.seen && list.width <= 300 && (phone || list.left >= width / 2) && list.focus === live[0].id, list);
+  await page.mouse.click(4, height / 2);
+  check(at + "a press outside closes it, and the project stays", !(await listed(page)) && new URL(page.url()).hash.startsWith("#" + live[0].id));
+  await choose(page, "about");
+  await page.waitForFunction(() => !document.documentElement.classList.contains("open") && !document.querySelector("#about").inert, null, { timeout: 3000 }).catch(() => {});
+  check(at + "About me in the list leaves the project for its slide", await stands(page, "about").then(() => true, () => false));
+  await page.evaluate((id) => { location.hash = id + "-built"; }, live[1].id);
+  await page.waitForSelector(`#stories [data-of="${live[1].id}"]:not([hidden])`);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(300);
+  const top = await page.evaluate((id) => [`[data-of="${id}"] .back`, "#where"].map((x) => { const e = document.querySelector(x), r = e?.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= 80; }), live[1].id);
+  check(at + "at the end of a story, the way back and the list are still at the top", top.every(Boolean), top);
+  check(at + "there too the name is at the top right, beside the language", await page.evaluate((id) => { const gap = document.querySelector(`[data-of="${id}"] .tongue`).getBoundingClientRect().left - document.querySelector("#where").getBoundingClientRect().right; return gap >= 0 && gap <= 8; }, live[1].id));
+  await choose(page, start.cards[1]);
+  check(at + "a name in the list goes from a story to the slide of that project", await stands(page, start.cards[1]).then(() => true, () => false) && await page.evaluate(() => document.querySelector("#stories").hidden));
+  await choose(page, "start");
+  await stands(page, "start").catch(() => {});
+  await page.evaluate((id) => { location.hash = id; }, ids[0]);
+  await frameOf(page, ids[0]);
+  await choose(page, "start");
+  check(at + "Start here in the list leaves a project for the first slide", await stands(page, "start").then(() => true, () => false));
+  check(at + "no page errors", !errors.length, errors);
+  await context.close();
+}
+
 async function main(shots) {
   const projects = readList();
   const stop = (change) => { try { portfolio([{ ...projects[0], ...change }]); return ""; } catch (err) { return err.message; } };
@@ -960,7 +1012,7 @@ async function main(shots) {
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1800, "light"]];
-    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects)]);
+    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects), oneList(browser, url, projects, 1280, 720), oneList(browser, url, projects, 390, 780), oneList(browser, url, projects, 320, 640)]);
     await Promise.all([[320, "es-AR"], [390, "en-US"], [1280, "en-US"], [1800, "es-AR"]].map(([width, locale]) => fromTheSite(browser, url, projects, width, locale, shots)));
     await Promise.all([ownerPart(browser, url, "en-US", shots), ownerPart(browser, url, "es-AR", shots)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.

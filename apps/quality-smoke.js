@@ -749,7 +749,8 @@ const STORIES = [
     await page.frameLocator('#frames iframe[src^="projects/coreuta/"]').locator('#nav a[href="#oido"]').click();
     await page.waitForFunction(() => location.hash === "#coreuta--oido");
     const steps = await page.evaluate(() => history.length);
-    await page.click('#bar .to[aria-current="page"]');
+    await page.click("#bar #where");
+    await page.click('.names [aria-current="true"]');
     const same = steps === await page.evaluate(() => history.length);
     await page.evaluate(() => { location.hash = "lo-justo"; });
     await page.waitForTimeout(800);
@@ -779,6 +780,8 @@ const STORIES = [
       await page.waitForFunction(() => document.documentElement.classList.contains("open"));
       const opened = hash().split("--")[0];
       await page.goBack();
+      // Right after the open, the browser can return from "back" before the address has changed. The slide never stopped standing, so wait for the address.
+      await page.waitForFunction((x) => location.hash === x, wrote, { timeout: 3000 }).catch(() => {});
       const back = await stands(id), now = hash();
       if (width < 900) await page.click("#where");   // on a phone the list is closed, and the bar opens it
       await page.click('.names [aria-controls="about"]');
