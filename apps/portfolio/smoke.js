@@ -703,12 +703,15 @@ async function howBuilt(browser, url, projects, { width, colorScheme, locale }, 
         one: here.length, list: document.querySelector("main").checkVisibility(), top: scrollY, title: document.title, focus: document.activeElement === a.querySelector("h1"),
         text: a.innerText, stages: a.querySelectorAll(".stages li").length, proofs: [...a.querySelectorAll(".stages a")].every((x) => x.href.startsWith("https://github.com/pablomzz/portfolio/") && x.target === "_blank"),
         sideways: document.documentElement.scrollWidth - innerWidth, low: [...a.querySelectorAll("button,.act a,.stages a,.back")].filter((b) => b.getBoundingClientRect().height < 44).length,
+        write: [...a.querySelectorAll("footer .act a")].filter((x) => x.checkVisibility()).map((x) => ({ to: x.href, text: x.innerText })).at(-1),
         who: [...a.querySelectorAll("p")].filter((x) => /Claude writes most|Claude escribe la mayor/.test(x.textContent)).map((x) => x.getBoundingClientRect().bottom <= innerHeight),
         hidden: [...a.querySelectorAll("p,li,h1,h2,h3")].filter((x) => x.innerText.trim() && x.getBoundingClientRect().width < 60).length, axe: bad.violations.map((v) => v.id + " " + v.nodes[0].target),
       };
     });
     check(at + p.name, seen.one === 1 && !seen.list && seen.top === 0 && seen.focus && seen.title.includes(name) && seen.stages === 6 && seen.proofs && seen.sideways <= 0 && !seen.low && !seen.hidden, seen);
     check(at + p.name + " has no empty number, and its text is in one language", !/[{}]|undefined/.test(seen.text) && seen.text.includes(es ? "Yo decido qué" : "I decide what") && !seen.text.includes(es ? "Why it exists" : "Para qué existe"), seen.text);
+    // The owner asked for this on 30 December 2026: a person who ends a story can write from there.
+    check(at + p.name + " ends with a way to write to Pablo", seen.write?.to === LINKEDIN && seen.write.text === (es ? "Escribime en LinkedIn" : "Write to me on LinkedIn"), seen.write);
     check(at + p.name + " says who does what once, on the first screen", seen.who.join() === "true", seen.who);
     check(at + p.name + " says what it shows about the work of Pablo, and has no date", seen.text.includes(es ? "Qué muestra de mi trabajo" : "What it shows about my work") && !/\b(19|20)\d\d\b|\b(September|October|November|December|septiembre|octubre|noviembre|diciembre)\b/i.test(seen.text), seen.text);
     check(at + p.name + " says the need it is for, and whose words they are", [es ? "Para qué necesidad es" : "The need it is for", es ? "la necesidad para la que diseño" : "the need that I design for", ...(p.need ? Object.values(p.need).map((t) => t[es ? "es" : "en"]) : ["no need in the story"])].every((t) => seen.text.includes(t)), seen.text);
