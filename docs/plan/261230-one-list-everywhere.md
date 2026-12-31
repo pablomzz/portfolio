@@ -20,6 +20,7 @@ So:
 - The portfolio lives in two places, and the list is the same in both. The owner asked on 30 December to remember that. A person who came from the site to claude.ai had an older, flat menu: it goes. What lives on the site is a plain link there.
 - On the site, a name that needs claude.ai says so. Inside a project or a story, such a name opens claude.ai in a new tab, and shows an arrow.
 - The button in the bar of a project is quiet, so it does not compete with the project's own menu.
+- After seeing it, the owner chose the top right over breadcrumbs: there, the name stands beside the language and the list drops down under it, so a project's own menu at the left stays in view. This replaces "the same list at the left" above, inside a project and a story. The front page stays as it is.
 
 Skills: none
 Prompt: none
