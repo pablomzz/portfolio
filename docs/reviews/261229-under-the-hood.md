@@ -16,7 +16,7 @@ Read on 29 December 2026, at commit 99dc6ea, against the branch `claude/review-q
 - Repaired after this record: the Spanish guide stays, and says that the English one is not saved. The page still remembers English, so it asks for it again when there is a connection. The finding was: without a connection, a press on "English" takes the guide away from a person who has only the Spanish copy. The page says "Could not open", and it also remembers English for the next time.
 - Repaired after this record for 429, and open for 403: an answer of 429 or 403 from the server shows in place of a whole copy. Only 500 and above count as a failure (`apps/site/offline-worker.js:77`).
 - Open: an answer that starts and stops half way shows half a guide, also when the browser has a whole copy. It was like this before the worker, and a reload can have the same end.
-- Open: `live.js` does not open the guide, `sw.js` or `streets.js`. An old guide at the public address stays green. `sw.js` already has the mark of each file to compare.
+- Open: `live.js` does not open the guide, `sw.js` or `streets.js`. An old guide at the public address stays green. `sw.js` already has the mark of each file to compare. Closed on 31 December: the job compares each published file (`docs/plan/261231-compare-every-live-file.md`).
 - Open: an address such as `#noche-de-los-museos--m-5` has the place of the museum in the list. A new museum in the middle of the list makes an old link open another one.
 - Two more, in one line: `live.js` waits as long as a page can stay in a cache, so a slow cache can still give a false alarm, and an address of another part of the project that is open leaves one press of Back with nothing to see, as before.
 
