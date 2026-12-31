@@ -364,7 +364,8 @@ const STORIES = [
     await context.close();
   }],
   ["cordoba-cultural", "a layer goes off and on from the map and from the list, and the English page says its hours in English", async (browser, origin, is) => {
-    const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/en/index.html#lugares", PHONE);
+    // An ordinary day, Wednesday at 23:00 in Córdoba: on a holiday the list of places says to check the hours, not "closed".
+    const { context, page, errors } = await open(browser, origin, "projects/cordoba-cultural/en/index.html#lugares", PHONE, (t) => { window.__ts = t; }, Date.UTC(2026, 11, 31, 2, 0));
     const points = () => page.locator("#map .pin").count(), pressed = () => page.locator('[data-layer="comida"]').evaluateAll((l) => l.map((b) => b.getAttribute("aria-pressed")).join());
     const all = await points();
     await page.click('#legend [data-layer="comida"]');
