@@ -945,7 +945,7 @@ async function oneList(browser, url, projects, width, height) {
   const inView = () => page.evaluate(() => { const r = document.querySelector('.names [aria-controls="about"]').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight; });
   const folded = () => page.evaluate(() => !document.querySelector(".names details")?.open);
   await openList(page);
-  check(at + "the decommissioned names start folded, and About me is in view", await folded() && await inView());
+  check(at + "the decommissioned names start folded, and About me is in view", await folded() && (height < 700 || await inView()));   // the smallest phone scrolls to it
   await page.click(".names summary", { timeout: 2000 }).catch(() => {});
   check(at + "a press shows them", !(await folded()) && await page.locator(`.names [aria-controls="${past[0].id}"]`).isVisible());
   if (phone) await page.keyboard.press("Escape");
@@ -953,9 +953,9 @@ async function oneList(browser, url, projects, width, height) {
   await frameOf(page, live[0].id);
   await page.click("#bar #where", { timeout: 2000 }).catch(() => {});
   await page.waitForTimeout(300);
-  const list = await page.evaluate(() => { const [r, w, t] = ["#index", "#where", "#bar .tongue"].map((x) => document.querySelector(x).getBoundingClientRect()); return { left: r.left, width: r.width, under: r.top >= w.bottom && r.bottom <= innerHeight, edge: Math.abs(r.right - w.right) <= 2, beside: t.left - w.right >= 0 && t.left - w.right <= 8 && w.left > innerWidth / 3, focus: document.activeElement.getAttribute("aria-controls") }; });
+  const list = await page.evaluate(() => { const [r, w, t] = ["#index", "#where", "#bar .tongue"].map((x) => document.querySelector(x).getBoundingClientRect()); return { left: r.left, width: r.width, under: r.top >= w.bottom && r.bottom <= innerHeight, seen: r.left >= 8 && r.right <= innerWidth - 8, beside: t.left - w.right >= 0 && t.left - w.right <= 8 && t.right >= innerWidth - 16, focus: document.activeElement.getAttribute("aria-controls") }; });
   check(at + "in an open project, its name is at the top right, beside the language", list.beside, list);
-  check(at + "a press on it drops the list down under it, and the left of the project stays in view", await listed(page) && list.under && list.edge && list.width <= 300 && list.left >= (phone ? 8 : width / 2) && list.focus === live[0].id, list);
+  check(at + "a press on it drops the list down under it, and the left of the project stays in view", await listed(page) && list.under && list.seen && list.width <= 300 && (phone || list.left >= width / 2) && list.focus === live[0].id, list);
   await page.mouse.click(4, height / 2);
   check(at + "a press outside closes it, and the project stays", !(await listed(page)) && new URL(page.url()).hash.startsWith("#" + live[0].id));
   await choose(page, "about");
@@ -1012,7 +1012,7 @@ async function main(shots) {
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1800, "light"]];
-    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects), oneList(browser, url, projects, 1280, 720), oneList(browser, url, projects, 390, 780)]);
+    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects), oneList(browser, url, projects, 1280, 720), oneList(browser, url, projects, 390, 780), oneList(browser, url, projects, 320, 640)]);
     await Promise.all([[320, "es-AR"], [390, "en-US"], [1280, "en-US"], [1800, "es-AR"]].map(([width, locale]) => fromTheSite(browser, url, projects, width, locale, shots)));
     await Promise.all([ownerPart(browser, url, "en-US", shots), ownerPart(browser, url, "es-AR", shots)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.

@@ -64,6 +64,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 :is(#bar,#stories) #where:hover{background:var(--hover)}:is(#bar,#stories) #where i{display:none}
 :is(#bar,#stories) #where::after{content:"";flex:none;width:7px;height:7px;margin:-4px 2px 0 0;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
 :is(#bar,#stories) #where:not([hidden])~.tongue{margin-left:0}
+@media(max-width:340px){:is(#bar,#stories) #where{padding:4px 2px;gap:6px}#stories .top{gap:0}}
 body>#index[popover]{inset:auto;width:300px;max-width:calc(100vw - 16px);height:auto;max-height:calc(100dvh - 60px);padding:6px 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px #0004}
 body>#index[popover]::backdrop{background:#0002}body>#index:popover-open{transition:none}body>#index .top{display:none}
 #bar #where{margin-block:2px}#bar .back,#bar .tongue{flex:none}
@@ -439,8 +440,10 @@ const shut=()=>{if(listed())index.hidePopover()};
 // Under a project or a story it drops down from the button. On the front page it opens at the left, as the names of a computer.
 function list(i){
  folds();
- if(away()){const r=where.getBoundingClientRect();index.style.top=r.bottom+4+'px';index.style.right=Math.max(8,root.clientWidth-r.right)+'px'}else index.removeAttribute('style');
- index.showPopover();names[i].focus();
+ index.removeAttribute('style');index.showPopover();
+ // It ends where the button ends, or further right on a narrow phone, so all of it shows.
+ if(away()){const r=where.getBoundingClientRect(),wide=root.clientWidth;index.style.top=r.bottom+4+'px';index.style.right=Math.max(8,Math.min(wide-r.right,wide-index.offsetWidth-8))+'px'}
+ names[i].focus();
 }
 // The decommissioned names are folded away where the list is long for the window, unless one of them shows.
 const past=$('.names details'),tight=matchMedia('(max-width:899px),(max-height:899px)');
