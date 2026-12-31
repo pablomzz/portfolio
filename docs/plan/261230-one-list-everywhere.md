@@ -44,5 +44,5 @@ No publish of the claude.ai page without the owner's yes. The part for a visitor
 - Lagging measure (read after the change lands): the owner on a computer and a phone.
 
 ## Status
-Built on `claude/navigation-pass`. Publishing waits for the owner's yes.
+Built on `claude/navigation-pass`. The owner said yes to publishing it on 30 December 2026.
 The lagging measure is open.
