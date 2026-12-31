@@ -953,9 +953,10 @@ async function oneList(browser, url, projects, width, height) {
   await frameOf(page, live[0].id);
   await page.click("#bar #where", { timeout: 2000 }).catch(() => {});
   await page.waitForTimeout(300);
-  const list = await page.evaluate(() => { const r = document.querySelector("#index").getBoundingClientRect(); return { left: r.left, width: r.width, focus: document.activeElement.getAttribute("aria-controls") }; });
-  check(at + "in an open project, a press on its name opens the list at the left", await listed(page) && list.left === 0 && list.width <= 340 && list.focus === live[0].id, list);
-  await page.mouse.click(width - 20, height / 2);
+  const list = await page.evaluate(() => { const [r, w, t] = ["#index", "#where", "#bar .tongue"].map((x) => document.querySelector(x).getBoundingClientRect()); return { left: r.left, width: r.width, under: r.top >= w.bottom && r.bottom <= innerHeight, edge: Math.abs(r.right - w.right) <= 2, beside: t.left - w.right >= 0 && t.left - w.right <= 8 && w.left > innerWidth / 3, focus: document.activeElement.getAttribute("aria-controls") }; });
+  check(at + "in an open project, its name is at the top right, beside the language", list.beside, list);
+  check(at + "a press on it drops the list down under it, and the left of the project stays in view", await listed(page) && list.under && list.edge && list.width <= 300 && list.left >= (phone ? 8 : width / 2) && list.focus === live[0].id, list);
+  await page.mouse.click(4, height / 2);
   check(at + "a press outside closes it, and the project stays", !(await listed(page)) && new URL(page.url()).hash.startsWith("#" + live[0].id));
   await choose(page, "about");
   await page.waitForFunction(() => !document.documentElement.classList.contains("open") && !document.querySelector("#about").inert, null, { timeout: 3000 }).catch(() => {});
@@ -966,6 +967,7 @@ async function oneList(browser, url, projects, width, height) {
   await page.waitForTimeout(300);
   const top = await page.evaluate((id) => [`[data-of="${id}"] .back`, "#where"].map((x) => { const e = document.querySelector(x), r = e?.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= 80; }), live[1].id);
   check(at + "at the end of a story, the way back and the list are still at the top", top.every(Boolean), top);
+  check(at + "there too the name is at the top right, beside the language", await page.evaluate((id) => { const gap = document.querySelector(`[data-of="${id}"] .tongue`).getBoundingClientRect().left - document.querySelector("#where").getBoundingClientRect().right; return gap >= 0 && gap <= 8; }, live[1].id));
   await choose(page, start.cards[1]);
   check(at + "a name in the list goes from a story to the slide of that project", await stands(page, start.cards[1]).then(() => true, () => false) && await page.evaluate(() => document.querySelector("#stories").hidden));
   await choose(page, "start");

@@ -58,9 +58,15 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 /* There, one line is enough: the name of the project. */
 :is(#bar,#stories) #where span:has(+small){display:none}
 :is(#bar,#stories) #where small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.2 var(--sans)}
-/* Quiet: under it a project has a menu of its own, which stays the louder one. */
-:is(#bar,#stories) #where{border:1px solid var(--line);background:none;color:var(--ink)}:is(#bar,#stories) #where:hover{background:var(--hover)}
-#bar #where{margin:2px 0}#bar .back,#bar .tongue{flex:none}
+/* There it stands at the top right, beside the language, and the list drops down under it. A project has a menu of its own
+   on the left, so the list does not cover that side. */
+:is(#bar,#stories) #where{margin-left:auto;gap:8px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--ink)}
+:is(#bar,#stories) #where:hover{background:var(--hover)}:is(#bar,#stories) #where i{display:none}
+:is(#bar,#stories) #where::after{content:"";flex:none;width:7px;height:7px;margin:-4px 2px 0 0;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg}
+:is(#bar,#stories) #where:not([hidden])~.tongue{margin-left:0}
+body>#index[popover]{inset:auto;width:300px;max-width:calc(100vw - 16px);height:auto;max-height:calc(100dvh - 60px);padding:6px 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px #0004}
+body>#index[popover]::backdrop{background:#0002}body>#index:popover-open{transition:none}body>#index .top{display:none}
+#bar #where{margin-block:2px}#bar .back,#bar .tongue{flex:none}
 #index[popover]{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0 0 24px;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 40px #0006}
 #index::backdrop{background:#0009}
 #index:popover-open{transition:translate .2s}@starting-style{#index:popover-open{translate:-100% 0}}
@@ -430,7 +436,12 @@ function named(){
 }
 const listed=()=>index.hasAttribute('popover')&&index.matches(':popover-open');
 const shut=()=>{if(listed())index.hidePopover()};
-function list(i){folds();index.showPopover();names[i].focus()}
+// Under a project or a story it drops down from the button. On the front page it opens at the left, as the names of a computer.
+function list(i){
+ folds();
+ if(away()){const r=where.getBoundingClientRect();index.style.top=r.bottom+4+'px';index.style.right=Math.max(8,root.clientWidth-r.right)+'px'}else index.removeAttribute('style');
+ index.showPopover();names[i].focus();
+}
 // The decommissioned names are folded away where the list is long for the window, unless one of them shows.
 const past=$('.names details'),tight=matchMedia('(max-width:899px),(max-height:899px)');
 function folds(){past.open=!tight.matches||past.contains(names[now])}
