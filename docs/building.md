@@ -33,13 +33,11 @@ GITHUB_SHA=$(git rev-parse HEAD) node apps/site/build.js <new folder>
 ### Compare it with the public address
 
 1. Open `https://pablomzz.github.io/portfolio/sw.js`. Its `version` must be the one in `<new folder>/sw.js`. Then the front page, its script, the ratings style and the survival guide have the same bytes.
-2. That mark says nothing about the other files. Compare each one from a computer that can reach the address:
+2. That mark says nothing about the other files. After each publish, the job `live` of `site.yml` compares each one, and a red run opens an issue.
+3. To compare them again, from a computer that can reach the address:
 
 ```sh
-cd <new folder>
-find . -type f | while read -r f; do
-  [ "$(curl -fsSL "https://pablomzz.github.io/portfolio/${f#./}" | sha256sum)" = "$(sha256sum < "$f")" ] || echo "differs: $f"
-done
+node apps/site/live.js https://pablomzz.github.io/portfolio/ $(git rev-parse HEAD) <new folder>
 ```
 
 A deploy replaces the whole site, so no file of an older publish stays. The run of `site.yml` also keeps the published folder for one day, as the download `github-pages`.

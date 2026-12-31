@@ -1,6 +1,9 @@
 // node apps/site/live.js <address> <commit>   opens the published site and says if it is the one of this commit
+// node apps/site/live.js <address> <commit> <folder>   also compares each file of a build of this commit with the published one, byte for byte
 // node apps/site/live.js --self-test          builds the site, serves it on this computer, breaks it, and looks at it. It also asks site.yml when it opens an issue
 // The last step of site.yml. It opens a few addresses, as a visitor does, and compares them with site.json of the same commit.
+// That job also builds the site of the commit, so each file of the build is read at the public address. A file that only the old site
+// has cannot stay, because a deploy replaces the whole site.
 // An older copy can stay in a cache for a few minutes. So it asks again for up to ten minutes, and only for what was wrong.
 const fs = require("fs");
 const http = require("http");
@@ -11,6 +14,13 @@ const TOOLS = require("../reviews/tools.json");
 
 const COMMIT = /^[0-9a-f]{40}$/;
 const siteJson = () => JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8"));
+const AT_ONCE = 8, SHOWN = 30;   // how many files are asked at the same time, and how many wrong ones are written out
+const filesIn = (dir) => fs.readdirSync(dir, { withFileTypes: true, recursive: true }).filter((f) => f.isFile()).map((f) => path.relative(dir, path.join(f.parentPath, f.name)).split(path.sep).join("/")).sort();
+// Whether the folder is a build of this commit: its front page says which one it is.
+function otherBuild(dir, commit) {
+  const page = path.join(dir, "index.html");
+  return !fs.existsSync(page) || !fs.readFileSync(page, "utf8").includes(`<meta name="site-commit" content="${commit}">`);
+}
 
 // What to open: [address, what must be true of its text, in words]
 function looks(config, commit) {
@@ -31,19 +41,29 @@ function looks(config, commit) {
 
 async function wrongWith(base, [at, wants]) {
   try {
-    const r = await fetch(new URL(at, base), { signal: AbortSignal.timeout(15000) }), text = await r.text();
+    const r = await fetch(new URL(at.split("/").map(encodeURIComponent).join("/"), base), { signal: AbortSignal.timeout(15000) }), bytes = Buffer.from(await r.arrayBuffer()), text = bytes.toString("utf8");
     if (r.status !== 200) return `it answers ${r.status}`;
-    const lacks = wants.filter(([good]) => !good(text)).map(([, name]) => name);
+    const lacks = wants.filter(([good]) => !good(text, bytes)).map(([, name]) => name);
     return lacks.length ? `expected ${lacks.join(" and ")}` : "";
   } catch (e) { return `no answer (${e.cause?.code || e.name})`; }
 }
 
+async function inTurns(list, work) {
+  const done = new Array(list.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => { while (next < list.length) { const i = next++; done[i] = await work(list[i]); } }));
+  return done;
+}
+
 // The addresses that are still wrong at the end, with the reason of each one.
-async function look(address, commit, { config = siteJson(), minutes = 10, pause = 15000, say = console.log } = {}) {
-  const base = address.replace(/\/*$/, "/"), start = Date.now();
-  let left = looks(config, commit).map((l) => [l, ""]);
+async function look(address, commit, { config = siteJson(), built = "", minutes = 10, pause = 15000, say = console.log } = {}) {
+  const base = address.replace(/\/*$/, "/"), start = Date.now(), after = () => Math.round((Date.now() - start) / 1000);
+  // A file of the build has a third part, so it gets no line of its own when it is right: there are hundreds of them.
+  const files = built ? filesIn(built).map((file) => [file, [[(text, bytes) => bytes.equals(fs.readFileSync(path.join(built, file))), "the bytes of the build"]], true]) : [];
+  let left = [...looks(config, commit), ...files].map((l) => [l, ""]), told = !built;
   for (;;) {
-    left = (await Promise.all(left.map(async ([l]) => [l, await wrongWith(base, l)]))).filter(([l, bad]) => { if (!bad) say(`ok   /${l[0]}  (${Math.round((Date.now() - start) / 1000)} s)`); return bad; });
+    left = (await inTurns(left, async ([l]) => [l, await wrongWith(base, l)])).filter(([l, bad]) => { if (!bad && !l[2]) say(`ok   /${l[0]}  (${after()} s)`); return bad; });
+    if (!told && !left.some(([l]) => l[2])) { told = true; say(`ok   ${files.length} files have the bytes of the build  (${after()} s)`); }
     if (!left.length || Date.now() - start + pause > minutes * 60000) return left.map(([[at], bad]) => `/${at}: ${bad}`);
     await new Promise((done) => { setTimeout(done, pause); });
   }
@@ -119,6 +139,20 @@ async function selfTest() {
     bad = await see(on, none, { config: off });
     tests.push(["a site that still has the ratings, when they are off", bad.length === 2 && /no count of visits/.test(bad[0]) && /no ratings box/.test(bad[1]), bad]);
     tests.push(["a build by hand says no commit", !fs.readFileSync(path.join(hand, "index.html"), "utf8").includes("site-commit"), ""]);
+    // With the folder of a build of the same commit, each file of it is compared. A second build makes that folder, as the job of site.yml does.
+    const again = path.join(dir, "again");
+    build(again, { commit: now });
+    const all = filesIn(again), far = all.find((f) => f.endsWith(".webp")), said = [];
+    bad = await see(on, none, { built: again, say: (line) => said.push(line) });
+    tests.push(["each file of a second build is the same as the published one", !bad.length && all.length > 100 && said.some((l) => l.includes(`${all.length} files have the bytes of the build`)), [bad, said.slice(-2)]]);
+    bad = await see(on, (at, n, text) => (at === far ? "another picture" : undefined), { built: again });
+    tests.push(["one changed file that no other look opens", only(bad, `/${far}: expected the bytes of the build`), bad]);
+    bad = await see(on, (at) => (at === far ? 404 : undefined), { built: again });
+    tests.push(["one file that is gone", only(bad, `/${far}: it answers 404`), bad]);
+    bad = await serve(on, (at, n) => (at === far && n < 3 ? "the old picture" : undefined), (address) => look(address, now, { ...patient, built: again }));
+    tests.push(["an old file in a cache that turns into the new one is right", !bad.length, bad]);
+    tests.push(["a folder of another commit is refused", otherBuild(hand, now) && otherBuild(path.join(dir, "none"), now) && !otherBuild(again, now), ""]);
+    tests.push(["site.yml builds the site again and gives the folder to this script", /\n {2}live:\n[\s\S]*?\n {6}- run: npm ci\n {6}- run: node apps\/site\/build\.js out-site\n[\s\S]*?node apps\/site\/live\.js "\$ADDRESS" "\$GITHUB_SHA" out-site\n/.test(fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "site.yml"), "utf8")), ""]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   const failed = tests.filter(([, ok]) => !ok);
   failed.forEach(([name, , more]) => console.log(`LIVE self-test failed: ${name} ${JSON.stringify(more)}`));
@@ -126,11 +160,13 @@ async function selfTest() {
   return failed.length ? 1 : 0;
 }
 
-async function main([address, commit]) {
+async function main([address, commit, built]) {
   if (address === "--self-test") return selfTest();
-  if (!/^https?:\/\//.test(address || "") || !COMMIT.test(commit || "")) { console.error("usage: node apps/site/live.js <address> <commit, all 40 characters> | --self-test"); return 2; }
-  const bad = await look(address, commit);
-  bad.forEach((b) => console.log(`FAIL ${b}`));
+  if (!/^https?:\/\//.test(address || "") || !COMMIT.test(commit || "")) { console.error("usage: node apps/site/live.js <address> <commit, all 40 characters> [<folder of a build>] | --self-test"); return 2; }
+  if (built && otherBuild(built, commit)) { console.error(`${built} is not a build of ${commit.slice(0, 7)}. Make it with GITHUB_SHA=<commit> node apps/site/build.js <new folder>`); return 2; }
+  const bad = await look(address, commit, { built });
+  bad.slice(0, SHOWN).forEach((b) => console.log(`FAIL ${b}`));
+  if (bad.length > SHOWN) console.log(`FAIL and ${bad.length - SHOWN} more`);
   console.log(bad.length ? `${bad.length} wrong at ${address}. ops/runbooks.md says how to put the last good site back.` : `the site is the one of ${commit.slice(0, 7)}`);
   return bad.length ? 1 : 0;
 }

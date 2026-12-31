@@ -12,7 +12,7 @@ Prompt: the owner asked for a check of every live file after each publish, on 31
 ## Files to change, in order
 1. `apps/site/live.js`: the tests first, then the comparison.
 2. `.github/workflows/site.yml`: the job `live` installs, builds, and gives the folder to `live.js`.
-3. `apps/site/README.md`, `docs/building.md`, `docs/never-fails.md`, `docs/project/loop-learnings.md`: the records.
+3. `apps/site/README.md`, `docs/building.md`, `docs/never-fails.md`, `ops/runbooks.md`, `docs/project/loop-learnings.md`: the records.
 
 ## Risk and the test that covers it
 - Risk: the job is red for a site that is right, and an issue opens. Test: `npm run check:live` builds twice and compares, and it serves an old copy that turns into the new one.

@@ -11,6 +11,6 @@ The paths that a visitor takes. Each pull request runs the checks below. Do not 
 | Open the survival guide without a connection, after one visit | `npm run check:offline` and `npm run test:site` |
 | Leave a comment that shows only after the owner approves it | `npm run check:reviews` and `npm run test:site` |
 
-After a publish, [`apps/site/live.js`](../apps/site/live.js) checks that the public address shows the new commit.
+After a publish, [`apps/site/live.js`](../apps/site/live.js) checks that the public address shows the new commit, and that each file has the bytes of a build of that commit.
 
 No check uses a real phone. After a change of layout, open the page on one.

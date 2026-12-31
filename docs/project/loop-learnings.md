@@ -2,6 +2,12 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261231: the job after a publish reads every file
+
+- **Learned:** the job after a publish opened 7 addresses of the site. A file that none of them showed could be old or gone, and the run stayed green.
+- **Rule or check changed:** the job `live` of `.github/workflows/site.yml` builds the site again, and `apps/site/live.js` compares each file of the build with the public one. `npm run check:live` changes one file and takes one away. The plan is `docs/plan/261231-compare-every-live-file.md`.
+- **Open:** the first run on `main`.
+
 ## 261231: a clean clone builds the public site
 
 - **Learned:** a clean clone of `main` built the public site with `apps/site/build.js`. The mark in the live `sw.js` was the same, so nine files had the same bytes. The other files were not read.
