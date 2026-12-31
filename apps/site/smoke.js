@@ -293,7 +293,7 @@ async function whole(browser, origin, root, shots) {
     const names = await page.locator(".names a").evaluateAll((all) => all.map((a) => ({ id: a.getAttribute("aria-controls"), hash: a.hash, blank: a.target === "_blank", says: getComputedStyle(a.querySelector("small"), "::after").content.includes("claude.ai"), arrow: getComputedStyle(a, "::after").content.includes("↗") })));
     ok(`${say}: it names each project that opens on claude.ai, and says so`, names.map((n) => n.id).join() === away.join() && names.every((n) => n.hash === `#site--${n.id}` && n.blank && n.says && !n.arrow), names);
     await page.click(".names a[aria-controls=ai-coach-kit]"); await page.waitForTimeout(500);
-    ok(`${say}: on the front page such a name goes to its slide, which says what needs an account`, context.pages().length === 1 && await page.evaluate(() => location.hash.endsWith("--ai-coach-kit")), [context.pages().length, page.url()]);
+    ok(`${say}: on the front page such a name goes to its slide, which says what needs an account`, context.pages().length === 1 && page.url().endsWith("#ai-coach-kit") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [context.pages().length, page.url()]);
     await page.goto(`${origin}/#ai-native-sdlc`); await page.waitForSelector("#bar #where");
     await page.click("#bar #where"); await unfolded();
     ok(`${say}: inside a project, the name also says that it leaves`, await page.evaluate(() => getComputedStyle(document.querySelector(".names a[aria-controls=ai-coach-kit]"), "::after").content.includes("↗")));

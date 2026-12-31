@@ -17,7 +17,9 @@ So:
 - An open project and a story have the button of the phone's bar, with the name of the project. It opens the same list at the left, on a computer too. A name opens that project when one is open, and goes to its slide otherwise. Arrow keys move along the names and open nothing.
 - The top of a story stays while a person scrolls.
 - "Decommissioned" opens and closes. It starts closed on a phone and on a window lower than 900 pixels, unless the slide that shows is one of them. On a higher window it starts open, as before.
-- A person who came from the site keeps the list of links of that way (`fromSite`).
+- The portfolio lives in two places, and the list is the same in both. The owner asked on 30 December to remember that. A person who came from the site to claude.ai had an older, flat menu: it goes. What lives on the site is a plain link there.
+- On the site, a name that needs claude.ai says so. Inside a project or a story, such a name opens claude.ai in a new tab, and shows an arrow.
+- The button in the bar of a project is quiet, so it does not compete with the project's own menu.
 
 Skills: none
 Prompt: none
@@ -30,10 +32,11 @@ Prompt: none
 ## Risk and the test that covers it
 - Risk: a project cannot be reached from an open project, or the way back to the site changes.
 - Test: `npm run test:portfolio`, `npm run test:quality` and `npm run test:site`.
+- Risk: the page on claude.ai stays older than the site until the owner asks. A visitor from the site then meets the older menu there.
 - Removed callers: the system list `#pick` and its script go. Lint shows no leftover.
 
 ## Not in this change
-No publish of the claude.ai page. The owner asks for it on its own.
+No publish of the claude.ai page without the owner's yes. The part for a visitor from the site shows there only after it.
 
 ## How we will know
 - Leading measure (read during the change): screens of each surface at 390, 1280 by 720 and 1440 by 900.

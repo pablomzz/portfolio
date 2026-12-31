@@ -134,7 +134,6 @@ function page(projects, site) {
     stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
     widths: JSON.stringify(small.WIDTHS),
-    links: projects.map((p) => `  <a class="to" href="#${p.id}" data-id="${p.id}" ${es(p, "name")}>${esc(p.name)}</a>`).join("\n"),
   };
   return fs.readFileSync(path.join(__dirname, "page.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, name) => parts[name]);
 }
