@@ -30,4 +30,5 @@ No publish of the claude.ai page. The owner asks for it on its own.
 - Lagging measure (read after the change lands): a message that comes from a story.
 
 ## Status
-Proposed
+Accepted 261230 by owner, PR #86
+The owner saw the foot of a story on a computer and on a phone, and said to publish.
