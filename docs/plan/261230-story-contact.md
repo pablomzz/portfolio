@@ -15,6 +15,7 @@ Prompt: none
 ## Files to change, in order
 1. `apps/portfolio/smoke.js`: the case, which fails first.
 2. `apps/portfolio/stories.js`: the link.
+3. `apps/portfolio/page.html`: the four buttons stand in one row on a computer.
 
 ## Risk and the test that covers it
 - Risk: the new button breaks the foot on a small screen, or takes the place of Next.
