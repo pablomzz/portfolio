@@ -2,6 +2,58 @@
  "checked": "2026-12-31",
  "stories": [
   {
+   "id": "n261230-5",
+   "date": "2026-12-30",
+   "jobs": ["check"],
+   "kind": "study",
+   "source": "arXiv, Stevens Institute of Technology",
+   "url": "https://arxiv.org/abs/2612.49042",
+   "en": {
+    "title": "A study: developers took a coding agent's first option in 59% of its questions",
+    "says": "Agents often ask a question with a short menu of answers. Researchers counted 11,026 such questions from coding agents to developers. Developers took the first option, by click or in words, in 59% of them. They answered something else in 31% and left 10% open.",
+    "why": "The agent writes the menu and usually puts its favourite first. A champion can remind a team that they can type their own answer.",
+    "try": "Before you take the first option, read the others and ask if your own words fit better.",
+    "care": "It is a preprint, not yet peer reviewed. It counts what people picked, not what was right. It covers open-source developers, mostly with Claude Code.",
+    "sample": "11,026 questions in 2,563 sessions from public logs, January to September 2026.",
+    "behind": "Researchers at Stevens Institute of Technology, Columbia University and UMass Boston."
+   },
+   "es": {
+    "title": "Un estudio: al programar, se eligió la primera opción del agente en 59% de las preguntas",
+    "says": "Los agentes suelen preguntar con un menú corto de respuestas. El equipo contó 11.026 preguntas así, de agentes de código a quienes programan. En el 59% eligieron la primera opción, con un clic o con palabras. En el 31% respondieron otra cosa y el 10% quedó abierto.",
+    "why": "El agente arma el menú y suele poner primero su favorita. Podés recordarle a tu equipo que puede escribir su propia respuesta.",
+    "try": "Antes de tomar la primera opción, leé las otras y pensá si tus palabras responden mejor.",
+    "care": "Es un preprint, sin revisión de pares. Cuenta qué se eligió, no qué era correcto. Cubre proyectos de código abierto, sobre todo con Claude Code.",
+    "sample": "11.026 preguntas en 2.563 sesiones de registros públicos, de enero a septiembre de 2026.",
+    "behind": "Equipo de investigación del Stevens Institute of Technology, Columbia y UMass Boston."
+   }
+  },
+  {
+   "id": "n261230-6",
+   "date": "2026-12-30",
+   "jobs": ["redesign", "people"],
+   "kind": "study",
+   "source": "arXiv, University of Kansas",
+   "url": "https://arxiv.org/abs/2612.48682",
+   "en": {
+    "title": "A study of a UX forum: some AI-made prototypes are treated as already decided",
+    "says": "Researchers analysed 138 threads on a Reddit forum about UX work. Some accounts said that AI-made work by colleagues opened up options. Others said it was treated as settled before any design review. People also asked if the extra duties would bring any recognition.",
+    "why": "More roles can now make a prototype. A champion can help a team agree who can still question it, and when.",
+    "try": "On the next AI-made prototype, write down what is still open to change.",
+    "care": "It is a preprint set for the CHI 2027 conference. The posts are self-reports by unverified users. It does not show how often this happens.",
+    "sample": "138 threads and 5,876 comments on r/UXDesign, February to August 2026.",
+    "behind": "Researchers at the University of Kansas, Kennesaw State, Purdue and KIMEP University."
+   },
+   "es": {
+    "title": "Un estudio de un foro de UX: hay prototipos hechos con IA que se dan por decididos",
+    "says": "El equipo analizó 138 hilos de un foro de Reddit sobre el trabajo de UX. Algunos relatos decían que el trabajo de colegas hecho con IA abría opciones. Otros, que se daba por cerrado antes de toda revisión de diseño. También se preguntaba si las tareas extra traerían reconocimiento.",
+    "why": "Ahora más roles pueden armar un prototipo. Podés ayudar a tu equipo a acordar quién puede cuestionarlo todavía, y cuándo.",
+    "try": "En el próximo prototipo hecho con IA, anotá qué se puede cambiar todavía.",
+    "care": "Es un preprint previsto para la conferencia CHI 2027. Son relatos de cuentas sin verificar. No muestra cada cuánto pasa.",
+    "sample": "138 hilos y 5.876 comentarios de r/UXDesign, de febrero a agosto de 2026.",
+    "behind": "Equipo de investigación de las universidades de Kansas, Kennesaw State, Purdue y KIMEP."
+   }
+  },
+  {
    "id": "n261230-3",
    "date": "2026-12-30",
    "jobs": ["support", "spread"],
