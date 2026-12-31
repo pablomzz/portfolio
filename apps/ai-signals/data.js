@@ -6,7 +6,11 @@ const TOPICS = ["adoption", "impact", "measurement", "skills", "change", "govern
 const KINDS = ["study", "survey", "usage", "opinion", "policy"];
 // Where the people or the rules of a story are. A story about many countries, or one that does not say, has none.
 const REGIONS = ["latam", "us-canada", "emea", "apac"];
-const TEXTS = ["title", "says", "why", "care"];
+const TEXTS = ["title", "says", "why", "care", "sample"];
+// The kinds that measure something: each one says who paid, as far as its source does.
+const MEASURED = ["study", "survey", "usage"];
+// A step and who paid are there in both languages or in neither.
+const MAYBE = ["try", "paid"];
 // The whole data goes into the page, so no field that is not on this list gets in.
 const FIELDS = ["id", "date", "topic", "kind", "source", "url", "region", "sells", "en", "es"];
 // The page is for any reader, so no text speaks of one person's own plans.
@@ -37,12 +41,13 @@ function problems(data) {
     if (PRIVATE.test(`${s.source} ${s.url}`)) bad("has a source that is not for any reader");
     for (const lang of ["en", "es"]) {
       const t = s[lang] || {};
-      for (const k of Object.keys(t)) if (k !== "try" && !TEXTS.includes(k)) bad(`has a field that is not known in ${lang}: ${k}`);
+      for (const k of Object.keys(t)) if (!MAYBE.includes(k) && !TEXTS.includes(k)) bad(`has a field that is not known in ${lang}: ${k}`);
       for (const k of TEXTS) if (!String(t[k] || "").trim()) bad(`has no "${k}" in ${lang}`);
       if (String(t.title || "").length > 90) bad(`has a title of more than 90 characters in ${lang}, and a shared link cuts it`);
       for (const [k, v] of Object.entries(t)) if (PRIVATE.test(v)) bad(`"${k}" in ${lang} is not for any reader: ${PRIVATE.exec(v)[0]}`);
     }
-    if (Boolean(s.en?.try) !== Boolean(s.es?.try)) bad("has \"try\" in one language only");
+    for (const k of MAYBE) if (Boolean(String(s.en?.[k] || "").trim()) !== Boolean(String(s.es?.[k] || "").trim())) bad(`has "${k}" in one language only`);
+    if (MEASURED.includes(s.kind) && !String(s.en?.paid || "").trim()) bad("does not say who paid: write \"Not said.\" when the source does not");
     for (const v of Object.values(s.en || {})) {
       if (CONTRACTION.test(v)) bad(`has a contraction: ${CONTRACTION.exec(v)[0]}`);
       for (const x of SENTENCES(v)) if (x.split(/\s+/).length > 25) bad(`has a sentence of more than 25 words: ${x.slice(0, 80)}`);
