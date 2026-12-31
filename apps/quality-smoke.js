@@ -780,6 +780,8 @@ const STORIES = [
       await page.waitForFunction(() => document.documentElement.classList.contains("open"));
       const opened = hash().split("--")[0];
       await page.goBack();
+      // Right after the open, the browser can return from "back" before the address has changed. The slide never stopped standing, so wait for the address.
+      await page.waitForFunction((x) => location.hash === x, wrote, { timeout: 3000 }).catch(() => {});
       const back = await stands(id), now = hash();
       if (width < 900) await page.click("#where");   // on a phone the list is closed, and the bar opens it
       await page.click('.names [aria-controls="about"]');
