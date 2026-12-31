@@ -2,6 +2,16 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 261231: a clean clone builds the public site
+
+- **Learned:** a clean clone of `main` built the public site with `apps/site/build.js`. The mark in the live `sw.js` was the same, so nine files had the same bytes. The other files were not read.
+- **Learned:** the command under "Try it" in the README builds another page: 179 files, and the public site has 323. The command for the public site was only in `apps/site/README.md`.
+- **Learned:** the database is outside the clone. On that day its functions, tables, grants and lists were the ones of the SQL files.
+- **Learned:** the page on claude.ai had 179 files, and 176 had the same bytes as `apps/portfolio/build.js` from the clone. The other three were the job data.
+- **Learned:** much of what a visitor reads in the AI Coach Kit is only in the database of that page. A copy built from git does not have it.
+- **Rule or check changed:** `docs/building.md` says how to rebuild the public site, how to compare it, and what a clone does not carry. No check reads it, so it stays a note.
+- **Open:** a check of each file against the public address.
+
 ## 261230: a new project is in more lists than its own folder
 
 - **Learned:** the news page needed edits in many places outside its folder. The local checks passed, and then CI stopped on lists inside the browser tests: the count in each group of names, the pictures a phone loads, and a test for each box of reactions.

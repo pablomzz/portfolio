@@ -17,6 +17,49 @@ npm run check            # every check that needs no browser, about half a minut
 npm run lint             # ESLint on the build, tools and tests
 ```
 
+## Rebuild the public site from a clean clone
+
+The workflow `.github/workflows/site.yml` publishes the site after each merge to `main`. It needs no secret. Run these in a fresh clone of the published commit:
+
+```sh
+npm ci
+GITHUB_SHA=$(git rev-parse HEAD) node apps/site/build.js <new folder>
+```
+
+- The front page of the public site names its commit in `<meta name="site-commit">`.
+- Without `GITHUB_SHA`, that line is missing, and `sw.js` differs with it.
+- `node apps/portfolio/build.js` does not build the public site. It has no ratings box, no visit count, no short addresses and no offline copy.
+
+### Compare it with the public address
+
+1. Open `https://pablomzz.github.io/portfolio/sw.js`. Its `version` must be the one in `<new folder>/sw.js`. Then the front page, its script, the ratings style and the survival guide have the same bytes.
+2. That mark says nothing about the other files. Compare each one from a computer that can reach the address:
+
+```sh
+cd <new folder>
+find . -type f | while read -r f; do
+  [ "$(curl -fsSL "https://pablomzz.github.io/portfolio/${f#./}" | sha256sum)" = "$(sha256sum < "$f")" ] || echo "differs: $f"
+done
+```
+
+A deploy replaces the whole site, so no file of an older publish stays. The run of `site.yml` also keeps the published folder for one day, as the download `github-pages`.
+
+### Compare the page on claude.ai
+
+The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. Its file list gives a SHA-256 for each file, so a session of Claude can compare each one with the built folder. With made-up jobs, only the three files of `projects/jobs-data/` must differ.
+
+### What a clone does not carry
+
+- **Ratings, comments and visit numbers.** They are in a Supabase database. Its rules are in `apps/reviews/setup.sql` and `visits.sql`. To compare them with the real database, run both on an empty Postgres. Then compare the functions, the tables, the grants and the list of tools.
+- **A database of your own.** `apps/site/site.json` points to the one of this site. A copy of the site needs its own, or two empty values there.
+- **The fonts of Google.** The browser of a visitor loads them.
+- **The page on claude.ai.** The AI Coach Kit, the Job Funnel, the Roleplay Academy and Coreuta open there. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
+- **The database of that page.** What people save there stays there. So do the news, the Library items, the example postings and the event sources that the weekly refresh adds to the AI Coach Kit.
+- **The collected job postings.** The live page has them in `projects/jobs-data/`. A clone builds made-up ones.
+- **How the map data was made.** The streets and places of the two maps are in the repository. No script here makes the streets, or the walking distances of Noche de los Museos, from their source.
+- **Settings on GitHub.** In Settings > Pages, "Source" must be "GitHub Actions". The review workflows need their own secrets.
+- **The main address.** `https://pablomzz.github.io/` is not built from this repository. It links to `/portfolio/`.
+
 ## Scripts
 
 | Command | What it does |
