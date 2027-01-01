@@ -7,8 +7,8 @@
  },
  "job-funnel": {
   "risk": "critical", "why": "It holds a CV and the state of each application.",
-  "checks": ["node tools/cases.js apps/job-funnel", "node apps/job-funnel/check.js", "node apps/job-funnel/owner-check.js", "node apps/one-page/owner-data.js --self-test"],
-  "browser": ["npm run test:funnel", "npm run test:portfolio"],
+  "checks": ["node tools/cases.js apps/job-funnel", "node apps/job-funnel/check.js", "node apps/job-funnel/owner-check.js", "node apps/one-page/owner-data.js --self-test", "node apps/site/public-jobs.js --self-test"],
+  "browser": ["npm run test:funnel", "npm run test:site", "npm run test:portfolio"],
   "refresh": ["refresh/jobs.md"], "refreshSeen": null
  },
  "survival-kit": {

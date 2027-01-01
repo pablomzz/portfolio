@@ -79,6 +79,7 @@
     "check:live": "node apps/site/live.js --self-test",
     "test:site": "node apps/site/smoke.js",
     "check:push": "node tools/check-push.js --self-test && node tools/check-push.js",
+    "check:public-jobs": "node apps/site/public-jobs.js --self-test",
     "check:kit-content": "node apps/kit/content.js --self-test && node apps/kit/content.js",
     "test:quality": "node apps/quality-smoke.js",
     "later": "node tools/check-all.js --days 400"

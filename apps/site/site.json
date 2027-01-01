@@ -1,7 +1,7 @@
 {
  "address": "https://pablomzz.github.io/portfolio/",
- "projects": { "augenloop-toolkit": "augenloop", "ai-native-sdlc": "ai-native-sdlc", "survival-kit": "survival-kit", "mas-cerca": "vaiven", "lo-justo": "clarita", "noche-de-los-museos": "museos", "cordoba-cultural": "cordoba", "ai-signals": "signals", "cena-resuelta": "cena", "movie-picks": "movies", "roleplay-academy": "roleplay-academy", "coreuta": "coreuta", "ai-coach-kit": "ai-coach-kit" },
- "claude": ["ai-coach-kit", "roleplay-academy", "coreuta"],
+ "projects": { "augenloop-toolkit": "augenloop", "ai-native-sdlc": "ai-native-sdlc", "survival-kit": "survival-kit", "mas-cerca": "vaiven", "lo-justo": "clarita", "noche-de-los-museos": "museos", "cordoba-cultural": "cordoba", "ai-signals": "signals", "cena-resuelta": "cena", "movie-picks": "movies", "roleplay-academy": "roleplay-academy", "coreuta": "coreuta", "ai-coach-kit": "ai-coach-kit", "job-funnel": "job-funnel" },
+ "claude": ["ai-coach-kit", "job-funnel", "roleplay-academy", "coreuta"],
  "offline": true,
  "reviews": { "url": "https://mrbspieljrzxvfetckwb.supabase.co", "key": "sb_publishable_qMYJ7Lql71y_9uPdlqwajA_Y2WbE1se" }
 }

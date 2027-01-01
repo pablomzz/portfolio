@@ -2743,5 +2743,22 @@
  "${0}: ${1}, and the ratings of ${2}.": "${0}: ${1}, y el puntaje de ${2}.",
  "Show what only I see": "Mostrar lo que solo yo veo",
  "View as a visitor": "Ver como visitante",
- "Loading the part that only you see…": "Cargando la parte que solo vos ves…"
+ "Loading the part that only you see…": "Cargando la parte que solo vos ves…",
+ "Claude answers on claude.ai. This opens the Job Funnel there.": "Claude responde en claude.ai. Esto abre Job Funnel ahí.",
+ "The buttons with ↗ need Claude, so they open the Job Funnel …#b303e30c": "Los botones con ↗ necesitan a Claude, así que abren Job Funnel en claude.ai. Todo lo demás funciona acá, y queda en este navegador.",
+ "These jobs are made up,": "Estos empleos son inventados,",
+ "so you can try the board.": "para que pruebes el tablero.",
+ "The real list is on claude.ai, and what you save here stays in this browser.": "La lista real está en claude.ai, y lo que guardás acá queda en este navegador.",
+ "Take my board along": "Llevar mi tablero",
+ "The jobs here are made up, so you can try the board first.": "Los empleos de acá son inventados, para que primero pruebes el tablero.",
+ "The jobs on this page are made up, to show how the board wor…#f7b8547e": "Los empleos de esta página son inventados, para mostrar cómo funciona el tablero. Las líneas que siguen hablan de la lista real, en claude.ai.",
+ "A made-up job.": "Un empleo inventado.",
+ "The company does not exist, and there is no posting to open.": "La empresa no existe, y no hay un aviso para abrir.",
+ "Made-up jobs": "Empleos inventados",
+ "Ten examples, to show how the board works": "Diez ejemplos, para mostrar cómo funciona el tablero",
+ "Open the real list on claude.ai ↗": "Abrir la lista real en claude.ai ↗",
+ "The made-up jobs stay here. To load it, open ⋯ on the other …#9f4d68e5": "Los empleos inventados se quedan acá. Para cargarlo, abrí ⋯ en la otra página de Job Funnel y elegí Guardar una copia de mis datos.",
+ "The jobs here are made up. The buttons with ↗ need Claude, s…#cdb02d14": "Los empleos de acá son inventados. Los botones con ↗ necesitan a Claude, así que abren Job Funnel en claude.ai. Todo lo demás funciona acá, y queda en este navegador.",
+ "Private to you": "Solo para vos",
+ "a range you have researched; only you see it": "un rango que investigaste; solo lo ves vos"
 }

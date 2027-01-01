@@ -1,7 +1,7 @@
 // node apps/site/build.js <new folder> [--stand-in]
 // Builds the portfolio for GitHub Pages: the same front page as on claude.ai, with all the projects, from the same apps/projects.json.
 // The projects in site.json open on it. A project that needs claude.ai cannot work here: its slide leads there, and nothing of it is copied,
-// so no job file and no private part ever comes to the site. "claude" in site.json names the ones that work here in part: they open here,
+// so no private part ever comes to the site. The Job Funnel opens here with the made-up jobs of its sample/, and public-jobs.js stops the build when a finished file holds anything else. "claude" in site.json names the ones that work here in part: they open here,
 // and each button that needs Claude leads to the same project on claude.ai. Such a page uses PORTFOLIO_CLAUDE, the link that inside.js gives it.
 // Each project also has a short address of its own, such as vaiven/, for a shared link: LinkedIn and others read its title, its line and its picture
 // there, and a person goes on to the project in the page. es/ and en/ do the same for the front page, in one language.
@@ -19,6 +19,7 @@ const { storeOf } = require("../portfolio/saved.js");
 const TOOLS = require("../reviews/tools.json");
 const start = require("../portfolio/start.json");
 const share = require("./share.js");
+const publicJobs = require("./public-jobs.js");
 
 const reviews = path.join(__dirname, "..", "reviews");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -84,7 +85,9 @@ function problems(config) {
   ];
 }
 
-const policy = (connect, more = "") => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${connect || "'none'"}; base-uri 'none'; form-action 'none'${more}">`;
+// The Job Funnel reads its job list, its fonts and its libraries from files of this site, so its pages may ask for those.
+const OWN_FILES = ["job-funnel"];
+const policy = (connect, more = "", own = false) => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src ${own ? "'self' " : ""}https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self'; connect-src ${[own && "'self'", connect].filter(Boolean).join(" ") || "'none'"}; base-uri 'none'; form-action 'none'${more}">`;
 const shared = ({ title, line, here, picture, lang }) => `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(line)}"><meta property="og:url" content="${here}"><meta property="og:type" content="website"><meta property="og:image" content="${picture.url}"><meta property="og:image:width" content="${picture.wide}"><meta property="og:image:height" content="${picture.high}"><meta property="og:image:alt" content="${esc(picture.alt)}"><meta property="og:site_name" content="${esc(about.name)}"><meta property="og:locale" content="${lang === "es" ? "es_AR" : "en_US"}"><meta name="twitter:card" content="summary_large_image">`;
 
 // Some tools write a whole page of their own, for a report, so the page itself has the first <head> and the last </body>.
@@ -113,7 +116,7 @@ function addProject(p, dir, config, standIn) {
     }
     const one = (src, more = "") => `<script defer src="${up}reviews/${src}"${more}></script>\n`, kept = config.offline && p.id === GUIDE && name === "index.html";
     add(file, {
-      first: policy(has ? url : "", kept ? "; worker-src 'self'" : ""),
+      first: policy(has ? url : "", kept ? "; worker-src 'self'" : "", OWN_FILES.includes(p.id)),
       look: has ? `<link rel="stylesheet" href="${up}reviews/reviews.css">` : "",
       last: (kept ? `<script defer src="${up}offline.js"></script>\n` : "") + (has ? (standIn ? one("stand-in.js") : "") + one("reviews.js", ` data-project="${p.id}" data-url="${esc(url)}" data-key="${esc(key)}"${ONLY[p.id] ? ` data-only="${ONLY[p.id]}"` : ""}`) + one(`projects/${p.id}.js`) : ""),
     });
@@ -212,6 +215,8 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
     fs.mkdirSync(path.join(dest, "reviews", "projects"), { recursive: true });
     for (const f of ["reviews.js", "reviews.css", ...(standIn ? ["stand-in.js"] : []), ...boxes.map((p) => `projects/${p.id}.js`)]) fs.copyFileSync(path.join(reviews, f), path.join(dest, "reviews", f));
   }
+  const jobs = publicJobs.problems(dest);
+  if (jobs.length) throw new Error("the Job Funnel of the site has something that is not public: " + jobs.slice(0, 5).join("; "));
   shareStreets(dest);
   addDoors(dest, config);
   for (const lang of ["es", "en"]) fs.copyFileSync(path.join(__dirname, `share.${lang}.jpg`), path.join(dest, `share.${lang}.jpg`));

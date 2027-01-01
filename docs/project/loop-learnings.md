@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270101: the Job Funnel opens on the site with made-up jobs
+
+- **Learned:** the jobs of `sample/` were made for tests, and nothing on the page said so. A page for everyone has to say it in the list, in each job, in the first dialog and in the help.
+- **Learned:** a saved board with the name `constructor` as the id of a role stopped the whole list, and the page then blamed the network. Each map of the language has such a name already. The board leaves them out when it reads.
+- **Learned:** a test that changes a made-up claude.ai can change nothing, because its parts are frozen, and the test passes. Count the change inside the test.
+- **Rule or check changed:** `apps/site/public-jobs.js` reads the finished files at each build of the site, and lets in only the files and the jobs that it knows. `npm run test:portfolio` takes a board to claude.ai and back, and tries broken files and damaged saved boards. The plan is `docs/plan/270101-job-funnel-on-the-site.md`.
+- **Open:** a real phone.
+
 ## 270101: the kit opens on the site, and its news are files
 
 - **Learned:** of 51 items added to the Library, 15 were on the page. Two items of one day share the first six signs of their id, and the page dropped each later one in silence. Nobody compared the number in the database with the number on the page.

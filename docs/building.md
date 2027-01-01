@@ -51,7 +51,7 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 - **Ratings, comments and visit numbers.** They are in a Supabase database. Its rules are in `apps/reviews/setup.sql` and `visits.sql`. To compare them with the real database, run both on an empty Postgres. Then compare the functions, the tables, the grants and the list of tools.
 - **A database of your own.** `apps/site/site.json` points to the one of this site. A copy of the site needs its own, or two empty values there.
 - **The fonts of Google.** The browser of a visitor loads them.
-- **The page on claude.ai.** The Job Funnel opens there, and so do the Claude parts of the AI Coach Kit, the Roleplay Academy and Coreuta. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
+- **The page on claude.ai.** The real list of the Job Funnel opens there, and so do the Claude parts of the Job Funnel, the AI Coach Kit, the Roleplay Academy and Coreuta. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
 - **The database of that page.** What people save there stays there. So do the example postings and the event sources that the weekly refresh adds to the AI Coach Kit. Its news and Library items are files, in `apps/kit/content/`.
 - **The collected job postings.** The live page has them in `projects/jobs-data/`. A clone builds made-up ones.
 - **How the map data was made.** The streets and places of the two maps are in the repository. No script here makes the streets, or the walking distances of Noche de los Museos, from their source.
@@ -80,6 +80,7 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 | `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier commit in `tests/` or in the cases of the kit. A warning only. |
 | `npm run check:secrets` | Scans the tracked files for keys and tokens. Exits 1 on a finding. |
 | `npm run measures` | Prints the stage measures read from git (`docs/project/measures.md`). `npm run measures -- --since <yyyy-mm-dd>` reads one release window; `--json` is for scripts. A report; it always exits 0. |
+| `npm run check:public-jobs` | Puts a real job, a rating, a CV and other wrong things in a copy of the Job Funnel of the site. It fails when one of them passes. The build of the site runs the same check on its finished files. |
 | `npm run check:funnel` | Checks the Job Funnel's source: no data files, no personal details, and every script parses. |
 | `npm run test:funnel` | Opens the Job Funnel in Chromium with made-up jobs and visits each view. |
 | `npm run check:projects` | Checks the project selector on each page against `apps/projects.json`. |

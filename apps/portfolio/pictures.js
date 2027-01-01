@@ -28,7 +28,7 @@ const { build: loJusto } = require("../lo-justo/build.js");
 const site = (id) => (dest) => fs.cpSync(path.join(__dirname, "..", id, "site"), dest, { recursive: true });
 const PROJECTS = {
   // Without claude.ai a line says that the advisors are off. A browser that a script drives opens "Today", with two steps to set up. A person sees the Overview first, so the picture shows that.
-  "ai-coach-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; }, ready: async (page) => { await page.click("#tab-overview"); await page.waitForSelector("#sec-overview:not([hidden]) .pick-go"); await page.mouse.move(0, 0); } },
+  "ai-coach-kit": { build: kit, claude: () => { window.claude = { use: () => new Promise(() => {}) }; }, ready: async (page) => { await page.locator("[data-tab=overview]:visible").first().click(); await page.waitForSelector("#sec-overview:not([hidden])"); await page.mouse.move(0, 0); } },
   "job-funnel": { build: jobFunnel, width: 1920, shared: ["jobs-core.json", "jobs-detail.json", "companies.json"], ready: async (page) => { await page.waitForSelector(".card", { state: "attached" }); await page.click('[data-pf="look"]'); } },
   "survival-kit": { build: survivalKit },
   "roleplay-academy": { build: site("roleplay-academy"),

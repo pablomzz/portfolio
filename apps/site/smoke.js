@@ -9,10 +9,13 @@ const { chromium } = require("playwright");
 const { build, offline, problems } = require("./build.js");
 const { readList } = require("../portfolio/build.js");
 const real = require("./site.json");
+const { problems: publicJobs } = require("./public-jobs.js");
+const LESS = "less/";   // a second copy of the site, where one project stays on claude.ai
 const tools = require("../reviews/tools.json");
 const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 const kitParts = require("./kit-smoke.js");
+const funnelParts = require("./funnel-smoke.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
 const config = { address: "https://example.github.io/portfolio/", projects: real.projects, claude: real.claude, offline: true, reviews: { url: DB, key: KEY } };
@@ -293,8 +296,8 @@ async function whole(browser, origin, root, shots) {
     await context.close();
   })());
   all.push((async () => {
-    const { context, page } = await see("job-funnel/es/"); await page.waitForTimeout(400);
-    ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#job-funnel` && page.frames().length === 1 && await lang(page) === "es", page.url());
+    const { context, page } = await see(`${LESS}job-funnel/es/`); await page.waitForTimeout(400);
+    ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/${LESS}#job-funnel` && page.frames().length === 1 && await lang(page) === "es", page.url());
     await context.close();
   })());
   // Coreuta, the Roleplay Academy and the AI Coach Kit open here without their Claude parts. Each button that needs Claude leads to the same project on
@@ -323,6 +326,7 @@ async function whole(browser, origin, root, shots) {
       ok(`the Roleplay Academy in ${to}: each part that needs Claude leads to claude.ai, and the rest works here`, words.every((w) => w.test(said.first)) && Object.entries(said).every(([k, v]) => k === "first" || v === true) && !errors.length, [said, errors]);
       await context.close();
     })().catch((e) => ok(`the Roleplay Academy in ${to} ran to its end`, false, e.message)));
+    later.push(() => funnelParts({ start, ok, to }).catch((e) => ok(`the Job Funnel in ${to} ran to its end`, false, e.message)));
     later.push(() => kitParts({ start, ok, to }).catch((e) => ok(`the AI Coach Kit in ${to} ran to its end`, false, e.message)));
     later.push(() => (async () => {
       const { context, page, errors, frame, out } = await start("coreuta"), said = {};
@@ -336,10 +340,10 @@ async function whole(browser, origin, root, shots) {
       await context.close();
     })().catch((e) => ok(`Coreuta in ${to} ran to its end`, false, e.message)));
   }
-  // The list is the same as on claude.ai. It says which names live there, and from inside a project they open there.
-  const away = list.filter((p) => !here.includes(p.id)).map((p) => p.id);
+  // The list is the same as on claude.ai. In a site that leaves a project there, it says which names live there, and from inside a project they open there.
+  const away = ["job-funnel"];
   for (const width of [390, 1280]) { all.push((async () => {
-    const { context, page } = await see("", { width }), say = `the list at ${width}`;
+    const { context, page } = await see(LESS, { width }), say = `the list at ${width}`;
     await context.route("https://claude.ai/**", (r) => r.fulfill({ contentType: "text/html", body: "claude.ai" }));
     const unfolded = () => page.evaluate(() => document.querySelectorAll(".names details").forEach((d) => (d.open = true)));
     if (width < 900) await page.click("#where");
@@ -348,7 +352,7 @@ async function whole(browser, origin, root, shots) {
     ok(`${say}: it names each project that opens on claude.ai, and says so`, names.map((n) => n.id).join() === away.join() && names.every((n) => n.hash === `#site--${n.id}` && n.blank && n.says && !n.arrow), names);
     await page.click(".names a[aria-controls=job-funnel]"); await page.waitForTimeout(500);
     ok(`${say}: on the front page such a name goes to its slide, which says what needs an account`, context.pages().length === 1 && page.url().endsWith("#job-funnel") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [context.pages().length, page.url()]);
-    await page.goto(`${origin}/#ai-native-sdlc`); await page.waitForSelector("#bar #where");
+    await page.goto(`${origin}/${LESS}#ai-native-sdlc`); await page.waitForSelector("#bar #where");
     await page.click("#bar #where"); await unfolded();
     ok(`${say}: inside a project, the name also says that it leaves`, await page.evaluate(() => getComputedStyle(document.querySelector(".names a[aria-controls=job-funnel]"), "::after").content.includes("↗")));
     const [tab] = await Promise.all([context.waitForEvent("page"), page.click(".names a[aria-controls=job-funnel]")]);
@@ -357,8 +361,14 @@ async function whole(browser, origin, root, shots) {
     await context.close();
   })().catch((e) => ok(`the list at ${width} ran to its end`, false, e.message))); }
   all.push((async () => {
-    const { context, page } = await see("#about"), links = await page.locator("a[href^='https://claude.ai/artifact/']").evaluateAll((all) => all.map((a) => a.hash));
-    ok("each link to claude.ai says that the person comes from the site, so there is a way back", links.length >= 4 && links.every((h) => h.startsWith("#site--")), links);
+    // Each project opens on this site, so no text of the front page may send a person to claude.ai for a whole project.
+    for (const [to, old] of [["en-US", /projects that (?:need Claude )?open on claude\.ai|own part of claude\.ai/], ["es-AR", /proyectos que (?:necesitan a Claude )?se abren en claude\.ai|tu parte privada de claude\.ai/]]) {
+      const { context, page } = await see("", { locale: to }), text = await page.evaluate(() => [...document.querySelectorAll("main, nav, article, header, footer")].map((x) => x.textContent).join(" "));
+      ok(`front page ${to}: no text says that a project opens only on claude.ai`, !old.test(text), text.match(old));
+      await context.close();
+    }
+    const { context, page } = await see(`${LESS}#about`), links = await page.locator("a[href^='https://claude.ai/artifact/']").evaluateAll((all) => all.map((a) => a.hash));
+    ok("each link to claude.ai says that the person comes from the site, so there is a way back", links.length >= 1 && links.every((h) => h.startsWith("#site--")), links);
     await context.close();
   })());
   // The count of visits: what it sends, when, and that the page does not need it.
@@ -378,14 +388,14 @@ async function whole(browser, origin, root, shots) {
     await context.close(); return has;
   };
   all.push((async () => {
-    const r = await counted("vaiven/", {}, async (page) => {
+    const r = await counted(`${LESS}vaiven/`, {}, async (page) => {
       for (const id of ["lo-justo", "job-funnel", "mas-cerca", "projects"]) { await page.evaluate((h) => { location.hash = h; }, id); await page.waitForTimeout(500); }
     });
     ok("visits: the site and each project that opens here count once, and a slide alone does not", r.sent.join() === "site,mas-cerca,lo-justo" && !r.errors.length, r);
     ok("visits: under 100 nothing shows, and the browser keeps nothing", !r.visits.length && !r.cookies && !r.kept.length, r);
   })());
   all.push((async () => {
-    const r = await counted("#job-funnel", {}, async (page) => { await page.context().route("https://claude.ai/**", (x) => x.fulfill({ body: "" })); await page.locator("#job-funnel a[href^='https://claude.ai/']").first().click(); await page.waitForTimeout(400); });
+    const r = await counted(`${LESS}#job-funnel`, {}, async (page) => { await page.context().route("https://claude.ai/**", (x) => x.fulfill({ body: "" })); await page.locator("#job-funnel a[href^='https://claude.ai/']").first().click(); await page.waitForTimeout(400); });
     ok("visits: a project on claude.ai counts when its button is pressed", r.sent.join() === "site,job-funnel" && !r.errors.length, r);
   })());
   all.push((async () => {
@@ -466,19 +476,22 @@ async function without(browser, origin, root, net) {
 }
 
 async function main(shots) {
-  const secret = "sb_" + "secret_x", needs = { ...config, projects: { "job-funnel": "funnel" } };
+  const secret = "sb_" + "secret_x", needs = { ...config, projects: { "job-funnel": "funnel" }, claude: [] };
   ok("a site.json that does not say if the guide is kept stops the build", problems({ ...config, offline: undefined }).some((p) => /offline needs/.test(p)));
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
   ok("a project that needs claude.ai stops the build", problems(needs).some((p) => /needs claude\.ai/.test(p)));
-  ok("only a project of the site that uses Claude can say that its Claude parts are on claude.ai", problems({ ...config, claude: ["lo-justo", "job-funnel"] }).filter((p) => /is in "claude"/.test(p)).length === 2 && !problems(config).length, problems(config));
+  ok("only a project of the site that uses Claude can say that its Claude parts are on claude.ai", problems({ ...config, claude: ["lo-justo", "no-such-project"] }).filter((p) => /is in "claude"/.test(p)).length === 2 && !problems(config).length, problems(config));
   ok("a project that could open here, and has no place, stops the build", problems({ ...config, projects: { "mas-cerca": "vaiven" } }).some((p) => /site\.json can give it a place/.test(p)));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-smoke-")), root = path.join(dir, "site");
   if (shots) fs.mkdirSync(shots, { recursive: true });
   build(root, { config });
+  // The same site with one project that stays on claude.ai, for what the page does with such a project.
+  const { "job-funnel": _gone, ...rest } = config.projects;
+  build(path.join(root, LESS), { config: { ...config, projects: rest, claude: config.claude.filter((id) => id !== "job-funnel") } });
   ok("the old short address of the kit still leads to it, and to its new name", ["", "es/", "en/"].every((l) => /AI Coach Kit/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8")) && /location\.replace\("[./]+#ai-coach-kit"/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8"))));
   const files = fs.readdirSync(root, { recursive: true }).map(String);
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
-  ok("the pages of the projects that stay on claude.ai, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/job-funnel/.test(f)), files);
+  ok("no list of needs and no stand-in is here, and the job files are the made-up ones", !files.some((f) => /needs\.json|stand-in/.test(f)) && !publicJobs(root).length, files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
   const net = { down: false }, server = http.createServer((req, res) => {
     if (net.down) return req.socket.destroy();

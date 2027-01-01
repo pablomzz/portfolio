@@ -181,6 +181,24 @@
    ]
   },
   {
+   "name": "a name that each map of the language has is no role, in a saved board and in the one of the account",
+   "run": "(()=>{localStorage.setItem('jf-stage','{\"__proto__\":{\"a\":1},\"constructor\":{\"b\":1},\"j1\":\"offer\"}');const here=Object.keys(load('jf-stage'));fresh([{id:'j1'}],{state:{j1:'offer'}});boardTake(JSON.parse('{\"state\":{\"j1\":\"offer\",\"constructor\":\"offer\"},\"notes\":{\"toString\":\"n\"}}'));return [here,Object.keys(saved('stage')),Object.keys(saved('notes')||{}),shows('offer')]})()",
+   "want": [
+    [
+     "j1"
+    ],
+    [
+     "j1"
+    ],
+    [],
+    [
+     "j1"
+    ]
+   ],
+   "source": "A role has the id of its posting, and none is a word of the language.",
+   "from": "A broken file with such a name in it, tried on 1 January 2027: the board said that the job list did not load."
+  },
+  {
    "name": "the button for AI work never hides a role that the person moved or starred",
    "run": "(()=>{const qa={fam:['QA & Quality']};fresh([{id:'l1',...qa},{id:'l2',...qa},{id:'l3',...qa},{id:'l4',fam:['AI Adoption']}],{state:{l1:'apply'},stars:{l2:{t:'A',c:'B'}}});el('#focB').heard.click();const r=[shows('apply'),shows('sourced').sort()];resetFilters();return [...r,shows('sourced').sort()]})()",
    "want": [
@@ -435,6 +453,30 @@
     null
    ],
    "source": "The 22 names are the ones that the views save. The board of the account is from 7, after 5. The CV here is from 9, after 3."
+  },
+  {
+   "name": "a made-up job does not leave its page, and a real role does",
+   "page": "site/move.js",
+   "run": "(()=>{const s=onlyReal({'jf-stage':'{\"sample-3\":\"offer\",\"gh-1\":\"applied\"}','jf-notes':'{\"sample-10\":\"n\"}','jf-cvrec':'{\"note\":\"sample-3\"}'});return [s['jf-stage'],s['jf-notes'],s['jf-cvrec']]})()",
+   "want": [
+    "{\"gh-1\":\"applied\"}",
+    "{}",
+    "{\"note\":\"sample-3\"}"
+   ],
+   "source": "The ten jobs of apps/job-funnel/sample/ have the ids sample-1 to sample-10.",
+   "from": "The site opens the board with made-up jobs, 1 January 2027."
+  },
+  {
+   "name": "a CV version for a made-up job stays too, and the rest of the CV leaves",
+   "page": "site/move.js",
+   "run": "(()=>{const s=onlyReal({'jf-cvrec':JSON.stringify({basics:{name:'Ana'},apps:[{id:'a',jobId:'sample-3',sent:'2027-01-01'},{id:'b',jobId:'gh-1'},{id:'c'}]}),'jf-coach-sel':'{\"target\":\"j:sample-3\",\"type\":\"panel\"}'}),r=JSON.parse(s['jf-cvrec']);return [r.basics.name,r.apps.map(a=>a.id).join(),s['jf-coach-sel']]})()",
+   "want": [
+    "Ana",
+    "b,c",
+    "{\"type\":\"panel\"}"
+   ],
+   "source": "By hand. Three versions of the CV: one for a made-up job, one for a real job, and one with no job.",
+   "from": "A reader with a fresh context found the made-up company in the file, 1 January 2027."
   },
   {
    "name": "the year of birth is not a year of work",

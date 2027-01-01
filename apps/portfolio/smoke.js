@@ -275,7 +275,7 @@ async function moves(browser, url, projects) {
   const bar = await page.evaluate(() => { const w = document.querySelector("#where"), r = w?.getBoundingClientRect(); return { far: scrollY, top: r?.top, bottom: r?.bottom, text: w?.textContent }; });
   check("from far down a slide, the bar stays and names the slide that shows", bar.far > 100 && bar.top >= 0 && bar.bottom <= 80 && bar.text.includes(projects.at(-1).name), bar);
   await page.click("#where", { timeout: 2000 }).catch(() => {});
-  await page.waitForTimeout(400);
+  await page.waitForFunction(() => Math.abs(document.querySelector("#index").getBoundingClientRect().left) < 1, null, { timeout: 4000 }).catch(() => {});   // it slides in, and a busy machine needs longer
   const list = await page.evaluate(() => { const i = document.querySelector("#index")?.getBoundingClientRect(), f = document.activeElement, r = f.getBoundingClientRect(); return { left: i?.left, width: i?.width, focus: f.getAttribute("aria-controls"), seen: r.top >= 0 && r.bottom <= innerHeight, open: document.querySelector("#where")?.getAttribute("aria-expanded") }; });
   check("a press on the name opens the list at the left, on the name of that slide", await listed(page) && Math.abs(list.left) < 1 && list.width < 390 && list.focus === ids.at(-1) && list.seen && list.open === "true", list);
   await goes("a name in the list goes to its project", ids[2], () => choose(page, ids[2]));
@@ -288,8 +288,7 @@ async function moves(browser, url, projects) {
   check("the close button closes the list", !(await listed(page)));
   await openList(page);
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.waitForTimeout(400);
-  check("a window that gets wide has the list on the page again, and no bar", await page.evaluate(() => !document.querySelector("#index:popover-open") && document.querySelector(".names").checkVisibility() && !document.querySelector("#where").checkVisibility()));
+  check("a window that gets wide has the list on the page again, and no bar", await page.waitForFunction(() => !document.querySelector("#index:popover-open") && document.querySelector(".names").checkVisibility() && !document.querySelector("#where").checkVisibility(), null, { timeout: 4000 }).then(() => true, () => false));
   await page.setViewportSize({ width: 390, height: 760 });
   await page.waitForTimeout(400);
   await goes("a name far away, again", "about", () => choose(page, "about"));

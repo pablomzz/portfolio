@@ -106,7 +106,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc-ink);text-decorati
 .roles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .role{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}
 .role.hl{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in oklab,var(--acc) 35%,transparent)}
-.rh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.rh>div{flex:1 1 9em;min-width:0}
 .ik{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;
   background:conic-gradient(var(--acc) calc(var(--v)*1%),var(--sunk) 0);position:relative}
 .ik::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--card)}
@@ -154,5 +154,6 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc-ink);text-decorati
 </main>
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="compass.js"></script>
+<script src="away.js"></script>
 </body>
 </html>

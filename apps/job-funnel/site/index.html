@@ -491,12 +491,15 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
 #profd #pfacc,#profd #pfcity,#profd #pfname{width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line2);border-radius:10px}
 #profd [data-pf="save"]{background:var(--grad);color:#fff;border-color:transparent}
 #profd [hidden]{display:none!important}
-#needcv,#nokeep,#untitled,#mine{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
-#needcv[hidden],#untitled[hidden],body.cvmode #needcv,body.cvmode #nokeep,body.cvmode #untitled,body.cvmode #mine{display:none}
+#needcv,#nokeep,#untitled,#mine,#made{margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--acc);border-radius:10px;background:var(--card)}
+#needcv[hidden],#untitled[hidden],#made[hidden],body.cvmode #made,body.cvmode #needcv,body.cvmode #nokeep,body.cvmode #untitled,body.cvmode #mine{display:none}
 .only{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--acc-ink)}
 .mvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px max(3vw,16px);padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
 .mvb p{margin:0;flex:1 1 320px}.mvb a{text-decoration:none}
 .mvb[hidden],body.cvmode .mvb{display:none}
+#madeA{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}#madeA[hidden]{display:none}#madeL a{color:inherit;text-decoration:none}#made .chip{height:44px}
+/* on a phone the menu has it, and the board comes sooner */
+@media(max-width:599px){#made [data-mv]{display:none}#made{margin:4px 16px;padding:5px 10px;font-size:13px;line-height:1.4}}
 #pfh:focus{outline:none}
 .cvv iframe{flex:1;width:100%;min-height:0;border:1px solid var(--line2);border-radius:14px;background:var(--card);box-shadow:var(--sh2)}
 .cvv .cvload{margin:auto;color:var(--mute)}
@@ -563,6 +566,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <div class="mvb" id="mvO" role="region" aria-label="Bring your saved data" hidden><p>Did you use the Job Funnel page before? Save your data to a file there, and load the file here.</p><button type="button" class="chip" data-mv="pick">Load my data file</button><button type="button" class="chip" data-mv="no">No, thank you</button></div>
 <p id="nokeep" role="alert" hidden>This browser does not keep your board. Its storage is full or blocked, for example in a private window. <button type="button" class="chip" data-mv="open">Save my data to a file</button></p>
 <p id="untitled" role="status" hidden>Your roles that left the list with no saved title: <b id="untitledN"></b>. Their stages and notes are still on this board.</p>
+<p id="made" role="note" hidden><b>These jobs are made up,</b> so you can try the board. <span id="madeA" hidden>The real list is on claude.ai, and what you save here stays in this browser. <span id="madeL"></span> <button type="button" class="chip" data-mv="open">Take my board along</button></span></p>
 <p id="needcv" role="region" aria-label="Add your CV" hidden>These roles are not ranked for you yet. <button type="button" class="chip" id="needcvB">Add your CV to rank them</button></p>
 <main class="board" id="board" tabindex="-1" aria-label="Job board"><div class="loading" role="status"><p>Loading the roles…</p><div></div><div></div><div></div><div></div></div></main>
 <section class="cvv" id="cvv" aria-label="CV editor" hidden></section>
@@ -571,6 +575,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <p class="lab">For people who work from Argentina</p>
 <h2 id="arrh" tabindex="-1">A calmer way to look for work</h2>
 <p class="quiet"><span>Open roles in one place.</span> <span>One step at a time, up to the offer.</span></p>
+<p class="quiet" id="madeD" hidden>The jobs here are made up, so you can try the board first.</p>
 <p class="arrb"><button type="button" class="chip" data-pf="start">Set up my search</button><button type="button" class="chip" data-pf="look">Look around first</button></p>
 <ol class="arrl"><li><b>Look</b><span>Open roles, checked for people in Argentina.</span></li><li><b>Choose</b><span>A short list for each week, ranked with your CV.</span></li><li><b>Follow</b><span>Each application, from the first message to the offer.</span></li></ol>
 </div></section>
@@ -596,7 +601,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <div class="scrim" id="scrim"></div><aside class="drawer" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" tabindex="-1"><button type="button" id="xcls" aria-label="Close details">×</button><div class="dlg" id="dlgb"></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="vh" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" hidden><div class="helpb"><h2 id="helpT">How this board works</h2><p class="kv" id="sub">Roles in AI enablement, tech strategy (incl. forward deployed PM), agile delivery and process/BA work, plus newer AI roles (agent operations, AI product and solutions, AI training and evaluation) and engineering management, pulled from company career boards, remote boards, LATAM boards and Hacker News. Some of them were also seen on LinkedIn. Each one is scored against your CV and checked for whether it hires from Argentina. Drag cards between lists, use → and ✕ on a card to triage fast, or open a card for details and notes. Moving a role to Applied sets a follow-up date one week out; the line under the counts lists your next actions. Every move can be undone from the message at the bottom of the screen or with <kbd>Z</kbd>. Press <b>Match my CV</b> to upload any CV: the board then ranks roles by a two-sided match, what the role asks for against the CV and what you want against what the role offers.</p><h3 class="h3">Keyboard shortcuts</h3><dl>
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT" hidden><div class="helpb"><h2 id="helpT">How this board works</h2><p class="kv" id="madeH" hidden>The jobs on this page are made up, to show how the board works. What the next lines say is about the real list, on claude.ai.</p><p class="kv" id="sub">Roles in AI enablement, tech strategy (incl. forward deployed PM), agile delivery and process/BA work, plus newer AI roles (agent operations, AI product and solutions, AI training and evaluation) and engineering management, pulled from company career boards, remote boards, LATAM boards and Hacker News. Some of them were also seen on LinkedIn. Each one is scored against your CV and checked for whether it hires from Argentina. Drag cards between lists, use → and ✕ on a card to triage fast, or open a card for details and notes. Moving a role to Applied sets a follow-up date one week out; the line under the counts lists your next actions. Every move can be undone from the message at the bottom of the screen or with <kbd>Z</kbd>. Press <b>Match my CV</b> to upload any CV: the board then ranks roles by a two-sided match, what the role asks for against the CV and what you want against what the role offers.</p><h3 class="h3">Keyboard shortcuts</h3><dl>
 <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous card in a list</dd>
 <dt><kbd>H</kbd> <kbd>L</kbd></dt><dd>Previous / next list</dd>
 <dt><kbd>O</kbd> or <kbd>Enter</kbd></dt><dd>Open card details</dd>
@@ -638,7 +643,9 @@ const STAGE_NAME=Object.fromEntries(STAGES);
 const byId=id=>BYID.get(id);
 // en-style thousands separator: toLocaleString() cost ~50 ms (4x CPU) of Intl warm-up on first paint
 const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,/^es/.test(document.documentElement.lang)?'.':',');
-const load=(k,text)=>{try{const o=JSON.parse((text===undefined?localStorage.getItem(k):text)||'{}');const m={};if(o&&typeof o==='object')for(const[k2,v]of Object.entries(o))m[/^\d+$/.test(k2)?'li'+k2:k2]=v;return m}catch(e){return{}}};
+/* a damaged file can use a name that each map of the language has already, such as constructor, as the id of a role. No role has one */
+const odd=id=>id in Object.prototype;
+const load=(k,text)=>{try{const o=JSON.parse((text===undefined?localStorage.getItem(k):text)||'{}');const m={};if(o&&typeof o==='object')for(const[k2,v]of Object.entries(o))if(!odd(k2))m[/^\d+$/.test(k2)?'li'+k2:k2]=v;return m}catch(e){return{}}};
 const saveF=()=>{try{localStorage.setItem('jf-filt',JSON.stringify({...filt,q:'',cats:[...filt.cats],v:2}))}catch(e){}};
 /* the parts of the board that this browser refused to keep, because its storage is full or blocked. A line says it, unless the account has the board */
 const lost=new Set(),put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));lost.delete(k)}catch(e){lost.add(k)}};
@@ -856,6 +863,7 @@ function open(id){
   ${fitsKnown()||gapsOf(j).length?`<p class="kv"><b>Gaps to check:</b> ${esc(gapsOf(j).join(', ')||'None spotted')}</p>`:''}
   ${recHTML(j)}
   ${reportHTML(j)}
+  ${MADE?'<p class="kv" id="madeJ"><b>A made-up job.</b> The company does not exist, and there is no posting to open.</p>':''}
   <p class="kv"><b>Found on:</b> ${esc(j.src.join(', '))}${j.desc?'':' (title only, posting text not read)'}</p>
   <div id="dsnip">${snipHTML(j)}</div>`}
   <div id="dco">${j.gone&&!j.named?'':coBlock(j)}</div>
@@ -863,7 +871,7 @@ function open(id){
   <p class="kv" id="mvl" style="margin:12px 0 6px">Move to</p><div class="stages" role="group" aria-labelledby="mvl">${STAGES.map(([k,n])=>`<button type="button" class="chip" aria-pressed="${k===cur}" data-to="${k}">${n}</button>`).join('')}</div>
   <label class="kv" for="nt" style="display:block;margin:12px 0 6px">Notes</label><textarea id="nt" placeholder="Contact, referral, salary, next step…">${esc(notes[j.id]||'')}</textarea>
   <label class="kv" for="nx" style="display:block;margin:12px 0 6px">Next step or deadline</label><input type="date" id="nx" value="${esc(nexts[j.id]||'')}">
-  ${tailHTML(j)}<div class="row">${j.url?`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open posting<span class="vh"> (opens in a new tab)</span></a>`:''}<button type="button" class="btn" id="starB" aria-label="Star this role" aria-pressed="${!!stars[j.id]}" title="Star or unstar this role (*)">${stars[j.id]?'★ Starred':'☆ Star'}</button>${j.gone&&!TAIL.has(j.id)?'':`<button type="button" class="btn" id="tailorB">${TAIL.has(j.id)?'Open tailored CV':'Tailor CV for this role'}</button>`}<button type="button" class="btn" id="practB">Practise interview</button>${CV&&!j.gone&&matchOf(j).you<55&&okElig(j)?'<button type="button" class="btn" id="growB">Grow toward this role</button>':''}<button type="button" class="btn" id="cls">Close</button></div>`;
+  ${tailHTML(j)}<div class="row">${j.url&&!MADE?`<a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open posting<span class="vh"> (opens in a new tab)</span></a>`:''}<button type="button" class="btn" id="starB" aria-label="Star this role" aria-pressed="${!!stars[j.id]}" title="Star or unstar this role (*)">${stars[j.id]?'★ Starred':'☆ Star'}</button>${j.gone&&!TAIL.has(j.id)?'':`<button type="button" class="btn" id="tailorB">${TAIL.has(j.id)?'Open tailored CV':'Tailor CV for this role'}</button>`}<button type="button" class="btn" id="practB">Practise interview</button>${CV&&!j.gone&&matchOf(j).you<55&&okElig(j)?'<button type="button" class="btn" id="growB">Grow toward this role</button>':''}<button type="button" class="btn" id="cls">Close</button></div>`;
   const d=$('#dlg');delete d.dataset.cv;d.dataset.id=id;d.dataset.from=cur;if(!d.classList.contains('on'))lastFocus=document.activeElement;d.classList.add('on');$('#scrim').classList.add('on');setInert(true);d.scrollTop=0;d.focus();if(!DETAIL&&GEN)loadDetail(GEN)}
 const BG=['header','.bar','#board','footer','.skip'];
 function setInert(on){BG.forEach(s=>{const e=$(s);if(e)e.inert=on})}
@@ -922,6 +930,10 @@ const B=$('#board');
 if(!RM)document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),9000);
 {const f0=$('#foot0'),f1=$('#foot');if(f0&&f1)f1.textContent=f0.textContent;}
 /* how old the job list is, from the list itself */
+/* the jobs of sample/ say so in their own file. They get the age that they had on the day of their writing, on any day */
+let MADE=false;const AWAY=window.PORTFOLIO_CLAUDE||null;
+function sayMade(){MADE=true;const t=$('#liveTag');t.textContent='Made-up jobs';t.title='Ten examples, to show how the board works';for(const id of ['#made','#madeD','#madeH'])$(id).hidden=false;
+  if(AWAY&&!$('#madeL').firstChild){$('#madeL').append(AWAY.link('Open the real list on claude.ai ↗','chip'));$('#madeA').hidden=false}}
 function showAge(base){const t=$('#liveTag'),d=/^\d{4}-\d\d-\d\d$/.test(base||'')?base:'';if(!t||!d)return;const n=daysAgo(d);t.textContent=`Jobs from ${new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;t.classList.toggle('old',n>14);t.title=n>14?`This list is ${n} days old. Check that a role is still open.`:'The day this list of roles was collected'}
 B.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 {const D=$('#dlg');let was=false;new MutationObserver(()=>{const on=D.classList.contains('on');if(on&&!was&&!RM){D.classList.add('enter');clearTimeout(D._e);D._e=setTimeout(()=>D.classList.remove('enter'),900)}was=on}).observe(D,{attributes:true,attributeFilter:['class']})}
@@ -1022,7 +1034,8 @@ async function unzipEntry(buf,name){const v=new DataView(buf),u8=new Uint8Array(
       const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(st).text()}p+=46+nl+xl+cl}throw new Error('no '+name)}
 const xmlText=x=>x.replace(/<w:tab\/>/g,'\t').replace(/<\/w:p>|<w:br\/>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
 const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('script'));document.head.append(s)});
-let pdfP=null;const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+/* on the site the board reads only its own files, and the CV view has the same library there */
+let pdfP=null;const PDFJS=AWAY?'lib/':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 async function pdfText(buf){if(!pdfP)pdfP=addScript(PDFJS+'pdf.worker.min.js').then(()=>addScript(PDFJS+'pdf.min.js')).catch(e=>{pdfP=null;throw e});await pdfP;
   const doc=await window.pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;let out='';
   for(let i=1;i<=Math.min(doc.numPages,12);i++){const tc=await(await doc.getPage(i)).getTextContent();out+=tc.items.map(t=>t.str+(t.hasEOL?'\n':' ')).join('')+'\n'}return out}
@@ -1114,7 +1127,8 @@ $('#cvB').textContent=CV?'CV match on':'Match my CV';$('#cvB').setAttribute('ari
    access, and lends both to the editor through window.JFB. Every save re-scores the board; a tailored version is
    linked to its role, and moving that role to Applied saves the text that was sent. ---- */
 const REC_LS='jf-cvrec',TAIL=new Map(),recSubs=new Set();let REC=null,REC_ALL='',recUsed=0,recRefP=null,frameP=null,VIEW='board';
-const capW=name=>new Promise(res=>{let n=0;(function go(){if(window.claude&&typeof window.claude.use==='function')Promise.resolve(window.claude.use(name)).then(v=>res(v||null),()=>res(null));else if(++n>40)res(null);else setTimeout(go,150)})()});
+/* on the site of the portfolio nothing of claude.ai answers, so nobody waits for it */
+const capW=name=>window.PORTFOLIO_CLAUDE?Promise.resolve(null):new Promise(res=>{let n=0;(function go(){if(window.claude&&typeof window.claude.use==='function')Promise.resolve(window.claude.use(name)).then(v=>res(v||null),()=>res(null));else if(++n>40)res(null);else setTimeout(go,150)})()});
 const hashS=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h};
 /* the page a recruiter sees (master version, lines switched off left out); all=true reads every line */
 function recText(r,all){const H=all?{}:(r.baseHidden||{}),L=[],b=r.basics||{};[b.name,b.headline,b.location,b.summary].forEach(x=>x&&L.push(String(x)));
@@ -1171,7 +1185,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>!!AWAY,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},
@@ -1222,7 +1236,7 @@ function dlgFresh(){const d=$('#dlg'),id=d.classList.contains('on')&&d.dataset.i
   if(nx&&here!==nx)nx.value=nexts[id]||'';d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)))}
 const boardAgree=at=>{boardSeen=at;setBase(boardNow())};
 /* r: the board of the account. theirs: it is the newer one, for two moves on the same day. Says if the account needs the result. */
-function boardTake(r,theirs){if(!isBoard(r))return false;const J=JSON.stringify,o=v=>isMap(v)?v:{},mine=boardNow(),base=boardBase||{},P={},out={},ids=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)]);
+function boardTake(r,theirs){if(!isBoard(r))return false;const J=JSON.stringify,o=v=>isMap(v)?v:{},mine=boardNow(),base=boardBase||{},P={},out={},ids=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)].filter(id=>!odd(id)));
   for(const k of Object.keys(BKEYS))P[k]=[o(mine[k]),r[k]===undefined||isMap(r[k])?o(r[k]):o(base[k]),o(base[k])];
   const same=(a,b)=>J(a)===J(b),win=id=>{const a=String(P.moved[0][id]||''),b=String(P.moved[1][id]||'');return a===b?theirs?1:0:a<b?1:0};
   const pick=([m,t,b],both)=>same(m,t)||same(m,b)?t:same(t,b)?m:m===undefined?t:t===undefined?m:both([m,t]);
@@ -1443,7 +1457,7 @@ const CHK={sourced:['Read the full posting','Decide: apply this week, or pass'],
   interview:['Research the company and the people interviewing you','Prepare 3 short stories that match the posting','Have your salary range and your questions ready','Send a thank-you note the same day'],
   offer:['Compare with your pay floor and other processes','Negotiate once, with a specific number','Get the offer in writing']};
 function coachHTML(j,cur){const[r,why]=route(j),L=CHK[cur]||[];
-  return`<div class="coach">${SENT.test(cur)||j.gone?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
+  return`<div class="coach">${SENT.test(cur)||j.gone?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{if(MADE&&t===CHK.sourced[0])return'';const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
 $('#dlg').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chk;if(k==null)return;const id=$('#dlg').dataset.id;if(!id)return;const o=chk[id]||(chk[id]={});if(e.target.checked){o[k]=1;if(k==='applied1'){nexts[id]=plusDays(7);const nx=$('#nx');if(nx)nx.value=nexts[id];saveX();toast('Next follow-up in 7 days')}}else delete o[k];if(!Object.keys(o).length)delete chk[id];put('jf-chk',chk);boardChanged()});
 state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load('jf-next');stars=load('jf-star');roles=load('jf-role');
 try{const f=JSON.parse(localStorage.getItem('jf-filt')||'null');if(f&&typeof f==='object'){Object.assign(filt,{elig:f.elig!==false,src:typeof f.src==='string'?f.src:'',where:['Córdoba','Argentina','LATAM','sure'].includes(f.where)?f.where:'',min:[50,60,70].includes(f.min)?f.min:0,age:[7,30].includes(f.age)?f.age:0,paid:f.paid===true,coT:typeof f.coT==='string'&&/^[A-Z]$/.test(f.coT)?f.coT:'',noLay:f.noLay===true,star:f.star===true,sort:SORTS[f.sort]?f.sort:'s',q:'',cats:new Set((Array.isArray(f.cats)?f.cats:[]).filter(c=>CATS.some(x=>x[0]===c)))});$('#sort').value=filt.sort}
@@ -1507,16 +1521,18 @@ function coLine(j){const c=coOf(j);if(!c)return'';const T=CO.T[c.t]||'';
   if(c.t==='S'||c.t==='H')return`<p class="cosig"><b>Company:</b> ${esc(T)}${c.t==='H'?'':' (the real employer may not be named)'}${gd}</p>`;
   const bits=[T,CO.S[c.s]||''].filter(Boolean),neg=(c.news||[]).find(n=>n[1]==='neg');
   return`<p class="cosig"><b>Company:</b> ${esc(bits.join(' · '))}${neg?` · <span class="neg">Cuts ${esc(mon(neg[0]))}</span>`:''}${gd}</p>`}
+/* a made-up company has nothing to look up, so its block has no link */
 function coBlock(j){if(!CO)return'';const c=coOf(j),g=gdOf(j),gd=g?`<p class="kv"><b>Glassdoor:</b> ${esc(g[0])} / 5 from ${num(+g[1]||0)} reviews${safeUrl(g[2])?` (<a href="${esc(g[2])}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for the rating, opens in a new tab</span></a>)`:''} · ${ONLY_ME.toLowerCase()}</p>`:'',q=encodeURIComponent(c&&c.n||j.c);
   const links=`<a href="https://www.glassdoor.com/Search/results.htm?keyword=${q}" target="_blank" rel="noopener noreferrer">Glassdoor<span class="vh"> (opens in a new tab)</span></a> · <a href="https://news.google.com/search?q=${q}%20when%3A1y" target="_blank" rel="noopener noreferrer">News, last 12 months<span class="vh"> (opens in a new tab)</span></a>`;
+  if(MADE&&!(c&&c.n))return'';
   if(!c||c.t==='U'&&c.b!=='own')return`<div class="coblk"><h3>Company</h3><p class="kv">Not researched yet. Check: ${links}</p>${gd}</div>`;
   if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p>${gd}<p class="kv">Check: ${links}</p></div>`;
   const row=(k,v)=>v?`<p class="kv"><b>${k}:</b> ${v}</p>`:'';
-  const news=(c.news||[]).map(n=>{const u=safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
+  const news=(c.news||[]).map(n=>{const u=MADE?'':safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
   return`<div class="coblk"><h3>Company: ${esc(c.n)}</h3>
   ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}${gd}
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
-  <p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>
+  ${MADE?'':`<p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>`}
   <small>${c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
 function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;coTypes();
     if(JOBS.length)render();coOpen()}).catch(()=>{coP=null}))}
@@ -1566,13 +1582,14 @@ function mineLine(){let p=$('#mine');if(!MINEGD&&!mineLost&&!mineWait){if(p)p.re
   p.innerHTML=`${mineWait?'Loading the part that only you see…':mineLost?'The part that only you see did not load.':asVisitor?'This is the board as a visitor sees it.':`${ONLY_ME}: ${more}, and the ratings of ${rated}.`} <button type="button" class="chip"${mineWait?' aria-disabled="true"':''}>${mineLost||mineWait?'Try again':asVisitor?'Show what only I see':'View as a visitor'}</button>`;
   if(had)p.querySelector('button').focus()}
 function pressMine(){if(mineWait)return;if(!mineLost)return setVisitor(!asVisitor);mineLost=false;mineWait=true;mineLine();loadMine()}
-(function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);showAge(S(d.base));boot(decodeCore(d));
+(function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);if(d.made){d.base=today();sayMade()}else showAge(S(d.base));boot(decodeCore(d));
     (window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>{loadDetail(GEN);loadCo()},{timeout:2000})})
   .catch(()=>getJSON('jobs.json').then(d=>{if(!Array.isArray(d))throw new Error('format');DETAIL=true;GEN='';boot(d.map(norm));loadCo()}))
   .catch(()=>{jobsFailed=true;B.innerHTML='<div class="empty" role="alert">The job list did not load. Your network may block it. Your CV and the Coach still work. <button type="button" class="btn sm" id="again">Try again</button></div>';$('#again').addEventListener('click',()=>{B.innerHTML='<p class="empty" role="status">Loading the roles…</p>';B.focus({preventScroll:true});start()})})})();
 }
 </script>
 <script src="move.js"></script>
+<script src="away.js"></script>
 </body>
 </html>
 
