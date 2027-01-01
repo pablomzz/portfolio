@@ -1185,7 +1185,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>MADE||!!AWAY,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>!!AWAY,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},

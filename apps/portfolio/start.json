@@ -4,7 +4,7 @@
  "line": {"en": "I am Pablo Mazzeo, a coach who builds. Each project here answers a question, and you can try it.", "es": "Soy Pablo Mazzeo: hago coaching y también construyo. Cada proyecto responde una pregunta, y lo podés probar."},
  "more": {"en": "More questions, from work and daily life", "es": "Más preguntas, del trabajo y de la vida diaria"},
  "here": {"en": "You can read how each project was built, mistakes included.", "es": "Podés leer cómo se hizo cada proyecto, errores incluidos."},
- "siteHere": {"en": "The projects that need Claude open on claude.ai. You can read how each one was built, mistakes included.", "es": "Los proyectos que necesitan a Claude se abren en claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
+ "siteHere": {"en": "Every project opens here, and the parts that need Claude lead to claude.ai. You can read how each one was built, mistakes included.", "es": "Todos los proyectos se abren acá, y las partes que necesitan a Claude llevan a claude.ai. Podés leer cómo se hizo cada uno, errores incluidos."},
  "all": {"en": "All the projects", "es": "Todos los proyectos"},
  "cards": ["noche-de-los-museos", "survival-kit", "ai-coach-kit", "ai-signals"],
  "new": ["ai-signals"],

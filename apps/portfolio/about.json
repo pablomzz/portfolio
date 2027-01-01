@@ -383,8 +383,8 @@
    "es": "Cuento las visitas de cada día, al sitio y a cada proyecto, sin cookies. Una marca cifrada de tu conexión y tu navegador ayuda a no contarte dos veces. La primera visita del día siguiente la borra, y queda el número."
   },
   {
-   "en": "I add no trackers. The letters come from Google Fonts, and the reviews and the count are in a database at Supabase, which these pages call when they open. GitHub shows the pages, and it keeps the address of each visit for security. Supabase can keep it for some time in its logs too. The projects that open on claude.ai follow the rules of that page.",
-   "es": "No agrego rastreadores. Las letras vienen de Google Fonts, y las reseñas y el conteo están en una base de datos de Supabase, a la que estas páginas llaman cuando se abren. GitHub muestra las páginas, y guarda la dirección de cada visita por seguridad. Supabase también puede guardarla un tiempo en sus registros. Los proyectos que se abren en claude.ai siguen las reglas de esa página."
+   "en": "I add no trackers. The letters come from Google Fonts, and the reviews and the count are in a database at Supabase, which these pages call when they open. GitHub shows the pages, and it keeps the address of each visit for security. Supabase can keep it for some time in its logs too. A button that needs Claude leads to claude.ai, which has its own privacy policy.",
+   "es": "No agrego rastreadores. Las letras vienen de Google Fonts, y las reseñas y el conteo están en una base de datos de Supabase, a la que estas páginas llaman cuando se abren. GitHub muestra las páginas, y guarda la dirección de cada visita por seguridad. Supabase también puede guardarla un tiempo en sus registros. Un botón que necesita a Claude lleva a claude.ai, que tiene su propia política de privacidad."
   }
  ]
 }

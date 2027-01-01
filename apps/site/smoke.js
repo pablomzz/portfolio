@@ -361,6 +361,12 @@ async function whole(browser, origin, root, shots) {
     await context.close();
   })().catch((e) => ok(`the list at ${width} ran to its end`, false, e.message))); }
   all.push((async () => {
+    // Each project opens on this site, so no text of the front page may send a person to claude.ai for a whole project.
+    for (const [to, old] of [["en-US", /projects that (?:need Claude )?open on claude\.ai|own part of claude\.ai/], ["es-AR", /proyectos que (?:necesitan a Claude )?se abren en claude\.ai|tu parte privada de claude\.ai/]]) {
+      const { context, page } = await see("", { locale: to }), text = await page.evaluate(() => [...document.querySelectorAll("main, nav, article, header, footer")].map((x) => x.textContent).join(" "));
+      ok(`front page ${to}: no text says that a project opens only on claude.ai`, !old.test(text), text.match(old));
+      await context.close();
+    }
     const { context, page } = await see(`${LESS}#about`), links = await page.locator("a[href^='https://claude.ai/artifact/']").evaluateAll((all) => all.map((a) => a.hash));
     ok("each link to claude.ai says that the person comes from the site, so there is a way back", links.length >= 1 && links.every((h) => h.startsWith("#site--")), links);
     await context.close();

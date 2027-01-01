@@ -134,7 +134,7 @@ function page(projects, site) {
     saved: script("saved.js"),
     address: script("address.js"),
     bring: script("bring.js"),
-    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view() + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
+    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view(site) + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
     widths: JSON.stringify(small.WIDTHS),
   };

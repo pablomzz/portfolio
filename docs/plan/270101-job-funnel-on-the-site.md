@@ -17,7 +17,8 @@ Prompt: "Let's plan how to make the full portfolio (all pages) be in git pages (
 5. `apps/portfolio/saved.js`, `apps/portfolio/bring.js`: a board goes both ways
 6. `apps/site/funnel-smoke.js`, `apps/site/smoke.js`, `apps/portfolio/moved/`, `apps/job-funnel/cases.json`: the tests
 7. `apps/languages/texts/job-funnel.es.json`: the new texts in Spanish
-8. `tools/check-all.js`, `package.json`, `ops/projects.json`, `docs/building.md`, `README.md`, `apps/job-funnel/README.md`, `apps/job-funnel/CLAUDE.md`, `apps/site/README.md`
+8. `apps/portfolio/start.json`, `about.json`, `progress.js` and `pictures/`, `apps/site/share.js`: the front page, where no text may say that a project opens only on claude.ai (asked by the owner on 1 January 2027)
+9. `tools/check-all.js`, `package.json`, `ops/projects.json`, `docs/building.md`, `README.md`, `apps/job-funnel/README.md`, `apps/job-funnel/CLAUDE.md`, `apps/site/README.md`
 
 ## Risk and the test that covers it
 - Risk: a real job, or something private, goes into a public file.

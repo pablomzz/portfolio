@@ -10,11 +10,13 @@ const TEXT = {
   two: { en: "Choose the file here, or paste the text in the box.", es: "Elegí el archivo acá, o pegá el texto en el cuadro." },
   three: { en: "Open the project and go on.", es: "Abrí el proyecto y seguí." },
   data: { en: "This happens in your browser, and I do not see it. The AI Coach Kit, the Job Funnel and Coreuta can also save it in your own part of claude.ai. The other page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. El AI Coach Kit, el Job Funnel y Coreuta también lo pueden guardar en tu parte privada de claude.ai. La otra página conserva su copia." },
+  // on the site nothing goes to an account of claude.ai
+  siteData: { en: "This happens in your browser, and I do not see it. The other page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. La otra página conserva su copia." },
 };
 
 const problems = (t = TEXT) => Object.entries(t).flatMap(([at, x]) => ["en", "es"].flatMap((lang) => plain("the view of the progress", at, x?.[lang], lang)));
 
-const view = () => ` <article data-of="progress" aria-labelledby="progress-title" style="--own:${COLOUR}" hidden>
+const view = (site) => ` <article data-of="progress" aria-labelledby="progress-title" style="--own:${COLOUR}" hidden>
   <header class="light">
    <p class="top"><a class="back" href="#projects" data-es="Inicio">Home</a><button type="button" class="tongue" lang="es">Español</button></p>
    <h1 id="progress-title" tabindex="-1">${both("span", TEXT.label)}<span class="vh">: </span>${both("b", TEXT.title)}</h1>
@@ -29,7 +31,7 @@ const view = () => ` <article data-of="progress" aria-labelledby="progress-title
    <p class="act" id="bring-open"></p>
    <p class="act" id="bring-undo"></p>
   </div></section>
-  <section class="left"><h2 data-es="Qué pasa con tus datos">What happens with your data</h2>${both("p", TEXT.data)}</section>
+  <section class="left"><h2 data-es="Qué pasa con tus datos">What happens with your data</h2>${both("p", site ? TEXT.siteData : TEXT.data)}</section>
   <footer><p class="act"><a href="#projects" data-es="Ver los proyectos">See the projects</a></p></footer>
  </article>`;
 
