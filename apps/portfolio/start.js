@@ -1,6 +1,6 @@
 // The first slide: what a visitor sees before anything else. Its texts are in apps/portfolio/start.json.
 // The projects in "cards" have a card each, in that order, led by the question that the project answers: the owner chooses them. The other ones have their question alone,
-// and it goes to their slide. A card says the status when it is not published, because a person can open the project from there. A question is a short form of "need" in the story of the project. A decommissioned project has none.
+// and it goes to their slide. A card says the status when it is not published, because a person can open the project from there. A question is a short form of "need" in the story of the project. An archived project has none.
 // "new" names the cards that carry the stamp "New", until the owner takes it off.
 // "parts" names the part of a project that its card opens, as in #survival-kit--plan. A card with no part opens the first screen of its project.
 const start = require("./start.json");
@@ -17,7 +17,7 @@ function problems(projects, s = start) {
   return [
     ...texts.flatMap(([at, t]) => ["en", "es"].flatMap((lang) => plain("the first slide", at, t?.[lang], lang))),
     ...Object.keys(s.asks || {}).filter((id) => !projects.some((p) => p.id === id)).map((id) => `the first slide has a question for ${id}, and that is no project`),
-    ...(s.cards || []).filter((id, i) => s.cards.indexOf(id) !== i || !shown(projects).some((p) => p.id === id)).map((id) => `the first slide has a card for ${id}, and that is no project, a decommissioned one, or there twice`),
+    ...(s.cards || []).filter((id, i) => s.cards.indexOf(id) !== i || !shown(projects).some((p) => p.id === id)).map((id) => `the first slide has a card for ${id}, and that is no project, an archived one, or there twice`),
     ...Object.entries(s.parts || {}).filter(([id, part]) => !s.cards?.includes(id) || !/^[\w-]+$/.test(part)).map(([id]) => `the first slide names a part of ${id}, and that has no card, or the part is no plain name`),
     ...(s.new || []).filter((id) => !s.cards?.includes(id)).map((id) => `the first slide marks ${id} as new, and that has no card`),
     ...(s.cards?.length ? [] : ["the first slide has no cards"]),

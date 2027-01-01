@@ -30,8 +30,8 @@ const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", 
 const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
 const GROUPS = [["work", "AI at work", "IA en el trabajo"], ["life", "More, in everyday apps", "Más, en apps cotidianas"]];
-// How each project stands. A decommissioned one still opens: it comes last, in a group of its own, and without its colour.
-const STATUS = { published: ["Published", "Publicado"], prototype: ["Prototype", "Prototipo"], decommissioned: ["Decommissioned", "Discontinuado"] };
+// How each project stands. The word that a person reads for "decommissioned" is Archived: the owner changed the word, and the value in the data stayed. An archived one still opens: it comes last, in a group of its own, and without its colour.
+const STATUS = { published: ["Published", "Publicado"], prototype: ["Prototype", "Prototipo"], decommissioned: ["Archived", "Archivado"] };
 const isPast = (p) => p.status === "decommissioned";
 const QUIET = "#5e6c84";
 const WIDE = 1440, HIGH = 900;   // the pixels of a picture
@@ -73,7 +73,7 @@ function problems(projects) {
     ...["en", "es"].map((lang) => picture(p.id, lang)).filter((f) => !fs.existsSync(path.join(__dirname, f))).map((f) => `${p.name} has no picture ${f}; run apps/portfolio/pictures.js`),
   ]);
   const ids = projects.map((p) => p.id), at = projects.map((p) => (isPast(p) ? GROUPS.length : GROUPS.findIndex(([g]) => g === p.group)));
-  if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides, and the decommissioned ones come last");
+  if (at.some((g, i) => i && g < at[i - 1])) found.push("apps/projects.json has a project outside its group; the names follow the order of the slides, and the archived ones come last");
   return found.concat(small.problems(ids, start.start.cards), about.problems(projects), start.problems(projects), mistakes.problems(), progress.problems(), ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `two projects have the id ${id}`));
 }
 
@@ -89,9 +89,9 @@ const name = (p) => `  <li><button type="button" aria-controls="${p.id}" data-st
 const alone = (id, drawing, en, spanish) => ` <ul>
   <li><button type="button" aria-controls="${id}" style='--own:${about.COLOUR};--d:${drawings.url(drawing).replace(/'/g, "%27")}'><i class="d" aria-hidden="true"></i><span data-es="${spanish}">${en}</span></button></li>
  </ul>`;
-// The decommissioned ones open and close. page.html folds them away where the list is long for the window.
+// The archived ones open and close. page.html folds them away where the list is long for the window.
 const folding = (group, title, list) => (group === "past" ? ` <details open>\n <summary>${title.trim()}</summary>\n${list}\n </details>` : `${title}\n${list}`);
-const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Decommissioned", "Discontinuados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => folding(g, ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>`, ` <ul aria-labelledby="group-${g}">
+const names = (projects) => alone("start", "compass", start.start.name.en, start.start.name.es) + "\n" + [...GROUPS.map((g) => [...g, projects.filter((p) => p.group === g[0] && !isPast(p))]), ["past", "Archived", "Archivados", projects.filter(isPast)]].filter(([, , , list]) => list.length).map(([g, en, spanish, list]) => folding(g, ` <h2 id="group-${g}" data-es="${spanish}">${en}</h2>`, ` <ul aria-labelledby="group-${g}">
 ${list.map(name).join("\n")}
  </ul>`)).join("\n") + "\n" + alone("about", "people", "About me", "Sobre mí");
 
@@ -113,7 +113,7 @@ function slide(p, site) {
    <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${site && p.needs?.sample ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" sizes="${SIZES.slide(p)}" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
-    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd>${isPast(p) ? '<dt data-es="Estado">Status</dt><dd data-es="Está discontinuado: todavía se puede abrir, y no recibe trabajo nuevo.">It is decommissioned: it still opens, and it gets no new work.</dd>' : ""}</dl></div>
+    <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd>${isPast(p) ? '<dt data-es="Estado">Status</dt><dd data-es="Está archivado: todavía se puede abrir, y no recibe trabajo nuevo.">It is archived: it still opens, and it gets no new work.</dd>' : ""}</dl></div>
   </div>`;
 }
 
