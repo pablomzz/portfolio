@@ -16,7 +16,8 @@ Prompt: "Remove it", about the moving of plans and boards by file
 4. `apps/job-funnel/site/index.html`, `apps/job-funnel/site/move.js`: the Job Funnel
 5. `apps/portfolio/bring.js`, `apps/portfolio/progress.js`, `apps/portfolio/saved.js`, `apps/portfolio/inside.js`, `apps/portfolio/page.html`, `apps/portfolio/build.js`: the view is only on claude.ai again
 6. `apps/languages/texts/ai-coach-kit.es.json`, `apps/languages/texts/job-funnel.es.json`: the texts in Spanish
-7. `apps/kit/CLAUDE.md`, `apps/kit/README.md`, `apps/job-funnel/CLAUDE.md`, `apps/site/README.md`, `apps/portfolio/README.md`, `docs/project/loop-learnings.md`
+7. `apps/quality-smoke.js`, `apps/portfolio/page.html`: a fault of before that the browser tests on `main` showed. A project that a person chose right after a change of language did not open, because the open one wrote its own address over the choice
+8. `apps/kit/CLAUDE.md`, `apps/kit/README.md`, `apps/job-funnel/CLAUDE.md`, `apps/site/README.md`, `apps/portfolio/README.md`, `docs/project/loop-learnings.md`
 
 ## Risk and the test that covers it
 - Risk: a person loses a plan or a board that is in the browser.

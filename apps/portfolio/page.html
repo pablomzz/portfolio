@@ -608,6 +608,8 @@ function enter(item){
  if(runs&&!asked)follow();
  f.focus();
 }
+// The project that the address names. For a moment it is not the open one: a person chose another, and it did not start. Then nothing may write over it.
+const called=()=>SAVED.idOf((/^#\/?(?:site--)?((?:(?!--)[\w-])+)/i.exec(location.hash)?.[1]||'').toLowerCase());
 // The address follows the screen of the open project.
 function follow(){const spot=running.get(open.id)?.dataset.spot;ADDRESS.write(`#${marked}${open.id}${spot?'--'+spot:''}`)}
 function leave(){
@@ -667,7 +669,7 @@ window.PORTFOLIO={
  byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
  brought:id=>bring?.give(id)||null,
  // A project says which screen it shows, also while it waits behind another one.
- at(from,name){for(const[id,f]of running)if(f.contentWindow===from){f.dataset.spot=ADDRESS.part(name);if(open?.id===id)follow()}},
+ at(from,name){for(const[id,f]of running)if(f.contentWindow===from){f.dataset.spot=ADDRESS.part(name);if(open?.id===id&&called()===id)follow()}},
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';const to='#'+marked+id;if(location.hash===to)go();else location.hash=to},
 };
 wide=box.clientWidth;settle();
