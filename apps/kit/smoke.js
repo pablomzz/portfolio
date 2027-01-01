@@ -25,7 +25,7 @@ const LEFT = {
 
 async function main(shots) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "kit-"));
-  build(path.join(base, "kit"));
+  build(path.join(base, "kit"), { full: true });
   buildFunnel(path.join(base, "funnel"));
   if (shots) fs.mkdirSync(shots, { recursive: true });
   const servers = [await serve(path.join(base, "kit")), await serve(path.join(base, "funnel"))];

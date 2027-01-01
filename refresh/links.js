@@ -3,16 +3,17 @@
 //                                                 and refuses it when it is too old, or when main changed the links since
 // node refresh/links.js --fresh <out.json>       starts that run on main now, waits for it, and gets its result as --latest does
 // node refresh/links.js --self-test
-// It lists the links that are gone, in three lists: "library" (the kit's Library, with the id of the item), "survival-kit" (the
+// It lists the links that are gone, in three lists: "library" (the kit's Library and its news, with the id of the item), "survival-kit" (the
 // good news, with the title of the item) and "page" (every other link, with the file that has it).
 // It reads one page at a time from a site, with a pause. A site that refuses a script is listed as "not read", not as gone. When a
 // site says "too many requests", or gives no answer three times in a row, its other links are not read either.
-// It reads the links of this repository. A Library item that a refresh added is only in the kit's database: refresh/kit.md opens those.
+// It reads the links of this repository. The example postings of the kit are only in its database: refresh/kit.md opens those.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { kit } = require("./kit/data.js");
+const content = require("../apps/kit/content.js");
 
 const root = path.join(__dirname, "..");
 const PAUSE = 1500, AT_ONCE = 12, SILENT = 3, AGENT = "link-check/1.0 (weekly, low volume)";
@@ -50,7 +51,8 @@ function linksOf(project, dir) {
 function everyLink(few) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "links-"));
   const news = JSON.parse(fs.readFileSync(path.join(root, "apps", "survival-kit", "source", "news.json"), "utf8"));
-  const named = [...kit().library.map((r) => ({ list: "library", project: "ai-coach-kit", id: r.id, url: r.url })), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", project: "survival-kit", id: n[4], url })))];
+  const added = content.read();
+  const named = [...kit().library.map((r) => ({ list: "library", project: "ai-coach-kit", id: r.id, url: r.url })), ...[...added.resources, ...added.news].map(({ id, data }) => ({ list: "library", project: "ai-coach-kit", id, url: data.u || data.url })), ...news.flatMap((n) => n[6].map(([, url]) => ({ list: "survival-kit", project: "survival-kit", id: n[4], url })))];
   try {
     return projects().flatMap((p) => {
       const own = named.filter((l) => l.project === p.id), have = new Set(own.map((l) => l.url));

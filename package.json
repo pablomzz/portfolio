@@ -67,7 +67,7 @@
     "check:address": "node apps/portfolio/address-test.js",
     "check:public": "node apps/one-page/person-name.js --self-test && node apps/one-page/public-data.js --self-test && node apps/one-page/owner-data.js --self-test",
     "check:private": "node tools/check-private.js --self-test && node tools/check-private.js",
-    "check:refresh": "python3 refresh/jobs/test_refresh.py && node refresh/jobs/collect-now.js --self-test && node refresh/jobs/publish-set.js --self-test && node refresh/check-steps.js --self-test && node refresh/check-steps.js && node refresh/links.js --self-test && node refresh/weekly.js --self-test && node refresh/kit/check-batch.js --self-test && node refresh/kit/portfolio.js --self-test && node refresh/survival-kit/news.js --self-test && node refresh/survival-kit/news.js",
+    "check:refresh": "python3 refresh/jobs/test_refresh.py && node refresh/jobs/collect-now.js --self-test && node refresh/jobs/publish-set.js --self-test && node refresh/check-steps.js --self-test && node refresh/check-steps.js && node refresh/links.js --self-test && node refresh/weekly.js --self-test && node refresh/kit/check-batch.js --self-test && node refresh/kit/portfolio.js --self-test && node refresh/kit/files.js --self-test && node refresh/survival-kit/news.js --self-test && node refresh/survival-kit/news.js",
     "test:projects": "node apps/projects-smoke.js",
     "test:portfolio": "node apps/portfolio/smoke.js",
     "test:journey": "node apps/journey-smoke.js",
@@ -79,6 +79,7 @@
     "check:live": "node apps/site/live.js --self-test",
     "test:site": "node apps/site/smoke.js",
     "check:push": "node tools/check-push.js --self-test && node tools/check-push.js",
+    "check:kit-content": "node apps/kit/content.js --self-test && node apps/kit/content.js",
     "test:quality": "node apps/quality-smoke.js",
     "later": "node tools/check-all.js --days 400"
   },

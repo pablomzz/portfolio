@@ -81,7 +81,7 @@ async function main(args) {
   try {
     if (!onlySmall) await Promise.all(ids.map(async (id) => {
       const { build, ready, claude, width = 1440, shared = [] } = PROJECTS[id];
-      build(path.join(dir, id));
+      build(path.join(dir, id), { full: true });
       languages.build(path.join(dir, id), id);
       const look = studio.layer(id, colours[id]);   // as in the portfolio
       for (const f of ["index.html", "en/index.html", "es/index.html"].map((x) => path.join(dir, id, x)).filter((x) => fs.existsSync(x))) fs.writeFileSync(f, inInter(id, f, fs.readFileSync(f, "utf8").replace(/<\/head>/i, (end) => look + end)));

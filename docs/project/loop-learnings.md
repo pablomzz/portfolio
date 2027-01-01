@@ -2,6 +2,13 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270101: the kit opens on the site, and its news are files
+
+- **Learned:** of 51 items added to the Library, 15 were on the page. Two items of one day share the first six signs of their id, and the page dropped each later one in silence. Nobody compared the number in the database with the number on the page.
+- **Learned:** a button got its new name when a view opened, and lost it when a search drew the cards again. The test presses a button in each view, and reads the names again after a search.
+- **Rule or check changed:** the news, the Library additions and the check dates of the kit are files, and `npm run check:kit-content` reads each one. The weekly run proposes them in a pull request. `npm run test:portfolio` moves two plans from claude.ai to the site and back, and compares each part. The plan is `docs/plan/270101-kit-on-the-site.md`.
+- **Open:** a real phone, and the first weekly run with a pull request.
+
 ## 270101: a project can open without its Claude parts
 
 - **Learned:** the site kept a whole project away because some of it needs Claude. Most of the Roleplay Academy and Coreuta works without it.

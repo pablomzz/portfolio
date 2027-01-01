@@ -89,7 +89,7 @@ The page and every project are in English and in Spanish. It starts in the langu
 - Both pages of a project save under the same names, so a change of language loses nothing. The open project starts again at the same place, from what it saved.
 - A project with its own language setting has `keeps` in its entry, such as `{"rpa-lang": {"en": "English", "es": "Spanish"}}` for the Roleplay Academy. The portfolio sets it at the first start, when a link opens the page in another language than the last time, and when the person presses the button.
 - When a project asks Claude for something, `inside.js` adds a line that asks for the answer in the language of the page.
-- The kit's news and Library notes are in the database. There a document has one more field, `es`, with the Spanish text and a mark of the English one. When the English changes, the mark no longer fits and the page shows the English until someone writes the new Spanish.
+- The kit's news and Library notes are in `apps/kit/content/`, and its example postings in the database. In both a document has one more field, `es`, with the Spanish text and a mark of the English one. When the English changes, the mark no longer fits. Then the check of the files stops, and a posting shows the English until someone writes the new Spanish.
 
 These stay in their own language: job postings, company notes, titles of outside pages, books, exams and products, and names of places.
 
@@ -107,7 +107,7 @@ It does not move for a person who asks for less motion. High contrast takes each
 
 Each project had a page of its own before this one, at its own address (`url` in `projects.json`). The projects are used here, so `moved/` makes a page for each older address. It says that the project moved, and its button opens the same project here, and the same part of it.
 
-- **Work first:** `saved.js` lists the names that each project saves in the browser, and which of them are a person's work. When the older page finds work, it says what it is and gives a copy. A person pastes the copy in `#progress`, here. It can also be a file, where claude.ai lets the page save one.
+- **Work first:** `saved.js` lists the names that each project saves in the browser, and which of them are a person's work. When the older page finds work, it says what it is and gives a copy. A person pastes the copy in `#progress`, here. `#progress` also takes the file that the kit makes with "Save a copy of my plan", on the site and on claude.ai (`copy` in `bring.js`). It can also be a file, where claude.ai lets the page save one.
 - **`#progress`:** `progress.js` has its texts, and `bring.js` does the work. It refuses any text that an older page did not make. When something is here already, it asks, keeps a copy of it, and has a button that brings it back.
 - **The Job Funnel** reads a file of its own data. `#progress` hands it the text when the board opens, and the board asks its own question.
 - **Nothing is deleted, and nobody is moved without a press.** The build stops when the page of a move can do either.
@@ -138,7 +138,7 @@ node apps/portfolio/build.js /tmp/portfolio <job files>      # with the real job
 
 1. Declare what is in `/tmp/portfolio.needs.json` for the portfolio's artifact, when it changed.
 2. Publish every file in the folder, after the owner approves.
-3. The kit's news, Library items, postings, checks and event sources are in its database, not in the files. They are in the portfolio's database with `reinvention-kit-` in front of the name of each collection, the id that the kit had before (`STORE` in `saved.js`), and with their Spanish.
+3. The kit's example postings and event sources are in its database, not in the files. The news, Library items and check dates there are from before they became files, and the page adds only the ones that the files do not have. They are in the portfolio's database with `reinvention-kit-` in front of the name of each collection, the id that the kit had before (`STORE` in `saved.js`), and with their Spanish.
 
 The page starts private, and only the owner can share it. To share it shares every project in it, also one whose own page is private.
 
@@ -149,7 +149,7 @@ One weekly run (`refresh/weekly.md`) fills this page, and only this page. It als
 | Refresh | Where it writes |
 |---|---|
 | Jobs | The three job files, in `projects/jobs-data/` |
-| Kit | `news`, `resources`, `roles`, `checks` and `sources` in the database, with `reinvention-kit-` in front of each name, and with their Spanish |
+| Kit | `roles` and `sources` in the database, with `reinvention-kit-` in front of each name, and with their Spanish. The news, Library items and check dates come with the page, after the owner's yes |
 | Good news of the survival kit | `projects/survival-kit/index.html` and `projects/survival-kit/en/index.html`, after the owner's yes |
 
 The steps are in `refresh/`. A change to the code of a project reaches this page only when someone builds and publishes it.

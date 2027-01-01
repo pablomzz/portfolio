@@ -114,7 +114,8 @@ async function selfTest() {
     ["one failed look at GitHub, or a log that comes late, does not lose the harvest, and the run of another start is not taken", came && good.starts() === 1],
     ["a run that fails is an error, and so is one that does not end", /"failure"/.test(failed) && /65 minutes; .*502/.test(late) && never.starts() === 1 && !fs.existsSync(file)],
     ["the harvest comes back from a log as it was", open(log, mine.privateKey) === text],
-    ["it takes more than one line, and no word of it can be read", lines.length > 2 && !/Coach|2026-12-28|day/.test(lines.join("").replaceAll(MARK, ""))],
+    // Long words only: closed text is letters by chance, and the three letters of "day" came by chance in about one run of ten.
+    ["it takes more than one line, and no word of it can be read", lines.length > 2 && !/Coach|Example/.test(lines.join("").replaceAll(MARK, ""))],
     ["another key does not open it", says(() => open(log, other.privateKey), /does not open/)],
     ["one changed letter is an error", says(() => open(asLog([...lines.slice(0, 1), change(lines[1]), ...lines.slice(2)]), mine.privateKey), /does not open/)],
     ["a log with a line less, or with no harvest, is an error", says(() => open(asLog(lines.slice(0, -1)), mine.privateKey), /not whole/) && says(() => open("2026-12-28T10:00:00.1Z x", mine.privateKey), /no harvest/)],

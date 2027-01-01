@@ -48,7 +48,7 @@ module.exports = [
   ["$t('<span class=\"stamp flat ok\">Nothing due</span>'))\n   +tile($t(\"Experiments\")",
     "'<button class=\"link-btn\" type=\"button\" data-goto=\"recall\">'+$t(\"Open\")+\"</button>\")\n   +tile($t(\"Experiments\")"],
   ["kf.innerHTML=$t(\"<span>AI Coach Kit · Version \")+KIT_LABEL+\"</span>",
-    "kf.innerHTML='<span><button class=\"link-btn\" type=\"button\" data-goto=\"how\">'+$t(\"How it works\")+'</button> · <button class=\"link-btn\" type=\"button\" data-goto=\"notes\">'+$t(\"Version\")+\" \"+KIT_LABEL+\"</button></span>"],
+    "kf.innerHTML='<span><button class=\"link-btn\" type=\"button\" data-goto=\"how\">'+$t(\"How it works\")+'</button> · <button class=\"link-btn\" type=\"button\" data-goto=\"notes\">'+$t(\"Version\")+\" \"+KIT_LABEL+\"</button>\"+(window.PORTFOLIO_COPY?\" · \"+carryButtons():\"\")+\"</span>"],
   ["let panOff=LS.get(\"rs2.panel\")===\"off\"",
     "let panOff=LS.get(\"rs2.panel\")!==\"on\""],
   ["<p class=\"crumbs\"><span>More</span><span>Library</span></p>",
@@ -93,12 +93,12 @@ module.exports = [
   ['<option value="due">Due a check</option>', ""],
   [" A card with no check for six months says Due a check.", ""],
   [" Due a check means nobody checked it for six months.", ""],
-  // The news are in the database of the page on claude.ai. A page from this repository has none, so nothing leads there and nothing is promised.
+  // The news come with the page (content/). The page of the root build has none, so nothing leads there and nothing is promised.
   ["function learnSw(cur){return subSwitch(", 'function learnSw(cur){return !newsItems.length&&cur!=="news"?"":subSwitch('],
   ["+GUIDE.map(g=>", '+GUIDE.filter(g=>g.t!=="news"||newsItems.length).map(g=>'],
   [" New items are added after each research run, and each one is checked before it appears. If a run finds nothing new, the list stays as it is.",
     " Each item is checked before it appears."],
   ['$t("New items are added after each research run. Check back after the next one.")', '$t("This page has no news now.")'],
   // The sample profile is in the language of the page, or of the page where the person started. In both it is not a profile yet.
-  ['function profileBlank(){return String(M().profile).indexOf("Fill this in")===0;}', 'function profileBlank(){return /^(Fill this in|Completá esto) /.test(M().profile);}'],
+  ['function profileBlank(){return String(M().profile).indexOf("Fill this in")===0;}', 'function profileBlank(){return window.PORTFOLIO_CLAUDE?!LS.get("rs2.wl1"):/^(Fill this in|Completá esto) /.test(M().profile);}'],
 ];

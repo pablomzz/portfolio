@@ -23,7 +23,7 @@ const TOOLKIT = new Set(["days", "hours", "minutes", "weeks", "months", "items",
 const PROJECTS = {
   "roleplay-academy": { own: "en", also: ["negotiation", "tactics", "investigation", "improvisation", "survival", "intrigue", "leadership", "horror", "drama", "collaboration", "exploration", "comedy"] },
   "job-funnel": { own: "en", also: [], saved: ["ELIGS", "ASKED", "CATS.0", "UMB.0", "UMB.2", "FOCUS", "TAX.0"], json: { "resources.json": ["name", "intro", "why", "t", "c", "gap"] } },
-  "ai-coach-kit": { own: "en", also: [], saved: ["CERT_STATUS", "CONVO_KINDS", "SEE_OPTS", "WO_KINDS", "convo_roles", "reviewer_roles", "opts"] },
+  "ai-coach-kit": { own: "en", also: [], saved: ["CERT_STATUS", "CONVO_KINDS", "SEE_OPTS", "WO_KINDS", "convo_roles", "reviewer_roles", "opts"], data: ["window.KIT_CONTENT="], put: { "window.KIT_CONTENT=": (lang) => require("../kit/content.js").line(lang) } },
   "survival-kit": { own: "es", also: ["esencial", "esenciales", "útil", "útiles", "ficha", "fichas", "intercambios", "huertas", "bajo", "medio", "alto"], data: ["const CH=["], put: { "const CH=[": (lang) => require("../survival-kit/build.js").library(lang).slice(1) + ";" } },
   "noche-de-los-museos": { own: "es", also: ["lugar", "lugares"], data: ["const B=", "const KML="] },
   "cordoba-cultural": { own: "es", also: [], data: ["const B=", "const D="] },

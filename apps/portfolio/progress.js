@@ -3,13 +3,13 @@
 const { both, plain, COLOUR } = require("./about.js");
 
 const TEXT = {
-  label: { en: "From an old page", es: "Desde una página vieja" },
+  label: { en: "From another page", es: "Desde otra página" },
   title: { en: "Bring your work", es: "Traé lo tuyo" },
-  line: { en: "What you saved on the old page of a project is still in your browser, on that page. You can bring it here in three steps.", es: "Lo que guardaste en la página vieja de un proyecto sigue en tu navegador, en esa página. Lo podés traer en tres pasos." },
-  one: { en: "Open the old page in the same browser as always, and press Copy my work.", es: "Abrí la página vieja en el navegador de siempre y tocá Copiar lo mío." },
-  two: { en: "Paste it in the box.", es: "Pegalo en el cuadro." },
-  three: { en: "Press Bring it in. Then open the project and go on.", es: "Tocá Traer. Después abrí el proyecto y seguí." },
-  data: { en: "This happens in your browser, and I do not see it. The AI Coach Kit, the Job Funnel and Coreuta can also save it in your own part of claude.ai. The old page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. El AI Coach Kit, el Job Funnel y Coreuta también lo pueden guardar en tu parte privada de claude.ai. La página vieja conserva su copia." },
+  line: { en: "What you saved in a project stays on the page where you saved it. You can bring it here in three steps.", es: "Lo que guardaste en un proyecto queda en la página donde lo guardaste. Lo podés traer en tres pasos." },
+  one: { en: "Open that page in the same browser as always. Press Save a copy of my plan, or Copy my work on an old page.", es: "Abrí esa página en el navegador de siempre. Tocá Guardar una copia de mi plan, o Copiar lo mío en una página vieja." },
+  two: { en: "Choose the file here, or paste the text in the box.", es: "Elegí el archivo acá, o pegá el texto en el cuadro." },
+  three: { en: "Open the project and go on.", es: "Abrí el proyecto y seguí." },
+  data: { en: "This happens in your browser, and I do not see it. The AI Coach Kit, the Job Funnel and Coreuta can also save it in your own part of claude.ai. The other page keeps its copy.", es: "Esto pasa en tu navegador, y yo no lo veo. El AI Coach Kit, el Job Funnel y Coreuta también lo pueden guardar en tu parte privada de claude.ai. La otra página conserva su copia." },
 };
 
 const problems = (t = TEXT) => Object.entries(t).flatMap(([at, x]) => ["en", "es"].flatMap((lang) => plain("the view of the progress", at, x?.[lang], lang)));

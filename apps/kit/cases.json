@@ -435,8 +435,8 @@
    "name": "no message promises a way back that the kit does not have",
    "file": "src/app/20f-files.js",
    "never": "Restore it from Settings",
-   "gone": "no part of the kit loads a backup, so the sentence can only go away or the loading comes back",
-   "source": "Nothing in apps/kit/src/app reads a backup file.",
+   "gone": "Settings loads no backup, so the sentence can only go away or the loading comes back",
+   "source": "Nothing in apps/kit/src/app reads a backup file. In the portfolio, the view Bring your work does, and the page says so there.",
    "find": "The kit cannot load this file",
    "from": "The message after a backup said that Settings restores it, and #38 took that out. Found on 23 December 2026, repaired in round 5."
   },
@@ -720,7 +720,7 @@
     true,
     false
    ],
-   "source": "The news of the kit are in the database of its page on claude.ai. A page that is built from this repository has none.",
+   "source": "The news come from apps/kit/content/. The page of the root build.js has none.",
    "from": "The view was empty and said \"Check back after the next one\". Found by a fresh reader, 24 December 2026, before the page became public."
   },
   {
@@ -904,6 +904,52 @@
    ],
    "source": "By hand on a calendar: week 1 starts on Monday 5 October 2026. With week 2 paused, 12 to 18 October has no week, and week 2 starts on 19 October. From 4 January 2027, 20 January is in week 3.",
    "from": "The first version called week 2 the next week before week 1 had started, and asked for a task in a pause. Found by the review of the branch, 28 December 2026."
+  },
+  {
+   "name": "two Library items with the same short name have a name each, and the first one keeps it",
+   "run": "(()=>{const was=window.KIT_CONTENT,own=custom,one=(id,t)=>({id,t,u:'https://example.com/'+id,by:'Example',track:'build',f:'docs',m:10,c:'free',code:'no',k:'core',why:'x',a:'x'});window.KIT_CONTENT={resources:[one('abc26122101a','First'),one('abc26122102b','Second')]};setLibrary([{id:'abc26122102b',data:()=>one('abc26122102b','Older copy')},{id:'zzz26122101a',data:()=>one('zzz26122101a','Added here')}]);const r=custom.map((x)=>[x.id,x.t]);window.KIT_CONTENT=was;custom=own;return r})()",
+   "want": [
+    [
+     "MY-abc261",
+     "First"
+    ],
+    [
+     "MY-abc26122102b",
+     "Second"
+    ],
+    [
+     "MY-zzz261",
+     "Added here"
+    ]
+   ],
+   "source": "The short name is MY- and the first six signs of the id. An item of one day shares them with the others of that day.",
+   "from": "Of 51 added items, 15 were on the page, because the others had the short name of one before them. Found on 1 January 2027."
+  },
+  {
+   "name": "an item that the page and the database both have shows once, and the newer check counts on either side",
+   "run": "(()=>{const was=window.KIT_CONTENT,own=newsItems,n=(id,t,d)=>({id,title:t,url:'https://example.com/'+t,source:'Example',category:'tool',why:'x',date:d});window.KIT_CONTENT={news:[n('N-one','Page','2026-12-01')],checks:[{id:'FND-01',ck:'2026-12-21',ok:true},{id:'FND-02',ck:'2027-01-04',ok:true}]};setNews([{id:'N-one',data:()=>n('N-one','Database','2026-12-01')},{id:'N-two',data:()=>n('N-two','Later','2026-12-20')}]);const t=newsItems.map((x)=>x.t),c=checksWith([{id:'FND-01',data:()=>({ck:'2027-01-04',ok:false})},{id:'FND-02',data:()=>({ck:'2026-12-21',ok:true})}]);window.KIT_CONTENT=was;newsItems=own;return [t,c['FND-01'].ck,c['FND-01'].ok,c['FND-02'].ck]})()",
+   "want": [
+    [
+     "Later",
+     "Page"
+    ],
+    "2027-01-04",
+    false,
+    "2027-01-04"
+   ],
+   "source": "The files of apps/kit/content/ are what the owner read. A check is a date, so the newer one is right."
+  },
+  {
+   "name": "in the portfolio the file has all the plans, and the message says where it loads",
+   "run": "(()=>{const files=[],save=atOnce('fileSave','dlGet',()=>({save:(o)=>files.push(o)}));day('2026-12-23');window.PORTFOLIO_COPY=()=>'all the plans';const said=save('backup'),note=fileMsg.note;delete window.PORTFOLIO_COPY;return [said,files[0].filename,files[0].data,/Bring a plan/.test(note),/cannot load/.test(note)]})()",
+   "want": [
+    "saved",
+    "ai-coach-kit-backup-2026-12-23.json",
+    "all the plans",
+    true,
+    false
+   ],
+   "source": "The portfolio packs each saved part of the project (apps/portfolio/bring.js), and its view Bring your work takes the file."
   }
  ],
  "known": []

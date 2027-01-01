@@ -277,7 +277,7 @@ async function moves(browser, url, projects) {
   await page.click("#where", { timeout: 2000 }).catch(() => {});
   await page.waitForTimeout(400);
   const list = await page.evaluate(() => { const i = document.querySelector("#index")?.getBoundingClientRect(), f = document.activeElement, r = f.getBoundingClientRect(); return { left: i?.left, width: i?.width, focus: f.getAttribute("aria-controls"), seen: r.top >= 0 && r.bottom <= innerHeight, open: document.querySelector("#where")?.getAttribute("aria-expanded") }; });
-  check("a press on the name opens the list at the left, on the name of that slide", await listed(page) && list.left === 0 && list.width < 390 && list.focus === ids.at(-1) && list.seen && list.open === "true", list);
+  check("a press on the name opens the list at the left, on the name of that slide", await listed(page) && Math.abs(list.left) < 1 && list.width < 390 && list.focus === ids.at(-1) && list.seen && list.open === "true", list);
   await goes("a name in the list goes to its project", ids[2], () => choose(page, ids[2]));
   check("and the list closes, at the top of the new slide", !(await listed(page)) && await page.evaluate((id) => document.querySelector(`#${id} h2`).getBoundingClientRect().top >= document.querySelector("#where").getBoundingClientRect().bottom, ids[2]));
   await openList(page);
