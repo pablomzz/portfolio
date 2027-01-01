@@ -73,15 +73,21 @@ function kit() {
     ['function offlineHTML(){if(!dbOff)return"";', 'function offlineHTML(){if(!dbOff)return"";if(AWAY&&!keepBad)return keptHTML();'],
     [`<button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button>`, `'+(AWAY?"":'<button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button>')+'`],
     ['catch(e){dlApi=null;}\n  return dlApi;}', 'catch(e){dlApi=null;}\n  if(!dlApi&&AWAY)dlApi={save:saveHere};return dlApi;}'],
-    ['name=K[0](),text=K[1](),dl=await dlGet();', 'name=K[0]();let text;try{text=await K[1]();}catch(e){fileMsg={kind:kind,text:"",note:$t("Your account did not answer, so no file was saved. Try again.")};return"text";}const dl=await dlGet();'],
-    ['()=>"ai-coach-kit-backup-"+GOAL+"-"+isoToday()+".json",()=>backupText()', '()=>"ai-coach-kit-backup-"+(window.PORTFOLIO_COPY?"":GOAL+"-")+isoToday()+".json",()=>window.PORTFOLIO_COPY?window.PORTFOLIO_COPY():backupText()'],
+    ['name=K[0](),text=K[1](),dl=await dlGet();', 'name=K[0]();let text;if(window.PORTFOLIO_COPY&&kind==="backup"){fileMsg={kind:kind,text:"",note:$t("Making the file. It can take some seconds.")};renderSettings();}try{text=await K[1]();}catch(e){text=null;fileMsg={kind:kind,text:"",note:$t("Your account did not answer, so no file was saved. Try again.")};return"text";}if(!text){fileMsg={kind:kind,text:"",note:$t("There is no plan to save yet. Tick or write something first.")};return"text";}const dl=await dlGet();'],
+    ['()=>"ai-coach-kit-backup-"+GOAL+"-"+isoToday()+".json",()=>backupText()', '()=>"ai-coach-kit-backup-"+(window.PORTFOLIO_COPY?"":GOAL+"-")+isoToday()+".json",()=>window.PORTFOLIO_COPY?window.PORTFOLIO_COPY(unkept()):backupText()'],
     ['$t("Saved. Keep it somewhere safe. The kit cannot load this file. You can open it and copy your words from it.")', '(window.PORTFOLIO_COPY?$t("Saved. It has all your plans and notes, so keep it private. To load it, press Bring a plan at the end of the page, here or at the other address of the kit."):$t("Saved. Keep it somewhere safe. The kit cannot load this file. You can open it and copy your words from it."))'],
     // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
     ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
       "nextHTML()"],
     ['$t("Choose your own plan")', '$t("See all five plans")'],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
-    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script src="content.js"></script>\n<script id="theme-early">`],
+    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script>
+${content.script()}</script>\n<script id="theme-early">`],
+    // A date that is no date shows nothing. It came from a damaged store, and it stopped the whole view.
+    ['MF=new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"});', 'MF=(f=>({format:d=>isNaN(d)?"":f.format(d)}))(new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"}));'],
+    // The notes about an item show whole. content.js holds their length.
+    ['cat:NEWSCAT[x.category]?x.category:"trend",why:String(x.why||"").slice(0,300)', 'cat:NEWSCAT[x.category]?x.category:"trend",why:String(x.why||"").slice(0,700)'],
+    ['why:String(x.why||"").slice(0,300),a:String(x.a||"").slice(0,300)', 'why:String(x.why||"").slice(0,700),a:String(x.a||"").slice(0,700)'],
     // The news, the Library additions and the check dates come with the page. A database can add to them (page.js).
     ['listen(resCol,qs=>{const seen={};custom=qs.docs.map(toCustom).filter(r=>{if(!r||seen[r.id])return false;seen[r.id]=1;return true;});', 'listen(resCol,qs=>{setLibrary(qs.docs);'],
     ['newsItems=qs.docs.map(toNewsItem).filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));', 'setNews(qs.docs);'],
@@ -94,7 +100,6 @@ function build(dest) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");
   fs.mkdirSync(dest, { recursive: true });
   fs.writeFileSync(path.join(dest, "index.html"), kit());
-  fs.writeFileSync(path.join(dest, "content.js"), content.script());
 }
 
 if (require.main === module) {

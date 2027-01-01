@@ -96,7 +96,7 @@
 {"id":"MKT-13","data":{"ck":"2026-12-28","ok":true}},
 {"id":"MKT-20","data":{"ck":"2026-12-26","ok":true}},
 {"id":"MKT-21","data":{"ck":"2026-12-24","ok":true}},
-{"id":"MKT-22","data":{"ck":"2026-12-26","es":{"note":["80 The posting is","La búsqueda está cerrada. La dirección ahora lleva a la lista de puestos abiertos de la empresa."]},"note":"The posting is closed. The address now goes to the company's list of open roles.","ok":false}},
+{"id":"MKT-22","data":{"ck":"2026-12-26","es":{"note":["75 This page is c","Esta página está cerrada. La dirección ahora lleva a una página general de la empresa."]},"note":"This page is closed. The address now goes to a general page of the company.","ok":false}},
 {"id":"MSR-20","data":{"ck":"2026-12-26","ok":true}},
 {"id":"OPS-03","data":{"ck":"2026-12-26","es":{"note":["125 The page moved","La página se mudó a platform.claude.com y ahora es un resumen breve. Las técnicas están en la página \"Prompting best practices\"."]},"note":"The page moved to platform.claude.com and is now a short overview. The techniques are on the page \"Prompting best practices\".","ok":false}},
 {"id":"PLR-09","data":{"ck":"2026-12-24","ok":true}},

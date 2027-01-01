@@ -2,6 +2,7 @@
    (moved/), and the view #progress of the portfolio, which takes in what they bring. It runs in a browser and in Node.
    - keys: every name that the project uses. A name that is not here is never read, sent or written.
    - skip: names that belong to one visit or one screen. They stay behind.
+   - json: names whose text is a list of names and values. A damaged one counts as not there: no page can read it.
    - work: what a person made, in words. Settings alone, such as a colour, are no reason to stop anyone.
    - fresh: what to change so that an older copy in the account does not win over what the person just brought.
    - account: the name in the browser of a document that the project keeps in the person's own part of claude.ai. */
@@ -16,7 +17,7 @@ const SAVED = (() => {
   const LIST = {
     "augenloop-toolkit": { keys: /^(?:augenloop[.-]|augen_|al[-_])[\w.-]+$/, skip: /^al-open$/, work: [[/^(?!.*_sample$)/, "what you wrote in the tools", "lo que escribiste en las herramientas"]] },
     "ai-coach-kit": {
-      keys: /^rs2\.[\w.-]+$/, skip: /\.dirty$|^rs2\.(?:demo|demoKind|jump|focus|jfleft)$/,
+      keys: /^rs2\.[\w.-]+$/, json: KIT, skip: /\.dirty$|^rs2\.(?:demo|demoKind|jump|focus|jfleft)$/,
       work: [[/(?:main|change)$/, "your plan and its ticks", "tu plan y sus tildes"], [/growth$/, "your skills and your proof", "tus habilidades y tus evidencias"], [/(?:recall|coach|first90)$/, "your notes and cards", "tus notas y tarjetas"]],
       // A part with this mark goes to the account at the next visit, and is not replaced by the copy there.
       fresh: (store) => ({ ...store, ...Object.fromEntries(Object.keys(store).filter((k) => KIT.test(k)).map((k) => [k + ".dirty", "1"])) }),
@@ -30,7 +31,7 @@ const SAVED = (() => {
     },
     "roleplay-academy": { keys: /^rpa-\w+$/, skip: /^rpa-lang$/, work: [[/^rpa-(?:v2|done)$/, "your progress as a player", "tu progreso en el juego"]] },
     "mas-cerca": { keys: /^(mas-cerca-36|vaiven-(cuatro|cancion))$/, work: [[/./, "the two names and your place", "los dos nombres y el lugar donde quedaron"]] },
-    "coreuta": { keys: /^coreuta\.state$/, work: [[/./, "your range and your practice", "tu rango y tu práctica"]], fresh: (store) => ({ ...store, ...("coreuta.state" in store ? { "coreuta.state": again(store["coreuta.state"], { at: Date.now() }) } : {}) }), account: (name) => (name === "state" ? "coreuta.state" : null) },
+    "coreuta": { keys: /^coreuta\.state$/, json: /./, work: [[/./, "your range and your practice", "tu rango y tu práctica"]], fresh: (store) => ({ ...store, ...("coreuta.state" in store ? { "coreuta.state": again(store["coreuta.state"], { at: Date.now() }) } : {}) }), account: (name) => (name === "state" ? "coreuta.state" : null) },
     "movie-picks": { keys: /^moviepicks\.(board|view)$/, work: [[/board$/, "your picks and your watchlist", "tus recomendadas y tu lista"]] },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
@@ -44,11 +45,12 @@ const SAVED = (() => {
   // Nothing is in it, or only the example that the page starts with.
   const empty = (v) => !v || /^(?:null|false|0|\{\}|\[\]|"")$/.test(v) || /^\{.*"sample":true/.test(v);
   const isMap = (o) => Boolean(o) && typeof o === "object" && !Array.isArray(o);
+  const reads = (text) => { try { return isMap(JSON.parse(text)); } catch (e) { return false; } };
 
   // The part of a store that belongs to a project. A store is { name: text }.
   function own(id, store) {
     const p = LIST[id];
-    return p ? Object.fromEntries(Object.entries(store).filter(([k, v]) => typeof v === "string" && p.keys.test(k) && !p.skip?.test(k))) : {};
+    return p ? Object.fromEntries(Object.entries(store).filter(([k, v]) => typeof v === "string" && p.keys.test(k) && !p.skip?.test(k) && (!p.json?.test(k) || reads(v)))) : {};
   }
   // The work in it, in words. An empty list means that nothing is lost when it stays behind.
   const says = (id, store, lang) => (LIST[id]?.work || []).filter(([sign]) => Object.entries(own(id, store)).some(([k, v]) => sign.test(k) && !empty(v))).map(([, en, es]) => (lang === "es" ? es : en));

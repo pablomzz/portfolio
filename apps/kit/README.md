@@ -15,7 +15,7 @@ The source is in `apps/kit/src/`.
 
 ## News, Library additions and check dates
 
-They are files in `content/`, one document in each line, with the Spanish beside the English. Both addresses show them: `build.js` writes them in `content.js`, beside the page. `content.js` in this folder checks each document, and `npm run check:kit-content` runs it. The weekly refresh changes them in a pull request (`refresh/kit.md`).
+They are files in `content/`, one document in each line, with the Spanish beside the English. Both addresses show them: `build.js` puts them in the page. `content.js` in this folder checks each document, and `npm run check:kit-content` runs it. The weekly refresh changes them in a pull request (`refresh/kit.md`).
 
 The example postings, the event sources and the ideas board stay in the database of the page on claude.ai. Job data never enters this repository.
 

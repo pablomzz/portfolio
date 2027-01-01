@@ -93,7 +93,7 @@ module.exports = [
   ['<option value="due">Due a check</option>', ""],
   [" A card with no check for six months says Due a check.", ""],
   [" Due a check means nobody checked it for six months.", ""],
-  // The news come with the page (content.js). A page without that file has none, so nothing leads there and nothing is promised.
+  // The news come with the page (content/). The page of the root build has none, so nothing leads there and nothing is promised.
   ["function learnSw(cur){return subSwitch(", 'function learnSw(cur){return !newsItems.length&&cur!=="news"?"":subSwitch('],
   ["+GUIDE.map(g=>", '+GUIDE.filter(g=>g.t!=="news"||newsItems.length).map(g=>'],
   [" New items are added after each research run, and each one is checked before it appears. If a run finds nothing new, the list stays as it is.",

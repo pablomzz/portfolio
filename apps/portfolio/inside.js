@@ -185,7 +185,7 @@
   /* ---- what the person brought from an old page (bring.js): the text of the project's own file, once ---- */
   window.PORTFOLIO_BRINGS = () => host.PORTFOLIO.brought(id);
   /* ---- and the way back: all that the project saved, in the text that the view #progress takes, and that view ---- */
-  window.PORTFOLIO_COPY = () => host.PORTFOLIO.copy(id);
+  window.PORTFOLIO_COPY = (live) => host.PORTFOLIO.copy(id, live);
   window.PORTFOLIO_BRING = () => host.PORTFOLIO.bring();
 
   /* ---- "Open in Claude": on the site, the way to this same project on claude.ai, with the mark for the way back. Elsewhere it is null.

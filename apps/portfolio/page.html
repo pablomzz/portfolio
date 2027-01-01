@@ -666,7 +666,7 @@ window.PORTFOLIO={
  // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
  byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
  brought:id=>bring.give(id),
- copy:id=>bring.copy(id),
+ copy:(id,live)=>bring.copy(id,live),
  bring(){location.hash='#progress'},
  // A project says which screen it shows, also while it waits behind another one.
  at(from,name){for(const[id,f]of running)if(f.contentWindow===from){f.dataset.spot=ADDRESS.part(name);if(open?.id===id)follow()}},

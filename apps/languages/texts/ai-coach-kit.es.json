@@ -7923,5 +7923,8 @@
  "Bring your plan": "Traé tu plan",
  "The kit also opens with no Claude account, on": "El kit también se abre sin cuenta de Claude, en",
  "Your plan can go along in one file.": "Tu plan puede ir en un archivo.",
- "pablomzz.github.io": "pablomzz.github.io"
+ "pablomzz.github.io": "pablomzz.github.io",
+ "Making the file. It can take some seconds.": "Estoy armando el archivo. Puede tardar unos segundos.",
+ "There is no plan to save yet. Tick or write something first.": "Todavía no hay un plan para guardar. Primero tildá o escribí algo.",
+ "The Copy the question button": "El botón Copiar la pregunta"
 }

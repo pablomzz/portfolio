@@ -720,7 +720,7 @@
     true,
     false
    ],
-   "source": "The news come in content.js. A page without that file, like the one of the root build.js, has none.",
+   "source": "The news come from apps/kit/content/. The page of the root build.js has none.",
    "from": "The view was empty and said \"Check back after the next one\". Found by a fresh reader, 24 December 2026, before the page became public."
   },
   {

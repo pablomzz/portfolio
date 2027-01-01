@@ -57,10 +57,18 @@ module.exports = async function kitParts({ start, ok, to }) {
   const news = await frame.locator("#sec-news article").count();
   ok(say + "the news are here, and no list of the database is offered", news >= 10 && !(await frame.locator("[data-sources]").count()) && !(await body.evaluate((b) => [...b.querySelectorAll("#sec-news a")].some((a) => !/^https:/.test(a.href)))), news);
 
+  const cut = await body.evaluate((b) => { const shown = b.querySelector("#sec-news").textContent, all = b.ownerDocument.defaultView.KIT_CONTENT.news; return all.filter((n) => n.category !== "event" && !shown.includes(n.why)).map((n) => n.id); });
+  ok(say + "each note of the news is whole", !cut.length, cut);
+  await go("how");
+  const how = await frame.locator("#sec-how").innerText();
+  ok(say + "How it works names the button as it is here", how.includes(w.copy) && !/Ask the advisory board button|botón Preguntarle/.test(how));
+
+  // With a note the plan is there, and then the file has it.
+  await go("first90"); await frame.locator("#f90-note").fill("Ask Ana");
   await go("today");
   ok(say + "the page says where the plan is kept", w.keeps.test(await frame.locator("#sec-today .offline-note").innerText()));
   const [file] = await Promise.all([page.waitForEvent("download"), frame.locator('#sec-today [data-file="backup"]').click()]), saved = JSON.parse(fs.readFileSync(await file.path(), "utf8"));
-  ok(say + "a press saves the plan in a file", saved.app === "portfolio-progress" && Object.keys(saved.saved["ai-coach-kit"]).length > 0 && /^ai-coach-kit-backup-[\d-]+\.json$/.test(file.suggestedFilename()), [file.suggestedFilename(), saved]);
+  ok(say + "a press saves the plan in a file", saved.app === "portfolio-progress" && JSON.parse(saved.saved["ai-coach-kit"]["rs2.first90"]).note === "Ask Ana" && /^ai-coach-kit-backup-[\d-]+\.json$/.test(file.suggestedFilename()), [file.suggestedFilename(), saved]);
   await frame.locator("#sec-today [data-bring]").click();
   await page.waitForURL(/#progress$/);
   ok(say + "a press opens the place to bring one", await page.locator("#bring-text").waitFor().then(() => true, () => false));

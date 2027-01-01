@@ -6,6 +6,7 @@ const path = require("path");
 const site = require("../../site/build.js");
 const real = require("../../site/site.json");
 const { serve } = require("../../one-page/test-page.js");
+const broken = require("./broken-smoke.js");
 
 const AT = "reinvention-kit/", ACCOUNT = `data/users/tester/${AT}own/`;
 const main = (track, note) => ({ v: 2, startPicked: true, startDate: "2026-10-05", tracks: { ai: { checks2: { 1: { t0: true } }, notes: { 3: note }, hours: {} } }, track });
@@ -22,10 +23,11 @@ module.exports = async function carry({ browser, url, dir, check, openPage, fram
   site.build(path.join(dir, "site"), { config: real });
   const server = await serve(path.join(dir, "site")), there = `http://127.0.0.1:${server.address().port}/index.html`;
   const parts = (page) => page.evaluate((at) => Object.fromEntries(Object.entries({ ...localStorage }).filter(([k]) => k.startsWith(at) && !k.endsWith(".dirty")).map(([k, v]) => [k.slice(at.length), v])), AT);
-  const open = async (address, { who, seed = {}, locale }, errors) => {
+  const open = async (address, { who, seed = {}, locale, init }, errors) => {
     const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale, acceptDownloads: true, serviceWorkers: "block" });
     if (who) await context.addInitScript(claudeAi, who);
     await context.addInitScript(([all, at]) => { if (window === window.top && !localStorage.getItem("test.seeded")) { for (const [k, v] of Object.entries(all)) localStorage.setItem(at + k, v); localStorage.setItem("test.seeded", "1"); } }, [seed, AT]);
+    if (init) await context.addInitScript(...init);
     return openPage(context, address, errors);
   };
   // The press that a person makes: the button at the end of the kit, and the file that it gives.
@@ -39,10 +41,17 @@ module.exports = async function carry({ browser, url, dir, check, openPage, fram
   const bring = async (page, file) => {
     const kit = await frameOf(page, "ai-coach-kit");
     await kit.locator(".kit-foot [data-bring]").click();
+    await choose(page, file);
+  };
+  // The file goes in, with a yes to the question. It waits for the link to the project, or for the words in "ends".
+  const choose = async (page, file, ends) => {
+    await page.evaluate(() => { location.hash = "#progress"; document.querySelector("#bring-open").replaceChildren(); document.querySelector("#bring-say").textContent = ""; });
     await page.waitForSelector("#bring-file", { state: "attached" });
     await page.setInputFiles("#bring-file", { name: file.filename, mimeType: "application/json", buffer: Buffer.from(file.text) });
-    await page.waitForFunction(() => !document.querySelector("#bring-ask").hidden || document.querySelector("#bring-open a"));
+    const end = (sign) => page.waitForFunction(([s, ask]) => ask && !document.querySelector("#bring-ask").hidden || (s ? new RegExp(s).test(document.querySelector("#bring-say").textContent) : document.querySelector("#bring-open a")), [ends?.source, sign]);
+    await end(true);
     if (await page.isVisible("#bring-ask")) await page.click("#bring-yes");
+    if (ends) return end(false);
     await page.waitForSelector('#bring-open a[href="#ai-coach-kit"]');
   };
   const notes = (store) => ["rs2.main", "rs2.aen-main"].map((k) => JSON.parse(store[k] || "{}").tracks?.ai?.notes?.[3]);
@@ -76,5 +85,6 @@ module.exports = async function carry({ browser, url, dir, check, openPage, fram
     check(at + "no page errors", !errors.length, errors);
     await page.context().close();
   };
-  try { await Promise.all([trip("en-US", false), trip("es-AR", true), older()]); await Promise.all([trip("es-AR", false), trip("en-US", true)]); } finally { server.close(); }
+  try { await Promise.all([trip("en-US", false), trip("es-AR", true), older()]); await Promise.all([trip("es-AR", false), trip("en-US", true)]);
+    await broken({ open, fileFrom: copyFrom, choose, parts, notes, plans: PLANS, at: AT, account: ACCOUNT, there, url, check, frameOf }); } finally { server.close(); }
 };

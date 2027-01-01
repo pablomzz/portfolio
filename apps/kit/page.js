@@ -66,8 +66,9 @@ const F90=[
   ["Days 61 to 90: make it yours",["Show your result to your manager, and agree on the next two goals.","Write how you did it, so another person can repeat it.","Thank three people who helped you to make the move.","Write your new two-sentence story. Update your profile and your CV."]]];
 const normF90=raw=>{const s=po(raw),done={};F90.forEach(([,L],b)=>L.forEach((x,i)=>{if(po(s.done)[b+"-"+i]===true)done[b+"-"+i]=true;}));return{start:/^\d{4}-\d\d-\d\d$/.test(s.start)?s.start:"",done,note:str(s.note,8000)};};
 S.first90=makeStore("first90",()=>({start:"",done:{},note:""}),normF90,true);BACKUP_STORES.push("first90");
-/* A save to the account waits a moment. The mark keeps the change if the page closes before that: the next visit sends it. */
-Object.keys(S).forEach(k=>{const s=S[k],save=s.save;s.save=function(){if(s.ref)LS.set("rs2."+s.name+".dirty","1");save();};});
+/* A save to the account waits a moment. The mark keeps the change if the page closes before that: the next visit sends it. An account
+   that was here and went away gets the mark too. */
+Object.keys(S).forEach(k=>{const s=S[k],save=s.save,attach=s.attach;s.attach=function(db){s.had=true;attach(db);};s.save=function(){if(s.ref||s.had)LS.set("rs2."+s.name+".dirty","1");save();};});
 function renderFirst90(){
   const d=S.first90.data,all=F90.reduce((n,b)=>n+b[1].length,0),n=Object.keys(d.done).length;
   const day=d.start?Math.round((parseD(isoToday())-parseD(d.start))/864e5)+1:0;
@@ -95,13 +96,15 @@ document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[
   const before=Object.keys(S).map(k=>[k,JSON.stringify(S[k].data)]);
   setTimeout(()=>{const was=before.filter(([k,json])=>JSON.stringify(S[k].data)!==json);if(was.length)undoOffer(was);},0);},true);
 
-/* ---- the news, the Library additions and the check dates come with the page (content.js). A database can have more: an item that a
+/* ---- the news, the Library additions and the check dates come with the page (content/). A database can have more: an item that a
    person added there, or a run that came later. For the same item the page wins, and for a check the newer day. ---- */
 const cameDocs=n=>pa(po(window.KIT_CONTENT)[n]).map(x=>({id:x.id,data:()=>x}));
 const withCame=(n,docs)=>{const mine=cameDocs(n),ids=new Set(mine.map(d=>d.id));return mine.concat(docs.filter(d=>!ids.has(d.id)));};
 /* Two items can share the six letters of the short name. The first one keeps it, because a tick is saved under it, and the others get the whole id. */
 function setLibrary(docs){const seen={};custom=withCame("resources",docs).map(toCustom).filter(Boolean).map(r=>{if(seen[r.id])r.id="MY-"+r.key;seen[r.id]=1;return r;});}
-function setNews(docs){newsItems=withCame("news",docs).map(toNewsItem).filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));}
+/* An event leaves the list three days after its first day. */
+const isOver=n=>n.cat==="event"&&!!n.date&&n.date<iso(addDays(parseD(isoToday()),-3));
+function setNews(docs){newsItems=withCame("news",docs).map(toNewsItem).filter(n=>n&&!isOver(n)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));}
 function checksWith(docs){const m={};docs.concat(cameDocs("checks")).forEach(d=>{const x=po(d.data()),id=String(d.id);if(!/^[A-Z]{2,4}-\d{2,3}$/.test(id)||!/^\d{4}-\d\d-\d\d$/.test(x.ck||"")||m[id]&&m[id].ck>x.ck)return;m[id]={ck:x.ck,ok:x.ok!==false,note:str(x.note,200)};});return m;}
 setLibrary([]);setNews([]);checks=checksWith([]);checksSig=JSON.stringify(checks);
 
@@ -114,9 +117,11 @@ const askNames=()=>$$("[data-ask-res],[data-ask-week],[data-ask],[data-rc-tutor]
 const oneStep=()=>{const l=$(".wl-lede"),t=$t("One quick step. Everything else can wait for week 1.");if(l&&l.textContent!==t)l.textContent=t;};
 /* A filter, a pick or a save draws these again, so the names go with what is drawn. */
 if(AWAY)new MutationObserver(()=>{oneStep();if(guideDead)askNames();}).observe($("main"),{childList:true,subtree:true});
+/* How it works names the button as it is here. */
+function howNames(){const w=document.createTreeWalker($("#sec-how"),4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/The Ask the advisory board button|El botón Preguntarle al consejo asesor/,$t("The Copy the question button"));}
 function askAway(){if(!AWAY)return;
   const r=$("#sec-how .route");oneStep();   /* How it works leaves the part of the advisors out */
-  if(r)r.closest(".block").hidden=true;
+  if(r)r.closest(".block").hidden=true;howNames();
   if(!guideDead)return;
   askNames();
   const g=$("#guide");if(g.classList.contains("away"))return;g.classList.add("away");
@@ -131,6 +136,8 @@ function rolesAway(){const s=$("#sec-careers");
 async function saveHere({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 
 /* ---- a plan goes along in one file: the portfolio makes it from all that the kit saved (PORTFOLIO_COPY), and its view "Bring your work" takes it in ---- */
+/* What only the screen has: a part that the browser refused to keep, or one that the account has not seen. */
+function unkept(){const o={};Object.keys(S).forEach(k=>{const s=S[k],own=demoReal&&s.data===demoSet[k]?demoReal[k]:s.data;if(s.refused||s.localDirty)o["rs2."+s.name]=JSON.stringify(own);});if(Object.keys(o).length&&!LS.get("rs2.goal"))o["rs2.goal"]=GOAL;return o;}
 const carryButtons=()=>'<button class="link-btn" type="button" data-file="backup">'+esc($t("Save a copy of my plan"))+'</button> · <button class="link-btn" type="button" data-bring>'+esc($t("Bring a plan"))+"</button>";
 const keptHTML=()=>'<p class="note-box offline-note">'+esc($t("Your plan stays in this browser, and clearing the browser clears it."))+" "+carryButtons()+"</p>";
 const SITE_KIT="https://pablomzz.github.io/portfolio/ai-coach-kit/";

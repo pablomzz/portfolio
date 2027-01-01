@@ -1,6 +1,7 @@
 /* The view #progress of the portfolio. It takes in what an old page made (moved/page.html) or what copy() made at the other
    address, and nothing else (SAVED.unpack).
-   - What is here already is never lost: before a replace, the page keeps a copy of it, and a button brings it back.
+   - What is here already is never lost: before a replace, the page keeps a copy of it, and a button brings it back. It keeps the
+     last three, and reads what is here again after the yes, because a person can write while the question waits.
    - All of a project's names change together, or none does.
    - An open project is closed first, because it would save its own copy over the new one. */
 /* global SAVED */
@@ -18,8 +19,7 @@ function takesProgress({ $, language, nameOf, close }) {
     return out;
   }
   // What the portfolio has of a project: in this browser, and in the person's own part of claude.ai when that is newer.
-  async function here(id) {
-    const store = stored(id);
+  async function here(id, store = stored(id)) {
     if (!SAVED.LIST[id].account || !window.claude?.use) return store;
     // No database, or no account, is an answer. An error is none: then the view changes nothing (look).
     const db = await soon(window.claude.use("db"), 8000), user = db && await soon(window.claude.use("user"), 8000), me = user && await soon(user.id(), 8000);
@@ -40,16 +40,26 @@ function takesProgress({ $, language, nameOf, close }) {
     const stays = Object.fromEntries(Object.entries(was).filter(([k]) => !(k in SAVED.own(id, was)) && !k.endsWith(".dirty")));
     try { fill({ ...stays, ...store }); return true; } catch (e) { try { fill(was); } catch (x) { /* it fitted before */ } return false; }
   }
+  const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+  // The copies of before, the newest first. A damaged one stays where it is, and shows no button.
+  const places = (id) => ["", ".2", ".3"].map((n) => BEFORE + SAVED.storeOf(id) + n);
+  const before = (id) => places(id).map((k) => { try { const { at = "", ...store } = JSON.parse(localStorage.getItem(k)) || {}; return { at, store: SAVED.own(id, store) }; } catch (e) { return { store: {} }; } }).filter((b) => Object.keys(b.store).length);
+  function keep(id, list) {
+    const all = places(id), was = all.map((k) => localStorage.getItem(k)), write = (v) => all.forEach((k, i) => (v[i] ? localStorage.setItem(k, v[i]) : localStorage.removeItem(k)));
+    try { write(list.slice(0, all.length).map((b) => JSON.stringify({ at: b.at, ...b.store }))); return true; } catch (e) { try { write(was); } catch (x) { /* it fitted before */ } return false; }
+  }
+  const noAnswer = () => say(() => "Your account did not answer, so nothing changed. Try again.", () => "Tu cuenta no contestó, así que no cambió nada. Probá otra vez.");
   async function put(parts) {
     for (const id of Object.keys(parts)) close(id);
     await new Promise((ok) => setTimeout(ok, 300));
     const done = [], full = [];
+    try { for (const [id, part] of Object.entries(parts)) if (!part.file) part.here = await here(id); } catch (e) { return noAnswer(); }
     for (const [id, part] of Object.entries(parts)) {
       if (part.file) { brought.set(id, part.file); done.push(id); continue; }
-      const now = SAVED.own(id, part.here);
-      let kept = true;
-      if (SAVED.says(id, now).length) try { localStorage.setItem(BEFORE + SAVED.storeOf(id), JSON.stringify(now)); } catch (e) { kept = false; }
-      if (kept && swap(id, SAVED.fresh(id, part.only ? { ...now, ...part.store } : part.store))) done.push(id); else full.push(id);
+      const now = SAVED.own(id, part.here), next = part.only ? { ...now, ...part.store } : part.store;
+      if (same(now, next)) { done.push(id); continue; }
+      const was = before(id), kept = !SAVED.says(id, now).length || keep(id, [{ at: new Date().toISOString(), store: now }, ...was.filter((b) => !same(b.store, now) && !same(b.store, next))]);
+      if (kept && swap(id, SAVED.fresh(id, next))) done.push(id); else { keep(id, was); full.push(id); }
     }
     $("#bring-text").value = "";
     const of = (list) => list.map(names).join(", ");
@@ -64,21 +74,19 @@ function takesProgress({ $, language, nameOf, close }) {
   }
   // One button for each project that had something before. A second press brings the new one back.
   function undo() {
-    const ids = Object.keys(SAVED.LIST).filter((id) => { try { return localStorage.getItem(BEFORE + SAVED.storeOf(id)) !== null; } catch (e) { return false; } });
-    $("#bring-undo").replaceChildren(...ids.map((id) => {
+    const day = (at) => { const d = new Date(at); return isNaN(d) ? "" : ` (${d.toLocaleString(language() === "es" ? "es-AR" : "en-US", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })})`; };
+    $("#bring-undo").replaceChildren(...Object.keys(SAVED.LIST).flatMap((id) => before(id).map(({ at, store }) => {
       const b = document.createElement("button");
-      b.type = "button"; b.textContent = t(`Bring back what ${names(id)} had before`, `Recuperar lo que había antes en ${names(id)}`);
-      b.onclick = async () => { let store = null; try { store = JSON.parse(localStorage.getItem(BEFORE + SAVED.storeOf(id))); } catch (e) { /* damaged: it stays where it is */ } if (store) await look({ [id]: { store } }, true); };
+      b.type = "button"; b.textContent = t(`Bring back what ${names(id)} had before${day(at)}`, `Recuperar lo que había antes en ${names(id)}${day(at)}`);
+      b.onclick = () => look({ [id]: { store } }, true);
       return b;
-    }));
+    })));
   }
   const ask = (on) => { $("#bring-ask").hidden = !on; if (on) $("#bring-no").focus(); };
   async function look(parts, sure) {
     waiting = null; ask(false); links([]);
     say(() => "Looking at what is here…", () => "Mirando lo que hay acá…");
-    try { for (const [id, part] of Object.entries(parts)) if (!part.file) part.here = await here(id); } catch (e) {
-      return say(() => "Your account did not answer, so nothing changed. Try again.", () => "Tu cuenta no contestó, así que no cambió nada. Probá otra vez.");
-    }
+    try { for (const [id, part] of Object.entries(parts)) if (!part.file) part.here = await here(id); } catch (e) { return noAnswer(); }
     const both = Object.entries(parts).filter(([id, p]) => !p.file && SAVED.says(id, p.here).length);
     if (!both.length || sure) return put(parts);
     waiting = parts;
@@ -102,7 +110,12 @@ function takesProgress({ $, language, nameOf, close }) {
     // A project that reads its own file asks for it once, when it starts (inside.js).
     give(id) { const text = brought.get(id) || null; brought.delete(id); return text; },
     // All that a project saved, in this browser and in the account, in the text that take() takes. It fails when the account does not answer, because a copy with a hole looks whole.
-    async copy(id) { return SAVED.pack({ [id]: SAVED.own(id, await here(id)) }, new Date().toISOString().slice(0, 10)); },
+    // "live" is what only the screen of the project has, when the browser or the account did not keep it: it wins. With no work in it, it gives null.
+    async copy(id, live = {}) {
+      let store = {}; try { store = stored(id); } catch (e) { /* this browser keeps nothing, and the screen has it all */ }
+      const own = SAVED.own(id, { ...await here(id, store), ...live });
+      return SAVED.says(id, own).length ? SAVED.pack({ [id]: own }, new Date().toISOString().slice(0, 10)) : null;
+    },
   };
 }
 if (typeof module !== "undefined") module.exports = takesProgress;
