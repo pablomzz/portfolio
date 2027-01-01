@@ -8,6 +8,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** the setting for children changed the games and the instructions, and one text for the made-up players did not read it. A case read the instructions of one level only.
 - **Learned:** the browser tests of the site were green while Coreuta stopped with an empty storage. `npm run test:quality` found a constant that was used before its line.
 - **Rule or check changed:** a case reads each level, in both languages, at the three kinds of table. `npm run test:site` presses each button for Claude and reads where it leads. The build stops when a project in `claude` of `apps/site/site.json` does not use the shared link to claude.ai. The plan is `docs/plan/270101-two-more-on-the-site.md`.
+- **Learned:** the tests of the site open their pages side by side, and four more made the computer of GitHub miss its time. With two processors `main` fails in the same way. The new ones run one at a time after the others, and the visits have the same time to load as the rest.
 - **Open:** a real phone.
 
 ## 261231: the job after a publish reads every file

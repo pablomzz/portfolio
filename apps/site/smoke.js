@@ -284,6 +284,7 @@ async function whole(browser, origin, root, shots) {
   })());
   // Coreuta and the Roleplay Academy open here without their Claude parts. Each button that needs Claude leads to the same project on
   // claude.ai, and says so in the language of the page. The word of a button never promises what does not happen here.
+  const later = [];   // these open many tabs, so they run one at a time when the others are done: together they made a slow computer miss its time
   for (const [to, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
     const start = async (id) => {
       const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale }); await page.waitForURL(new RegExp(`#${id}`));
@@ -292,7 +293,7 @@ async function whole(browser, origin, root, shots) {
       const out = async (link) => { const words = await link.innerText(), high = (await link.boundingBox()).height, [tab] = await Promise.all([context.waitForEvent("page"), link.click()]); await tab.waitForURL(/claude\.ai/); const at = new URL(tab.url()); await tab.close(); return at.hostname === "claude.ai" && at.hash === `#site--${id}` && /claude\.ai/.test(words) && high >= 43.5; };
       return { context, page, errors, frame, out };
     };
-    all.push((async () => {
+    later.push(() => (async () => {
       const { context, errors, frame, out } = await start("roleplay-academy"), said = {}, box = frame.locator("#noAI"), beside = box.locator("a");
       await frame.locator("#noAI").filter({ hasText: /claude\.ai/ }).waitFor();
       said.first = await box.innerText(); said.play = await out(frame.locator("#continue"));
@@ -306,7 +307,7 @@ async function whole(browser, origin, root, shots) {
       ok(`the Roleplay Academy in ${to}: each part that needs Claude leads to claude.ai, and the rest works here`, words.every((w) => w.test(said.first)) && Object.entries(said).every(([k, v]) => k === "first" || v === true) && !errors.length, [said, errors]);
       await context.close();
     })().catch((e) => ok(`the Roleplay Academy in ${to} ran to its end`, false, e.message)));
-    all.push((async () => {
+    later.push(() => (async () => {
       const { context, page, errors, frame, out } = await start("coreuta"), said = {};
       await frame.locator('#nav a[href="#coach"]').click(); const coach = frame.locator("#coachState"); await coach.locator("a").waitFor();
       said.words = (to === "en" ? /your own Claude account.*does not go along/s : /tu propia cuenta de Claude.*no pasa a la otra página/s).test(await coach.innerText()); said.coach = await out(coach.locator("a"));
@@ -353,7 +354,7 @@ async function whole(browser, origin, root, shots) {
       if (!u.pathname.endsWith("/count_visit")) return r.abort();
       sent.push(r.request().postDataJSON().p_project); return r.fulfill({ headers, json: answer });
     });
-    const page = await context.newPage(); page.setDefaultTimeout(6000);
+    const page = await context.newPage(); page.setDefaultTimeout(6000); page.setDefaultNavigationTimeout(15000);
     page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
     await page.goto(`${origin}/${at}`); await page.waitForTimeout(700); await todo(page);
     const has = { sent, errors, visits: await page.locator("footer .visits").allTextContents(), cookies: (await context.cookies()).length, kept: await page.evaluate(() => Object.keys(localStorage).filter((k) => /visit/.test(k))) };
@@ -377,6 +378,7 @@ async function whole(browser, origin, root, shots) {
   all.push((async () => { const r = await counted("vaiven/", { broken: true }, (page) => page.frameLocator("iframe").locator(".tools").first().waitFor()); ok("visits: with no answer the page works the same", !r.visits.length && !r.errors.length, r); })());
   all.push((async () => { const r = await counted("vaiven/", { robot: true }); ok("visits: an automated browser does not count", !r.sent.length, r); })());
   await Promise.all(all);
+  for (const test of later) await test();
   // LinkedIn runs no script: it reads the tags of the address itself.
   const at = ["", "es/", "en/", ...list.flatMap((p) => { const to = real.projects[p.id] || p.id; return [`${to}/`, `${to}/es/`, `${to}/en/`]; })];
   for (const a of at) {
