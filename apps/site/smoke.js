@@ -14,7 +14,7 @@ const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
-const config = { address: "https://example.github.io/portfolio/", projects: real.projects, offline: true, reviews: { url: DB, key: KEY } };
+const config = { address: "https://example.github.io/portfolio/", projects: real.projects, claude: real.claude, offline: true, reviews: { url: DB, key: KEY } };
 const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".jpg": "image/jpeg", ".webp": "image/webp" };
 const W = { es: { ask: /¿Qué tal/, wait: /Pablo lo apruebe/, contact: /Sin links/, net: /No sabemos si llegó/, none: "Dejar la primera reseña" },
   en: { ask: /How was/, wait: /when Pablo approves/, contact: /No links/, net: /do not know if it arrived/, none: "Leave the first review" } };
@@ -278,10 +278,46 @@ async function whole(browser, origin, root, shots) {
     await context.close();
   })());
   all.push((async () => {
-    const { context, page } = await see("roleplay-academy/es/"); await page.waitForTimeout(400);
-    ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#roleplay-academy` && page.frames().length === 1 && await lang(page) === "es", page.url());
+    const { context, page } = await see("job-funnel/es/"); await page.waitForTimeout(400);
+    ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#job-funnel` && page.frames().length === 1 && await lang(page) === "es", page.url());
     await context.close();
   })());
+  // Coreuta and the Roleplay Academy open here without their Claude parts. Each button that needs Claude leads to the same project on
+  // claude.ai, and says so in the language of the page. The word of a button never promises what does not happen here.
+  for (const [to, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
+    const start = async (id) => {
+      const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale }); await page.waitForURL(new RegExp(`#${id}`));
+      await context.route("https://claude.ai/**", (r) => r.fulfill({ contentType: "text/html", body: "claude.ai" }));
+      const frame = page.frameLocator(`#frames iframe[src^="projects/${id}/"]`);
+      const out = async (link) => { const words = await link.innerText(), high = (await link.boundingBox()).height, [tab] = await Promise.all([context.waitForEvent("page"), link.click()]); await tab.waitForURL(/claude\.ai/); const at = new URL(tab.url()); await tab.close(); return at.hostname === "claude.ai" && at.hash === `#site--${id}` && /claude\.ai/.test(words) && high >= 43.5; };
+      return { context, page, errors, frame, out };
+    };
+    all.push((async () => {
+      const { context, errors, frame, out } = await start("roleplay-academy"), said = {}, box = frame.locator("#noAI"), beside = box.locator("a");
+      await frame.locator("#noAI").filter({ hasText: /claude\.ai/ }).waitFor();
+      said.first = await box.innerText(); said.play = await out(frame.locator("#continue"));
+      for (let i = 0; i < 5; i++) { await frame.locator(".stone").nth(i).click(); await beside.waitFor(); said[`level ${i + 1}`] = await out(beside); }
+      await frame.locator("#demoBtn").click(); said.scene = await frame.locator("#demoTitle").isVisible(); said.after = await out(frame.locator("#demoPlay")); await frame.locator("#demoBack").click();
+      await frame.locator("#t-practice").click(); await frame.locator("#due button").first().click(); await beside.waitFor(); said.drill = await out(beside); said.free = await out(frame.locator("#free"));
+      await frame.locator("#t-real").click(); said.plan = await out(frame.locator("#rPlan"));
+      await frame.locator("#kTarget").fill("x"); await frame.locator("#rLog").click(); said.log = /60 XP/.test(await frame.locator("#rMsg").innerText());
+      await frame.locator("#t-settings").click(); await frame.locator("#lang").selectOption("Spanish"); await frame.locator("#t-play").click(); said.other = (await frame.locator("#continue").innerText()).startsWith("Jugar");
+      const words = to === "en" ? [/your own Claude account/, /does not go along/] : [/tu propia cuenta de Claude/, /no pasa a la otra página/];
+      ok(`the Roleplay Academy in ${to}: each part that needs Claude leads to claude.ai, and the rest works here`, words.every((w) => w.test(said.first)) && Object.entries(said).every(([k, v]) => k === "first" || v === true) && !errors.length, [said, errors]);
+      await context.close();
+    })().catch((e) => ok(`the Roleplay Academy in ${to} ran to its end`, false, e.message)));
+    all.push((async () => {
+      const { context, page, errors, frame, out } = await start("coreuta"), said = {};
+      await frame.locator('#nav a[href="#coach"]').click(); const coach = frame.locator("#coachState"); await coach.locator("a").waitFor();
+      said.words = (to === "en" ? /your own Claude account.*does not go along/s : /tu propia cuenta de Claude.*no pasa a la otra página/s).test(await coach.innerText()); said.coach = await out(coach.locator("a"));
+      said.quiet = !(await frame.locator("#chatForm").isVisible()) && !(await frame.locator("#qs").isVisible());
+      await frame.locator('#nav a[href="#grabacion"]').click(); said.feedback = await out(frame.locator("#aWhy a")); said.ask = !(await frame.locator("#aAsk").isVisible());
+      await frame.locator('#nav a[href="#repertorio"]').click(); said.songs = !(await frame.locator("[data-coach]").first().isVisible());
+      await frame.locator('#nav a[href="#progreso"]').click(); await frame.locator("#rPreset").selectOption("2"); said.saved = await page.evaluate(() => JSON.parse(localStorage.getItem("coreuta/coreuta.state")).range?.low === 48);
+      ok(`Coreuta in ${to}: the coach is one press away on claude.ai, no button of it stays here, and the rest works`, Object.values(said).every(Boolean) && !errors.length, [said, errors]);
+      await context.close();
+    })().catch((e) => ok(`Coreuta in ${to} ran to its end`, false, e.message)));
+  }
   // The list is the same as on claude.ai. It says which names live there, and from inside a project they open there.
   const away = list.filter((p) => !here.includes(p.id)).map((p) => p.id);
   for (const width of [390, 1280]) { all.push((async () => {
@@ -325,14 +361,14 @@ async function whole(browser, origin, root, shots) {
   };
   all.push((async () => {
     const r = await counted("vaiven/", {}, async (page) => {
-      for (const id of ["lo-justo", "coreuta", "mas-cerca", "projects"]) { await page.evaluate((h) => { location.hash = h; }, id); await page.waitForTimeout(500); }
+      for (const id of ["lo-justo", "job-funnel", "mas-cerca", "projects"]) { await page.evaluate((h) => { location.hash = h; }, id); await page.waitForTimeout(500); }
     });
     ok("visits: the site and each project that opens here count once, and a slide alone does not", r.sent.join() === "site,mas-cerca,lo-justo" && !r.errors.length, r);
     ok("visits: under 100 nothing shows, and the browser keeps nothing", !r.visits.length && !r.cookies && !r.kept.length, r);
   })());
   all.push((async () => {
-    const r = await counted("#coreuta", {}, async (page) => { await page.context().route("https://claude.ai/**", (x) => x.fulfill({ body: "" })); await page.locator("#coreuta a[href^='https://claude.ai/']").first().click(); await page.waitForTimeout(400); });
-    ok("visits: a project on claude.ai counts when its button is pressed", r.sent.join() === "site,coreuta" && !r.errors.length, r);
+    const r = await counted("#job-funnel", {}, async (page) => { await page.context().route("https://claude.ai/**", (x) => x.fulfill({ body: "" })); await page.locator("#job-funnel a[href^='https://claude.ai/']").first().click(); await page.waitForTimeout(400); });
+    ok("visits: a project on claude.ai counts when its button is pressed", r.sent.join() === "site,job-funnel" && !r.errors.length, r);
   })());
   all.push((async () => {
     const words = []; const r = await counted("", { answer: { total: 1240 } }, async (page) => { words.push(await page.locator("footer .visits").innerText()); await page.locator(".by .tongue, .tongue").first().click(); words.push(await page.locator("footer .visits").innerText()); });
@@ -411,10 +447,11 @@ async function without(browser, origin, root, net) {
 }
 
 async function main(shots) {
-  const secret = "sb_" + "secret_x", needs = { ...config, projects: { coreuta: "coreuta" } };
+  const secret = "sb_" + "secret_x", needs = { ...config, projects: { "job-funnel": "funnel" } };
   ok("a site.json that does not say if the guide is kept stops the build", problems({ ...config, offline: undefined }).some((p) => /offline needs/.test(p)));
   ok("a secret key stops the build", problems({ ...config, reviews: { url: DB, key: secret } }).some((p) => /secret/.test(p)));
   ok("a project that needs claude.ai stops the build", problems(needs).some((p) => /needs claude\.ai/.test(p)));
+  ok("only a project of the site that uses Claude can say that its Claude parts are on claude.ai", problems({ ...config, claude: ["lo-justo", "job-funnel"] }).filter((p) => /is in "claude"/.test(p)).length === 2 && !problems(config).length, problems(config));
   ok("a project that could open here, and has no place, stops the build", problems({ ...config, projects: { "mas-cerca": "vaiven" } }).some((p) => /site\.json can give it a place/.test(p)));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "site-smoke-")), root = path.join(dir, "site");
   if (shots) fs.mkdirSync(shots, { recursive: true });
@@ -422,7 +459,7 @@ async function main(shots) {
   ok("the old short address of the kit still leads to it, and to its new name", ["", "es/", "en/"].every((l) => /AI Coach Kit/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8")) && /location\.replace\("[./]+#ai-coach-kit"/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8"))));
   const files = fs.readdirSync(root, { recursive: true }).map(String);
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
-  ok("the pages of the projects that need Claude, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel|roleplay-academy|coreuta)/.test(f)), files);
+  ok("the pages of the projects that stay on claude.ai, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel)/.test(f)), files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
   const net = { down: false }, server = http.createServer((req, res) => {
     if (net.down) return req.socket.destroy();

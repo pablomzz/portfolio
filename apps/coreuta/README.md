@@ -28,7 +28,7 @@ The live page was made for one person. Never copy it here again as it is: take o
 - The newer one of the browser and the account counts, so a quick change of language loses nothing.
 - After an analysis, the chosen note or exercise stays chosen, and the first text leaves the drawing.
 - Today has the whole stage. The other views have a low one, so the work starts higher on a phone. A change of view starts at its title.
-- Without a Claude account the questions and the buttons of the coach are not there, and one sentence says why.
+- Without a Claude account the questions and the buttons of the coach are not there, and one sentence says why. On the public site, a link beside it opens the coach on claude.ai.
 - What the page hears and plays is also said to a screen reader. A warm-up stops when the portfolio shows another project.
 - While a warm-up plays, the page asks the phone to keep its screen on. A browser can refuse that.
 

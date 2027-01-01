@@ -15,7 +15,7 @@ A singing coach that reads a recording and plays warm-ups. A wrong note teaches 
 ## Commands
 - `node tools/project.js coreuta`: the checks of this project, in seconds.
 - `node tools/cases.js apps/coreuta "<part of a name>"`: one case.
-- Open `apps/coreuta/site/index.html` in a browser. There is no build. The coach and the account work only on claude.ai.
+- Open `apps/coreuta/site/index.html` in a browser. There is no build. The coach and the account work only on claude.ai. On the public site, `PORTFOLIO_CLAUDE.link` makes their links, and `npm run test:site` presses each one.
 
 ## Before you change it
 - Never copy the live page here. It was made for one person, and [the README](README.md) lists what differs.

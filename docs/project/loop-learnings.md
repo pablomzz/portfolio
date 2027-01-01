@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270101: a project can open without its Claude parts
+
+- **Learned:** the site kept a whole project away because some of it needs Claude. Most of the Roleplay Academy and Coreuta works without it.
+- **Learned:** the setting for children changed the games and the instructions, and one text for the made-up players did not read it. A case read the instructions of one level only.
+- **Learned:** the browser tests of the site were green while Coreuta stopped with an empty storage. `npm run test:quality` found a constant that was used before its line.
+- **Rule or check changed:** a case reads each level, in both languages, at the three kinds of table. `npm run test:site` presses each button for Claude and reads where it leads. The build stops when a project in `claude` of `apps/site/site.json` does not use the shared link to claude.ai. The plan is `docs/plan/270101-two-more-on-the-site.md`.
+- **Open:** a real phone.
+
 ## 261231: the job after a publish reads every file
 
 - **Learned:** the job after a publish opened 7 addresses of the site. A file that none of them showed could be old or gone, and the run stayed green.
