@@ -740,7 +740,7 @@ function renderStart(){
   if(!isEmpty())return '';
   return '<div class="card next"><h2>Start here <span>about five minutes to a first resume</span></h2>'+
     '<ol class="steps big"><li><b>Upload your old resume</b> just below, or paste its text.</li><li><b>Check it</b> against the original.</li><li><b>Paste a job posting</b> and download a version for that job.</li></ol>'+
-    '<div class="trust"><span>Works only with what you have done</span><span>Invented numbers are flagged</span><span>Private to your account</span><span>Undo for every change</span></div></div>';
+    '<div class="trust"><span>Works only with what you have done</span><span>Invented numbers are flagged</span><span>Private to you</span><span>Undo for every change</span></div></div>';
 }
 function renderBanners(){
   let h='';const as=aside();
@@ -939,7 +939,7 @@ const today=()=>ymd(new Date());
 const plusDays=(iso,n)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?ymd(new Date(+m[1],+m[2]-1,+m[3]+n)):'';};
 const followDue=a=>a.follow&&a.follow<=today()&&a.status!=='Closed'&&a.status!=='Offer';
 const yearsExp=()=>{const ys=state.roles.filter(r=>r.sec==='exp').map(r=>+(/(\d{4})/.exec(r.start||'')||[])[1]).filter(Boolean);return ys.length?new Date().getFullYear()-Math.min(...ys):0;};
-const ANSWERS=[['english','Language level','e.g. Fluent English, used daily at work'],['notice','Notice period','e.g. 30 days'],['start','Earliest start','e.g. Four weeks after an offer'],['mode','Hiring mode','e.g. Contractor via invoice, or employee through an employer of record'],['remote','Remote, hybrid, relocation','e.g. Remote, or hybrid in my city; not relocating'],['salary','Pay expectation','a range you have researched; stays in your account'],['why','Why you are looking','one honest sentence']];
+const ANSWERS=[['english','Language level','e.g. Fluent English, used daily at work'],['notice','Notice period','e.g. 30 days'],['start','Earliest start','e.g. Four weeks after an offer'],['mode','Hiring mode','e.g. Contractor via invoice, or employee through an employer of record'],['remote','Remote, hybrid, relocation','e.g. Remote, or hybrid in my city; not relocating'],['salary','Pay expectation','a range you have researched; only you see it'],['why','Why you are looking','one honest sentence']];
 function renderApps(){
   const cnt=s=>state.apps.filter(a=>a.status===s).length, ans=state.answers||{};
   const sent=state.apps.filter(a=>a.status!=='Saved'), talk=sent.filter(a=>TALK.includes(a.status));

@@ -5,6 +5,7 @@ A board that ranks open roles against a CV and tracks each application. A mistak
 ## Must hold
 - Both languages hide the same roles that are out of reach. `ELIGS`, `ASKED`, `CATS`, `UMB` and `TAX` hold the words that the board compares, and a new one goes there. Check: `each word that the board gives to a role by itself is in ELIGS, which a translation leaves alone`
 - No data file, email address or phone number is in `site/`. The roles and ratings that only the owner of the page sees are in the database, under a rule that refuses everyone else, and the board asks for them only after claude.ai says that the owner is there. Check: `node apps/job-funnel/check.js`, `node apps/one-page/owner-data.js --self-test`, `node apps/job-funnel/owner-check.js`, `the button shows the board as a visitor sees it, and back: no role of the owner's part, no rating, and a saved stage or note comes back`, `npm run test:portfolio`. No check finds the name of a person or a company, so the reviewer looks.
+- The site has only the made-up jobs of `sample/`, and the page says that they are made up. They never go along in a backup file. Check: `node apps/site/public-jobs.js --self-test`, `a made-up job does not leave its page, and a real role does`
 - A posting opens only a web address, and its words never become code. Check: `a link that is not a web address never opens`, `words of a posting or a note never become code in the page`
 - While the page is open, a change here and one from another device both stay. The first load joins the board of this browser with the one of the account, and what a person removed stays removed. Check: `a change on another device and a change here both stay`, `the first load keeps the moves of this browser and the ones of the account`, `the first load takes the newest move of a role with its own dates, keeps the day of the application, and joins two notes`, `what the person removed stays removed at the next visit, on this device and on the other one`, `the first load joins the board of a browser that was never signed in with the one of the account`, `the last star or stage that the person removed with no connection stays removed`, `a save that did not arrive does not count as one, so the next visit still joins the two boards`
 - A save in one tab reaches the other tabs of the browser, in each view. Check: `a CV that the person changes in one tab stays when the person goes on in another tab`, and the same for a story, a choice in the Compass and a plan
@@ -20,8 +21,7 @@ A board that ranks open roles against a CV and tracks each application. A mistak
 - A title, a company and a place are shown without HTML codes. Check: `a title with an HTML code is shown and found as a person reads it, once and never as code`
 
 ## Commands
-- `node tools/project.js job-funnel`: the checks of this project, in seconds.
-- `node tools/cases.js apps/job-funnel "<part of a name>"`: one case.
+- `node tools/project.js job-funnel`: the checks of this project, in seconds. `node tools/cases.js apps/job-funnel "<part of a name>"`: one case.
 - `node apps/job-funnel/build.js <new folder>`, then `python3 -m http.server -d <that folder> 8000`: the page with made-up jobs.
 - `npm run test:funnel`: each view in a browser, and the width of the page between a phone and a computer.
 
@@ -32,9 +32,9 @@ A board that ranks open roles against a CV and tracks each application. A mistak
 - The panel saves each letter, and closing it saves nothing. After each join `dlgFresh` puts the new note and date in the open panel.
 - `jf-role` has the title and company of each role with something saved. `keepRoles` writes it, and `findGone` makes a card for each role that the list lost (`GONE`). They are in `BYID` and not in `JOBS`, so counts, scores and the market see only the list. Use `onBoard()` where a role in play must not be missed.
 - Write a part of the board with `put`, not with `localStorage`: it remembers what the browser refused, tries it again, and shows the line `#nokeep`.
-- `jf-board-at` gets the time of a copy only after the copy was saved. The same time on both sides means the same board.
-- `jf-board-base` is that base. It is no part of the backup file, because it belongs to one browser.
+- `jf-board-at` gets the time of a copy only after the copy was saved. The same time on both sides means the same board. `jf-board-base` is that base. It is no part of the backup file, because it belongs to one browser.
 - The coach, the Compass and Grow still keep only the newer copy of the whole part. The CV sets the other one aside when it had edits.
 - A new saved name needs a line in `KEYS` or `DOCS` of `site/move.js`, and in the case for the backup file.
 - `apps/one-page/build.js` replaces exact texts of `site/index.html`, for example `const ORIGINAL=true;`. Its build stops when a text is gone.
+- A new button that needs Claude goes in the list of `site/away.js`, or it does nothing on the site.
 - The cases use stand-ins from `before` in `cases.json`. A function that waits, such as `syncBoard`, runs there without its waiting.

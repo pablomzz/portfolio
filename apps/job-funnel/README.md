@@ -1,6 +1,6 @@
 # Job Funnel
 
-A board for a job search. It ranks open roles against a CV, tracks each application, and has a CV editor, an interview coach and a growth plan. It is live inside the portfolio: https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#job-funnel
+A board for a job search. It ranks open roles against a CV, tracks each application, and has a CV editor, an interview coach and a growth plan. The real list is inside the portfolio on claude.ai: https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#job-funnel. To try the board with made-up jobs and no account: https://pablomzz.github.io/portfolio/job-funnel/
 
 ## What is here
 
@@ -8,7 +8,7 @@ A board for a job search. It ranks open roles against a CV, tracks each applicat
 |---|---|
 | `site/` | The code of the page: the board (`index.html`) and its four other views. |
 | `site/lib/`, `site/fonts/` | Third-party libraries and fonts. |
-| `sample/` | Ten made-up jobs and two made-up companies, for running the page from this repository. |
+| `sample/` | Ten made-up jobs and two made-up companies, for the site and for running the page from this repository. |
 | `live.json` | The version and the file hashes of the last page at the older address. That address leads to the portfolio. |
 | `build.js`, `check.js`, `smoke.js` | The build with the made-up jobs, the source check and the browser test. |
 
@@ -30,7 +30,7 @@ npm run check:funnel                         # the source check
 npm run test:funnel                          # opens each view in Chromium
 ```
 
-Signing in, saved data and the Claude buttons work only on claude.ai.
+Signing in and the Claude buttons work only on claude.ai. On the site, `site/away.js` leads each of those buttons there. What a person saves stays in the browser.
 
 ## Change it and publish it
 
