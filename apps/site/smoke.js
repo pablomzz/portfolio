@@ -290,7 +290,7 @@ async function whole(browser, origin, root, shots) {
       const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale }); await page.waitForURL(new RegExp(`#${id}`));
       await context.route("https://claude.ai/**", (r) => r.fulfill({ contentType: "text/html", body: "claude.ai" }));
       const frame = page.frameLocator(`#frames iframe[src^="projects/${id}/"]`);
-      const out = async (link) => { const words = await link.innerText(), high = (await link.boundingBox()).height, [tab] = await Promise.all([context.waitForEvent("page"), link.click()]); await tab.waitForURL(/claude\.ai/); const at = new URL(tab.url()); await tab.close(); return at.hostname === "claude.ai" && at.hash === `#site--${id}` && /claude\.ai/.test(words) && high >= 43.5; };
+      const out = async (link) => { await link.waitFor(); const words = await link.innerText(), high = (await link.boundingBox()).height, [tab] = await Promise.all([context.waitForEvent("page"), link.click()]); await tab.waitForURL(/claude\.ai/); const at = new URL(tab.url()); await tab.close(); return at.hostname === "claude.ai" && at.hash === `#site--${id}` && /claude\.ai/.test(words) && high >= 43.5; };
       return { context, page, errors, frame, out };
     };
     later.push(() => (async () => {
@@ -314,7 +314,7 @@ async function whole(browser, origin, root, shots) {
       said.words = (to === "en" ? /your own Claude account.*does not go along/s : /tu propia cuenta de Claude.*no pasa a la otra página/s).test(await coach.innerText()); said.coach = await out(coach.locator("a"));
       said.quiet = !(await frame.locator("#chatForm").isVisible()) && !(await frame.locator("#qs").isVisible());
       await frame.locator('#nav a[href="#grabacion"]').click(); said.feedback = await out(frame.locator("#aWhy a")); said.ask = !(await frame.locator("#aAsk").isVisible());
-      await frame.locator('#nav a[href="#repertorio"]').click(); said.songs = !(await frame.locator("[data-coach]").first().isVisible());
+      await frame.locator('#nav a[href="#repertorio"]').click(); await frame.locator("#v-repertorio.on").waitFor(); said.songs = !(await frame.locator("[data-coach]").first().isVisible());
       await frame.locator('#nav a[href="#progreso"]').click(); await frame.locator("#rPreset").selectOption("2"); said.saved = await page.evaluate(() => JSON.parse(localStorage.getItem("coreuta/coreuta.state")).range?.low === 48);
       ok(`Coreuta in ${to}: the coach is one press away on claude.ai, no button of it stays here, and the rest works`, Object.values(said).every(Boolean) && !errors.length, [said, errors]);
       await context.close();
