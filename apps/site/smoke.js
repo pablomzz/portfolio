@@ -272,6 +272,20 @@ async function whole(browser, origin, root, shots) {
     if (shots) await page.screenshot({ path: path.join(shots, `${id}-${to}.png`) });
     await context.close();
   })()); } }
+  // A link in one language and then a link in the other, in the same browser. The second one is the whole page in its own language, and
+  // a choice that a person made inside the Academy stays when the same link opens again.
+  for (const [first, then, title, word, play] of [["es", "en", "Pick a game", "Play", "English"], ["en", "es", "Elegí un juego", "Jugar", "Spanish"]]) { all.push((async () => {
+    const { context, page, errors } = await see(`roleplay-academy/${first}/`), got = [];
+    const read = async () => { const f = page.frameLocator('#frames iframe[src^="projects/roleplay-academy/"]'); await f.locator("#continue").filter({ hasText: /claude\.ai/ }).waitFor(); return [await f.locator("main").innerText(), await f.locator("#lang").inputValue()]; };
+    await read(); await page.goto("about:blank"); await page.goto(`${origin}/roleplay-academy/${then}/`); got.push(await read());
+    await page.goto("about:blank"); await page.goto(`${origin}/${first}/`); await page.goto("about:blank"); await page.goto(`${origin}/${then}/`); await page.goto("about:blank"); await page.goto(`${origin}/#roleplay-academy`); got.push(await read());
+    ok(`the Roleplay Academy in ${first} and then in ${then}: the second link is all in its own language`, got.every(([words, chosen]) => words.includes(title) && words.includes(`${word} `) && chosen === play) && !errors.length, [got.map(([w, c]) => [w.slice(0, 120), c]), errors]);
+    const f = page.frameLocator('#frames iframe[src^="projects/roleplay-academy/"]'), mine = then === "en" ? "Spanish" : "English";
+    await f.locator("#t-settings").click(); await f.locator("#lang").selectOption(mine);
+    await page.goto("about:blank"); await page.goto(`${origin}/roleplay-academy/${then}/`);
+    const kept = (await read())[1]; ok(`the Roleplay Academy in ${then}: a language that a person chose to play in stays`, kept === mine, kept);
+    await context.close();
+  })()); }
   all.push((async () => {
     const { context, page } = await see("vaiven/en/#cuatro", { locale: "es-AR" }); await page.waitForURL(/#mas-cerca--cuatro/); await page.waitForTimeout(900);
     ok("a link to one tool still opens that tool", page.frames().some((f) => f.url().includes("/projects/mas-cerca/") && f.url().endsWith("#cuatro")), page.frames().map((f) => f.url()));
