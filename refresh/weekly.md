@@ -2,7 +2,7 @@
 
 It asks each project in `apps/projects.json` three questions, and changes nothing:
 
-1. Do its links open? These are the links in this repository. `kit.md` opens the Library items that are only in the kit's database.
+1. Do its links open? These are the links in this repository. `kit.md` opens the example postings of the kit, which are only in its database.
 2. Does the live page have what this repository has? That is the Live portfolio. The older address of each project has only a page that leads there (`apps/portfolio/moved/`).
 3. Do its own checks pass with the date of today?
 

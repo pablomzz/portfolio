@@ -5,13 +5,13 @@ One run each week goes through every project in `apps/projects.json`. It brings 
 | Part | Steps | Which projects | What it changes |
 |---|---|---|---|
 | Jobs | `jobs.md` | Job Funnel | The three job files of the Live portfolio |
-| Kit | `kit.md` | AI Coach Kit | News, Library items, postings and check dates in the database of the Live portfolio, in English and in Spanish |
+| Kit | `kit.md` | AI Coach Kit | The example postings and the event sources, in the database of the Live portfolio. The news, Library items and check dates go in a pull request for the owner, in English and in Spanish |
 | Every project | `weekly.md` | all | Nothing: it finds gone links, a live page that differs from the repository, and a check that fails |
 | Good news | `survival-kit.md` | Survival Kit | Nothing live: on the first Monday of a month it opens a pull request for the owner |
 | City activities | `cordoba-cultural.md` | Córdoba Cultural | Nothing live: it opens a pull request for the owner with the activities of the next weeks |
 | AI news | `ai-signals.md` | AI Adoption Signals | Nothing live: it opens a pull request for the owner with new stories |
 
-`node refresh/weekly.js list` prints the projects, and which of them have a refresh of their own. `ops/projects.json` says so: `refresh` names steps that publish data, and `proposes` names steps that end in a pull request. A new project with content that grows old gets its steps here and one of these two lines there. The others need nothing.
+`node refresh/weekly.js list` prints the projects, and which of them have a refresh of their own. `ops/projects.json` says so: `refresh` names steps that publish data, and `proposes` names steps that end in a pull request. The steps of the kit do both. A new project with content that grows old gets its steps here and one of these two lines there. The others need nothing.
 
 ## Who does what, and when
 
@@ -41,9 +41,11 @@ These command lines are the border of the refresh. A change of a name, of an arg
 | `node jobs/publish-set.js <merged> <set>` | the files of `jobs/merge.py` | `public/`: the files that everyone may read |
 | `node links.js --latest <links>`, or `--fresh` | GitHub's weekly link check | the links that are gone |
 | `node weekly.js list`, `node weekly.js report <work> <state>` | the lists of the live files, the links, and the state of the last report | what is new |
+| `node kit/files.js --out <db>` | the news, Library items and check dates of `apps/kit/content/` | the same lists in the folder of the saved collections |
 | `node kit/worklist.js <db> [links] [harvest]` | the saved collections of the kit | what to look at this week |
 | `node kit/check-batch.js <db> <batch> <checked>` | what a run wants to save | the checked list for `kit/portfolio.js`, or the reasons why not |
-| `node kit/portfolio.js <db> <checked> <writes> [spanish]` | the same collections, and the list of `check-batch.js` | a list for db_write in the Live portfolio, and the texts with no Spanish |
+| `node kit/portfolio.js <db> <checked> <writes> [spanish]` | the same collections, and the list of `check-batch.js` | all the writes of the run, and the texts with no Spanish |
+| `node kit/files.js --in <writes> <rest>` | the writes of `kit/portfolio.js` | the changed files of `apps/kit/content/`, and a list for db_write with the postings and the event sources |
 | `node survival-kit/news.js --add <file>`, or `--drop <title>` | news items | the changed list and page of the guide |
 
 ## Rules for all parts
