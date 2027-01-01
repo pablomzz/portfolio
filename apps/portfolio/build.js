@@ -168,7 +168,7 @@ function edit(file, pairs) {
 // One project in its own folder.
 function addProject(p, dest) {
   const own = source(p, "build.js");
-  if (own) require(own).build(dest);
+  if (own) require(own).build(dest, { full: true });   // the kit puts its news and its Library additions in
   else fs.cpSync(source(p, "site"), dest, { recursive: true });
 }
 

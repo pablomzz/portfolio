@@ -130,7 +130,7 @@ function askAway(){if(!AWAY)return;
   $(".g-go").append(AWAY.link($t("Open on claude.ai ↗"),"btn"));}
 function askedAway(a){a.textContent=AWAY?$t("Question copied"):$t("Prompt copied");if(AWAY&&!(a.nextElementSibling&&a.nextElementSibling.matches(".ask-go")))a.after(AWAY.link($t("Open on claude.ai ↗"),"ask-go"));}
 function rolesAway(){const s=$("#sec-careers");
-  s.innerHTML=String(html`<div class="sec-h">${trusted(crumbs("careers"))}<h2>${$t("Example roles")}</h2><p>${$t("Real job postings for each plan are on claude.ai, with what they ask for and the skills of this kit that match.")}</p><p class="g-go"></p></div>`);
+  s.innerHTML=String(html`<div class="sec-h">${trusted(crumbs("careers"))}<h2>${$t("Example roles")}</h2><p>${$t("Real roles for each plan are on claude.ai, with what they ask for and the skills of this kit that match.")}</p><p class="g-go"></p></div>`);
   s.querySelector(".g-go").append(AWAY.link($t("Open on claude.ai ↗"),"btn"));}
 /* A browser download, for a page with no way of its own to save a file. */
 async function saveHere({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
