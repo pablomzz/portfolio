@@ -1,8 +1,9 @@
 // node apps/site/public-jobs.js --self-test
 // node apps/site/public-jobs.js <folder of a built site>
-// Reads the finished files of the Job Funnel on the site, which anyone can open, and fails closed: a file that is not in the list stops
-// the build, and the jobs and companies must be the made-up ones of apps/job-funnel/sample/, one by one. So no real job, no rating of a
-// company, no name of a recruiter, no CV and no private field comes to the site, whatever folder somebody builds from.
+// Reads the finished files of the Job Funnel on the site, which anyone can open, and fails closed for files: one that is not in the list
+// stops the build. The jobs and the companies must be the made-up ones of apps/job-funnel/sample/, one by one, whatever folder somebody
+// builds from. The libraries, the fonts and the list of courses must be the files of the repository, and a page may name only the web
+// addresses in HOSTS. It cannot know that a sentence in a page is about a real person: a reader of the change does that.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -20,19 +21,23 @@ const NEVER = [
   ["the scores of one person", /const ORIGINAL=true;/],
 ];
 
+const HOSTS = new Set(["www.w3.org", "fonts.googleapis.com", "fonts.gstatic.com", "claude.ai", "www.credly.com", "www.linkedin.com", "www.glassdoor.com", "www.coursera.org", "news.google.com", "cdnjs.cloudflare.com"]);
+
 function problems(dest) {
   const pages = path.join(dest, "projects", "job-funnel"), data = path.join(dest, "projects", "jobs-data"), out = [], source = walk(path.join(HOME, "site")), made = sample();
   const readable = new Set([...source, ...source.filter((f) => !/^(?:lib|fonts)\//.test(f)).map((f) => `es/${f}`)]);
   if (!fs.existsSync(pages)) return walk(data).map((f) => `jobs-data/${f} is there without its board`);
   for (const f of walk(pages)) {
     if (!readable.has(f)) out.push(`job-funnel/${f} is no file of the project`);
+    if (/^(?:lib|fonts)\/|^resources\.json$/.test(f) && readable.has(f) && !fs.readFileSync(path.join(pages, f)).equals(fs.readFileSync(path.join(HOME, "site", f)))) out.push(`job-funnel/${f} is not the file of the repository`);
     if (/^(?:es\/)?(?:lib|fonts)\//.test(f) || !/\.(?:html|js|css|json)$/.test(f)) continue;
     const text = fs.readFileSync(path.join(pages, f), "utf8");
+    if (!/resources\.json$/.test(f)) for (const [, host] of text.matchAll(/https?:\/\/([\w.-]+)/g)) if (!HOSTS.has(host.toLowerCase())) out.push(`job-funnel/${f} leads to ${host}`);
     for (const [what, sign] of NEVER) if (sign.test(text)) out.push(`job-funnel/${f} has ${what}`);
   }
   if (walk(data).join() !== DATA.join()) out.push(`jobs-data/ has ${walk(data).join(", ") || "nothing"}`);
   // No other folder has such a file either.
-  out.push(...walk(dest).filter((f) => /(?:^|\/)(?:jobs[\w-]*|companies|recruit\w*|cv\w*)\.json$|\.(?:pdf|docx?|csv|xlsx?)$/i.test(f) && !DATA.includes(f.replace(/^projects\/jobs-data\//, ""))).map((f) => `${f} can hold a job or a CV`));
+  out.push(...walk(dest).filter((f) => /(?:^|\/)(?:jobs[\w-]*|companies|recruit\w*|owner\w*|cv\w*)\.json$|\.(?:pdf|docx?|csv|xlsx?)$/i.test(f) && !DATA.includes(f.replace(/^projects\/jobs-data\//, ""))).map((f) => `${f} can hold a job or a CV`));
   for (const [name, key] of [["jobs-core.json", "core"], ["jobs-detail.json", "detail"], ["companies.json", "companies"]]) {
     let got = null; try { got = JSON.stringify(JSON.parse(fs.readFileSync(path.join(data, name), "utf8"))); } catch { /* not there, or not whole */ }
     if (got !== JSON.stringify(made[key])) out.push(`jobs-data/${name} is not the made-up one of sample/`);
@@ -67,6 +72,10 @@ function selfTest() {
     ["the address of a person in a page stops", () => edit(at("job-funnel", "coach.js"), (t) => t + "// ana" + "@" + "mail.test.com"), /coach\.js has an email/],
     ["the page of a recruiter stops", () => edit(at("job-funnel", "cv.js"), (t) => t + "// https://www.linkedin.com/" + "in/ana-muestra"), /private person/],
     ["a real posting in a page stops", () => edit(at("job-funnel", "index.html"), (t) => t + "<!-- https://jobs.lever.co/" + "acme -->"), /real posting/],
+    ["the page of a company for its jobs stops", () => edit(at("job-funnel", "index.html"), (t) => t + "<!-- https://careers.acme.test/role/1 -->"), /leads to careers\.acme\.test/],
+    ["a changed library stops", () => edit(at("job-funnel", "lib", "pdf.min.js"), (t) => t + "//"), /pdf\.min\.js is not the file/],
+    ["a changed list of courses stops", () => edit(at("job-funnel", "resources.json"), (t) => t + " "), /resources\.json is not the file/],
+    ["the private part of the owner stops, in any folder", () => add(at("coreuta", "owner.json")), /can hold a job or a CV/],
     ["the scores of one person stop", () => edit(at("job-funnel", "index.html"), (t) => t.replace("const ORIGINAL=false;", "const ORIGINAL=true;")), /scores of one person/],
   ];
   const bad = cases.filter(([, change, want]) => { const back = change(), found = problems(root); back(); return want ? !found.some((f) => want.test(f)) : found.length; });

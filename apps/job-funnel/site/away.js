@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const AWAY=window.PORTFOLIO_CLAUDE;if(!AWAY)return;
-const NEEDS='[data-act="start"],[data-act="draft"],[data-act="redo"],[data-act="rescore"],[data-act="pracs"],[data-act="pracn"],#askB,#mapB,#tailB,#pracB,[data-act="mgr"],[data-act="dm"],[data-act="ref"],[data-act="cover"],[data-act="prep"],[data-act="tr"],[data-act="sugprof"],[data-act="ai"]';
+const NEEDS='[data-act="start"],[data-act="draft"],[data-act="redo"],[data-act="rescore"],[data-act="pracs"],[data-act="pracn"],#askB,#mapB,#tailB,#pracB,[data-act="mgr"],[data-act="dm"],[data-act="ref"],[data-act="cover"],[data-act="prep"],[data-act="tr"],[data-act="sugprof"],[data-act="ai"]:not(.chip)';
 const SIGN=' ↗',TITLE='Claude answers on claude.ai. This opens the Job Funnel there.';
 function mark(){const all=document.querySelectorAll(NEEDS);
   all.forEach(b=>{if(b.disabled)b.disabled=false;if(b.title!==TITLE)b.title=TITLE;if(!b.textContent.endsWith(SIGN))b.append(SIGN)});

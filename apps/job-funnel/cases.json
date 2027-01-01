@@ -467,6 +467,18 @@
    "from": "The site opens the board with made-up jobs, 1 January 2027."
   },
   {
+   "name": "a CV version for a made-up job stays too, and the rest of the CV leaves",
+   "page": "site/move.js",
+   "run": "(()=>{const s=onlyReal({'jf-cvrec':JSON.stringify({basics:{name:'Ana'},apps:[{id:'a',jobId:'sample-3',sent:'2027-01-01'},{id:'b',jobId:'gh-1'},{id:'c'}]}),'jf-coach-sel':'{\"target\":\"j:sample-3\",\"type\":\"panel\"}'}),r=JSON.parse(s['jf-cvrec']);return [r.basics.name,r.apps.map(a=>a.id).join(),s['jf-coach-sel']]})()",
+   "want": [
+    "Ana",
+    "b,c",
+    "{\"type\":\"panel\"}"
+   ],
+   "source": "By hand. Three versions of the CV: one for a made-up job, one for a real job, and one with no job.",
+   "from": "A reader with a fresh context found the made-up company in the file, 1 January 2027."
+  },
+  {
    "name": "the year of birth is not a year of work",
    "run": "profileFrom('Fecha de nacimiento: 14/03/1985. Coach desde 2015.').yrs===new Date().getFullYear()-2015",
    "want": true,

@@ -80,7 +80,7 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 | `npm run check:fix-order` | Warns when a `fix:` commit to `apps/kit/src/` has no earlier commit in `tests/` or in the cases of the kit. A warning only. |
 | `npm run check:secrets` | Scans the tracked files for keys and tokens. Exits 1 on a finding. |
 | `npm run measures` | Prints the stage measures read from git (`docs/project/measures.md`). `npm run measures -- --since <yyyy-mm-dd>` reads one release window; `--json` is for scripts. A report; it always exits 0. |
-| `npm run check:public-jobs` | Puts a real job, a rating, a CV and ten other things in a copy of the Job Funnel of the site, and fails when one of them passes. The build of the site runs the same check on its finished files. |
+| `npm run check:public-jobs` | Puts a real job, a rating, a CV and other wrong things in a copy of the Job Funnel of the site. It fails when one of them passes. The build of the site runs the same check on its finished files. |
 | `npm run check:funnel` | Checks the Job Funnel's source: no data files, no personal details, and every script parses. |
 | `npm run test:funnel` | Opens the Job Funnel in Chromium with made-up jobs and visits each view. |
 | `npm run check:projects` | Checks the project selector on each page against `apps/projects.json`. |

@@ -7,7 +7,17 @@ const WORDS = {
   en: { made: /These jobs are made up/, job: /A made-up job\./, real: /real list/, away: /need Claude/ },
   es: { made: /Estos empleos son inventados/, job: /Un empleo inventado\./, real: /lista real/, away: /necesitan a Claude/ },
 };
-const NEEDS = '[data-act="start"],[data-act="draft"],[data-act="redo"],[data-act="rescore"],[data-act="pracs"],[data-act="pracn"],#askB,#mapB,#tailB,#pracB,[data-act="mgr"],[data-act="dm"],[data-act="ref"],[data-act="cover"],[data-act="prep"],[data-act="tr"],[data-act="sugprof"],[data-act="ai"]';
+const NEEDS = '[data-act="start"],[data-act="draft"],[data-act="redo"],[data-act="rescore"],[data-act="pracs"],[data-act="pracn"],#askB,#mapB,#tailB,#pracB,[data-act="mgr"],[data-act="dm"],[data-act="ref"],[data-act="cover"],[data-act="prep"],[data-act="tr"],[data-act="sugprof"],[data-act="ai"]:not(.chip)';
+
+// A PDF of one page, made by hand: twelve lines of a CV.
+function onePage() {
+  const line = "Agile coach since 2015. Kanban, Scrum, Jira and AI adoption with teams.", words = `BT /F1 10 Tf 40 780 Td ${`(${line}) Tj 0 -14 Td `.repeat(12)}ET`;
+  const parts = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>", "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+    `<< /Length ${words.length} >>\nstream\n${words}\nendstream`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"], at = [];
+  let text = "%PDF-1.4\n";
+  parts.forEach((p, i) => { at.push(text.length); text += `${i + 1} 0 obj\n${p}\nendobj\n`; });
+  return Buffer.from(`${text}xref\n0 6\n0000000000 65535 f \n${at.map((n) => `${String(n).padStart(10, "0")} 00000 n \n`).join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${text.length}\n%%EOF`, "latin1");
+}
 
 module.exports = async function funnelParts({ start, ok, to }) {
   const { context, page, errors, frame, out } = await start("job-funnel"), w = WORDS[to], say = `the Job Funnel in ${to}: `;
@@ -65,12 +75,22 @@ module.exports = async function funnelParts({ start, ok, to }) {
   }
   ok(say + "each button that needs Claude says that it leaves, and leads to claude.ai", !wrong.length && seen.size >= 7, [wrong, [...seen]]);
 
+  // A choice of the Compass has the name of a button of the CV view. It is a choice, so it stays here.
+  await go("compass");
+  const chip = frame.frameLocator('iframe[src^="compass.html"]').locator('.chip[data-act="ai"]'), before = await chip.getAttribute("aria-label");
+  await chip.click();
+  ok(say + "a choice of the Compass changes here", await chip.getAttribute("aria-label") !== before && !(await chip.innerText()).includes("↗") && context.pages().length === 1, before);
+
   await go("board");
   const kept = await page.evaluate(() => ["stage", "star", "notes"].map((k) => JSON.parse(localStorage.getItem(`job-funnel/jf-${k}`) || "{}")["sample-3"]));
   ok(say + "a stage, a star and a note stay in this browser", kept[0] === "applied" && Boolean(kept[1]) && kept[2] === "Ask Ana", kept);
   await frame.locator("#moreB").click(); await frame.locator("#mvB").click();
   const [file] = await Promise.all([page.waitForEvent("download"), frame.locator("#mvSave").click()]), text = fs.readFileSync(await file.path(), "utf8"), data = JSON.parse(text);
-  ok(say + "the file for the other address has what the person wrote, and no made-up job on the board", data.app === "job-funnel" && ["stage", "star", "notes", "role", "moved"].every((k) => !/sample-/.test(data.store[`jf-${k}`] || "")) && /Jordan/.test(data.store["jf-cvrec"] || ""), Object.keys(data.store));
+  ok(say + "the file for the other address has what the person wrote, and no made-up job in any part", data.app === "job-funnel" && !/sample-\\*"?\d/.test(text) && /Jordan/.test(data.store["jf-cvrec"] || ""), Object.keys(data.store));
+  await frame.locator("#moreB").click(); await frame.locator("#cvB").click();
+  await frame.locator("#cvf").setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: onePage() });
+  await frame.locator("#cvst", { hasText: /\d{3}/ }).waitFor().catch(() => {});
+  ok(say + "the board reads a CV in a PDF", /\b8\d\d\b/.test(await frame.locator("#cvst").innerText()), await frame.locator("#cvst").innerText());
   ok(say + "no error", !errors.length, errors);
   await context.close();
 };

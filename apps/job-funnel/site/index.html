@@ -1034,7 +1034,8 @@ async function unzipEntry(buf,name){const v=new DataView(buf),u8=new Uint8Array(
       const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(st).text()}p+=46+nl+xl+cl}throw new Error('no '+name)}
 const xmlText=x=>x.replace(/<w:tab\/>/g,'\t').replace(/<\/w:p>|<w:br\/>/g,'\n').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
 const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('script'));document.head.append(s)});
-let pdfP=null;const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+/* on the site the board reads only its own files, and the CV view has the same library there */
+let pdfP=null;const PDFJS=AWAY?'lib/':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 async function pdfText(buf){if(!pdfP)pdfP=addScript(PDFJS+'pdf.worker.min.js').then(()=>addScript(PDFJS+'pdf.min.js')).catch(e=>{pdfP=null;throw e});await pdfP;
   const doc=await window.pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;let out='';
   for(let i=1;i<=Math.min(doc.numPages,12);i++){const tc=await(await doc.getPage(i)).getTextContent();out+=tc.items.map(t=>t.str+(t.hasEOL?'\n':' ')).join('')+'\n'}return out}
@@ -1184,7 +1185,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>MADE,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>MADE||!!AWAY,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},
@@ -1456,7 +1457,7 @@ const CHK={sourced:['Read the full posting','Decide: apply this week, or pass'],
   interview:['Research the company and the people interviewing you','Prepare 3 short stories that match the posting','Have your salary range and your questions ready','Send a thank-you note the same day'],
   offer:['Compare with your pay floor and other processes','Negotiate once, with a specific number','Get the offer in writing']};
 function coachHTML(j,cur){const[r,why]=route(j),L=CHK[cur]||[];
-  return`<div class="coach">${SENT.test(cur)||j.gone?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
+  return`<div class="coach">${SENT.test(cur)||j.gone?'':`<p class="kv"><b>Suggested approach: ${esc(r)}</b> · ${esc(why)}</p>`}${L.length?`<ul class="chk">${L.map((t,i)=>{if(MADE&&t===CHK.sourced[0])return'';const k=cur+i,on=!!(chk[j.id]&&chk[j.id][k]);return`<li><label><input type="checkbox" data-chk="${esc(k)}"${on?' checked':''}> ${esc(t)}</label></li>`}).join('')}</ul>`:''}</div>`}
 $('#dlg').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.chk;if(k==null)return;const id=$('#dlg').dataset.id;if(!id)return;const o=chk[id]||(chk[id]={});if(e.target.checked){o[k]=1;if(k==='applied1'){nexts[id]=plusDays(7);const nx=$('#nx');if(nx)nx.value=nexts[id];saveX();toast('Next follow-up in 7 days')}}else delete o[k];if(!Object.keys(o).length)delete chk[id];put('jf-chk',chk);boardChanged()});
 state=load('jf-stage');notes=load('jf-notes');moved=load('jf-moved');nexts=load('jf-next');stars=load('jf-star');roles=load('jf-role');
 try{const f=JSON.parse(localStorage.getItem('jf-filt')||'null');if(f&&typeof f==='object'){Object.assign(filt,{elig:f.elig!==false,src:typeof f.src==='string'?f.src:'',where:['Córdoba','Argentina','LATAM','sure'].includes(f.where)?f.where:'',min:[50,60,70].includes(f.min)?f.min:0,age:[7,30].includes(f.age)?f.age:0,paid:f.paid===true,coT:typeof f.coT==='string'&&/^[A-Z]$/.test(f.coT)?f.coT:'',noLay:f.noLay===true,star:f.star===true,sort:SORTS[f.sort]?f.sort:'s',q:'',cats:new Set((Array.isArray(f.cats)?f.cats:[]).filter(c=>CATS.some(x=>x[0]===c)))});$('#sort').value=filt.sort}
@@ -1581,7 +1582,7 @@ function mineLine(){let p=$('#mine');if(!MINEGD&&!mineLost&&!mineWait){if(p)p.re
   p.innerHTML=`${mineWait?'Loading the part that only you see…':mineLost?'The part that only you see did not load.':asVisitor?'This is the board as a visitor sees it.':`${ONLY_ME}: ${more}, and the ratings of ${rated}.`} <button type="button" class="chip"${mineWait?' aria-disabled="true"':''}>${mineLost||mineWait?'Try again':asVisitor?'Show what only I see':'View as a visitor'}</button>`;
   if(had)p.querySelector('button').focus()}
 function pressMine(){if(mineWait)return;if(!mineLost)return setVisitor(!asVisitor);mineLost=false;mineWait=true;mineLine();loadMine()}
-(function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);if(d.made){d.base=new Date().toISOString().slice(0,10);sayMade()}else showAge(S(d.base));boot(decodeCore(d));
+(function start(){jobsFailed=false;getJSON('jobs-core.json').then(d=>{if(!d||d.v!==2)throw new Error('format');GEN=S(d.gen);if(d.made){d.base=today();sayMade()}else showAge(S(d.base));boot(decodeCore(d));
     (window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>{loadDetail(GEN);loadCo()},{timeout:2000})})
   .catch(()=>getJSON('jobs.json').then(d=>{if(!Array.isArray(d))throw new Error('format');DETAIL=true;GEN='';boot(d.map(norm));loadCo()}))
   .catch(()=>{jobsFailed=true;B.innerHTML='<div class="empty" role="alert">The job list did not load. Your network may block it. Your CV and the Coach still work. <button type="button" class="btn sm" id="again">Try again</button></div>';$('#again').addEventListener('click',()=>{B.innerHTML='<p class="empty" role="status">Loading the roles…</p>';B.focus({preventScroll:true});start()})})})();
