@@ -87,7 +87,7 @@ The page and every project are in English and in Spanish. It starts in the langu
 
 - The source of a project has one language. The build makes the page in the other one, in `projects/<id>/es/` or `projects/<id>/en/`.
 - Both pages of a project save under the same names, so a change of language loses nothing. The open project starts again at the same place, from what it saved.
-- A project with its own language setting has `keeps` in its entry, such as `{"rpa-lang": {"en": "English", "es": "Spanish"}}` for the Roleplay Academy. The portfolio sets it at the first start, and when the person presses the button.
+- A project with its own language setting has `keeps` in its entry, such as `{"rpa-lang": {"en": "English", "es": "Spanish"}}` for the Roleplay Academy. The portfolio sets it at the first start, when a link opens the page in another language than the last time, and when the person presses the button.
 - When a project asks Claude for something, `inside.js` adds a line that asks for the answer in the language of the page.
 - The kit's news and Library notes are in the database. There a document has one more field, `es`, with the Spanish text and a mark of the English one. When the English changes, the mark no longer fits and the page shows the English until someone writes the new Spanish.
 
