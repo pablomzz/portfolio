@@ -38,7 +38,7 @@ main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 60px}
 button,select,input[type=text],textarea{font:600 16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 16px}
 button{cursor:pointer}textarea{font-weight:400;width:100%;resize:vertical}
 button.pri{background:var(--coral);border-color:var(--coral);color:#1b0a05}
-a.out{display:flex;width:fit-content;align-items:center;min-height:44px;font-weight:600}
+a.out{display:flex;width:fit-content;align-items:center;min-height:44px;font-weight:600}a.out.pri{margin-top:14px;padding:8px 20px;border-radius:999px;background:var(--coral);color:#1b0a05;text-decoration:none;font-size:16px}
 button.sec{background:var(--sea);border-color:var(--sea);color:#fff}
 button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible,label.drop:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
@@ -187,7 +187,7 @@ button,select{border-radius:999px}.k{border-radius:0 0 8px 8px}
 .grid{margin-bottom:16px}.grid>.card{margin-bottom:0}
 .fin{margin:44px auto 0;text-align:center;font-style:italic;font-size:20px;color:var(--mute);max-width:34ch}
 .fin::before{content:"";display:block;width:60px;height:1px;margin:0 auto 16px;background:var(--gold)}
-.nocoach :is(#qs,#chatForm,#chat,[data-coach],#aAsk){display:none}.nocoach #coachState{font-size:18px;color:var(--ink);margin:0}
+.nocoach :is(#qs,#chatForm,#chat,[data-coach],#aAsk){display:none}.nocoach #coachState{font-size:18px;color:var(--ink);margin:0}.nocoach .card:has(>#coachState){align-self:start}
 #aWhy:empty{display:none}
 @media(max-width:600px){.low header{padding-top:46px}.low .top{gap:6px}.low .chips{gap:4px}.low #chipSave{display:none}
  nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:12px 12px 10px}nav::-webkit-scrollbar{display:none}#v-progreso .grid{grid-template-columns:1fr 1fr;gap:10px}#v-progreso .grid .card{padding:16px}nav a,nav a.on{flex:none;padding:0 14px;font-size:17px}
@@ -500,7 +500,7 @@ let sampleFn=null,busy=false,played=false;
 // On the site, the portfolio gives a link to this project on claude.ai, where the coach is.
 const ON_CLAUDE=window.PORTFOLIO_CLAUDE,wayOut=(at,text)=>{if(ON_CLAUDE)at.append(' ',ON_CLAUDE.link(text,'out'))};
 (async()=>{if(!window.claude)return noCoach();try{sampleFn=await claude.use('sample')}catch(e){}if(!sampleFn)return noCoach();askWhy();renderChat()})();
-function noCoach(){document.body.classList.add('nocoach');$('#coachState').textContent=ON_CLAUDE?'Tu coach está en claude.ai, y necesita tu propia cuenta de Claude. Lo que hacés acá queda en este navegador y no pasa a la otra página. El resto de la app funciona acá.':'Tu coach necesita una cuenta de Claude, y en esta vista no hay una. El resto de la app funciona igual.';wayOut($('#coachState'),'Abrir tu coach en claude.ai ↗');$('#chatSend').disabled=true;askWhy()}
+function noCoach(){document.body.classList.add('nocoach');$('#coachState').textContent=ON_CLAUDE?'Tu coach está en claude.ai, y necesita tu propia cuenta de Claude. Lo que hacés acá no pasa a la otra página. El resto de la app funciona acá.':'Tu coach necesita una cuenta de Claude, y en esta vista no hay una. El resto de la app funciona igual.';wayOut($('#coachState'),'Abrir tu coach en claude.ai ↗');$('#coachState a')?.classList.add('pri');$('#chatSend').disabled=true;askWhy()}
 function askWhy(){const no=document.body.classList.contains('nocoach');$('#aWhy').textContent=no?ON_CLAUDE?'La devolución de tu coach está en claude.ai, con tu cuenta de Claude. Ahí subís la misma grabación.':'La devolución de tu coach necesita una cuenta de Claude.':lastSum?'':'Se activa cuando analices una grabación.';if(no)wayOut($('#aWhy'),'Abrir Coreuta en claude.ai ↗');$('#aAsk').disabled=!sampleFn||!lastSum}
 const QS=['Armá mi rutina de hoy','Analizá mi última grabación','Tocame la escala de boca cerrada en mi rango','¿Con qué canción me conviene empezar?','Me cuesta llegar a las notas agudas'];
 $('#qs').innerHTML=QS.map(x=>`<button data-q="${esc(x)}">${esc(x)}</button>`).join('');

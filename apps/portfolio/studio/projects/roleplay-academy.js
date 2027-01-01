@@ -3,7 +3,7 @@ const GAMES = { toon: "bomb", lasers: "rocket", oracle: "orb", hitos: "sword", f
 module.exports = {
   paper: "var(--bg)", ground: "body", settle: "#home .opening,#play .opening,#closing,.demo",
   label: ".label", quiet: ".quiet", nav: ".views", tab: ".views button", now: ".views button[aria-selected=true]",
-  main: "button.pri", second: ".second,.bar button:not(.pri)", card: ".view>.card,.side>.card,#closing,.demo", press: ".tok,.due .lv", close: ".end",
+  main: "button.pri,a.pri", second: ".second,.bar button:not(.pri)", card: ".view>.card,.side>.card,#closing,.demo", press: ".tok,.due .lv", close: ".end",
   marks: { ...Object.fromEntries(Object.entries(GAMES).map(([id, name]) => [`.gi[data-g="${id}"]`, name])), "#t-play": "die", "#t-practice": "pen", "#t-progress": "star", "#t-real": "people", "#t-settings": "wrench" },
   own: `:root{--st-soft:color-mix(in oklab,var(--st-ink) 90%,var(--st-paper))}
 body{--st-own:var(--moss);--st-deep:color-mix(in srgb,var(--acc) 72%,#000);--st-hills:.62;--st-high:62%;--st-air:20%;--st-warm:58%;background:var(--bg)!important;padding-bottom:40px}

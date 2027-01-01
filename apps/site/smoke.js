@@ -297,7 +297,8 @@ async function whole(browser, origin, root, shots) {
       const { context, errors, frame, out } = await start("roleplay-academy"), said = {}, box = frame.locator("#noAI"), beside = box.locator("a");
       await frame.locator("#noAI").filter({ hasText: /claude\.ai/ }).waitFor();
       said.first = await box.innerText(); said.play = await out(frame.locator("#continue"));
-      for (let i = 0; i < 5; i++) { await frame.locator(".stone").nth(i).click(); await beside.waitFor(); said[`level ${i + 1}`] = await out(beside); }
+      said.calm = await box.evaluate((e) => e.classList.contains("calm"));   // a quiet line, until a person presses a level
+      for (let i = 0; i < 5; i++) { await frame.locator(".stone").nth(i).click(); await frame.locator("#noAI:not(.calm)").waitFor(); said[`level ${i + 1}`] = !(await beside.count()) && await frame.locator("#continue").evaluate((e) => new Promise((done) => new IntersectionObserver(([x]) => done(x.intersectionRatio > 0.9)).observe(e))); }
       await frame.locator("#demoBtn").click(); said.scene = await frame.locator("#demoTitle").isVisible(); said.after = await out(frame.locator("#demoPlay")); await frame.locator("#demoBack").click();
       await frame.locator("#t-practice").click(); await frame.locator("#due button").first().click(); await beside.waitFor(); said.drill = await out(beside); said.free = await out(frame.locator("#free"));
       await frame.locator("#t-real").click(); said.plan = await out(frame.locator("#rPlan"));
