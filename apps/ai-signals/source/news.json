@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "stories": [
   {
    "id": "n261230-5",
@@ -317,6 +317,32 @@
     "care": "Es un preprint, sin revisión de pares. Los smells incluyen los que ya estaban antes del cambio. Muestra una relación, no una causa.",
     "sample": "321.986 pull requests fusionados en GitHub, de mayo a diciembre de 2025.",
     "behind": "Equipo de investigación de la Universidad Tecnológica de Delft."
+   }
+  },
+  {
+   "id": "n261224-3",
+   "date": "2026-12-24",
+   "jobs": ["redesign", "value"],
+   "kind": "opinion",
+   "source": "Yuzheng Sun, Substack",
+   "url": "https://yuzheng.substack.com/p/a-truly-ai-native-company-shouldnt",
+   "en": {
+    "title": "One writer argues that an AI-native company should give people no assignments",
+    "says": "An assignment here is work where someone else already decided what to do. Yuzheng Sun argues that AI should take those. People should decide what to do, judge what is good and tell AI what it does not know. Sun calls the share of work owned from start to finish \"loop coverage\".",
+    "why": "The idea asks who follows a piece of work to its result. A champion can raise that question when a team redesigns work around AI.",
+    "try": "Take one finished piece of work. Ask who on the team learned whether it helped, and when.",
+    "care": "It is one opinion, and the measure is not tested. The author has seen no company built fully this way, and relies on public material.",
+    "sample": "Nothing measured. It is a view.",
+    "behind": "Yuzheng Sun, on Substack. The author states that they own OpenAI stock and invest in Orca."
+   },
+   "es": {
+    "title": "Una opinión: una empresa nativa en IA no debería dar tareas asignadas a las personas",
+    "says": "Acá una tarea asignada es un trabajo en el que otra persona ya decidió qué hacer. Yuzheng Sun plantea que de eso se ocupe la IA. Las personas deberían decidir qué hacer, juzgar qué está bien y contarle a la IA lo que no sabe. Llama «loop coverage» a la parte del trabajo que alguien lleva de punta a punta.",
+    "why": "La idea pregunta quién sigue un trabajo hasta su resultado. Podés plantear esa pregunta cuando tu equipo rediseña el trabajo con IA.",
+    "try": "Elegí un trabajo terminado. Preguntá quién del equipo supo si sirvió, y cuándo.",
+    "care": "Es una sola opinión y la medida no está probada. Quien escribe no vio ninguna empresa construida del todo así, y se basa en material público.",
+    "sample": "No se mide nada. Es una mirada.",
+    "behind": "Yuzheng Sun, en Substack. Declara tener acciones de OpenAI e inversión en Orca."
    }
   },
   {
