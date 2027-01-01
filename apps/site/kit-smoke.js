@@ -1,11 +1,18 @@
 // The AI Coach Kit on the site, in Chromium: apps/site/smoke.js runs this, in both languages.
 // The plan, the news and the Library work here. Each part that needs Claude says so and leads to the kit on claude.ai. No button does
-// nothing. The way of a plan to claude.ai and back has its own test, apps/portfolio/moved/carry-smoke.js.
+// nothing, and none moves a plan to the other address. What a person saved here stays as it was.
 const fs = require("fs");
 
+const main = (note) => ({ v: 2, startPicked: true, startDate: "2026-10-05", tracks: { ai: { checks2: { 1: { t0: true } }, notes: { 3: note }, hours: {} } }, track: "one" });
+// Two plans, as the kit saved them on 1 January 2027, and a copy of before that the view of that day kept.
+const SAVED = {
+  "reinvention-kit/rs2.goal": "aen", "reinvention-kit/rs2.main": JSON.stringify(main('Ana said "go": año, 50 %, <b>')), "reinvention-kit/rs2.aen-main": JSON.stringify(main("The second plan ✓")),
+  "reinvention-kit/rs2.first90": JSON.stringify({ start: "2026-12-01", done: { "0-1": true }, note: "Ask for the map" }), "portfolio/before/reinvention-kit": '{"at":"2027-01-01T22:00:00.000Z","rs2.goal":"ai"}',
+};
+
 const WORDS = {
-  en: { copy: "Copy the question", week: "Copy a prompt to plan this week", copied: "Question copied", account: /with a Claude account/, along: /does not go along by itself/, keeps: /Your plan stays in this browser/, one: /^One quick step/, came: /Did you use this kit on claude\.ai\?/ },
-  es: { copy: "Copiar la pregunta", week: "Copiar un prompt para planificar esta semana", copied: "Pregunta copiada", account: /con una cuenta de Claude/, along: /no pasa solo/, keeps: /Tu plan queda en este navegador/, one: /^Un paso rápido/, came: /¿Usaste este kit en claude\.ai\?/ },
+  en: { copy: "Copy the question", week: "Copy a prompt to plan this week", copied: "Question copied", account: /with a Claude account/, along: /What you wrote here stays in this browser/, keeps: /Your plan stays in this browser/, one: /^One quick step/, moves: /Bring (?:a|your) plan|copy of my plan|go along/ },
+  es: { copy: "Copiar la pregunta", week: "Copiar un prompt para planificar esta semana", copied: "Pregunta copiada", account: /con una cuenta de Claude/, along: /Lo que escribiste acá queda en este navegador/, keeps: /Tu plan queda en este navegador/, one: /^Un paso rápido/, moves: /Tra(?:er un|é tu) plan|copia de mi plan|no pasa solo/ },
 };
 const ASKS = "[data-ask-res],[data-ask-week],[data-ask],[data-rc-tutor],[data-ask-news]";
 // Each view that can have a button for the advisors, or a list that comes from the files of the repository.
@@ -21,7 +28,7 @@ module.exports = async function kitParts({ start, ok, to }) {
   const lede = await frame.locator(".wl-lede").innerText(), steps = await frame.locator(".wl-steps li").filter({ visible: true }).count();
   ok(say + "the welcome asks for the first Monday only, and says so", steps === 1 && w.one.test(lede), [steps, lede]);
   await go("overview");
-  ok(say + "a person with no plan here reads how to bring one", w.came.test(await frame.locator("#sec-overview .carry").innerText()));
+  ok(say + "the Overview says in one line that the plan stays in this browser", await frame.locator("#sec-overview .kept").count() === 1 && w.keeps.test(await frame.locator("#sec-overview .kept").innerText()));
   // Every button for the advisors, in every view: its name says that it copies, and a press says that it did, with the way to claude.ai.
   const wrong = [], kinds = new Set();
   for (const view of VIEWS) {
@@ -48,7 +55,7 @@ module.exports = async function kitParts({ start, ok, to }) {
 
   await go("guide");
   const board = frame.locator("#g-away"), words = await board.innerText();
-  ok(say + "the page of the advisors says where they are, and what does not go along", w.account.test(words) && w.along.test(words) && await frame.locator("#g-in").isHidden() && await frame.locator("#g-send").isHidden(), words);
+  ok(say + "the page of the advisors says where they are, and that the words here stay here", w.account.test(words) && w.along.test(words) && await frame.locator("#g-in").isHidden() && await frame.locator("#g-send").isHidden(), words);
   const first = await board.locator("a").getAttribute("href");
   await go("careers");
   ok(say + "the advisors and the example roles open on claude.ai", /#site--ai-coach-kit$/.test(first) && await out(frame.locator("#sec-careers .g-go a")), first);
@@ -67,11 +74,22 @@ module.exports = async function kitParts({ start, ok, to }) {
   await go("first90"); await frame.locator("#f90-note").fill("Ask Ana");
   await go("today");
   ok(say + "the page says where the plan is kept", w.keeps.test(await frame.locator("#sec-today .offline-note").innerText()));
-  const [file] = await Promise.all([page.waitForEvent("download"), frame.locator('#sec-today [data-file="backup"]').click()]), saved = JSON.parse(fs.readFileSync(await file.path(), "utf8"));
-  ok(say + "a press saves the plan in a file", saved.app === "portfolio-progress" && JSON.parse(saved.saved["ai-coach-kit"]["rs2.first90"]).note === "Ask Ana" && /^ai-coach-kit-backup-[\d-]+\.json$/.test(file.suggestedFilename()), [file.suggestedFilename(), saved]);
-  await frame.locator("#sec-today [data-bring]").click();
-  await page.waitForURL(/#progress$/);
-  ok(say + "a press opens the place to bring one", await page.locator("#bring-text").waitFor().then(() => true, () => false));
+  const words90 = await page.evaluate(() => JSON.parse(localStorage.getItem("reinvention-kit/rs2.first90")).note);
+  ok(say + "a note stays in this browser", words90 === "Ask Ana", words90);
+  // The backup is the one that the kit had before, and its message does not promise a way back.
+  const save = frame.locator('#sec-today [data-file="backup"]');
+  const [file] = await Promise.all([page.waitForEvent("download"), save.click()]), saved = JSON.parse(fs.readFileSync(await file.path(), "utf8"));
+  ok(say + "the backup of the kit is a file to read", /cannot load this file|no puede cargar este archivo/.test(await frame.locator(".set-msg").innerText()) && saved.kit === "ai-coach-kit-backup" && saved.stores.first90.note === "Ask Ana", [file.suggestedFilename(), Object.keys(saved)]);
+  const moves = await body.evaluate((b) => [b.textContent, b.querySelectorAll("[data-bring]").length]);
+  ok(say + "nothing offers to move a plan to the other address", !w.moves.test(moves[0].replace(/\s+/g, " ")) && !moves[1], [moves[0].match(w.moves), moves[1]]);
   ok(say + "no error", !errors.length, errors);
   await context.close();
+
+  // The plans of a person who used the kit here before: each part is the same after the kit opens and shows them.
+  const back = await start("ai-coach-kit", SAVED);
+  await back.frame.locator("html.is-away #guide.away").waitFor({ state: "attached" });
+  for (const view of ["overview", "today", "path", "first90"]) { await back.frame.locator("body").evaluate((b, v) => b.querySelector(`[data-tab="${v}"]`).click(), view); await back.page.waitForTimeout(100); }
+  const note = await back.frame.locator("#f90-note").inputValue(), now = await back.page.evaluate(() => ({ ...localStorage })), lost = Object.keys(SAVED).filter((k) => now[k] !== SAVED[k]);
+  ok(say + "plans that were saved here before open as they were", note === "Ask for the map" && !lost.length && !back.errors.length, [note, lost, back.errors]);
+  await back.context.close();
 };

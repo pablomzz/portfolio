@@ -744,7 +744,8 @@ const STORIES = [
     const two = await tool("roi-readout");
     await page.click("#bar .tongue");
     const turned = await page.waitForFunction(() => /\/es\/tools\/roi-readout\.html$/.test(document.querySelector('#frames iframe[src^="projects/augenloop-toolkit/"]').contentWindow.location.pathname)).then(() => true, () => false);
-    await page.evaluate(() => { location.hash = "lo-justo"; });
+    // The open project says its screen in the moment between the choice of another project and its start. The choice wins.
+    await page.evaluate(() => { location.hash = "lo-justo"; window.PORTFOLIO.at(document.querySelector('#frames iframe[src^="projects/augenloop-toolkit/"]').contentWindow, "roi-readout"); });
     const bill = page.frameLocator('#frames iframe[src^="projects/lo-justo/"]');
     await bill.locator("#outing").fill("Cena de Ana");
     await bill.locator("#outing").blur();

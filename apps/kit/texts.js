@@ -48,7 +48,7 @@ module.exports = [
   ["$t('<span class=\"stamp flat ok\">Nothing due</span>'))\n   +tile($t(\"Experiments\")",
     "'<button class=\"link-btn\" type=\"button\" data-goto=\"recall\">'+$t(\"Open\")+\"</button>\")\n   +tile($t(\"Experiments\")"],
   ["kf.innerHTML=$t(\"<span>AI Coach Kit · Version \")+KIT_LABEL+\"</span>",
-    "kf.innerHTML='<span><button class=\"link-btn\" type=\"button\" data-goto=\"how\">'+$t(\"How it works\")+'</button> · <button class=\"link-btn\" type=\"button\" data-goto=\"notes\">'+$t(\"Version\")+\" \"+KIT_LABEL+\"</button>\"+(window.PORTFOLIO_COPY?\" · \"+carryButtons():\"\")+\"</span>"],
+    "kf.innerHTML='<span><button class=\"link-btn\" type=\"button\" data-goto=\"how\">'+$t(\"How it works\")+'</button> · <button class=\"link-btn\" type=\"button\" data-goto=\"notes\">'+$t(\"Version\")+\" \"+KIT_LABEL+\"</button></span>"],
   ["let panOff=LS.get(\"rs2.panel\")===\"off\"",
     "let panOff=LS.get(\"rs2.panel\")!==\"on\""],
   ["<p class=\"crumbs\"><span>More</span><span>Library</span></p>",

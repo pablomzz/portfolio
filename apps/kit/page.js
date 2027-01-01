@@ -126,7 +126,7 @@ function askAway(){if(!AWAY)return;
   askNames();
   const g=$("#guide");if(g.classList.contains("away"))return;g.classList.add("away");
   $("#g-sub").textContent=$t("Eight advisors and a Chair");
-  $(".g-head").insertAdjacentHTML("afterend",String(html`<div id="g-away"><p>${$t("The advisors are Claude, so they answer on claude.ai, with a Claude account. They read the plan that is saved there.")}</p><p class="g-go"></p><p class="small muted">${$t("What you wrote here does not go along by itself. Save a copy here, and bring it in there.")}</p><p>${trusted(carryButtons())}</p></div>`));
+  $(".g-head").insertAdjacentHTML("afterend",String(html`<div id="g-away"><p>${$t("The advisors are Claude, so they answer on claude.ai, with a Claude account. They read the plan that is saved there.")}</p><p class="g-go"></p><p class="small muted">${$t("What you wrote here stays in this browser.")}</p></div>`));
   $(".g-go").append(AWAY.link($t("Open on claude.ai ↗"),"btn"));}
 function askedAway(a){a.textContent=AWAY?$t("Question copied"):$t("Prompt copied");if(AWAY&&!(a.nextElementSibling&&a.nextElementSibling.matches(".ask-go")))a.after(AWAY.link($t("Open on claude.ai ↗"),"ask-go"));}
 function rolesAway(){const s=$("#sec-careers");
@@ -135,15 +135,5 @@ function rolesAway(){const s=$("#sec-careers");
 /* A browser download, for a page with no way of its own to save a file. */
 async function saveHere({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 
-/* ---- a plan goes along in one file: the portfolio makes it from all that the kit saved (PORTFOLIO_COPY), and its view "Bring your work" takes it in ---- */
-/* What only the screen has: a part that the browser refused to keep, or one that the account has not seen. */
-function unkept(){const o={};Object.keys(S).forEach(k=>{const s=S[k],own=demoReal&&s.data===demoSet[k]?demoReal[k]:s.data;if(s.refused||s.localDirty)o["rs2."+s.name]=JSON.stringify(own);});if(Object.keys(o).length&&!LS.get("rs2.goal"))o["rs2.goal"]=GOAL;return o;}
-const carryButtons=()=>'<button class="link-btn" type="button" data-file="backup">'+esc($t("Save a copy of my plan"))+'</button> · <button class="link-btn" type="button" data-bring>'+esc($t("Bring a plan"))+"</button>";
-const keptHTML=()=>'<p class="note-box offline-note">'+esc($t("Your plan stays in this browser, and clearing the browser clears it."))+" "+carryButtons()+"</p>";
-const SITE_KIT="https://pablomzz.github.io/portfolio/ai-coach-kit/";
-/* One line on the Overview: on the site for a person with no plan here, and on claude.ai for a person with one, until they hide it. */
-function carryHTML(){if(!window.PORTFOLIO_COPY)return"";
-  if(AWAY)return hasPlan()?"":String(html`<p class="small muted carry">${$t("Did you use this kit on claude.ai?")} <button class="link-btn" type="button" data-bring>${$t("Bring your plan")}</button></p>`);
-  return !hasPlan()||LS.get("rs2.carry")==="no"?"":String(html`<p class="small muted carry" id="carry">${$t("The kit also opens with no Claude account, on")} <a href="${SITE_KIT}" target="_blank" rel="noopener">pablomzz.github.io</a>. ${$t("Your plan can go along in one file.")} <button class="link-btn" type="button" data-file="backup">${$t("Save a copy of my plan")}</button> · <button class="link-btn" type="button" data-carry-no>${$t("Hide this")}</button></p>`);}
-document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-bring],[data-carry-no]");if(!t)return;
-  if("bring" in t.dataset)window.PORTFOLIO_BRING();else{LS.set("rs2.carry","no");$("#carry").remove();focusTitle();}});
+/* ---- what a person saves here stays in this browser, and the page says it: on the Overview and on Today ---- */
+function keptHTML(box){if(!AWAY)return"";const line=esc($t("Your plan stays in this browser, and clearing the browser clears it."));return box?'<p class="note-box offline-note">'+line+' <button class="link-btn" type="button" data-file="backup">'+esc($t("Save a backup"))+"</button></p>":'<p class="small muted kept">'+line+"</p>";}

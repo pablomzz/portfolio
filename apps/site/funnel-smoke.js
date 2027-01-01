@@ -1,11 +1,13 @@
 // The Job Funnel on the site, in Chromium: apps/site/smoke.js runs this, in both languages.
 // The board has ten made-up jobs and says so, in the list and in each job. All of it works with no account. Each button that needs Claude
-// says that it leaves, and leads to the same project on claude.ai. What a person saves goes to a file, without the made-up jobs.
+// says that it leaves, and leads to the same project on claude.ai. What a person saves stays in the browser.
 const fs = require("fs");
 
+// A board of before, as the page saved it on 1 January 2027.
+const SAVED = { "job-funnel/jf-stage": '{"sample-3":"interview"}', "job-funnel/jf-notes": '{"sample-3":"Ask Leo"}', "job-funnel/jf-star": '{"sample-2":{"t":"A","c":"B"}}' };
 const WORDS = {
-  en: { made: /These jobs are made up/, job: /A made-up job\./, real: /real list/, away: /need Claude/ },
-  es: { made: /Estos empleos son inventados/, job: /Un empleo inventado\./, real: /lista real/, away: /necesitan a Claude/ },
+  en: { made: /These jobs are made up/, job: /A made-up job\./, real: /real list/, away: /need Claude/, stays: /what you save here stays in this browser/, moves: /Take my board along|made-up jobs stay here/ },
+  es: { made: /Estos empleos son inventados/, job: /Un empleo inventado\./, real: /lista real/, away: /necesitan a Claude/, stays: /lo que guardás acá queda en este navegador/, moves: /Llevar mi tablero|inventados se quedan acá/ },
 };
 const NEEDS = '[data-act="start"],[data-act="draft"],[data-act="redo"],[data-act="rescore"],[data-act="pracs"],[data-act="pracn"],#askB,#mapB,#tailB,#pracB,[data-act="mgr"],[data-act="dm"],[data-act="ref"],[data-act="cover"],[data-act="prep"],[data-act="tr"],[data-act="sugprof"],[data-act="ai"]:not(.chip)';
 
@@ -86,11 +88,19 @@ module.exports = async function funnelParts({ start, ok, to }) {
   ok(say + "a stage, a star and a note stay in this browser", kept[0] === "applied" && Boolean(kept[1]) && kept[2] === "Ask Ana", kept);
   await frame.locator("#moreB").click(); await frame.locator("#mvB").click();
   const [file] = await Promise.all([page.waitForEvent("download"), frame.locator("#mvSave").click()]), text = fs.readFileSync(await file.path(), "utf8"), data = JSON.parse(text);
-  ok(say + "the file for the other address has what the person wrote, and no made-up job in any part", data.app === "job-funnel" && !/sample-\\*"?\d/.test(text) && /Jordan/.test(data.store["jf-cvrec"] || ""), Object.keys(data.store));
+  ok(say + "the backup has the whole board", data.app === "job-funnel" && JSON.parse(data.store["jf-stage"])["sample-3"] === "applied" && JSON.parse(data.store["jf-notes"])["sample-3"] === "Ask Ana" && /Jordan/.test(data.store["jf-cvrec"] || ""), Object.keys(data.store));
+  const line = await frame.locator("#made").innerText(), offers = await body.evaluate((b) => [b.textContent.replace(/\s+/g, " "), b.querySelectorAll("#made button").length, b.querySelector("#mvD").hidden]);
+  ok(say + "one line says that the board stays in this browser, and nothing offers to take it along", w.stays.test(line) && !w.moves.test(offers[0]) && !offers[1] && offers[2], [line, offers.slice(1), offers[0].match(w.moves)]);
   await frame.locator("#moreB").click(); await frame.locator("#cvB").click();
   await frame.locator("#cvf").setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: onePage() });
   await frame.locator("#cvst", { hasText: /\d{3}/ }).waitFor().catch(() => {});
   ok(say + "the board reads a CV in a PDF", /\b8\d\d\b/.test(await frame.locator("#cvst").innerText()), await frame.locator("#cvst").innerText());
   ok(say + "no error", !errors.length, errors);
   await context.close();
+
+  const back = await start("job-funnel", SAVED);
+  await back.frame.locator(".card").first().waitFor({ state: "attached" });
+  const now = await back.page.evaluate(() => ({ ...localStorage })), lost = Object.keys(SAVED).filter((k) => now[k] !== SAVED[k]), card = await back.frame.locator('.card[data-id="sample-3"]').count();
+  ok(say + "a board that was saved here before opens as it was", card === 1 && !lost.length && !back.errors.length, [card, lost, back.errors]);
+  await back.context.close();
 };

@@ -246,9 +246,10 @@ async function boxes(browser, origin) {
 // The page of all projects, and what a shared link shows.
 async function whole(browser, origin, root, shots) {
   const list = readList(), here = Object.keys(real.projects), all = [];
-  const see = async (at, { locale = "en-US", width = 390, script = true } = {}) => {
+  const see = async (at, { locale = "en-US", width = 390, script = true, saved } = {}) => {
     const context = await browser.newContext({ viewport: { width, height: 800 }, locale, reducedMotion: "reduce", javaScriptEnabled: script, serviceWorkers: "block" }), errors = [];
     await context.route((u) => u.origin !== origin && u.protocol.startsWith("http"), (r) => r.abort());
+    if (saved) await context.addInitScript((all) => { if (window === window.top) for (const [k, v] of Object.entries(all)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, saved);
     const page = await context.newPage(); page.setDefaultTimeout(6000);
     page.setDefaultNavigationTimeout(15000);   // the pages load side by side, and the guide is heavy
     page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
@@ -304,8 +305,8 @@ async function whole(browser, origin, root, shots) {
   // claude.ai, and says so in the language of the page. The word of a button never promises what does not happen here.
   const later = [];   // these open many tabs, so they run one at a time when the others are done: together they made a slow computer miss its time
   for (const [to, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
-    const start = async (id) => {
-      const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale }); await page.waitForURL(new RegExp(`#${id}`));
+    const start = async (id, saved) => {
+      const { context, page, errors } = await see(`${real.projects[id]}/${to}/`, { locale, saved }); await page.waitForURL(new RegExp(`#${id}`));
       await context.route("https://claude.ai/**", (r) => r.fulfill({ contentType: "text/html", body: "claude.ai" }));
       const frame = page.frameLocator(`#frames iframe[src^="projects/${id}/"]`);
       const out = async (link) => { await link.waitFor(); const words = await link.innerText(), high = (await link.boundingBox()).height, [tab] = await Promise.all([context.waitForEvent("page"), link.click()]); await tab.waitForURL(/claude\.ai/); const at = new URL(tab.url()); await tab.close(); return at.hostname === "claude.ai" && at.hash === `#site--${id}` && /claude\.ai/.test(words) && high >= 43.5; };
@@ -369,6 +370,12 @@ async function whole(browser, origin, root, shots) {
     }
     const { context, page } = await see(`${LESS}#about`), links = await page.locator("a[href^='https://claude.ai/artifact/']").evaluateAll((all) => all.map((a) => a.hash));
     ok("each link to claude.ai says that the person comes from the site, so there is a way back", links.length >= 1 && links.every((h) => h.startsWith("#site--")), links);
+    await context.close();
+  })());
+  // What a person saves stays where it was saved, so the view that takes work in is only on claude.ai. Its old address opens the front page.
+  all.push((async () => {
+    const { context, page, errors } = await see("#progress"), has = await page.evaluate(() => [document.querySelectorAll("[id^=bring]").length, typeof takesProgress, document.querySelector("main").checkVisibility() || document.querySelector("#slides").checkVisibility(), Object.keys(window.PORTFOLIO).filter((k) => /copy|bring$/.test(k))]);
+    ok("the site has no view that takes saved work in, and its address opens the front page", has[0] === 0 && has[1] === "undefined" && has[2] && !has[3].length && !errors.length, [has, errors]);
     await context.close();
   })());
   // The count of visits: what it sends, when, and that the page does not need it.

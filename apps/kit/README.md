@@ -22,8 +22,7 @@ The example postings, the event sources and the ideas board stay in the database
 ## On the site, without Claude
 
 - `AWAY` in `page.js` is the way to the kit on claude.ai. There, a button for the advisors copies its question and shows that way beside it.
-- A plan goes from one address to the other in one file. "Save a copy of my plan" makes it, with all five plans, and "Bring a plan" opens the view of the portfolio that takes it. What is there already is never lost.
-- The page never says that a plan goes along by itself.
+- A plan stays in the browser where the person saved it. The Overview, Today and the page of the advisors say so, and nothing moves it to the other address.
 
 ## Rules for the app code
 

@@ -107,8 +107,8 @@ It does not move for a person who asks for less motion. High contrast takes each
 
 Each project had a page of its own before this one, at its own address (`url` in `projects.json`). The projects are used here, so `moved/` makes a page for each older address. It says that the project moved, and its button opens the same project here, and the same part of it.
 
-- **Work first:** `saved.js` lists the names that each project saves in the browser, and which of them are a person's work. When the older page finds work, it says what it is and gives a copy. A person pastes the copy in `#progress`, here. `#progress` also takes the file that the kit makes with "Save a copy of my plan", on the site and on claude.ai (`copy` in `bring.js`). It can also be a file, where claude.ai lets the page save one.
-- **`#progress`:** `progress.js` has its texts, and `bring.js` does the work. It refuses any text that an older page did not make. When something is here already, it asks, keeps a copy of it, and has a button that brings it back.
+- **Work first:** `saved.js` lists the names that each project saves in the browser, and which of them are a person's work. When the older page finds work, it says what it is and gives a copy. A person pastes the copy in `#progress`, here. It can also be a file, where claude.ai lets the page save one.
+- **`#progress`:** it is only on claude.ai, and the site leaves it out (`build.js`). `progress.js` has its texts, and `bring.js` does the work. It refuses any text that an older page did not make. When something is here already, it asks, keeps a copy of it, and has a button that brings it back.
 - **The Job Funnel** reads a file of its own data. `#progress` hands it the text when the board opens, and the board asks its own question.
 - **Nothing is deleted, and nobody is moved without a press.** The build stops when the page of a move can do either.
 - **A new name:** when a project saves something new, add the name to `saved.js`. The build stops when a project is not in the list.

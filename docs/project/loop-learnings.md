@@ -2,6 +2,11 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270101: saved work stays where it was saved
+
+- **Learned:** two addresses for one project brought a file that moves a plan, then a view that takes it, a line that explains it and three tests. The owner saw one request for a test of it, asked what it was, and took it out. A feature that only exists because there are two places needs the owner's word before its code.
+- **Rule or check changed:** `npm run test:site` fails when a page offers to move saved work, and opens plans and a board from before the change. The view for the older pages is only on claude.ai. The plan is `docs/plan/270101-saved-work-stays.md`.
+
 ## 270101: the Job Funnel opens on the site with made-up jobs
 
 - **Learned:** the jobs of `sample/` were made for tests, and nothing on the page said so. A page for everyone has to say it in the list, in each job, in the first dialog and in the help.

@@ -1,5 +1,5 @@
-// A board of the Job Funnel goes in one file from claude.ai to the site and back, in Chromium (carry-smoke.js gives the pages). Then wrong
-// files and damaged saved boards: the page opens after each one, nothing in the file runs, and a file that is not whole changes nothing.
+// Wrong files and damaged saved boards of the Job Funnel, in Chromium (broken-smoke.js gives the pages): the page opens after each one,
+// nothing in the file runs, and a file that is not whole changes nothing.
 const AT = "job-funnel/", TAG = '"><img src=x onerror="top.ran=1"><script>top.ran=1</script>';
 const role = (t) => ({ t, c: "Example & Sons", d: "2026-12-20" }), story = { id: "s1", title: "The day we cut the queue", s: "a", t: "b", a: "c", r: "d" };
 const BOARD = {
@@ -34,7 +34,7 @@ const STORED = {
   "markup": texts(BOARD, (v) => withIds(marked(v))),
 };
 
-module.exports = async function board({ open, there, url, check, frameOf }) {
+module.exports = async function board({ open, url, check, frameOf }) {
   const parts = (page) => page.evaluate((at) => Object.fromEntries(Object.entries({ ...localStorage }).filter(([k]) => k.startsWith(at)).map(([k, v]) => [k.slice(at.length), v])), AT);
   const own = ({ "jf-board-at": a, "jf-board-base": b, ...rest }) => JSON.stringify(Object.entries(rest).sort());
   const ran = async (page) => (await Promise.all(page.frames().map((f) => f.evaluate(() => top.ran || window.ran || Object.prototype.ran || 0).catch(() => 0)))).some(Boolean);
@@ -42,7 +42,7 @@ module.exports = async function board({ open, there, url, check, frameOf }) {
   const choose = async (page, text, yes = true) => {
     await page.evaluate(() => { location.hash = "#progress"; document.querySelector("#bring-say").textContent = ""; document.querySelector("#bring-open").replaceChildren(); });
     await page.setInputFiles("#bring-file", { name: "board.json", mimeType: "application/json", buffer: Buffer.from(text) });
-    await page.waitForFunction(() => document.querySelector("#bring-open a") || /not a whole copy/.test(document.querySelector("#bring-say").textContent));
+    await page.waitForFunction(() => document.querySelector("#bring-open a") || /not the whole text/.test(document.querySelector("#bring-say").textContent));
     if (!await page.locator("#bring-open a").count()) return "refused";
     await page.evaluate(() => { location.hash = "#job-funnel"; });
     const frame = await frameOf(page, "job-funnel"), said = async () => (await frameOf(page, "job-funnel")).evaluate(() => [document.querySelector("#mvS").textContent, !document.querySelector("#mvYes").hidden]).catch(() => ["", false]);
@@ -68,24 +68,9 @@ module.exports = async function board({ open, there, url, check, frameOf }) {
     if (!await frame.waitForSelector(".card", { state: "attached", timeout: 5000 }).then(() => true, () => false)) empty.push("board");
     return empty;
   };
-  const trip = async (toClaude) => {
-    const at = `a board goes ${toClaude ? "to" : "from"} claude.ai: `, errors = [], from = await open((toClaude ? there : url) + "#job-funnel", { who: toClaude ? null : {}, seed: texts(BOARD), at: AT, locale: "en-US" }, errors);
-    const frame = await frameOf(from, "job-funnel");
-    await frame.evaluate(() => document.querySelector("#mvB").click());
-    let text;
-    if (toClaude) { const [d] = await Promise.all([from.waitForEvent("download"), frame.click("#mvSave")]); text = require("fs").readFileSync(await d.path(), "utf8"); }
-    else { await frame.click("#mvSave"); text = (await (await from.waitForFunction(() => window.saved)).jsonValue()).text; }
-    const into = await open((toClaude ? url : there) + "#job-funnel", { who: toClaude ? {} : null, at: AT, locale: "en-US" }, errors), end = await choose(into, text), got = await parts(into), was = texts(BOARD);
-    const words = (s) => ["jf-stage", "jf-star", "jf-notes", "jf-role", "jf-moved"].map((k) => JSON.stringify(Object.entries(JSON.parse(s[k] || "{}")).sort())).join("|");
-    check(at + "stages, stars, notes and titles come along, letter by letter", /Your data is here/.test(end) && words(got) === words(was), [end, got]);
-    check(at + "the CV, the stories and the answers come along", JSON.parse(got["jf-cvrec"]).basics.summary === "Words of Ana" && JSON.parse(got["jf-coach"]).stories[0].title === story.title && JSON.parse(got["jf-profile"]).name === "Ana", got);
-    check(at + "a role that the list there does not have still shows with its title", await (await frameOf(into, "job-funnel")).waitForFunction(() => /Coach of AI teams/.test(document.querySelector("#board").textContent)).then(() => true, () => false), null);
-    check(at + "no page errors", !errors.length, errors);
-    await from.context().close(); await into.context().close();
-  };
   const files = async () => {
     for (const [name, text] of Object.entries(CAN_OPEN)) {
-      const at = `a board file with ${name}: `, errors = [], page = await open(there + "#job-funnel", { seed: texts(BOARD), at: AT, locale: "en-US" }, errors), end = await choose(page, text), empty = await walk(page);
+      const at = `a board file with ${name}: `, errors = [], page = await open(url + "#job-funnel", { seed: texts(BOARD), at: AT, locale: "en-US" }, errors), end = await choose(page, text), empty = await walk(page);
       check(at + "nothing in it runs, and each view opens", !empty.length && !errors.length && !await ran(page), [end, empty, errors]);
       await choose(page, file(texts(BOARD)));
       check(at + "a good file still comes in after it", /Ana said/.test((await parts(page))["jf-notes"]) && !(await walk(page)).length && !errors.length, errors);
@@ -93,7 +78,7 @@ module.exports = async function board({ open, there, url, check, frameOf }) {
     }
   };
   const refused = async () => {
-    const errors = [], page = await open(there + "#job-funnel", { seed: texts(BOARD), at: AT, locale: "en-US" }, errors);
+    const errors = [], page = await open(url + "#job-funnel", { seed: texts(BOARD), at: AT, locale: "en-US" }, errors);
     await walk(page); const was = own(await parts(page));
     for (const [name, text] of Object.entries(REFUSED)) {
       const end = await choose(page, text, false);
@@ -104,11 +89,10 @@ module.exports = async function board({ open, there, url, check, frameOf }) {
   };
   const stored = async () => {
     for (const [name, seed] of Object.entries(STORED)) {
-      const at = `a saved board with ${name}: `, errors = [], page = await open(there + "#job-funnel", { seed, at: AT, locale: "es-AR" }, errors), empty = await walk(page);
+      const at = `a saved board with ${name}: `, errors = [], page = await open(url + "#job-funnel", { seed, at: AT, locale: "es-AR" }, errors), empty = await walk(page);
       check(at + "each view opens, and nothing runs", !empty.length && !errors.length && !await ran(page), [empty, errors]);
       await page.context().close();
     }
   };
-  await Promise.all([trip(false), trip(true)]);
   await Promise.all([files(), refused(), stored()]);
 };
