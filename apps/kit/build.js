@@ -49,7 +49,7 @@ function typeScale(css) {
   });
 }
 
-function kit() {
+function kit(full) {
   const { out, problems } = kitPage();
   if (problems.length) throw new Error(problems.join("; "));
   const row = out.match(/<div class="tabs" role="tablist" aria-label="Sections">\n\s*([\s\S]*?)\n\s*<\/div>/)[1];
@@ -81,8 +81,7 @@ function kit() {
       "nextHTML()"],
     ['$t("Choose your own plan")', '$t("See all five plans")'],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
-    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n<script>
-${content.script()}</script>\n<script id="theme-early">`],
+    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n${full ? `<script>\n${content.script()}</script>\n` : ""}<script id="theme-early">`],
     // A date that is no date shows nothing. It came from a damaged store, and it stopped the whole view.
     ['MF=new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"});', 'MF=(f=>({format:d=>isNaN(d)?"":f.format(d)}))(new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"}));'],
     // The notes about an item show whole. content.js holds their length.
@@ -96,10 +95,12 @@ ${content.script()}</script>\n<script id="theme-early">`],
   return page.replace(/(<style>)([\s\S]*?)(<\/style>)/g, (_, a, css, z) => a + typeScale(css) + z);
 }
 
-function build(dest) {
+// "full" puts the news, the Library additions and the check dates of content/ in the page, as in both public pages. The suites in tests/
+// count the Library and the news of the source, so without it the page is the kit alone.
+function build(dest, { full = false } = {}) {
   if (fs.existsSync(dest) && fs.readdirSync(dest).length) throw new Error(dest + " is not empty; give a new folder");
   fs.mkdirSync(dest, { recursive: true });
-  fs.writeFileSync(path.join(dest, "index.html"), kit());
+  fs.writeFileSync(path.join(dest, "index.html"), kit(full));
 }
 
 if (require.main === module) {
@@ -108,7 +109,7 @@ if (require.main === module) {
     console.error("usage: node apps/kit/build.js <new folder>");
     process.exit(2);
   }
-  build(dest);
+  build(dest, { full: true });
   console.log(`built ${dest}`);
 }
 
