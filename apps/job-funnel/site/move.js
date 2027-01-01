@@ -28,11 +28,6 @@ function count({store,docs}){const b=parse(docs.board?docs.board.json:'')||{},of
 /* the account part. A part that cannot be read stops the save, because a file with a hole looks complete */
 async function readDocs(){const out={};if(!await soon(H.account()))return null;
   await Promise.all(DOCS.map(async n=>{const st=await H.doc(n),d=st&&await soon(st.load());if(d&&d.json)out[n]={json:String(d.json),updatedAt:+d.updatedAt||0}}));return out}
-/* a made-up job stays here, and so does the CV version for it: in a real search it would be a role that nobody can find */
-const isMade=id=>/^sample-\d+$/.test(id);
-const onlyReal=s=>{for(const k of['jf-cvrec','jf-cvrec-aside']){const r=parse(s[k]||'');if(isObj(r)&&Array.isArray(r.apps)&&r.apps.some(a=>a&&isMade(a.jobId)))s[k]=JSON.stringify({...r,apps:r.apps.filter(a=>!(a&&isMade(a.jobId)))})}
-  const c=parse(s['jf-coach-sel']||'');if(isObj(c)&&isMade(String(c.target||'').slice(2))){delete c.target;s['jf-coach-sel']=JSON.stringify(c)}
-  for(const k of Object.values(BOARD)){const o=parse(s[k]||'');if(isObj(o))s[k]=JSON.stringify(Object.fromEntries(Object.entries(o).filter(([id])=>!isMade(id))))}return s};
 const readStore=()=>{const s={};Object.keys(KEYS).forEach(k=>{const v=get(k);if(v!==null)s[k]=v});
   /* the browser refused to keep the board, so the file takes it from the screen */
   if(H.lost&&H.lost()){const b=H.board();for(const[n,k]of Object.entries(BOARD))s[k]=JSON.stringify(b[n]||{});s['jf-board-at']=String(Date.now())}
@@ -46,9 +41,9 @@ function newest({store,docs}){const s={...store},d={...docs},when=t=>{const o=pa
   return{store:s,docs:d}}
 
 async function save(){say('Getting your data…');let docs;try{docs=await readDocs()}catch(e){return say('Your account did not answer, so no file was saved. Try again.')}
-  const made=!!(H.made&&H.made()),day=new Date().toISOString(),name='job-funnel-data-'+day.slice(0,10)+'.json',here=readStore(),f=newest({store:made?onlyReal(here):here,docs:docs||{}}),text=JSON.stringify({app:'job-funnel',v:1,at:day,store:f.store,docs:docs?f.docs:{}});
+  const day=new Date().toISOString(),name='job-funnel-data-'+day.slice(0,10)+'.json',f=newest({store:readStore(),docs:docs||{}}),text=JSON.stringify({app:'job-funnel',v:1,at:day,store:f.store,docs:docs?f.docs:{}});
   try{if(!await H.download(name,text)){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}catch(e){return say('The file was not saved. Try again.')}
-  say(`Saved ${name}: ${count(f)}. It holds your CV and notes, so keep it private.${made?' The made-up jobs stay here. To load it, open ⋯ on the other page of the Job Funnel and choose Back up my job data.':docs?'':' This page cannot use your Claude account, so the file holds what this browser has.'}`)}
+  say(`Saved ${name}: ${count(f)}. It holds your CV and notes, so keep it private.${docs?'':' This page cannot use your Claude account, so the file holds what this browser has.'}`)}
 
 /* the file as {store,docs,at} with known names only, or null when any part of it is not right */
 function read(text){const f=text.length<=MAX?parse(text):null;if(!isObj(f)||f.app!=='job-funnel'||f.v!==1||!isObj(f.store)||!isObj(f.docs))return null;

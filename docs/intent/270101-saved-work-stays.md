@@ -16,7 +16,7 @@ Each page is simpler. What a person saves stays in the browser, or in the accoun
 - Build, scripts or release steps: none
 
 ## Constraints
-Nobody loses a plan or a board that is in a browser or an account. The backup in Settings of the kit and the one of the Job Funnel stay, as they were before 1 January 2027. The view on claude.ai that takes in work from the older pages stays. The repairs of that day that protect saved work stay: three copies of before, a file with a damaged part is refused, and the mark for an account that went away.
+Nobody loses a plan or a board that is in a browser or an account. The backup on Today in the kit and the one of the Job Funnel stay, as they were before 1 January 2027. The view on claude.ai that takes in work from the older pages stays. The repairs of that day that protect saved work stay: three copies of before, a file with a damaged part is refused, and the mark for an account that went away.
 
 ## Open questions
 - none

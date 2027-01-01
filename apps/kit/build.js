@@ -61,21 +61,18 @@ function kit(full) {
     ["careers:renderCareers,", 'careers:()=>AWAY?rolesAway():renderCareers(),"first90":renderFirst90,'],
     [row, tabRow(row)],
     ['<section id="sec-careers"', '<section id="sec-first90" aria-labelledby="tab-first90" hidden></section>\n      <section id="sec-careers"'],
-    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+aheadHTML()+carryHTML()+'<div class="pick-grid ov-grid">'`],
+    [`'<div class="pick-grid ov-grid">'`, `leaveHTML()+aheadHTML()+keptHTML()+'<div class="pick-grid ov-grid">'`],
     // A person whose last view was a job view starts on the Overview, because the note about the move is there.
     ['setTab(RENDER[savedTab]?savedTab:"today",true);', 'setTab(RENDER[savedTab]?savedTab:/^jf-/.test(savedTab||"")?"overview":"today",true);'],
     ...require("./texts.js"),
-    // On the site of the portfolio, Claude does not answer: each part that needs it leads to claude.ai (AWAY in page.js). And a backup holds all the plans, when the portfolio can make it.
+    // On the site of the portfolio, Claude does not answer: each part that needs it leads to claude.ai (AWAY in page.js).
     ['if(ok)inp.placeholder=$t("Ask ")+persona().n+"…";', 'if(ok)inp.placeholder=$t("Ask ")+persona().n+"…";askAway();'],
     ['()=>{status($t("Could not copy here."));});}', '()=>{status($t("Could not copy here."));if(AWAY&&a&&a.tagName==="BUTTON"){askedAway(a);a.textContent=$t("Could not copy here");}});}'],
     ['guideOff($t("The advisory board answers when this page is open inside Claude. Everything else works without it."))', 'guideOff(AWAY?"":$t("The advisory board answers when this page is open inside Claude. Everything else works without it."))'],
     ['a.textContent=$t("Prompt copied");', 'askedAway(a);'],
-    ['function offlineHTML(){if(!dbOff)return"";', 'function offlineHTML(){if(!dbOff)return"";if(AWAY&&!keepBad)return keptHTML();'],
+    ['function offlineHTML(){if(!dbOff)return"";', 'function offlineHTML(){if(!dbOff)return"";if(AWAY&&!keepBad)return keptHTML(true);'],
     [`<button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button>`, `'+(AWAY?"":'<button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button>')+'`],
     ['catch(e){dlApi=null;}\n  return dlApi;}', 'catch(e){dlApi=null;}\n  if(!dlApi&&AWAY)dlApi={save:saveHere};return dlApi;}'],
-    ['name=K[0](),text=K[1](),dl=await dlGet();', 'name=K[0]();let text;if(window.PORTFOLIO_COPY&&kind==="backup"){fileMsg={kind:kind,text:"",note:$t("Making the file. It can take some seconds.")};renderSettings();}try{text=await K[1]();}catch(e){text=null;fileMsg={kind:kind,text:"",note:$t("Your account did not answer, so no file was saved. Try again.")};return"text";}if(!text){fileMsg={kind:kind,text:"",note:$t("There is no plan to save yet. Tick or write something first.")};return"text";}const dl=await dlGet();'],
-    ['()=>"ai-coach-kit-backup-"+GOAL+"-"+isoToday()+".json",()=>backupText()', '()=>"ai-coach-kit-backup-"+(window.PORTFOLIO_COPY?"":GOAL+"-")+isoToday()+".json",()=>window.PORTFOLIO_COPY?window.PORTFOLIO_COPY(unkept()):backupText()'],
-    ['$t("Saved. Keep it somewhere safe. The kit cannot load this file. You can open it and copy your words from it.")', '(window.PORTFOLIO_COPY?$t("Saved. It has all your plans and notes, so keep it private. To load it, press Bring a plan at the end of the page, here or at the other address of the kit."):$t("Saved. Keep it somewhere safe. The kit cannot load this file. You can open it and copy your words from it."))'],
     // The Overview opens on the one thing of this week (page.js), not on a choice. The line about the plan of this weekday goes too: Today has it.
     ["'<div class=\"sec-h\"><p class=\"eyebrow\">'+$t(\"AI Coach Kit\")+'</p><h2>'+$t(\"Overview\")+'</h2><p>'+$t(\"Pick the change you want to work on. Each weekday is one card's one-hour session, so the week covers all five. You can come back here at any time.\")+'</p></div>'\n   +'<p class=\"small muted\">'+(di<0?$t(\"No session on weekends.\"):$f($t(\"Today is {d}: {c}.\"),{d:$t(OV_DAYS[di]),c:$t(OV_CARD[OV_SESSION[di]])}))+'</p>'",
       "nextHTML()"],

@@ -133,8 +133,8 @@ function page(projects, site) {
     claude: JSON.stringify(Object.fromEntries((site?.claude || []).map((id) => [id, `${HUB}#${MARK}${id}`]))),
     saved: script("saved.js"),
     address: script("address.js"),
-    bring: script("bring.js"),
-    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + progress.view(site) + "\n" + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
+    bring: site ? "" : script("bring.js"),   // the older pages lead to claude.ai, so only that page takes their work in
+    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + (site ? "" : progress.view() + "\n") + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
     widths: JSON.stringify(small.WIDTHS),
   };

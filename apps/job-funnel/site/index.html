@@ -498,8 +498,8 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
 .mvb p{margin:0;flex:1 1 320px}.mvb a{text-decoration:none}
 .mvb[hidden],body.cvmode .mvb{display:none}
 #madeA{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}#madeA[hidden]{display:none}#madeL a{color:inherit;text-decoration:none}#made .chip{height:44px}
-/* on a phone the menu has it, and the board comes sooner */
-@media(max-width:599px){#made [data-mv]{display:none}#made{margin:4px 16px;padding:5px 10px;font-size:13px;line-height:1.4}}
+/* on a phone the board comes sooner */
+@media(max-width:599px){#made{margin:4px 16px;padding:5px 10px;font-size:13px;line-height:1.4}}
 #pfh:focus{outline:none}
 .cvv iframe{flex:1;width:100%;min-height:0;border:1px solid var(--line2);border-radius:14px;background:var(--card);box-shadow:var(--sh2)}
 .cvv .cvload{margin:auto;color:var(--mute)}
@@ -566,7 +566,7 @@ body.cvmode .bar,body.cvmode #board,body.cvmode .health,body.cvmode .meter,body.
 <div class="mvb" id="mvO" role="region" aria-label="Bring your saved data" hidden><p>Did you use the Job Funnel page before? Save your data to a file there, and load the file here.</p><button type="button" class="chip" data-mv="pick">Load my data file</button><button type="button" class="chip" data-mv="no">No, thank you</button></div>
 <p id="nokeep" role="alert" hidden>This browser does not keep your board. Its storage is full or blocked, for example in a private window. <button type="button" class="chip" data-mv="open">Save my data to a file</button></p>
 <p id="untitled" role="status" hidden>Your roles that left the list with no saved title: <b id="untitledN"></b>. Their stages and notes are still on this board.</p>
-<p id="made" role="note" hidden><b>These jobs are made up,</b> so you can try the board. <span id="madeA" hidden>The real list is on claude.ai, and what you save here stays in this browser. <span id="madeL"></span> <button type="button" class="chip" data-mv="open">Take my board along</button></span></p>
+<p id="made" role="note" hidden><b>These jobs are made up,</b> so you can try the board. <span id="madeA" hidden>The real list is on claude.ai, and what you save here stays in this browser. <span id="madeL"></span></span></p>
 <p id="needcv" role="region" aria-label="Add your CV" hidden>These roles are not ranked for you yet. <button type="button" class="chip" id="needcvB">Add your CV to rank them</button></p>
 <main class="board" id="board" tabindex="-1" aria-label="Job board"><div class="loading" role="status"><p>Loading the roles…</p><div></div><div></div><div></div><div></div></div></main>
 <section class="cvv" id="cvv" aria-label="CV editor" hidden></section>
@@ -933,7 +933,7 @@ if(!RM)document.documentElement.classList.add('boot');setTimeout(()=>document.do
 /* the jobs of sample/ say so in their own file. They get the age that they had on the day of their writing, on any day */
 let MADE=false;const AWAY=window.PORTFOLIO_CLAUDE||null;
 function sayMade(){MADE=true;const t=$('#liveTag');t.textContent='Made-up jobs';t.title='Ten examples, to show how the board works';for(const id of ['#made','#madeD','#madeH'])$(id).hidden=false;
-  if(AWAY&&!$('#madeL').firstChild){$('#madeL').append(AWAY.link('Open the real list on claude.ai ↗','chip'));$('#madeA').hidden=false}}
+  if(AWAY&&!$('#madeL').firstChild){$('#madeL').append(AWAY.link('Open the real list on claude.ai ↗','chip'));$('#madeA').hidden=false;$('#mvD').hidden=true}}
 function showAge(base){const t=$('#liveTag'),d=/^\d{4}-\d\d-\d\d$/.test(base||'')?base:'';if(!t||!d)return;const n=daysAgo(d);t.textContent=`Jobs from ${new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`;t.classList.toggle('old',n>14);t.title=n>14?`This list is ${n} days old. Check that a role is still open.`:'The day this list of roles was collected'}
 B.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 {const D=$('#dlg');let was=false;new MutationObserver(()=>{const on=D.classList.contains('on');if(on&&!was&&!RM){D.classList.add('enter');clearTimeout(D._e);D._e=setTimeout(()=>D.classList.remove('enter'),900)}was=on}).observe(D,{attributes:true,attributeFilter:['class']})}
@@ -1185,7 +1185,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,made:()=>!!AWAY,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},

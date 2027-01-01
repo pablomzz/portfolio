@@ -435,8 +435,8 @@
    "name": "no message promises a way back that the kit does not have",
    "file": "src/app/20f-files.js",
    "never": "Restore it from Settings",
-   "gone": "Settings loads no backup, so the sentence can only go away or the loading comes back",
-   "source": "Nothing in apps/kit/src/app reads a backup file. In the portfolio, the view Bring your work does, and the page says so there.",
+   "gone": "no part of the kit loads a backup, so the sentence can only go away or the loading comes back",
+   "source": "Nothing in apps/kit/src/app reads a backup file.",
    "find": "The kit cannot load this file",
    "from": "The message after a backup said that Settings restores it, and #38 took that out. Found on 23 December 2026, repaired in round 5."
   },
@@ -938,18 +938,6 @@
     "2027-01-04"
    ],
    "source": "The files of apps/kit/content/ are what the owner read. A check is a date, so the newer one is right."
-  },
-  {
-   "name": "in the portfolio the file has all the plans, and the message says where it loads",
-   "run": "(()=>{const files=[],save=atOnce('fileSave','dlGet',()=>({save:(o)=>files.push(o)}));day('2026-12-23');window.PORTFOLIO_COPY=()=>'all the plans';const said=save('backup'),note=fileMsg.note;delete window.PORTFOLIO_COPY;return [said,files[0].filename,files[0].data,/Bring a plan/.test(note),/cannot load/.test(note)]})()",
-   "want": [
-    "saved",
-    "ai-coach-kit-backup-2026-12-23.json",
-    "all the plans",
-    true,
-    false
-   ],
-   "source": "The portfolio packs each saved part of the project (apps/portfolio/bring.js), and its view Bring your work takes the file."
   }
  ],
  "known": []

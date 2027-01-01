@@ -8,7 +8,7 @@ const path = require("path");
 const { build, older } = require("./build.js");
 const { HUB } = require("../build.js");
 const { serve } = require("../../one-page/test-page.js");
-const carry = require("./carry-smoke.js");
+const broken = require("./broken-smoke.js");
 
 module.exports = async function moved({ browser, url, projects, dir, check, openPage, frameOf, claudeAi, AXE, shots }) {
   build(path.join(dir, "moved"));
@@ -129,6 +129,6 @@ module.exports = async function moved({ browser, url, projects, dir, check, open
     if (shots) fs.mkdirSync(shots, { recursive: true });
     await Promise.all([looks({ width: 320, colorScheme: "dark", locale: "es-AR" }), looks({ width: 390, colorScheme: "light", locale: "en-US" }), looks({ width: 1280, colorScheme: "light", locale: "es-AR" })]);
     await Promise.all([along({}), along({ out: true }), parts()]);
-    await carry({ browser, url, dir, check, openPage, frameOf, claudeAi });
+    await broken({ browser, url, check, openPage, frameOf, claudeAi });
   } finally { server.close(); }
 };
