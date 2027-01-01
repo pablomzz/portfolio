@@ -24,6 +24,8 @@ const repo = path.join(__dirname, "..", "..");
 const HUB = "https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz";
 // The site of apps/site/, and the projects that open on it. Its links to claude.ai carry MARK, as in #site--coreuta, so the page there has a way back.
 const HOME = require("../site/site.json"), MARK = "site--";
+// A project that opens on the site without its Claude parts is whole only on claude.ai, so a person who came from the site keeps it there.
+const WHOLE = Object.keys(HOME.projects).filter((id) => !HOME.claude.includes(id));
 const TEXTS = ["id", "name", "url", "folder", "label", "line", "idea", "about", "for", "start", "note", "colour"];
 const BOTH = ["name", "label", "line", "idea", "about", "for", "start", "note"];
 // The two groups of names, in their order. A name says first what its project shows, and then how it is called.
@@ -108,7 +110,7 @@ function slide(p, site) {
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
    <p class="say" ${es(p, "line")}>${esc(p.line)}</p>
    <p class="idea" ${es(p, "idea")}>${esc(p.idea)}</p>
-   <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${isAway(p, site) ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
+   <div class="act"><a ${door(p, site)}</span><span class="${isAway(p, site) ? "vh" : "who"}">&nbsp;<span ${es(p, "name")}>${esc(p.name)}</span></span></a><button type="button" aria-expanded="false" aria-controls="${p.id}-more" aria-label="Details: ${esc(p.name)}" data-es-label="Detalles: ${esc(p.es.name)}" data-es="Detalles">Details</button><a class="how" href="#${p.id}-built" aria-label="How it was built: ${esc(p.name)}" data-es-label="Cómo se hizo: ${esc(p.es.name)}" data-es="Cómo se hizo">How it was built</a>${site && p.needs?.sample ? `<span class="uses" ${es(p, "account")}>${esc(p.account)}</span>` : p.needs?.sample ? '<span class="uses" data-es="Usa Claude">Uses Claude</span>' : ""}</div>
    <a class="shot" ${wayTo(p, site)} tabindex="-1" aria-hidden="true"><img alt="" sizes="${SIZES.slide(p)}" width="${WIDE}" height="${HIGH}"></a>
    <div class="more" id="${p.id}-more" hidden><p ${es(p, "about")}>${esc(p.about)}</p>
     <dl><dt data-es="Para">For</dt><dd ${es(p, "for")}>${esc(p.for)}</dd><dt data-es="Primer paso">First step</dt><dd ${es(p, "start")}>${esc(p.start)}</dd><dt data-es="Dato">Good to know</dt><dd ${es(p, "note")}>${esc(p.note)}</dd>${isPast(p) ? '<dt data-es="Estado">Status</dt><dd data-es="Está discontinuado: todavía se puede abrir, y no recibe trabajo nuevo.">It is decommissioned: it still opens, and it gets no new work.</dd>' : ""}</dl></div>
@@ -127,7 +129,8 @@ function page(projects, site) {
     slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part, sizes: SIZES.card }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
     hub: site ? site.address : HUB,
     site: Boolean(site),
-    home: JSON.stringify(site ? null : { address: HOME.address, here: Object.keys(HOME.projects) }),
+    home: JSON.stringify(site ? null : { address: HOME.address, here: WHOLE }),
+    claude: JSON.stringify(Object.fromEntries((site?.claude || []).map((id) => [id, `${HUB}#${MARK}${id}`]))),
     saved: script("saved.js"),
     address: script("address.js"),
     bring: script("bring.js"),

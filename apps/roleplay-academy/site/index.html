@@ -34,8 +34,9 @@ h1{font-size:clamp(30px,5vw,46px)}h2{font-size:22px}h3{font-size:16px}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 textarea{resize:vertical;min-height:52px}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:color-mix(in srgb,var(--acc) 72%,#000);border-color:transparent;color:#fff}
+button,a.pri{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri,a.pri{background:color-mix(in srgb,var(--acc) 72%,#000);border-color:transparent;color:#fff}
+a.pri{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;text-wrap:balance}a.pri.big{box-sizing:border-box;width:100%;min-height:56px;font-size:18px;border-radius:14px}
 button.sm{min-height:36px;padding:0 10px;font-size:13px}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--moss);outline-offset:2px}
@@ -160,7 +161,7 @@ details summary{cursor:pointer}
 .cover{display:flex;gap:18px;align-items:center;margin-top:14px}.cover>div{flex:1}
 .pickrow{display:flex;gap:8px;align-items:center}.pickrow select{flex:1;font:600 18px Inter,sans-serif}.pickrow button{padding:0;width:44px;flex:none;border-radius:50%;font-size:20px}
 .second{width:100%;margin-top:10px;background:none}
-.tell{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--coach);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:15px}.tell button{margin-top:8px}
+.tell{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--coach);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:15px}.tell :is(button,a){margin-top:10px}.tell a{display:flex;width:fit-content}.tell.calm{padding:0;border:0;background:none;color:var(--mute)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .tok{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;min-height:60px;font-weight:500;font-size:14px;line-height:1.25}
 .tok small{display:block;font-size:12px;color:var(--mute)}.tok[aria-pressed=true]{border-color:var(--moss);box-shadow:inset 0 0 0 1px var(--moss)}
@@ -569,12 +570,18 @@ let sample=undefined,cur=null,hist=[],recap='',pending=null,busy=false,ch=null,m
 const call=(p,o,ms=60000)=>Promise.race([sample(p,o),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
 /* Without Claude there is no table. The message goes beside the button that a person pressed, with a scene to read. */
 let pressed=null,keys=false;
+/* On the site, the portfolio gives a link to this project on claude.ai. There each button that needs Claude is that link. */
+const ON_CLAUDE=window.PORTFOLIO_CLAUDE,OUT={continue:['Play on claude.ai ↗','Jugar en claude.ai ↗'],demoPlay:['Play on claude.ai ↗','Jugar en claude.ai ↗'],free:['Free play on claude.ai ↗','Juego libre en claude.ai ↗'],rPlan:['Write my plan on claude.ai ↗','Escribir mi plan en claude.ai ↗']};
+if(ON_CLAUDE)$('due').previousElementSibling.append(' They open on claude.ai.');
+if(ON_CLAUDE)for(const id in OUT){const b=$(id),a=ON_CLAUDE.link('',b.className);a.id=id;a.style.cssText=b.style.cssText;a.addEventListener('click',e=>e.stopImmediatePropagation());b.replaceWith(a);
+  if(!a.matches('.big'))a.insertAdjacentHTML('afterend','<p class="mute">You need a Claude account there. What you write here does not go along.</p>')}
+const sayOut=()=>{if(ON_CLAUDE)for(const id in OUT)$(id).textContent=OUT[id][+isES()]};
 addEventListener('click',e=>{pressed=e.target.closest&&e.target.closest('button')},true);
 addEventListener('keydown',()=>{keys=true},true);addEventListener('pointerdown',()=>{keys=false},true);
 function tellAI(text){const box=$('noAI'),near=pressed&&pressed.closest('#home')?pressed.closest('.path5,.due,.views')||pressed:$('demoBtn');
   (near.id==='continue'||near.id==='path'||near.closest('#shelf')?$('demoBtn'):near).after(box);box.classList.remove('hide');box.textContent='';
-  setTimeout(()=>{box.textContent=text;if(sample===null&&!box.closest('#v-play')){box.insertAdjacentHTML('beforeend','<br><button type="button" class="sm">Read an example scene</button>');box.querySelector('button').onclick=demo}if(pressed)box.scrollIntoView({block:'nearest'})},30)}
-const needClaude=()=>isES()?'Para jugar hace falta una cuenta de Claude. Iniciá sesión y abrí esta página en claude.ai. Mientras tanto, podés leer una escena de ejemplo.':'Playing needs a Claude account. Sign in, and open this page on claude.ai. Until then, you can read an example scene.';
+  setTimeout(()=>{box.textContent=text;box.classList.toggle('calm',!!ON_CLAUDE&&!pressed);const play=box.closest('#v-play');if(sample===null&&!play&&!ON_CLAUDE){box.insertAdjacentHTML('beforeend','<br><button type="button" class="sm">Read an example scene</button>');box.querySelector('button').onclick=demo}if(ON_CLAUDE&&pressed&&!play)box.append(ON_CLAUDE.link(isES()?'Practicar en claude.ai ↗':'Practise on claude.ai ↗','pri'));if(pressed)box.scrollIntoView({block:'nearest'})},30)}
+const needClaude=()=>ON_CLAUDE?pressed&&pressed.closest('.due')?isES()?'Los ejercicios están en claude.ai, y necesitan tu propia cuenta de Claude.':'The drills are on claude.ai, and they need your own Claude account.':isES()?'Los niveles se abren en claude.ai, y necesitan tu propia cuenta de Claude. Lo que hacés acá no pasa a la otra página. La escena de ejemplo y el tablero de Mesa real funcionan acá.':'The levels open on claude.ai, and they need your own Claude account. What you do here does not go along. The example scene and the Real table board work here.':isES()?'Para jugar hace falta una cuenta de Claude. Iniciá sesión y abrí esta página en claude.ai. Mientras tanto, podés leer una escena de ejemplo.':'Playing needs a Claude account. Sign in, and open this page on claude.ai. Until then, you can read an example scene.';
 const noAI=()=>{if(sample===undefined){tellAI(isES()?'Conectando con la mesa… probá de nuevo en un momento.':'Connecting to the AI table… try again in a moment.');return true}if(!sample){tellAI(needClaude());return true}return false};
 (window.claude?claude.use("sample"):Promise.resolve(null)).then(s=>{sample=s||null;if(!s)tellAI(needClaude());else $('noAI').classList.add('hide')}).catch(()=>{sample=null;tellAI('The AI table could not load. You can read an example scene.')});
 
@@ -613,7 +620,7 @@ function home(){
   $('prog').textContent=next?'':isES()?'¡Completaste este juego! Probá el siguiente de la lista.':`Academy complete! Try the next one in the list.`;
   const sv=st.saves[(next||{}).id];
   $('continue').textContent=next?(sv?tr('Continue'):tr('Play'))+': '+Lt(next):isES()?'Volver a jugar la partida':'Replay the one-shot';
-  $('continue').onclick=()=>start(next||lv[4]);
+  $('continue').onclick=()=>start(next||lv[4]);sayOut();
   const now=Date.now(),due=SK.filter(k=>st.skills[k].n&&st.skills[k].due<=now&&st.skills[k].m<0.85).slice(0,3);
   const weak=due.length?due:SK.filter(k=>!st.skills[k].n).slice(0,3);
   $('due').innerHTML=weak.map(k=>{const dr=DRILLS.find(x=>x.sk===k);return dr?`<button type="button" class="lv" data-dr="${dr.id}"><span class="n">${due.length?'Due today':'New skill'} · ${esc(SKILLS[k])}</span><b>${esc(dr.t)}</b><span class="sy">2 minutes</span></button>`:''}).join('');
@@ -693,7 +700,7 @@ const ROLE={
  player:'The human plays ONE character. You are the game master and voice every other character and the world. Never decide the human character\'s actions, words or feelings.',
  solo:'Solo oracle play. The human is player and narrator. You only describe consequences briefly; when the human asks a yes/no question, request an oracle roll (roll with stat "Oracle", value 0). Encourage them to narrate outcomes themselves.',
  shared:'Shared narration without a fixed game master. You play two other participants with names and characters. Alternate who frames scenes; sometimes ask the human to frame a scene or decide how one ends.',
- gm:'The HUMAN IS THE GAME MASTER. You play exactly THREE player characters: the Actor (loves drama, secretly wants a romance subplot), the Quiet one (speaks little unless directly invited, secretly wants to solve the mystery alone), the Tactician (rules-minded, will challenge one ruling citing the rules). Reveal hidden agendas only if the GM engages. If the GM ignores a player for 3 turns, that player disengages ("*checks phone*"). Respond only as those players, in character and occasionally out of character as "(Player): ...". NEVER narrate the world, NPCs or outcomes. Ask questions and declare actions; ask the GM for rulings or rolls. "roll" must be null; the human uses the dice tray.'
+ get gm(){return `The HUMAN IS THE GAME MASTER. You play exactly THREE player characters: the Actor (loves drama, secretly wants ${kids()?'one big heroic moment':'a romance subplot'}), the Quiet one (speaks little unless directly invited, secretly wants to solve the mystery alone), the Tactician (rules-minded, will challenge one ruling citing the rules). Reveal hidden agendas only if the GM engages. If the GM ignores a player for 3 turns, that player disengages ("*checks phone*"). Respond only as those players, in character and occasionally out of character as "(Player): ...". NEVER narrate the world, NPCs or outcomes. Ask questions and declare actions; ask the GM for rulings or rolls. "roll" must be null; the human uses the dice tray.`}
 };
 function sheetTxt(){return ch?`${ch.name}: ${ch.concept}. Stats: ${(ch.stats||[]).map(s=>s.n+' '+s.v).join(', ')}. Tracks: ${(ch.tracks||[]).map(t=>t.n+' '+t.v+'/'+t.max).join(', ')}. Inventory: ${(ch.inventory||[]).join(', ')}`:'(not created yet)'}
 function prompt(action){

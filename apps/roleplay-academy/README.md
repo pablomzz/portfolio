@@ -11,7 +11,7 @@ A practice table for tabletop roleplaying games. A person chooses one of 17 game
 
 There is no saved play here. The page keeps each person's progress in their own browser. "Restart level" keeps the scene before it (`old` in the saved scene), so one press loses nothing. The player names in its examples are made up.
 
-Playing needs Claude. A copy that runs outside claude.ai shows the page and one example scene to read, and no game. `npm run check:pages` checks the page for personal details.
+Playing needs Claude. On the public site a person can read one example scene, see the 17 games and use the board for a real table. There each button for Claude leads to claude.ai. `npm run check:pages` checks the page for personal details.
 
 ## Change it and publish it
 

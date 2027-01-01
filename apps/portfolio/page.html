@@ -360,7 +360,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 // On a site of its own (apps/site/) there is no claude.ai around the page. A project that needs it has a slide that leads there.
 const SITE={{site}};
 // On claude.ai: the site, and the projects that open on it. marked is "site--" for a person who came from there (#site--coreuta).
-const HUB='{{hub}}',HOME={{home}};let marked='';
+const HUB='{{hub}}',HOME={{home}},CLAUDE={{claude}};let marked='';   // CLAUDE: on the site, the address on claude.ai of each project that opens here without its Claude parts
 const $=(s,at=document)=>at.querySelector(s),root=document.documentElement;
 const box=$('#slides'),slides=[...document.querySelectorAll('.slide')],names=[...document.querySelectorAll('.names button')],index=$('#index'),where=$('#where'),last=slides.length-1,me=$('#about'),app=$('#app'),stories=$('#stories'),frames=$('#frames');
 const still=matchMedia('(prefers-reduced-motion:reduce)'),byId=id=>slides.find(s=>s.id===id),running=new Map(),sounds=new Map();
@@ -660,6 +660,7 @@ window.PORTFOLIO={
  sounds,
  address:wayTo,
  leaves:there,
+ onClaude:id=>CLAUDE[id]||'',
  site:SITE,
  // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
  byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},

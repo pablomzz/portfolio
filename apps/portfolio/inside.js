@@ -1,9 +1,10 @@
-/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does five things:
+/* Runs first in each page of a project that the portfolio holds. build.js adds it, with the project's id. It does six things:
    - the project gets its own part of the browser storage, so two projects can use the same name for what they save;
    - the project gets its own part of the database, and the portfolio's connection to claude.ai;
    - a link to another project opens it in the portfolio;
    - a project that reads a file of its own data can take the one that the person brought to the view #progress;
-   - the address of the portfolio follows the screen of the project, so a reload or a shared link opens that screen.
+   - the address of the portfolio follows the screen of the project, so a reload or a shared link opens that screen;
+   - on the site, a project that needs Claude gets a link to itself on claude.ai, for its buttons that need Claude.
    Outside the portfolio it does nothing, so a project's page also works alone. */
 (function () {
   const id = document.currentScript.dataset.project, store = document.currentScript.dataset.store || id, other = document.currentScript.dataset.other;
@@ -183,6 +184,12 @@
 
   /* ---- what the person brought from an old page (bring.js): the text of the project's own file, once ---- */
   window.PORTFOLIO_BRINGS = () => host.PORTFOLIO.brought(id);
+
+  /* ---- "Open in Claude": on the site, the way to this same project on claude.ai, with the mark for the way back. Elsewhere it is null.
+     One piece for every project: a page calls link() with its own words, also when Claude cannot answer here. What a person typed does not
+     go along, so the page says that, or offers to copy it. ---- */
+  const address = host.PORTFOLIO.onClaude && host.PORTFOLIO.onClaude(id);
+  window.PORTFOLIO_CLAUDE = address ? { address, link: (words, className = "") => Object.assign(document.createElement("a"), { href: address, target: "_blank", rel: "noopener", textContent: words, className }) } : null;
 
   /* ---- the address: the portfolio hears the name of the screen that shows, and writes it in its own address. It is what the project has after
      its own #, or the name of its page when that is another one than index.html. A screen with no name there says it with PORTFOLIO_AT, and

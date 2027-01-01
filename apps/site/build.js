@@ -1,7 +1,8 @@
 // node apps/site/build.js <new folder> [--stand-in]
 // Builds the portfolio for GitHub Pages: the same front page as on claude.ai, with all the projects, from the same apps/projects.json.
 // The projects in site.json open on it. A project that needs claude.ai cannot work here: its slide leads there, and nothing of it is copied,
-// so no job file and no private part ever comes to the site.
+// so no job file and no private part ever comes to the site. "claude" in site.json names the ones that work here in part: they open here,
+// and each button that needs Claude leads to the same project on claude.ai. Such a page uses PORTFOLIO_CLAUDE, the link that inside.js gives it.
 // Each project also has a short address of its own, such as vaiven/, for a shared link: LinkedIn and others read its title, its line and its picture
 // there, and a person goes on to the project in the page. es/ and en/ do the same for the front page, in one language.
 // The build adds what a site of its own needs: texts for shared links, the ratings box, and a rule for the browser (Content-Security-Policy)
@@ -70,8 +71,9 @@ function problems(config) {
     ...Object.entries(config.projects).flatMap(([id, to]) => [
       ...(known.includes(id) ? [] : [`${id} is not in apps/projects.json`]),
       ...(/^[a-z][a-z0-9-]*$/.test(to) && !["reviews", "projects", "pictures", "es", "en"].includes(to) ? [] : [`${id} needs a folder name of small letters`]),
-      ...(known.includes(id) && ["db", "sample", "user"].some((n) => list.find((p) => p.id === id).needs?.[n]) ? [`${id} needs claude.ai, so it cannot work on another site`] : []),
+      ...(known.includes(id) && !config.claude?.includes(id) && ["db", "sample", "user"].some((n) => list.find((p) => p.id === id).needs?.[n]) ? [`${id} needs claude.ai, so it cannot work on another site`] : []),
     ]),
+    ...(config.claude || []).filter((id) => !config.projects[id] || !list.find((p) => p.id === id)?.needs?.sample).map((id) => `${id} is in "claude", and that is for a project of this site that uses Claude`),
     // A new project that could work here is not forgotten.
     ...list.filter((p) => !config.projects[p.id] && !["db", "sample", "user"].some((n) => p.needs?.[n])).map((p) => `${p.name} does not need claude.ai, so site.json can give it a place`),
     ...(shareIsNew() ? [] : ["the picture of a shared link shows an older first slide; run node apps/site/share.js"]),
@@ -203,7 +205,8 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
   if (bad.length) throw new Error(bad.join("; "));
   if (standIn) config.reviews = { url: "", key: "" };   // a preview never talks to the real database
   const list = portfolio.readList().filter((p) => config.projects[p.id]), here = list.map((p) => p.id);
-  portfolio.build(dest, undefined, { site: { address: config.address, here, short: config.projects } });
+  portfolio.build(dest, undefined, { site: { address: config.address, here, short: config.projects, claude: config.claude } });
+  for (const id of config.claude || []) if (!fs.readFileSync(path.join(dest, "projects", id, "index.html"), "utf8").includes("PORTFOLIO_CLAUDE")) throw new Error(`${id} uses Claude and does not know the way to claude.ai, so its buttons would do nothing here`);
   const boxes = list.filter((p) => addProject(p, path.join(dest, "projects", p.id), config, standIn));
   if (boxes.length) {
     fs.mkdirSync(path.join(dest, "reviews", "projects"), { recursive: true });

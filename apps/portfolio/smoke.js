@@ -375,7 +375,7 @@ async function staysOpen(browser, url, projects) {
 
 // A person who came from the site of apps/site/ has the same list as every other person. What lives on the site is a plain link there, because claude.ai blocks window.open.
 async function fromTheSite(browser, url, projects, width, locale, shots) {
-  const { address, projects: here } = require("../site/site.json"), es = locale.startsWith("es"), errors = [], say = `from the site, ${locale} ${width}`;
+  const { address, projects: on, claude } = require("../site/site.json"), here = Object.keys(on).filter((id) => !claude.includes(id)), es = locale.startsWith("es"), errors = [], say = `from the site, ${locale} ${width}`;
   const context = await browser.newContext({ viewport: { width, height: 760 }, locale, reducedMotion: "reduce" });
   await context.addInitScript(claudeAi);
   await context.addInitScript(() => { window.open = () => null; });
@@ -389,11 +389,11 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   const first = await bar();
   check(`${say}: the bar names the portfolio and the open project, opens the list, and fits`, first.back === "Portfolio" && first.now === "Coreuta" && first.list && !first.over && !first.low, first);
   const back = await goes(() => page.click("#bar .back"));
-  check(`${say}: the way back goes to the slide of the project on the site`, back === address + "#coreuta", back);
+  check(`${say}: the way back goes to the project on the site`, back === address + "#coreuta", back);
   await list();
   if (shots) await page.screenshot({ path: path.join(shots, `from-site-${es ? "es" : "en"}-${width}.png`) });
   const names = await page.evaluate(() => [...document.querySelectorAll(".names [aria-controls]")].map((a) => ({ id: a.getAttribute("aria-controls"), link: a.tagName === "A", href: a.href || "", blank: a.target === "_blank", arrow: getComputedStyle(a, "::after").content.includes("↗"), seen: a.checkVisibility(), high: a.getBoundingClientRect().height, right: a.getBoundingClientRect().right <= innerWidth })));
-  const there = { start: address, about: address + "#about", ...Object.fromEntries(Object.keys(here).map((id) => [id, `${address}#${id}`])) };
+  const there = { start: address, about: address + "#about", ...Object.fromEntries(here.map((id) => [id, `${address}#${id}`])) };
   const wrong = names.filter((n) => { const to = there[n.id]; return !n.seen || !n.right || n.high < 44 || n.link !== Boolean(to) || n.arrow !== Boolean(to) || (to ? n.href !== to || !n.blank : false); });
   check(`${say}: it is the list of every screen, and what lives on the site is a link there`, names.length === projects.length + 2 && !wrong.length, wrong);
   await page.addScriptTag({ content: AXE });

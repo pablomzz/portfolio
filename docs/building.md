@@ -51,7 +51,7 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 - **Ratings, comments and visit numbers.** They are in a Supabase database. Its rules are in `apps/reviews/setup.sql` and `visits.sql`. To compare them with the real database, run both on an empty Postgres. Then compare the functions, the tables, the grants and the list of tools.
 - **A database of your own.** `apps/site/site.json` points to the one of this site. A copy of the site needs its own, or two empty values there.
 - **The fonts of Google.** The browser of a visitor loads them.
-- **The page on claude.ai.** The AI Coach Kit, the Job Funnel, the Roleplay Academy and Coreuta open there. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
+- **The page on claude.ai.** The AI Coach Kit and the Job Funnel open there, and so do the Claude parts of the Roleplay Academy and Coreuta. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
 - **The database of that page.** What people save there stays there. So do the news, the Library items, the example postings and the event sources that the weekly refresh adds to the AI Coach Kit.
 - **The collected job postings.** The live page has them in `projects/jobs-data/`. A clone builds made-up ones.
 - **How the map data was made.** The streets and places of the two maps are in the repository. No script here makes the streets, or the walking distances of Noche de los Museos, from their source.
