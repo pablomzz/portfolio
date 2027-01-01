@@ -51,8 +51,8 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 - **Ratings, comments and visit numbers.** They are in a Supabase database. Its rules are in `apps/reviews/setup.sql` and `visits.sql`. To compare them with the real database, run both on an empty Postgres. Then compare the functions, the tables, the grants and the list of tools.
 - **A database of your own.** `apps/site/site.json` points to the one of this site. A copy of the site needs its own, or two empty values there.
 - **The fonts of Google.** The browser of a visitor loads them.
-- **The page on claude.ai.** The AI Coach Kit and the Job Funnel open there, and so do the Claude parts of the Roleplay Academy and Coreuta. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
-- **The database of that page.** What people save there stays there. So do the news, the Library items, the example postings and the event sources that the weekly refresh adds to the AI Coach Kit.
+- **The page on claude.ai.** The Job Funnel opens there, and so do the Claude parts of the AI Coach Kit, the Roleplay Academy and Coreuta. Their code is in `apps/`. That page is published by hand, and its rights are declared by hand from `<new folder>.needs.json`.
+- **The database of that page.** What people save there stays there. So do the example postings and the event sources that the weekly refresh adds to the AI Coach Kit. Its news and Library items are files, in `apps/kit/content/`.
 - **The collected job postings.** The live page has them in `projects/jobs-data/`. A clone builds made-up ones.
 - **How the map data was made.** The streets and places of the two maps are in the repository. No script here makes the streets, or the walking distances of Noche de los Museos, from their source.
 - **Settings on GitHub.** In Settings > Pages, "Source" must be "GitHub Actions". The review workflows need their own secrets.
@@ -89,6 +89,7 @@ The page on claude.ai comes from `node apps/portfolio/build.js <new folder>`. It
 | `npm run check:offline` | Runs the worker that keeps the survival guide for a time without a connection, against a made-up network: a first visit, a new publish, a wrong file, a slow answer, the line of an old copy, and the worker that takes itself away. It also opens the two maps without the file of their streets. |
 | `npm run test:portfolio` | Opens the live portfolio in Chromium at three widths, opens each project in it, and checks that what one project saves never touches another one. |
 | `npm run check:languages` | Fails when a text of a project has no translation, or when a translated chapter of the survival kit has other tags or numbers than its source. |
+| `npm run check:kit-content` | Fails when a news item, a Library item or a check date of the kit has a field that is not known, no Spanish, an email address, or something about a job. |
 | `npm run test:kit` | Opens the kit on its own page in Chromium, without the job board. |
 | `npm run check:job-files` | Sends one made-up role through every file that reads or writes the job files, and compares its fields by name. A field that moves in one file only turns it red. |
 | `npm run check:refresh` | Tests the refresh scripts: the weekly comparison of every project, the link check, the job rules and the merge, the check of new kit items, and the good news list. It reads no site. |

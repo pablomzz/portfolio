@@ -1,6 +1,6 @@
 # AI Coach Kit
 
-A coaching plan for agile coaches who are moving into AI-related work. It is one self-contained HTML page, inside the Live portfolio: [open the kit](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-coach-kit).
+A coaching plan for agile coaches who are moving into AI-related work. It is one self-contained HTML page, inside the portfolio. It opens [on the site](https://pablomzz.github.io/portfolio/ai-coach-kit/), with no account, and [on claude.ai](https://claude.ai/artifact/4sqpUW1q4ae99u3Fv3ytgz#ai-coach-kit), where the advisors answer.
 
 The kit is for coaches who work alone (since v216). It has five cards: AI enablement, Atlassian and Rovo, Forward Deployed Consultant, AI Safety, and non-technical AI enablement.
 
@@ -12,6 +12,18 @@ The source is in `apps/kit/src/`.
 - **The full page:** `node build.js <file>`, from the root. A few checks in `tests/` use this one. The others use the public page, and `node tests/pages.js` builds both for them.
 
 `docs/building.md` has the tools, the checks and the hooks. `CLAUDE.md` in this folder has what must hold.
+
+## News, Library additions and check dates
+
+They are files in `content/`, one document in each line, with the Spanish beside the English. Both addresses show them: `build.js` writes them in `content.js`, beside the page. `content.js` in this folder checks each document, and `npm run check:kit-content` runs it. The weekly refresh changes them in a pull request (`refresh/kit.md`).
+
+The example postings, the event sources and the ideas board stay in the database of the page on claude.ai. Job data never enters this repository.
+
+## On the site, without Claude
+
+- `AWAY` in `page.js` is the way to the kit on claude.ai. There, a button for the advisors copies its question and shows that way beside it.
+- A plan goes from one address to the other in one file. "Save a copy of my plan" makes it, with all five plans, and "Bring a plan" opens the view of the portfolio that takes it. What is there already is never lost.
+- The page never says that a plan goes along by itself.
 
 ## Rules for the app code
 

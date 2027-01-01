@@ -15,8 +15,8 @@ Prompt: "Let's plan how to make the full portfolio (all pages) be in git pages (
 3. `apps/kit/build.js`, `apps/kit/page.js`, `apps/kit/texts.js`, `apps/kit/page.css` and `apps/languages/build.js`: the page takes that content, and on the site each Claude part leads to claude.ai
 4. `apps/portfolio/saved.js`, `apps/portfolio/bring.js`, `apps/portfolio/progress.js`, `apps/portfolio/inside.js` and `apps/portfolio/page.html`: one file with all of a person's plans, and the view that takes it, on both addresses
 5. `apps/projects.json`, `apps/site/site.json`, `apps/site/build.js`: the project opens on the site
-6. `apps/kit/cases.json`, `apps/kit/smoke.js`, `apps/site/smoke.js`, `apps/portfolio/smoke.js`, `apps/portfolio/moved/`: the tests
-7. `refresh/kit/files.js`, `refresh/kit.md`, `refresh/README.md`, `refresh/weekly.md`, `refresh/links.js`, `ops/projects.json`, `package.json`: the Monday run writes these files in a pull request
+6. `apps/kit/cases.json`, `apps/site/smoke.js`, `apps/site/kit-smoke.js`, `apps/portfolio/moved/`: the tests
+7. `refresh/kit/files.js`, `refresh/kit.md`, `refresh/README.md`, `refresh/weekly.md`, `refresh/links.js`, `ops/projects.json`, `package.json`, `tools/check-all.js`: the Monday run writes these files in a pull request
 8. `apps/languages/texts/ai-coach-kit.es.json`: the new texts in Spanish
 9. `docs/project/loop-learnings.md`, `docs/building.md`, `README.md`, `apps/kit/README.md`, `apps/kit/CLAUDE.md`, `apps/site/README.md`, `apps/portfolio/README.md`
 

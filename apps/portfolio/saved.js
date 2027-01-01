@@ -59,6 +59,11 @@ const SAVED = (() => {
   function unpack(text) {
     let f = null;
     try { f = String(text).length <= MOST ? JSON.parse(String(text).trim()) : null; } catch (e) { return null; }
+    // An older backup of the kit has one plan. The other plans here stay.
+    if (isMap(f) && f.kit === "ai-coach-kit-backup" && isMap(f.stores) && /^(?:ai|atl|fdpm|safety|aen)$/.test(f.goal)) {
+      const names = Object.keys(f.stores).map((k) => [`rs2.${f.goal === "ai" || /^(?:change|first90)$/.test(k) ? "" : f.goal + "-"}${k}`, f.stores[k]]);
+      return names.length && names.every(([k, v]) => KIT.test(k) && isMap(v)) ? { "ai-coach-kit": { store: { "rs2.goal": f.goal, ...Object.fromEntries(names.map(([k, v]) => [k, JSON.stringify(v)])) }, only: true } } : null;
+    }
     if (isMap(f) && f.app === "job-funnel" && isMap(f.store)) return { "job-funnel": { file: String(text).trim() } };
     if (!isMap(f) || f.app !== "portfolio-progress" || f.v !== 1 || !isMap(f.saved)) return null;
     f.saved = Object.fromEntries(Object.entries(f.saved).map(([id, store]) => [idOf(id), store]));

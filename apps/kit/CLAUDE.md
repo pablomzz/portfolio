@@ -16,6 +16,9 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - The Overview asks for no choice, and a first visit has no plan saved for it. Check: `a first visit reads what the kit is, sees an example week, and has no plan saved`
 - The page never says that it keeps what the browser refuses to keep. Check: `the page says so when this browser keeps nothing, and does not say that the progress is kept`
 - The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
+- A plan goes to the other address in one file, with each part of all five plans, and comes back the same. Check: `npm run test:portfolio`, `in the portfolio the file has all the plans, and the message says where it loads`
+- On the site, each button for the advisors copies its question and leads to claude.ai. Check: `npm run test:site`
+- `content/` has only the news, the Library additions and the check dates, and nothing about a job. Check: `node apps/kit/content.js`
 - The file for the Job Funnel takes each part of a saved job search. Check: `the file for the Job Funnel takes each part of a saved job search`, `npm run test:kit`
 
 ## Commands
@@ -28,9 +31,9 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - The page is in `apps/kit/src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
 - `build.js` replaces exact texts of `apps/kit/src/`. An edit in `apps/kit/src/` can stop this build while the root build is fine.
 - `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `apps/kit/src/` does not know.
-- The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner.
+- The page itself cannot load a backup: #38 took that out of Settings. In the portfolio, the view "Bring your work" loads it, and the message after a backup says so. The owner chose that on 1 January 2027. `window.PORTFOLIO_COPY`, `PORTFOLIO_BRING` and `PORTFOLIO_CLAUDE` come from `apps/portfolio/inside.js`. Outside the portfolio they are not there, and the page says what it said before.
 - `planDate` in `21-events.js` lists the date boxes whose change draws the page again. A new one goes there.
-- `apps/one-page/` uses `texts.js` too. After a change there, also run `npm run test:one-page`.
+- `apps/one-page/` uses `texts.js` too, without `page.js`. So a name of `page.js`, such as `AWAY`, cannot be in `texts.js`. After a change there, also run `npm run test:one-page`.
 - `texts.js` takes out the label for a late check and the way to an empty News. The page of the root `build.js` keeps both.
 - A text box needs a `maxlength` that is the number in its `slice` or `norm`. Without it the save cuts words that the person still sees.
 - All functions are in one closure. A case runs inside it, with the stand-ins from `before` in `cases.json`.

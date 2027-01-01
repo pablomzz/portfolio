@@ -1,4 +1,5 @@
-/* The view #progress of the portfolio. It takes in what an old page made (moved/page.html), and nothing else (SAVED.unpack).
+/* The view #progress of the portfolio. It takes in what an old page made (moved/page.html) or what copy() made at the other
+   address, and nothing else (SAVED.unpack).
    - What is here already is never lost: before a replace, the page keeps a copy of it, and a button brings it back.
    - All of a project's names change together, or none does.
    - An open project is closed first, because it would save its own copy over the new one. */
@@ -48,11 +49,11 @@ function takesProgress({ $, language, nameOf, close }) {
       const now = SAVED.own(id, part.here);
       let kept = true;
       if (SAVED.says(id, now).length) try { localStorage.setItem(BEFORE + SAVED.storeOf(id), JSON.stringify(now)); } catch (e) { kept = false; }
-      if (kept && swap(id, SAVED.fresh(id, part.store))) done.push(id); else full.push(id);
+      if (kept && swap(id, SAVED.fresh(id, part.only ? { ...now, ...part.store } : part.store))) done.push(id); else full.push(id);
     }
     $("#bring-text").value = "";
     const of = (list) => list.map(names).join(", ");
-    if (full.length) say(() => `This browser has no room for ${of(full)}. Nothing changed there, and the old page still has it.`, () => `En este navegador no hay lugar para ${of(full)}. Ahí no cambió nada, y la página vieja todavía lo tiene.`);
+    if (full.length) say(() => `This browser has no room for ${of(full)}. Nothing changed there, and the other page still has it.`, () => `En este navegador no hay lugar para ${of(full)}. Ahí no cambió nada, y la otra página todavía lo tiene.`);
     else if (brought.size && done.includes("job-funnel")) say(() => `Open ${names("job-funnel")} from here, and it loads your board.${done.length > 1 ? ` The rest is here: ${of(done.filter((x) => x !== "job-funnel"))}.` : ""}`, () => `Abrí ${names("job-funnel")} desde acá, y carga tu tablero.${done.length > 1 ? ` Lo demás ya está acá: ${of(done.filter((x) => x !== "job-funnel"))}.` : ""}`);
     else say(() => `It is here: ${of(done)}. Open it and go on.`, () => `Ya está acá: ${of(done)}. Abrilo y seguí.`);
     links(done);
@@ -86,20 +87,22 @@ function takesProgress({ $, language, nameOf, close }) {
     ask(true);
   }
   function take(text) {
-    if (!text.trim()) { links([]); ask(false); say(() => "The box is empty. Copy your work on the old page first.", () => "El cuadro está vacío. Primero copiá lo tuyo en la página vieja."); return $("#bring-text").focus(); }
+    if (!text.trim()) { links([]); ask(false); say(() => "The box is empty. Copy your work on the other page first.", () => "El cuadro está vacío. Primero copiá lo tuyo en la otra página."); return $("#bring-text").focus(); }
     const parts = SAVED.unpack(text);
-    if (!parts) { links([]); ask(false); return say(() => "This is not the whole text of an old page, so nothing changed. Copy it again, from the start to the end.", () => "Esto no es el texto entero de una página vieja, así que no cambió nada. Copialo otra vez, de principio a fin."); }
+    if (!parts) { links([]); ask(false); return say(() => "This is not a whole copy, so nothing changed. Copy it again, from the start to the end.", () => "Esto no es una copia entera, así que no cambió nada. Copialo otra vez, de principio a fin."); }
     return look(parts, false);
   }
   $("#bring-take").onclick = () => take($("#bring-text").value);
   $("#bring-file").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) take(f.size <= 2e7 ? await f.text() : "too long"); };
   $("#bring-yes").onclick = () => { const parts = waiting; waiting = null; ask(false); if (parts) put(parts); };
-  $("#bring-no").onclick = () => { waiting = null; ask(false); say(() => "Nothing changed. The old page still has your work.", () => "No cambió nada. La página vieja todavía tiene lo tuyo."); $("#bring-text").focus(); };
+  $("#bring-no").onclick = () => { waiting = null; ask(false); say(() => "Nothing changed. The other page still has your work.", () => "No cambió nada. La otra página todavía tiene lo tuyo."); $("#bring-text").focus(); };
   return {
     // After a change of language, and each time the view opens.
     show() { $("#bring-say").textContent = last(); undo(); },
     // A project that reads its own file asks for it once, when it starts (inside.js).
     give(id) { const text = brought.get(id) || null; brought.delete(id); return text; },
+    // All that a project saved, in this browser and in the account, in the text that take() takes. It fails when the account does not answer, because a copy with a hole looks whole.
+    async copy(id) { return SAVED.pack({ [id]: SAVED.own(id, await here(id)) }, new Date().toISOString().slice(0, 10)); },
   };
 }
 if (typeof module !== "undefined") module.exports = takesProgress;

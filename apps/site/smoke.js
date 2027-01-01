@@ -12,6 +12,7 @@ const real = require("./site.json");
 const tools = require("../reviews/tools.json");
 const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
+const kitParts = require("./kit-smoke.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
 const config = { address: "https://example.github.io/portfolio/", projects: real.projects, claude: real.claude, offline: true, reviews: { url: DB, key: KEY } };
@@ -296,7 +297,7 @@ async function whole(browser, origin, root, shots) {
     ok("the short address of a project that needs Claude stops at its slide", page.url() === `${origin}/#job-funnel` && page.frames().length === 1 && await lang(page) === "es", page.url());
     await context.close();
   })());
-  // Coreuta and the Roleplay Academy open here without their Claude parts. Each button that needs Claude leads to the same project on
+  // Coreuta, the Roleplay Academy and the AI Coach Kit open here without their Claude parts. Each button that needs Claude leads to the same project on
   // claude.ai, and says so in the language of the page. The word of a button never promises what does not happen here.
   const later = [];   // these open many tabs, so they run one at a time when the others are done: together they made a slow computer miss its time
   for (const [to, locale] of [["en", "en-US"], ["es", "es-AR"]]) {
@@ -322,6 +323,7 @@ async function whole(browser, origin, root, shots) {
       ok(`the Roleplay Academy in ${to}: each part that needs Claude leads to claude.ai, and the rest works here`, words.every((w) => w.test(said.first)) && Object.entries(said).every(([k, v]) => k === "first" || v === true) && !errors.length, [said, errors]);
       await context.close();
     })().catch((e) => ok(`the Roleplay Academy in ${to} ran to its end`, false, e.message)));
+    later.push(() => kitParts({ start, ok, to }).catch((e) => ok(`the AI Coach Kit in ${to} ran to its end`, false, e.message)));
     later.push(() => (async () => {
       const { context, page, errors, frame, out } = await start("coreuta"), said = {};
       await frame.locator('#nav a[href="#coach"]').click(); const coach = frame.locator("#coachState"); await coach.locator("a").waitFor();
@@ -344,14 +346,14 @@ async function whole(browser, origin, root, shots) {
     await unfolded();
     const names = await page.locator(".names a").evaluateAll((all) => all.map((a) => ({ id: a.getAttribute("aria-controls"), hash: a.hash, blank: a.target === "_blank", says: getComputedStyle(a.querySelector("small"), "::after").content.includes("claude.ai"), arrow: getComputedStyle(a, "::after").content.includes("↗") })));
     ok(`${say}: it names each project that opens on claude.ai, and says so`, names.map((n) => n.id).join() === away.join() && names.every((n) => n.hash === `#site--${n.id}` && n.blank && n.says && !n.arrow), names);
-    await page.click(".names a[aria-controls=ai-coach-kit]"); await page.waitForTimeout(500);
-    ok(`${say}: on the front page such a name goes to its slide, which says what needs an account`, context.pages().length === 1 && page.url().endsWith("#ai-coach-kit") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [context.pages().length, page.url()]);
+    await page.click(".names a[aria-controls=job-funnel]"); await page.waitForTimeout(500);
+    ok(`${say}: on the front page such a name goes to its slide, which says what needs an account`, context.pages().length === 1 && page.url().endsWith("#job-funnel") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [context.pages().length, page.url()]);
     await page.goto(`${origin}/#ai-native-sdlc`); await page.waitForSelector("#bar #where");
     await page.click("#bar #where"); await unfolded();
-    ok(`${say}: inside a project, the name also says that it leaves`, await page.evaluate(() => getComputedStyle(document.querySelector(".names a[aria-controls=ai-coach-kit]"), "::after").content.includes("↗")));
-    const [tab] = await Promise.all([context.waitForEvent("page"), page.click(".names a[aria-controls=ai-coach-kit]")]);
+    ok(`${say}: inside a project, the name also says that it leaves`, await page.evaluate(() => getComputedStyle(document.querySelector(".names a[aria-controls=job-funnel]"), "::after").content.includes("↗")));
+    const [tab] = await Promise.all([context.waitForEvent("page"), page.click(".names a[aria-controls=job-funnel]")]);
     await tab.waitForURL(/claude\.ai/);
-    ok(`${say}: and opens there in a new tab, while the open project stays`, tab.url().endsWith("#site--ai-coach-kit") && page.url().endsWith("#ai-native-sdlc") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [tab.url(), page.url()]);
+    ok(`${say}: and opens there in a new tab, while the open project stays`, tab.url().endsWith("#site--job-funnel") && page.url().endsWith("#ai-native-sdlc") && !(await page.evaluate(() => document.querySelector("#index").matches(":popover-open"))), [tab.url(), page.url()]);
     await context.close();
   })().catch((e) => ok(`the list at ${width} ran to its end`, false, e.message))); }
   all.push((async () => {
@@ -476,7 +478,7 @@ async function main(shots) {
   ok("the old short address of the kit still leads to it, and to its new name", ["", "es/", "en/"].every((l) => /AI Coach Kit/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8")) && /location\.replace\("[./]+#ai-coach-kit"/.test(fs.readFileSync(path.join(root, "reinvention-kit", l, "index.html"), "utf8"))));
   const files = fs.readdirSync(root, { recursive: true }).map(String);
 const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.readFileSync(path.join(root, f), "utf8"));
-  ok("the pages of the projects that stay on claude.ai, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/(ai-coach-kit|job-funnel)/.test(f)), files);
+  ok("the pages of the projects that stay on claude.ai, the job files and the stand-in are not here", !files.some((f) => /jobs-data|resources\.json|needs\.json|stand-in|projects\/job-funnel/.test(f)), files);
   ok("no page has a key of its own kind only for the owner", !text.some((t) => t.includes("sb_" + "secret_") || /service_role/.test(t)));
   const net = { down: false }, server = http.createServer((req, res) => {
     if (net.down) return req.socket.destroy();

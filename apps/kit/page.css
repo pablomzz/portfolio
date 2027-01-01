@@ -41,3 +41,15 @@ button:not(.spine,.link-btn),.chip{min-width:24px;min-height:24px}
 /* on a tablet the name keeps its width, and the weeks have a row of their own below it */
 @media (min-width:601px) and (max-width:959px){.top .brand{flex:0 0 auto}.brand .tagline,.brand .status{display:none}}
 @media (min-width:601px) and (max-width:899px){.top .when{align-items:flex-start;text-align:left}.top-in{flex-wrap:wrap;row-gap:var(--s-50)}.top .top-tgs{order:1;margin-left:auto}.top .shelf-box{order:2;flex:1 0 100%;justify-content:space-between}}
+
+/* The advisors on the site of the portfolio: only where they are. */
+#guide.away>:not(.g-head,#g-away),#guide.away #g-new{display:none}
+.is-away #guide{min-height:0;height:auto}
+.is-away :is(.wl-prog,.wl-steps li+li,.tpl-note,.why-now){display:none}
+#g-away{padding:16px;display:grid;gap:14px;justify-items:start}
+#g-away p{margin:0}
+#g-away .btn,#sec-careers .g-go .btn{text-decoration:none;min-height:44px!important}
+.ask-go{margin-left:10px}.card .ask-go{margin-left:0}
+.changed-week a{text-decoration:underline}
+/* A long link in the line of the welcome card starts where the line starts. */
+.wl-foot .link-btn{text-align:left}

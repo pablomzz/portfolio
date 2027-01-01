@@ -94,3 +94,49 @@ function undoOffer(was){let el=$("#one-undo");if(!el){el=document.createElement(
 document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("[data-exp-del],[data-snap-del],[data-le-del],[data-mem-del]"))return;
   const before=Object.keys(S).map(k=>[k,JSON.stringify(S[k].data)]);
   setTimeout(()=>{const was=before.filter(([k,json])=>JSON.stringify(S[k].data)!==json);if(was.length)undoOffer(was);},0);},true);
+
+/* ---- the news, the Library additions and the check dates come with the page (content.js). A database can have more: an item that a
+   person added there, or a run that came later. For the same item the page wins, and for a check the newer day. ---- */
+const cameDocs=n=>pa(po(window.KIT_CONTENT)[n]).map(x=>({id:x.id,data:()=>x}));
+const withCame=(n,docs)=>{const mine=cameDocs(n),ids=new Set(mine.map(d=>d.id));return mine.concat(docs.filter(d=>!ids.has(d.id)));};
+/* Two items can share the six letters of the short name. The first one keeps it, because a tick is saved under it, and the others get the whole id. */
+function setLibrary(docs){const seen={};custom=withCame("resources",docs).map(toCustom).filter(Boolean).map(r=>{if(seen[r.id])r.id="MY-"+r.key;seen[r.id]=1;return r;});}
+function setNews(docs){newsItems=withCame("news",docs).map(toNewsItem).filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));}
+function checksWith(docs){const m={};docs.concat(cameDocs("checks")).forEach(d=>{const x=po(d.data()),id=String(d.id);if(!/^[A-Z]{2,4}-\d{2,3}$/.test(id)||!/^\d{4}-\d\d-\d\d$/.test(x.ck||"")||m[id]&&m[id].ck>x.ck)return;m[id]={ck:x.ck,ok:x.ok!==false,note:str(x.note,200)};});return m;}
+setLibrary([]);setNews([]);checks=checksWith([]);checksSig=JSON.stringify(checks);
+
+/* ---- on the site of the portfolio, Claude does not answer. AWAY is the way to this kit on claude.ai (inside.js), and null elsewhere.
+   An "ask" button copies its question there, with that way beside it, and the page of the advisors says where they are. ---- */
+const AWAY=window.PORTFOLIO_CLAUDE||null;
+if(AWAY)document.documentElement.classList.add("is-away");
+const askNames=()=>$$("[data-ask-res],[data-ask-week],[data-ask],[data-rc-tutor],[data-ask-news]").forEach(b=>{if(b.dataset.away)return;b.dataset.away="1";b.textContent=b.dataset.askWeek?$t("Copy a prompt to plan this week"):$t("Copy the question");});
+/* The profile is for the advisors, so the welcome asks only for the first Monday. */
+const oneStep=()=>{const l=$(".wl-lede"),t=$t("One quick step. Everything else can wait for week 1.");if(l&&l.textContent!==t)l.textContent=t;};
+/* A filter, a pick or a save draws these again, so the names go with what is drawn. */
+if(AWAY)new MutationObserver(()=>{oneStep();if(guideDead)askNames();}).observe($("main"),{childList:true,subtree:true});
+function askAway(){if(!AWAY)return;
+  const r=$("#sec-how .route");oneStep();   /* How it works leaves the part of the advisors out */
+  if(r)r.closest(".block").hidden=true;
+  if(!guideDead)return;
+  askNames();
+  const g=$("#guide");if(g.classList.contains("away"))return;g.classList.add("away");
+  $("#g-sub").textContent=$t("Eight advisors and a Chair");
+  $(".g-head").insertAdjacentHTML("afterend",String(html`<div id="g-away"><p>${$t("The advisors are Claude, so they answer on claude.ai, with a Claude account. They read the plan that is saved there.")}</p><p class="g-go"></p><p class="small muted">${$t("What you wrote here does not go along by itself. Save a copy here, and bring it in there.")}</p><p>${trusted(carryButtons())}</p></div>`));
+  $(".g-go").append(AWAY.link($t("Open on claude.ai ↗"),"btn"));}
+function askedAway(a){a.textContent=AWAY?$t("Question copied"):$t("Prompt copied");if(AWAY&&!(a.nextElementSibling&&a.nextElementSibling.matches(".ask-go")))a.after(AWAY.link($t("Open on claude.ai ↗"),"ask-go"));}
+function rolesAway(){const s=$("#sec-careers");
+  s.innerHTML=String(html`<div class="sec-h">${trusted(crumbs("careers"))}<h2>${$t("Example roles")}</h2><p>${$t("Real job postings for each plan are on claude.ai, with what they ask for and the skills of this kit that match.")}</p><p class="g-go"></p></div>`);
+  s.querySelector(".g-go").append(AWAY.link($t("Open on claude.ai ↗"),"btn"));}
+/* A browser download, for a page with no way of its own to save a file. */
+async function saveHere({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+
+/* ---- a plan goes along in one file: the portfolio makes it from all that the kit saved (PORTFOLIO_COPY), and its view "Bring your work" takes it in ---- */
+const carryButtons=()=>'<button class="link-btn" type="button" data-file="backup">'+esc($t("Save a copy of my plan"))+'</button> · <button class="link-btn" type="button" data-bring>'+esc($t("Bring a plan"))+"</button>";
+const keptHTML=()=>'<p class="note-box offline-note">'+esc($t("Your plan stays in this browser, and clearing the browser clears it."))+" "+carryButtons()+"</p>";
+const SITE_KIT="https://pablomzz.github.io/portfolio/ai-coach-kit/";
+/* One line on the Overview: on the site for a person with no plan here, and on claude.ai for a person with one, until they hide it. */
+function carryHTML(){if(!window.PORTFOLIO_COPY)return"";
+  if(AWAY)return hasPlan()?"":String(html`<p class="small muted carry">${$t("Did you use this kit on claude.ai?")} <button class="link-btn" type="button" data-bring>${$t("Bring your plan")}</button></p>`);
+  return !hasPlan()||LS.get("rs2.carry")==="no"?"":String(html`<p class="small muted carry" id="carry">${$t("The kit also opens with no Claude account, on")} <a href="${SITE_KIT}" target="_blank" rel="noopener">pablomzz.github.io</a>. ${$t("Your plan can go along in one file.")} <button class="link-btn" type="button" data-file="backup">${$t("Save a copy of my plan")}</button> · <button class="link-btn" type="button" data-carry-no>${$t("Hide this")}</button></p>`);}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-bring],[data-carry-no]");if(!t)return;
+  if("bring" in t.dataset)window.PORTFOLIO_BRING();else{LS.set("rs2.carry","no");$("#carry").remove();focusTitle();}});

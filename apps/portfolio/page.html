@@ -636,7 +636,7 @@ function quiet(next){
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
-const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],...(SITE?{}:{progress:['progress']})};   // views that no slide has
+const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],progress:['progress']};   // views that no slide has
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
 const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,SAVED.idOf),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(SAVED.idOf(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
 addEventListener('hashchange',go);
@@ -666,6 +666,8 @@ window.PORTFOLIO={
  // The project behind an address, and the part of it. The old address of a project and its place on this page both count.
  byAddress(url){const[at,hash='']=String(url).split('#'),[was,spot='']=at===HUB||at===HOME?.address?hash.replace(/^site--/,'').split(/--(.*)/):[slides.find(s=>s.dataset.url===at)?.id,hash],id=was&&SAVED.idOf(was);return id&&byId(id)?.dataset.url?{id,part:spot}:null},
  brought:id=>bring.give(id),
+ copy:id=>bring.copy(id),
+ bring(){location.hash='#progress'},
  // A project says which screen it shows, also while it waits behind another one.
  at(from,name){for(const[id,f]of running)if(f.contentWindow===from){f.dataset.spot=ADDRESS.part(name);if(open?.id===id)follow()}},
  open(id,at){part=/^[\w-]+$/.test(at||'')?at:'';const to='#'+marked+id;if(location.hash===to)go();else location.hash=to},
