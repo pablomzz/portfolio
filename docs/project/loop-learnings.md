@@ -2,6 +2,15 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270102: the guardrails were off where the work is done
+
+- **Learned:** the hooks had more than 500 cases and two incidents behind them, and they did not run in the cloud tasks that do most of the work. Ask of each guard where it runs, and try it there. An empty log is a question, not good news.
+- **Learned:** a guard that belongs to git or to GitHub holds in every kind of session. A guard that belongs to one tool holds only where that tool reads it.
+- **Learned:** the process waited ten weeks for a review that needed a secret. A step that waits for a key has to have a way without it from the first day.
+- **Learned:** a check that is always red in one place teaches everyone to look past it. At least six notes of earlier tasks say "fails only here".
+- **Rule or check changed:** `.githooks/pre-push` checks each push, and `tools/check-push.js` warns while it is off. `REVIEW.md` asks for a fresh reader before a pull request opens. `tools/packages.js` lets `npm run check` pass in a fresh copy. `docs/building.md` says where the hooks run. The plan is `docs/plan/270102-guardrails-in-cloud-tasks.md`.
+- **Open:** in a cloud task, the question before an edit to a suite, a merge or a publish is still a written rule. GitHub can ask the owner before each publish, if the owner wants that.
+
 ## 270102: a full test of the site, project by project
 
 - **Learned:** each project passed its own tests, and ten testers still found about 100 faults in a day. They used each project from start to end, as a person with a task does, and each fault had to happen twice.

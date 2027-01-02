@@ -45,7 +45,7 @@ The comparison reads only what is new: `node tools/flow.js --collect`, then `nod
 
 `npm run risk` reads the paths of a change. On the 66 merged pull requests in git, 35 were critical, 20 routine and 11 exploration. All seven that needed a later repair were critical ones. The rule was written after we knew them, so the next pull requests are the real test. It warns for now, and `ops/risk.json` makes it a gate.
 
-A team would add two things that do not fit here. One owner cannot be a second approver, so the second reader is a session that did not write the change. And in the private repository GitHub did not protect `main`, so our own hook asks before a merge. In a public one GitHub can do it too, when the owner turns it on.
+A team would add two things that do not fit here. One owner cannot be a second approver, so the second reader is a session that did not write the change. And in the private repository GitHub did not protect `main`, so our own hook asked before a merge. In this public one GitHub does it since 24 December 2026.
 
 ## The older guide
 

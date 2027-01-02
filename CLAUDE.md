@@ -3,7 +3,8 @@
 Each project is a folder in `apps/`. `apps/portfolio/` puts them all on one page.
 
 ## Commands
-- Install: `npm ci`. In a cloud container never run `playwright install`: use its own Chromium (`tools/setup-browser.sh`), or let the pull request run the browser tests.
+- First, in each new copy: `git config core.hooksPath .githooks`. Git then checks each push for secrets and personal data. Never go around it with `--no-verify`.
+- Install: `npm ci`. Without it `npm run check` still works in a cloud container, and the lint runs on the pull request. There, never run `playwright install`: use its own Chromium (`tools/setup-browser.sh`), or let the pull request run the browser tests.
 - One project, in seconds: `node tools/project.js <id>`. One case: `node tools/cases.js apps/<id> "part of its name"`. For the kit, the id is `ai-coach-kit` and the folder is `apps/kit`.
 - Everything that needs no browser, half a minute: `npm run check`. It shows the whole output of a red check only.
 - Lint: `npm run lint`. The page of them all: `node apps/portfolio/build.js <new folder>`.
@@ -21,14 +22,14 @@ Each project is a folder in `apps/`. `apps/portfolio/` puts them all on one page
 
 ## Architecture
 - The source of a project never changes for the portfolio: `apps/portfolio/inside.js` gives each one its own part of the storage, and the build adds the look and the other language.
-- `tools/` has the checks and the hooks, with no package but `acorn`. A hook logs to `.claude/logs/`. A change to its decision changes its case in `tools/check-hook-gate.js`.
+- `tools/` has the checks and the hooks. A cloud task of a project does not run the hooks (`docs/building.md`, "Where they run"), so there the rules below hold only if you keep them. A hook logs to `.claude/logs/`. A change to its decision changes its case in `tools/check-hook-gate.js`.
 - The records: intent → spec → plan in `docs/`, `docs/incidents/`, `docs/reviews/`, `evals/cases/`. `docs/project/README.md` says what each one is for.
 - Rules for the kit and its suites load from `.claude/rules/kit.md` when you work there.
 
 ## Workflow
 - When something breaks, look in `ops/runbooks.md` first. `npm run signals` says what waits. An item that says `prepare the fix` comes before new work.
 - Commit a plan from `docs/plan/TEMPLATE.md` before the first edit, with the files, the risk and its test. The pull request links it.
-- `npm run risk` gives the level. A critical change needs a reader with a fresh context and its record in `docs/reviews/`.
+- Before a pull request opens, a reader with a fresh context reads the change (`REVIEW.md`, "How a review is requested"). `npm run risk` gives the level, and a critical change also keeps the record in `docs/reviews/`.
 - These ask the owner first: a push to `main`, a merge, a force push, a release, a publish, `git reset --hard`, and an edit to a guardrail or to a suite in `tests/`.
 - A process change adds an entry to `docs/project/loop-learnings.md`. An incident gets a file in `docs/incidents/` and an eval in `evals/cases/`.
 - Before the first publish of a page, open each file that it serves: a hidden field is still public. Before a page moves, write down what a person saved there and how it comes along.
@@ -39,7 +40,7 @@ Run these before you report a task as done, and paste the output:
 - `npm run check` (ends `all <n> checks pass`)
 - `node build.js dummy.html` (prints `(5 packs checked)`)
 
-If a test fails, fix the code and not the test. If a suite did not run, say so in the commit message.
+If a test fails, fix the code and not the test. If the lint or a suite did not run, say so, and read its result on the pull request.
 
 ## Mistakes Claude made twice
 - When Claude makes the same mistake twice, the correction goes into this file, in the same pull request.

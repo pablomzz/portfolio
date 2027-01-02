@@ -21,7 +21,9 @@ One short paragraph, in plain English.
 - [ ] Changed suites run, or none needed: 
 - [ ] A bug fix has a test that failed before the fix
 - [ ] The built page is unchanged, or the change is meant to alter it
-- [ ] Review requested with `@claude review` when the pull request was opened (every pull request; say why if not):
+
+## Review
+Who read the change before this opened, each Important finding and what became of it, and the tally line of `REVIEW.md`. A change of the level exploration may say "none".
 
 ## Not in this PR
 Version bump, Version history entry, artifact publish, or visual baseline. Say which, if any, the change needs later.

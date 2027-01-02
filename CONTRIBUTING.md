@@ -10,14 +10,14 @@
 4. Run `npm run lint`, `npm run check` and `node build.js out.html` (it must print `(5 packs checked)`).
 5. Run the suites that cover your change: `ONLY="name1 name2" NOGUARD=1 npm test`. Before a release, run all of them with `npm test`.
 6. Open a pull request. CI runs lint, the checks, the build and a smoke set of browser suites.
-7. Every pull request gets a review: comment `@claude review` on the pull request when it is opened. Claude reviews the diff against `REVIEW.md` and answers on the pull request. The author acts on the findings. The workflow `.github/workflows/claude-review.yml` answers the comment, and it needs the `CLAUDE_CODE_OAUTH_TOKEN` secret.
+7. Before it opens, a reader with a fresh context reads the change against `REVIEW.md`, and the writer acts on the findings. The pull request says what the reader found.
 8. Release from `main` with `./release.sh` (see `apps/kit/README.md`).
 
 ## Bug fixes start from a failing test
 
 1. Write a test that shows the bug, and run it. It must fail for the reason the bug gives.
 2. Commit the test on its own, before the fix.
-3. Fix the code, not the test. The gate in `tools/hook-gate.js` asks the owner before any edit in `tests/`.
+3. Fix the code, not the test. Any edit in `tests/` asks the owner first. `tools/hook-gate.js` does that [where the hooks run](docs/building.md#where-they-run), and elsewhere it is your rule.
 
 ## Parallel sessions
 
@@ -28,9 +28,9 @@
 
 ## Auto mode
 
-- Auto mode is off by default. Each edit is approved as it comes.
-- It is allowed for routine work only: an approved plan, no change to `apps/kit/src/` or `tests/`, and `npm run check` passing before and after.
-- It never covers a release, a push to `main`, a merge or a publish. Those still ask the owner (`tools/hook-gate.js`).
+- On a computer, auto mode is off by default, and each edit is approved as it comes. A cloud task of a project runs in auto mode, with no hooks ([where they run](docs/building.md#where-they-run)).
+- On a computer it is allowed for routine work only: an approved plan, no change to `apps/kit/src/` or `tests/`, and `npm run check` passing before and after.
+- It never covers a release, a push to `main`, a merge or a publish. Those still ask the owner, in every kind of session.
 - `.claude/settings.json` never sets `bypassPermissions`. `check:config` fails if it does.
 
 ## Commit messages

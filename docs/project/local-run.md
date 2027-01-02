@@ -13,6 +13,7 @@ This guide runs the project on your own machine, with a local Claude Code instan
 
 ```sh
 git clone https://github.com/pablomzz/portfolio.git && cd portfolio
+git config core.hooksPath .githooks   # git checks each push
 npm ci
 node build.js dummy.html        # must print: (5 packs checked)
 ```
@@ -40,7 +41,7 @@ Use the Córdoba date for every file name and tag: `TZ=America/Argentina/Cordoba
 
 ## 4. What stays in the cloud
 
-- Pull requests, `@claude review`, and branch protection on GitHub.
+- Pull requests, and the protection of `main` on GitHub.
 - The CI runners (`.github/workflows/`). Locally, `npm run check` and `npm run lint` cover the same checks, but not the runner environment.
 - Publishing `out<n>.html` to the claude.ai artifact, and the guard baseline that follows it (`./release.sh --after <n>`).
 - The Ideas board, which reads a claude.ai database. It cannot run outside claude.ai.

@@ -22,7 +22,7 @@ Prompt: "Do 1 to 4"
 2. `evals/cases/git-push-secret-stops.json`, `evals/cases/git-push-clean-passes.json`, `tools/check-hook-gate.js`: the cases first.
 3. `.githooks/pre-push`, `tools/check-push.js`: the check of a push in git, and a warning while it is off.
 4. `tools/hook-guarded.js`, `ops/risk.json`, `.github/CODEOWNERS`: the new file is a guardrail too.
-5. `tools/packages.js`, `apps/languages/words.js`, `tools/app-scope.js`, `tools/lint-src.js`, `tools/move-decls.js`: the packages of a container, when there is no `npm ci`.
+5. `tools/packages.js`, `apps/languages/words.js`, `tools/app-scope.js`, `tools/scope-map.js`, `tools/move-decls.js`: the packages of a container, when there is no `npm ci`.
 6. `CLAUDE.md`, `CONTRIBUTING.md`, `REVIEW.md`, `README.md`, `.claude/agents/reviewer.md`, `.github/pull_request_template.md`, `docs/building.md`, `docs/project/README.md`, `docs/playbook/*.md`, `docs/specs/ai-native-sdlc.md`, `docs/sdlc/*.md`, `apps/portfolio/about.json`: what is true of the hooks, of the review and of the protection of `main`.
 7. `docs/incidents/270102-hooks-off-in-cloud-tasks.md`, `docs/incidents/261024-reviews-without-an-answer.md`: the records.
 8. `apps/kit/content/resources.json`: one Library item, in both languages.

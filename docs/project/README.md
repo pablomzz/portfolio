@@ -40,7 +40,7 @@ Until 261226, `docs/project/handoff-*.md` told the next session where the last o
 
 ## Gates and who approves them
 
-Each gate names its approver, what enforces it and where the decision is recorded. The agent that writes a change never approves or releases it.
+Each gate names its approver, what enforces it and where the decision is recorded. The agent that writes a change never approves or releases it. `tools/hook-gate.js` and the other hooks do not run in a cloud task of a project. There those gates are a written rule (`docs/building.md`, "Where they run").
 
 | Gate | Approver | Enforced by | Recorded in |
 |---|---|---|---|
@@ -51,8 +51,8 @@ Each gate names its approver, what enforces it and where the decision is recorde
 | Edit of a guardrail: the settings, a hook, its checks or an eval case | owner | `tools/hook-gate.js` (asks) | `.claude/logs/hook-decisions.jsonl` |
 | Force push and `git reset --hard` | owner | `tools/hook-gate.js` (asks) | `.claude/logs/hook-decisions.jsonl` |
 | Build outputs not edited by hand | none, always blocked | `tools/hook-protect-outputs.js` | `.claude/logs/hook-decisions.jsonl` |
-| No secrets in an edit or the repo | none, always blocked | `tools/hook-secrets.js`, `check:secrets` in CI | the hook log and the CI run |
-| Merge to `main` | owner (code owner) | `tools/hook-gate.js` asks before `gh pr merge`; `tools/risk.js` says what the change needs. GitHub itself blocks a merge only when the owner protects `main` in the settings | the pull request |
+| No secrets in an edit or the repo | none, always blocked | `.githooks/pre-push` before each push, `tools/hook-secrets.js`, `check:secrets` in CI | the hook log and the CI run |
+| Merge to `main` | owner (code owner) | `tools/hook-gate.js` asks before `gh pr merge`; `tools/risk.js` says what the change needs. GitHub blocks it until `check`, `crowd` and `browser-tests` are green, and asks for no approval | the pull request |
 | Release start (any form) and push to `main` | owner | `tools/hook-gate.js` (asks); `--dry-run` passes | the hook log and `version-log.md` |
 | Configuration change merged | owner | `config-evals.yml` (`check:evals`, `test:tools`), read by the owner: GitHub does not require it | the CI run |
 | Publish and rollback | owner | `tools/release-ready.js` stops when a check of the commit is red or still runs; `tools/hook-gate.js` asks before an `Artifact` publish to the live url; the release steps and the `release` skill | `version-log.md`, the loop entry, and `docs/incidents/` for a rollback |

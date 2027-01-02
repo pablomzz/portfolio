@@ -58,7 +58,7 @@ The article has an engineer approve routine plans and a tech lead approve risky 
 
 ## Play: Auto mode
 
-Status here: Partly. Auto mode is allowed only for routine work under written rules; it is off by default, and its use is not logged.
+Status here: Partly. On a computer, auto mode is off by default and allowed only for routine work. Cloud tasks run in it, and its use is not logged.
 Article: "auto-accept becomes the default for routine work: a tight spec.md, a small blast radius, and code the tests already cover." (page 18)
 
 ### What changes
@@ -77,7 +77,7 @@ Before, the builder approved each edit as it came, so the owner watched every st
 1. Commit an approved plan for the change (the plan mode play above).
 2. Confirm the work is routine: no change to `apps/kit/src/` or `tests/`, and `npm run check` passes before you start.
 3. Switch the session to auto mode in Claude Code.
-4. Let Claude work through the plan. The hooks still run on every call: `tools/hook-gate.js` still asks before a release start, a push to `main`, a `tests/` edit or a publish to the live artifact.
+4. Let Claude work through the plan. On a computer the hooks still run on every call: `tools/hook-gate.js` still asks before a release start, a push to `main`, a `tests/` edit or a publish to the live artifact.
 5. Run `npm run lint`, `npm run check` and `node build.js /tmp/x.html` at the end, and read the output.
 6. Review the diff against the plan, not each edit.
 
@@ -86,11 +86,12 @@ Before, the builder approved each edit as it came, so the owner watched every st
 The rules in `CONTRIBUTING.md`, section "Auto mode":
 
 ```
-- Auto mode is off by default. Each edit is approved as it comes.
-- It is allowed for routine work only: an approved plan, no change to `apps/kit/src/`
-  or `tests/`, and `npm run check` passing before and after.
-- It never covers a release, a push to `main` or a publish. Those still ask
-  the owner (`tools/hook-gate.js`).
+- On a computer, auto mode is off by default, and each edit is approved as it comes.
+  A cloud task of a project runs in auto mode, with no hooks.
+- On a computer it is allowed for routine work only: an approved plan, no change to
+  `apps/kit/src/` or `tests/`, and `npm run check` passing before and after.
+- It never covers a release, a push to `main`, a merge or a publish. Those still ask
+  the owner, in every kind of session.
 - `.claude/settings.json` never sets `bypassPermissions`. `check:config` fails if it does.
 ```
 
@@ -98,7 +99,7 @@ The session that wrote this stage ran in auto mode within those rules. It worked
 
 ### Governance
 
-Auto mode removes the prompt for each edit, not the gates. The hooks still block a build output edit and a secret. They still ask the owner before a release, a push to `main`, a `tests/` edit or a live publish. `tools/check-config.js` fails when `.claude/settings.json` sets `bypassPermissions`, so the shared settings cannot switch the guardrails off.
+Auto mode removes the prompt for each edit, not the gates. That is true where the hooks run. In a cloud task of a project they do not run, and git, GitHub and a written rule take their place (`docs/building.md`, "Where they run"). On a computer, the hooks still block a build output edit and a secret. They still ask the owner before a release, a push to `main`, a `tests/` edit or a live publish. `tools/check-config.js` fails when `.claude/settings.json` sets `bypassPermissions`, so the shared settings cannot switch the guardrails off.
 
 The gap: nothing records which sessions ran in auto mode, so the rule is followed by the builder, not enforced by a check.
 
@@ -264,7 +265,7 @@ There are two gaps. Brand and UX rules are still prose in `apps/kit/README.md`, 
 
 ## Play: Hooks as build guardrails
 
-Status here: Adopted. Four hook scripts run on every matching tool call; each logs its decision and fails closed on input it cannot read.
+Status here: Partly. Four hook scripts run on every matching tool call of a session on a computer. Each logs its decision and fails closed. None runs in a cloud task of a project (`docs/building.md`, "Where they run").
 Article: "build-phase hooks should be fast and scoped to the file that changed." (page 24)
 
 ### What changes
@@ -357,7 +358,7 @@ The others are `.claude/agents/reviewer.md`, `.claude/agents/researcher.md`, `.c
 
 ### Governance
 
-Each session runs under the same `.claude/settings.json` and the same hooks, so a session cannot do what the shared settings forbid. Each subagent's tools are listed in its file, and `tools/check-config.js` fails an agent with no name, no description or no tools line. The `release` agent has no Edit or Write tool, so it prepares a release and stops at the gate. The definitions are in git and the owner approves changes to them.
+On a computer, each session runs under the same `.claude/settings.json` and the same hooks, so a session cannot do what the shared settings forbid. A cloud task of a project does not read that file (`docs/building.md`, "Where they run"). Each subagent's tools are listed in its file, and `tools/check-config.js` fails an agent with no name, no description or no tools line. The `release` agent has no Edit or Write tool, so it prepares a release and stops at the gate. The definitions are in git and the owner approves changes to them.
 
 ### How to measure it
 

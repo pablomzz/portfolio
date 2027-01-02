@@ -2,7 +2,7 @@
 // so any file can use any other file's top-level names. This lists, per file, what it defines and which other files it
 // reads from, and fails on two definitions of one name. It is the first step to real modules: once the map is
 // small enough, each "uses" line becomes an import.   node tools/scope-map.js [--md]
-const walk=require("acorn-walk");
+const walk=require("./packages").use("acorn-walk");
 const A=require("./app-scope.js")();const {files,body,defs,dup}=A,fileAt=A.fileAt;
 const uses={};files.forEach(f=>uses[f]=new Set());
 A.refs.forEach(r=>{if(defs[r.name]!==r.from)uses[r.from].add(defs[r.name]);});

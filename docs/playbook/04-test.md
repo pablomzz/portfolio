@@ -40,7 +40,7 @@ Before, a signal that the code worked arrived late: in CI, or when the owner ope
 - `package.json` wraps the process checks in one script. `npm run check` runs the data check, scope map, copy, loop, hooks, plan order, plan diff, config, secret, intent, fix order and eval checks. Then it runs the tool and release tests, the spec and settings checks, and the bands tests.
 - `.claude/agents/verifier.md` runs the checks and reports only: "You run the checks ... and you report the results. You do not fix anything."
 - `CONTRIBUTING.md`, section "Bug fixes start from a failing test", sets the order: test first, committed alone, then the fix.
-- `tools/hook-gate.js` protects the loop. It asks the owner before any edit in `tests/`: "This edits a suite in tests/. Check that the change does not weaken a check."
+- `tools/hook-gate.js` protects the loop, where the hooks run. It asks the owner before any edit in `tests/`: "This edits a suite in tests/. Check that the change does not weaken a check."
 - `tools/check-fix-order.js` warns when a `fix:` commit to `apps/kit/src/` has no earlier test commit.
 - `tests/guard/snap.js` is the visual loop: it records a baseline and reports text, shape and pixel differences.
 
@@ -101,7 +101,7 @@ Before, a change to `CLAUDE.md`, a hook or a skill was trusted once it read well
 
 ### Governance
 
-The pass threshold is 100%, and `tools/check-evals.js` exits 1 below it. The owner reads the result before a merge. GitHub requires it only when the owner protects `main` in the settings. Each run keeps its log on GitHub. The owner approves every configuration change, because `.github/CODEOWNERS` lists `.claude/`, `CLAUDE.md`, `REVIEW.md` and the hook and check tools.
+The pass threshold is 100%, and `tools/check-evals.js` exits 1 below it. The owner reads the result before a merge. GitHub does not require it: of the checks, it requires `check`, `crowd` and `browser-tests`, and `check` runs these evals too. Each run keeps its log on GitHub. The owner approves every configuration change, because `.github/CODEOWNERS` lists `.claude/`, `CLAUDE.md`, `REVIEW.md` and the hook and check tools.
 
 The deterministic suite shows whether a guardrail still holds. It does not show whether the agent behaves well. Only the model-run step can show that, for the cases that declare a model expectation, and it stays off until the owner adds a key. For the other cases it only shows that the prompt runs.
 
