@@ -11,7 +11,7 @@ Prompt: "Then plan a full test of the portfolio on gitpages only. From at least 
 
 ## Files to change, in order
 In each project, the cases that fail come before the repair.
-1. `apps/noche-de-los-museos/` and `apps/cordoba-cultural/`: a saved walk is never lost, and the day decides what is open
+1. `apps/noche-de-los-museos/` and `apps/cordoba-cultural/`: a saved walk is never lost, and in Córdoba Cultural the day decides what is open
 2. `apps/survival-kit/`: search for a person in danger, printing, and the emergency button on each screen
 3. `apps/job-funnel/`: the match reads the skills that the CV has, and the import keeps each job title
 4. `apps/augenloop-toolkit/`: the codes between tools, the target and the verdicts

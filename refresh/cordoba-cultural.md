@@ -12,7 +12,7 @@
 6. A new place goes in `places.json` first, with its coordinates and its source. Then run `node apps/cordoba-cultural/walks.js`.
    On the first run of a month, look at the food and the parks too: the newest results of the Semana del Lomito, de la Hamburguesa, de la Pizza and de las Empanadas, and the source of each park with hours. A place to eat needs a guide, a news note, a contest or the city as its source. Take out each one that a source says is closed.
 7. Take out each activity whose last day is over, and each route that needs one. Write one or two new routes in `routes.json` when the week has something to join: a museum, a park or a place to eat, a short walk, and an activity with an hour.
-8. After a change to the hours of a museum, run `node apps/noche-de-los-museos/hours.js`: the map of the museums shows the same hours. Run `node tools/project.js cordoba-cultural`. The cases use data of their own, so a good refresh never changes a case. When one fails, repair the data.
+8. Run `node tools/project.js cordoba-cultural`. The cases use data of their own, so a good refresh never changes a case. When one fails, repair the data.
    A route with no last day ends 35 days after the oldest `read` of its stops, so read the pages of its places again before that.
 9. Build it, `node apps/cordoba-cultural/build.js <new folder>`, and open it. Look at the days of the next week, and at each new route on the map.
 10. Open a pull request. Its text lists the new activities, each with its link, and what you left out because a source refused or was not clear. When the owner merges it, the public site changes by itself. The Live portfolio on claude.ai waits for the owner's yes to a publish.

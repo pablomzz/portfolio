@@ -27,7 +27,6 @@ A map of what is on in the city of Córdoba, Argentina, with routes on foot. A w
 - The data has both languages side by side (`es`, `en`). Only the texts of `source/index.html` need `apps/languages/`.
 - Days of the week go from 0, Sunday, to 6. `on` is one day. `from`, `to` and `days` are a season. `holidays: true` beside `days` adds the public holidays.
 - `age` is the lowest age that a source asks for. Write it as a number, also when the text says it.
-- The map of the museums keeps a copy of the hours of 13 museums. After a change to `hours`, run `node apps/noche-de-los-museos/hours.js`. The data test fails until then.
 - No source draws the borders of the areas. The search takes the nearest name of an area on the map, and another one that is almost as near.
 - Set `window.__ts` to a time to see another day.
 - Two sources can give two times. Take the hours on which both agree, say it in `note`, and put the second page in `also`, as at the Jardín Botánico.

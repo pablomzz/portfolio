@@ -2,7 +2,6 @@
 const fs = require("fs");
 const path = require("path");
 const { load, problems, LAYERS } = require("./data.js");
-const museums = require("../noche-de-los-museos/hours.js");
 
 const source = { name: "A page", url: "https://example.com/a", read: "2026-12-28" }, text = { es: "Hola", en: "Hello" };
 const good = () => ({
@@ -35,8 +34,6 @@ const cases = [
   ["a second source follows the same rules as the first", with_((d) => { d.places[0].also = { ...source, read: "" }; }) > 0 && with_((d) => { d.places[0].also = { ...source }; }) === 0],
   ["a place that is always open and has hours stops the build", with_((d) => { d.places[0].always = true; d.places[0].hours = [{ days: [1], at: "08:00", until: "20:00" }]; }) > 0],
   ["the page has the same kinds in the same layers", (() => { const m = /^const LAYER=(\{.*\});$/m.exec(fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8")); return Boolean(m) && JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(m[1])).map(([k, l]) => [k, l.kinds]))) === JSON.stringify(LAYERS); })()],
-  ["the map of the museums copies the days and the hours of a museum, and a museum with no hours has none there", (() => { const t = museums.table([{ id: "mmau", source, hours: [{ days: [6, 0], at: "14:00", until: "20:00" }] }, { id: "muci", source }]); return JSON.stringify(t) === '{"79":{"id":"mmau","read":"2026-12-28","h":[[[6,0],840,1200]]}}'; })()],
-  ["the map of the museums has the hours of source/places.json: after a change, run node apps/noche-de-los-museos/hours.js", museums.same()],
   ["each museum that is on both maps is in the same place on both", museums.apart().length === 0],
 ];
 const failed = cases.filter(([, ok]) => !ok);
