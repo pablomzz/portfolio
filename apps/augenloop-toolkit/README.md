@@ -10,7 +10,7 @@ On claude.ai the menu and each tool are separate pages. Here they are one projec
 |---|---|
 | `source/index.html` | The menu, without the lines that claude.ai puts around a page. |
 | `source/tools/` | The 20 tools and the field guide (`method.html`), one page each. |
-| `source/shared.js` | What each page shares: downloads through claude.ai, a question in the page in place of `confirm()`, and the return to the open tool after a change of language. |
+| `source/shared.js` | What each page shares: downloads through claude.ai, a question in the page in place of `confirm()`, the number boxes, the columns of people that no tool saves, and the return to the open tool after a change of language. |
 | `source/shared.css` | The opening, the pill of the five stages and the end of each page. |
 | `build.js` | `node apps/augenloop-toolkit/build.js <new folder>` copies the pages. It adds `shared.js` and `shared.css` to each one. Each tool also gets the pill of the stages, its label and the last line. |
 | `dark.js` | The dark theme. The pages have light colours only, and the build gives each colour a dark partner. |
@@ -20,9 +20,9 @@ The source is in English. `apps/languages/texts/augenloop-toolkit.es.json` has t
 
 ## What it saves
 
-Each tool saves only in the browser, under its own name. No tool asks Claude, and none has a shared database. The baseline diff and the friction hunter also keep the CSV text that a person pastes, so that person must clear it on a shared computer. The adoption index hands its levels to the skilling planner in the same way.
+Each tool saves only in the browser, under its own name. No tool asks Claude, and none has a shared database. The baseline diff and the friction hunter also keep the CSV text that a person pastes, without the columns that name people. It stays until that person presses Clear, and both pages say so. The adoption index hands its levels to the skilling planner in the same way.
 
-Every example is made up: the teams, the people, the companies and the numbers. A tool that loads an example says so. In the budget case, the return, the radar and the index, each number keeps that mark until a person types it. The codes between the tools carry it too.
+Every example is made up: the teams, the people, the companies and the numbers. A tool that loads an example says so. In the budget case, the return, the radar and the index, each number keeps that mark until a person types it. The codes between the tools carry it too, and each tool that reads one shows it.
 
 ## Changes from the live pages
 

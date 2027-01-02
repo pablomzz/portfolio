@@ -300,6 +300,7 @@ function unit(u){var k=String(u||'').toLowerCase().normalize('NFD').replace(/[^a
 function num(v){return parseFloat(String(v).replace(',','.'))}
 function gap(){var tv=num(S.target.value),av=num(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
  var g=Math.abs(av-tv),d=way();if(d&&d*(av-tv)>=0)return{tv:tv,av:av,g:0,reached:true,txt:'none (reached!)'};return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
+function drop(id){var o=obs(id);if(!o||!confirm('Delete the obstacle "'+o.text+'"?'))return;S.obstacles=S.obstacles.filter(function(x){return x.id!==id});if(S.current===id)S.current=null;save();renderQ();renderSteps()}
 function followUp(id){
  var t=S.target,f={
   target:'If you reached '+(t.value||'the target')+' '+(t.unit||'')+', how would the team work differently? What would we see?',
@@ -343,7 +344,7 @@ function addOb(){var v=$('o_new').value.trim();if(!v)return;var id=S.obstacles.r
 $('qpane').addEventListener('click',function(e){var b=e.target;
  if(b.id==='o_add')addOb();
  if(b.dataset.done){var o=obs(+b.dataset.done);o.status=o.status==='done'?'open':'done';if(o.status==='done'&&S.current===o.id)S.current=null;save();renderQ();renderSteps()}
- if(b.dataset.del){S.obstacles=S.obstacles.filter(function(o){return o.id!==+b.dataset.del});if(S.current===+b.dataset.del)S.current=null;save();renderQ();renderSteps()}
+ if(b.dataset.del)drop(+b.dataset.del)
  if(b.id==='closeExp'){var lo=lastOpen();if(!lo.result.trim()){toast('Record what actually happened first');return}lo.status='closed';save();renderQ();toast('PDCA record closed')}
  if(b.id==='commit'){var bad=['step','when'].some(function(k){return checks(k).some(function(c){return c.k==='warn'})});
   if(!S.draft.step.trim()||!S.draft.expect.trim()||!S.draft.when){toast('Fill step, expectation and date');return}

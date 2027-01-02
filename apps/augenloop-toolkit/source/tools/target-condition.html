@@ -194,7 +194,7 @@ function sync(it){var s=String(it.statement||""),at=s.toLowerCase().indexOf(Stri
  if(m){var other=m[3]&&/^(%|hour|day|minute|week|month|semana|mese?)$/.test(unit(m[3]))&&unit(m[3])!==mine;if(!other&&/[≤<]/.test(m[1])===it.dir<0)n=m[2]}
  else s.replace(/(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)/gi,function(x,v,w){if(n===null&&unit(w)===mine)n=v});
  if(n!==null){n=n.replace(/[.,]+$/,"");n=/^-?[1-9]\d{0,2}([.,]\d{3})+$/.test(n)?n.replace(/[.,]/g,""):n.replace(",",".");n=isFinite(n)?+n:null}
- if(n!==null)it.target=n;if(d)it.date=d[0];it.unread=n===null||!d;return it}
+ if(n!==null)it.target=n;if(d)it.date=d[0];it.unread=n===null?"number":d?"":"date";return it}
 function goal(it){return (it.dir<0?"≤ ":"≥ ")+it.target+" "+it.unit}
 function wrong(it){var c=scale(it.unit),t=+it.target;if(t<c.lo||t>c.hi)return c.hi===Infinity?"A target for this metric cannot be below 0.":"This metric goes from "+c.lo+" to "+c.hi+".";
  return it.measured&&it.dir*(t-it.base)<0?"The team has "+it.base+" "+it.unit+" today, and this target asks for less.":""}
@@ -233,7 +233,7 @@ function smart(it,ch){
  var s=it.statement||"",low=s.toLowerCase(),r={};
  r.S=s.length>=40&&/(time|rate|%|share|number|count|median|mean|per|days|hours|score|cost|tiempo|tasa|proporci|porcentaje|cantidad|mediana|promedio|por |días|horas|puntaje|costo)/i.test(s);
  var nums=(s.match(/\d+(\.\d+)?/g)||[]).filter(function(n){return !/^20\d\d$/.test(n)});
- r.M=nums.length>0&&/(≤|≥|<|>|at least|at most|under|below|above|como mínimo|como máximo|menos de|más de|%|\d)/.test(s);
+ r.M=nums.length>0&&it.unread!=="number"&&/(≤|≥|<|>|at least|at most|under|below|above|como mínimo|como máximo|menos de|más de|%|\d)/.test(s);
  var pc=s.match(/(\d+(\.\d+)?)\s*%/g)||[];
  var core=it.ptarget?s.split(it.ptarget).join(""):s;pc=core.match(/(\d+(\.\d+)?)\s*%/g)||[];
  var extreme=pc.some(function(x){var v=parseFloat(x);return v>=100||v===0})||/zero|never|always|all bugs|cero|nunca|siempre|todos los errores/i.test(s);

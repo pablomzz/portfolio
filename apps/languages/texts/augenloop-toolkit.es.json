@@ -4532,5 +4532,8 @@
  "by ${4}": "para el ${4}",
  "Move target condition ${8} up": "Subir la condición objetivo ${8}",
  "Move target condition ${10} down": "Bajar la condición objetivo ${10}",
- "Not all of it was read, so the code and the files keep ${0} …#967296ce": "No se pudo leer todo, así que el código y los archivos mantienen ${0} para el ${1}. Escribí el objetivo como ≤ 4 y la fecha como 2027-01-29."
+ "Not all of it was read, so the code and the files keep ${0} …#967296ce": "No se pudo leer todo, así que el código y los archivos mantienen ${0} para el ${1}. Escribí el objetivo como ≤ 4 y la fecha como 2027-01-29.",
+ "The workday has to end after it starts.": "La jornada tiene que terminar después de empezar.",
+ "change failure rate": null,
+ "Delete the obstacle \"${0}\"?": "¿Borrar el obstáculo \"${0}\"?"
 }

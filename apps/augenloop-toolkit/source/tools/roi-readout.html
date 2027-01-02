@@ -350,9 +350,9 @@ function toMd(r,org,now,valConf){
   [['lead','Lead time (days)'],['cycle','PR cycle time (h)'],['deploys','Deploys / week'],['cfr','Change failure rate (%)'],['rework','Rework (%)'],['survey','DevEx score (1–5)']].forEach(function(x){L.push(mdRow(x[0],x[1]))});
   L.push('\n## Value range (annual)');
   if(r.val){
-    L.push('- Conservative: '+money(r.val.c)+(r.roi?' ('+fmt(r.roi.c,1)+'× cost)':''));
-    L.push('- Likely: '+money(r.val.l)+(r.roi?' ('+fmt(r.roi.l,1)+'× cost)':''));
-    L.push('- Optimistic: '+money(r.val.o)+(r.roi?' ('+fmt(r.roi.o,1)+'× cost)':''));
+    L.push('- Conservative: '+money(r.val.c)+(r.roi&&r.cost?' ('+fmt(r.roi.c,1)+'× cost)':''));
+    L.push('- Likely: '+money(r.val.l)+(r.roi&&r.cost?' ('+fmt(r.roi.l,1)+'× cost)':''));
+    L.push('- Optimistic: '+money(r.val.o)+(r.roi&&r.cost?' ('+fmt(r.roi.o,1)+'× cost)':''));
     if(r.net)L.push('- **Likely value '+money(r.val.l)+' − total cost '+money(r.cost)+' = '+money(r.net.l)+' net**'+(r.qWorse?' (quality regressed — value at risk; −25% haircut applied)':''));
     L.push('- Total annual cost: '+money(r.cost)+' (licences '+money(r.licCost)+' + enablement '+money(r.enable||0)+'). Value confidence: '+(SAY[valConf]||valConf)+' — '+r.confWhy);
     L.push('- Gross self-reported (undiscounted, not a value claim): '+money(r.gross));

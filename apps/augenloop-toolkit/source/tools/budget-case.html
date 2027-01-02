@@ -154,7 +154,7 @@ input[type=range]{min-height:24px}
 var KEY='augenloop.budgetcase.v1';
 var LEVELS=['Curious','Assisted','Fluent','Building','Native'];
 var LAYERS=[['tool','AI tool fluency'],['build','Building with AI'],['mind','Mindset & judgment'],['meas','Measurement readiness']];
-var CURS={USD:'en-US',EUR:'de-DE',ARS:'es-AR',MXN:'es-MX',COP:'es-CO',BRL:'pt-BR'};
+var CURS={USD:'en-US',EUR:/^es/.test(document.documentElement.lang)?'es-ES':'en-IE',ARS:'es-AR',MXN:'es-MX',COP:'es-CO',BRL:'pt-BR'};
 var F=[
  {k:'name',l:'Program name',t:'text',tip:'What you call the program internally.'},
  {k:'head',l:'People in the program',u:'people',min:1,int:1,tip:'How many people will take part.'},
