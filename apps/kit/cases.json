@@ -1108,14 +1108,14 @@
    "from": "A search for \"Mom Test\" said 0 of 378, with the match behind a button under it. Found in a full test of the site, 1 January 2027."
   },
   {
-   "name": "in Spanish a count of weeks, of experiments and of cards due is a whole sentence with its own plural",
+   "name": "in Spanish a count of weeks is a whole sentence with its own plural",
    "file": "../languages/texts/ai-coach-kit.es.json",
    "order": [
     "\"of 3 done\": \"de 3, hecha\"",
-    "\"due today\": \"para hoy\""
+    "\"\\{h\\} of \\{n\\} finished weeks\": \"\\{h\\} de \\{n\\} semanas terminadas\""
    ],
-   "source": "Spanish grammar: the count and its noun agree, and \"para hoy\" fits one card and many.",
-   "from": "The page read \"2 pendiente hoy\" and \"Parte 1 de 3 hechas\". Found in a full test of the site, 1 January 2027."
+   "source": "Spanish grammar: the count and its noun agree.",
+   "from": "The page read \"2 de 6 semana terminadas\" and \"Parte 1 de 3 hechas\". Found in a full test of the site, 1 January 2027."
   }
  ],
  "known": []

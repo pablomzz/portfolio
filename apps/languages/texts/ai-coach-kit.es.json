@@ -7952,5 +7952,6 @@
  "missed: weeks {w}": "faltaron: semanas {w}",
  "{h} of {n} finished week": "{h} de {n} semana terminada",
  "{h} of {n} finished weeks": "{h} de {n} semanas terminadas",
- "On Today, under More this week.": "En Hoy, dentro de Más de esta semana."
+ "On Today, under More this week.": "En Hoy, dentro de Más de esta semana.",
+ "resumes": "sigue el"
 }

@@ -111,7 +111,7 @@ function todayTopHTML(cw,blank,wl){let h="";
   return h;}
 function todayCtx(cw,wl){
   const n=focusWeek(),w=weekOf(n),r=weekRange(n),c=TRK().checks2[n]||{},st=weekStats(w),mv=!!TRK().mvw[n],rp=readPlan(w),lv=commitLevel(),P=PARTS[cw.part-1];
-  const s0=partStart(cw.part),lead=cw.n===0?$t("Part ")+cw.part+$t(" of 3 · ")+(s0?$t("week 1 starts ")+MF.format(parseD(s0)):$t("not scheduled yet"))+$t(" · up next"):$t("Part ")+cw.part+$t(" of 3 · ")+(cw.paused?$t("paused"):$t("this week"))+" · "+fmtRange(r[0],r[1]);
+  const s0=partStart(cw.part),lead=cw.n===0?$t("Part ")+cw.part+$t(" of 3 · ")+(s0?$t("week 1 starts ")+MF.format(parseD(s0)):$t("not scheduled yet"))+$t(" · up next"):$t("Part ")+cw.part+$t(" of 3 · ")+(cw.paused?$t("Paused").toLowerCase():$t("this week"))+" · "+fmtRange(r[0],r[1]);
   const today=isoToday(),soon=iso(addDays(new Date(),16));
   const evs=EVENTS.filter(e=>e.e>=today&&e.d<=soon).concat(certEvents(today,soon)).sort((a,b)=>a.d<b.d?-1:1);
   const due=recallQueue(true).length;

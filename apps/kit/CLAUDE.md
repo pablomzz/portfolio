@@ -13,6 +13,9 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 - What the browser refused to keep stays on the screen, and is tried again with each save. Check: `what this browser refused to keep stays on the screen when another tab saves, and the line goes away only when all of it is kept`
 - A date that a person types moves the plan only when they leave the box or press Enter. Check: `a date that a person types counts when they leave the box or press Enter, and a pick in the calendar counts at once`
 - A person who comes back after months loses nothing, and gets a new start date first. Check: `a person who comes back a year later reads that the twelve weeks are over, with the year, and gets a new start date first`
+- A new start date for a part counts in all five plans, and the part that the person reads stays on the screen. Check: `a new start date for Part 1 on Path moves the plan, in the plans whose box names the part too, and Part 1 is never without a date`, `a new date for Part 2 keeps Part 2 on the screen`
+- A part with fewer than six weeks of ticks is over and not done, and the person can start it again at once. Check: `a person who did one or two of the twelve weeks is not told that the part is done, and can start again at once`
+- Each plan speaks of its own goal and its own skills. Check: `the short name of a skill in the chart comes from the name of that skill, in each of the five plans`, `How it works speaks of the plan that the person chose`
 - The Overview asks for no choice, and a first visit has no plan saved for it. Check: `a first visit reads what the kit is, sees an example week, and has no plan saved`
 - The page never says that it keeps what the browser refuses to keep. Check: `the page says so when this browser keeps nothing, and does not say that the progress is kept`
 - The backup button saves each store. Check: `the backup button saves a file with each store and what the person wrote`
@@ -30,6 +33,7 @@ This folder builds the public page of the kit from `apps/kit/src/`, with a short
 ## Before you change it
 - The page is in `apps/kit/src/`. Here are only its menu (`build.js`), texts (`texts.js`), look (`page.css`) and extra parts (`page.js`).
 - `build.js` replaces exact texts of `apps/kit/src/`. An edit in `apps/kit/src/` can stop this build while the root build is fine.
+- `build.js` takes the print colors of the dark look from the light block in `src/style1.css`. The build stops when that block is not there.
 - `page.js` runs inside the scope of the kit, before the boot part. It adds the store `first90`, which `apps/kit/src/` does not know.
 - The page can save a backup and cannot load one. #38 took the loading out, and the message after a backup says so. Loading one is a choice of the owner. `window.PORTFOLIO_CLAUDE` comes from `apps/portfolio/inside.js`, and only on the site.
 - `planDate` in `21-events.js` lists the date boxes whose change draws the page again. A new one goes there.
