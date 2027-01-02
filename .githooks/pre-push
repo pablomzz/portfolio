@@ -5,4 +5,4 @@
 # When the check cannot run, the push stops too. Never go around it with --no-verify.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
-exec node tools/check-push.js --pushed "$1"
+exec node tools/check-push.js --pushed "$2"

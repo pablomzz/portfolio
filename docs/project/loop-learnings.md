@@ -8,7 +8,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** a guard that belongs to git or to GitHub holds in every kind of session. A guard that belongs to one tool holds only where that tool reads it.
 - **Learned:** the process waited ten weeks for a review that needed a secret. A step that waits for a key has to have a way without it from the first day.
 - **Learned:** a check that is always red in one place teaches everyone to look past it. The notes of earlier tasks say "fails only here" again and again.
-- **Learned:** the first version of the new push check read what was new in the copy, and not what the push sends. A tag, a commit message, a large file and a second remote went past it. Its writer had tested one file with one key. A reader with a fresh context found all four in eight minutes.
+- **Learned:** the first version of the new push check read what was new in the copy, and not what the push sends. A tag, a commit message, a large file and a second remote went past it. Its writer had tested one file with one key. A reader with a fresh context found all four in eight minutes, and the next reader found two more in the repair.
 - **Rule or check changed:** `.githooks/pre-push` checks each push, and `tools/check-push.js` warns while it is off. `REVIEW.md` asks for a fresh reader before a pull request opens. `tools/packages.js` lets `npm run check` pass in a fresh copy. `docs/building.md` says where the hooks run. The plan is `docs/plan/270102-guardrails-in-cloud-tasks.md`.
 - **Open:** in a cloud task, the question before an edit to a suite, a merge or a publish is still a written rule. GitHub can ask the owner before each publish, if the owner wants that.
 

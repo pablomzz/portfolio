@@ -1,5 +1,5 @@
 // node tools/check-push.js              checks every commit here that is not on a remote yet; exits 1 on a finding
-// node tools/check-push.js --pushed <remote>   the same for what one push sends; git gives its lines on stdin (.githooks/pre-push)
+// node tools/check-push.js --pushed <address>   the same for what one push sends; git gives its lines on stdin (.githooks/pre-push)
 // node tools/check-push.js --self-test
 // This repository is public, so what a push sends stays public. A file that one commit adds and the next one deletes
 // is sent too. So this reads each new version of each file in those commits, and not only the files of today: it looks
@@ -14,19 +14,29 @@ const { root, tryGit } = require("./lib");
 const { findSecrets } = require("./check-secrets.js");
 const { findings } = require("./check-private.js");
 
-const MOST = 1 << 25;   // 32 MB: the largest text that the scan reads. A file above it is a finding, because nobody looked.
+const MOST = 1 << 25;   // 32 MB: the largest text that the scan reads. A longer text is a finding, because nobody looked. Binary files and package-lock.json are not read.
 // What a person wrote in a commit or a tag. An address of a Claude session in it is no finding: only its owner can open that.
 const inWords = (text) => [...findSecrets(text).map((s) => `may hold a secret, ${s.name}`), ...findings("x", text).filter((f) => /email/.test(f)).map(() => "has a personal email address")];
 
-// With no push: every commit here that is on no remote. With a push, { remote, shas }: what these refs bring to that remote.
+// With no push: every commit here that is on no remote. With a push, { address, shas }: what these ids bring to that address.
+// The address itself says what it has. The copy can be wrong about it: a remote can get a new address, or have two.
 function outgoing(folder = root, push = null) {
   const git = (args, input) => execFileSync("git", args, { cwd: folder, input, maxBuffer: 1 << 30, stdio: ["pipe", "pipe", "ignore"] });
-  const list = (args) => git(args).toString().split("\n").filter(Boolean);
-  const found = [], seen = new Map();
-  const tags = push ? push.shas.filter((s) => git(["cat-file", "-t", s]).toString().trim() === "tag") : list(["for-each-ref", "--format=%(objecttype) %(objectname)", "refs/tags"]).filter((l) => l.startsWith("tag ")).map((l) => l.slice(4));
-  // A remote can be given by its address. Its name says which commits it has.
-  const name = push && (list(["remote"]).includes(push.remote) ? push.remote : list(["remote"]).find((n) => tryGit(["remote", "get-url", "--push", n], folder) === push.remote));
-  const commits = push ? (push.shas.length ? list(["rev-list", ...push.shas, ...(name ? ["--not", `--remotes=${name}`] : [])]) : []) : list(["rev-list", "--all", "HEAD", "--not", "--remotes"]);
+  const list = (args, input) => git(args, input).toString().split("\n").filter(Boolean);
+  const found = [], seen = new Map(), tags = new Set(), tips = new Set();
+  // A tag can stand on a tag. Each one on the way is sent, so each one is read.
+  for (let sha of push ? push.shas : list(["for-each-ref", "--format=%(objectname)", "refs/tags"])) {
+    let type = git(["cat-file", "-t", sha]).toString().trim();
+    for (; type === "tag"; type = git(["cat-file", "-t", sha]).toString().trim()) {
+      tags.add(sha);
+      sha = git(["cat-file", "tag", sha]).toString().match(/^object ([0-9a-f]+)$/m)[1];
+    }
+    if (type === "commit") tips.add(sha);
+    else found.push(`the ${type} ${sha.slice(0, 7)} has no commit, and this check does not read it`);
+  }
+  const there = push && push.shas.length ? list(["ls-remote", push.address]).map((l) => l.split("\t")[0]) : [];
+  const known = there.length ? list(["cat-file", "--batch-check=%(objectname)"], there.join("\n") + "\n").filter((l) => /^[0-9a-f]+$/.test(l)) : [];
+  const commits = !push ? list(["rev-list", "--all", "HEAD", "--not", "--remotes"]) : tips.size ? list(["rev-list", "--stdin"], [...tips, ...known.map((s) => "^" + s)].join("\n") + "\n") : [];
   for (const sha of tags) for (const what of new Set(inWords(git(["cat-file", "tag", sha]).toString()))) found.push(`tag ${sha.slice(0, 7)} ${what}`);
   for (const sha of commits) {
     const [author, committer] = git(["show", "-s", "--format=%ae%n%ce", sha]).toString().trim().split("\n");
@@ -77,27 +87,36 @@ function selfTest() {
     cases.push(["the setting with a file that cannot run", !hookIsOn(dir)]);
     fs.chmodSync(path.join(dir, ".githooks/pre-push"), 0o755);
     cases.push(["a copy where git checks each push", hookIsOn(dir)]);
-    // 270102: a reader with a fresh context got each of these past the check.
-    const id = (ref) => execFileSync("git", ["rev-parse", ref], { cwd: dir, encoding: "utf8" }).trim();
-    const one = (sha, remote = "origin") => outgoing(dir, pushed(remote, `(delete) ${"0".repeat(40)} refs/heads/old 1\nrefs/heads/x ${sha} refs/heads/x ${"0".repeat(40)}\n`));
+    // 270102: readers with a fresh context got each of these past the check.
+    const id = (ref) => execFileSync("git", ["rev-parse", ref], { cwd: dir, encoding: "utf8" }).trim(), zero = "0".repeat(40);
+    const origin = path.join(dir, "origin.git"), other = path.join(dir, "other.git");
+    const one = (sha, address = origin) => outgoing(dir, pushed(address, `(delete) ${zero} refs/heads/old 1\nw@{1 second ago} ${sha} refs/heads/x ${zero}\n`));
     const key = "ghp_" + "b2".repeat(20), start = id("HEAD");
-    git(safe, "remote", "add", "origin", "https://example.invalid/a.git"); git(safe, "remote", "add", "other", "https://example.invalid/b.git");
-    git(safe, "update-ref", "refs/remotes/origin/main", "HEAD");
+    for (const bare of [origin, other]) { git(safe, "init", "-q", "--bare", bare); git(safe, "push", "-q", "--no-verify", bare, "HEAD:refs/heads/main"); }
     write("d.md", "x\n"); git(safe, "add", "d.md"); git(safe, "commit", "-qm", "the key is " + key);
-    cases.push(["a key in the message of a commit", one(id("HEAD")).found.some((f) => /secret.*message/.test(f))]);
-    cases.push(["a push of another commit does not stop for it", one(start).found.length === 0 && one(start).commits === 0]);
-    git(safe, "update-ref", "refs/remotes/other/main", "HEAD");
-    cases.push(["a second remote that has the commit already", one(id("HEAD")).found.length === 1 && one(id("HEAD"), "other").found.length === 0 && one(id("HEAD"), "https://example.invalid/b.git").found.length === 0]);
     const loose = id("HEAD");
+    cases.push(["a key in the message of a commit", one(loose).found.some((f) => /secret.*message/.test(f))]);
+    cases.push(["a push of another commit does not stop for it", one(start).found.length === 0 && one(start).commits === 0]);
+    git(safe, "push", "-q", "--no-verify", other, "HEAD:refs/heads/main");
+    git(safe, "update-ref", "refs/remotes/origin/main", "HEAD");
+    cases.push(["the copy believes that the remote has the commit, and its address does not", one(loose).found.length === 1 && one(loose, other).found.length === 0]);
     git(safe, "reset", "-q", "--hard", start);
     cases.push(["a commit that no branch holds", one(loose).found.length === 1]);
     git("someone@" + "gmail.com", "tag", "-a", "v1", "-m", "the key is " + key);
-    cases.push(["an annotated tag with a key and a personal address", one(id("v1")).found.length === 2]);
-    git(safe, "tag", "-d", "v1");
+    git(safe, "tag", "-a", "v2", "-m", "x", "v1");
+    cases.push(["a tag with a key and a personal address", one(id("v1")).found.length === 2]);
+    cases.push(["the same tag below another tag", one(id("v2")).found.length === 2]);
+    git(safe, "tag", "v3", "HEAD^{tree}");
+    cases.push(["a tag on a folder and not on a commit", one(id("v3")).found.length === 1]);
+    git(safe, "tag", "-d", "v1", "v2", "v3");
     write("big.txt", "x\n".repeat(600000) + key + "\n"); git(safe, "add", "big.txt"); git(safe, "commit", "-qm", "x");
     cases.push(["a key in a file above 1 MB", one(id("HEAD")).found.length === 1]);
-    cases.push(["a push that only deletes", outgoing(dir, pushed("origin", `(delete) ${"0".repeat(40)} refs/heads/old ${start}\n`)).found.length === 0]);
-    git(safe, "update-ref", "refs/remotes/origin/main", "HEAD"); git(safe, "update-ref", "-d", "refs/remotes/other/main");
+    cases.push(["a push that only deletes", outgoing(dir, pushed("", `(delete) ${zero} refs/heads/old ${start}\n`)).found.length === 0]);
+    let stops = false;
+    try { one(start, path.join(dir, "nowhere.git")); } catch { stops = true; }
+    cases.push(["an address that does not answer stops the push", stops]);
+    for (const bare of [origin, other]) fs.rmSync(bare, { recursive: true });
+    git(safe, "update-ref", "refs/remotes/origin/main", "HEAD");
     write("c.md", "x\n"); commit("someone@" + "gmail.com");
     cases.push(["a commit with a personal address fails", outgoing(dir).found.length === 1 && !outgoing(dir).found[0].includes("someone")]);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -115,7 +134,8 @@ const hookIsOn = (folder = root) => {
   try { fs.accessSync(file, fs.constants.X_OK); return true; } catch { return false; }
 };
 const NONE = /^0+$/;   // git writes a deleted ref with zeros
-const pushed = (remote, text) => ({ remote, shas: [...new Set(text.split("\n").map((l) => l.trim().split(/\s+/)[1]).filter((s) => s && !NONE.test(s)))] });
+// Each line is "<local ref> <local id> <remote ref> <remote id>", and only the first can have a space in it.
+const pushed = (address, text) => ({ address, shas: [...new Set(text.split("\n").map((l) => l.trim().split(" ").at(-3)).filter((s) => s && !NONE.test(s)))] });
 
 if (require.main === module) {
   if (process.argv[2] === "--self-test") process.exitCode = selfTest() ? 1 : 0;
