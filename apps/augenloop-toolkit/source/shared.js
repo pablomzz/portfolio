@@ -69,6 +69,45 @@
   function Asked() { this.asked = true; this.message = "waiting for an answer"; }
   window.addEventListener("error", function (e) { if (e.error instanceof Asked) { e.preventDefault(); e.stopImmediatePropagation(); } else if (opening && e.error && Object.keys(read).length) damaged(); });
 
+  /* ---- a box for a number with decimals. A browser in English drops the comma of 4,5 and gives 45, so the box takes text and
+     gives the tool the number. ---- */
+  function readNumber(text) {
+    var t = String(text).trim().replace(/\s/g, "").replace(/[.,]$/, ""), comma = t.lastIndexOf(","), point = t.lastIndexOf(".");
+    if (!t) return null;
+    if (comma > -1 && point > -1) t = comma > point ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+    else if (/^-?[1-9]\d{0,2}(,\d{3}){2,}$/.test(t)) t = t.replace(/,/g, "");
+    else if (!/^-?[1-9]\d{0,2},\d{3}$/.test(t)) t = t.replace(",", ".");   // 1,200 can be 1200 or 1.2
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : NaN;
+  }
+  window.readNumber = readNumber;
+  function decimals(box) {
+    box.querySelectorAll('input[type="number"][step="any"],input[type="number"][step*="."]').forEach(function (i) {
+      var own = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), unclear = function () { return Number.isNaN(readNumber(own.get.call(i))); };
+      i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off";
+      Object.defineProperty(i, "value", { configurable: true, get: function () { var n = readNumber(own.get.call(i)); return n === null || Number.isNaN(n) ? "" : String(n); }, set: function (v) { own.set.call(i, v); } });
+      i.addEventListener("input", function () { i.setCustomValidity(unclear() ? "Write a number such as 4.5 or 1200." : ""); });
+      i.addEventListener("change", function () { if (i.isConnected && unclear()) i.reportValidity(); });
+    });
+  }
+  new MutationObserver(function (list) { if (list.some(function (m) { return m.addedNodes.length; })) decimals(document); }).observe(root, { childList: true, subtree: true });
+
+  /* ---- what a person pastes stays in the browser, without the columns that name people ---- */
+  var PEOPLE = /(^|_)(author|assignee|reporter|creator|committer|user|username|login|e_?mail|reviewers?|autora?|asignad[oa]|responsable|informador|creador|revisor|usuario|correo)(_(name|login|email|id))?$|_by$|^(name|full_name|nombre|owner)$/;
+  window.withoutPeople = function (csv) {
+    var first = (/[^\r\n]+/.exec(csv) || [""])[0], mark = [",", ";", "\t"].sort(function (a, b) { return first.split(b).length - first.split(a).length; })[0];
+    var rows = [[]], cell = "", quoted = false;
+    for (var n = 0; n < csv.length; n++) {
+      var c = csv[n];
+      if (c === '"') quoted = !quoted;
+      if (!quoted && c === mark) { rows[rows.length - 1].push(cell); cell = ""; }
+      else if (!quoted && c === "\n") { rows[rows.length - 1].push(cell.replace(/\r$/, "")); cell = ""; rows.push([]); }
+      else cell += c;
+    }
+    rows[rows.length - 1].push(cell);
+    var head = rows.filter(function (r) { return r.join("").trim(); })[0] || [], out = head.map(function (h) { return PEOPLE.test(h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")); });
+    return out.indexOf(true) < 0 ? csv : rows.map(function (r) { return r.filter(function (_, i) { return !out[i]; }).join(mark); }).join("\n");
+  };
+
   /* ---- a drawing gets smaller on a phone, and its words do not: 12 px on the screen at least. The one-pager is a sheet to print. ---- */
   var due = 0;
   function readable() {

@@ -90,6 +90,7 @@ input[type=range]{min-height:24px}
     <button id="sample">Load sample</button>
     <button id="clear">Clear</button>
   </div>
+  <p style="color:var(--muted);margin:10px 0 0">The two files stay in this browser until you press Clear. Columns with names of people are not saved.</p>
   <div id="mapPanel"></div>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 </section>
@@ -119,8 +120,8 @@ const ROLES={created:['created_at','created','opened_at','open_at','start','star
 const ROLE_LBL={created:'Created / start',review:'First review (optional)',end:'Merged / deployed (end)'};
 let mapping={A:null,B:null}, sampleLoaded=false;
 
-function save(){try{localStorage.setItem(LS,JSON.stringify({a:$('csvA').value,b:$('csvB').value,mapping,sampleLoaded}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){$('csvA').value=s.a||'';$('csvB').value=s.b||'';mapping=s.mapping||{A:null,B:null};sampleLoaded=!!s.sampleLoaded}}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({a:withoutPeople($('csvA').value),b:withoutPeople($('csvB').value),mapping,sampleLoaded}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){$('csvA').value=withoutPeople(s.a||'');$('csvB').value=withoutPeople(s.b||'');mapping=s.mapping||{A:null,B:null};sampleLoaded=!!s.sampleLoaded}}catch(e){}}
 
 function sniff(t){const line=(t.split(/\r?\n/).find(l=>l.trim())||'');const cnt=ch=>line.split(ch).length-1;const c={',':cnt(','),';':cnt(';'),'\t':cnt('\t')};return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
 function parseCSV(t){const D=sniff(t);const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c===D){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);

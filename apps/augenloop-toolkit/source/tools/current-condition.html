@@ -217,11 +217,11 @@ $("reset").onclick=function(){if(!confirm("Clear this walk?"))return;S=blank();f
 $("copy").onclick=function(){var t=$("ccOut").textContent,m=$("copyMsg");function ok(){m.textContent="Copied — now paste this code into the Target Condition Generator."}
  function fb(){var r=document.createRange();r.selectNodeContents($("ccOut"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){m.textContent="Code selected — copy it manually."}}
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
-$("loadCC").onclick=function(){var m=$("ccMsg");try{var o=decode($("ccIn").value);
+$("loadCC").onclick=function(){var m=$("ccMsg");try{var o=decode($("ccIn").value);if(typed()&&!confirm("Replace this walk with the one of the code?"))return;
  S=Object.assign(blank(),{metric:String(o.metric||""),unit:String(o.unit||""),date:/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:today(),team:String(o.team||""),sample:!!o.sample,
   steps:(o.steps||[]).map(String),obs:(o.observations||[]).map(String),points:typeof o.value==="number"?[{t:(o.date||today())+"T12:00",v:o.value}]:[]});
  fields();save();go(0,false);m.className="okm";m.textContent="Loaded. The code carries only the median, so it is restored as one data point — add fresh observations to rebuild the run chart."}
- catch(e){m.className="err";m.textContent="Could not read that code: "+e.message}};
+ catch(e){if(e.asked)throw e;m.className="err";m.textContent="Could not read that code: "+e.message}};
 fields();go(S.step||0,false);
 window.__CC={encode:encode,decode:decode,ccObj:ccObj,median:median,state:function(){return S}};
 })();

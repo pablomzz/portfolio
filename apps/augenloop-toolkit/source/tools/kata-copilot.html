@@ -181,7 +181,7 @@ var Q=[
  {id:'when',t:'When can we go and see what we have learned from taking that step?',h:'Soon: ideally within days. Short cycles = fast learning.'}
 ];
 function blank(){return{sample:false,team:'',challenge:'',cycle:1,step:0,
- target:{desc:'',metric:'',value:'',unit:'',date:''},
+ target:{desc:'',metric:'',value:'',unit:'',date:'',base:''},
  actual:{desc:'',value:'',reflect:''},
  obstacles:[],current:null,
  draft:{step:'',expect:'',size:'',when:''},
@@ -294,10 +294,11 @@ function checks(id){
 var SL={open:'Open',working:'Working on',done:'Cleared'};
 function obs(id){for(var i=0;i<S.obstacles.length;i++)if(S.obstacles[i].id===id)return S.obstacles[i];return null}
 // The start of the team says which way the target is. Without a start, the sign in the sentence says it.
-function way(){var t=S.target,b=parseFloat(t.base),v=parseFloat(t.value),m=/[≤≥]/.exec(t.desc||'');return !isNaN(b)&&b!==v?(v<b?-1:1):m?(m[0]==='≤'?-1:1):0}
+function way(){var t=S.target,b=num(t.base),v=num(t.value),m=/[≤≥]/.exec(t.desc||'');return !isNaN(b)&&b!==v?(v<b?-1:1):m?(m[0]==='≤'?-1:1):0}
 var SHORT={h:'hour',hr:'hour',hora:'hour',d:'day',dia:'day',min:'minute',minuto:'minute'};
 function unit(u){var k=String(u||'').toLowerCase().normalize('NFD').replace(/[^a-z%€]/g,'').replace(/s$/,'');return SHORT[k]||k}
-function gap(){var tv=parseFloat(S.target.value),av=parseFloat(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
+function num(v){return parseFloat(String(v).replace(',','.'))}
+function gap(){var tv=num(S.target.value),av=num(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
  var g=Math.abs(av-tv),d=way();if(d&&d*(av-tv)>=0)return{tv:tv,av:av,g:0,reached:true,txt:'none (reached!)'};return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
 function followUp(id){
  var t=S.target,f={
@@ -410,7 +411,7 @@ $('imp').addEventListener('click',function(e){if(e.target.id==='impNo'){try{loca
  if(e.target.id==='impYes'){try{applyTC(JSON.parse(localStorage.getItem('augenloop.handoff.tc')))}catch(x){toast('Could not read handoff')}}});
 $('impOpen').onclick=function(){$('pasteBox').classList.remove('hidden');$('pasteTxt').focus()};
 $('pasteNo').onclick=function(){$('pasteBox').classList.add('hidden');$('obsChoice').classList.add('hidden');pendingObs=null};
-function dec(t){return JSON.parse(decodeURIComponent(escape(atob(t.split(/\s|`/)[0]))))}
+function dec(t){return JSON.parse(decodeURIComponent(escape(atob(t.split('`')[0].replace(/\s+/g,'')))))}
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim()}
 function near(a,b){var A=norm(a).split(' ').filter(function(w){return w.length>2}),B=norm(b).split(' ').filter(function(w){return w.length>2});if(!A.length||!B.length)return false;
  var inB={};B.forEach(function(w){inB[w]=1});var c=A.filter(function(w){return inB[w]}).length;return c/Math.max(A.length,B.length)>=0.6}
@@ -436,12 +437,12 @@ function importCC(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-CC:')+13))}cat
  if(S.target.unit&&r.unit&&unit(S.target.unit)!==unit(r.unit)){toast('The code is in '+r.unit+' and the target in '+S.target.unit+'. Type the value in '+S.target.unit+'.');return}
  if(S.target.metric&&r.metric&&norm(S.target.metric)!==norm(r.metric)&&!confirm('The code measures "'+r.metric+'" but the target uses "'+S.target.metric+'". Use it as the actual condition anyway?'))return;
  if(!confirm('Set the actual condition to '+r.value+' '+(r.unit||'')+' (measured '+(r.date||'?')+')?'))return;
- S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
+ S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(r.sample)S.actual.desc=(obsv?obsv+' ':'')+'(sample data, not measured)';else if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
  if(!S.target.metric&&r.metric){S.target.metric=r.metric;S.target.unit=r.unit||''}if(!S.team&&r.team)S.team=r.team;
  S.step=1;save();tab('session');renderAll();$('pasteTxt').value='';$('pasteBox').classList.add('hidden');toast('Current condition imported')}
 $('pasteGo').onclick=function(){var v=$('pasteTxt').value.trim();if(v.indexOf('AUGENLOOP-OBS:')>=0){importObs(v);return}if(v.indexOf('AUGENLOOP-CC:')>=0){importCC(v);return}var i=v.indexOf('AUGENLOOP-TC:');if(i<0){toast('Paste AUGENLOOP-TC:, AUGENLOOP-OBS: or AUGENLOOP-CC: text');return}
- try{var r=JSON.parse(decodeURIComponent(escape(atob(v.slice(i+13).split(/\s/)[0]))));if(!r||!r.statement)throw 0;
-  if((S.log.length||S.obstacles.length||S.target.desc)&&!confirm('A target condition starts a new storyboard and replaces the current one'+(S.sample?' (sample data)':'')+'. Continue?'))return;applyTC(r);$('pasteTxt').value='';$('pasteBox').classList.add('hidden')}catch(x){toast('That text could not be read')}};
+ try{var r=JSON.parse(decodeURIComponent(escape(atob(v.slice(i+13).replace(/\s+/g,'')))));if(!r||!r.statement)throw 0;
+  if((S.log.length||S.obstacles.length||S.target.desc)&&!confirm('A target condition starts a new storyboard and replaces the current one'+(S.sample?' (sample data)':'')+'. Continue?'))return;applyTC(r);$('pasteTxt').value='';$('pasteBox').classList.add('hidden')}catch(x){if(x.asked)throw x;toast('That text could not be read')}};
 var _ra=renderAll;renderAll=function(){_ra();renderDue();tick()};
 load();renderAll();checkImport();
 })();

@@ -79,7 +79,7 @@ input[type=range]{min-height:24px}
 <section class="card" aria-labelledby="inTitle">
   <h2 id="inTitle">1 · Your PR data</h2>
   <p class="mono" style="color:var(--muted);margin-top:0">Columns: id, repo, created_at, first_review_at, merged_at, lines_changed, ci_runs, ci_failures, comments · ISO dates · blanks allowed for unreviewed/unmerged PRs · comma or semicolon separated; decimal commas OK</p>
-  <p class="privacy" id="privNote"><b>Private by design.</b> Your data is analysed in this browser and never uploaded. An <code>author</code> column is not needed: if your export has one, it is ignored and never displayed. Results are per repo, never per person.</p>
+  <p class="privacy" id="privNote"><b>Private by design.</b> Your data is analysed in this browser and never uploaded. The file stays in this browser until you press Clear. A column with names of people, such as <code>author</code>, is not used and not saved. Results are per repo, never per person.</p>
   <label for="csv">Paste CSV</label>
   <textarea id="csv" spellcheck="false" aria-describedby="privNote" placeholder="id,repo,created_at,first_review_at,merged_at,lines_changed,ci_runs,ci_failures,comments"></textarea>
   <div class="btns">
@@ -140,7 +140,7 @@ function mappingUI(missing,auto){
 }
 
 function sayLevel(x){return({high:' high',med:' medium',medium:' medium',low:' low'}[x]||x).trim()}
-function store(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function store(v){try{localStorage.setItem(KEY,withoutPeople(v))}catch(e){}}
 function load(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
@@ -357,7 +357,7 @@ $('template').onclick=function(){
   var t=COLS.join(',')+'\nPR-1,my-repo,2026-10-01T09:00:00Z,2026-10-01T13:30:00Z,2026-10-02T10:00:00Z,180,2,0,3\nPR-2,my-repo,2026-10-01T11:00:00Z,,,520,4,1,0\n';
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='friction-hunter-template.csv';document.body.appendChild(a);a.click();a.remove();
 };
-var saved=load();if(saved){$('csv').value=saved;render(saved,false)}
+var saved=load();if(saved){store(saved);saved=load();$('csv').value=saved;render(saved,false)}
 window.__fh={toRecords:toRecords,analyze:analyze,hotspots:hotspots,sampleCSV:sampleCSV};
 })();
 </script>
