@@ -2888,6 +2888,13 @@
    "source": "By hand from the weights in matchOf: 40 + 30 + 15 + 15 is all that a role can give. The second has 25 for its other kind of work, 15 for its top pay, 15 as remote, and 8 because it must be checked."
   },
   {
+   "name": "a gap that names a skill closes when the CV has that skill, and a word that nobody knows stays open",
+   "run": "(()=>{fresh([{id:'z'}]);use({skills:['Scrum','ITIL','PMP']});return ['ITIL','PMP asked','ISO 27001','Magic','PhD asked'].filter((g)=>!matchOf(norm({id:'g'+g,t:'x',gaps:[g]})).open.length)})()",
+   "want": ["ITIL", "PMP asked"],
+   "source": "The CV has ITIL and PMP. It has no ISO 27001, and no CV can close Magic or a doctorate.",
+   "from": "A person with PMP read that PMP was missing. Found in the full test of 1 January 2027 (F2)."
+  },
+  {
    "name": "what the person gives a role is counted from the skills, the kind of work, the level and what is asked",
    "run": "(()=>{fresh([{id:'z'}]);const A='Agile Delivery',B='Data & BI',y=(t,yrs,gaps=[],fam=[A])=>{use({yrs});return matchOf(norm({id:'n',t,gaps,fam})).you};return [[y('Scrum',10),y('Senior scrum',4),y('Senior scrum',5),y('Junior scrum',8),y('Junior scrum',7)],[y('Scrum',10,['PhD asked']),y('Scrum',10,['PhD asked','MBA asked','PMP asked'])],[y('Scrum',9,[],[B]),y('Scrum',9,[],['Q',B]),y('Scrum',9,[],['Q'])]]})()",
    "want": [
