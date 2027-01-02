@@ -45,7 +45,7 @@ module.exports = {
 :is(.uchip,.board .stages .chip,.cvb)[aria-pressed=true]{background:var(--acc)!important;box-shadow:none!important}
 #away{margin-inline:max(3vw,16px)!important}
 /* A finger has room for the whole name of a place: the tags take a row of their own, above the two buttons. */
-@media(pointer:coarse){.cf .tags.st{grid-column:1/-1;padding-right:0;overflow:visible}.cf{row-gap:8px}.cf .star{grid-column:2}.cf .xp{grid-column:3}.xall .cf .star{grid-column:2}}
+@media(pointer:coarse){.cf .tags.st{grid-column:1/-1;padding-right:0;overflow:visible}.cf{row-gap:8px!important}.cf .star{grid-column:2}.cf .xp{grid-column:3}.xall .cf .star{grid-column:2}}
 /* On a phone a column is as long as its cards, so there is one scroll and not two. */
 @media(max-width:760px){.col{max-height:none!important}}
 .drawer::before{height:0!important}.btn.pri{overflow:visible}
