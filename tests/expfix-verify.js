@@ -314,7 +314,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   check("the panel is told the plan runs Monday to Friday, and which day it is", /Monday to Friday/.test(a5) && /never schedule anything for a Saturday or Sunday/.test(a5) && /Today is Thursday\./.test(a5) && /W1 \(Sep 28 – Oct 2\)/.test(a5), a5.slice(0, 80));
   await tab("w1", "how");
   const a6 = await P("w1", () => document.querySelector("#sec-how").textContent);
-  check("the rhythm is one hour each working day, with the weekly review inside each hour (261025)", /Each working day · one hour, one card/.test(a6) && /Weekly · the last ten minutes of each hour/.test(a6) && !/Sunday/.test(a6), "");
+  check("the rhythm is one hour each week for each plan, with the weekly review inside it (261025)", /Each week · one hour for your plan/.test(a6) && /Weekly · the last ten minutes of each hour/.test(a6) && !/Sunday/.test(a6), "");
   }
 
   /* ================= v31: scenario 5, the long haul ================= */
@@ -494,7 +494,7 @@ const flush = () => { if (!partial) return; for (; flushed < partial.length; flu
   await P("z1", () => { const m = window.__p.M(); m.starts["2"] = "2026-12-28"; m.starts["3"] = "2027-03-29"; window.__p.save(); }); await wait("z1", 1200);
   await setFakeNow("z1", D(2027, 6, 22, 12)); await tab("z1", "path"); await tab("z1", "today");
   const t3 = await P("z1", () => document.querySelector("#sec-today").innerText);
-  check("after Part 3: Today shows the closing week", /Closing week · Close the journey/.test(t3) && /All three parts done/.test(t3), t3.slice(0, 200));
+  check("after Part 3: Today shows the closing week", /Closing week · Close the journey/.test(t3) && /The twelve weeks are over/.test(t3), t3.slice(0, 200));
   const sp = await P("z1", () => ["w37", "w38", "w39", "w40"].map(x => window.__p.vsp(x)));
   check("the forum has a space for each new week, and nothing past it", JSON.stringify(sp) === '["w37","w38","w39",""]', sp);
   const vm = require("vm"), c = {}; vm.runInNewContext(src.match(/<script id="data">([\s\S]*?)<\/script>/)[1] + ";this.__E=EXTRA_WEEKS;", c);

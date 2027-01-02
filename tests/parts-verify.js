@@ -122,7 +122,7 @@ const D = (y, m, d) => new Date(y, m - 1, d, 10, 0, 0).getTime();
   head("E. After Part 1: check-ins and the next part; then Part 2 running");
   await prep("u4", "Ana", "2026-06-29", D(2026, 9, 22));
   const whenA = await txt("u4", "#when");
-  check("after twelve weeks the counter reads Part 1 of 3 done / Part 2 starts when you choose", /Part 1 of 3 done/i.test(whenA) && /Part 2 starts when you choose/i.test(whenA), whenA);
+  check("after twelve weeks with little ticked the counter says that the weeks are over, and not that the part is done", /Part 1 of 3/i.test(whenA) && /The twelve weeks are over/i.test(whenA) && !/done/i.test(whenA), whenA);
   const aft = await P("u4", () => ({ t: document.querySelector("#sec-today").innerText, boxes: Array.from(document.querySelectorAll("[data-checkin]")).map(b => b.dataset.checkin + " " + b.closest("li").innerText) }));
   check("Today switches to the between-parts view", aft.t.indexOf("Between Part 1 and Part 2") >= 0, aft.t.slice(0, 200));
   check("30, 60 and 90-day check-ins are dated from the part's end (Sep 20), a weekend date moved to the Monday after (v30)", aft.boxes.length === 3 && /Oct 20/.test(aft.boxes[0]) && /Nov 19/.test(aft.boxes[1]) && /Dec 21/.test(aft.boxes[2]), aft.boxes);

@@ -8,6 +8,7 @@ const url="file://"+path.resolve(__dirname,"reinvention-kit.html");
  const open=async g=>{await p.evaluate(g=>localStorage.setItem("rs2.goal",g),g);await p.reload();await p.waitForTimeout(1200);};
  const go=async t=>{await p.evaluate(t=>{document.querySelector('[data-tab="'+t+'"]').click();if(t==="change"){const s=document.querySelector('#sec-change [data-goto="tools"]');if(s)s.click();}},t);await p.waitForTimeout(400);};
  const text=async t=>{await go(t);return p.evaluate(t=>document.querySelector("#sec-"+t).innerText,t);};
+ const same=x=>x.slice(x.indexOf("Three parts")).replace(" and one commit already pushed","");   // above it each plan says its own goal, and only the first plan pushes code in Week 0
  await p.goto(url);await p.waitForTimeout(800);await open("ai");
  // write shared things in card 1
  await go("change");
@@ -18,7 +19,7 @@ const url="file://"+path.resolve(__dirname,"reinvention-kit.html");
  ok(!!sq,"a Side Quests step was ticked in card 1 ("+sq+")");
  // The Library opens on what the plan of the card needs, so the lists are compared with all the tiers on.
  const items=async()=>{await go("library");await p.selectOption("#f-tier","3");await p.waitForTimeout(400);return p.evaluate(()=>[...document.querySelectorAll("#cards .card")].map(c=>c.dataset.card+" "+c.querySelector("h3").textContent).sort().join("\n"));};
- const snap={};for(const t of ["news","how","notes","side","change"])snap[t]=await text(t);snap.library=await items();ok(snap.library.split("\n").length>300,"card 1: the Library lists all its items");
+ const snap={};for(const t of ["news","how","notes","side","change"])snap[t]=await text(t);snap.how=same(snap.how);snap.library=await items();ok(snap.library.split("\n").length>300,"card 1: the Library lists all its items");
  await p.evaluate(()=>document.querySelector('.subtabs [data-goto="library"] .n, [data-goto="library"] .n')?.textContent||"");
  for(const g of ["atl","fdpm"]){await open(g);
   const ch=await text("change");ok(ch.includes("Shared job statement")||(await p.evaluate(()=>[...document.querySelectorAll("#sec-change textarea,#sec-change input")].some(x=>x.value==="Shared job statement"))),g+": the job statement from card 1 is in Change");
@@ -26,7 +27,7 @@ const url="file://"+path.resolve(__dirname,"reinvention-kit.html");
   await go("side");ok(await p.evaluate(sq=>{const c=document.querySelector('#sec-side input[data-sq="'+sq+'"]');return !!c&&c.checked;},sq),g+": the Side Quests tick from card 1 is there");
   ok((await items())===snap.library,g+": Library holds the same items as in card 1");
   ok((await text("news"))===snap.news,g+": News reads the same as in card 1");
-  ok((await text("how"))===snap.how,g+": How it works reads the same as in card 1");
+  ok(same(await text("how"))===snap.how,g+": How it works reads the same as in card 1, below the goal of the plan");
   ok((await text("notes"))===snap.notes,g+": Version history reads the same as in card 1");}
  // the tick is still there when card 1 comes back
  await open("ai");await go("side");ok(await p.evaluate(sq=>{const c=document.querySelector('#sec-side input[data-sq="'+sq+'"]');return !!c&&c.checked;},sq),"card 1 still has the Side Quests tick");
