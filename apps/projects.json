@@ -198,7 +198,7 @@
    "top": 0,
    "width": 720
   },
-  "needs": {}
+  "needs": {"downloads": {}}
  },
  {
   "id": "mas-cerca",

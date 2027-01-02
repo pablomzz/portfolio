@@ -33,6 +33,7 @@ const cases = [
   ["a place to eat that only a database of places knows stops the build", with_((d) => { d.places[0].kind = "lomito"; d.places[0].source.url = "https://overturemaps.org/"; }) > 0 && with_((d) => { d.places[0].kind = "lomito"; }) === 0],
   ["a second source follows the same rules as the first", with_((d) => { d.places[0].also = { ...source, read: "" }; }) > 0 && with_((d) => { d.places[0].also = { ...source }; }) === 0],
   ["a place that is always open and has hours stops the build", with_((d) => { d.places[0].always = true; d.places[0].hours = [{ days: [1], at: "08:00", until: "20:00" }]; }) > 0],
+  ["a free day that is no day of the week, or at a place that does not charge, stops the build", with_((d) => { d.places[0].fee = "paid"; d.places[0].freeDays = [3]; }) === 0 && with_((d) => { d.places[0].fee = "paid"; d.places[0].freeDays = [7]; }) > 0 && with_((d) => { d.places[0].fee = "paid"; d.places[0].freeDays = []; }) > 0 && with_((d) => { d.places[0].freeDays = [3]; }) > 0],
   ["the page has the same kinds in the same layers", (() => { const m = /^const LAYER=(\{.*\});$/m.exec(fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8")); return Boolean(m) && JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(m[1])).map(([k, l]) => [k, l.kinds]))) === JSON.stringify(LAYERS); })()],
 ];
 const failed = cases.filter(([, ok]) => !ok);
