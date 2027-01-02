@@ -442,6 +442,9 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
   @keyframes sheetUp{from{transform:translateY(100%)}}
   .col,.loading div{flex-basis:86vw}h1{min-height:2.1em}
   .drawer{top:0;right:0;bottom:0;width:100vw;border-radius:0;border:0}.dlg{padding:22px 18px 104px}.menu{min-width:min(250px,calc(100vw - 28px))}}
+/* On paper the lists go one below the other, so that none is cut at the right. */
+@media print{header,.bar,footer,.skip,.scrim,#toast{display:none!important}body{height:auto!important;overflow:visible!important}main,.board{display:block!important;overflow:visible!important;height:auto!important;padding:0!important}
+  .col{display:block!important;max-height:none!important;min-width:0!important;margin:0 0 14px;border:0;background:none;backdrop-filter:none}.col .list{max-height:none!important;overflow:visible!important}.card{break-inside:avoid}}
 @media(max-height:560px){.bar{position:relative}html{scroll-padding-top:0}.col{max-height:calc(100vh - 16px)}}
 /* ---------- desktop: one screen, no page scrollbar; 7 lists share the width ---------- */
 @media(min-width:1200px) and (min-height:640px){
@@ -1058,6 +1061,22 @@ async function readCV(file){const n=fold(file.name);if(file.size>15e6)throw new 
 function useText(text,label){text=String(text||'').replace(/\u0000/g,'').trim();if(text.length<200){cvStatus('That text is too short to read as a CV. Paste the full text instead.',true);return}
   const prev=CV&&CV.prefs;CV={...profileFrom(text),text:text.slice(0,30000),label:label||'Pasted text',date:today(),prefs:prev||{fams:[],floor:0,mode:''}};
   if(!CV.prefs.fams.length)CV.prefs.fams=CV.fams.slice();cvChanged();cvPanel();cvStatus(`Read ${num(text.length)} characters. Skills found: ${CV.skills.length}. Check them below.`)}
+/* a made-up person, for a visitor with no CV at hand. It never takes the place of a CV that the person has. */
+const EXAMPLE=`Alex Example
+AI Enablement Lead
+Summary
+10 years of experience with software teams.
+Experience
+AI Enablement Lead, Example Company
+2022 - Present
+• Led generative AI training for 120 people
+• Coached six teams and measured cycle time
+Scrum Master, Sample Company
+2016 - 2022
+• Scrum and Kanban with four teams, in Jira and Confluence
+Skills
+AI enablement, coaching, facilitation, change management, Jira`;
+const mayShow=()=>!CV&&!REC;
 function cvStatus(m,bad){const s=$('#cvst');if(s){s.textContent=m;s.classList.toggle('bad',!!bad)}}
 /* ---- the "Match my CV" panel lives in the details drawer ---- */
 const famChips=(attr,sel)=>CATS.map(([c,v])=>`<button type="button" class="chip" ${attr}="${esc(c)}" aria-pressed="${sel.has(c)}"><i aria-hidden="true" style="background:var(${v})"></i>${esc(c)}</button>`).join('');
@@ -1068,6 +1087,7 @@ function cvPanel(){const d=$('#dlg');const on=d.classList.contains('on');d.datas
   <p class="kv">Upload your CV and the board re-ranks every role by a two-sided match: how well you cover what the role asks for (the recruiter's screen), and how well the role gives you what you want (family, pay, work mode, where you can work from). Matching runs in this browser; it is only sent to Claude if you press a Claude button.</p>
   <div class="drop" id="cvdrop"><label class="kv" for="cvf"><b>CV file</b> · PDF, DOCX or TXT, or drop it here</label><input type="file" id="cvf" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
   <details class="kv"><summary>Or paste the text of your CV</summary><label class="vh" for="cvt">CV text</label><textarea id="cvt" placeholder="Paste your CV here"></textarea><button type="button" class="btn" id="cvParse">Use this text</button></details>
+  ${mayShow()?'<p class="kv">No CV at hand? <button type="button" class="lnk" id="cvEx">Try an example CV</button></p>':''}
   <p class="kv cvst" id="cvst" role="status" aria-live="polite">${CV?`Using ${esc(CV.label)} (read ${esc(CV.date)}).`:'No CV loaded yet.'}</p>${CV&&CV.src==='editor'?'<p class="kv cvnote">This list follows your CV in the CV view: every save there re-scores the board. A file loaded here is used until your next save in the CV view. <button type="button" class="lnk" id="cvEdit">Open the CV view</button></p>':''}
   ${CV?`<h3 class="h3">What the CV says</h3>
   <p class="kv">${CV.yrs?`About <b>${CV.yrs} years</b> of experience`:'Years of experience not found'} · ${CV.skills.length+CV.custom.length} skills. Remove anything wrong, add what is missing: matching uses exactly this list.</p>
@@ -1112,6 +1132,7 @@ $('#dlg').addEventListener('drop',async e=>{const z=e.target.closest('#cvdrop');
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cvadd'){e.preventDefault();$('#cvAddB').click()}});
 $('#dlg').addEventListener('click',async e=>{const t=e.target,d=$('#dlg');
   if(t.id==='cvOpen')return cvPanel();
+  if(t.id==='cvEx'){if(!mayShow())return;useText(EXAMPLE,'an example CV of a made-up person');cvStatus('This is the CV of a made-up person. Add yours above to see your own match.');$('#cvst').scrollIntoView?.({block:'nearest'});return}
   if(t.id==='cvParse')return useText($('#cvt').value,'Pasted text');
   const o=t.closest('[data-open]');if(o){delete d.dataset.cv;return open(o.dataset.open)}
   const sl=t.closest('[data-sl]');if(sl){const j=byId(sl.dataset.sl);if(j){const from=stageOf(j);record(j.id,'short');refresh(from,'short');toast(`“${j.t.length>38?j.t.slice(0,36)+'…':j.t}” → Shortlisted`,true);$('#tops').innerHTML=tops();$('#tops [data-sl]')?.focus()}return}
