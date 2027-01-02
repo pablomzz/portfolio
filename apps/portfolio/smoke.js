@@ -246,7 +246,7 @@ async function moves(browser, url, projects) {
   const pill = () => page.evaluate(() => { const r = document.querySelector("#where").getBoundingClientRect(); return [document.querySelector("#here-now").innerText, Math.round(r.height)]; });
   const begin = await pill();
   check("on the first slide the button of the list says what it opens", begin.join() === "All projects,44", begin);
-  const tall = []; for (const p of projects.slice(0, 9)) { await choose(page, p.id); await stands(page, p.id); const [name, high] = await pill(); if (name !== p.name || high !== 44) tall.push([name, high]); }
+  const tall = []; for (const p of projects.slice(0, 9)) { await choose(page, p.id); await stands(page, p.id); const [text, high] = await pill(), name = text.split("\n")[0]; if (name !== p.name || high !== 44) tall.push([name, high]); }
   check("on each slide that button is one line, with the name of the project, so nothing below it jumps", !tall.length, tall);
   await choose(page, "start");
   check("the page starts with where to start", await first() && (await page.textContent("#count")) === "" && (await page.getAttribute("#prev", "aria-disabled")) === "true");

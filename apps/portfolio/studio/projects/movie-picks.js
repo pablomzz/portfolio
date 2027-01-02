@@ -2,7 +2,7 @@
 module.exports = {
   paper: "var(--bg)", ink: "var(--ink)", deep: "var(--brand)",
   band: ".top", title: "h1", settle: "h1,.lede", quiet: ".lede", nav: ".seg", tab: ".seg button", now: '.seg button[aria-pressed="true"]',
-  name: "h2", main: ".btn.primary", second: ".btn", card: ".card",
+  name: "h2", main: ".btn.primary", second: ".btn,.card .chip:not([aria-pressed=true])", field: true, note: ".note:not(.bad)", card: ".card",
   marks: { '[data-tab="all"]': "star", '[data-tab="unseen"]': "eye", '[data-tab="want"]': "heart" },
   own: `:root{--st-on:var(--brand-ink)}
 .st-nav{border-radius:22px!important}

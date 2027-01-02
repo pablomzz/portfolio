@@ -7,7 +7,9 @@ const drawings = require("./drawings.js");
 
 const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&display=swap" media="print" onload="this.media=\'all\'">';
-const PARTS = ["band", "ground", "title", "line", "settle", "label", "quiet", "name", "nav", "tab", "now", "main", "second", "card", "press", "rows", "row", "close"];
+const PARTS = ["band", "ground", "title", "line", "settle", "label", "quiet", "name", "nav", "tab", "now", "main", "second", "card", "press", "rows", "row", "close", "field", "note"];
+// What "field: true" means: each box to write in and each list to choose from.
+const FIELD = ["text", "search", "number", "date", "time", "email", "tel", "url"].map((t) => `input[type=${t}]`).concat("input:not([type])", "select", "textarea").join(",");
 const SERIF = ["title", "quiet", "name", "close"];
 const KNOWN = [...PARTS, "paper", "ink", "deep", "own", "marks"];
 
@@ -37,7 +39,7 @@ function marks(list = {}) {
 function layer(id, colour) {
   const p = entry(id);
   if (!p) return "";
-  const put = (css) => css.replace(new RegExp(`\\.st-(${PARTS.join("|")})(?![\\w-])`, "g"), (_, part) => (p[part] ? `:is(${p[part]})` : ".st-none"));
+  const put = (css) => css.replace(new RegExp(`\\.st-(${PARTS.join("|")})(?![\\w-])`, "g"), (_, part) => (p[part] ? `:is(${p[part] === true ? FIELD : p[part]})` : ".st-none"));
   const css = `:root{--st-own:${colour};--st-paper:${p.paper};--st-ink:${p.ink || "var(--ink)"};--st-deep:${p.deep || colour}}\n` +
     put([read("shapes.css"), read("light.css"), read("voice.css"), read("parts.css"), p.own || ""].join("\n")) + marks(p.marks);
   // A rule for a part that this project does not use has nothing to match, so it is left out.

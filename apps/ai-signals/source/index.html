@@ -31,6 +31,7 @@ h3:focus,h2:focus{outline:none}
 .head .label{margin:0;color:var(--soft);font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em}
 .head h1{margin:6px 0 8px;font-size:clamp(1.6rem,6vw,2.25rem);color:var(--accent)}
 .head .say{margin:0;max-width:34em}
+.about summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.about summary::-webkit-details-marker{display:none}.about summary::after{content:"+"/"";margin-left:8px;color:var(--accent)}.about[open]>summary::after{content:"–"/""}.about details p,.about>p{margin:0}@media (min-width:601px){details.about summary{display:none}}
 .about{margin:14px 0 0;color:var(--soft);font-size:.9375rem;max-width:36em}
 .chip,.btn,.main{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);padding:6px 16px;text-decoration:none;color:var(--ink);font-size:.875rem;line-height:1.3}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
@@ -92,7 +93,7 @@ h3:focus,h2:focus{outline:none}
     <p class="label">AI news for AI champions</p>
     <h1>AI Adoption Signals</h1>
     <p class="say">News on how teams take up AI, with its source, its limits and one thing to try.</p>
-    <p class="about">Using AI is not the same as working better. So each story shows who is behind it, its sample and what it does not show. Funding appears when the source names it. “Not said” means that the source does not say. The notes for AI champions are the view of this page, not of the source.</p>
+    <details class="about" open><summary>How to read a story</summary><p>Using AI is not the same as working better. So each story shows who is behind it, its sample and what it does not show. Funding appears when the source names it. “Not said” means that the source does not say. The notes for AI champions are the view of this page, not of the source.</p></details>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -142,6 +143,8 @@ h3:focus,h2:focus{outline:none}
   </div>
 </footer>
 <script>
+// On a phone the text on how to read a story starts folded, so the first story shows sooner.
+if(innerWidth<=600)document.querySelector("details.about").open=false;
 const D=0;
 const LANG=document.documentElement.lang.startsWith("es")?"es":"en";
 const LOCALE=LANG==="es"?"es-AR":"en-GB";

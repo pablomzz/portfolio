@@ -3,7 +3,7 @@ const GAMES = { toon: "bomb", lasers: "rocket", oracle: "orb", hitos: "sword", f
 module.exports = {
   paper: "var(--bg)", ground: "body", settle: "#home .opening,#play .opening,#closing,.demo",
   label: ".label", quiet: ".quiet", nav: ".views", tab: ".views button", now: ".views button[aria-selected=true]",
-  main: "button.pri,a.pri", second: ".second,.bar button:not(.pri)", card: ".view>.card,.side>.card,#closing,.demo", press: ".tok,.due .lv", close: ".end",
+  main: "button.pri,a.pri", second: ".second,.sm,.bar button:not(.pri)", field: "input[type=text],input[type=number],input:not([type]),select,textarea", card: ".view>.card,.side>.card,#closing,.demo", press: ".tok,.due .lv", close: ".end",
   marks: { ...Object.fromEntries(Object.entries(GAMES).map(([id, name]) => [`.gi[data-g="${id}"]`, name])), "#t-play": "die", "#t-practice": "pen", "#t-progress": "star", "#t-real": "people", "#t-settings": "wrench" },
   own: `:root{--st-soft:color-mix(in oklab,var(--st-ink) 90%,var(--st-paper))}
 body{--st-own:var(--moss);--st-deep:color-mix(in srgb,var(--acc) 72%,#000);--st-hills:.62;--st-high:62%;--st-air:20%;--st-warm:58%;background:var(--bg)!important;padding-bottom:40px}
@@ -13,6 +13,8 @@ footer{color:var(--ink)!important}
 /* The views: a drawing and a word. */
 .views{padding:4px}.views button{display:inline-flex;align-items:center;justify-content:center;gap:8px;--st-mark:18px}.views button::before{background:currentColor!important}
 @media(max-width:600px){.views button::before{display:none!important}}
+@media(max-width:380px){.views button{padding-inline:5px!important}}
+@media(max-width:340px){.views{padding-right:22px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),#0003);mask:linear-gradient(90deg,#000 calc(100% - 26px),#0003)}}
 /* The chosen game stands on its own hill. */
 .gi{--st-deep:var(--moss);--st-mark:30px}
 .gi.big{--st-mark:60px;position:relative;width:128px;height:128px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 74% 22%,#ffd98a66,transparent 46%),color-mix(in oklab,var(--moss) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--moss) 40%,transparent)}

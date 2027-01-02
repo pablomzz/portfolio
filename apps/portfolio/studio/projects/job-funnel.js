@@ -7,7 +7,7 @@ module.exports = {
   ground: "body:has(#ttl)", band: "header.top",
   label: "header.top .lab,.arr .lab,.first .pfw::before", title: "header.top h1,.arr h2,.first #pfh", quiet: "header.top .sub,.arr .quiet", name: ".arrl b,.panel .card h2",
   nav: ".vsw,nav.tabs", tab: ".vsw button,nav.tabs a", now: ".vsw button[aria-pressed=true]",
-  main: "#profd :is([data-pf=start],[data-pf=save]),.btn.pri,button.primary,.chip.call,.viewtog button[aria-pressed=true],.toast button", second: "#profd .chip,.btn,.panel .row>button",
+  main: "#profd :is([data-pf=start],[data-pf=save]),.btn.pri,button.primary,.chip.call,.viewtog button[aria-pressed=true],.toast button", second: "#profd .chip,.btn,.panel .row>button,.pvbtn", field: ".panel :is(input[type=text],input[type=url],input[type=email],input:not([type]),textarea),#q", note: "#made,#away",
   card: ".panel .card", settle: ".arrin,header.top>*",
   marks: {
     ".col.short .empty": "star", ".col.apply .empty": "pen", ".col.applied .empty": "send", ".col.interview .empty": "talk", ".col.offer .empty": "door", ".col.passed .empty": "moon",
@@ -43,6 +43,11 @@ module.exports = {
 .board .empty{--st-mark:34px;border:0!important;padding:34px 16px!important;font-size:14px!important;color:var(--st-soft)!important}
 .board .empty::before{display:block!important;margin:0 auto 14px;opacity:.75}
 :is(.uchip,.board .stages .chip,.cvb)[aria-pressed=true]{background:var(--acc)!important;box-shadow:none!important}
+#away{margin-inline:max(3vw,16px)!important}
+/* A finger has room for the whole name of a place: the tags take a row of their own, above the two buttons. */
+@media(pointer:coarse){.cf .tags.st{grid-column:1/-1;padding-right:0;overflow:visible}.cf{row-gap:4px}.cf .star{grid-column:2}.cf .xp{grid-column:3}.xall .cf .star{grid-column:2}}
+/* On a phone a column is as long as its cards, so there is one scroll and not two. */
+@media(max-width:760px){.col{max-height:none!important}}
 .drawer::before{height:0!important}.btn.pri{overflow:visible}
 
 body.cvmode #ttl{font-size:14px!important;font-weight:500!important;letter-spacing:0!important;color:var(--st-soft)!important}

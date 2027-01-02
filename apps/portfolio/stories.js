@@ -85,7 +85,7 @@ function view(p, next, door, status) {
    ${status(p)}
    ${both("p", line(p, s), ' class="say"')}
    <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a></p>
-   <a class="look" ${door(p).split(">")[0]} tabindex="-1" aria-hidden="true"><img alt="" loading="lazy" sizes="500px" width="1440" height="900"></a>
+   <a class="look" ${door(p).split(">")[0]} tabindex="-1" aria-hidden="true"><img alt="" sizes="500px" width="1440" height="900"></a>
   </header>
   <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>
    ${both("p", WHO, ' class="hands"')}
