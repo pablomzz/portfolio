@@ -25,6 +25,18 @@ module.exports = async function around(browser, origin, root, ok, list) {
     await context.close();
   }
 
+  // Print rules and folded parts make a page longer than it is on the screen. So the open project is compared with the project alone.
+  // Alone, a card never breaks over two pages, and that leaves white space. So the open project can have up to a third fewer pages.
+  for (const [id, at] of [["survival-kit", ""], ["survival-kit--escenarios", "#escenarios"], ["job-funnel", ""]]) {
+    const { context, page, errors } = await fresh(), plain = id.split("--")[0];
+    await page.goto(`${origin}/projects/${plain}/${at}`); await page.waitForTimeout(1200);
+    const alone = pages(await page.pdf({ format: "A4" }));
+    await page.goto(`${origin}/#${id}`); await shown(page); await page.waitForTimeout(1200);
+    const inside = pages(await page.pdf({ format: "A4" }));
+    ok(`${id}: it prints as many pages as alone`, alone > 1 && inside >= Math.floor(alone * 0.7) && inside <= alone + 1 && !errors.length, { alone, inside, errors });
+    await context.close();
+  }
+
   // The project shows at its first words, also when the rest of a large page is still on the way.
   {
     const { context, page } = await fresh();
@@ -46,6 +58,8 @@ module.exports = async function around(browser, origin, root, ok, list) {
     await page.goto(`${origin}/404.html`);
     ok("a wrong address speaks the language of the person, and only that one", await page.locator("h1").allTextContents().then((t) => t.join()) === "Esta página no está", await page.locator("h1").allTextContents());
     await page.goto(`${origin}/#museos`);
+    await page.goto(`${origin}/#projects--museos`);
+    ok("the short name of a project finds its slide too", await page.waitForFunction(() => /Museos/.test(document.querySelector(".names [aria-current]")?.textContent || "")).then(() => true, () => false), page.url());
     ok("the short name of a project opens it after the # too", await page.waitForFunction(() => document.querySelector("#frames iframe:not([hidden])")?.src.includes("noche-de-los-museos")).then(() => true, () => false), page.url());
     await context.close();
   }
@@ -53,12 +67,15 @@ module.exports = async function around(browser, origin, root, ok, list) {
   // What a person saved can go, one project at a time, after a question. The review key and the language stay, and so does every other project.
   {
     const { context, page, errors } = await fresh();
-    await page.addInitScript(() => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; const s = { "survival-kit/plan-test": "{\"a\":1}", "survival-kit/portfolio-reviews": "{\"k\":1}", "noche-de-los-museos/ndlm2026-saved": "[1]", "portfolio/lang": "en" }; for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); });
+    await page.addInitScript(() => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; const s = { "survival-kit/plan-test": "{\"a\":1}", "survival-kit/portfolio-reviews": "{\"k\":1}", "noche-de-los-museos/ndlm2026-saved": "[1]", "portfolio/before/survival-kit": "{}", "portfolio/lang": "en" }; for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); });
     await page.goto(`${origin}/#your-data`);
     const row = page.locator("#kept li", { hasText: "Survival Kit" }), press = row.locator("button"), there = await row.count() === 1;
     ok("the page on the data lists the projects that keep something here", there && await page.locator("#kept li").count() === 2, await page.locator("#kept").allTextContents());
     if (there) {
-      await press.click();
+      await press.dblclick();
+      const twice = await page.evaluate(() => localStorage.getItem("survival-kit/plan-test"));
+      ok("two quick taps do not delete", twice, twice);
+      await page.waitForTimeout(600);
       const asked = await press.textContent(), still = await page.evaluate(() => localStorage.getItem("survival-kit/plan-test"));
       await press.click(); await page.waitForTimeout(150);
       const left = await page.evaluate(() => Object.keys(localStorage).sort().join());
