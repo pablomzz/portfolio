@@ -1016,7 +1016,7 @@ function matchOf(j){const k=j.id+(DETAIL?1:0)+(PASTE[j.id]?'p':'');const c=MT.ge
   CV.custom.forEach(x=>{if(x.length>2&&fj.includes(fold(x)))have.push(x)});
   const cov=js.size?have.length/Math.max(js.size,5):.4,depth=Math.min(have.length,9)/9;
   const fam0=j.fam[0],cf=new Set(CV.fams);let you=55*(.5*Math.min(cov,1)+.5*depth)+(CV.fams[0]===fam0?25:cf.has(fam0)?20:j.fam.some(f=>cf.has(f))?12:0);
-  const open=j.gaps.filter(g=>{const y=g.match(/^(\d+)\+ yrs/);if(y)return CV.yrs<+y[1];const r=GAPRES[g];return r?!r(cv):true});
+  const open=j.gaps.filter(g=>{const y=g.match(/^(\d+)\+ yrs/);if(y)return CV.yrs<+y[1];const r=GAPRES[g];return r?!r(cv):!cv.has(g)});
   you+=Math.max(0,20-10*open.length);const ft=fold(j.t);if(/\b(senior|sr|lead|head|director|principal)\b/.test(ft)&&CV.yrs&&CV.yrs<5)you-=10;if(/\b(junior|jr|trainee|intern|pasante)\b/.test(ft)&&CV.yrs>=8)you-=10;
   const P=CV.prefs||{},pf=new Set(P.fams||[]);let them=!pf.size?30:pf.has(fam0)?40:j.fam.some(f=>pf.has(f))?25:0;
   const fl=+P.floor||0;them+=!fl?25:!j.pay?12:j.pay[1]>=fl&&j.pay[0]>=fl?(j.pay[2]===0?30:25):j.pay[1]>=fl?15:0;
