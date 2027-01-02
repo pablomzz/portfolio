@@ -799,6 +799,14 @@
    "source": "By hand: g has its one gap done. a, b and c close within 12 months, and the MBA takes 24. e reaches 49 and has 40 today, and f has 20. SQL alone frees b. Then Python and PMP free one role each, and Python is a month faster. The longest of the three is PMP with 5 months."
   },
   {
+   "name": "the line with the button for every horizon counts only the roles that the button shows",
+   "page": "site/grow.js",
+   "run": "(()=>{const g=(id,you,t)=>({id,you,miss:[t],lift:{[t]:19}}),line=()=>(onScreen('#right').match(/\\d+ more roles? needs? over \\d+ months/)||[''])[0],far=[1,2,3].map((i)=>g('far'+i,20,'Cloud'));grown([g('ok',50,'SQL'),...far]);const r=[line()];grown([g('ok',50,'SQL'),g('mba',50,'MBA'),...far]);r.push(line());tap({h:'0'},{},'click');r.push(line(),R.filter((x)=>x.vis).map((x)=>x.id).sort().join());return r})()",
+   "want": ["", "1 more role needs over 12 months", "", "mba,ok"],
+   "source": "By hand. Three roles are below 35 of 100, and the page says that it does not list those. The MBA takes 24 months, so one role is behind the button.",
+   "from": "The button said that it would show 4 roles and showed none. Found in the full test of 1 January 2027 (F5)."
+  },
+  {
    "name": "the list of roles shows eight at a time, says how many are left, and how many the horizon hides",
    "page": "site/grow.js",
    "run": "(()=>{const l={SQL:9,MBA:9},n=(k,t)=>Array.from({length:k},(_,i)=>({id:t+i,miss:[t],lift:l}));grown([...n(25,'SQL'),...n(1,'MBA')]);const r=()=>[(el('#right').innerHTML.match(/<article/g)||[]).length,(onScreen('#right').match(/Show \\d+ more \\(\\d+ left\\)|\\d+ more roles? needs? over \\d+ months/g)||[]).join(' + ')],out=[r()];tap({more:'1'});out.push(r());tap({more:'1'});out.push(r());out.push([3,4,6,7,12,13,24,25].map(bucketOf));tap({hl:'MBA0'});tap({more:'1'});out.push(r(),C.sel);return out})()",
@@ -3095,6 +3103,13 @@
    "source": "By hand from the made-up companies in firms. They have a rating and a guess about their AI, and the board shows neither. A link that is no web address does not open. With no list of companies the card says nothing."
   },
   {
+   "name": "the panel of a made-up company says that its news is made up, and names no check on the web",
+   "run": "(()=>{CO=structuredClone(firms);fresh([{id:'u',c:'Uno'}]);const was=MADE,r=[true,false].map((m)=>{MADE=m;const h=coBlock(byId('u'));return [/checked on the web/.test(h),/not verified/.test(h),/A made-up company, with made-up news/.test(h)]});MADE=was;CO=null;return r})()",
+   "want": [[false, false, true], [true, true, false]],
+   "source": "Nobody checks the news of a company that does not exist.",
+   "from": "The panel of a made-up company said that its news was checked on the web. Found in the full test of 1 January 2027 (F7)."
+  },
+  {
    "name": "about a company where the owner works or worked, the board shows no news and says why",
    "run": "(()=>{CO=structuredClone(firms);CO.c.u={t:'P',n:'Uno',s:1,b:'own'};CO.c.t={t:'U',n:'Tres',b:'own'};fresh(['Uno','Tres'].map((c)=>({id:c,c})));const r=['Uno','Tres'].map((c)=>coBlock(byId(c))),said=r.map((b)=>/works or worked here/.test(b)),wrong=r.some((b)=>/No layoffs|News not checked yet|checked on the web|undefined/.test(b));CO=null;return [...said,wrong]})()",
    "want": [
@@ -3265,6 +3280,20 @@
     "Uno,Dos,Tres,Cuatro"
    ],
    "source": "By hand. Uno is the one with cuts in the news. A company that nobody looked up stays."
+  },
+  {
+   "name": "the suggested approach and the recommendation of a role say the same, also for a person who only looks around",
+   "run": "(()=>{day('2026-12-20');const go=(p)=>{fresh([{id:'z'}]);p&&setProf(p);use({});return [{fam:['Q']},{fam:['Q'],gaps:['PhD asked','MBA asked']},{t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira']},{fam:['Q'],elig:'Remote (check)'}].map((o,i)=>{const j=norm({id:'r'+i,t:'x',s:0,elig:'Argentina',d:'2026-12-20',...o}),r=matchOf(j);return r.m+' '+route(j)[0]+' | '+r.rec.split(/[;,]/)[0]})};const r=[go(),go({kind:'original'})];return [r[0],JSON.stringify(r[0])===JSON.stringify(r[1])]})()",
+   "want": [["43 Keep in Sourced | Keep in Sourced", "32 Low priority | Low priority", "65 Apply today | Apply", "40 Confirm where it hires | Confirm it hires from Argentina"], true],
+   "source": "By hand from the weights in matchOf. With no skill and no other kind of work in common: 11 + 20 = 31, and 0.55 x 31 + 0.3 x 85 = 42.6. Two open requirements take the 20 away: 31.6. The Scrum role gives 71, so 64.6. Below 55 the page says to keep a role, and below 40 that it has a low priority.",
+   "from": "A role with a match of 43 said Apply today, and below it Keep in Sourced. Found in the full test of 1 January 2027 (F3)."
+  },
+  {
+   "name": "with a CV and no profile the match decides which roles are for this week, and a weak match is never one of them",
+   "run": "(()=>{day('2026-12-20');const go=(p)=>{fresh([{id:'weak',t:'x',fam:['Q'],s:90,st:'apply'},{id:'fits',t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira'],s:50,st:'sourced'},{id:'pay',t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira'],s:70,st:'apply',pay:[1000,2000,0],mode:'Hybrid'},{id:'mine',t:'x',fam:['Q'],st:'sourced'}],{state:{mine:'apply'}});p&&setProf(p);const at=()=>['weak','fits','pay','mine'].map((id)=>stageOf(byId(id))).join(' ');const r=[at()];use({prefs:{fams:[],floor:0,mode:''}});adapt();r.push(at());use({prefs:{fams:['X'],floor:9000,mode:'remote'}});adapt();r.push(stageOf(byId('pay')));open('fits');r.push(/suggested by your CV match \\(you cover 71 of 100/.test(el('#dlgb').innerHTML));CV=null;adapt();r.push(at());return r};return [go(),go({kind:'original'})]})()",
+   "want": [["apply sourced apply apply", "sourced apply apply apply", "short", true, "apply sourced apply apply"], ["apply sourced apply apply", "apply sourced apply apply", "apply", false, "apply sourced apply apply"]],
+   "source": "By hand. The weak role gives 31 and the Scrum ones 71. A role that gives nothing of what the person wants has 15 for them: 0.55 x 71 + 0.3 x 15 + 0.15 x 70 = 54, below the 55 that the advice asks. What the person moved stays, and the owner's own list stays too.",
+   "from": "A nurse read that an AI role was for this week, because the list had it there for another person. Found in the full test of 1 January 2027 (F3)."
   },
   {
    "name": "the suggested way to apply follows how old the posting is, how many applied and where it hires",
@@ -4314,6 +4343,21 @@
    "want": [0, 9, 12, 0],
    "source": "The first job starts in 2015. The summary of the second says 9 and the one of the third 12.",
    "from": "The Compass said 12 years and the screening answers said 9 for one CV. Found in the full test of 1 January 2027 (F4)."
+  },
+  {
+   "name": "the panel says why a role is where it is after each move, here or on another device",
+   "run": "(()=>{day('2026-12-10');const b={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'a',t:'Coach'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('a');const r=[onScreen('#inB')];el('#dlg').classList.contains=()=>true;dlgMove('a','offer');r.push(onScreen('#inB'));return r})()",
+   "want": ["", "In Offer because: you moved it here on 2026-12-10."],
+   "source": "By hand: the person moved the role to Offer on 10 December.",
+   "from": "The panel said In Sourced because, after the role had moved to Offer. Found in the full test of 1 January 2027 (F6)."
+  },
+  {
+   "name": "the backup file has the day of the person in its name",
+   "page": "site/move.js",
+   "run": "(()=>{let name='';JFMOVE.account=()=>null;JFMOVE.today=()=>'2027-01-01';JFMOVE.download=(n)=>{name=n;return true};moving('save')();return name})()",
+   "want": "job-funnel-data-2027-01-01.json",
+   "source": "The board gives the day of the clock of the person, as its dates have it. In the evening of Córdoba the day of Greenwich is the next one.",
+   "from": "At 21:54 on 1 January the file said 2 January. Found in the full test of 1 January 2027 (F9)."
   }
  ],
  "known": []
