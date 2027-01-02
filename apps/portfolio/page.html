@@ -15,6 +15,8 @@
 --hover:light-dark(#f1f2f4,#2b2c2f);--link:light-dark(#0c66e4,#85b8ff);--focus:light-dark(#0c66e4,#85b8ff);
 --serif:Fraunces,Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
 --gutter:max(16px,4vw);--next:28px;--gap:10px}
+/* A focus that moves up never stops under a bar that stays. */
+html{scroll-padding-block:56px 8px}@media(max-width:899px){html{scroll-padding-top:64px}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -22,6 +24,9 @@ body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--san
 h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:3px}
+/* On a computer the first press of the Tab key offers a way over the names, to the project that shows. */
+#skip{display:none}
+@media(min-width:900px){#skip{display:block;position:fixed;z-index:4;left:16px;top:8px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:var(--ground);font:500 15px var(--sans);cursor:pointer}#skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden}}
 /* The front page is a carousel. On a phone: who, the two arrows, the slides, the names, the foot. */
 main{position:relative;display:grid;grid-template:"by go" "slides slides" "names names" "foot foot"/minmax(0,1fr) auto;align-items:center}
 .by{grid-area:by;display:flex;justify-content:space-between;align-items:center;padding:6px 0 0 var(--gutter)}
@@ -37,7 +42,7 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 .go button:where(#prev,#next)::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;rotate:45deg;translate:2px}
 .go #next::before{rotate:225deg;translate:-2px}
 .go button:where(#prev,#next):hover{background:var(--hover)}
-.go [aria-disabled=true]{opacity:.35;cursor:default}
+.go [aria-disabled=true]{cursor:default}.go [aria-disabled=true]::before{opacity:.35}   /* the arrow fades, and its focus ring does not */
 
 /* A computer has the list on the page, and so does a browser without popovers. A phone has it behind the name in the bar. */
 #index:not([popover]){display:contents}#index:not([popover]) .top,#where[hidden]{display:none}
@@ -54,11 +59,12 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 #where{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;padding:4px 16px 4px 14px;border:0;border-radius:99px;background:var(--own);color:#fff;font:500 14px/1.2 var(--sans);text-align:left;cursor:pointer}
 #where i{flex:none;width:16px;height:12px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
 #here-now,#here-now>span{display:block;min-width:0}
-#where small{display:block;font:400 12px/1.25 var(--sans)}
-/* There, one line is enough: the name of the project. */
-:is(#bar,#stories) #where span:has(+small){display:none}
-:is(#bar,#stories) #where small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.2 var(--sans)}
-/* There it stands at the top right, beside the language, and the list drops down under it. A project has a menu of its own
+/* One line is enough: the name of the project. The slide says what it shows, and the page below the bar never jumps. */
+#where span:has(+small){display:none}
+#where small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1.2 var(--sans)}
+/* Over the first slide the button is quiet, because it opens the list and is not the thing to do. */
+.go #where.calm{border:1px solid color-mix(in oklab,var(--ink) 30%,var(--ground));background:var(--ground);color:var(--ink)}.go #where.calm:hover{background:var(--hover)}
+/* Inside a project or a story it stands at the top right, beside the language, and the list drops down under it. A project has a menu of its own
    on the left, so the list does not cover that side. */
 :is(#bar,#stories) #where{margin-left:auto;gap:8px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--ink)}
 :is(#bar,#stories) #where:hover{background:var(--hover)}:is(#bar,#stories) #where i{display:none}
@@ -67,6 +73,9 @@ h1{font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
 @media(max-width:340px){:is(#bar,#stories) #where{padding:4px 2px;gap:6px}#stories .top{gap:0}}
 body>#index[popover]{inset:auto;width:300px;max-width:calc(100vw - 16px);height:auto;max-height:calc(100dvh - 60px);padding:6px 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px #0004}
 body>#index[popover]::backdrop{background:#0002}body>#index:popover-open{transition:none}body>#index .top{display:none}
+/* The first row of the list, over a project: how it was built. In a story: the project. */
+#beside{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0 12px 6px;padding:4px 14px 4px 10px;border-radius:12px;background:color-mix(in oklab,var(--own) 10%,var(--ground));color:var(--ink);font:500 15px/1.3 var(--sans);text-decoration:none}
+#beside::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg}#beside:hover{text-decoration:underline;text-underline-offset:4px}#beside[target]::after{content:"↗"/"";width:auto;height:auto;border:0;rotate:none}
 #bar #where{margin-block:2px}#bar .back,#bar .tongue{flex:none}
 #index[popover]{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0 0 24px;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ground);color:var(--ink);box-shadow:0 0 40px #0006}
 #index::backdrop{background:#0009}
@@ -103,12 +112,14 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 .idea{margin-top:10px;max-width:46ch;font-size:16px;line-height:1.45;text-wrap:pretty}
 .can{margin:0 0 22px;max-width:62ch;font-size:16px;line-height:1.5}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
-.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:500 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
+.act a,.act button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid transparent;font:600 15px var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .act a{position:relative;background:var(--own);color:#fff}
 .act a:hover{filter:brightness(.9)}
 .act button,.act .how,.past .act a{background:color-mix(in oklab,var(--ground) 78%,transparent);border-color:color-mix(in oklab,var(--ink) 22%,transparent)}
 .act .how,.past .act a{color:var(--ink)}.act button:hover,.act .how:hover,.past .act a:hover{background:var(--ground);filter:none}
 .uses{align-self:center;padding:0 4px;font-size:14px}
+/* On a phone the main button has a row of its own, and the two others share the next one. */
+@media(min-width:360px) and (max-width:599px){.slide .act:has(>button)>:is(a,button){padding:0 16px}.slide .act:has(>button)>a:first-child{flex:1 0 100%;justify-content:center}}
 
 /* The first slide: three projects, each led by the question that it answers, and then the questions of the others. */
 .start .say{max-width:46ch;text-wrap:pretty}
@@ -118,10 +129,10 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 .cards .stamp{position:absolute;z-index:1;top:10px;right:8px;padding:2px 8px;border:2px solid #fff;border-radius:6px;background:var(--own);color:#fff;font:700 12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;rotate:-8deg;box-shadow:0 2px 6px #0005;pointer-events:none}
 .cards div{padding:14px 12px 4px 16px}
 .cards h3{margin:0;font:400 20px/1.2 var(--serif);letter-spacing:-.01em;text-wrap:balance}
-.cards h3+p{margin-top:6px;color:var(--soft);font-size:14px}.cards .status{margin-left:4px;color:var(--soft)}
+.cards h3+p{margin-top:6px;color:var(--soft);font-size:14px}.cards h3+p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cards .status{color:var(--soft)}
 @media(max-width:379px){.cards li{grid-template-columns:minmax(0,1fr) 60px}.cards div{padding-left:14px}}
 /* The whole card opens its project. "How it was built" stands above that. */
-.cards .act{gap:0 14px;margin:0}.cards .act a{position:static;padding:0;border:0;background:none;color:var(--link);font-size:14px}.cards .act .how{position:relative;z-index:1;color:var(--soft);font-weight:400}
+.cards .act{gap:0 14px;margin:0}.cards .act a{position:static;padding:0;border:0;background:none;color:var(--link);font-size:14px}.cards .act .how{position:relative;z-index:1;color:var(--soft);font-weight:400;text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent);text-underline-offset:4px}
 .cards .act a:hover{filter:none;background:none;text-decoration:underline;text-underline-offset:4px}
 .cards .act a:first-child::after{content:"";position:absolute;inset:0;border-radius:14px}
 .cards .act a:first-child:focus-visible{outline:0}.cards .act a:first-child:focus-visible::after{outline:2px solid var(--focus);outline-offset:-3px}
@@ -145,7 +156,7 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 .shot{flex:1;position:relative;display:block;min-height:190px;margin-right:-20px;overflow:hidden;border-radius:12px 0 0 0;background:var(--ground);box-shadow:0 10px 36px #00000030}
 .shot img{position:absolute;left:0;top:0;width:calc(var(--z)*100%);max-width:none;height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top;translate:var(--l) var(--t)}
 /* In the dark a picture of a light page is too bright beside the rest. */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.shot,.pic) img{filter:brightness(.8)}}:root[data-theme=dark] :is(.shot,.pic) img{filter:brightness(.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.shot,.pic,.look) img{filter:brightness(.8)}}:root[data-theme=dark] :is(.shot,.pic,.look) img{filter:brightness(.8)}
 @media(max-width:599px){.who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .more{margin:0 0 20px;padding:16px;border-radius:12px;background:var(--ground);font-size:15px}
 .more dl{display:grid;gap:2px;margin-top:12px}
@@ -193,7 +204,9 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .by{padding:16px 12px 0 32px}
  h1{font-size:26px}
  .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
- .names{padding:4px 12px 0 22px}.names h2{margin:4px 10px 0}
+ .names{padding:4px 12px 0 22px}
+ /* Each group has room above it. A window 900 pixels high has every name and none to spare, so the room grows from there. */
+ .names{--room:clamp(4px,4px + (100svh - 900px)*.12,18px)}.names:has(details:not([open])){--room:clamp(8px,1.5svh,18px)}.names h2{margin:var(--room) 10px 2px}.names details{margin-top:calc(var(--room) - 4px)}
  .names ul{display:block}.names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
  .names :is(button,a){min-height:clamp(44px,5svh,54px);padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
@@ -227,6 +240,8 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .pic{order:0;border-left:0;border-bottom:4px solid var(--own)}.pic img{width:calc(var(--z)*100%);height:auto;min-height:calc(var(--k)*100%);object-fit:cover;object-position:left top}
 }
 @media(min-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Between a tablet and a laptop a card is too narrow for its strip of picture: nobody can read it. The question takes that room. */
+@media(min-width:900px) and (max-width:1199px) and (max-height:999px){.cards li{grid-template-columns:minmax(0,1fr);border-left:4px solid var(--own)}.cards .pic{display:none}.cards li:has(.stamp) h3{padding-right:52px}}
 @media(min-width:900px) and (max-width:1139px){.me .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.me{padding-top:24px}h1{font-size:24px}.names :is(button,a){font-size:17px;gap:10px;padding-right:8px}}
 @media(min-width:900px) and (max-height:860px){.me .words{display:none}}
 .slide:has(.more:not([hidden])) .say{margin-top:8px}
@@ -237,7 +252,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
 @media(min-width:900px){.can{max-width:1040px}.slide:is(.me,.start){overflow:hidden auto;scrollbar-width:thin}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(forced-colors:active){#where,#index[popover]{border:1px solid}.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] .d,.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] .d::after{forced-color-adjust:none;background:CanvasText}}
+@media(forced-colors:active){#where,#index[popover],#beside{border:1px solid}.names [aria-current]{outline:2px solid Highlight}.slide{border:1px solid}.d::before,.names [aria-current] .d::before{forced-color-adjust:none;background:CanvasText}[data-status] .d,.names [aria-current] .d{border-color:CanvasText}[data-status=decommissioned] .d::after{forced-color-adjust:none;background:CanvasText}}
 /* The light of the survival kit, in the colour of each project: soft hills, a few lines of light, and a glow that follows the pointer.
    It is on each slide, and on the screen while a project opens. A slide has no lines of light, because so many of them slow down a phone. */
 .light{--sky:color-mix(in oklab,var(--own) 10%,light-dark(#fff,#0b0d10));--deep:color-mix(in oklab,var(--own) 40%,light-dark(#fff,#0b0d10));--glow:light-dark(#fffaebe0,#ffffff1f);
@@ -256,7 +271,6 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories .light::before{inset:auto 0 0;height:clamp(110px,17vw,190px)}#stories .light::after{display:none}
 #stories .top{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:2px calc(max(var(--gutter),50% - 560px + var(--gutter)) - 12px)}
 #stories .top.stuck{background:var(--ground);box-shadow:0 1px 0 var(--line)}
-#stories [id]{scroll-margin-top:56px}
 #stories .back{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
 #stories .back:hover{text-decoration:underline}
 #stories .back::before{content:"";width:7px;height:7px;margin-right:9px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
@@ -267,6 +281,10 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories .say{margin-top:12px;font:400 clamp(17px,1.6vw,20px)/1.5 var(--sans);max-width:40ch}
 #stories .say.wide{max-width:62ch}
 #stories .act{margin:22px 0 0}
+/* On a computer the other half of the opening has the picture of the project. */
+.look{display:none}
+@media(min-width:900px){#stories .light:has(.look){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:clamp(32px,5vw,72px);align-content:start}#stories .light:has(.look)>*{grid-column:1}#stories .light:has(.look)>.status{justify-self:start}#stories .light>.look{grid-area:1/2/span 6;align-self:center;margin-top:28px;display:block;overflow:hidden;border-radius:14px;background:var(--ground);box-shadow:0 10px 36px #00000030}.look img{display:block;width:100%;height:auto}#stories .light:has(.look) h1 b{font-size:clamp(38px,4.9vw,68px)}}
+.past .look img{filter:grayscale(.8)}
 #stories h2{font:400 clamp(22px,2.3vw,28px)/1.2 var(--serif);letter-spacing:-.01em}
 .why,.stages,.left,.ways,.proof,.path,.also,#stories footer{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
 .why{display:grid;gap:32px;padding-top:clamp(36px,4vw,52px)}
@@ -299,6 +317,8 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories footer p{max-width:78ch}#stories footer span{display:inline;font:inherit}#stories footer p:not(.act) a{display:inline;padding:0}
 #stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}#stories footer .act{max-width:none}
 @media(min-width:900px){.need>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.why,.ways>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.four>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.also dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.proof li,.path li{grid-template-columns:260px minmax(0,1fr);gap:48px}.stages li{grid-template-columns:260px minmax(0,1fr);gap:48px;padding:26px 0 20px}.left{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:32px}.left p{margin:0}}
+/* A project that is always light, or always dark, has its bar in the same light ("ground" in projects.json). */
+[data-ground=light]{color-scheme:light}[data-ground=dark]{color-scheme:dark}
 /* An open project fills the page under one bar. */
 .open{overflow:hidden}
 .open main{display:none}
@@ -322,16 +342,18 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames iframe.coming{opacity:0}
 /* For a person who came from the site: the list of projects as plain links, because some of them leave this page. */
 /* On paper: all the projects, one under the other, with what each one does. */
-@media print{#all,.pic,.asks .d,.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}
+@media print{#all,#skip,.look,.pic,.asks .d,.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}
  .open,.open body{overflow:visible}#app{position:static;display:block;background:none}#bar,#note,#kept{display:none}#frames{position:static;background:none}#frames::before,#frames::after{display:none}#frames iframe{position:static;max-width:100%}}
 </style>
 </head>
 <body>
 <main>
+ <button type="button" id="skip" data-es="Ir al proyecto que se ve">Go to the project that shows</button>
  <div class="by"><h1>Pablo Mazzeo</h1><button type="button" class="tongue" lang="es">Español</button></div>
  <p class="here" data-es="Transformación y adopción de IA">AI transformation and enablement</p>
  <div id="index">
   <p class="top"><span data-es="Todos los proyectos">All projects</span><button type="button" class="shut" popovertarget="index" popovertargetaction="hide" aria-label="Close the list" data-es-label="Cerrar la lista"></button></p>
+  <a id="beside" href="#projects" hidden></a>
   <nav class="names" aria-label="All projects" data-es-label="Todos los proyectos">
 {{names}}
   </nav>
@@ -382,7 +404,7 @@ function speak(l){
  for(const t of document.querySelectorAll('.tongue')){t.textContent=l==='es'?'English':'Español';t.lang=l==='es'?'en':'es'}
  title();
  named();
- pictures();
+ pictures();look();
  if(begun){bring?.show();listKept()}
 }
 // The first page has the whole title, because that is what a shared link shows. A project, or how it was built, comes before the name of its author.
@@ -436,10 +458,22 @@ function mark(i){
 /* ---- on a phone: the bar stays at the top with the name of the slide, and a press on it opens the list of a computer ---- */
 // The bar has the same words and colour as the filled name in the list.
 function named(){
- const b=names[now],all=reading===slides[0];   // a view such as #mistakes belongs to no one name
+ const b=names[now],all=now===0;   // the first slide and a view such as #mistakes belong to no one project
+ where.classList.toggle('calm',all);
+ first();
  where.style.setProperty('--own',b.style.getPropertyValue('--own'));
  $('#here-now').replaceChildren(...all?[$('#index .top span').cloneNode(true)]:[...b.children].filter(c=>c.tagName!=='I').map(c=>c.cloneNode(true)));
  for(const x of where.querySelectorAll('.leaves'))x.remove();
+}
+// The list of an open project starts with the page on how it was built, and the list of that page starts with the project.
+function first(){
+ const item=open||reading,a=$('#beside'),es=lang==='es';
+ a.hidden=!item?.dataset.url;if(a.hidden)return;
+ const door=$('.act a',item);
+ a.textContent=open?es?'Cómo se hizo':'How it was built':`${es?'Abrir':'Open'} ${nameOf(item)}`;
+ a.href=open?`#${item.id}-built`:door.getAttribute('href');
+ if(!open&&door.target){a.target=door.target;a.rel='noopener'}else a.removeAttribute('target');
+ a.style.setProperty('--own',item.dataset.colour);
 }
 const listed=()=>index.hasAttribute('popover')&&index.matches(':popover-open');
 const shut=()=>{if(listed())index.hidePopover()};
@@ -526,9 +560,12 @@ function choose(i){
  if(!away())return visit(i);
  const s=slides[i];
  if(open){if(s===open)return;if(isProject(i)&&!('away'in s.dataset)){location.hash=marked+s.id;return}}
- if(!i){addEventListener('hashchange',()=>show(0,{jump:true}),{once:true});location.hash='#projects'}else location.hash=slideAt(i);
+ if(!i)fresh=true;
+ location.hash=slideAt(i);
 }
 names.forEach((b,i)=>b.onclick=()=>{shut();choose(i)});
+$('#beside').addEventListener('click',()=>shut());
+$('#skip').onclick=()=>$('.act a',slides[now]).focus({preventScroll:true});
 // What lives on the other side, the site or claude.ai, is a real link there, because claude.ai blocks window.open.
 // On the front page it goes to its slide, as every name does. Inside a project or a story it leaves, in a new tab.
 function linked(i,href,out){
@@ -588,6 +625,8 @@ function start(item){
  // A large page shows at its first words: the emergency button of the survival guide is there long before its library.
  const words=()=>{try{const b=f.contentDocument.body;return Boolean(b.querySelector('h1'))&&b.innerText.length>200}catch(e){return false}};
  const look=()=>{if(f.isConnected&&f.classList.contains('coming')&&!(real()&&words()&&come()))setTimeout(look,100)};setTimeout(look,100);
+ // Silence is not a failure: the connection can be slow. So the page says it, and the project can still arrive.
+ setTimeout(()=>{if(f.isConnected&&open===item&&f.classList.contains('coming')&&!real())slow(item,f)},SLOW);
  f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang&&!only())turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200);try{f.contentWindow.addEventListener('keydown',paper)}catch(e){}});setTimeout(come,2000);
  running.set(item.id,f);frames.append(f);
  return f;
@@ -600,6 +639,11 @@ addEventListener('beforeprint',()=>{const f=open&&running.get(open.id);if(f)try{
 addEventListener('afterprint',()=>{for(const f of running.values())f.style.width=f.style.height=''});
 const paper=e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key?.toLowerCase()==='p'&&open){const f=running.get(open.id);if(f){e.preventDefault();f.contentWindow.print()}}};
 addEventListener('keydown',paper);
+const SLOW=12000;
+function slow(item,f){
+ const es=lang==='es',again=say('button',es?'Probar otra vez':'Try again');again.type='button';again.onclick=()=>{f.remove();running.delete(item.id);enter(item)};
+ $('#note').replaceChildren(say('span',es?'Tarda más que de costumbre':'This takes longer than usual'),say('b',nameOf(item)),say('i',es?'Sigue intentando abrirse. Lo que guardaste está en su lugar.':'It still tries to open. What you saved is in its place.'),again);
+}
 const say=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 function sorry(item,f){
  f.remove();running.delete(item.id);
@@ -619,8 +663,9 @@ function enter(item){
  part='';open=item;mark(slides.indexOf(item));
  root.classList.add('open');app.hidden=false;app.style.setProperty('--own',item.dataset.colour);
  for(const[id,x]of running)x.hidden=id!==item.id;
+ app.dataset.ground=index.dataset.ground=item.dataset.ground||'';
  title();place();
- if(marked){$('#bar .back').href=`${HOME.address}#${item.id}`}
+ $('#bar .back').href=marked?`${HOME.address}#${item.id}`:`#projects--${item.id}`;   // back to its slide. A bare #projects is the first one
  if(runs&&!asked)follow();
  f.focus();
 }
@@ -628,25 +673,34 @@ function enter(item){
 const called=()=>SAVED.idOf((/^#\/?(?:site--)?((?:(?!--)[\w-])+)/i.exec(location.hash)?.[1]||'').toLowerCase());
 // The address follows the screen of the open project.
 function follow(){const spot=running.get(open.id)?.dataset.spot;ADDRESS.write(`#${marked}${open.id}${spot?'--'+spot:''}`)}
-function leave(){
+function leave(home=false){
  if(!away())return;
  quiet(null);
  const item=away(),way=reading?.dataset.url?'.how':'.act a';open=null;hand=false;put=-1;
  if(reading){unread();scrollTo(0,0)}
- root.classList.remove('open');app.hidden=true;title();place();
- show(slides.indexOf(item),{jump:true});settle();$(way,item).focus({preventScroll:true});
+ root.classList.remove('open');app.hidden=true;index.dataset.ground='';title();place();
+ show(home?0:slides.indexOf(item),{jump:true});settle();
+ if(!home)return $(way,item).focus({preventScroll:true});
+ // On the first slide the focus goes back to the card or the question that the person pressed, and to the start of the slide for any other one.
+ const card=!fresh&&($(`.cards li:has([data-of="${item.id}"])`,slides[0])||$(`[data-go="${item.id}"]`,slides[0])),to=card?card.matches('li')?$(way,card):card:$('.cards a',slides[0]);
+ fresh=false;to.focus({preventScroll:true});if(card)to.scrollIntoView({block:'nearest',behavior:'instant'});else scrollTo(0,0);
 }
+// A bare #projects, #start or no name at all is the first slide. Back from a card comes here, and so does "Home".
+let fresh=false;
+function home(){if(away())leave(true);else if(ready&&now)show(0,{jump:true})}
 /* ---- how a project was built, before it opens. A project behind it stays as it was ---- */
-// The view is the item's own, or another one that starts from the same slide. A spot is a title inside it.
-function read(item,which=item.id,spot=''){
+// The view is the item's own, or another one that starts from the same slide.
+function read(item,which=item.id){
  quiet(null);open=null;hand=false;
- root.classList.remove('open');app.hidden=true;
+ root.classList.remove('open');app.hidden=true;index.dataset.ground='';
  reading=item;view=which;mark(slides.indexOf(item));
  root.classList.add('story');stories.hidden=false;stories.setAttribute('role','main');
  for(const a of stories.children)a.hidden=a.dataset.of!==which;
  place();$('article:not([hidden]) .top',stories)?.classList.remove('stuck');
- title();if(which==='progress')bring.show();if(which==='about')listKept();scrollTo(0,0);const start=spot?byName(spot):$('article:not([hidden]) h1',stories);start.focus({preventScroll:true});if(spot)start.scrollIntoView({behavior:'instant'});
+ title();look();if(which==='progress')bring.show();if(which==='your-data')listKept();scrollTo(0,0);$('article:not([hidden]) h1',stories).focus({preventScroll:true});
 }
+// The picture at the top of a story. It is lazy, so a phone, which does not show it, does not load it.
+function look(){const img=reading&&$('article:not([hidden]) .look img',stories);if(img){img.srcset=WIDTHS.map(w=>`${pictureOf(reading.id,w)} ${w}w`).join();img.src=pictureOf(reading.id,WIDTHS[0])}}
 function unread(){reading=null;view='';root.classList.remove('story');stories.hidden=true;stories.removeAttribute('role')}
 // A project that goes to the back stops speaking and listening.
 function quiet(next){
@@ -654,11 +708,11 @@ function quiet(next){
  for(const[name,id]of sounds)if(id===open.id)Promise.resolve(window.claude?.use?.(name)).then(p=>p?.stop?.()).catch(()=>{});
 }
 // An address that a person types or an app cuts still finds its project: #Coreuta, #coreuta/, #coreuta?x=1. #coreuta-built is how it was built: claude.ai passes on only a plain name, with no slash in it.
-const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your-data':['about','your-data'],...(SITE?{}:{progress:['progress']})};   // views that no slide has
+const byName=id=>document.getElementById(id),PLACES=['mistakes','your-data',...(SITE?[]:['progress'])];   // views that no slide has
 // The short name of an address on the site, such as museos, opens its project after the # too.
 const SHORT={{short}},full=name=>byId(name)?name:Object.hasOwn(SHORT,name)?SHORT[name]:SAVED.idOf(name);
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
-const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,full),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(full(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
+const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,full),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(full(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(PLACES.includes(name))read(slides[0],name);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])home();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
 addEventListener('hashchange',go);
 /* ---- a person who came from the site: the way back goes there, and so does each project that opens there. Only a plain link can leave this page: claude.ai blocks window.open for most people. ---- */
 const there=id=>Boolean(marked)&&HOME.here.includes(id);
