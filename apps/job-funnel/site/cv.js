@@ -386,6 +386,11 @@ const PLACE=/,\s*(?:argentina|uruguay|chile|brasil|brazil|paraguay|bolivia|per[u
 const JOBWORD=/\b(?:coach|manager|lead|engineer|developer|analyst|master|director|head|designer|consultant|specialist|administrator|assistant|intern|architect|owner|officer|nurse|teacher|tester|founder|president|representative|supervisor|gerente|jef[ea]|l[ií]der|analista|desarrollador|ingenier[oa]|enfermer[oa]|docente|profesor|consultora?|responsable|coordinador|asistente|especialista|directora|encargad[oa]|t[eé]cnic[oa]|vendedor|administrativ[oa]|administrador|pasante)/i;
 /* the name of a person, a company or a role: a few words that start with a capital, and no full stop */
 const nameLike=s=>{const w=s.split(/\s+/);return s.length<=70&&w.length<=8&&!/[.;:!?]$/.test(s.replace(/\b(?:inc|ltd|corp|co|llc|srl|s\.?a|s\.?r\.?l)\.$/i,''))&&!PLACE.test(s)&&w.every(x=>/^[^a-záéíóúñü]/.test(x)||/^(?:de|del|la|las|los|el|y|e|en|of|and|the|for|at|to|in|a|an|by)$/.test(x));};
+/* "Community Manager" is a job, and "Community" is a heading. "Experiencia docente" is a heading too. */
+const FIRM=/\b(?:inc|ltd|corp|co|llc|gmbh|srl|s\.?a|s\.?r\.?l)\b/i;
+const headOf=l=>!/:/.test(l)&&!/^(?:experiencia|formaci|estudios|perfil)/i.test(l)&&new RegExp(JOBWORD.source+'\\b','i').test(l)?undefined:HEADS.find(x=>x[1].test(l));
+/* "Company | Title" turns around when only the second part is the word of a job */
+const pair=s=>{const p=splitHead(s);return p.length===2&&!/\s(?:at|en|@)\s/.test(s)&&!JOBWORD.test(p[0])&&JOBWORD.test(p[1])?[p[1],p[0]]:p;};
 const splitHead=s=>s.split(/\s+(?:at|en|@)\s+|\s*[|,–—·•]\s*|\s+-\s+/).map(x=>x.trim()).filter(Boolean);
 function heuristic(text){
   const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean), d={basics:{},roles:[],lists:{},left:[]};
@@ -404,7 +409,7 @@ function heuristic(text){
   const OTHER=/^(?:top skills|aptitudes|contact|datos personales|personal (?:data|details|information)|informaci[oó]n personal|objecti|career objective|professional|perfil|objetivo|curr[ií]culum|resume$|r[eé]sum[eé]$|cv$)/i,
     label=x=>x.replace(/^(?:location|address|ubicaci[oó]n|domicilio|direcci[oó]n|lugar)\s*:\s*/i,'');
   const used=new Set();
-  for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&(OTHER.test(l)||HEADS.some(x=>x[1].test(l)))))break;
+  for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&(OTHER.test(l)||headOf(l))))break;
     const parts=l.split(/\s*[|·•]\s*/).filter(Boolean),plain=parts.filter(x=>!/[@\d]|https?:|www\.|linkedin\.|github\.|\.com\b/i.test(x)).map(label),ways=/@|\+?\d[\d\s().-]{8,}\d|https?:|www\.|linkedin\.|github\./i.test(l);
     const at=ways?plain.find(x=>PLACE.test(x))||plain.find(x=>/,/.test(x)):parts.length===1&&PLACE.test(l)&&label(l);
     if(at){if(at.length<60&&!d.basics.location){d.basics.location=at;used.add(l);}continue;}
@@ -414,28 +419,31 @@ function heuristic(text){
   let sec='',role=null,sum=[],body=[],group='',first=false;
   const ways=l=>/@|https?:|www\.|linkedin\.|github\./i.test(l)||(d.basics.phone&&l.includes(d.basics.phone));
   /* The lines below the dates are the bullets. A line with no mark that starts small goes on with the bullet before it. */
+  /* a company below the dates of its job */
+  const below=(r,b)=>r&&r.title&&!r.company&&b.length>1&&!b[0].mark&&b[1].mark&&nameLike(b[0].t);
   const close=()=>{const r=role,b=body;body=[];role=null;if(!r){b.forEach(x=>d.left.push(x.t));return;}
-    if(!r.title&&b.length&&!b[0].mark){const p=splitHead(b.shift().t);r.title=p[0]||'';r.company=r.company||p.slice(1).join(', ');}
-    else if(r.title&&!r.company&&b.length>1&&!b[0].mark&&b[1].mark&&nameLike(b[0].t))r.company=b.shift().t;
-    b.forEach(({t,mark})=>{const o=r.bullets;if(PLACE.test(t)&&!mark&&t.length<60)d.left.push(t);else if(!mark&&o.length&&!/[.;:]$/.test(o[o.length-1])&&/^[a-záéíóúñ]/.test(t))o[o.length-1]+=' '+t;else o.push(t);});};
+    if(!r.title&&b.length&&!b[0].mark){const p=pair(b.shift().t);r.title=p[0]||'';r.company=r.company||p.slice(1).join(', ');
+      if(!r.company&&b.length>1&&!b[0].mark&&nameLike(b[0].t)&&!nameLike(b[1].t))r.company=b.shift().t;}
+    else if(below(r,b))r.company=b.shift().t;
+    b.forEach(({t,mark})=>{const o=r.bullets;if(PLACE.test(t)&&!mark&&t.length<60&&nameLike(t.replace(PLACE,'')))d.left.push(t);else if(!mark&&o.length&&!/[.;:]$/.test(o[o.length-1])&&/^[a-záéíóúñ]/.test(t))o[o.length-1]+=' '+t;else o.push(t);});};
   /* The title and the company from the lines above the dates: one line with both, or one line for each. */
   const above=()=>{const at=i=>body[body.length-1-i],fits=x=>x&&!x.mark&&x.t.length<=90&&!/^[a-záéíóúñ]/.test(x.t)&&!/[.;:]$/.test(x.t.replace(/\b(?:inc|ltd|corp|co|llc|srl|s\.?a|s\.?r\.?l)\.$/i,''));
     if(first||!fits(at(0)))return ['',''];
     const one=body.pop().t,parts=splitHead(one);let two=at(0);
     if(two&&TIME_ONLY.test(two.t)){body.pop();two=at(0);group=two&&!two.mark?body.pop().t:'';return [one,group];}
     if(two&&!two.mark&&nameLike(two.t)&&(parts.length<2||JOBWORD.test(one)!==JOBWORD.test(two.t))){body.pop();group='';const same=JOBWORD.test(one)===JOBWORD.test(two.t);return (same?side:JOBWORD.test(one))?[one,two.t]:[two.t,one];}
-    if(parts.length>1){group='';return [parts[0],parts.slice(1).join(', ')];}
+    if(parts.length>1){group='';const p=pair(one);return [p[0],p.slice(1).join(', ')];}
     return [one,group];};
   const read=(l,top)=>{
-    const h=l.length<40&&HEADS.find(x=>x[1].test(l)); if(h){close();group='';first=false;sec=h[0];return;}
+    const h=l.length<40&&headOf(l); if(h){close();group='';first=false;sec=h[0];return;}
     const bullet=/^[•\-\*●▪‣·]\s*/.test(l), clean=l.replace(/^[•\-\*●▪‣·]\s*/,'');
     if(sec==='Summary'){sum.push(clean);return;}
     if(sec==='Experience'||sec==='Projects'){
       const m=!bullet&&DATE_RX.exec(l);
       if(m){const head=l.replace(m[0],' ').replace(TIME_IN,' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').replace(/^[|,\-–—·(\s]+|[|,\-–—·()\s]+$/g,'').trim();
-        const alone=!head||PLACE.test(head)||splitHead(head).every(x=>MODE.test(x)),parts=splitHead(head);let title=parts[0]||head,company=parts.slice(1).join(', ');
+        const alone=!head||PLACE.test(head)||splitHead(head).every(x=>MODE.test(x)),parts=pair(head);let title=parts[0]||head,company=parts.slice(1).join(', ');
         if(alone){if(!body.length&&!role)first=true;[title,company]=above();}
-        else if(!company&&sec==='Experience'&&body.length&&!body[body.length-1].mark&&nameLike(body[body.length-1].t))company=body.pop().t;
+        else if(!company&&sec==='Experience'&&body.length&&!body[body.length-1].mark&&nameLike(body[body.length-1].t)&&!below(role,body)&&(!/,/.test(body[body.length-1].t)||FIRM.test(body[body.length-1].t)))company=body.pop().t;
         close();if(alone&&head)d.left.push(head);
         role={title,company,start:cleanDate(m[1].trim()),end:/^\D+$/.test(m[2])?'Present':cleanDate(m[2].trim()),kind:sec==='Projects'?'proj':'exp',bullets:[]};d.roles.push(role);return;}
       body.push({t:clean,mark:bullet});return;

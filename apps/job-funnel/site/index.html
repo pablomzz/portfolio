@@ -1008,11 +1008,14 @@ const BIRTH=/nacimiento|\bf\. ?nac\b|\bnacid[oa]\b|\bnaci\b|date of birth|birth 
 /* a heading of studies, courses or certificates. What is below it, up to the next heading, is no work. */
 const STUDY='(?:education|educacion|estudios|formacion|training|courses?|cursos|capacitacion(?:es)?|certifications?|certificates|certificaciones|certificados|licen[sc]es|licencias|diplomas|titulos|academic background|antecedentes academicos|qualifications)(?: (?:academica|formal|complementaria|realizad[oa]s|profesional))?',
   STUDIES=new RegExp('^'+STUDY+'(?:(?: (?:y|and|&) |, )(?:'+STUDY+'|otros))*:?$'),STUDYLINE=new RegExp('^'+STUDY+':.*\\d{4}'),
-  OTHERS=/^(?:(?:work|professional|previous|relevant|other) )?(?:experience|employment|career|projects|skills|languages|summary|profile|about|volunteer|community|speaking|interests|publications|references|contact|experiencia|trayectoria|historial|antecedentes laborales|empleos|proyectos|habilidades|competencias|conocimientos|aptitudes|herramientas|idiomas|perfil|resumen|extracto|sobre mi|voluntariado|comunidad|charlas|intereses|publicaciones|referencias|contacto)(?: [\w&]+){0,3}:?$/;
+  OTHERS=/^(?:(?:work|professional|previous|relevant|other|employment|job|career) )?(?:experience|employment|career|history|background|(?:actividad|historia|vida|recorrido|antecedentes) laborales?|projects|skills|languages|summary|profile|about|volunteer|community|speaking|interests|publications|references|contact|experiencia|trayectoria|historial|antecedentes laborales|empleos|proyectos|habilidades|competencias|conocimientos|aptitudes|herramientas|idiomas|perfil|resumen|extracto|sobre mi|voluntariado|comunidad|charlas|intereses|publicaciones|referencias|contacto)(?: [\w&]+){0,3}:?$/;
 /* the years of work that the text states, as in "12 years of experience" or "9 years in logistics". The same rule is in cv.js. */
 const yearsSaid=t=>{let most=0;for(const m of String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().matchAll(/(?:\b(last|past|next|first|in|every|within|ultimos|primeros|proximos|en|hace)\s+)?\b(\d{1,2})\+?\s*(?:years?|anos|yrs)['’]?\s+(?:(?:\S+\s+){0,4}?(?:experience|experiencia|trayectoria)\b|(?:in|en|as|como|working|trabajando|leading|liderando)\b)/g))if(!m[1]&&+m[2]<=45)most=Math.max(most,+m[2]);return most};
 function profileFrom(text){const f=fold(text).replace(BORN,' '),sk=[...skillsIn(text)],now=new Date().getFullYear();
-  let study=false,top=true;const work=[],head=[];for(const l of f.split('\n')){const h=l.trim().replace(/\s+/g,' ');if(STUDIES.test(h)){study=true;top=false}else if(OTHERS.test(h)){study=false;if(!/^(?:(?:professional|other) )?(?:summary|profile|about|career|perfil|resumen|extracto|sobre mi|contact)/.test(h))top=false}else if(!study&&!STUDYLINE.test(h)){work.push(l);if(top)head.push(l)}}
+  /* below the studies, a job with its years ends them too: a person can give any name to the heading of their work */
+  const AJOB=/\b(?:coach|manager|lead|engineer|developer|analyst|director|designer|consultant|specialist|administrator|assistant|architect|officer|nurse|teacher|tester|founder|supervisor|gerente|jef[ea]|lider|analista|desarrollador|enfermer[oa]|docente|profesor|consultor|responsable|coordinador|asistente|especialista|vendedor|encargad[oa])/,
+    ASTUDY=/certif|course|curso|degree|\bb\.?[as]c?\b|\bm\.?[as]c?\b|\bmba\b|universi|college|school|escuela|institut|facultad|licenciatura|tecnicatura|diplom|bootcamp|master in|bachelor/,RANGE=/\b(?:19|20)\d\d\s*(?:-|–|—|to|a|hasta)\s*(?:[a-z]+\.? )?(?:(?:19|20)\d\d|pres|act|hoy|now|today)/;
+  let study=false,top=true,was='';const work=[],head=[];for(const l of f.split('\n')){const h=l.trim().replace(/\s+/g,' ');if(STUDIES.test(h)){study=true;top=false}else if(OTHERS.test(h)){study=false;if(!/^(?:(?:professional|other) )?(?:summary|profile|about|career|perfil|resumen|extracto|sobre mi|contact)/.test(h))top=false}else{if(study&&RANGE.test(h)&&AJOB.test(was+' '+h)&&!ASTUDY.test(was+' '+h)){study=false;work.push(was)}if(!study&&!STUDYLINE.test(h)){work.push(l);if(top)head.push(l)}}was=h}
   const wt=work.join('\n'),ys=[...wt.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(y=>y<=now);let yrs=yearsSaid(head.join('\n'));
   /* with no number in the first lines: from the first year of work on, or a number of years in the text, but not how long one job took */
   if(!yrs){yrs=ys.length?now-Math.min(...ys):0;for(const m of wt.matchAll(/(\d{1,2})\+?\s*(?:years|anos|yrs)(?!\s*,?\s*(?:y |and )?\d+ (?:months?|mos|mes))/g))yrs=Math.max(yrs,+m[1])}yrs=Math.min(yrs,45);
@@ -1036,8 +1039,10 @@ function matchOf(j){const k=j.id+(DETAIL?1:0)+(PASTE[j.id]?'p':'');const c=MT.ge
   const fl=+P.floor||0;them+=!fl?25:!j.pay?12:j.pay[1]>=fl&&j.pay[0]>=fl?(j.pay[2]===0?30:25):j.pay[1]>=fl?15:0;
   const md=jobMode(j);them+=!P.mode?15:!md?8:md===P.mode||(P.mode==='hybrid'&&md==='remote')?15:0;const unsure=maybe(j)||j.elig==='Remote (check)';them+=okElig(j)?unsure?8:15:0;
   you=Math.max(0,Math.min(100,Math.round(you)));them=Math.round(them);const m=Math.round(.55*you+.3*them+.15*j.s);
-  const rec=!okElig(j)?'Skip: location-restricted':m>=70&&!open.length?(miss.length>2?'Apply, after adding the missing keywords that are true for you':'Apply now'):m>=55?(j.src.includes('LinkedIn post')?'Message the person who posted it, then apply':miss.length?'Tailor your CV first, then apply':'Apply'):m>=40?'Keep in Sourced; apply only if it is a company you want':'Low priority';
-  const r={k,m,you,them,have,miss,open,rec:unsure&&okElig(j)&&m>=40?'Confirm it hires from Argentina, then: '+rec.charAt(0).toLowerCase()+rec.slice(1):rec,md};MT.set(j.id,r);return r}
+  const rec=!okElig(j)?'Skip: location-restricted':m>=70&&!open.length?(miss.length>2?'Apply, after adding the missing keywords that are true for you':'Apply now'):m>=55?(miss.length?'Tailor your CV first, then apply':'Apply'):m>=40?'Keep in Sourced; apply only if it is a company you want':'Low priority';
+  /* what the approach of route() asks for before the application, in the same order, so that one role has one piece of advice */
+  const n=nApp(j),first=m<55||!okElig(j)?'':j.src.includes('LinkedIn post')?'Message the person who posted it, then apply':n!=null&&n>=100?'Ask for a referral first, then apply':j.d&&daysAgo(j.d)>30?'Check that it is still open, then apply':'',say=first||rec;
+  const r={k,m,you,them,have,miss,open,rec:unsure&&okElig(j)&&m>=40?'Confirm it hires from Argentina, then: '+say.charAt(0).toLowerCase()+say.slice(1):say,md};MT.set(j.id,r);return r}
 const mt=j=>CV?matchOf(j).m:j.s;
 SORTS.m=(x,y)=>mt(y)-mt(x)||y.s-x.s;
 /* ---- file reading: TXT/MD, DOCX (tiny zip reader), PDF (pdf.js from cdnjs, loaded on first PDF) ---- */
@@ -1473,7 +1478,7 @@ $('#health').addEventListener('click',e=>{const g=e.target.closest('[data-go]');
 
 /* ---- recruiter's take: how to win this role, and a short checklist for the current stage ---- */
 let chk={};try{chk=JSON.parse(localStorage.getItem('jf-chk')||'{}')||{}}catch(e){chk={}}
-const nApp=j=>{const m=String(j.ap||'').match(/(\d+)/);return /first/i.test(j.ap||'')?10:m?+m[1]:null};
+function nApp(j){const m=String(j.ap||'').match(/(\d+)/);return /first/i.test(j.ap||'')?10:m?+m[1]:null}
 function route(j){const d=j.d?daysAgo(j.d):null,n=nApp(j);
   if(!okElig(j))return['Skip','unless they confirm they hire from Argentina. Your time is better spent on roles you can take.'];
   /* the same limits as the recommendation of matchOf */
