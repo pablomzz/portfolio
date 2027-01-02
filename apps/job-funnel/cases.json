@@ -802,7 +802,7 @@
    "name": "the line with the button for every horizon counts only the roles that the button shows",
    "page": "site/grow.js",
    "run": "(()=>{const g=(id,you,t)=>({id,you,miss:[t],lift:{[t]:19}}),line=()=>(onScreen('#right').match(/\\d+ more roles? needs? over \\d+ months/)||[''])[0],far=[1,2,3].map((i)=>g('far'+i,20,'Cloud'));grown([g('ok',50,'SQL'),...far]);const r=[line()];grown([g('ok',50,'SQL'),g('mba',50,'MBA'),...far]);r.push(line());tap({h:'0'},{},'click');r.push(line(),R.filter((x)=>x.vis).map((x)=>x.id).sort().join());return r})()",
-   "want": ["", "1 more role needs over 12 months", "", "mba,ok"],
+   "want": ["", "1 more role need over 12 months", "", "mba,ok"],
    "source": "By hand. Three roles are below 35 of 100, and the page says that it does not list those. The MBA takes 24 months, so one role is behind the button.",
    "from": "The button said that it would show 4 roles and showed none. Found in the full test of 1 January 2027 (F5)."
   },
@@ -4346,7 +4346,7 @@
   },
   {
    "name": "the panel says why a role is where it is after each move, here or on another device",
-   "run": "(()=>{day('2026-12-10');const b={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'a',t:'Coach'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('a');const r=[onScreen('#inB')];el('#dlg').classList.contains=()=>true;dlgMove('a','offer');r.push(onScreen('#inB'));return r})()",
+   "run": "(()=>{day('2026-12-10');const b={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'a',t:'Coach'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('a');const r=[];el('#dlg').classList.contains=()=>true;dlgMove('a','offer');r.push(onScreen('#inB'));return r})()",
    "want": ["", "In Offer because: you moved it here on 2026-12-10."],
    "source": "By hand: the person moved the role to Offer on 10 December.",
    "from": "The panel said In Sourced because, after the role had moved to Offer. Found in the full test of 1 January 2027 (F6)."

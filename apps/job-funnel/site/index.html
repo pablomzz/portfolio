@@ -845,10 +845,13 @@ function undoLast(){const u=undo.pop();if(!u){toast('Nothing to undo');return}
   const uj=byId(u.id),was=uj&&stageOf(uj);
   if(u.prev===undefined)delete state[u.id];else state[u.id]=u.prev;if(u.pm===undefined)delete moved[u.id];else moved[u.id]=u.pm;if(u.pn===undefined)delete nexts[u.id];else nexts[u.id]=u.pn;setAp(u.id,u.pa);if(was==='applied'&&!SENT.test(u.prev||''))cvUnsent(u.id);save();saveX();refresh(was,uj&&stageOf(uj));
   const j=uj,d=$('#dlg');if(d.classList.contains('on')&&d.dataset.id===u.id&&$('#nx'))$('#nx').value=nexts[u.id]||'';
-  if(d.classList.contains('on')&&d.dataset.id===u.id)d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));
+  if(d.classList.contains('on')&&d.dataset.id===u.id){d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));whyAgain(j)}
   else{const c=B.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`);if(c){(c.querySelector('.ttl')||c).focus();c.scrollIntoView({block:'nearest',inline:'nearest'})}}
   toast('Undone: back in '+stName(j?stageOf(j):u.from))}
-function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);toast('Moved to '+stName(to),true)}
+/* why a role is in its list. Each move writes it again in the open panel. */
+const whyHere=(j,cur)=>`<b>In ${esc(stName(cur))} because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':CV&&!fitsKnown()&&(cur==='apply'||cur==='short')?`suggested by your CV match (you cover ${matchOf(j).you} of 100).`:cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}`;
+const whyAgain=j=>{const p=$('#inB');if(p)p.innerHTML=whyHere(j,stageOf(j))};
+function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);whyAgain(j);toast('Moved to '+stName(to),true)}
 const metaHTML=j=>j.gone?esc(j.c):`${esc(j.c)} · ${DETAIL?esc(j.mode||'Mode not stated'):'…'} · posted ${esc(j.d||'n/a')}${j.pay?' · <span title="'+esc(payTip(j))+'">'+esc(payTxt(j,true))+'</span>':''}${j.sal&&!(j.pay&&j.pay[2]===0)?' · '+esc(j.sal):''}${j.ap?' · '+esc(j.ap):''}`;
 const snipHTML=j=>j.snip?`<div class="snip">${esc(j.snip)}…</div>`:'';
 function fillDetail(j){if(!j)return;const m=$('#dmeta'),s=$('#dsnip');if(m)m.innerHTML=metaHTML(j);if(s)s.innerHTML=snipHTML(j)}
@@ -867,7 +870,7 @@ function open(id){
   <p class="kv"><b>Found on:</b> ${esc(j.src.join(', '))}${j.desc?'':' (title only, posting text not read)'}</p>
   <div id="dsnip">${snipHTML(j)}</div>`}
   <div id="dco">${j.gone&&!j.named?'':coBlock(j)}</div>
-  <p class="kv" style="margin:12px 0 6px"><b>In ${esc(stName(cur))} because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}</p>
+  <p class="kv" id="inB" style="margin:12px 0 6px">${whyHere(j,cur)}</p>
   <p class="kv" id="mvl" style="margin:12px 0 6px">Move to</p><div class="stages" role="group" aria-labelledby="mvl">${STAGES.map(([k,n])=>`<button type="button" class="chip" aria-pressed="${k===cur}" data-to="${k}">${n}</button>`).join('')}</div>
   <label class="kv" for="nt" style="display:block;margin:12px 0 6px">Notes</label><textarea id="nt" placeholder="Contact, referral, salary, next step…">${esc(notes[j.id]||'')}</textarea>
   <label class="kv" for="nx" style="display:block;margin:12px 0 6px">Next step or deadline</label><input type="date" id="nx" value="${esc(nexts[j.id]||'')}">
@@ -1054,7 +1057,7 @@ async function readCV(file){const n=fold(file.name);if(file.size>15e6)throw new 
   throw new Error('Use a PDF, DOCX or TXT file (old .doc files: save as PDF or DOCX first), or paste the text.')}
 function useText(text,label){text=String(text||'').replace(/\u0000/g,'').trim();if(text.length<200){cvStatus('That text is too short to read as a CV. Paste the full text instead.',true);return}
   const prev=CV&&CV.prefs;CV={...profileFrom(text),text:text.slice(0,30000),label:label||'Pasted text',date:today(),prefs:prev||{fams:[],floor:0,mode:''}};
-  if(!CV.prefs.fams.length)CV.prefs.fams=CV.fams.slice();cvChanged();cvPanel();cvStatus(`Read ${num(text.length)} characters: ${CV.skills.length} skills found. Check them below.`)}
+  if(!CV.prefs.fams.length)CV.prefs.fams=CV.fams.slice();cvChanged();cvPanel();cvStatus(`Read ${num(text.length)} characters. Skills found: ${CV.skills.length}. Check them below.`)}
 function cvStatus(m,bad){const s=$('#cvst');if(s){s.textContent=m;s.classList.toggle('bad',!!bad)}}
 /* ---- the "Match my CV" panel lives in the details drawer ---- */
 const famChips=(attr,sel)=>CATS.map(([c,v])=>`<button type="button" class="chip" ${attr}="${esc(c)}" aria-pressed="${sel.has(c)}"><i aria-hidden="true" style="background:var(${v})"></i>${esc(c)}</button>`).join('');
@@ -1193,7 +1196,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,today,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},
@@ -1241,7 +1244,7 @@ const oldBase=()=>{try{const b=JSON.parse(localStorage.getItem(BASEK)||'null');i
    end and the cursor stay. A date that the person is setting stays too. */
 function dlgFresh(){const d=$('#dlg'),id=d.classList.contains('on')&&d.dataset.id,j=id&&byId(id);if(!j)return;const nt=$('#nt'),nx=$('#nx'),now=notes[id]||'',here=document.activeElement;
   if(nt&&nt.value.trim()!==now){const was=nt.value,own=was.trim(),at=own?now.indexOf(own):-1,s=nt.selectionStart+at,e=nt.selectionEnd+at;nt.value=at<0?now:now.slice(0,at)+was+now.slice(at+own.length);if(at>=0&&here===nt){nt.selectionStart=s;nt.selectionEnd=e}}
-  if(nx&&here!==nx)nx.value=nexts[id]||'';d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)))}
+  if(nx&&here!==nx)nx.value=nexts[id]||'';d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));whyAgain(j)}
 const boardAgree=at=>{boardSeen=at;setBase(boardNow())};
 /* r: the board of the account. theirs: it is the newer one, for two moves on the same day. Says if the account needs the result. */
 function boardTake(r,theirs){if(!isBoard(r))return false;const J=JSON.stringify,o=v=>isMap(v)?v:{},mine=boardNow(),base=boardBase||{},P={},out={},ids=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)].filter(id=>!odd(id)));
@@ -1452,8 +1455,10 @@ let chk={};try{chk=JSON.parse(localStorage.getItem('jf-chk')||'{}')||{}}catch(e)
 const nApp=j=>{const m=String(j.ap||'').match(/(\d+)/);return /first/i.test(j.ap||'')?10:m?+m[1]:null};
 function route(j){const d=j.d?daysAgo(j.d):null,n=nApp(j);
   if(!okElig(j))return['Skip','unless they confirm they hire from Argentina. Your time is better spent on roles you can take.'];
-  if(CV&&isOwn()&&matchOf(j).m<40)return['Low priority','your CV covers little of what this role asks for.'];
+  /* the same limits as the recommendation of matchOf */
+  if(CV&&matchOf(j).m<40)return['Low priority','your CV covers little of what this role asks for.'];
   if(maybe(j)||j.elig==='Remote (check)')return['Confirm where it hires','ask the company if it hires from Argentina before you prepare anything.'];
+  if(CV&&matchOf(j).m<55)return['Keep in Sourced','apply only if it is a company you want.'];
   if(j.src.includes('LinkedIn post'))return['Message the poster first','a person posted this opening; a short note to them gets you read before the crowd.'];
   if(n!=null&&n>=100)return['Referral first',`${n>=200?'over 200':n} people already applied. Find one person at ${j.c} (your 1st or 2nd-degree contacts), ask for a referral, then apply.`];
   if(d!=null&&d>30)return['Check it is still open',`posted ${age(j.d)}. Confirm with the company or recruiter before tailoring anything.`];
@@ -1493,9 +1498,14 @@ const noVia=c=>c.replace(/\s*\((?:[^()]*\bvia\b[^()]*|[^()]*1st[- ]degree[^()]*)
 const noNote=t=>/^Note:[\s\S]*?(1st[- ]degree|Founder is)/i.test(t)?t.replace(/^Note:[\s\S]*?(?=Hiring post by|$)/i,''):t;
 function neutralise(j){if(j.c0===undefined)j.c0=j.c;j.c=noVia(j.c0);j.snip=noNote(j.snip||'');if(j.kw.length)j.why=j.kw;
   if(j.yrs&&CV&&CV.yrs<j.yrs&&!j.gaps.some(g=>/yrs asked/.test(g)))j.gaps=j.gaps.concat(yrsGap(j.yrs))}
-function adapt(){if(!isOwn()||!JOBS.length)return;MT.clear();
-  for(const j of JOBS){if(j.elig0===undefined){j.elig0=j.elig;j.s0=j.s}neutralise(j);j.elig=eligFor(j);j._h='';j.s=CV?filt.elig&&!okElig(j)?0:Math.max(0,Math.min(100,Math.round(matchOf(j).you))):50;j.st='sourced'}
-  if(CV)JOBS.filter(okElig).sort((a,b)=>b.s-a.s).slice(0,300).forEach((j,i)=>j.st=i<10&&j.s>=60&&!maybe(j)?'apply':j.s>=50?'short':'sourced');
+/* A person who only looks around has no profile. With a CV, their match decides the suggested list too, and the score of each role stays.
+   A role is for this week only when the advice of matchOf says to apply. */
+function adapt(){const own=isOwn();if(!JOBS.length)return;
+  if(!own&&PROF){JOBS.forEach(j=>{if(j.st0)j.st=j.st0});return}MT.clear();
+  if(own)for(const j of JOBS){if(j.elig0===undefined){j.elig0=j.elig;j.s0=j.s}neutralise(j);j.elig=eligFor(j);j._h='';j.s=CV?filt.elig&&!okElig(j)?0:Math.max(0,Math.min(100,Math.round(matchOf(j).you))):50;j.st='sourced'}
+  else for(const j of JOBS){j.st0=j.st0||j.st;j.st=CV?'sourced':j.st0}
+  MT.clear();const you=j=>own?j.s:matchOf(j).you;
+  if(CV)JOBS.filter(okElig).sort((a,b)=>you(b)-you(a)).slice(0,300).forEach((j,i)=>j.st=i<10&&you(j)>=60&&!maybe(j)&&matchOf(j).m>=55?'apply':you(j)>=50?'short':'sourced');
   MT.clear();for(const k in sortCache)delete sortCache[k];cardCache.clear();NELIG=JOBS.filter(okElig).length}
 /* ---- data: v2 split files (jobs-core.json first, jobs-detail.json when idle), legacy jobs.json fallback ---- */
 const S=v=>typeof v==='string'?v.trim():v==null?'':String(v);
@@ -1536,12 +1546,12 @@ function coBlock(j){if(!CO)return'';const c=coOf(j),g=gdOf(j),gd=g?`<p class="kv
   if(!c||c.t==='U'&&c.b!=='own')return`<div class="coblk"><h3>Company</h3><p class="kv">Not researched yet. Check: ${links}</p>${gd}</div>`;
   if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p>${gd}<p class="kv">Check: ${links}</p></div>`;
   const row=(k,v)=>v?`<p class="kv"><b>${k}:</b> ${v}</p>`:'';
-  const news=(c.news||[]).map(n=>{const u=MADE?'':safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
+  const news=(c.news||[]).map(n=>{const u=MADE?'':safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${MADE?`<span>${esc(n[2])}</span>`:esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
   return`<div class="coblk"><h3>Company: ${esc(c.n)}</h3>
   ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}${gd}
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
   ${MADE?'':`<p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>`}
-  <small>${c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
+  <small>${MADE?'A made-up company, with made-up news.':c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
 function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;coTypes();
     if(JOBS.length)render();coOpen()}).catch(()=>{coP=null}))}
 function coTypes(){if(!CO)return;const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}sel.length=1;
@@ -1552,7 +1562,7 @@ const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);retu
 function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then(d=>{
     if(!d||d.gen!==g||!Array.isArray(d.r))throw new Error('detail does not match core');
     for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=unCode(S(x[3]))}}
-    DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn())adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
+    DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn()||!PROF)adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
     const dl=$('#dlg');if(dl.dataset.cv){const t=$('#tops');if(t&&CV)t.innerHTML=tops()}else if(dl.classList.contains('on')){const j=byId(dl.dataset.id),c=$('#dlg .coach');fillDetail(j);if(j&&c&&!c.contains(document.activeElement))c.outerHTML=coachHTML(j,stageOf(j));refreshOpen()}}).catch(()=>{detailP=null}))}
 function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();PUB=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!PUB.length)throw new Error('empty');joinRoles();
   buildBoard();render();needCV();mineLine()}
