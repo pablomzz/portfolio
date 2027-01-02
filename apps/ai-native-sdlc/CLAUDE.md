@@ -12,6 +12,8 @@ A game for the start of a meeting, and the story of how it was built. A mistake 
 - A number and a guess stay with their person when somebody leaves and somebody comes in. Check: `a player who comes in for another one does not move the guesses of the rest`, `when the person with the number goes home, another one picks a number`, `a person who goes home keeps their rounds, and gives them to nobody`
 - The story names Anthropic only as the source of the six stages, and the game does not name it. Check: `the story names Anthropic only as the source of the six stages`, `the game does not name Anthropic`
 - Each stage has its own drawing, and a drawing adds no fact to the words. Check: `each stage opens with its own drawing, hidden from a screen reader`, and a person looks at the drawing beside the words
+- Each stage ends with one step for Monday, taken from what the stage says, and a link to a record of this repository. Check: `each stage ends with one step for Monday and a record to look at`, and the build stops when a linked file is not there
+- A number of the story says how many cases it has. Check: `the numbers of December say that they are medians of few cases`
 - The dates and facts of the story are true. Check: none, no record of that work is in this repository, so the owner reads them
 
 ## Commands

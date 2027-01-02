@@ -13,6 +13,13 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('game', JSON.s
 `;
 const once = (text, from, to) => { if (text.split(from).length !== 2) throw new Error("game.html needs this text once: " + from); return text.replace(from, () => to); };
 const page = () => once(once(read("game.html"), "</main>", `</main>\n\n${read("story.html")}`), "\nrender();\nif (new", `\n${KEEP}render();\nif (new`);
+// The story links records of this repository on GitHub. A link to a file that is not here would open an error page.
+const REPO = "https://github.com/pablomzz/portfolio/blob/main/";
+const lost = (text) => [...text.matchAll(/(?:href|data-es)="([^"]+)"/g)].map((m) => m[1]).filter((to) => to.startsWith(REPO) && !fs.existsSync(path.join(__dirname, "../..", to.slice(REPO.length))));
+{
+  const gone = lost(read("story.html"));
+  if (gone.length) throw new Error("the story links a record that does not exist: " + gone.join(", "));
+}
 const html = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>:root{color-scheme:light}</style></head><body>
 ${page()}
