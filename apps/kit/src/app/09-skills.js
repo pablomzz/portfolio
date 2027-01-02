@@ -15,7 +15,7 @@ function radarSVG(){
   let g="";for(let l=0;l<=4;l++)g+='<polygon points="'+poly(COMPETENCIES.map(()=>l))+'" fill="none" stroke="var(--ds-border)" stroke-width="1"/>';
   COMPETENCIES.forEach((c,i)=>{const p=pt(i,4);g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--ds-border)" stroke-width="1"/>';
     const a=-Math.PI/2+i*2*Math.PI/N,lx=cx+(R+16)*Math.cos(a),ly=cy+(R+16)*Math.sin(a)+4,anchor=Math.abs(Math.cos(a))<0.3?"middle":(Math.cos(a)>0?"start":"end");
-    g+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="500" fill="var(--ds-text-subtle)">'+c.id+" "+SHORT[i]+"</text>";});
+    g+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+anchor+'" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="500" fill="var(--ds-text-subtle)">'+c.id+" "+SHORT[i]+"</text>";});
   for(let l=0;l<=4;l++)g+='<text x="'+(cx+4)+'" y="'+(cy-R*(l+1)/5+3).toFixed(1)+'" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9" fill="var(--ds-text-subtlest)">'+(l+1)+"</text>";
   g+='<polygon points="'+poly(COMPETENCIES.map(c=>tgt(c)))+'" fill="none" stroke="var(--ds-warning-bold)" stroke-width="1.5" stroke-dasharray="5 4"/>';
   const base=G.snaps[0];if(base)g+='<polygon points="'+poly(COMPETENCIES.map(c=>+base.levels[c.id]||0))+'" fill="none" stroke="var(--ds-border-bold)" stroke-width="1.5"/>';

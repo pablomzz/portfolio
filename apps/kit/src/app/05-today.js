@@ -86,7 +86,7 @@ function stripHTML(n,st,mv,got,goal,due,flg,hasCore){
 function renderToday(){
   tickAdd=null;const cw=curWeek(),blank=profileBlank();if(blank&&!LS.get("rs2.welcome"))LS.set("rs2.wlSeen","1");
   /* v26: writing the profile first used to hide the card with the start date and the commitment never confirmed */
-  const wl=!lapsed(cw)&&!LS.get("rs2.welcome")&&(blank||(!!LS.get("rs2.wlSeen")&&!LS.get("rs2.wl1")));let h="";
+  const wl=!fewDone(cw)&&!LS.get("rs2.welcome")&&(blank||(!!LS.get("rs2.wlSeen")&&!LS.get("rs2.wl1")));let h="";
   h+=todayTopHTML(cw,blank,wl);
   if(cw.after){h+=afterHTML(cw);$("#sec-today").innerHTML=h;return;}
   const x=todayCtx(cw,wl);
