@@ -4347,7 +4347,7 @@
   {
    "name": "the panel says why a role is where it is after each move, here or on another device",
    "run": "(()=>{day('2026-12-10');const b={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'a',t:'Coach'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('a');const r=[];el('#dlg').classList.contains=()=>true;dlgMove('a','offer');r.push(onScreen('#inB'));return r})()",
-   "want": ["", "In Offer because: you moved it here on 2026-12-10."],
+   "want": ["In Offer because: you moved it here on 2026-12-10."],
    "source": "By hand: the person moved the role to Offer on 10 December.",
    "from": "The panel said In Sourced because, after the role had moved to Offer. Found in the full test of 1 January 2027 (F6)."
   },
@@ -4358,6 +4358,12 @@
    "want": "job-funnel-data-2027-01-01.json",
    "source": "The board gives the day of the clock of the person, as its dates have it. In the evening of Córdoba the day of Greenwich is the next one.",
    "from": "At 21:54 on 1 January the file said 2 January. Found in the full test of 1 January 2027 (F9)."
+  },
+  {
+   "name": "the example CV says that it is invented, ranks the roles, and never takes the place of a CV of the person",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'a',t:'Scrum',why:['Kanban'],fam:['Agile Delivery']}]);useRec({v:1,wiped:true,basics:{},roles:[]});const has=()=>/id=\"cvEx\"/.test(el('#dlgb').innerHTML),on=()=>tap({},{id:'cvEx'},'click','#dlg');cvPanel();const r=[has()];on();r.push(/made-up person/.test(CV.label),CV.yrs,CV.skills.includes('Scrum'),has(),/made-up person/.test(el('#cvst').textContent));CV.label='mine.pdf';on();r.push(CV.label);CV=null;useRec({v:1,basics:{name:'Sam'},roles:[]});cvPanel();r.push(has());on();r.push(CV);useRec({v:1,wiped:true,basics:{},roles:[]});return r})()",
+   "want": [true, true, 10, true, false, true, "mine.pdf", false, null],
+   "source": "By hand. The example says 10 years. A CV in the board, or a record in the CV view, belongs to the person."
   }
  ],
  "known": []
