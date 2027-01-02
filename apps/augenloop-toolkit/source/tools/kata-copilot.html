@@ -293,8 +293,12 @@ function checks(id){
 }
 var SL={open:'Open',working:'Working on',done:'Cleared'};
 function obs(id){for(var i=0;i<S.obstacles.length;i++)if(S.obstacles[i].id===id)return S.obstacles[i];return null}
+// The start of the team says which way the target is. Without a start, the sign in the sentence says it.
+function way(){var t=S.target,b=parseFloat(t.base),v=parseFloat(t.value),m=/[≤≥]/.exec(t.desc||'');return !isNaN(b)&&b!==v?(v<b?-1:1):m?(m[0]==='≤'?-1:1):0}
+var SHORT={h:'hour',hr:'hour',hora:'hour',d:'day',dia:'day',min:'minute',minuto:'minute'};
+function unit(u){var k=String(u||'').toLowerCase().normalize('NFD').replace(/[^a-z%€]/g,'').replace(/s$/,'');return SHORT[k]||k}
 function gap(){var tv=parseFloat(S.target.value),av=parseFloat(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
- var g=Math.abs(av-tv);return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
+ var g=Math.abs(av-tv),d=way();if(d&&d*(av-tv)>=0)return{tv:tv,av:av,g:0,reached:true,txt:'none (reached!)'};return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
 function followUp(id){
  var t=S.target,f={
   target:'If you reached '+(t.value||'the target')+' '+(t.unit||'')+', how would the team work differently? What would we see?',
@@ -352,7 +356,7 @@ $('next').onclick=function(){if(S.step<4){S.step++;save();renderQ();renderSteps(
 
 /* ---------- storyboard ---------- */
 function renderBoard(){var t=S.target,a=S.actual,g=gap(),pct=0;
- if(g){var base=null;/* progress relative to first-known actual */pct=g.av===g.tv?100:Math.max(4,Math.min(100,100-g.g/Math.max(Math.abs(g.tv),Math.abs(g.av))*100))}
+ if(g){var base=null;/* progress relative to first-known actual */pct=g.reached||g.av===g.tv?100:Math.max(4,Math.min(100,100-g.g/Math.max(Math.abs(g.tv),Math.abs(g.av))*100))}
  var h='<div class="card box"><span class="pill">Challenge</span><h3 style="margin-top:8px">'+esc(S.challenge||'—')+'</h3><p class="hint">'+esc(S.team)+'</p></div>';
  h+='<div class="card box"><span class="pill ok">Target condition</span><h3 style="margin-top:8px">'+esc(t.metric||'—')+': '+esc(t.value)+' '+esc(t.unit)+'</h3><p class="hint">'+esc(t.desc)+'<br>By '+esc(t.date||'—')+'</p></div>';
  h+='<div class="card box"><span class="pill warn">Actual condition</span><h3 style="margin-top:8px">'+esc(a.value||'—')+' '+esc(t.unit)+'</h3><p class="hint">'+esc(a.desc)+'</p>'+(g?'<div class="gap" role="img" aria-label="Closeness to target '+Math.round(pct)+'%"><span style="width:'+pct+'%"></span></div><p class="mono">Gap: '+esc(g.txt)+'</p>':'')+'</div>';
@@ -397,7 +401,7 @@ function renderDue(){var lo=lastOpen(),el=$('due');if(!lo){el.innerHTML='<b>Next
 $('due').addEventListener('click',function(e){if(e.target.id==='goReflect'){S.step=1;save();tab('session');renderQ();renderSteps();renderDue()}});
 function checkImport(){var r;try{r=JSON.parse(localStorage.getItem('augenloop.handoff.tc')||'null')}catch(e){r=null}if(!r){$('imp').innerHTML='';return}
  $('imp').innerHTML='<div class="imp"><b>Target condition from the generator</b><br>'+esc(r.statement)+'<div class="bar" style="margin-top:10px"><button class="primary" id="impYes">Use as target (new storyboard)</button><button id="impNo">Dismiss</button></div></div>'}
-function applyTC(r){var real=r.base!=null&&r.base!==''&&r.baseMeasured!==false,cc=r.current&&typeof r.current==='object'?r.current:{};S=blank();S.sample=!!r.sample;S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||''};
+function applyTC(r){var real=r.base!=null&&r.base!==''&&r.baseMeasured!==false,cc=r.current&&typeof r.current==='object'?r.current:{};S=blank();S.sample=!!r.sample;S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||'',base:r.base==null?'':String(r.base)};
  /* hypotheses from the generator arrive as open candidates; the example step is NOT pre-filled — decide it after going to see */
  S.obstacles=(r.obstacles||[]).map(function(t,i){return{id:i+1,text:String(typeof t==='string'?t:(t&&(t.text||t.obstacle))||'')+' (hypothesis)',status:'open'}}).filter(function(o){return o.text!==' (hypothesis)'});S.step=1;
  if(real){S.actual.value=String(r.base);var seen=(cc.observations||[]).join('; ');S.actual.desc=seen?seen+(cc.date?' (measured '+cc.date+')':''):''}
@@ -429,6 +433,7 @@ function applyObs(fresh){var list=pendingObs||[];pendingObs=null;$('obsChoice').
 $('obsAdd').onclick=function(){applyObs(false)};$('obsNew').onclick=function(){if(confirm('Start a new storyboard? The current one will be replaced.'))applyObs(true)};
 function importCC(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-CC:')+13))}catch(x){toast('That text could not be read');return}
  if(!r||typeof r.value!=='number'){toast('No current condition value found');return}
+ if(S.target.unit&&r.unit&&unit(S.target.unit)!==unit(r.unit)){toast('The code is in '+r.unit+' and the target in '+S.target.unit+'. Type the value in '+S.target.unit+'.');return}
  if(S.target.metric&&r.metric&&norm(S.target.metric)!==norm(r.metric)&&!confirm('The code measures "'+r.metric+'" but the target uses "'+S.target.metric+'". Use it as the actual condition anyway?'))return;
  if(!confirm('Set the actual condition to '+r.value+' '+(r.unit||'')+' (measured '+(r.date||'?')+')?'))return;
  S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
