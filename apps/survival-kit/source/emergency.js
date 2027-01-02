@@ -130,6 +130,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sos]');if(
 /* el paso atrás del panel es solo del panel: el capítulo que está abajo sigue abierto */
 addEventListener('popstate',e=>{if(sosMine)sosMine=false;else if(!sos.hidden)sosClose(true);else return;e.stopImmediatePropagation()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sos.hidden)sosClose()});
+/* con poca señal, el buscador, el índice y la biblioteca llegan después: el último toque se guarda, y home.js avisa cuando puede cumplirlo */
+let tap=null,ready=false;
+document.addEventListener('click',e=>{const b=ready?null:e.target.closest('#srchB,#treeB,#libA');if(!b)return;e.preventDefault();if(tap&&tap!==b)tap.removeAttribute('aria-busy');tap=b;b.setAttribute('aria-busy','true')});
+window.prepReady=()=>{ready=true;const b=tap;tap=null;if(!b)return;b.removeAttribute('aria-busy');if(sos.hidden)b.click()};
 /* imprimir desde el inicio: una hoja con los teléfonos y qué hacer por una persona en peligro */
 function sheet(){if(sos.hidden){sosI=0;sosDraw()}}
 addEventListener('beforeprint',sheet);

@@ -104,7 +104,7 @@ details li{margin:.3em 0}
 .tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px}
 .tel div{border:2px solid var(--ink);border-radius:10px;padding:10px 14px}
 .tel b{font-size:clamp(22px,3vw,32px);font-weight:800;display:block;line-height:1.1}
-.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:10px}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr));gap:10px}
 .wk label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;font-weight:400;cursor:pointer;min-height:44px}
 .wk input{grid-row:span 3;width:22px;height:22px;accent-color:var(--or);margin-top:4px}
 .wk b{font-size:15px}
@@ -1050,7 +1050,8 @@ body.app:not(.onhome) .sosFix{display:inline-flex}body.app footer.sfoot{padding-
 .srchBody .srchSos span{display:block;flex:1 0 100%;color:#fff;font-size:15px;margin:0}
 .srchBody .srchCard{margin:0 4px 8px;width:calc(100% - 8px);border:1px solid #a8351a}.srchBody .srchCard>span{display:block;overflow:visible;color:var(--ink);font-size:15px}
 .nosave:empty{display:none}.nosave{color:var(--bad,#a8351a);font-weight:600}.libMpanel>.nosave{margin:0;padding:8px 18px}
-div.scroll{overflow-x:auto}
+div.scroll{overflow-x:auto}main h2,main h3{overflow-wrap:break-word}#scen h3,.tel{overflow-wrap:anywhere}
+.abar [aria-busy=true]{animation:hcw 1s ease-in-out infinite alternate}@keyframes hcw{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.abar [aria-busy=true]{animation:none;opacity:.5}}
 /* Papel: nada queda en blanco por no haber pasado por la pantalla, y el plan sale una sola vez, entero */
 @media print{.rv,main>section,.vcita,details>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 .sosTop{position:static;background:none}.sosL li.on{outline:0}div.scroll{overflow:visible}

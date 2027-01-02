@@ -284,6 +284,7 @@ addEventListener('hashchange',progClose);
 
 $('.skip').addEventListener('click',e=>{if(!location.hash||location.hash==='#inicio'){e.preventDefault();const a=$('.seed');a&&a.focus()}});
 route();
+window.prepReady();
 }
 
 /* v53 frase esperanzadora: una distinta cada vez que se abre la guía (solo citas verificadas) */
