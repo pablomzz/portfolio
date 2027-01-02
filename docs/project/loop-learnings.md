@@ -11,6 +11,7 @@ Newest first. Each entry has the three parts in `docs/project/README.md` (learne
 - **Learned:** made-up data has to speak the language of the page. The made-up jobs named skills in words that the board did not know, so a CV with the skill read that it was missing.
 - **Learned:** a list of ready tests can be narrower than the promise over it. "First the people who did not pick a number" had a case with three people and two games. With seven people and three games it was false.
 - **Learned:** a search has to know the words of a person in danger. The guide had the steps for a heart attack, and no result for "infarto".
+- **Learned:** the person who writes a list of words tests the words that they thought of. A second reader brought 300 phrases, and the new search sent a child who drowned to the steps for choking. That reader found 13 important faults in work that had passed every case.
 - **Rule or check changed:** `apps/site/frame-smoke.js`, a part of `npm run test:site`, asks what happens around an open project. `apps/job-funnel/check.js` refuses a word of a made-up job that the board does not know. The data test of AI Adoption Signals refuses a figure in the view of the page. The data test of Córdoba Cultural compares the hours that both maps show. `docs/before-publishing.md` has a list for the test by hand. The plan is `docs/plan/270101-full-test.md`.
 - **Open:** a real phone, a real printer, a screen reader, Safari and Firefox. In the survival guide, a case for a fire or a gas smell at home needs a source and a reader with training.
 
