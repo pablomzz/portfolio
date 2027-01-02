@@ -20,7 +20,9 @@ const PER=['Una persona está grave o se lastimó',[
    on(k,f): otra pestaña guardó k. f recibe lo que había antes, para no pisar lo que se está escribiendo. Un borrado no llega: lo que se ve, queda. */
 const kind=v=>v===null?'null':Array.isArray(v)?'list':typeof v;
 const raw=k=>{try{return localStorage.getItem('prepCba_'+k)}catch(e){return null}},read=(s,d,like=d)=>{try{const v=s?JSON.parse(s):d;return kind(v)===kind(like)?v:d}catch(e){return d}},ears={};
-window.prepStore={get:(k,d,like=d)=>read(raw(k),d,like),set(k,v){const s=JSON.stringify(v);try{localStorage.setItem('prepCba_'+k,s);if(ears[k])ears[k].s=s;return true}catch(e){return false}},on(k,f){ears[k]={s:raw(k),f}}};
+/* cada parte que guarda marcas tiene su línea de aviso (#ns_…). El plan y el inventario tienen la suya en app.js */
+const NOSAVED='Este navegador no guarda lo que marcás acá. Al cerrar la página, se pierde.',NSAT={ppDone:'pp',prac:'fav'};
+window.prepStore={get:(k,d,like=d)=>read(raw(k),d,like),set(k,v){const s=JSON.stringify(v);let ok=true;try{localStorage.setItem('prepCba_'+k,s);if(ears[k])ears[k].s=s}catch(e){ok=false}const m=$('#ns_'+(NSAT[k]||k)),t=ok?'':NOSAVED;if(m&&m.textContent!==t)m.textContent=t;return ok},on(k,f){ears[k]={s:raw(k),f}}};
 /* al volver a la pestaña también se mira: un celular puede congelarla y no avisar */
 const look=()=>{for(const k in ears){const s=raw(k),was=ears[k].s;if(s===null||s===was)continue;ears[k].s=s;ears[k].f(read(was,{}))}};
 addEventListener('storage',look);addEventListener('pageshow',look);document.addEventListener('visibilitychange',look);
@@ -66,8 +68,42 @@ window.prepSC=SC;window.prepSOS=PER;
 /* Los precios y la pérdida del trabajo están en Escenarios: no son un peligro de este minuto */
 const NOW=[PER,...[4,1,0,6,3,2].map(i=>[SC[i][0],SC[i][3]])];
 let sosI=0;
+/* Lo que escribe en el buscador una persona en peligro, en castellano y en inglés, sin tildes ni apóstrofos (home.js lo deja así).
+   Cada línea dice qué caso del panel se abre: el número de la situación en NOW y, en la primera, el paso. 'x' es el panel desde arriba:
+   los teléfonos primero. Lo que el panel no tiene va a una ficha que ya existe: capítulo, ficha y el comienzo de la frase que se muestra.
+   Gana la primera línea que coincide, así que lo más preciso va antes. Aquí no se escriben pasos nuevos. */
+const GASCARD=['27','SEC5',/si sent[ií]s olor a gas|if you smell gas/i],SHOCKCARD=['11','SEC11',/si alguien se electrocuta/i];
+const SAYS=[
+ [/golpes? de calor|insolaci|ola de calor|heat ?(stroke|wave|exhaustion)|sun ?stroke/,[3]],
+ [/monoxid|brasero/,[4]],
+ [/(pozo|cisterna|septic|sewer|\bwell\b).*(desmay|cayo|adentro|gas|fell|faint)|(desmay|cayo|fell|faint).*(pozo|cisterna|septic|sewer|\bwell\b)/,['06','SEC6',/si alguien cae inconsciente/i]],
+ [/^gas$|(olor|huel|fuga|escape|perdida|smell|leak).*\bgas\b|\bgas\b.*(leak|smell|huel|escap|pierd)/,GASCARD],
+ [/suicid|matarme|se quiere matar|me quiero matar|quitarme la vida|quiero morir|no quiero vivir|hacerme dano|lastimarme|cortarme|kill (my|him|her|them)|hurt myself|self.?harm|want to die|end my life/,[0,9]],
+ [/(atragant|ahog|asfixi|chok).*(beb[eai]|recien nacid|lactante|bab(y|ies)|infant|newborn)|(beb[eai]|recien nacid|lactante|bab(y|ies)|infant|newborn).*(atragant|ahog|asfixi|chok)/,[0,4]],
+ [/drown|ahog\w* en (el|la|un|una) |no respira|sin respirar|not breathing|stopped breathing|paro card|cardiac arrest|\brcp\b|\bcpr\b|d?es?fibril|\bdea\b|\baed\b|desmay|desvanec|inconscien|no (reacciona|responde|despierta)|faint|passed out|unconscious|unresponsive|collapsed|wont wake/,[0,0]],
+ [/atragant|ahog|asfixi|chok|heimlich/,[0,3]],
+ [/convuls|epilep|seizure/,[0,5]],
+ [/infart|\bacv\b|derrame|stroke|paralisis|(cara|boca) (torcida|caida)|brazo (dormido|debil)|habla raro|face droop|slurred|(ataque|attack).*(corazon|cardiac|heart)|heart attack|^(pecho|chest)$|(dolor|duele|opresion|aprieta|puntada).*pecho|chest (pain|hurts|tight)|pain in (my|the|his|her) chest/,[0,6]],
+ [/electrocut|descarga electrica|shock electr|electric(al)? shock|(me|le) dio (la )?corriente|patada electrica/,[0,7],SHOCKCARD],
+ [/\bquem(e|o|ad|arm|arse|an?do)|\bburn(s|t|ed|ing)?\b|scald/,[0,7]],
+ [/sangr|hemorrag|bleed|\bblood|\bherid|\bwound|me corte|\btajo|apunal|balazo|disparo|stabb|gunshot/,[0,2]],
+ [/sobredosis|overdos|(veneno|toxico)s?\b|envenen|intoxic(?!.*aliment)|^(?!food ).*poison(?!ous)|^(?!.*(clor|potab|agua|water|chlor)).*(pastilla|\bpills?\b)|(trago|tome|tomo|bebio|swallowed|drank) .*(lavandina|bleach|kerosen|remedios|medic)|(remedios|medic\w*) de mas|too (many|much) medic/,[0,8]],
+ [/vibora|serpiente|culebra|yarara|cascabel|snake|alacran|escorpion|scorpion/,['02','SEC11',/hospital|107/i]],
+ [/fractur|(hueso|brazo|pierna|tobillo|muneca|costilla|cadera)s? (rot|quebrad)|quebr(e|o) (el|la|un|una)|broken (bone|arm|leg|ankle|wrist|hip|rib)|broke (my|his|her|a)/,['02','SEC10',/107|guardia|hospital/i]],
+ [/\bpartos?\b|dar a luz|contraccion|rompi\w* bolsa|childbirth|giving birth|in labou?r|contractions|baby is coming|water broke/,['02','SEC13',/107/]],
+ [/diarrea|diarrh?oea|diarrhea|deshidrat|dehydrat/,['02','SEC17',/107|guardia|hospital/i]],
+ [/violencia|me pega|me golpea|abuso|domestic (violence|abuse)|abused|hits me/,['02','SEC5',/144/]],
+ [/inunda|crecida|anegad|entra (el )?agua|flood|tornado|huracan|hurricane|tormenta|granizo|\bstorm|\bhail\b|lightning|\brayos?\b/,[2]],
+ [/(incendio|fuego|humo|fire|smoke).*(sierra|monte|campo|bosque|pasto|hill|forest|field|wood)|wildfire|(forest|bush|grass) ?fire/,[1]],
+ [/incendi|^(fuego|humo|fire|smoke)$|(prend|agarr)\w* fuego (la|el|mi|un)|fuego en|house fire|on fire|fire in/,['x'],[1]],
+ [/dengue|chikung/,[5]],
+ [/algas|cianobact|algae/,[6]],
+ [/emergenc|ambulanc|socorro|auxilio|^(ayuda|help)\b|\b(107|911|100|103)\b|accident|urgenc|urgent|(no (puedo|puede)|cuesta|dificultad para) respirar|falta (de|el) aire|cant breathe|breath|(hit|golpe).*(head|cabeza)|anafila|alergi|allerg/,['x']]];
+/* q llega sin tildes ni mayúsculas. Devuelve los casos y las fichas que corresponden, o nada. */
+window.prepSays=q=>{const r=q.length>2&&SAYS.find(([w])=>w.test(q.replace(/['’´`]/g,'')));return r?r.slice(1).map(a=>typeof a[1]==='string'?{n:a[0],id:a[1],at:a[2]}:a[0]==='x'?{i:0,t:''}:{i:a[0],j:a[1],t:a[1]===undefined?NOW[a[0]][0]:(/<b>(.*?):?<\/b>/.exec(PER[1][a[1]])||[])[1]}):[]};
 function sosDraw(){const had=$('#sosTabs').contains(document.activeElement);$('#sosTabs').innerHTML=NOW.map((s,i)=>'<button type="button" role="tab" id="sosT'+i+'" aria-controls="sosP" tabindex="'+(i===sosI?0:-1)+'" aria-selected="'+(i===sosI)+'" data-i="'+i+'">'+s[0]+'</button>').join('');$('#sosP').setAttribute('aria-labelledby','sosT'+sosI);if(had)$('#sosT'+sosI).focus({preventScroll:true});$('#sosL').classList.toggle('alt',!sosI);$('#sosL').innerHTML=NOW[sosI][1].map(x=>'<li>'+x+'</li>').join('')}
-$('#sosTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sosI=+b.dataset.i;sosDraw()});
+/* al elegir otra situación, sus pasos tienen que verse: si quedaron muy abajo, el panel sube hasta ahí */
+$('#sosTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sosI=+b.dataset.i;sosDraw();const y=$('#sosP').getBoundingClientRect().top;if(y>innerHeight*.72||y<0)sos.scrollTop+=y-innerHeight*.4});
 
 /* todas las pestañas de la página: flechas, Inicio y Fin */
 document.addEventListener('keydown',e=>{const tab=e.target.closest&&e.target.closest('[role=tab]');if(!tab)return;const list=tab.closest('[role=tablist]');if(!list)return;
@@ -77,15 +113,22 @@ document.addEventListener('keydown',e=>{const tab=e.target.closest&&e.target.clo
 
 /* capa sobre toda la página */
 const sos=$('#sos');let sosRet=null,sosOff=[];sos.setAttribute('role','dialog');sos.setAttribute('aria-modal','true');sos.setAttribute('aria-label','Emergencia');
-const x=document.createElement('button');x.id='sosX';x.textContent='Cerrar';sos.querySelector('.wrap').prepend(x);
+const x=document.createElement('button');x.id='sosX';x.textContent='Cerrar';(sos.querySelector('.sosTop')||sos.querySelector('.wrap')).prepend(x);
 /* con el panel abierto, el resto queda fuera de alcance, también lo que todavía se está cargando */
 function sosShut(){for(const e of document.body.children)if(e!==sos&&!e.inert){e.inert=true;sosOff.push(e)}}
-let sosSee;
-/* se abre desde el inicio, el menú y una ficha abierta; al cerrar, el foco vuelve adonde estaba */
-function sosOpen(from){if(!sos.hidden)return;const menu=$('#menu'),inMenu=menu.contains(from);if(!menu.hidden){menu.hidden=true;$('#treeB').setAttribute('aria-expanded','false')}sosRet=inMenu?$('#treeB'):from;sosDraw();sos.hidden=false;sos.scrollTop=0;document.documentElement.classList.add('sosOn');
- sosOff=[];sosShut();sosSee=new MutationObserver(sosShut);sosSee.observe(document.body,{childList:true});$('#sosR').focus({preventScroll:true})}
-function sosClose(){if(sos.hidden)return;sos.hidden=true;sosSee.disconnect();document.documentElement.classList.remove('sosOn');sosOff.forEach(e=>{e.inert=false});(sosRet||$('#treeB')).focus({preventScroll:true})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sos]');if(b)sosOpen(b)});x.addEventListener('click',sosClose);addEventListener('popstate',sosClose);
+let sosSee,sosMine=false;
+/* se abre desde cualquier pantalla: el botón fijo, el inicio, el menú, una ficha abierta y el buscador (con la situación i y el paso j ya elegidos);
+   al cerrar, el foco vuelve adonde estaba. Agrega un paso al historial, así "Atrás" cierra el panel; el paso del buscador se reemplaza. */
+function sosOpen(from,i,j){if(!sos.hidden)return;if(i!==undefined)sosI=i;const menu=$('#menu'),inMenu=menu.contains(from);if(!menu.hidden){menu.hidden=true;$('#treeB').setAttribute('aria-expanded','false')}sosRet=inMenu?$('#treeB'):from;sosDraw();sos.hidden=false;sos.scrollTop=0;document.documentElement.classList.add('sosOn');
+ sosOff=[];sosShut();sosSee=new MutationObserver(sosShut);sosSee.observe(document.body,{childList:true});$('#sosR').focus({preventScroll:true});
+ try{history[history.state&&history.state.srch?'replaceState':'pushState']({sos:1},'')}catch(e){}
+ const li=j>=0&&$('#sosL').children[j];if(li){li.classList.add('on');sos.scrollTop=li.getBoundingClientRect().top-$('.sosTop').getBoundingClientRect().height-8}}
+window.prepSos=sosOpen;
+function sosClose(fromPop){if(sos.hidden)return;sos.hidden=true;sosSee.disconnect();document.documentElement.classList.remove('sosOn');sosOff.forEach(e=>{e.inert=false});(sosRet||$('#treeB')).focus({preventScroll:true});
+ if(!fromPop)try{if(history.state&&history.state.sos){sosMine=parent===window;window.prepBack()}}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sos]');if(b)sosOpen(b)});x.addEventListener('click',()=>sosClose());
+/* el paso atrás del panel es solo del panel: el capítulo que está abajo sigue abierto */
+addEventListener('popstate',e=>{if(sosMine)sosMine=false;else if(!sos.hidden)sosClose(true);else return;e.stopImmediatePropagation()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sos.hidden)sosClose()});
 /* imprimir desde el inicio: una hoja con los teléfonos y qué hacer por una persona en peligro */
 function sheet(){if(sos.hidden){sosI=0;sosDraw()}}

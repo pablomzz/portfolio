@@ -164,27 +164,40 @@ function srchBuild(){srchIdx=[];const seen=new Set();
    const isH=/^(H[234]|SUMMARY)$/.test(el.tagName);let ctx='';
    if(isH)ctx=el.tagName==='SUMMARY'?srchSum(el):x;else{const d=el.closest('details');const sm=d&&d.querySelector('summary');if(sm&&!sm.contains(el))ctx=srchSum(sm);else if(sm)ctx=srchSum(sm);else{let p=el,h=null;while(p&&p!==sec&&!h){let q=p.previousElementSibling;while(q&&!h){if(/^H[234]$/.test(q.tagName))h=q;else if(q.querySelectorAll){const hh=q.querySelectorAll('h3,h4');if(hh.length)h=hh[hh.length-1]}q=q.previousElementSibling}p=p.parentElement}ctx=h?h.textContent.replace(/\s+/g,' ').trim():''}}
    if(el.tagName==='SUMMARY'){const t=srchSum(el);srchIdx.push({s:id,el,x:t,k:norm(t),t,h:1});return}srchIdx.push({s:id,el,x,k:norm(x),t:ctx||N[id],h:isH?1:0})})})}
-function srchHi(t,q){const n=norm(t),i=n.indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
-function srchSnip(x,q){const i=norm(x).indexOf(q);if(i<0)return x.slice(0,160);const a=Math.max(0,i-50),b=i+q.length+110;return(a?'…':'')+x.slice(a,b)+(b<x.length?'…':'')}
+/* q es la frase entera. Si no está tal cual, se marca la primera de sus palabras que aparece */
+const srchWords=q=>q.split(/[^\p{L}\d]+/u).filter(w=>w.length>2&&!/^(los|las|una|uno|unos|del|con|por|para|que|the|and|for|with|from)$/.test(w));
+const srchPut=(n,q)=>{const i=n.indexOf(q);if(i>=0)return[i,q.length];for(const w of srchWords(q)){const k=n.indexOf(w);if(k>=0)return[k,w.length]}return null};
+function srchHas(k,q){if(k.includes(q))return 2;const w=srchWords(q);return w.length>1&&w.every(x=>k.includes(x))?1:0}
+function srchHi(t,q){const p=srchPut(norm(t),q);if(!p)return esc(t);const [i,l]=p;return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+l))+'</mark>'+esc(t.slice(i+l))}
+function srchSnip(x,q){const p=srchPut(norm(x),q);if(!p)return x.slice(0,160);const a=Math.max(0,p[0]-50),b=p[0]+p[1]+110;return(a?'…':'')+x.slice(a,b)+(b<x.length?'…':'')}
+/* palabras de peligro (emergency.js): primero los teléfonos y el botón que abre el panel en ese caso, o la ficha que ya lo explica */
+const SOS_IC=$('#sosBtn svg').outerHTML;
+const srchTel=()=>'<ul class="sosT">'+$('.sosTop .sosT').innerHTML+'</ul>';
+function srchSos(q){let h='';const all=window.prepSays(q).map(d=>{if(!d.n)return{kind:'sos',d};const r=libIdx.find(r=>r.n===d.n&&r.id===d.id);return r&&{kind:'lib',r,at:d.at}}).filter(Boolean);if(!all.length)return h;
+ const top={kind:'sos',d:{i:0,t:''}},card=all[0].kind==='lib';if(card){if(all[0].r.l)all.unshift(top);else all.push(top)}
+ for(const it of all){srchHits.push(it);const i=srchHits.length-1;
+  if(it.kind==='sos')h+='<button type="button" class="srchSos" data-i="'+i+'">'+SOS_IC+'<b>Estoy en una emergencia ahora</b>'+(it.d.t?'<span>'+it.d.t+'</span>':'')+'</button>';
+  else{const x=it.r.x.replace(/\s+/g,' '),m=it.at.exec(x),a=m?x.lastIndexOf('. ',m.index)+1:0,z=x.indexOf('. ',a+150);h+='<button type="button" class="srchCard" data-i="'+i+'"'+(it.r.l?' lang="'+it.r.l+'"':'')+'><small>'+(it.r.l?'<span class="srchLg">solo en castellano</span> · ':'')+esc(it.r.h)+'</small><span>'+esc(x.slice(a,z<0?a+320:z+1).trim())+'</span></button>'}}
+ return srchTel()+h}
 const SRCH_HINT='<p class="srchHint">Escribí al menos 3 letras. Busca en todas las secciones y en las 600 fichas de la biblioteca.</p>';
 function srchRun(){const raw=$('#srchQ').value.trim(),q=norm(raw),box=$('#srchR');
  if(q.length<3){box.innerHTML=SRCH_HINT;srchHits=[];return}
  if(!srchIdx)srchBuild();
- const secHits=Object.keys(N).filter(k=>norm(N[k]).includes(q));
- const g=srchIdx.filter(r=>r.k.includes(q)).sort((a,b)=>b.h-a.h);const gd=[],used=new Set();g.forEach(r=>{const u=r.s+'|'+norm(r.t);if(used.has(u))return;used.add(u);gd.push(r)});
- const lh=r=>norm(r.h).includes(q)?1:0;const lb=libIdx.filter(r=>lh(r)||norm(r.x).includes(q)).sort((a,b)=>lh(b)-lh(a));
- srchHits=[];let h='';const btn=(sm,b,sp,l)=>{const lg=l?' lang="'+l+'"':'';return '<button type="button" data-k="'+srchHits[srchHits.length-1].kind+'" data-i="'+(srchHits.length-1)+'"><small>'+sm+'</small><b'+lg+'>'+b+'</b>'+(sp?'<span'+lg+'>'+sp+'</span>':'')+'</button>'};
+ const secHits=Object.keys(N).filter(k=>srchHas(norm(N[k]),q));
+ const g=srchIdx.map(r=>[srchHas(r.k,q),r]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||b[1].h-a[1].h).map(x=>x[1]);const gd=[],used=new Set();g.forEach(r=>{const u=r.s+'|'+norm(r.t);if(used.has(u))return;used.add(u);gd.push(r)});
+ const lb=libIdx.map(r=>[3*srchHas(norm(r.h),q)+srchHas(r.k||norm(r.x),q),r]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ srchHits=[];let h=srchSos(q);const btn=(sm,b,sp,l)=>{const lg=l?' lang="'+l+'"':'';return '<button type="button" data-k="'+srchHits[srchHits.length-1].kind+'" data-i="'+(srchHits.length-1)+'"><small>'+sm+'</small><b'+lg+'>'+b+'</b>'+(sp?'<span'+lg+'>'+sp+'</span>':'')+'</button>'};
  if(secHits.length){h+='<h3>Secciones</h3>';secHits.forEach(k=>{srchHits.push({kind:'sec',s:k});const gg=grpOf(k);h+=btn(esc(gg?gg.t:''),srchHi(N[k],q),'')})}
  const GL=14,LL=16;
  if(gd.length){h+='<h3>En la guía</h3>';gd.slice(0,GL).forEach(r=>{srchHits.push({kind:'el',r});h+=btn(esc(N[r.s]),srchHi(r.t,q),r.h?'':srchHi(srchSnip(r.x,q),q))});if(gd.length>GL)h+='<p class="srchMore">Y '+(gd.length-GL)+' coincidencias más: probá con una palabra más precisa.</p>'}
  if(lb.length){h+='<h3>En la biblioteca</h3>';lb.slice(0,LL).forEach(r=>{srchHits.push({kind:'lib',r});h+=btn((r.n==='00'?'Capítulo inicial':'Capítulo '+r.n)+' · '+esc(r.t)+(r.l?' · <span class="srchLg">solo en castellano</span>':''),srchHi(r.h,q),srchHi(srchSnip(r.x,q),q),r.l)});if(lb.length>LL)h+='<p class="srchMore">Y '+(lb.length-LL)+' fichas más.</p>'}
- if(!h)h='<p class="srchHint">No encontramos nada con «'+esc(raw)+'». Probá con otra palabra o una más corta.</p>';
+ if(!h)h='<p class="srchHint">No encontramos nada con «'+esc(raw)+'». Probá con otra palabra o una más corta.</p>'+srchTel();
  box.innerHTML=h;box.scrollTop=0}
 function srchOpen(){const m=$('#srch');if(!m.hidden)return;closeMenu();srchRet=document.activeElement;srchY=scrollY;m.hidden=false;document.documentElement.classList.add('srchOn');$('#srchB').setAttribute('aria-expanded','true');try{history.pushState({srch:1},'')}catch(e){}const q=$('#srchQ');q.focus({preventScroll:true});q.select();if(q.value.trim().length>=3)srchRun()}
 function srchHide(){const m=$('#srch');if(m.hidden)return false;m.hidden=true;document.documentElement.classList.remove('srchOn');$('#srchB').setAttribute('aria-expanded','false');return true}
 function srchClose(fromPop){if(!srchHide())return;const y=srchY,rs=()=>scrollTo({top:y,behavior:'instant'});rs();requestAnimationFrame(rs);setTimeout(rs,60);if(!fromPop){try{if(history.state&&history.state.srch)window.prepBack()}catch(e){}}(srchRet&&srchRet.focus?srchRet:$('#srchB')).focus({preventScroll:true})}
 function srchFoc(el){if(!el)return;if(el.tagName!=='SUMMARY')el.tabIndex=-1;el.focus({preventScroll:true})}
-function srchGo(i){const it=srchHits[i];if(!it)return;srchHide();
+function srchGo(i){const it=srchHits[i];if(!it)return;srchHide();if(it.kind==='sos'){window.prepSos(srchRet&&srchRet.focus?srchRet:$('#srchB'),it.d.i,it.d.j);return}
  const nav=hash=>{try{history.replaceState(null,'',hash)}catch(e){location.hash=hash;return}route()};
  if(it.kind==='sec'){nav('#'+it.s);scrollTo({top:0,behavior:'instant'});srchFoc($('main>section:not([hidden]) h2'));return}
  if(it.kind==='lib'){nav('#biblioteca');setTimeout(()=>window.prepLibOpen&&window.prepLibOpen(it.r.n,it.r.id),40);return}
@@ -197,7 +210,7 @@ $('#srchR').addEventListener('keydown',e=>{const bs=[...document.querySelectorAl
 $('#srchR').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)srchGo(+b.dataset.i)});
 $('#srchB').addEventListener('click',srchOpen);$('#srchX').addEventListener('click',()=>srchClose());$('#srchScrim').addEventListener('click',()=>srchClose());
 addEventListener('popstate',()=>{if(!$('#srch').hidden)srchClose(true)});
-document.addEventListener('keydown',e=>{if(!$('#srch').hidden){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();srchClose()}else if(e.key==='Tab'){const f=[$('#srchQ'),...document.querySelectorAll('#srchR button'),$('#srchX')];const i=f.indexOf(document.activeElement);e.preventDefault();f[e.shiftKey?(i<=0?f.length-1:i-1):(i+1)%f.length].focus()}return}
+document.addEventListener('keydown',e=>{if(!$('#srch').hidden){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();srchClose()}else if(e.key==='Tab'){const f=[$('#srchQ'),...document.querySelectorAll('#srchR a,#srchR button'),$('#srchX')];const i=f.indexOf(document.activeElement);e.preventDefault();f[e.shiftKey?(i<=0?f.length-1:i-1):(i+1)%f.length].focus()}return}
  if(e.key==='k'&&(e.ctrlKey||e.metaKey)&&sos.hidden){e.preventDefault();srchOpen()}},true);
 
 const CANON='https://claude.ai/artifact/Wsg29ap9hUxxeZZ5XwY5fk';

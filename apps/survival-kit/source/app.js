@@ -151,7 +151,10 @@ function allChk(){drawTabs();drawList();drawMeter()}
 store.on('done',()=>{done=store.get('done',done);tick('#lst input',c=>done[c.dataset.k]);drawTabs();drawMeter()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.a;store.set('tab',cur);allChk()});
 $('#lst').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];store.set('done',done);drawTabs();drawMeter()});
-$('#btnReset').addEventListener('click',()=>{if(!$('#btnReset').dataset.c){$('#btnReset').dataset.c=1;$('#btnReset').textContent='Tocá otra vez para confirmar';return}delete $('#btnReset').dataset.c;$('#btnReset').textContent='Borrar todas las marcas';done={};store.set('done',done);allChk()});
+/* el segundo toque borra solo si viene enseguida: a los 6 segundos, o al tocar otra cosa, el botón vuelve a empezar */
+const rb=$('#btnReset');let rbT=0;const rbOff=()=>{clearTimeout(rbT);delete rb.dataset.c;rb.textContent='Borrar todas las marcas'};
+document.addEventListener('click',e=>{if(rb.dataset.c&&e.target!==rb)rbOff()});
+rb.addEventListener('click',()=>{if(!rb.dataset.c){rb.dataset.c=1;rb.textContent='Tocá otra vez para confirmar';clearTimeout(rbT);rbT=setTimeout(rbOff,6000);return}rbOff();done={};store.set('done',done);allChk()});
 $('#btnCopyList').addEventListener('click',async()=>{const t=areas.map(a=>{const f=L[a].filter((x,i)=>!done[key(a,i)]);return f.length?LN[a].toUpperCase()+'\n'+f.map(x=>'[ ] '+x[0]).join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Copiado.'}catch(e){$('#copyMsg').textContent='No se pudo copiar en este navegador.'}});
 allChk();
 
@@ -181,7 +184,10 @@ cin.forEach(id=>$('#'+id).addEventListener('input',()=>calc(false)));Object.keys
 const SC=window.prepSC;
 $('#scen').innerHTML=SC.map(s=>'<details class="panel fd"><summary><h3>'+s[0]+'</h3><p class="note">'+s[1]+'</p><span class="mas">Antes, durante y después</span></summary><span class="tag">Antes</span><ul>'+s[2].map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag">Durante</span><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><span class="tag">Después</span><ul>'+s[4].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('');
 
-window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+/* en el papel, cada parte plegada sale abierta; después, las que se abrieron para imprimir vuelven a cerrarse */
+let paper=[];
+window.addEventListener('beforeprint',()=>{for(const d of document.querySelectorAll('details'))if(!d.open){d.open=true;paper.push(d)}});
+window.addEventListener('afterprint',()=>{for(const d of paper)d.open=false;paper=[]});
 
 /* Nuevas economías */
 const NEC=['Comida','Agua','Energía y calor','Cuidado (niñas y niños, mayores, salud)','Arreglos y herramientas','Saberes y aprendizaje'];
@@ -349,10 +355,15 @@ const saved=(id,ok)=>{const m=$(id),s=ok?'':NOSAVE;if(m.textContent!==s)m.textCo
 const invSave=()=>saved('#invMsg',store.set('inv',inv));
 let inv=store.get('inv',[{n:'',s:'',t:'',x:''},{n:'',s:'',t:'',x:''},{n:'',s:'',t:'',x:''}]);
 const IC=[['n','Persona / depto'],['s','Sabe (oficio, salud, idioma…)'],['t','Tiene (herramientas, generador, auto…)'],['x','Necesita (vive sin compañía, medicación…)']];
+/* la última fila con datos que se quitó, para deshacer. El foco queda en la lista, no al principio de la página */
+let invGone=null;const invAt=i=>{const b=$('#invT [data-del="'+i+'"]');if(b)b.focus({preventScroll:true})};
 const invFit=()=>{inv=inv.filter(r=>r&&typeof r==='object');if(!inv.length)inv=[{n:'',s:'',t:'',x:''}]};invFit();
 function invDraw(){$('#invT').innerHTML='<thead><tr>'+IC.map(c=>'<th>'+c[1]+'</th>').join('')+'<th></th></tr></thead><tbody>'+inv.map((r,i)=>'<tr>'+IC.map(c=>'<td><input type="text" aria-label="'+c[1]+'" data-r="'+i+'" data-c="'+c[0]+'" value="'+esc(r[c[0]]||'')+'"></td>').join('')+'<td><button data-del="'+i+'" aria-label="Quitar fila">Quitar</button></td></tr>').join('')+'</tbody>'}
 $('#invT').addEventListener('input',e=>{const t=e.target;if(t.dataset.r===undefined)return;inv[+t.dataset.r][t.dataset.c]=t.value;invSave()});
-$('#invT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;inv.splice(+d,1);if(!inv.length)inv.push({n:'',s:'',t:'',x:''});invSave();invDraw()});
+$('#invT').addEventListener('click',e=>{const d=e.target.dataset.del;if(d===undefined)return;const r=inv.splice(+d,1)[0];if(!inv.length)inv.push({n:'',s:'',t:'',x:''});invSave();invDraw();
+ if(IC.some(c=>r[c[0]])){invGone=[+d,r];$('#invUndo').hidden=false}
+ invAt(Math.min(+d,inv.length-1))});
+$('#invUndo').addEventListener('click',()=>{if(!invGone)return;const [i,r]=invGone;if(inv.length===1&&!IC.some(c=>inv[0][c[0]]))inv=[];inv.splice(i,0,r);invGone=null;$('#invUndo').hidden=true;invSave();invDraw();invAt(Math.min(i,inv.length-1))});
 store.on('inv',()=>{const a=document.activeElement,box=a&&$('#invT').contains(a)&&a.dataset.r!==undefined?[+a.dataset.r,a.dataset.c,a.value,a.selectionStart]:null;inv=store.get('inv',inv);invFit();
  if(box&&document.hasFocus()){while(!inv[box[0]])inv.push({n:'',s:'',t:'',x:''});inv[box[0]][box[1]]=box[2]}
  invDraw();const b=box&&$('#invT [data-r="'+box[0]+'"][data-c="'+box[1]+'"]');if(b){b.focus({preventScroll:true});b.setSelectionRange(box[3],box[3])}});
@@ -425,6 +436,7 @@ function planDraw(){
 PF.forEach(f=>$('#pf_'+f[0]).addEventListener('input',plan));plan();
 /* solo cambia lo que cambió la otra pestaña, y nunca la casilla donde se está escribiendo */
 store.on('plan',was=>{const now=store.get('plan',pv);PF.forEach(([k])=>{const e=$('#pf_'+k);if((now[k]||'')!==(was[k]||'')&&!(document.hasFocus()&&document.activeElement===e))e.value=now[k]||'';pv[k]=e.value});planDraw()});
+$('#planPrint').addEventListener('click',()=>print());
 $('#planCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#planOut').textContent);$('#planMsg').textContent='Copiado. Pegalo e imprimilo.'}catch(e){$('#planMsg').textContent='No se pudo copiar: seleccioná el texto a mano.'}});
 }
 
