@@ -367,7 +367,7 @@ function look(){const o=state.open,list=shown().map(place);if(!list.length)retur
   map.fitBounds(L.latLngBounds(use),{paddingTopLeft:[45,45],paddingBottomRight:[90,75],maxZoom:16.5,animate:!RM})}
 
 /* ---------- the day: the one of the agenda rules the places and the own route too ---------- */
-const dayTag=d=>d===today()?"hoy":d===addDays(today(),1)?EN?"tomorrow":"mañana":say2(d,{weekday:"long",day:"numeric"}).replace(",","");
+const dayTag=d=>d===today()?EN?"today":"hoy":d===addDays(today(),1)?EN?"tomorrow":"mañana":say2(d,{weekday:"long",day:"numeric"}).replace(",","");
 const days14=()=>{const o=Array.from({length:14},(_,i)=>addDays(today(),i));return state.day>o[13]?[...o,state.day]:o};
 const pickDay=()=>'<p class="btnrow pick"><label for="pday">Día: <select id="pday">'+days14().map(d=>'<option value="'+d+'"'+(d===state.day?" selected":"")+'>'+esc(d===today()?`hoy, ${longDay(d)}`:longDay(d))+'</option>').join("")+'</select></label></p>';
 const HOLIDAY="<p class=\"lead\"><strong>Este día muchos lugares cierran o cambian el horario. Confirmá antes de ir.</strong></p>";
@@ -417,16 +417,17 @@ function actHTML(a){const p=place(a.place),days=daysOf(a,today(),120),mine=state
 const plainText=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 /* The words that a search knows, in both languages. An area is the nearest name of an area on the map, and each other one that is almost as near: nobody drew the borders. */
 const FREE="gratis gratuito gratuita libre free",KIDS="chicos chicas ninos ninas nenes nenas infancias familia juegos infantiles kids children family playground",SMALL=new Set("de del la las el los en con para por y a al un una in at of the with for and an".split(" "));
+const WORDS={museo:"museo museos museum museums arte art",cine:"cine cines pelicula peliculas cinema cinemas film films movie movies",teatro:"teatro teatros obra theatre theatres theater play",centro:"centro cultural cultural centre center",musica:"musica recital recitales music concert concerts",cafe:"cafe cafes cafeteria coffee",lomito:"lomito lomitos sandwich",hamburguesa:"hamburguesa hamburguesas burger burgers",pizza:"pizza pizzeria",empanada:"empanada empanadas",helado:"helado helados heladeria ice cream",cerveza:"cerveza cervezas birra beer beers",parque:"parque parques park parks",plaza:"plaza plazas square squares",reserva:"reserva jardin reserve garden",muestra:"muestra muestras exposicion arte exhibition exhibitions art",paseo:"paseo visita visitas guiada visit visits tour",taller:"taller talleres clase workshop workshops class",infancias:"",encuentro:"encuentro encuentros idiomas meetup meetups languages"};
 const areas=p=>{const l=(B.a||[]).map(a=>[a[0],111320*Math.hypot(a[1]-p.lat,(a[2]-p.lng)*.853)]).sort((a,b)=>a[1]-b[1]);return l.filter(x=>x[1]<l[0][1]+150&&x[1]<1500).map(x=>x[0])};
 const both=x=>x?x.es+" "+x.en:"";
-const spot=new Map(P.map(p=>[p.id,plainText([p.name,p.addr,ONE[p.kind],PLACE[p.kind],both(p.note),...areas(p),p.fee==="free"?FREE:"",p.play?KIDS:""].join(" "))]));
-const actText=a=>plainText([both(a.title),both(a.about),KIND[a.kind],place(a.place).name,...areas(place(a.place)),a.price===0?FREE:"",a.kind==="infancias"?KIDS:"",...a.when.map(w=>w.what||"")].join(" "));
+const spot=new Map(P.map(p=>[p.id,plainText([p.name,p.addr,ONE[p.kind],PLACE[p.kind],WORDS[p.kind],both(p.note),...areas(p),p.fee==="free"?FREE:"",p.play?KIDS:""].join(" "))]));
+const actText=a=>plainText([both(a.title),both(a.about),KIND[a.kind],WORDS[a.kind],place(a.place).name,...areas(place(a.place)),a.price===0?FREE:"",a.kind==="infancias"?KIDS:"",...a.when.map(w=>w.what||"")].join(" "));
 const asked=()=>{const all=plainText(state.q).split(/\s+/).filter(Boolean),big=all.filter(x=>!SMALL.has(x));return big.length?big:all};
 const wanted=p=>state.layers.has(layerOf(p))&&(!state.pk||p.kind===state.pk)&&(!state.play||p.play);
 const found=()=>{const q=asked();return P.filter(p=>wanted(p)&&q.every(x=>spot.get(p.id).includes(x)))};
 const foundActs=()=>{const q=asked();return q.length?A.filter(a=>wanted(place(a.place))&&q.every(x=>actText(a).includes(x))&&(nextDay(a)||asking().includes(a))):[]};
 const foundRoutes=()=>{const q=asked();return q.length&&!state.pk&&!state.play?R.filter(r=>{const x=plainText(both(r.title)+" "+both(r.why));return q.every(w=>x.includes(w))&&outings(r).length}):[]};
-const countTxt=(f,a,r)=>[f===1?"1 lugar":`${f} lugares`,a?a===1?"1 actividad":`${a} actividades`:"",r?r===1?"1 recorrido":`${r} recorridos`:""].filter(Boolean).join(", ")+".";
+const countTxt=(f,a,r)=>[f===1?"1 lugar":f||!a&&!r?`${f} lugares`:"",a?a===1?"1 actividad":`${a} actividades`:"",r?r===1?"1 recorrido":`${r} recorridos`:""].filter(Boolean).join(", ")+".";
 /* A screen reader hears how many there are, once the person stops writing. */
 let sayLater=0;
 function searched(q){state.q=q;$("#found").innerHTML=placesList();paintMap();clearTimeout(sayLater);sayLater=setTimeout(()=>say(countTxt(found().length,foundActs().length,foundRoutes().length)),700)}

@@ -9,6 +9,9 @@ A map of what is on in the city of Córdoba, Argentina, with routes on foot. A w
 - A route goes out only on a day when its activities are on and its museums are open. It gets to each one in time, never goes out on a holiday, and ends 35 days after the oldest reading of its stops. Check: `a route goes out only on a day when its activities are on`, `a route does not go out when one of its museums is closed`, `a route that gets late to its activity does not go out`, `a route with no last day ends 35 days after its oldest reading`, `each route of the data has a day to go out`
 - The clock is the one of Córdoba. Check: `the day and the hour are the ones of Córdoba, also after midnight in Greenwich`
 - A holiday says that places may close. Check: `the holidays are the ones of the calendar, and the agenda warns about them`
+- The day of the agenda rules the places and the person's own route. On a holiday each place says that it may be closed, and the route names each place that does not open on that day. Check: `the day of the agenda rules the places too, and on a holiday each one says that it may be closed`, `a person's own route names each museum that is closed on its day`
+- A route says the price and the age limit of its activities before its stops, and when a source gives no price. Check: `a route says the price and the age of its activities before a person goes`
+- A filter or a search never ends in silence. Check: `a filter with nothing on a day gives the next day as a button`, `the number of results is told to a screen reader, once the person stops writing`, `the search finds areas, activities and routes, and the words that people use, with or without accents`
 - A route of a person stays in their browser, and damaged data does not break the page. Check: `a damaged route of a person opens as an empty one, and a place that is gone is left out`
 - A place to eat enters only when a guide, a news note, a contest or the city names it. Check: `node apps/cordoba-cultural/data-test.js`, `each place to eat says who names it, and the list of sources has each source of a place`
 - A layer that is off never hides a stop of the open route, or of the person's own one. Check: `a layer that is off never hides a stop of the open route, or a place of the person's own route`
@@ -22,7 +25,10 @@ A map of what is on in the city of Córdoba, Argentina, with routes on foot. A w
 ## Before you change it
 - The streets and Leaflet come from `apps/noche-de-los-museos/`. A change there changes this map too.
 - The data has both languages side by side (`es`, `en`). Only the texts of `source/index.html` need `apps/languages/`.
-- Days of the week go from 0, Sunday, to 6. `on` is one day. `from`, `to` and `days` are a season.
+- Days of the week go from 0, Sunday, to 6. `on` is one day. `from`, `to` and `days` are a season. `holidays: true` beside `days` adds the public holidays.
+- `age` is the lowest age that a source asks for. Write it as a number, also when the text says it.
+- The map of the museums keeps a copy of the hours of 13 museums. After a change to `hours`, run `node apps/noche-de-los-museos/hours.js`. The data test fails until then.
+- No source draws the borders of the areas. The search takes the nearest name of an area on the map, and another one that is almost as near.
 - Set `window.__ts` to a time to see another day.
 - Two sources can give two times. Take the hours on which both agree, say it in `note`, and put the second page in `also`, as at the Jardín Botánico.
 - A new kind of place goes in `LAYERS` of `data.js` and in `LAYER`, `PLACE`, `ONE`, `ICON` and the colours of the page.
