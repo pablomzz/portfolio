@@ -9,6 +9,8 @@ is the record. Each file is an addition, so no existing doc is retyped.
   line, checks, and the builder that published it).
 - `loop-learnings.md`: the loop entries that the project's learnings doc
   takes, one per version.
+- `ideas.md`: possible improvements for later, which the owner has read and
+  did not ask for yet.
 
 ## Where each record lives
 
