@@ -21,11 +21,11 @@ function repVerdict(p,W){
   const core=past.filter(x=>x.core),hit=core.filter(x=>x.st.core).length,missed=core.filter(x=>!x.st.core).map(x=>x.k),allow=Math.max(1,Math.floor(core.length/4)),coreOk=missed.length<=allow;
   const X=expsInPart(p).length;
   const ev={from:4,ok:X>=1,txt:(X?$t("You logged ")+X+(X===1?$t(" experiment in this part."):$t(" experiments in this part.")):$t("No experiment is logged in this part yet.")),
-    short:X+$t(" experiment")+(X===1?"":"s")+$t(" logged"),bar:$t("at least one experiment is logged in this part")};
+    short:$p(X,"{n} experiment logged","{n} experiments logged"),bar:$t("at least one experiment is logged in this part")};
   const judged=past.length>=ev.from,evOk=!judged||ev.ok;
   /* v172: no verdict. The heading only says where the part is; the counts and notes say the rest. */
   const state="info",lab="",head=ended?$t("Part ")+p+$t(" is finished, so far."):$t("Part ")+p+$t(" so far.");
-  const coreTxt=core.length?$t("You hit the core target in ")+hit+$t(" of ")+core.length+$t(" finished week")+(core.length===1?"":"s")+(missed.length?$t(" (missed: week ")+missed.join(", ")+").":"."):$t("No week has finished yet.");
+  const coreTxt=core.length?$p(core.length,"You hit the core target in {h} of {n} finished week","You hit the core target in {h} of {n} finished weeks",{h:hit})+(missed.length?" ("+$p(missed.length,"missed: week {w}","missed: weeks {w}",{w:missed.join(", ")})+").":"."):$t("No week has finished yet.");
   const evTxt=judged?ev.txt:$t("Experiments are counted from week ")+(ev.from+1)+$t(": by then, ")+ev.bar+".";
   return{state:state,lab:lab,head:head,coreTxt:coreTxt,evTxt:evTxt,coreOk:coreOk,evOk:evOk,judged:judged,ev:ev,hit:hit,n:core.length,ended:ended,allow:allow};
 }
@@ -109,8 +109,8 @@ function renderReport(){
    +$t('<details class="more"><summary>How these numbers are counted</summary><p class="small">Core targets: a week counts as hit when its core target is done. A minimum week counts when its core target is done. A paused week does not count as a week. <strong>Experiments:</strong> counted from week ')+(V.ev.from+1)+$t(" of Part ")+p+", "+esc(V.ev.bar)+$t(". The notes in Experiments are gaps in what you logged. They do not change these numbers.</p></details></div>")
    +'<ul class="rp-facts">'
    +repFact($t("Experiments"),V.ev.short,"",V.judged?"":$t("Counted from week ")+(V.ev.from+1))
-   +repFact($t("Core targets"),V.n?V.hit+$t(" of ")+V.n+$t(" finished week")+(V.n===1?"":"s"):$t("No week finished yet"),"",V.n?"":$t("Counted after the first week finishes"))
-   +repFact($t("Experiments"),expsTotal()+$t(" logged"),"",'<button class="link-btn" type="button" data-goto="proof">'+$t("Open Experiments")+"</button>")
+   +repFact($t("Core targets"),V.n?$p(V.n,"{h} of {n} finished week","{h} of {n} finished weeks",{h:V.hit}):$t("No week finished yet"),"",V.n?"":$t("Counted after the first week finishes"))
+   +repFact($t("Experiments"),$p(expsTotal(),"{n} experiment logged","{n} experiments logged"),"",'<button class="link-btn" type="button" data-goto="proof">'+$t("Open Experiments")+"</button>")
    +"</ul></div>";
   h+=$t('<div class="rp-h"><h3>Experiments</h3><p class="small muted">Your small tries, as a running total at the end of each week of Part ')+p+".</p></div>";
   h+='<div class="sumstrip rp-tiles">'+repTiles(p).map(T=>tileHTML(T,W)).join("")+"</div>";

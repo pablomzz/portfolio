@@ -8,6 +8,7 @@ A map of the Noche de los Museos in Córdoba, Argentina: 97 places, 24 ready wal
 |---|---|
 | `site/index.html` | The page, with the places, the walks and the streets of the map in it. It started as the live page, and takes Leaflet from `site/lib/`. After the UX pass of December 2026 it says that the walks work on any day and that the night is over, keeps the focus, and offers an undo. |
 | `site/lib/leaflet.js` | Leaflet 1.9.4 (BSD 2-Clause), so the map works without another server. |
+| `hours.js` | Copies the usual hours of 13 museums from `apps/cordoba-cultural/` into the page. A walk by day says when one of them does not usually open. |
 | `live.json` | The version and the hash of the live page when it was last read. |
 
 The source is in Spanish. The portfolio has it in English too, from `apps/languages/texts/noche-de-los-museos.en.json`. The names of places and streets, the search words and the KML file stay in Spanish.

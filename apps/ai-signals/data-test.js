@@ -1,7 +1,8 @@
 // node apps/ai-signals/data-test.js   the rules of data.js, each one with a story that breaks it, and then the real data.
 const fs = require("fs");
 const path = require("path");
-const { load, problems } = require("./data.js");
+const { load, problems, sourceIn } = require("./data.js");
+const { html } = require("./build.js");
 
 const text = { title: "A title", says: "A fact.", why: "A reason.", try: "A step.", care: "A limit.", sample: "10 people.", behind: "A university that sells and vende." };
 const good = () => ({ checked: "2026-12-30", stories: [{ id: "n261229-1", date: "2026-12-29", jobs: ["skills"], kind: "survey", source: "S", url: "https://example.com/a", en: { ...text }, es: { ...text } }] });
@@ -27,6 +28,9 @@ const tests = [
   ["a title too long for a shared link fails", breaks((s) => { s.en.title = "x".repeat(91); })],
   ["a note that is not for any reader fails", breaks((s) => { s.en.why = "Use it in your interview."; }) && breaks((s) => { s.es.why = "Sirve para tu búsqueda laboral."; })],
   ["a field that the page does not know fails", breaks((s) => { s.note = "x"; }) && breaks((s) => { s.es.note = "x"; }) && breaks((s, d) => { d.note = "x"; })],
+  ["a figure in the note of this page fails, because the note is no finding", breaks((s) => { s.en.why = "It was 84% against 18%."; }) && breaks((s) => { s.en.why = "Nearly six in ten say so."; }) && breaks((s) => { s.es.why = "Casi seis de cada diez lo dicen."; }) && !breaks((s) => { s.en.why = "Take 30 minutes with two people."; })],
+  ["the original of a story has an https address of its own, or it is not there", !breaks((s) => { s.original = "https://example.com/study"; }) && breaks((s) => { s.original = "http://example.com/study"; }) && breaks((s) => { s.original = s.url; })],
+  ["a source in Spanish says so in English only", sourceIn({ source: "A (in Spanish)" }, "en") === "A (in Spanish)" && sourceIn({ source: "A (in Spanish)" }, "es") === "A" && html().includes('"source":"Examedia"')],
   ["a contraction fails", breaks((s) => { s.en.says = "It doesn't say."; })],
   ["a long sentence fails", breaks((s) => { s.en.says = "word ".repeat(26).trim() + "."; })],
   ["the page says that the notes for AI champions are its own view", fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8").includes("The notes for AI champions are the view of this page, not of the source.")],

@@ -33,7 +33,7 @@ document.addEventListener("focusout",e=>{if(planDate(e.target))dateDone(e.relate
 function keepFocus(e){const k=ctlKey(e.target&&e.target.closest?e.target.closest("button,input,select,textarea,summary,[tabindex]"):null);if(!k)return;
   setTimeout(()=>{const a=document.activeElement;if(a&&a!==document.body)return;try{const el=$(k);if(el&&el.offsetParent)el.focus({preventScroll:true});}catch(x){}},0);}
 document.addEventListener("click",keepFocus,true);document.addEventListener("change",e=>{
-  if(e.target&&e.target.id==="play-on"){M().play.off=!e.target.checked;S.main.save();if(tab==="today")renderToday();return;}if(e.target&&e.target.id==="stamps-on"){M().play.hide=!e.target.checked;S.main.save();if(myCohort())saveMine({});return;}if(e.target&&e.target.id==="demo-kind"){LS.set("rs2.demoKind",e.target.value);demoReset();if(!demoOn())LS.set("rs2.demo","1");recompute();renderAll();setOpen(false);demoGo(0);return;}if(e.target&&e.target.id==="demo-on"){LS.set("rs2.demo",e.target.checked?"1":"");recompute();renderAll();if(e.target.checked){setOpen(false);demoGo(0);}}});
+  if(e.target&&e.target.id==="play-on"){M().play.off=!e.target.checked;if(e.target.checked)keepOpen.tymore=true;S.main.save();if(tab==="today")renderToday();return;}if(e.target&&e.target.id==="stamps-on"){M().play.hide=!e.target.checked;S.main.save();if(myCohort())saveMine({});return;}if(e.target&&e.target.id==="demo-kind"){LS.set("rs2.demoKind",e.target.value);demoReset();if(!demoOn())LS.set("rs2.demo","1");recompute();renderAll();setOpen(false);demoGo(0);return;}if(e.target&&e.target.id==="demo-on"){LS.set("rs2.demo",e.target.checked?"1":"");recompute();renderAll();if(e.target.checked){setOpen(false);demoGo(0);}}});
 document.addEventListener("change",keepFocus,true);
 /* v137: a few one-line controls (ideas 46, 54, 72) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-demo-week1],[data-level-set],[data-copy-explain],[data-good]");if(!b)return;const d=b.dataset;
@@ -58,7 +58,7 @@ const ENTER_ADDS={"commit-new":"commit-add","proof-new":"proof-add","coh-text":"
 document.addEventListener("keydown",e=>{const t=e.target;if(e.key!=="Enter"||e.isComposing||!t||!ENTER_ADDS[t.id])return;const b=document.getElementById(ENTER_ADDS[t.id]);if(!b||b.disabled)return;e.preventDefault();b.click();setTimeout(()=>{const i=document.getElementById(t.id);if(i)i.focus();},0);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#set-pop")&&!$("#set-pop").hidden){setOpen(false);$("#set-tg").focus();}});
 /* v136: the path is read as dispatched; an async handler may already have redrawn the panel under the target */
-document.addEventListener("click",e=>{if($("#set-pop")&&!$("#set-pop").hidden&&!e.composedPath().some(n=>n&&(n.id==="set-pop"||n.id==="set-tg"||(n.dataset&&n.dataset.file))))setOpen(false);});
+document.addEventListener("click",e=>{if($("#set-pop")&&!$("#set-pop").hidden&&!(e.target.tagName==="A"&&e.target.download)&&!e.composedPath().some(n=>n&&(n.id==="set-pop"||n.id==="set-tg"||(n.dataset&&n.dataset.file))))setOpen(false);});
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(t.id==="theme-tg"){toggleTheme();return;}
@@ -82,7 +82,7 @@ document.addEventListener("click",e=>{
   if(d.persona){setPersona(d.persona);return;}
   if(d.commitLevel){LS.set("rs2.wl2","1");setCommitLevel(d.commitLevel);return;}
   if(d.viewPart){partView=+d.viewPart;renderTop();if(tab!=="path")setTab("path");else renderPath();return;}
-  if(d.partClear){M().starts[d.partClear]="";S.main.save();renderTop();renderPath();return;}
+  if(d.partClear){if(d.partClear==="1")return;M().starts[d.partClear]="";partView=+d.partClear;S.main.save();renderTop();renderPath();return;}
   if(d.place){const p=+d.place;if(!barReady(p))return;{const B=po(M().bar),b=po(B[p]),l=str(b.link,300).trim();if(!/^https?:\/\//i.test(l)){b.link="https://"+l;B[p]=b;M().bar=B;}}const PL=po(M().placed);for(let q=1;q<p;q++)if(!PL[q])PL[q]=isoToday();M().placed=PL;M().starts[p]=iso(nextMonday());S.main.save();partView=p;renderTop();renderPath();const mine=myCohort();if(mine&&mine.on)saveMine({});return;}
   if(d.placeUndo){M().placed={"1":"","2":""};S.main.save();renderTop();if(tab==="path")renderPath();else RENDER[tab]();const mine=myCohort();if(mine&&mine.on)saveMine({});return;}
   if(d.partSuggest){const q=d.partSuggest.split(":");if(/^[23]$/.test(q[0])&&/^\d{4}-\d\d-\d\d$/.test(q[1]||"")){M().starts[q[0]]=q[1];S.main.save();renderTop();renderToday();const mine=myCohort();if(mine&&mine.on)saveMine({});}return;}
@@ -155,7 +155,7 @@ document.addEventListener("change",e=>{
   if(d.mvw){if(t.checked)TRK().mvw[d.mvw]=true;else delete TRK().mvw[d.mvw];S.main.save();renderToday();return;}
   if(d.re){S.change.data.reinforce[d.re]=t.checked;S.change.save();return;}
   if(d.checkin){const p=d.checkin.split(":");M().after[p[0]]=po(M().after[p[0]]);if(t.checked)M().after[p[0]][p[1]]=isoToday();else delete M().after[p[0]][p[1]];S.main.save();renderToday();return;}
-  if(d.partStart&&/^2\d{3}-\d\d-\d\d$/.test(t.value)){M().starts[d.partStart]=iso(mondayOnOrAfter(parseD(t.value)));S.main.save();renderTop();renderPath();return;}
+  if(d.partStart&&/^2\d{3}-\d\d-\d\d$/.test(t.value)){const s=iso(mondayOnOrAfter(parseD(t.value)));if(d.partStart==="1"){M().startDate=s;M().startPicked=true;LS.set("rs2.wl1","1");}else M().starts[d.partStart]=s;partView=+d.partStart;S.main.save();renderTop();renderPath();return;}
   if(d.le&&(t.tagName==="SELECT"||t.type==="date")){leSet(t);return;}
   if((t.id==="start-date"||t.id==="wl-start")&&/^2\d{3}-\d\d-\d\d$/.test(t.value)){M().startDate=iso(mondayOnOrAfter(parseD(t.value)));M().startPicked=true;if(M().startDate!==t.value)t.value=M().startDate;S.main.save();LS.set("rs2.wl1","1");renderTop();if(RENDER[tab])RENDER[tab]();return;}
   if(t.id==="g-profile"){renderWho();if(tab==="today")renderToday();return;}

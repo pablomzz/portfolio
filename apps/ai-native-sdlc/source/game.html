@@ -365,9 +365,10 @@ function pickRanker(roster, roundNumber) {
   return roster[(roundNumber - 1) % roster.length];
 }
 
-/** The order in which people pick a number: who did not pick one in the last game comes first. */
+/** The order in which people pick a number: first who never picked one, then who waits since the longest time.
+    had: who picked, the oldest first. A person who picked twice counts for the last time. */
 function turns(roster, had) {
-  return [...roster.filter(p => !had.includes(p)), ...had.filter(p => roster.includes(p))];
+  return [...roster.filter(p => !had.includes(p)), ...had.filter((p, i) => roster.includes(p) && had.lastIndexOf(p) === i)];
 }
 
 /** Pick a scenario not already used this session. rng injectable for tests. */
@@ -597,7 +598,7 @@ const state = {
   answer: null,
   guesses: {},
   usedIds: [],
-  had: [],     // who picked a number in the game before this one
+  had: [],     // who picked a number in the games before this one, the oldest first
   history: [],
   feedback: {},
   back: null   // { screen, names, rows } after 'Leave the game': the game waits there. rows has the person of each box, or null for a new box
@@ -605,6 +606,9 @@ const state = {
 
 const app = document.getElementById('app');
 const activeRoster = () => dedupeNames(state.roster);
+/* Everyone who picked a number so far, the oldest first: the games before this one, and then the rounds of this one. */
+const picked = () => [...state.had, ...state.history.map((h) => h.ranker)];
+const nextRanker = () => pickRanker(turns(activeRoster(), picked()), 1);
 /* The name that the game uses for each box, and null for an empty one. */
 const rowNames = () => { const names = activeRoster(); return state.roster.map((n) => (n.trim() ? names.shift() : null)); };
 
@@ -875,7 +879,7 @@ function startRound(n) {
   state.round = n;
   state.scenario = pickScenario(SCENARIOS, state.usedIds);
   state.usedIds.push(state.scenario.id);
-  state.ranker = pickRanker(turns(activeRoster(), state.had), n);
+  state.ranker = nextRanker();
   state.answer = null;
   state.guesses = {};
   state.screen = 'intro';
@@ -885,7 +889,7 @@ const actions = {
   addPlayer() { if (state.roster.length < 8) { state.roster.push(''); state.back?.rows?.push(null); } },
   removePlayer(el) { state.roster.splice(Number(el.dataset.idx), 1); state.back?.rows?.splice(Number(el.dataset.idx), 1); },
   name(el) { state.roster[Number(el.dataset.idx)] = el.value; },
-  start() { state.back = null; state.had = state.history.map((h) => h.ranker); state.history = []; state.feedback = {}; startRound(1); },
+  start() { state.back = null; state.had = picked().filter((p, i, all) => all.lastIndexOf(p) === i); state.history = []; state.feedback = {}; startRound(1); },
   leave() { state.back = { screen: state.screen, names: activeRoster(), rows: rowNames() }; state.screen = 'welcome'; },
   /* A corrected name stays the same person, because the box is the same. With more or fewer people, or without the one
      who picks the number, the round starts again from the scene. */
@@ -900,7 +904,7 @@ const actions = {
     const name = (p) => called[everyone.indexOf(p)] ?? p;
     Object.assign(state, reopened({ screen, answer: state.answer }), { back: null, ranker: name(state.ranker), guesses: renamed(state.guesses, from, as), feedback: renamed(state.feedback, from, as), had: state.had.map(name) });
     state.history.forEach((h) => { h.ranker = name(h.ranker); h.guesses = renamed(h.guesses, everyone, called); });
-    if (again && ['intro', 'private', 'guessing'].includes(screen)) Object.assign(state, { screen: 'intro', ranker: pickRanker(turns(to, state.had), state.round), answer: null, guesses: {} });
+    if (again && ['intro', 'private', 'guessing'].includes(screen)) Object.assign(state, { screen: 'intro', ranker: nextRanker(), answer: null, guesses: {} });
   },
   toPrivate() { state.screen = 'private'; },
   changeAnswer() { state.answer = null; state.screen = 'private'; },

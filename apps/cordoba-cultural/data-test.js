@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const { load, problems, LAYERS } = require("./data.js");
+const museums = require("../noche-de-los-museos/hours.js");
 
 const source = { name: "A page", url: "https://example.com/a", read: "2026-12-28" }, text = { es: "Hola", en: "Hello" };
 const good = () => ({
@@ -27,12 +28,16 @@ const cases = [
   ["two entries with one id stop the build", with_((d) => { d.places[1].id = "one"; }) > 0],
   ["an address that is a script, or that closes its attribute, stops the build", ["javascript:alert(1)", 'https://a.b/"onclick="x', "", "a.b"].every((url) => with_((d) => { d.places[0].url = url; }) > 0 && with_((d) => { d.activities[0].source.url = url; }) > 0 && with_((d) => { d.sources.sites[0].url = url; }) > 0)],
   ["a colour, a fee or the name of an account that is something else stops the build", with_((d) => { d.routes[0].color = '#fff"><img src=x>'; }) > 0 && with_((d) => { d.places[0].fee = "maybe"; }) > 0 && with_((d) => { d.sources.accounts[0].names = ["a/b"]; }) > 0],
+  ["an age that is no number, or holidays with no days, stops the build", with_((d) => { d.activities[0].age = "18"; }) > 0 && with_((d) => { d.activities[0].when[0].holidays = true; }) > 0 && with_((d) => { d.activities[0].age = 18; d.activities[0].when = [{ days: [6], at: "17:00", holidays: true }]; }) === 0],
   ["a stop with no minutes stops the build", with_((d) => { delete d.routes[0].stops[0].stay; }) > 0],
   ["an hour that ends before it starts stops the build", with_((d) => { d.places[0].hours = [{ days: [1], at: "20:00", until: "09:00" }]; }) > 0],
   ["a place to eat that only a database of places knows stops the build", with_((d) => { d.places[0].kind = "lomito"; d.places[0].source.url = "https://overturemaps.org/"; }) > 0 && with_((d) => { d.places[0].kind = "lomito"; }) === 0],
   ["a second source follows the same rules as the first", with_((d) => { d.places[0].also = { ...source, read: "" }; }) > 0 && with_((d) => { d.places[0].also = { ...source }; }) === 0],
   ["a place that is always open and has hours stops the build", with_((d) => { d.places[0].always = true; d.places[0].hours = [{ days: [1], at: "08:00", until: "20:00" }]; }) > 0],
   ["the page has the same kinds in the same layers", (() => { const m = /^const LAYER=(\{.*\});$/m.exec(fs.readFileSync(path.join(__dirname, "source", "index.html"), "utf8")); return Boolean(m) && JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(m[1])).map(([k, l]) => [k, l.kinds]))) === JSON.stringify(LAYERS); })()],
+  ["the map of the museums copies the days and the hours of a museum, and a museum with no hours has none there", (() => { const t = museums.table([{ id: "mmau", source, hours: [{ days: [6, 0], at: "14:00", until: "20:00" }] }, { id: "muci", source }]); return JSON.stringify(t) === '{"79":{"id":"mmau","read":"2026-12-28","h":[[[6,0],840,1200]]}}'; })()],
+  ["the map of the museums has the hours of source/places.json: after a change, run node apps/noche-de-los-museos/hours.js", museums.same()],
+  ["each museum that is on both maps is in the same place on both", museums.apart().length === 0],
 ];
 const failed = cases.filter(([, ok]) => !ok);
 failed.forEach(([name]) => console.log("CÓRDOBA data test failed: " + name));

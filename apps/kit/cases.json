@@ -661,7 +661,7 @@
     [
      true,
      true,
-     false
+     true
     ],
     [
      true,
@@ -688,7 +688,7 @@
     ]
    ],
    "source": "By hand on a calendar: twelve weeks from Monday 4 January 2027 end on Sunday 28 March. 5 January 2028 is a Wednesday, so the next Monday is the 10th.",
-   "from": "A person with two weeks of ticks read \"Part 1 of 3 done\" and a date with no year, and was offered Part 2. Found by a fresh reader, 24 December 2026, before the page became public."
+   "from": "A person with two weeks of ticks read \"Part 1 of 3 done\" and a date with no year, and was offered Part 2. Found by a fresh reader, 24 December 2026, before the page became public. Since January 2027, a person with few ticks can start again as soon as the part ends."
   },
   {
    "name": "after the last part, a person with few ticks still reads what they can do next",
@@ -938,6 +938,184 @@
     "2027-01-04"
    ],
    "source": "The files of apps/kit/content/ are what the owner read. A check is a date, so the newer one is right."
+  },
+  {
+   "name": "a new start date for Part 1 on Path moves the plan, in the plans whose box names the part too, and Part 1 is never without a date",
+   "run": "(()=>{start('main',{startPicked:true,startDate:'2027-01-11'});change({dataset:{partStart:'1'},value:'2027-02-10'});visit();const r=[M().startDate,iso(weekRange(1)[0])];click({dataset:{partClear:'1'}});visit();r.push(M().startDate);const was=[tab,FEAT.classicPath];tab='path';FEAT.classicPath=false;PARTS[0].tracks=[];renderPath();delete PARTS[0].tracks;const h=el('#sec-path').innerHTML;r.push(h.includes('data-part-start=\"1\"'),h.includes('data-part-clear'));tab=was[0];FEAT.classicPath=was[1];start('main',{});return r})()",
+   "want": [
+    "2027-02-15",
+    "2027-02-15",
+    "2027-02-15",
+    true,
+    false
+   ],
+   "source": "By hand on a calendar: 10 February 2027 is a Wednesday, and the Monday after it is the 15th. The page asks for a Monday.",
+   "from": "In four of the five plans the box went back to the old date with no message. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "a person who did one or two of the twelve weeks is not told that the part is done, and can start again at once",
+   "run": "(()=>{const was=tab,text=(s)=>el(s).innerHTML.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' '),at=(d,n)=>{day(d);start('main',{startPicked:true,startDate:'2027-01-04',tracks:{[GOAL]:{checks2:Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,{t0:true}]))}}});tab='today';renderToday();renderTop();const t=text('#sec-today');return [/of 3 done/.test(t+text('#when')),(t.match(/\\d+ of the 12 weeks/)||[''])[0],t.includes('Start again on'),t.includes('Next: Part 2'),partStatus(1,curWeek())]};const r=[at('2027-04-01',1),at('2027-04-01',2),at('2027-04-01',6)];start('main',{});tab=was;return r})()",
+   "want": [
+    [
+     false,
+     "1 of the 12 weeks",
+     true,
+     true,
+     "weeks over"
+    ],
+    [
+     false,
+     "2 of the 12 weeks",
+     true,
+     true,
+     "weeks over"
+    ],
+    [
+     true,
+     "",
+     false,
+     true,
+     "done"
+    ]
+   ],
+   "source": "By hand: 1 and 2 are the weeks with a tick. Half of the twelve weeks, six, is the line that the page already had for a person who comes back after months.",
+   "from": "The page said \"Part 1 of 3 done\" after one week, and offered a new start only 90 days later. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "a tick on Build says how many minutes it added to the time of the week",
+   "run": "(()=>{const go=(key,on)=>{change({dataset:{check:'1:'+key},checked:on});return timeTile(1).replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ')},has=(t,...w)=>w.map((x)=>t.includes(x));start('main',{startPicked:true,startDate:'2026-10-05'});const r=[has(go('build',true),'30 min of 1 h','30 min added'),has(go('build',false),'0 min of 1 h','added')];start('main',{});return r})()",
+   "want": [
+    [
+     true,
+     true
+    ],
+    [
+     true,
+     false
+    ]
+   ],
+   "source": "By hand: the smallest plan is one hour a week, and half an hour of it is for Practise.",
+   "from": "The time stayed at 0 until the person left Today and came back. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "the short name of a skill in the chart comes from the name of that skill, in each of the five plans",
+   "run": "(()=>Object.keys(PACK_OF).map((g)=>PACK_OF[g].comps.filter((c,i)=>{const s=SHORT_OF[g]&&SHORT_OF[g][i];return !s||!c.n.toLowerCase().includes(s.toLowerCase().slice(0,4))}).map((c)=>g+' '+c.id)))()",
+   "want": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "source": "The full names in the packs: the first four letters of the short name are in the name of the same skill.",
+   "from": "Team Champion read \"C7 Rovo\" in the chart and \"Business case and decision\" under it. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "How it works speaks of the plan that the person chose",
+   "run": "(()=>{const t=(g)=>howGoal(g,PACK_OF[g].parts[0]).replace(/<[^>]*>/g,' ');return Object.keys(PACK_OF).map((g)=>[g==='ai'||t(g).includes(esc(PACK_OF[g].parts[0].challenge)),t(g).includes('three builds'),howSetup(g).includes('commit')])})()",
+   "want": [
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     false,
+     false
+    ]
+   ],
+   "source": "The goal of Part 1 in each pack. Only Engineering Enabler asks for code.",
+   "from": "Team Champion, a plan with no code, was promised three builds and one commit. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "a click that the page makes itself, to save a file, does not close the box with the message about the backup",
+   "run": "(()=>{const p=el('#set-pop'),go=(more)=>{p.hidden=false;happens('click',{...more});return p.hidden};const was=p.hidden,r=[go({download:'ai-coach-kit-backup.json',tagName:'A'}),go({tagName:'P'})];p.hidden=was;return r})()",
+   "want": [
+    false,
+    true
+   ],
+   "source": "The save clicks a link with a file name. A click of a person beside the box still closes it.",
+   "from": "The message that says what a backup can do never showed. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "a new date for Part 2 keeps Part 2 on the screen",
+   "run": "(()=>{const was=[tab,partView];day('2027-04-06');start('main',{startPicked:true,startDate:'2027-01-04',starts:{'2':'2027-04-05'}});tab='path';partView=0;const r=[viewPart()];change({dataset:{partStart:'2'},value:'2027-05-03'});r.push(M().starts['2'],viewPart());click({dataset:{partClear:'2'}});r.push(M().starts['2'],viewPart());tab=was[0];partView=was[1];start('main',{});return r})()",
+   "want": [
+    2,
+    "2027-05-03",
+    2,
+    "",
+    2
+   ],
+   "source": "By hand: 3 May 2027 is a Monday after today, so the plan is between two parts. The person was reading Part 2.",
+   "from": "The page went to Part 1 and its old date, as if the change had failed. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "the switch for the weekly quest opens the part of Today where the quest is",
+   "run": "(()=>{const was=keepOpen.tymore;keepOpen.tymore=false;happens('change',{id:'play-on',checked:true});const r=[keepOpen.tymore,M().play.off];keepOpen.tymore=was;start('main',{});return r})()",
+   "want": [
+    true,
+    false
+   ],
+   "source": "The quest and the stamps are inside \"More this week\", which is closed at first.",
+   "from": "The switch changed nothing that a person could see. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "the suggested start of the next part leaves days for its prep week",
+   "run": "['2027-06-11','2027-06-12','2027-06-13','2027-06-14','2027-06-16'].map((d)=>{start('main',{startPicked:true,startDate:'2027-01-04'});day(d);return iso(suggestStart(1))})",
+   "want": [
+    "2027-06-14",
+    "2027-06-21",
+    "2027-06-21",
+    "2027-06-21",
+    "2027-06-21"
+   ],
+   "source": "By hand on a calendar: 14 June 2027 is a Monday. The prep hour needs at least one day from Monday to Friday before the start.",
+   "from": "On Monday 14 June, Today offered a start on the same day and called it the Monday after the prep week. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "a search with no match in the shelf of the plan shows the matches of the other shelves at once",
+   "run": "(()=>{const was=[custom,flt.tier,flt.q];flt.tier=1;const at=(value)=>{type({id:'q',value});const h=el('#cards').innerHTML;return [(h.match(/class=\"card /g)||[]).length,h.includes('Nothing matches'),h.includes('data-lib-wide')]};const r=[at('Mom Test'),at('zzzz')];flt.tier=was[1];flt.q='';return r})()",
+   "want": [
+    [
+     1,
+     false,
+     false
+    ],
+    [
+     0,
+     true,
+     false
+    ]
+   ],
+   "source": "The Library has one item that names The Mom Test, and it is not an essential one.",
+   "from": "A search for \"Mom Test\" said 0 of 378, with the match behind a button under it. Found in a full test of the site, 1 January 2027."
+  },
+  {
+   "name": "in Spanish a count of weeks is a whole sentence with its own plural",
+   "file": "../languages/texts/ai-coach-kit.es.json",
+   "order": [
+    "\"of 3 done\": \"de 3, hecha\"",
+    "\"\\{h\\} of \\{n\\} finished weeks\": \"\\{h\\} de \\{n\\} semanas terminadas\""
+   ],
+   "source": "Spanish grammar: the count and its noun agree.",
+   "from": "The page read \"2 de 6 semana terminadas\" and \"Parte 1 de 3 hechas\". Found in a full test of the site, 1 January 2027."
   }
  ],
  "known": []

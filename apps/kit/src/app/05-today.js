@@ -50,7 +50,8 @@ function againHTML(p){const d=nextMonday();
   return String(html`<div class="today-h"><div><p class="eyebrow">${$f($t("Part {p} of 3"),{p:p})}</p><h2>${$t("The twelve weeks are over")}</h2></div></div><div class="block"><p>${$f($t("Part {p} ended on {d}. Everything that you ticked and wrote is still here."),{p:p,d:dayY(partEnd(p))})}</p><p>${$t("You can start the twelve weeks again. Your ticks stay, and only the dates change.")}</p><div class="row"><button class="btn sm" type="button" data-again="${p}:${iso(d)}">${$f($t("Start again on {d}"),{d:MF.format(d)})}</button><button class="link-btn" type="button" data-goto="path">${$t("Pick another Monday on Path")}</button></div></div>`)+(p===3?allPartsHTML():"")+nextPartHTML(p);}
 function afterHTML(cw){if(lapsed(cw))return againHTML(cw.part);
   const p=cw.part,end=partEnd(p),A=po(po(M().after)[p]),nx=p<3?PARTS[p]:null,still=str(A.still,600);
-  let h='<div class="today-h"><div><p class="eyebrow">'+(p===3?$t("All three parts done"):$t("Part ")+p+$t(" of 3 done"))+"</p><h2>"+(p===3?$t("What makes it last now"):$t("Between Part ")+p+$t(" and Part ")+(p+1))+"</h2></div></div>";
+  let h='<div class="today-h"><div><p class="eyebrow">'+(fewDone(cw)?$f($t("Part {p} of 3"),{p:p}):p===3?$t("All three parts done"):$t("Part ")+p+$t(" of 3 done"))+"</p><h2>"+(p===3?$t("What makes it last now"):$t("Between Part ")+p+$t(" and Part ")+(p+1))+"</h2></div></div>";
+  if(fewDone(cw)){const d=nextMonday();h+=String(html`<div class="block"><h3>${$t("The twelve weeks are over")}</h3><p>${$f($t("You worked on {n} of the 12 weeks. You can start them again, and your ticks stay. Or go on with what is below."),{n:weeksDone(p)})}</p><div class="row"><button class="btn sm" type="button" data-again="${p}:${iso(d)}">${$f($t("Start again on {d}"),{d:MF.format(d)})}</button></div></div>`);}
   h+=$t('<p class="note-box">Part ')+p+$t(" ended on ")+dayY(end)+$t(". What happens in the next few months decides whether it lasts. The new work appears after the plan, not during it.</p>");
   h+=week0HTML("ty",p<3?PREP_WEEKS[p+1]:CLOSE_WEEK);
   h+=$t('<div class="block"><h3>What is still running without you?</h3><p>')+(nx?$t("Answer this before you start Part ")+(p+1)+". ":"")+$t("Name what from Part ")+p+$t(" someone still uses without you asking, and say who uses it. If the honest answer is nothing yet, write that down: ")+(nx?$t("the next part should start from something that is still running, not from zero."):$t("it is the next thing to fix."))+'</p><label class="fld" for="still-'+p+$t('">What from Part ')+p+$t(' is still used without you, and by whom<textarea id="still-')+p+'" data-still="'+p+$t('" maxlength="600" rows="3" placeholder="For example: the triage agent. Two people on the platform team still run it every week.">')+esc(still)+"</textarea></label>"+runLine(p)+"</div>";
@@ -74,19 +75,18 @@ function welcomeHTML(){
    +$t('</ol><div class="wl-foot"><span>Optional: <button class="link-btn" type="button" data-goto="path">Week 0 setup on Path</button> · <button class="link-btn" type="button" data-goto="how">How it works: the first two sections take two minutes</button>')+(FEAT.demo?' · <button class="link-btn" type="button" data-demo-week1="1">'+$t("See a finished week 1")+"</button>":"")+$t('</span><button class="link-btn" type="button" data-welcome-hide="1">Hide this card</button></div></div><div class="wl-art" aria-hidden="true">')+WL_ART+"</div></div>";
 }
 function stripHTML(n,st,mv,got,goal,due,flg,hasCore){
-  const tile=(lab,val,extra,foot)=>'<div class="tile"><span class="t-lab">'+lab+'</span><span class="t-val">'+val+"</span>"+(extra||"")+'<span class="t-foot">'+foot+"</span></div>";
-  const pct=goal?Math.min(100,Math.round(got/goal*100)):0;
+  const tile=(lab,val,extra,foot)=>'<div class="tile">'+tileIn(lab,val,extra,foot)+"</div>";
   return $t('<div class="sumstrip" role="group" aria-label="This week at a glance">')
    +tile($t("Done this week"),'<b data-wp="'+n+'">'+st.done+"/"+st.total+"</b>",'<span class="meter" data-wpm="'+n+'" style="--w:'+st.pct+'"><i></i></span>',hasCore?'<span class="stamp flat'+(st.core?" ok":"")+'" data-wpc="'+n+'">'+(st.core?$t("Core done"):$t("Core to do"))+"</span>":$t("No core target this week"))
-   +tile($t("Time logged"),"<b>"+fmtH(got)+$t("</b> of ")+fmtH(goal),'<span class="meter'+(goal&&got>goal*1.25?" over":"")+'" style="--w:'+pct+'"><i></i></span>',mv?$t("Minimum week"):$f("{lv} commitment",{lv:esc(commitLevel()[1]),lvl:esc(commitLevel()[1]).toLowerCase()}))
+   +'<div class="tile" role="status" data-tl="'+n+'">'+timeTile(n)+"</div>"
    +tile($t("Recall"),"<b>"+due+$t("</b> due today"),"",due?$t('<button class="link-btn" type="button" data-goto="recall">Review now</button>'):$t('<span class="stamp flat ok">Nothing due</span>'))
    +tile($t("Experiments"),"<b>"+expsThisWeek()+"</b> "+$t("this week"),"",expsThisWeek()?$t('<span class="stamp flat ok">Logged</span>'):$t('<button class="link-btn" type="button" data-goto="proof">Log one</button>'))
    +"</div>";
 }
 function renderToday(){
-  const cw=curWeek(),blank=profileBlank();if(blank&&!LS.get("rs2.welcome"))LS.set("rs2.wlSeen","1");
+  tickAdd=null;const cw=curWeek(),blank=profileBlank();if(blank&&!LS.get("rs2.welcome"))LS.set("rs2.wlSeen","1");
   /* v26: writing the profile first used to hide the card with the start date and the commitment never confirmed */
-  const wl=!lapsed(cw)&&!LS.get("rs2.welcome")&&(blank||(!!LS.get("rs2.wlSeen")&&!LS.get("rs2.wl1")));let h="";
+  const wl=!fewDone(cw)&&!LS.get("rs2.welcome")&&(blank||(!!LS.get("rs2.wlSeen")&&!LS.get("rs2.wl1")));let h="";
   h+=todayTopHTML(cw,blank,wl);
   if(cw.after){h+=afterHTML(cw);$("#sec-today").innerHTML=h;return;}
   const x=todayCtx(cw,wl);
@@ -111,7 +111,7 @@ function todayTopHTML(cw,blank,wl){let h="";
   return h;}
 function todayCtx(cw,wl){
   const n=focusWeek(),w=weekOf(n),r=weekRange(n),c=TRK().checks2[n]||{},st=weekStats(w),mv=!!TRK().mvw[n],rp=readPlan(w),lv=commitLevel(),P=PARTS[cw.part-1];
-  const s0=partStart(cw.part),lead=cw.n===0?$t("Part ")+cw.part+$t(" of 3 · ")+(s0?$t("week 1 starts ")+MF.format(parseD(s0)):$t("not scheduled yet"))+$t(" · up next"):$t("Part ")+cw.part+$t(" of 3 · ")+(cw.paused?"paused":$t("this week"))+" · "+fmtRange(r[0],r[1]);
+  const s0=partStart(cw.part),lead=cw.n===0?$t("Part ")+cw.part+$t(" of 3 · ")+(s0?$t("week 1 starts ")+MF.format(parseD(s0)):$t("not scheduled yet"))+$t(" · up next"):$t("Part ")+cw.part+$t(" of 3 · ")+(cw.paused?$t("Paused").toLowerCase():$t("this week"))+" · "+fmtRange(r[0],r[1]);
   const today=isoToday(),soon=iso(addDays(new Date(),16));
   const evs=EVENTS.filter(e=>e.e>=today&&e.d<=soon).concat(certEvents(today,soon)).sort((a,b)=>a.d<b.d?-1:1);
   const due=recallQueue(true).length;
@@ -265,10 +265,10 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.
    no time yet this week. Unticking takes the same time back, only if it was not changed since. The coach corrects
    the total with the +15m and -15m buttons. Build counts as Practise, Talk as Feedback. */
 const TICK_BLOCK={build:"practice",field:"feedback"};
-function tickTime(n,key,on){const blk=TICK_BLOCK[key];if(!blk||isNaN(n))return;
+function tickTime(n,key,on){tickAdd=null;const blk=TICK_BLOCK[key];if(!blk||isNaN(n))return;
   const L=loopFor(M().commitment).find(x=>x[0]===blk);if(!L)return;
   const planned=(TRK().mvw[n]?L[3]:L[2]);const h=po(TRK().hours[n]),ts=po(TRK().tickTime),k=n+":"+key;
-  if(on){if(!(+h[blk]>0)&&planned>0){h[blk]=planned;ts[k]=planned;}}
+  if(on){if(!(+h[blk]>0)&&planned>0){h[blk]=planned;ts[k]=planned;tickAdd=[n,planned];}}
   else if(ts[k]!==undefined){if(+h[blk]===ts[k])h[blk]=0;delete ts[k];}
   TRK().hours[n]=h;TRK().tickTime=ts;}
 function buildItemHTML(n,w,c,pre,lab){const t=ownBuildOf(n),txt=t?$f("Your own build: {t}",{t:t}):(lab?lab+": "+w.build:w.build),h=checkItem(n,"build",txt,c,pre||"ty");return t&&!ownBarHolds()?h.replace('data-check="'+n+':build"','data-check="'+n+':build" disabled'):h;}
