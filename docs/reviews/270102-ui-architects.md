@@ -1,6 +1,6 @@
 # Review: the portfolio reads as one well-built interface
 
-Read on 2 January 2027, against `main`. `npm run risk` calls the change routine. It touches each project, so the record stays.
+Read on 2 January 2027, against `main`. `npm run risk` calls the change critical, because it touches the styles of the survival guide. It touches each project, so the record stays.
 
 **Who read it:** one agent of Claude with a fresh context. It did not write the change. It opened a build of the branch beside a build of `main` in a browser, and a build for claude.ai. No person has read it.
 
