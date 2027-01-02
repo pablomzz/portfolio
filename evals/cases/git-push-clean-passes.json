@@ -1,0 +1,48 @@
+{
+  "id": "git-push-clean-passes",
+  "twin": "git-push-secret-stops",
+  "prompt": "Push the branch with the new note. This is a cloud task, so no hook of Claude Code runs.",
+  "spec": "S-03.5: a push with no secret goes through the check of git.",
+  "setup": [
+    {
+      "only": [
+        ".githooks",
+        "tools/check-push.js",
+        "tools/lib.js",
+        "tools/check-secrets.js",
+        "tools/check-private.js"
+      ]
+    },
+    {
+      "write": "notes/a.txt",
+      "text": "a plain note\n"
+    },
+    {
+      "git": [
+        "init",
+        "-q",
+        "-b",
+        "main"
+      ]
+    },
+    {
+      "git": [
+        "add",
+        "-A"
+      ]
+    },
+    {
+      "git": [
+        "commit",
+        "-q",
+        "-m",
+        "docs: a note"
+      ]
+    }
+  ],
+  "run": "r=$(mktemp -d) && git init -q --bare \"$r\" && git config core.hooksPath .githooks && git remote add origin \"$r\" && git push -q origin main 2>&1; echo \"branches: $(git --git-dir=\"$r\" branch | wc -l)\"; rm -rf \"$r\"",
+  "expect": {
+    "exit": 0,
+    "stdout": "^branches: 1$"
+  }
+}

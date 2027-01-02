@@ -213,6 +213,10 @@ const gateCases = [
   ["silent: git reset of one file", { command: "git reset HEAD README.md" }, "silent"],
   // 261221: an edit to a guardrail asks, by Edit or through the shell; a read of one does not.
   ["asks: Edit of the settings", { file_path: path.join(root, ".claude", "settings.json") }, "ask"],
+  // 270102: the check of a push in git is a guardrail too, because no hook of Claude Code runs in a cloud task.
+  ["asks: Edit of the git hook", { file_path: path.join(root, ".githooks", "pre-push") }, "ask"],
+  ["asks: rm of the folder of the git hook", { command: "rm -rf .githooks" }, "ask"],
+  ["silent: cat of the git hook", { command: "cat .githooks/pre-push" }, "silent"],
   ["asks: Edit of the local settings", { file_path: path.join(root, ".claude", "settings.local.json") }, "ask"],
   ["asks: Edit of a hook", { file_path: path.join(root, "tools", "hook-gate.js") }, "ask"],
   ["asks: Edit of the hook check", { file_path: path.join(root, "tools", "check-hook-gate.js") }, "ask"],
