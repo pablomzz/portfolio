@@ -56,13 +56,15 @@ function renderTracks(){
 }
 function renderCards(){
   const all=allRes(),order={};TRACKS.forEach((t,i)=>{order[t[0]]=i;});
-  const list=all.filter(r=>matches(r)).sort((a,b)=>(order[a.track]-order[b.track])||(a.k-b.k)||((a.custom?1:0)-(b.custom?1:0))||a.id.localeCompare(b.id));
+  /* 270101: a search with no match in the shelf of the plan shows what the other shelves have */
+  const found=all.filter(r=>matches(r)),other=!found.length&&!!flt.q&&flt.tier<3?all.filter(r=>matches(r,true)):[];
+  const list=(other.length?other:found).sort((a,b)=>(order[a.track]-order[b.track])||(a.k-b.k)||((a.custom?1:0)-(b.custom?1:0))||a.id.localeCompare(b.id));
   $("#count").textContent=list.length+$t(" of ")+all.length;
   /* v26: a search or the Spanish filter used to stop at the tier silently */
-  const more=flt.tier<3?all.filter(r=>matches(r,true)).length-list.length:0,moreH=more>0?'<p class="lib-more">'+more+$t(" more match")+(more===1?"":"es")+$t(" in the electives and reference shelves. ")+'<button class="link-btn" type="button" data-lib-wide="1">'+(more===1?$t("Show it"):$t("Show them"))+"</button></p>":"";
+  const more=flt.tier<3&&!other.length?all.filter(r=>matches(r,true)).length-list.length:0,moreH=more>0?'<p class="lib-more">'+more+$t(" more match")+(more===1?"":"es")+$t(" in the electives and reference shelves. ")+'<button class="link-btn" type="button" data-lib-wide="1">'+(more===1?$t("Show it"):$t("Show them"))+"</button></p>":"";
   const synU=flt.q?qTerms().filter(x=>SYN[x]&&!all.some(r=>hayOf(r).indexOf(x)>=0)):[],
         synH=synU.length&&(list.length||more)?'<p class="lib-more">'+synU.map(x=>$t("No resource uses the word \u201c")+esc(x)+$t("\u201d, so this also finds ")+esc(SYN[x].join(", "))+".").join(" ")+"</p>":"";
-  $("#cards").innerHTML=synH+(list.length?list.map(cardHTML).join("")+moreH:(more?moreH:emptyHTML($t("Nothing matches."),flt.q?$t("Nothing in any tier matches that. The library is written in English, so try an English word, or clear a filter."):$t("Nothing in any tier matches these filters. Clear one to see more."))));
+  $("#cards").innerHTML=(other.length?'<p class="small muted">'+$t("From the electives and the reference shelves:")+"</p>":"")+synH+(list.length?list.map(cardHTML).join("")+moreH:(more?moreH:emptyHTML($t("Nothing matches."),flt.q?$t("Nothing in any tier matches that. The library is written in English, so try an English word, or clear a filter."):$t("Nothing in any tier matches these filters. Clear one to see more."))));
 }
 function renderLibCards(){
   const el=$("#lib-cards");if(!el)return;

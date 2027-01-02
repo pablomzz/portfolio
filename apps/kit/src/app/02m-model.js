@@ -1,8 +1,9 @@
 /* ================= model =================
    v110: questions the views ask about the saved data. No markup and no drawing here, so any view can use them
    without depending on another view. */
-/* v39: the next part starts the Monday after the one prep week that follows a part, never in the past */
-function suggestStart(p){const a=mondayOnOrAfter(addDays(partEnd(p),8)),b=nextMonday();return a<b?b:a;}
+/* v39: the next part starts the Monday after the one prep week that follows a part, never in the past.
+   270101: with three days from today, at least one day from Monday to Friday is left for that prep hour. */
+function suggestStart(p){const a=mondayOnOrAfter(addDays(partEnd(p),8)),b=mondayOnOrAfter(addDays(new Date(),3));return a<b?b:a;}
 /* checked dates (v21): the date an item entered the library, or a later re-check from the daily job */
 const MY=new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",year:"numeric"}),STALE_DAYS=183;
 function ckOf(r){const c=checks[r.id];return(c&&c.ck>(r.ck||""))?c.ck:(r.ck||"");}
@@ -144,8 +145,11 @@ function pubDue(n){if(M().commitment==="medium"||n===0||isExtra(n))return true;r
 /* v186: a week counts only what the coach sees and can tick without opening See more: the core target (every target
    when a week has no core), Build (also on Today's focus card), the core read and the checkpoint demo. Publish, Talk and
    the other reads sit under See more, so they do not count. */
-/* the dates of a part went by and most of its weeks have no tick: the last check-in was due 90 days after the end */
-function lapsed(cw){return cw.after&&!partStart(cw.part+1)&&daysSince(iso(partEnd(cw.part)))>90&&WEEKS.filter(w=>partOf(w.n)===cw.part&&weekStats(w).done).length<6;}
+/* the dates of a part went by and most of its weeks have no tick, so the part is over and not done */
+function weeksDone(p){return WEEKS.filter(w=>partOf(w.n)===p&&weekStats(w).done).length;}
+function fewDone(cw){return cw.after&&!partStart(cw.part+1)&&weeksDone(cw.part)<6;}
+/* the same, after the last check-in, which was due 90 days after the end */
+function lapsed(cw){return fewDone(cw)&&daysSince(iso(partEnd(cw.part)))>90;}
 function weekStats(w){
   const c=TRK().checks2[w.n]||{},hasCore=w.c!=null&&w.target[w.c]!=null;
   let total=0,done=0;

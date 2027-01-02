@@ -1,5 +1,11 @@
 /* ================= skills ================= */
-const SHORT=[$t("Build"),$t("Judge"),$t("Context"),"Evals",$t("Measure"),$t("Enable"),"Rovo",$t("Position")];
+/* 270101: one short name for each skill of each plan, in the order of its comps. C3 and C7 stand at the sides of the chart: 10 letters at most. */
+const SHORT_OF={ai:[$t("Build"),$t("Judge"),$t("Context"),"Evals",$t("Measure"),$t("Enable"),"Rovo",$t("Position")],
+ atl:["Collection",$t("Rovo agents"),$t("Services"),$t("Governance"),$t("Automation"),$t("Measurement"),$t("Teaching"),$t("Positioning")],
+ fdpm:[$t("Discovery"),$t("Technical"),$t("Models"),"Evals",$t("Deployment"),$t("Adoption"),$t("Product"),$t("Positioning")],
+ safety:[$t("Evaluation"),$t("Checking"),$t("Risk"),$t("Releases"),$t("Incidents"),$t("Documentation"),$t("Misuse"),$t("Governance")],
+ aen:[$t("Screening"),$t("Measurement"),$t("Enablement"),$t("Governance"),$t("Change"),$t("AI fluency"),$t("Business"),$t("Positioning")]};
+const SHORT=SHORT_OF[GOAL]||SHORT_OF.ai;
 function tgtPart(){return curPart();}
 function tgt(c){const p=tgtPart();if(p===1)return c.target;const T=PART_TARGETS[p]||{};return T[c.id]!=null?T[c.id]:c.target;}
 function radarSVG(){
@@ -15,7 +21,7 @@ function radarSVG(){
   const base=G.snaps[0];if(base)g+='<polygon points="'+poly(COMPETENCIES.map(c=>+base.levels[c.id]||0))+'" fill="none" stroke="var(--ds-border-bold)" stroke-width="1.5"/>';
   g+='<polygon points="'+poly(COMPETENCIES.map(c=>G.levels[c.id].l))+'" fill="var(--ds-brand)" fill-opacity="0.16" stroke="var(--ds-brand)" stroke-width="2"/>';
   COMPETENCIES.forEach((c,i)=>{const p=pt(i,G.levels[c.id].l);g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="var(--ds-brand)"/>';});
-  return $t('<svg class="radar" viewBox="0 0 400 356" role="img" aria-label="Skills profile: current levels against target">')+g+"</svg>";
+  return $t('<svg class="radar" viewBox="-20 0 440 356" role="img" aria-label="Skills profile: current levels against target">')+g+"</svg>";
 }
 function renderSkills(){
   const G=S.growth.data,tp=tgtPart();

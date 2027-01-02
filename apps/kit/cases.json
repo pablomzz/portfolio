@@ -1111,8 +1111,8 @@
    "name": "in Spanish a count of weeks, of experiments and of cards due is a whole sentence with its own plural",
    "file": "../languages/texts/ai-coach-kit.es.json",
    "order": [
-    "\"due today\": \"para hoy\"",
-    "\"of 3 done\": \"de 3, hecha\""
+    "\"of 3 done\": \"de 3, hecha\"",
+    "\"due today\": \"para hoy\""
    ],
    "source": "Spanish grammar: the count and its noun agree, and \"para hoy\" fits one card and many.",
    "from": "The page read \"2 pendiente hoy\" and \"Parte 1 de 3 hechas\". Found in a full test of the site, 1 January 2027."
