@@ -98,14 +98,19 @@
     var rows = [[]], cell = "", quoted = false;
     for (var n = 0; n < csv.length; n++) {
       var c = csv[n];
-      if (c === '"') quoted = !quoted;
+      // a quote mark opens a cell only at its start, so 5" stays in its own cell
+      if (quoted && c === '"' && csv[n + 1] === '"') { cell += '""'; n++; continue; }
+      if (c === '"' && (quoted || !cell)) quoted = !quoted;
       if (!quoted && c === mark) { rows[rows.length - 1].push(cell); cell = ""; }
       else if (!quoted && c === "\n") { rows[rows.length - 1].push(cell.replace(/\r$/, "")); cell = ""; rows.push([]); }
       else cell += c;
     }
     rows[rows.length - 1].push(cell);
     var head = rows.filter(function (r) { return r.join("").trim(); })[0] || [], out = head.map(function (h) { return PEOPLE.test(h.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")); });
-    return out.indexOf(true) < 0 ? csv : rows.map(function (r) { return r.filter(function (_, i) { return !out[i]; }).join(mark); }).join("\n");
+    if (out.indexOf(true) < 0) return csv;
+    // with a row that does not fit, nobody knows where the names are, so nothing is saved
+    if (rows.some(function (r) { return r.join("").trim() && r.length !== head.length; })) return "";
+    return rows.map(function (r) { return r.filter(function (_, i) { return !out[i]; }).join(mark); }).join("\n");
   };
 
   /* ---- a drawing gets smaller on a phone, and its words do not: 12 px on the screen at least. The one-pager is a sheet to print. ---- */

@@ -192,13 +192,18 @@ function sync(it){var s=String(it.statement||""),at=s.toLowerCase().indexOf(Stri
  s=s.replace(/\b20\d\d-\d\d-\d\d\b/g,"").replace(/\((?!\s*[≤≥<>])[^()]*(\([^()]*\)[^()]*)*\)/g,"");
  var unit=function(w){return normU(w==="%"?"%":w)},mine=normU(String(it.unit).split(" ")[0]),m=s.match(/([≤≥<>])=?\s*(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)?/i),n=null;
  if(m){var other=m[3]&&/^(%|hour|day|minute|week|month|semana|mese?)$/.test(unit(m[3]))&&unit(m[3])!==mine;if(!other&&/[≤<]/.test(m[1])===it.dir<0)n=m[2]}
- else s.replace(/(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)/gi,function(x,v,w){if(n===null&&unit(w)===mine)n=v});
+ else{var all=[],to=[];s.replace(/(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)/gi,function(x,v,w,at){if(unit(w)!==mine)return;var left=s.slice(0,at).toLowerCase();
+   // "from 9 days to 5 days": the first number is where the team starts. With two numbers and no such word, nobody can say which one is the target.
+   if(/(^|\s)(from|desde|de)\s+$/.test(left)&&!/(menos|mas|más|m[aá]ximo|m[ií]nimo|debajo|encima|arriba) de\s+$/.test(left))return;all.push(v);if(/(^|\s)(to|a|hasta|under|below|over|than|most|least)\s+$/.test(left))to.push(v)});
+  n=to.length?to[to.length-1]:all.length===1?all[0]:null}
  if(n!==null){n=n.replace(/[.,]+$/,"");n=/^-?[1-9]\d{0,2}([.,]\d{3})+$/.test(n)?n.replace(/[.,]/g,""):n.replace(",",".");n=isFinite(n)?+n:null}
  if(n!==null)it.target=n;if(d)it.date=d[0];it.unread=n===null?"number":d?"":"date";return it}
 function goal(it){return (it.dir<0?"≤ ":"≥ ")+it.target+" "+it.unit}
 function wrong(it){var c=scale(it.unit),t=+it.target;if(t<c.lo||t>c.hi)return c.hi===Infinity?"A target for this metric cannot be below 0.":"This metric goes from "+c.lo+" to "+c.hi+".";
  return it.measured&&it.dir*(t-it.base)<0?"The team has "+it.base+" "+it.unit+" today, and this target asks for less.":""}
-var state=load();(state.items||[]).forEach(sync);
+// A saved target opens as it was. When its sentence has another number, a line says so, and only the person changes it.
+function opened(it){var t=it.target,d=it.date;sync(it);if(it.target!==t)it.unread="number";it.target=t;if(d)it.date=d;return it}
+var state=load();(state.items||[]).forEach(opened);
 function readCC(){var v=$("ccVal").value,o={v:1,metric:$("ccMetric").value.trim(),unit:$("ccUnit").value.trim(),value:v===""?null:+v,date:$("ccDate").value,team:$("ccTeam").value.trim(),observations:$("ccObs").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};if(state&&state.cc&&state.cc.steps)o.steps=state.cc.steps;if(state&&state.cc&&state.cc.sample&&state.cc.value===o.value)o.sample=true;return (o.metric||o.value!=null||o.observations.length)?o:null}
 function fillCC(c){c=c||{};$("ccMetric").value=c.metric||"";$("ccUnit").value=c.unit||"";$("ccVal").value=c.value!=null&&!isNaN(c.value)?c.value:"";$("ccDate").value=c.date||"";$("ccTeam").value=c.team||"";$("ccObs").value=(c.observations||[]).join("\n")}
 function importCC(){var raw=$("ccCode").value.trim(),msg=$("ccMsg");msg.className="hint";$("ccCode").removeAttribute("aria-invalid");var bad=function(){msg.className="ccbad";$("ccCode").setAttribute("aria-invalid","true")};
