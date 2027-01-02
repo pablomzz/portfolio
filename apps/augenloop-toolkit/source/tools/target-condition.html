@@ -184,7 +184,8 @@ function build(p,weeks,start,base,cc){
  var date=addDays(start,weeks*7);
  var real=!!m&&!m.sample,bl=real?"measured "+from+" "+un(unit)+(m.date?" on "+m.date:""):"~"+from+" "+un(unit)+", sample baseline";
  return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:from,measured:real,baseLabel:bl,target:t,process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
-  statement:"By "+date+", "+lc1(p[2])+(there?" is still ":" is ")+(dir<0?"≤ ":"≥ ")+t+" "+un(unit)+(there?" (already there: ":" (from ")+bl+"), while "+procClause(p[6],p[7])+"."};
+  statement:there?"By "+date+", "+lc1(p[2])+" is still "+(dir<0?"≤ ":"≥ ")+t+" "+un(unit)+" (already there: "+bl+"), while "+procClause(p[6],p[7])+".":
+   "By "+date+", "+lc1(p[2])+" is "+(dir<0?"≤ ":"≥ ")+t+" "+un(unit)+" (from "+bl+"), while "+procClause(p[6],p[7])+"."};
 }
 // The sentence belongs to the team. The number and the date in it go to the code and to the files, so that all of them say the same.
 function sync(it){var s=String(it.statement||""),at=s.toLowerCase().indexOf(String(it.process||"").toLowerCase()),d=s.match(/\b20\d\d-\d\d-\d\d\b/);if(at>0)s=s.slice(0,at);

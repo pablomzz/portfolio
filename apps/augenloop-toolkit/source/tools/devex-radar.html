@@ -259,7 +259,7 @@ function dp(x){return Math.abs(x)<10?Math.round(x*10)/10:Math.round(x);}
 function kata(){var g=gapSurf();if(!g){$("kata").innerHTML='<div class="empty"><strong>No data yet.</strong><br>Type values in “Edit metrics” below, or paste a CSV — the kata suggestion appears as soon as one surface has a baseline, target and current value.</div>';return;}
  var worst=null,ws=101;g.m.forEach(function(r){var k=mScore(r[0],"c");if(k!==null&&k<ws){ws=k;worst=r[0];}});
  var M=META[worst],v=st.vals[worst],next=half(v.c,v.t),pc=sScore(g,"p"),cc=sScore(g,"c");
- var trend=pc===null?"no previous quarter yet":Math.round(cc-pc)===0?"no change":cc-pc>0?"improving (+"+Math.round(cc-pc)+" pts)":"slipping ("+Math.round(cc-pc)+" pts)";
+ var trend=pc===null?"no previous quarter yet":Math.round(cc-pc)===0?"no change (0 pts)":cc-pc>0?"improving (+"+Math.round(cc-pc)+" pts)":"slipping ("+Math.round(cc-pc)+" pts)";
  if(worst===null){$("kata").innerHTML='<div class="empty">Add at least one baseline, target and current value to get a suggested kata.</div>';return;}
  if(ws>=100){$("kata").innerHTML='<div class="empty"><strong>Each metric with data is at its target.</strong><br>Set a new target for one of them, or add data to another surface.</div>';return;}
  $("kata").innerHTML='<span class="pill">Toyota Kata · suggested next target condition</span><h2 style="font-size:22px;margin-top:10px">Focus: <em>'+esc(g.name)+'</em> — health '+fmt(cc)+'/100, '+trend+'</h2>'+
