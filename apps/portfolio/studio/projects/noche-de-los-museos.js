@@ -6,7 +6,7 @@ const walks = Object.fromEntries(Object.entries(WALKS).map(([id, d]) => [`.rcard
 module.exports = {
   paper: "var(--panel)", deep: "var(--accent)",
   band: ".head", title: ".head h1", settle: ".head h1,.head .say", label: ".head .when,.kick", quiet: ".head .say,.cover .theme", nav: ".tabs", tab: ".tabs button", now: '.tabs button[aria-selected="true"]',
-  name: ".cover h2,.view h2,h3.sec,.rcard h3,ol.stops strong,.mine .main strong,.stoprow strong,.past b,.saved strong", main: ".btn:not(.ghost):not(.danger)", second: ".btn", card: ".rcard,.past,.intro,.visit,.endbox", press: ".rcard", close: ".foot .fin",
+  name: ".cover h2,.view h2,h3.sec,.rcard h3,ol.stops strong,.mine .main strong,.stoprow strong,.past b,.saved strong", main: ".btn:not(.ghost):not(.danger)", second: ".btn,.mapbtn button", field: true, card: ".rcard,.past,.intro,.visit,.endbox", press: ".rcard", close: ".foot .fin",
   marks: {
     "#tab-recorridos": "path", "#tab-mi-recorrido": "heart", "#tab-museos": "temple", "#tab-agenda": "clock", "#tab-colectivo": "bus", "#tab-google-maps": "map",
     ...walks, '.cover[data-ic="museo"]': "temple", '.cover[data-ic="mio"]': "heart", '.cover[data-ic="mapa"]': "map", ".past": "moon",
@@ -26,7 +26,8 @@ module.exports = {
 .st-tab{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;min-height:48px;padding:6px 4px 5px!important;border:0!important;border-radius:19px!important;font-size:12px!important;letter-spacing:-.01em;--st-mark:20px;--st-deep:var(--ink-2)}
 .st-now{--st-deep:var(--accent)}.st-now::before{background:var(--accent-ink)!important}
 #tab-mi-recorrido[data-n]::after{content:attr(data-n);position:absolute;top:3px;left:calc(50% + 6px);min-width:16px;padding:0 4px;border-radius:8px;background:var(--ink);color:var(--accent-ink);font:700 11px/16px var(--body)}
-.st-tab:focus-visible{outline-offset:-3px}
+.st-tab:focus-visible{outline-offset:-3px}.st-tab[aria-selected=true]:focus-visible{outline-color:var(--accent-ink)}
+.panel,html{scroll-padding-top:76px}
 /* Cards */
 .view{padding-top:8px}
 .past{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:14px 16px;border-left:1px solid var(--st-line);--st-mark:26px;color:var(--ink-2)}
@@ -59,6 +60,6 @@ ol.stops .leg{padding:0 0 6px}ol.stops strong,.mine strong,.stoprow strong{font-
 .foot::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:76px;background:var(--hill);-webkit-mask:var(--h1) center bottom -14px/max(100%,560px) 210px no-repeat;mask:var(--h1) center bottom -14px/max(100%,560px) 210px no-repeat}
 .foot .fin{font-size:21px;line-height:1.35;color:var(--ink)!important;margin-bottom:12px}.foot a{color:var(--ink)}
 .undo{border-radius:16px 16px 0 0}
-@media(max-width:780px){.st-title{font-size:30px!important}.st-band{padding:16px 18px 50px!important;--st-clear:50px}.st-band::after{height:50px;-webkit-mask-size:max(100%,560px) 138px;mask-size:max(100%,560px) 138px}}
+@media(max-width:780px){.st-title{font-size:30px!important}.st-band{padding:14px 18px 34px!important;--st-clear:34px}.st-band::after{height:40px;-webkit-mask-size:max(100%,560px) 138px;mask-size:max(100%,560px) 138px}}
 @media(max-width:360px){.st-tab{font-size:11.5px!important;padding:6px 3px 5px!important}}`,
 };

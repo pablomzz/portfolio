@@ -1,6 +1,6 @@
 /* The parts that every project can use, taken from the survival kit's home. A project says in its file which of its elements is which part.
    --st-deep is the project's colour, dark enough for white text on it and for small text on its paper (4.5:1). */
-:root{--st-line:color-mix(in oklab,var(--st-ink) 14%,transparent);--st-soft:color-mix(in oklab,var(--st-ink) 74%,var(--st-paper));--st-serif:Fraunces,Georgia,"Times New Roman",serif;--st-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{accent-color:var(--st-deep);--st-lift:light-dark(#fff,color-mix(in oklab,var(--st-paper) 70%,var(--st-own)));--st-edge:color-mix(in oklab,var(--st-ink) 54%,var(--st-paper));--st-line:color-mix(in oklab,var(--st-ink) 14%,transparent);--st-soft:color-mix(in oklab,var(--st-ink) 74%,var(--st-paper));--st-serif:Fraunces,Georgia,"Times New Roman",serif;--st-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 /* The label above a title: small, wide letters. */
 .st-label{font-size:12px!important;font-weight:600!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--st-soft)!important}
 /* The quiet sentence under a title. A person reads it, so it has the text font. */
@@ -14,8 +14,16 @@
 /* The main action and the quiet one. One main action on a screen. */
 .st-main{border-radius:999px!important;background:var(--st-deep)!important;color:var(--st-on,#fff)!important;border-color:transparent!important;box-shadow:none!important}
 .st-second{border-radius:999px!important}
+.st-main,.st-second{font-weight:600!important}
+/* A field: a border that a person can see (3 to 1), and text of 16 pixels, so an iPhone does not enlarge the page. Each list to choose from has the same arrow. */
+/* A field with the focus, or with a mistake, keeps the colour that its project gives it. */
+.st-field:not(:focus):not([aria-invalid=true]){border-color:var(--st-edge)!important}
+.st-field{border-width:1px!important;border-style:solid!important;border-radius:12px!important;font-size:max(16px,1em)!important;min-height:44px}
+@media(forced-colors:none){.st-field:is(select){appearance:none!important;padding-right:36px!important;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%)!important;background-size:6px 6px!important;background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%!important;background-repeat:no-repeat!important}}
+/* A note says something quiet, such as "this is an example". A warning is not a note, and keeps its own colours. */
+.st-note{border:0!important;border-radius:12px!important;padding:12px 16px!important;background:color-mix(in oklab,var(--st-own) 10%,var(--st-paper))!important;color:var(--st-ink)!important;font-size:14px!important;line-height:1.5!important}
 /* A card: paper, a hair of a line, round corners. It lifts a little when it can be pressed. */
-.st-card{border:1px solid var(--st-line)!important;border-radius:16px!important;background:color-mix(in oklab,var(--st-paper) 86%,var(--st-lift,#fff))!important;box-shadow:none!important}
+.st-card{border:1px solid var(--st-line)!important;border-radius:16px!important;background:color-mix(in oklab,var(--st-paper) 86%,var(--st-lift))!important;box-shadow:none!important}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.st-press{transition:transform .25s,border-color .25s}.st-press:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--st-deep) 45%,transparent)!important}}
 /* The numbered rows of the home: 01, a name, a hair of a line. */
 .st-rows{counter-reset:st}

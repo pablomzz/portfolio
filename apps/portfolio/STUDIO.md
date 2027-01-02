@@ -33,6 +33,8 @@ These come from the home of the survival kit. A project uses the ones that help 
 | `main`, `second` | Round buttons | One main action on a screen, and the others |
 | `card`, `press` | Paper, a hair of a line, round corners | Things to open or to choose |
 | `rows`, `row` | 01, 02, 03 with a hair of a line | A short list with an order |
+| `field` | A box to write in, or a list to choose from: an edge of 3 to 1, round corners, text of 16 pixels and one arrow. `field: true` takes every one on the page | Forms, searches and filters. A dense board keeps its small lists |
+| `note` | A soft ground in the colour of the project | A quiet fact, such as "this is an example". A warning keeps its own colours |
 | `close` | A quiet last sentence, in the text font | The end of a path |
 | `marks` | A small line drawing | One for each kind of thing, never only for decoration in a dense list |
 
@@ -51,7 +53,7 @@ Each slide of the front page is a place, as the home of the survival kit is: a s
 | Survival Kit | Only the text font for its sentences: it is the source. The emergency pill was made in its own style | All the rest |
 | Roleplay Academy | Sky and hills in the colour of the chosen game, a drawing for each game, the pill of views, cards, a table to play on, and a close after each level | Its title face, Pip, the five stones, and the parchment choices |
 | Noche de los Museos | A panel that opens under a night sky with a moon and low hills, the pill of views, a drawing and a colour for each walk, serif names on the stops, and a close at the foot | The map at night, its stars, the colours by organiser and the numbers of a walk |
-| Córdoba Cultural | A panel that opens under a light sky with two low hills, the pill of views with a drawing for each one, cards, and the serif title | The map with its pins, and the colour of each route |
+| Córdoba Cultural | A panel that opens under a light sky with two low hills, the pill of views with a drawing for each one, cards, and the serif title | The map with its pins, and the colour of each route. It is a map by day, so it stays light in the dark, and so does the bar over it |
 | Dinner, Decided | Sky and low hills behind the name, one large card, the serif for each title and each step, and a close at the foot | The plate of each dinner, in the colour of its food |
 | Vaivén | Two hills in the colour of each part, a drawing for each part, an index of cards and numbered rows, and a close after the four minutes | Its title face, its three glows, and the dark for the four minutes |
 | AI-Native SDLC | The opening on every screen, a drawing for each of the six stages and a line that joins them, numbered rounds, and a close | The bold scenarios, which people read aloud, and the scale |

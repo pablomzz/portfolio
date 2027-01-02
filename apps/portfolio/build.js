@@ -17,6 +17,7 @@ const start = require("./start.js");
 const small = require("./small.js");
 const mistakes = require("./mistakes.js");
 const progress = require("./progress.js");
+const yourData = require("./your-data.js");
 const SAVED = require("./saved.js");
 
 const repo = path.join(__dirname, "..", "..");
@@ -63,6 +64,7 @@ function problems(projects) {
     ...(p.needs?.sample && !(p.account && p.es?.account) ? [`${p.name} uses Claude, so it needs "account", in both languages: what a person cannot do without a Claude account`] : []),
     ...(GROUPS.some(([g]) => g === p.group) ? [] : [`${p.name} needs a "group": ${GROUPS.map(([g]) => g).join(" or ")}`]),
     ...(Object.hasOwn(STATUS, p.status || "") ? [] : [`${p.name} needs a "status": ${Object.keys(STATUS).join(" or ")}`]),
+    ...(["light", "dark", undefined].includes(p.ground) ? [] : [`${p.name} has a "ground" that is not light or dark. It is for a project that never changes, and the bar over it follows`]),
     ...(phoneFits(p.phone || {}) ? [] : [`${p.name} needs "phone": the left, top and width of the part of its picture that a phone shows, inside 1440 by 900`]),
     ...(drawings.D[p.drawing] ? [] : [`${p.name} needs a drawing from studio/drawings.js`]),
     ...(languages.PROJECTS[p.id] ? [] : [`${p.name} is not in apps/languages/build.js, so it has one language`]),
@@ -104,7 +106,7 @@ const wayTo = (p, site, part) => { const to = p.id + (part ? "--" + part : ""); 
 const door = (p, site, en = "Open", spanish = "Abrir", part = "") => `${wayTo(p, site, part)}>${isAway(p, site) ? '<span data-es="Abrir en claude.ai">Open on claude.ai' : `<span data-es="${spanish}">${en}`}`;
 
 function slide(p, site) {
-  return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" data-status="${p.status}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${isAway(p, site) ? " data-away" : ""}>
+  return `  <div class="slide light${isPast(p) ? " past" : ""}" id="${p.id}" data-status="${p.status}" role="group" aria-roledescription="slide" data-es-role="diapositiva" aria-labelledby="${p.id}-name" style='${mark(p)};${part(p.phone)}' data-colour="${p.colour}" data-url="${esc(p.url)}" data-language="${languages.PROJECTS[p.id]?.own || "en"}"${p.keeps ? ` data-keeps="${esc(JSON.stringify(p.keeps))}"` : ""}${p.ground ? ` data-ground="${p.ground}"` : ""}${isAway(p, site) ? " data-away" : ""}>
    <i class="d" aria-hidden="true"></i>
    <p class="label"><span ${es(p, "label")}>${esc(p.label)}</span> ${status(p)}</p>
    <h2 id="${p.id}-name" ${es(p, "name")}>${esc(p.name)}</h2>
@@ -135,7 +137,7 @@ function page(projects, site) {
     saved: script("saved.js"),
     address: script("address.js"),
     bring: site ? "" : script("bring.js"),   // the older pages lead to claude.ai, so only that page takes their work in
-    stories: about.view(projects, site) + "\n" + mistakes.view() + "\n" + (site ? "" : progress.view() + "\n") + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
+    stories: about.view(projects) + "\n" + yourData.view(site) + "\n" + mistakes.view() + "\n" + (site ? "" : progress.view() + "\n") + stories.views(projects, (p) => door(p, site), (p) => status(p, "p"), projects.filter((p) => !isPast(p))),
     total: projects.length,
     widths: JSON.stringify(small.WIDTHS),
   };

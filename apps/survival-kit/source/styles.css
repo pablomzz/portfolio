@@ -718,10 +718,10 @@ html.srchOn,html.srchOn body{overflow:hidden}
 @media(max-width:759px){.abar .gnav{display:flex;margin:0 auto;padding:3px;gap:1px}.abar>.sp{display:none}.abar .gnav a{padding:0;width:38px;min-height:38px;justify-content:center;gap:0}.abar .gnav a span{display:none}.abar .gnav a svg{width:18px;height:18px}}
 /* On a phone each part has its word under the drawing. "Inicio" does the same on a small one, so there is room for the three. */
 .abar .gnav small{display:none}
-@media(max-width:759px){.abar .gnav{flex:1 1 auto;max-width:330px;border-radius:18px}.abar .gnav a{flex:1 1 0;flex-direction:column;gap:2px;width:auto;min-width:0;min-height:44px;border-radius:15px}.abar .gnav small{display:block;font-size:11px;line-height:1.1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}}
-@media(max-width:480px){.abar .homeG>a.brand.home-b{flex-direction:column;gap:2px;padding:4px 6px 4px 10px;font-size:11px;line-height:1.1;letter-spacing:-.01em}}
-@media(max-width:374px){.abar{gap:4px;padding-inline:6px}.abar .gnav small{font-size:10px;letter-spacing:-.02em}.abar .homeG>button,.abar .libB.homeG>button{padding-inline:7px}}
-@media(max-width:340px){.abar{gap:2px;padding-inline:4px}.abar .libB{width:40px}.abar .gnav{padding:2px;gap:0}.abar .gnav small{font-size:9px;letter-spacing:-.03em}.abar .homeG>a.brand.home-b{padding:4px 2px 4px 6px}.abar .homeG>button,.abar .libB.homeG>button{padding-inline:4px}}
+@media(max-width:759px){.abar .gnav{flex:1 1 auto;max-width:330px;border-radius:18px}.abar .gnav a{flex:1 1 0;flex-direction:column;gap:2px;width:auto;min-width:0;min-height:44px;border-radius:15px}.abar .gnav small{display:block;font-size:12px;line-height:1.1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}}
+@media(max-width:480px){.abar .homeG>a.brand.home-b{flex-direction:column;gap:2px;padding:4px 6px 4px 10px;font-size:12px;line-height:1.1;letter-spacing:-.01em}}
+@media(max-width:374px){.abar{gap:4px;padding-inline:6px}.abar .gnav small{font-size:12px;letter-spacing:-.03em}.abar .homeG>button,.abar .libB.homeG>button{padding-inline:7px}}
+@media(max-width:340px){.abar{gap:2px;padding-inline:4px}.abar .libB{width:40px}.abar .gnav{padding:2px;gap:0}.abar .gnav small{font-size:11px;letter-spacing:-.04em}.abar .homeG>a.brand.home-b{padding:4px 2px 4px 6px}.abar .homeG>button,.abar .libB.homeG>button{padding-inline:4px}#homeG{flex:none}#homeG>button,#srchB{min-width:27px}}
 /* v102: anterior y siguiente compactos, siempre en una sola línea */
 .vfoot{flex-wrap:nowrap;gap:8px;padding-bottom:28px}
 .vfoot a{min-height:40px;padding:6px 14px;gap:8px;min-width:0;font-size:15px;line-height:1.2}

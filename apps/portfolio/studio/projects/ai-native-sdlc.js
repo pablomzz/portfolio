@@ -2,7 +2,7 @@
 module.exports = {
   paper: "light-dark(#f7f4ef,#12181c)", ground: "body", deep: "light-dark(#1c5f77,#8fcbe0)", ink: "light-dark(#1c1a17,#ece7de)", settle: ".open,.built",
   title: '[data-screen="welcome"] h1.prompt,h1.last,h1.warn', line: '[data-screen="welcome"] h1.prompt', label: ".eyebrow", quiet: ".lead", name: ".head,.stage-text h3,.reader .who",
-  main: ".btn.big:not(.ghost)", second: ".btn.ghost", card: ".card,.stage-text", rows: ".recap-list", row: ".recap-item", close: ".bye",
+  main: ".btn.big:not(.ghost)", second: ".btn.ghost", card: ".card,.stage-text", field: true, rows: ".recap-list", row: ".recap-item", close: ".bye",
   marks: { '.ic[data-stage="1"]': "bulb", '.ic[data-stage="2"]': "pen", '.ic[data-stage="3"]': "wrench", '.ic[data-stage="4"]': "flask", '.ic[data-stage="5"]': "rocket", '.ic[data-stage="6"]': "loop" },
   own: `:root:root{color-scheme:light dark;--stage-line:var(--st-deep);--mm-card:light-dark(#fffdfa,#1c2429);--bg:light-dark(#f7f4ef,#12181c);--surface:var(--mm-card);--ink:light-dark(#1c1a17,#ece7de);--line:light-dark(#e5ded2,#3a454b);--cool:light-dark(#235fd6,#8db2ff);--mid:light-dark(#8e3c8c,#dc9ada);--warm:light-dark(#b84e0a,#ffa76b);--accent:light-dark(#2f6fed,#8db2ff);--ok:light-dark(#1f8a5f,#1c7a54)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

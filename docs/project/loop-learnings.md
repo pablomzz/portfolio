@@ -2,6 +2,14 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270102: four readers of the interface, each with one point of view
+- Learned: axe found nothing on any page, and a person with a keyboard still lost the focus under a bar. A rule about one element does not see what covers it.
+- Learned: the check of the Tab key asked whether the look changes, not whether a person can see it. A ring of the colour of its own ground passed.
+- Learned: the same part, such as a field, had six shapes in eleven projects, because the studio had no name for it. A difference that no rule explains is a part that is missing.
+- Learned: a bare `#projects` meant two places, so the button Back took a person away from the cards that they were comparing.
+- **Rule or check changed:** `apps/quality-smoke.js` asks what covers the focus at 200 per cent, and measures the ring of an open view and the edge of a field. The plan is `docs/plan/270102-ui-architects.md`.
+- Open: a real phone and a real screen reader.
+
 ## 270102: the guardrails were off where the work is done
 
 - **Learned:** the hooks had more than 500 cases and three incidents behind them, and they did not run in the cloud tasks that do most of the work. Ask of each guard where it runs, and try it there. An empty log is a question, not good news.

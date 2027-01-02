@@ -78,13 +78,14 @@ function view(p, next, door, status) {
   const stage = (t, i) => `   <li><div>${both("h3", { en: STAGES[i].en[0], es: STAGES[i].es[0] })}${both("p", { en: STAGES[i].en[1], es: STAGES[i].es[1] })}</div>
     <div>${both("p", t)}<a href="${place(t.see)}" target="_blank" rel="noopener">${both("span", label(t.see))}<span class="vh">: ${both("span", { en: STAGES[i].en[0], es: STAGES[i].es[0] })}</span></a></div></li>`;
   const name = { en: p.name, es: p.es.name };
-  return ` <article data-of="${p.id}" aria-labelledby="${p.id}-how" style="--own:${p.colour}" hidden>
+  return ` <article data-of="${p.id}"${p.status === "decommissioned" ? ' class="past"' : ""} aria-labelledby="${p.id}-how" style="--own:${p.colour}" hidden>
   <header class="light">
-   <p class="top"><a class="back" href="#projects" data-es="Proyectos">Projects</a><button type="button" class="tongue" lang="es">Español</button></p>
+   <p class="top"><a class="back" href="#projects--${p.id}" data-es="Proyectos">Projects</a><button type="button" class="tongue" lang="es">Español</button></p>
    <h1 id="${p.id}-how" tabindex="-1"><span data-es="Cómo se hizo">How it was built</span><span class="vh">: </span>${both("b", name)}</h1>
    ${status(p)}
    ${both("p", line(p, s), ' class="say"')}
    <p class="act"><a ${door(p)}</span>&nbsp;${both("span", name)}</a></p>
+   <a class="look" ${door(p).split(">")[0]} tabindex="-1" aria-hidden="true"><img alt="" sizes="500px" width="1440" height="900"></a>
   </header>
   <section class="shows"><h2 data-es="Qué muestra de mi trabajo">What it shows about my work</h2>
    ${both("p", WHO, ' class="hands"')}

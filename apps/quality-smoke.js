@@ -939,6 +939,112 @@ const STORIES = [
     }
     is(!wrong.length, wrong);
   }],
+  // Found on 2 January 2027 by four readers of the interface, each with one point of view.
+  ...[["cordoba-cultural", "projects/cordoba-cultural/index.html"], ["ai-coach-kit", "projects/ai-coach-kit/index.html"], ["portfolio", "index.html#about"]].map(([id, at]) => [id, "the focus never hides under a bar that stays, also on the way back, at 200 per cent", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, at, { viewport: { width: 640, height: 450 }, reducedMotion: "reduce" });
+    const hidden = new Set(); let seen = 0;
+    for (const key of ["Tab", "Shift+Tab"]) for (let i = 0; i < 40; i += 1) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(25);
+      const said = await page.evaluate(() => {
+        const e = document.activeElement;
+        if (!e || e === document.body) return null;
+        const r = e.getBoundingClientRect();
+        if (r.width < 3) return null;
+        for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) for (const y of [0.15, 0.5, 0.85]) { const left = Math.max(0, r.left), t = document.elementFromPoint(left + (Math.min(innerWidth, r.right) - left) * x, r.top + r.height * y); if (t && (e.contains(t) || t.contains(e) || [...(e.labels || [])].some((l) => l.contains(t)))) return ""; }
+        return e.outerHTML.slice(0, 90);
+      });
+      if (said !== null) seen += 1;
+      if (said) hidden.add(said);
+    }
+    is(seen > 40 && !hidden.size, { seen, hidden: [...hidden].slice(0, 4) });
+    await context.close();
+  }]),
+  ...["cordoba-cultural", "noche-de-los-museos"].map((id) => [id, "the focus ring can be seen on the view that is open", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, `projects/${id}/index.html`);
+    for (let i = 0; i < 20 && !(await page.evaluate(() => document.activeElement.matches('[role=tab][aria-selected="true"]'))); i += 1) await page.keyboard.press("Tab");
+    const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { on: document.activeElement.matches('[role=tab][aria-selected="true"]'), ring: s.outlineColor, ground: s.backgroundColor, wide: parseFloat(s.outlineWidth) }; });
+    const light = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, [low, high] = [light(ring.ring), light(ring.ground)].sort((a, b) => a - b);
+    is(ring.on && ring.wide >= 2 && (high + 0.05) / (low + 0.05) >= 3, { ...ring, is: (high + 0.05) / (low + 0.05) });
+    await context.close();
+  }]),
+  ["job-funnel", "on a phone the place of a job is whole, and nothing lies over it", async (browser, origin, is) => {
+    const wrong = [];
+    for (const width of [320, 360, 390]) {
+      const { context, page } = await open(browser, origin, "projects/job-funnel/index.html", { viewport: { width, height: 740 }, isMobile: true, hasTouch: true });
+      await page.getByText("Look around first").click();
+      await page.waitForSelector(".board .card .tags.st", { state: "attached" });
+      wrong.push(...await page.evaluate((w) => [...document.querySelectorAll(".board .card")].flatMap((c) => {
+        const box = c.querySelector(".cf .tags.st"), buttons = [...c.querySelectorAll(".cf button")].filter((b) => b.checkVisibility()).map((b) => b.getBoundingClientRect());
+        return [...(box?.children || [])].filter((t) => t.checkVisibility()).map((t) => [t, t.getBoundingClientRect()]).filter(([t, r]) => t.scrollWidth > t.clientWidth + 1 || r.right > c.getBoundingClientRect().right || buttons.some((b) => r.left < b.right - 1 && r.right > b.left + 1 && r.top < b.bottom - 1 && r.bottom > b.top + 1)).map(([t]) => [w, t.textContent]);
+      }), width));
+      const inner = await page.evaluate(() => [...document.querySelectorAll(".col")].filter((c) => { const l = c.querySelector(".list") || c; return l.scrollHeight > l.clientHeight + 2; }).length);
+      if (inner) wrong.push([width, `${inner} columns with a scroll of their own`]);
+      await context.close();
+    }
+    is(!wrong.length, wrong.slice(0, 5));
+  }],
+  ["ai-coach-kit", "on a phone held sideways and on a tablet, one bar stays", async (browser, origin, is) => {
+    const stays = [];
+    for (const viewport of [{ width: 740, height: 360 }, { width: 768, height: 1024 }]) {
+      const { context, page } = await open(browser, origin, "projects/ai-coach-kit/index.html", { viewport, isMobile: true, hasTouch: true });
+      await page.evaluate(() => scrollTo(0, 900));
+      await page.waitForTimeout(400);
+      stays.push(await page.evaluate(() => [".top", ".tabbar"].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.max(0, Math.round(r.bottom)); })));
+      await context.close();
+    }
+    is(stays.every(([name, views]) => name === 0 && views >= 44 && views <= 70), stays);
+  }],
+  ["ai-signals", "on a phone a story starts on the first screen, and the text on how to read one is a press away", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/ai-signals/index.html", { viewport: { width: 360, height: 691 }, isMobile: true, hasTouch: true });
+    const top = await page.evaluate(() => document.querySelector(".story h3").getBoundingClientRect().top);
+    const folded = !(await page.getByText("Using AI is not the same as working better").isVisible());
+    await page.getByText("How to read a story").click();
+    is(top < 640 && folded && await page.getByText("Using AI is not the same as working better").isVisible(), { top, folded });
+    await context.close();
+  }],
+  ["survival-kit", "the words of the menu are large enough to read on a phone", async (browser, origin, is) => {
+    const small = [];
+    for (const at of ["projects/survival-kit/index.html", "projects/survival-kit/en/index.html"]) for (const [width, least] of [[320, 11], [360, 12], [390, 12]]) {
+      const { context, page } = await open(browser, origin, at, { viewport: { width, height: 740 } });
+      small.push(...await page.evaluate(([w, l]) => [...document.querySelectorAll(".abar .gnav small")].filter((e) => parseFloat(getComputedStyle(e).fontSize) < l).map((e) => [w, e.textContent]), [width, least]));
+      await context.close();
+    }
+    is(!small.length, small);
+  }],
+  // WCAG 1.4.11: the edge of a field has 3 to 1 on its ground. Every project that takes the part "field" has the same one.
+  ...["ai-signals", "movie-picks", "lo-justo", "ai-native-sdlc", "roleplay-academy"].map((id) => [id, "the edge of each field can be seen, in light and in dark, and its text has 16 pixels", async (browser, origin, is) => {
+    const weak = [];
+    for (const colorScheme of ["light", "dark"]) {
+      const { context, page } = await open(browser, origin, `projects/${id}/index.html`, { colorScheme });
+      weak.push(...await page.evaluate((mode) => {
+        const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const over = (colours) => { pen.clearRect(0, 0, 1, 1); for (const c of colours) { pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); } return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+        return [...document.querySelectorAll("input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea")].filter((e) => e.checkVisibility()).map((e) => {
+          const grounds = []; for (let p = e.parentElement; p; p = p.parentElement) grounds.unshift(getComputedStyle(p).backgroundColor);
+          const [a, b] = [over(["white", ...grounds]), over(["white", ...grounds, getComputedStyle(e).borderTopColor])].sort((x, y) => x - y);
+          return { mode, field: e.id || e.name || e.type, edge: +((b + 0.05) / (a + 0.05)).toFixed(2), text: parseFloat(getComputedStyle(e).fontSize) };
+        }).filter((x) => x.edge < 3 || x.text < 16);
+      }, colorScheme));
+      await context.close();
+    }
+    is(!weak.length, weak.slice(0, 4));
+  }]),
+  // The shared edge is for a field at rest. A field with the focus, or with a mistake, says so in the colour of its project.
+  ["job-funnel", "the search of the board changes its edge with the focus", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/job-funnel/index.html");
+    await page.getByText("Look around first").click();
+    const edge = () => page.evaluate(() => getComputedStyle(document.querySelector("#q")).borderTopColor), rest = await edge();
+    await page.focus("#q"); await page.waitForTimeout(400);
+    is(await edge() !== rest, rest);
+    await context.close();
+  }],
+  ["augenloop-toolkit", "a field with a mistake has another edge than the others", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/augenloop-toolkit/tools/target-condition.html");
+    const edges = await page.evaluate(async () => { const f = [...document.querySelectorAll("input[type=text],input:not([type]),textarea")].filter((e) => e.checkVisibility())[0], was = getComputedStyle(f).borderTopColor; f.setAttribute("aria-invalid", "true"); await new Promise((r) => setTimeout(r, 400)); return [was, getComputedStyle(f).borderTopColor]; });
+    is(edges[0] !== edges[1], edges);
+    await context.close();
+  }],
   ["survival-kit", "the cover leads with the first step, and the line on a chapter in Spanish comes before its titles", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
     const links = await page.locator("#home .hstart a").evaluateAll((all) => all.map((a) => [a.getAttribute("href"), parseFloat(getComputedStyle(a).fontSize)]));

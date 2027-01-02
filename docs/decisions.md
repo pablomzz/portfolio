@@ -16,6 +16,8 @@ What the owner decided, so that nobody has to ask twice. Add a line when a decis
 - The text font is Inter, in every project. AI Adoption Signals tried OpenDyslexic on 30 December 2026, and the owner went back to Inter the same day. [The studio](../apps/portfolio/STUDIO.md) has the other rules of the look.
 - Each text is in English and in Spanish. The Spanish says "vos" and names no gender ([conventions](../CLAUDE.md)).
 
+- On 2 January 2027 the owner asked for a team of UI architects. From then on, the button Back returns from a card to the four cards, and the page on a visitor's data stands alone. Each story has a picture, and the bar over a map has the light of that map. The fields, the notes and the buttons of the projects share one look ([plan](plan/270102-ui-architects.md)).
+
 ## The projects
 
 - An archived project still opens. It gets no new work. On 1 January 2027 the owner changed the word from "Decommissioned" to "Archived", and in Spanish to "Archivado". The value in the data is still `decommissioned`.

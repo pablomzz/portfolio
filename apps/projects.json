@@ -164,6 +164,7 @@
   "es": {"name": "Noche de los Museos", "label": "Útil para la ciudad", "line": "Caminatas entre 97 lugares en una noche de Córdoba, 2026.", "idea": "Una noche, 97 lugares, y nadie puede verlos todos. Hice este mapa para el público, para usarlo de noche y a pie.", "about": "Es el mapa de la edición 2026, del 13 de noviembre, y esa noche ya pasó. Tiene 24 recorridos armados desde Patio Olmos, los horarios de cada lugar y una forma de armar el tuyo.", "for": "Quienes quieren una noche entre museos y quienes piensan la próxima", "start": "Abrí Primera vez y elegí un recorrido.", "note": "La noche fue el 13 de noviembre de 2026. Es el mapa de un fan, no la página oficial."},
   "drawing": "moon",
     "colour": "#943d73",
+  "ground": "dark",
   "phone": {"left": 0, "top": 0, "width": 720},
   "needs": {"downloads": {}}
  },
@@ -193,6 +194,7 @@
   },
   "drawing": "map",
   "colour": "#5a3a99",
+  "ground": "light",
   "phone": {
    "left": 0,
    "top": 0,
@@ -217,6 +219,7 @@
   "es": {"name": "Vaivén", "label": "Cuándo dejar afuera la IA", "line": "Un kit de herramientas chicas para acercarse a otras personas.", "idea": "La IA ayudó a construir esta página, pero adentro no hay IA. El momento es de las personas que lo comparten.", "about": "Un toque empieza una herramienta: un mensaje para pedir ocho minutos, otro para alguien que extrañás, una canción por persona, preguntas para la mesa o 36 preguntas de a dos. Hay siete más a un toque, para una comida, una lectura en silencio o un grupo de ocho. Cada una dice de dónde sale su idea, y qué cosas nadie probó.", "for": "Una persona, dos o un grupo, desde dos minutos", "start": "Tocá una herramienta y empieza.", "note": "Lo que escribas queda en este navegador, hasta que lo mandes."},
   "drawing": "talk",
     "colour": "#c9372c",
+  "ground": "light",
   "phone": {"left": 272, "top": 66, "width": 800},
   "needs": {}
  },

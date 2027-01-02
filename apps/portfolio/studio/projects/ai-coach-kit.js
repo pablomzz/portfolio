@@ -8,7 +8,7 @@ module.exports = {
   name: ".pick-card strong,.nx strong,main .block>h3,.focus3>h3,#wl-h,.sp-t b,.intro h2",
   nav: ".subtabs", tab: ".subtab,.sidenav .tab,.tabs .tab", now: ".sidenav .tab[aria-selected=true],.tabs .tab[aria-selected=true]",
   main: ".btn:not(.ghost,.danger)", second: ".btn.ghost,.btn.danger,.trk,.tog",
-  card: "main .block,#sec-path .intro,.pick-card,.nx li,.welcome,.filters,#cards .card", press: ".pick-card", close: ".kit-quote",
+  card: "main .block,#sec-path .intro,.pick-card,.nx li,.welcome,.filters,#cards .card", press: ".pick-card", field: "main :is(input[type=text],input[type=search],input[type=date],input[type=number],input[type=url],input:not([type]),select,textarea)", close: ".kit-quote",
   marks: {
     '.pick-card[data-goal="aen"]': "people", '.pick-card[data-goal="ai"]': "wrench", '.pick-card[data-goal="safety"]': "shield", '.pick-card[data-goal="atl"]': "layers", '.pick-card[data-goal="fdpm"]': "path",
     ".focus3>h3": "sun", "#wl-h": "seed", "#sec-proof .block:nth-child(3)>h3": "flask", "#sec-proof .block:nth-child(4)>h3": "book", "#sec-field .block:nth-child(2)>h3": "people",
@@ -40,6 +40,9 @@ main .block>h3,.focus3>h3,#wl-h{font-size:1.25rem!important;line-height:1.3!impo
 .trk[aria-pressed=true]{background:color-mix(in oklab,var(--st-own) 14%,var(--st-paper))!important;color:var(--st-ink)!important;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--st-own) 45%,transparent)}
 .kit-quote{font-size:1.0625rem!important}.kit-foot{border-top-color:var(--st-line)!important;padding-top:28px;margin-top:48px}
 .wl-art{display:none}.welcome{grid-template-columns:minmax(0,1fr)!important}.wl-n{background:none!important;box-shadow:none!important;font-weight:500!important;letter-spacing:.1em;color:var(--st-soft)}
+/* The focus and a jump to a title stop under the bars that stay. Without the menu at the left, the name of the kit scrolls away, and the row of views stays. */
+html{scroll-padding-top:calc(var(--top-h) + 12px)!important}
+@media(max-width:899px),(max-height:560px){.top{position:relative!important;top:auto!important}.tabbar{top:0!important}}
 @media(max-width:760px){.st-band{--st-clear:64px;--st-out:16px}.st-title{font-size:2rem!important}.today-h{gap:14px}}
 `,
 };
