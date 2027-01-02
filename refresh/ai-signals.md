@@ -19,7 +19,9 @@
    Take both only from the source, opened again. When the source does not say, write "Not said." and then who ran it, if it says that.
    Add no score of strength.
 5. Write `says` in our own words, with the number and who it describes. Write `care`: what the number does not show.
-6. Write `why` for an AI champion. Add `try` only when one small step follows from the story.
+   When the page that we read is not the original, add `original` with the address of the study, if you opened it.
+   A source in Spanish has a name that ends in "(in Spanish)". The Spanish page leaves those words out.
+6. Write `why` for an AI champion, with no number of the source in it: the page calls it its own view, and the data test stops a number there. Add `try` only when one small step follows from the story.
 7. Keep a headline honest when it travels alone: it says whose finding it is.
    It claims no more than the source: exposure to AI is not use of it, and one leader's plan is not the plan of all.
 8. Read the headlines and notes as an editor would. No AI that "thinks" or "wants", no hype, and no doom.

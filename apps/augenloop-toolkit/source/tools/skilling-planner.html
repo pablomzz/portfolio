@@ -156,7 +156,7 @@ input[type=range]{min-height:24px}
     <div><label class="l" for="cCur">Currency</label><select id="cCur"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="ARS">ARS $</option><option value="MXN">MXN $</option><option value="COP">COP $</option><option value="BRL">BRL R$</option></select></div>
     <div><label class="l" for="cHrs">Training hours / person / week</label><input id="cHrs" type="number" min="0" step="0.5" value="3"></div>
     <div><label class="l" for="cWk">Training weeks</label><input id="cWk" type="number" min="1" max="52" value="10"></div>
-    <div><label class="l" for="cRate">Loaded cost / hour (<span id="cCurL">EUR</span>)</label><input id="cRate" type="number" min="0" value="55"></div>
+    <div><label class="l" for="cRate">Loaded cost / hour (<span id="cCurL">EUR</span>)</label><input id="cRate" type="number" min="0" step="any" value="55"></div>
     <div><label class="l" for="cScale">People to roll out to</label><input id="cScale" type="number" min="1" value="200"></div>
     <div><label class="l" for="cSave">Hours saved / adopter / week at full ramp (assumption)</label><input id="cSave" type="number" min="0" step="0.5" value="2"></div>
     <div><label class="l" for="cAdopt">Adoption rate % (assumption)</label><input id="cAdopt" type="number" min="0" max="100" value="65"></div>

@@ -32,6 +32,8 @@ npm run test:funnel                          # opens each view in Chromium
 
 Signing in and the Claude buttons work only on claude.ai. On the site, `site/away.js` leads each of those buttons there. What a person saves stays in the browser.
 
+A visitor with no CV at hand can try an example CV of a made-up person. The button is there only while the board and the CV view have no CV.
+
 ## Change it and publish it
 
 1. Change the code in `site/`, and run the check and the browser test.

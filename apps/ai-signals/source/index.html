@@ -44,6 +44,11 @@ h3:focus,h2:focus{outline:none}
 .picks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:12px 0 0}
 .picks label{display:block;font-size:.875rem;color:var(--soft)}
 .picks select{display:block;width:100%;min-height:44px;margin-top:4px;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:8px 10px;color:var(--ink);font-size:.9375rem}
+.find{display:flex;gap:8px;margin:12px 0 0}
+.find input{flex:1 1 0;min-width:0;min-height:44px;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;font-size:1rem}.find input::placeholder{color:var(--soft);opacity:1}
+.find .btn{display:none}
+/* On a phone the three lists wait behind one button, so the first story shows sooner. */
+@media (max-width:600px){.find .btn{display:inline-flex;flex:none}.picks:not(.open){display:none}}
 .found{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 0;font-size:.875rem;color:var(--soft)}
 .found p{margin:0}
 .group>h2{margin:28px 0 12px;font-size:1.05rem;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -93,7 +98,11 @@ h3:focus,h2:focus{outline:none}
 <main class="wrap" id="main">
   <section class="filters" aria-label="Filters">
     <div class="topics" id="jobs" role="group" aria-label="What you want to do"></div>
-    <div class="picks">
+    <div class="find">
+      <input type="search" id="words" aria-label="Search the stories" placeholder="Search the stories" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="btn" id="open" aria-expanded="false" aria-controls="picks">More filters</button>
+    </div>
+    <div class="picks" id="picks">
       <label>How recent
         <select id="age">
           <option value="">Any time</option>
@@ -146,7 +155,16 @@ const AREA={americas:["latam","us-canada"],latam:["latam"],emea:["emea"],apac:["
 const PAGE=10;
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const state={job:"",age:"",kind:"",region:"",shown:PAGE};
+const state={job:"",age:"",kind:"",region:"",words:"",shown:PAGE};
+/* What each filter can hold. No name stands in two of them, so an address needs only the names: #only-spread-latam. */
+const PICKS={job:Object.keys(JOB),age:["7","30"],kind:Object.keys(KIND),region:Object.keys(AREA)};
+const picked=()=>Object.keys(PICKS).filter((k)=>state[k]);
+/* The address never holds the words that a person typed. They stay in this tab only. */
+const placeOf=()=>picked().length?"only-"+picked().map((k)=>state[k]).join("-"):"";
+const picksOf=(place)=>{
+  const names=place.startsWith("only-")?place.split("-"):[];
+  return Object.fromEntries(Object.entries(PICKS).map(([k,all])=>[k,all.find((x)=>names.includes(x))||""]));
+};
 
 /* ---- days: the one of today is the day of Córdoba, three hours behind Greenwich all year ---- */
 const today=()=>new Date((window.__ts||Date.now())-3*36e5).toISOString().slice(0,10);
@@ -164,17 +182,33 @@ const GROUPS=[{id:"week",upTo:7,title:"This week"},{id:"month",upTo:30,title:"Ea
 
 /* ---- which stories show: newest first, by the day of the source ---- */
 const STORIES=D.stories.map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date)||a.i-b.i).map((x)=>x.s);
-const fits=(s,job=state.job)=>(!job||s.jobs.includes(job))&&(!state.age||daysSince(s.date)<=Number(state.age))&&(!state.kind||s.kind===state.kind)&&(!state.region||AREA[state.region].includes(s.region));
+const plain=(text)=>text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+/* Each story as one text without accents, for the search: the browser's own search cannot see a story that is not on the screen. */
+/* The words for a region and for a country that a story names in another form, such as "Argentine". Nobody reads this list on the page. */
+const WHERE={latam:"latin america latina latinoamerica latam",'us-canada':"united states estados unidos usa canada north america",emea:"emea europe europa",apac:"apac asia pacific pacifico"};
+const ALSO=[[/argentin/,"argentina"],[/mexic/,"mexico"],[/brazil|brasil/,"brazil brasil"],[/chile/,"chile"],[/colombia/,"colombia"],[/spanish|espan/,"spain espana"],[/german|aleman/,"germany alemania"]];
+const TEXT=new Map(STORIES.map((s)=>{const own=plain([...Object.values(s[LANG]),...tagsOf(s)].join(" "));return [s.id,[own,WHERE[s.region]||"",plain(KIND[s.kind]||""),...ALSO.filter(([w])=>w.test(own)).map(([,name])=>name)].join(" ")]}));
+/* A word of three letters or fewer has to start a word: EY is not in "they". A plural finds the singular too. */
+const has=(text,w)=>w.length<4?(" "+text.replace(/[^\p{L}\p{N}#]+/gu," ")+" ").includes(" "+w)||!w:text.includes(w)||w.length>4&&w.endsWith("s")&&text.includes(w.slice(0,-1));
+const says=(s,words)=>plain(words).trim().split(/\s+/).every((w)=>has(TEXT.get(s.id),w));
+const fits=(s,o=state)=>(!o.job||s.jobs.includes(o.job))&&(!o.age||daysSince(s.date)<=Number(o.age))&&(!o.kind||s.kind===o.kind)&&(!o.region||AREA[o.region].includes(s.region))&&says(s,o.words);
 const found=()=>STORIES.filter((s)=>fits(s));
 const counted=(n)=>n===1?"1 story":`${n} stories`;
-const countOf=(job)=>STORIES.filter((s)=>fits(s,job)).length;
+/* How many stories show when one filter changes and the others stay. */
+const countWith=(key,value)=>STORIES.filter((s)=>fits(s,{...state,[key]:value})).length;
+const countOf=(job)=>countWith("job",job);
 const addressOf=(s)=>`${D.site}${D.folder}${s.id}/${LANG}/`;
 /* LinkedIn's share page takes an address and no text. Its feed page takes a text too, but the phone app may drop it. So a computer
    gets the feed page, a phone gets the share page, and both get the text of the post in the clipboard. */
 const PHONE=typeof matchMedia==="function"&&matchMedia("(pointer:coarse)").matches;
 function postOf(s){
   const t=s[LANG];
-  return [t.title,`For AI champions: ${t.why}`,t.try?`Try this: ${t.try}`:"",`Before you repeat it: ${t.care}`,`Source: ${s.source}`,addressOf(s),tagsOf(s).join(" ")].filter(Boolean).join("\n\n");
+  return [t.title,`For AI champions: ${t.why}`,t.try?`Try this: ${t.try}`:"",`Before you repeat it: ${t.care}`,`Source: ${t.source}`,addressOf(s),tagsOf(s).join(" ")].filter(Boolean).join("\n\n");
+}
+/* For the notes, the chat or the mail of a meeting: what the source found, with what a careful listener asks. */
+function meetingOf(s){
+  const t=s[LANG];
+  return [t.title,`What it says: ${t.says}`,`Who is behind it: ${t.behind}`,`Before you repeat it: ${t.care}`,t.try?`Try this: ${t.try}`:"",`Source: ${t.source}, ${s.url}`,`This story: ${addressOf(s)}`].filter(Boolean).join("\n");
 }
 function shareLinks(s,phone=PHONE){
   const at=encodeURIComponent(addressOf(s)),title=encodeURIComponent(s[LANG].title);
@@ -196,10 +230,11 @@ function card(s){
     </div>
     <p class="care"><strong>Before you repeat it:</strong> ${esc(t.care)}</p>
     <p class="tags">${s.jobs.map((j)=>`<button type="button" class="tag" data-job="${j}" aria-label="Show only: ${TAG[j]}">${TAG[j]}</button>`).join(" ")}</p>
-    <p class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">Read the source: ${esc(s.source)}</a><span class="kind">${KIND[s.kind]}</span></p>
+    <p class="src"><a href="${esc(s.url)}" target="_blank" rel="noopener">Read the source: ${esc(t.source)}</a>${s.original?`<a href="${esc(s.original)}" target="_blank" rel="noopener" aria-label="Open the original: ${esc(t.title)}">Open the original</a>`:""}<span class="kind">${KIND[s.kind]}</span></p>
     <div data-story="${s.id}" data-name="${esc(t.title)}"></div>
     <div class="share">
       ${out(to.linkedin,"main","Share on LinkedIn","Share on LinkedIn",` data-post="${s.id}"`)}
+      <button type="button" class="btn" data-meet="${s.id}" aria-label="Copy for your meeting: ${esc(t.title)}">Copy for your meeting</button>
       <button type="button" class="btn" data-copy="${s.id}" aria-label="Copy the link: ${esc(t.title)}">Copy the link</button>
       ${out(to.whatsapp,"btn","WhatsApp","Share on WhatsApp")}
       ${out(to.x,"btn","X","Share on X")}
@@ -222,12 +257,11 @@ function show(){
   for(const li of document.querySelectorAll(".story"))li.hidden=!visible.has(li.id);
   for(const g of document.querySelectorAll(".group"))g.hidden=!g.querySelector(".story:not([hidden])");
   $("#count").textContent=counted(list.length);
-  const filtered=Boolean(state.job||state.age||state.kind||state.region);
-  $("#clear").hidden=!filtered;
+  $("#clear").hidden=!(picked().length||state.words.trim());
   $("#wide").hidden=!state.region;
   $("#more").hidden=list.length<=state.shown;
   $("#none").hidden=list.length>0;
-  $("#none").textContent=list.length?"":`No story fits these filters. The newest one is from ${fullDay(STORIES[0].date)}.`;
+  $("#none").textContent=list.length?"":state.words.trim()?"No story has these words. Try fewer words, or clear the filters.":`No story fits these filters. The newest one is from ${fullDay(STORIES[0].date)}.`;
   for(const b of document.querySelectorAll("#jobs button")){
     // Each button says how many stories it would show with the other filters as they are.
     const id=b.dataset.job,n=countOf(id);
@@ -235,14 +269,42 @@ function show(){
     b.setAttribute("aria-label",`${id?TAG[id]:"All"}, ${counted(n)}`);
     b.setAttribute("aria-pressed",String(id===state.job));
   }
-  for(const id of ["age","kind","region"])$("#"+id).value=state[id];
+  for(const id of LISTS){
+    for(const o of $("#"+id).options){
+      const n=countWith(id,o.value);
+      o.textContent=`${NAMES.get(o)} (${n})`;
+      o.disabled=!n&&o.value!==""&&o.value!==state[id];
+    }
+    $("#"+id).value=state[id];
+  }
+  const more=LISTS.filter((id)=>state[id]).length;
+  $("#open").textContent=more?`More filters: ${more}`:"More filters";
+  if($("#words").value!==state.words)$("#words").value=state.words;
 }
 
-const clear=()=>Object.assign(state,{job:"",age:"",kind:"",region:"",shown:PAGE});
+const LISTS=["age","kind","region"],NAMES=new Map();
+const clear=()=>Object.assign(state,{job:"",age:"",kind:"",region:"",words:"",shown:PAGE});
 
-/* A shared link asks for one story: every filter goes, and the page moves to it. */
+/* A change of the filters goes into the address, which a reload, a change of language and a friend open again. The words wait in this tab. */
+function pick(change){
+  Object.assign(state,{shown:PAGE},change);
+  show();
+  const place=placeOf();
+  try{if(location.hash.slice(1)!==place)history.replaceState(history.state,"",location.pathname+location.search+(place&&"#"+place))}catch(e){/* this place keeps its address */}
+  try{sessionStorage.setItem("search",JSON.stringify({place,words:state.words}))}catch(e){/* the browser keeps nothing here */}
+}
+function wordsAt(place){
+  try{const was=JSON.parse(sessionStorage.getItem("search"));return was&&was.place===place&&typeof was.words==="string"?was.words:""}catch(e){return ""}
+}
+
+/* A shared link asks for some filters, or for one story. For a story every filter goes, and the page moves to it. */
 function fromHash(){
   const id=location.hash.slice(1),at=STORIES.findIndex((s)=>s.id===id);
+  if(id.startsWith("only-")){
+    Object.assign(state,picksOf(id),{words:wordsAt(id),shown:PAGE});
+    show();
+    return true;
+  }
   if(at<0)return false;
   clear();
   state.shown=Math.max(PAGE,at+1);
@@ -272,14 +334,16 @@ async function copy(box,text,done,failed,name){
 }
 const storyOf=(id)=>STORIES.find((x)=>x.id===id);
 const copyLink=(button)=>copy(button.closest(".share"),addressOf(storyOf(button.dataset.copy)),"The link is copied.","This browser did not copy it. Select the link and copy it.","Link of the story");
+const copyMeeting=(button)=>copy(button.closest(".share"),meetingOf(storyOf(button.dataset.meet)),"The text for your meeting is copied.","This browser did not copy it. Select the text and copy it.","Text for your meeting");
 const copyPost=(link)=>copy(link.closest(".share"),postOf(storyOf(link.dataset.post)),"The post text is copied too. If LinkedIn opens with no text, paste it.","This browser did not copy the post. Select the text and copy it.","Text of the post");
 
 function start(){
   $("#jobs").innerHTML=[["","All"],...Object.entries(TAG)].map(([id,name])=>`<button type="button" class="chip" data-job="${id}" aria-pressed="false">${name} <span class="n"></span></button>`).join("");
   $("#kind").insertAdjacentHTML("beforeend",Object.entries(KIND).filter(([id])=>STORIES.some((s)=>s.kind===id)).map(([id,name])=>`<option value="${id}">${name}</option>`).join(""));
   $("#read").textContent=`Newest story: ${fullDay(STORIES[0].date)}. Sources read on ${fullDay(D.checked)}.`;
+  for(const id of LISTS)for(const o of $("#"+id).options)NAMES.set(o,o.textContent);
   draw();
-  if(!fromHash())show();
+  if(!fromHash()){state.words=wordsAt("");show()}
 }
 
 document.addEventListener("click",(e)=>{
@@ -288,7 +352,7 @@ document.addEventListener("click",(e)=>{
   const b=e.target.closest&&e.target.closest("button");
   if(!b)return;
   if(b.dataset.job!==undefined){
-    state.job=b.dataset.job;state.shown=PAGE;show();
+    pick({job:b.dataset.job});
     // A hashtag on a story leads to its button, which shows what is picked and lets a reader undo it.
     if(b.classList.contains("tag")){
       // Focus alone can leave the button half out of the row on a phone, so the row moves too.
@@ -299,7 +363,9 @@ document.addEventListener("click",(e)=>{
     return;
   }
   if(b.dataset.copy){copyLink(b);return}
-  if(b.id==="clear"){clear();show();$("#jobs button").focus();return}
+  if(b.dataset.meet){copyMeeting(b);return}
+  if(b.id==="clear"){clear();pick({});$("#jobs button").focus();return}
+  if(b.id==="open"){b.setAttribute("aria-expanded",String($("#picks").classList.toggle("open")));return}
   if(b.closest("#more")){
     const next=found()[state.shown];
     state.shown+=PAGE;
@@ -307,7 +373,9 @@ document.addEventListener("click",(e)=>{
     if(next)document.querySelector(`#${next.id} h3`).focus();
   }
 });
-for(const id of ["age","kind","region"])$("#"+id).addEventListener("change",(e)=>{state[id]=e.target.value;state.shown=PAGE;show()});
+for(const id of LISTS)$("#"+id).addEventListener("change",(e)=>pick({[id]:e.target.value}));
+$("#words").addEventListener("input",(e)=>pick({words:e.target.value}));
+$("#words").addEventListener("keydown",(e)=>{if(e.key==="Enter"&&PHONE)e.target.blur()});   // the keyboard goes, and the stories show
 addEventListener("hashchange",fromHash);
 start();
 </script>

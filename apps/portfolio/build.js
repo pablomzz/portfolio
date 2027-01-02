@@ -129,6 +129,7 @@ function page(projects, site) {
     slides: [start.slide(projects, { site, colour: about.COLOUR, door: (p, ...words) => door(p, site, ...words), status, mark, part, sizes: SIZES.card }), ...projects.map((p) => slide(p, site)), about.slide()].join("\n"),
     hub: site ? site.address : HUB,
     site: Boolean(site),
+    short: JSON.stringify(Object.fromEntries(Object.entries(site?.short || {}).map(([id, name]) => [name, id]))),
     home: JSON.stringify(site ? null : { address: HOME.address, here: WHOLE }),
     claude: JSON.stringify(Object.fromEntries((site?.claude || []).map((id) => [id, `${HUB}#${MARK}${id}`]))),
     saved: script("saved.js"),

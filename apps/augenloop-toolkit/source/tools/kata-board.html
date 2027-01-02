@@ -139,7 +139,7 @@ function render(){var a=visible(),h="";
   '<div class="gap" role="progressbar" aria-valuenow="'+pc+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progress from baseline to target"><i style="width:'+pc+'%;background:'+col+'"></i></div><span class="mono">'+(p==null?(num(t.cur)==null?"current not yet measured":"set target to see gap"):pc+"% of the way from baseline "+fmt(t.base,t.unit))+'</span></div>'+
   '<div class="f"><b>Obstacle being worked</b>'+(t.obstacle?esc(t.obstacle):'<span style="color:var(--muted)">Not chosen yet · decide in the next coaching session</span>')+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles ('+t.cands.length+')</b><ul class="cand">'+t.cands.map(function(c){return '<li>'+esc(c)+'</li>'}).join("")+'</ul></div>':'')+'<div class="f"><b>Current experiment</b>'+(t.exp?esc(t.exp):'<span style="color:var(--muted)">None yet</span>')+'</div>'+
   '<div class="f"><b>Next go and see</b>'+esc(t.next||"—")+(t.last?' <span class="mono">· last reflection '+esc(t.last)+'</span>':'')+'</div>'+
-  '<div class="acts"><button data-a="edit" data-id="'+t.id+'">Edit</button><button data-a="coach" data-id="'+t.id+'">Coach now</button><button data-a="arch" data-id="'+t.id+'">'+(t.archived?"Restore":"Archive")+'</button>'+(t.archived?'<button data-a="del" data-id="'+t.id+'">Delete</button>':'')+'</div></article>'});
+  '<div class="acts"><button data-a="edit" data-id="'+esc(t.id)+'">Edit</button><button data-a="coach" data-id="'+esc(t.id)+'">Coach now</button><button data-a="arch" data-id="'+esc(t.id)+'">'+(t.archived?"Restore":"Archive")+'</button>'+(t.archived?'<button data-a="del" data-id="'+esc(t.id)+'">Delete</button>':'')+'</div></article>'});
  $("board").innerHTML=h||'<div class="card empty">'+($("showArch").checked?"No archived teams.":"No teams yet — add one or import a target condition.")+'</div>';
  var act=st.teams.filter(function(t){return !t.archived}),ov=act.filter(function(t){return status(t)[0]==="over"}).length;
  $("summary").textContent=act.length+" active teams · "+ov+" overdue reflection"+(ov===1?"":"s");
@@ -182,7 +182,7 @@ function start(t){if(num(t.base)==null&&num(t.cur)!=null)t.base=num(t.cur)}
 function mapTC(o,name){return{id:uid(),imported:true,sample:!!o.sample,notes:[],name:name||str(o.team)||str(o.challenge).slice(0,40)||"Imported team",tc:str(o.statement||o.targetCondition||o.tc),metric:str(o.metric||o.outcome),unit:str(o.unit),base:o.baseMeasured===false?null:num(o.base!=null?o.base:o.baseline),cur:measured(o),target:num(o.value!=null?o.value:o.target),due:validDate(o.date||o.due),obstacle:"",cands:allObs(o.obstacles||o.obstacle),exp:"",next:addDays(7),last:""}}
 $("impBtn").onclick=function(){$("impForm").reset();$("impErr").textContent="";$("obsPick").hidden=true;hideToast();$("impDlg").showModal()};
 function prepObs(){var v=$("impTxt").value;if(v.indexOf("AUGENLOOP-OBS:")<0){$("obsPick").hidden=true;return null}var list;try{list=decodeOBS(v)}catch(x){$("obsPick").hidden=true;return null}
- var act=st.teams.filter(function(t){return !t.archived});var cur=$("impTeam").value;$("impTeam").innerHTML=act.map(function(t){return '<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+esc(t.name)+'</option>'}).join("");
+ var act=st.teams.filter(function(t){return !t.archived});var cur=$("impTeam").value;$("impTeam").innerHTML=act.map(function(t){return '<option value="'+esc(t.id)+'"'+(t.id===cur?' selected':'')+'>'+esc(t.name)+'</option>'}).join("");
  if($("obsList").dataset.src!==v){$("obsList").dataset.src=v;$("obsList").innerHTML=list.map(function(c,i){return '<label class="ch"><input type="checkbox" checked value="'+i+'"> '+esc(c)+'</label>'}).join("")}
  $("obsPick").hidden=false;return list}
 $("impTxt").addEventListener("input",prepObs);
@@ -196,13 +196,14 @@ $("impForm").addEventListener("submit",function(e){if(e.submitter&&e.submitter.v
   var same=st.teams.filter(function(x){return !x.archived&&x.name.trim().toLowerCase()===name.toLowerCase()})[0];
   if(same){if(!confirm('A team called "'+same.name+'" already exists. Add this one as a separate team?')){e.preventDefault();return}}
   else if(!confirm('Add team "'+name+'" with target condition: '+(nt.tc||"(none)")+"?")){e.preventDefault();return}
-  st.teams.push(nt);save();render();toast("Imported "+nt.name+" · "+(nt.cands.length?nt.cands.length+" candidate obstacle(s), ":"")+"decide obstacle and first experiment in the first coaching session")}catch(x){e.preventDefault();$("impErr").textContent=x.message}});
+  st.teams.push(nt);save();render();toast("Imported "+nt.name+" · "+(nt.cands.length?nt.cands.length+" candidate obstacle(s), ":"")+"decide obstacle and first experiment in the first coaching session")}catch(x){e.preventDefault();$("impErr").textContent=x.asked?"":x.message}});
 // round
-var R={ids:[],i:0,sec:0,run:false,tick:null,ans:[]};
+var R={ids:[],i:0,sec:0,run:false,tick:null,ans:[]},ON="Working on: ";
+function line(v){return String(v||"").replace(/\s+/g," ").trim()}
 function startRound(only){var ids=only?[only]:st.teams.filter(function(t){return !t.archived}).sort(function(x,y){return urgency(y)-urgency(x)}).map(function(t){return t.id});if(!ids.length){toast("No active teams");return}
  R.ids=ids;R.i=0;$("board").style.display="none";$("summary").style.display="none";$("round").classList.add("on");showTeam();$("round").scrollIntoView({block:"start"})}
 function showTeam(){var t=find(R.ids[R.i]);R.sec=0;R.typed=false;hideToast();var last=(t.notes||[]).slice(-1)[0];R.refl=!!t.exp;R.r=["","","",""];
- R.ans=[t.tc?t.tc+(t.target!=null?" ("+(t.metric||"metric")+" "+t.target+" "+(t.unit||"")+(t.due?" by "+t.due:"")+")":""):"",num(t.cur)!=null?(t.metric||"Current")+": "+t.cur+" "+(t.unit||""):"",t.obstacle?"Working on: "+t.obstacle:"","",""];
+ R.ans=[t.tc?t.tc+(t.target!=null?" ("+(t.metric||"metric")+" "+t.target+" "+(t.unit||"")+(t.due?" by "+t.due:"")+")":""):"",num(t.cur)!=null?(t.metric||"Current")+": "+t.cur+" "+(t.unit||""):"",t.obstacle?ON+t.obstacle:"","",""];
  if(R.refl)R.r=[t.exp,(t.exp.match(/expect[^.]*\.?/i)||[""])[0],"",""];R.run=true;$("rPause").textContent="Pause";
  $("rPos").textContent="Team "+(R.i+1)+" of "+R.ids.length+(t.sample?" · sample":"");$("rName").textContent=t.name;
  var s=status(t);$("rCtx").innerHTML='<span class="pill '+s[0]+'">'+esc(s[1])+'</span><span class="pill">'+esc(t.metric||"metric")+': '+fmt(t.cur,t.unit)+' → '+fmt(t.target,t.unit)+'</span><div class="f"><b>Target condition</b>'+esc(t.tc||"—")+'</div><div class="f"><b>Obstacle</b>'+esc(t.obstacle||"not chosen yet")+' &nbsp;<b style="display:inline">The experiment</b> '+esc(t.exp||"none yet")+'</div>'+(t.cands&&t.cands.length?'<div class="f"><b>Candidate obstacles</b>'+t.cands.map(esc).join(" · ")+'</div>':'');
@@ -220,6 +221,10 @@ $("rQs").addEventListener("input",function(e){var q=e.target.dataset.q,r=e.targe
 $("rQs").addEventListener("focusin",function(e){var li=e.target.closest("li");if(!li)return;[].forEach.call($("rQs").children,function(n){n.classList.toggle("cur",n===li)})});
 $("rPause").onclick=function(){R.run=!R.run;this.textContent=R.run?"Pause":"Resume"};
 function commit(){var t=find(R.ids[R.i]);if(!t)return;var c=num($("rCur").value);if(c!=null){t.cur=c;start(t)}
+ // The third answer is the obstacle of the card, and the fourth one its experiment. An empty answer changes nothing.
+ var ob=line(line(R.ans[2]).replace(ON.trim(),"")),ex=line(R.ans[3]),old=t.obstacle;
+ if(ob&&ob!==old){t.cands=(t.cands||[]).filter(function(c){return c!==ob});if(old&&t.cands.indexOf(old)<0)t.cands.push(old);t.obstacle=ob}
+ if(ex)t.exp=ex;
  var learned=R.refl?R.r[3].trim():"x";
  if(R.refl&&!learned){t.pendingLearn=true;toast(t.name+": learning not recorded, so the reflection stays overdue")}else{t.pendingLearn=false;t.last=today();t.next=$("rNext").value||t.next}
  if(R.ans.some(Boolean)||R.r.some(Boolean)){t.notes=t.notes||[];t.notes.push({date:today(),mins:Math.max(1,Math.round(R.sec/60)),a:R.ans.slice(),r:R.refl?R.r.slice():null})}save()}

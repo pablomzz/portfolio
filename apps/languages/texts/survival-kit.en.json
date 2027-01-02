@@ -1335,7 +1335,7 @@
  "Desenchufá equipos para evitar picos al volver": "Unplug devices to avoid surges when power returns",
  "Hidratate, ropa clara, quedate en la parte más fresca": "Drink water, wear light colours, stay in the coolest part",
  "Nada de generadores ni braseros adentro": "No generators or braziers indoors",
- "Revisá alimentos: si estuvieron más de 4 h a más de 5 °C, descartalos": "Check food: if it was above 5 °C for more than 4 h, throw it away",
+ "Revisá los alimentos: tirá carne, leche y comida cocida si p…#d90bea9d": "Check the food: throw away meat, milk and cooked food after more than 4 h without power, or more than 2 h above 5 °C",
  "Reclamá a EPEC con el número de la factura": "Report it to EPEC with the number on your bill",
  "Tormenta, granizo, crecida": "Storm, hail, flood",
  "Activá alertas del SMN": "Switch on SMN alerts",
@@ -2919,5 +2919,8 @@
  "Escobar, Buenos Aires": "Escobar, Buenos Aires",
  "Nacieron cuatro pichones de guacamayo maracaná": "Four blue-winged macaw chicks were born",
  "La especie no registra ejemplares en libertad en el país des…#a73418fc": "The country has had no record of this species in the wild for almost 40 years. The chicks, born at Fundación Temaikèn, will later go to a reserve in Misiones.",
- "El Doce": null
+ "El Doce": null,
+ "Este navegador no guarda lo que marcás acá. Al cerrar la página, se pierde.": "This browser does not save what you mark here. It is lost when you close the page.",
+ "Deshacer": "Undo",
+ "Imprimir el plan": "Print the plan"
 }

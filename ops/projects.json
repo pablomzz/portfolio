@@ -24,7 +24,7 @@
  },
  "noche-de-los-museos": {
   "risk": "routine", "why": "A wrong time or distance sends a person to a closed door. The 2026 night is over.",
-  "checks": ["node tools/cases.js apps/noche-de-los-museos", "node apps/check-pages.js"],
+  "checks": ["node tools/cases.js apps/noche-de-los-museos", "node apps/cordoba-cultural/data-test.js", "node apps/check-pages.js"],
   "browser": ["npm run test:portfolio"]
  },
  "cordoba-cultural": {

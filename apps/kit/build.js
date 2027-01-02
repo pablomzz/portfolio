@@ -8,6 +8,13 @@ const path = require("path");
 const { page: kitPage } = require("../../tools/assemble.js");
 const content = require("./content.js");
 
+// A browser prints with no dark ground, so the dark look prints with the colors of the light one, from the same source.
+function printLight(css) {
+  const [all, colors] = css.match(/html:root\[data-kit-theme="light"\]\{([^}]*)\}/) || [];
+  if (!all) throw new Error("the kit has no light colors, and the print rules need them");
+  return `@media print{html:root[data-kit-theme="dark"]{${colors}}}`;
+}
+
 const own = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 // A link on the Overview, a tab in Learn, a button on Today or the footer opens these views, so the menu leaves them out.
 const QUIET = ["recall", "change", "side", "careers", "how", "notes"];
@@ -78,7 +85,7 @@ function kit(full) {
       "nextHTML()"],
     ['$t("Choose your own plan")', '$t("See all five plans")'],
     ["/* ================= boot ================= */", own("page.js") + "\n/* ================= boot ================= */"],
-    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}</style>\n${full ? `<script>\n${content.script()}</script>\n` : ""}<script id="theme-early">`],
+    ['</style>\n<script id="theme-early">', `</style>\n<style>${own("page.css")}${printLight(out)}</style>\n${full ? `<script>\n${content.script()}</script>\n` : ""}<script id="theme-early">`],
     // A date that is no date shows nothing. It came from a damaged store, and it stopped the whole view.
     ['MF=new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"});', 'MF=(f=>({format:d=>isNaN(d)?"":f.format(d)}))(new Intl.DateTimeFormat(KIT_LOCALE,{month:"short",day:"numeric"}));'],
     // The notes about an item show whole. content.js holds their length.

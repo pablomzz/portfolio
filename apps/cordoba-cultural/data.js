@@ -26,6 +26,7 @@ function rule(w, name, bad) {
   if (w.on !== undefined ? !real(w.on) || w.from || w.to || w.days : !real(w.from) && w.from !== undefined) bad.push(`${name}: a date is not right: ${JSON.stringify(w)}`);
   if (w.to !== undefined && (!real(w.to) || (w.from && w.to < w.from))) bad.push(`${name}: its last day is not right: ${w.to}`);
   if (w.days && (!w.days.length || w.days.some((d) => !Number.isInteger(d) || d < 0 || d > 6))) bad.push(`${name}: a day of the week goes from 0, Sunday, to 6`);
+  if (w.holidays !== undefined && (w.holidays !== true || !w.days)) bad.push(`${name}: holidays is true, and it goes with days of the week`);
   for (const h of [w.at, w.until]) if (h !== undefined && !HOUR.test(h)) bad.push(`${name}: ${h} is not a time`);
   if (w.until !== undefined && !(w.at < w.until)) bad.push(`${name}: it ends before it starts: ${w.at}, ${w.until}`);
 }
@@ -69,6 +70,7 @@ function problems({ places, activities, routes, sources }) {
     if (!ids.has(a.place)) bad.push(`${a.id} is at a place that is not on the map: ${a.place}`);
     if (!a.when || !a.when.length) bad.push(`${a.id} does not say when`);
     if (a.price !== undefined && !(Number.isInteger(a.price) && a.price >= 0)) bad.push(`${a.id}: a price is a whole number of pesos, and 0 is free`);
+    if (a.age !== undefined && !(Number.isInteger(a.age) && a.age > 0 && a.age < 100)) bad.push(`${a.id}: an age is a whole number of years`);
     (a.when || []).forEach((w) => rule(w, a.id, bad));
     source(a.source, a.id, bad);
   }

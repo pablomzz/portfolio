@@ -90,6 +90,7 @@ input[type=range]{min-height:24px}
     <button id="sample">Load sample</button>
     <button id="clear">Clear</button>
   </div>
+  <p style="color:var(--muted);margin:10px 0 0">The two files stay in this browser until you press Clear. Columns with names of people are not saved.</p>
   <div id="mapPanel"></div>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
 </section>
@@ -115,12 +116,12 @@ input[type=range]{min-height:24px}
 'use strict';
 const $=id=>document.getElementById(id);
 const LS='augenloop.baselineDiff.v1';
-const ROLES={created:['created_at','created','opened_at','open_at','start','started_at','createdat','creation_date'],review:['first_review_at','first_reviewed_at','review_at','first_review','reviewed_at','first_response_at'],end:['merged_at','merged','deployed_at','deploy_at','closed_at','finished_at','completed_at','end','released_at']};
+const ROLES={created:['created_at','created','opened_at','open_at','start','started_at','createdat','creation_date'],review:['first_review_at','first_reviewed_at','review_at','first_review','reviewed_at','first_response_at'],end:['merged_at','merged','deployed_at','deploy_at','closed_at','finished_at','completed_at','end','released_at','resolved','resolved_at','resolutiondate','resolution_date','done_at']};
 const ROLE_LBL={created:'Created / start',review:'First review (optional)',end:'Merged / deployed (end)'};
 let mapping={A:null,B:null}, sampleLoaded=false;
 
-function save(){try{localStorage.setItem(LS,JSON.stringify({a:$('csvA').value,b:$('csvB').value,mapping,sampleLoaded}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){$('csvA').value=s.a||'';$('csvB').value=s.b||'';mapping=s.mapping||{A:null,B:null};sampleLoaded=!!s.sampleLoaded}}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify({a:withoutPeople($('csvA').value),b:withoutPeople($('csvB').value),mapping,sampleLoaded}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){$('csvA').value=withoutPeople(s.a||'');$('csvB').value=withoutPeople(s.b||'');mapping=s.mapping||{A:null,B:null};sampleLoaded=!!s.sampleLoaded}}catch(e){}}
 
 function sniff(t){const line=(t.split(/\r?\n/).find(l=>l.trim())||'');const cnt=ch=>line.split(ch).length-1;const c={',':cnt(','),';':cnt(';'),'\t':cnt('\t')};return Object.keys(c).sort((x,y)=>c[y]-c[x])[0]}
 function parseCSV(t){const D=sniff(t);const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c===D){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f='';if(r.some(x=>x.trim()!==''))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x.trim()!==''))rows.push(r);
@@ -129,13 +130,19 @@ function norm(h){return h.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_
 function detect(headers){const m={},sure={};for(const role in ROLES){const cands=ROLES[role];let hit=cands.map(c=>headers.find(h=>norm(h)===c)).find(Boolean);sure[role]=!!hit;if(!hit){const key={created:'creat',review:'review',end:/merg|deploy|close/}[role];hit=headers.find(h=>key instanceof RegExp?key.test(norm(h)):norm(h).includes(key))}m[role]=hit||''}return{m,sure}}
 // A database writes 2026-10-05 14:00:00+00, and git writes -0300. The browser reads them only as T14:00:00+00:00.
 const STAMP=/^(\d{4}-\d\d-\d\d)[ T](\d\d?:\d\d(?::\d\d(?:\.\d+)?)?) ?(Z|UTC|[+-]\d\d(?::?\d\d)?)$/i;
-function toMs(v){if(!v)return NaN;const s=STAMP.exec(v);if(s)return Date.parse(`${s[1]}T${s[2].padStart(s[2].indexOf(':')<2?s[2].length+1:0,'0')}${/^[+-]/.test(s[3])?s[3].slice(0,3)+':'+(s[3].slice(3).replace(':','')||'00'):'Z'}`);if(/^\d{9,13}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.');return n<1e11?n*1000:n}const d=Date.parse(v.includes('T')||v.includes('Z')?v:v.replace(' ','T'));return d}
+function toMs(v){if(!v)return NaN;const word=wordMs(v);if(word!==null)return word;const s=STAMP.exec(v);if(s)return Date.parse(`${s[1]}T${s[2].padStart(s[2].indexOf(':')<2?s[2].length+1:0,'0')}${/^[+-]/.test(s[3])?s[3].slice(0,3)+':'+(s[3].slice(3).replace(':','')||'00'):'Z'}`);if(/^\d{9,13}([.,]\d+)?$/.test(v)){const n=+v.replace(',','.');return n<1e11?n*1000:n}const d=Date.parse(v.includes('T')||v.includes('Z')?v:v.replace(' ','T'));return d}
+// Jira writes 05/Jan/27 9:14 AM. The month is a word there, so nothing is doubtful.
+const MONTHS={jan:0,ene:0,feb:1,mar:2,apr:3,abr:3,may:4,jun:5,jul:6,aug:7,ago:7,sep:8,set:8,oct:9,nov:10,dec:11,dic:11};
+const WORD_DATE=/^(\d{1,2})[\/ .-]+([a-z]{3})[a-z]*[\/ .-]+(\d{4}|\d\d)(?:,? +(\d{1,2}):(\d\d)(?::(\d\d))? *(?:([ap])\.? ?m\.?)?)?$/i;
+function wordMs(v){const w=WORD_DATE.exec(v);if(!w)return null;const mo=MONTHS[w[2].toLowerCase()],y=+w[3]+(w[3].length===2?2000:0);let h=+(w[4]||0);if(w[7])h=h%12+(/p/i.test(w[7])?12:0);const d=new Date(y,mo,+w[1],h,+(w[5]||0),+(w[6]||0));return mo===undefined||d.getMonth()!==mo||h>23?NaN:d.getTime()}
+const pad=n=>String(n).padStart(2,'0');
+function dayOf(v,ms){const d=new Date(ms);return /^\d{4}-\d\d-\d\d/.test(v)?v.slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
 // 05/10/2026 can be May or October, so it is counted and not guessed.
 const UNCLEAR=/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}(\D|$)/;
-function durations(parsed,m){const cyc=[],rev=[];let unclear=0,bad=0,badEnd=0,noEnd=0,neg=0,negRev=0,dup=0;const idCol=parsed.headers.find(h=>['id','number','pr','pr_id','key','deploy_id'].includes(norm(h))),repoCol=parsed.headers.find(h=>['repo','repository','repo_name','project','project_name','service'].includes(norm(h)));const seen=new Set();const ms=v=>{if(UNCLEAR.test(v||'')){unclear++;return NaN}return toMs(v)};
+function durations(parsed,m){const cyc=[],rev=[];let unclear=0,bad=0,badEnd=0,noEnd=0,neg=0,negRev=0,dup=0,from='',to='';const idCol=parsed.headers.find(h=>['id','number','pr','pr_id','key','issue_key','deploy_id'].includes(norm(h))),repoCol=parsed.headers.find(h=>['repo','repository','repo_name','project','project_name','project_key','service'].includes(norm(h)));const seen=new Set();const ms=v=>{if(UNCLEAR.test(v||'')){unclear++;return NaN}return toMs(v)};
   for(const row of parsed.data){if(idCol&&row[idCol]){const id=(row[repoCol]||'')+' #'+row[idCol];if(seen.has(id)){dup++;continue}seen.add(id)}   // each repository counts its pull requests from 1
-    const c=ms(row[m.created]);if(isNaN(c)){bad++;continue}const ev=row[m.end],e=ms(ev);if(!ev)noEnd++;else if(isNaN(e))badEnd++;else if(e<c)neg++;else cyc.push((e-c)/36e5);if(m.review){const r=ms(row[m.review]);if(!isNaN(r)){if(r>=c)rev.push((r-c)/36e5);else negRev++}}}
-  return{cyc,rev,unclear,bad,badEnd,noEnd,neg,negRev,dup,n:parsed.data.length}}
+    const c=ms(row[m.created]);if(isNaN(c)){bad++;continue}const day=dayOf(row[m.created],c);if(!from||day<from)from=day;if(day>to)to=day;const ev=row[m.end],e=ms(ev);if(!ev)noEnd++;else if(isNaN(e))badEnd++;else if(e<c)neg++;else cyc.push((e-c)/36e5);if(m.review){const r=ms(row[m.review]);if(!isNaN(r)){if(r>=c)rev.push((r-c)/36e5);else negRev++}}}
+  return{cyc,rev,unclear,bad,badEnd,noEnd,neg,negRev,dup,from,to,n:parsed.data.length}}
 
 // stats
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -151,10 +158,12 @@ function erfc(x){const z=Math.abs(x),t=1/(1+.5*z);const r=t*Math.exp(-z*z-1.2655
 function mannWhitney(a,b){const na=a.length,nb=b.length,N=na+nb,v=new Float64Array(N);v.set(a);v.set(b,na);const idx=new Uint32Array(N);for(let i=0;i<N;i++)idx[i]=i;idx.sort((x,y)=>v[x]-v[y]);let rb=0,tie=0;for(let i=0;i<N;){let j=i;while(j+1<N&&v[idx[j+1]]===v[idx[i]])j++;const r=(i+j)/2+1,t=j-i+1;if(t>1)tie+=t*t*t-t;for(let k=i;k<=j;k++)if(idx[k]>=na)rb+=r;i=j+1}
   const U=rb-nb*(nb+1)/2,mu=na*nb/2,sd=Math.sqrt(na*nb/12*((N+1)-tie/(N*(N-1))));const z=sd>0?(U-mu-Math.sign(U-mu)*.5)/sd:0;const p=Math.min(1,erfc(Math.abs(z)/Math.SQRT2));return{U,z,p,pFaster:1-U/(na*nb)}}
 function analyse(a,b){if(a.length<2||b.length<2)return null;const A=srt(a),B=srt(b);const res={na:a.length,nb:b.length};for(const [k,p] of [['p50',.5],['p85',.85]]){const ba=pct(A,p),bb=pct(B,p);res[k]={before:ba,after:bb,diff:bb-ba,rel:ba>0?(bb-ba)/ba:NaN,ci:bootstrap(A,B,p)}}res.mw=mannWhitney(a,b);
-  const ci=res.p50.ci;res.ciBelow=ci[1]<0;res.ciAbove=ci[0]>0;res.mwSig=res.mw.p<.05;res.verdict=ci[1]<0&&res.mw.p<.05?'improve':ci[0]>0&&res.mw.p<.05?'regress':'inconclusive';return res}
+  const ci=res.p50.ci;res.ciBelow=ci[1]<0;res.ciAbove=ci[0]>0;res.mwSig=res.mw.p<.05;const down=ci[1]<0&&res.mwSig&&res.mw.pFaster>.5,up=ci[0]>0&&res.mwSig&&res.mw.pFaster<.5;   // both tests, and the same way
+  res.verdict=!down&&!up?'inconclusive':Math.abs(res.p50.rel)<.03?'small':down?'improve':'regress';return res}
 
 // format
 function inconclusiveText(name,r){const ci=`${fs(r.p50.ci[0])} to ${fs(r.p50.ci[1])}`,p=fp(r.mw.p),dir=r.ciBelow?'below':'above';
+  if((r.ciBelow||r.ciAbove)&&r.mwSig)return `The two tests point in opposite ways. The median moved by ${fs(r.p50.diff)}, but an item after is the faster one in only ${Math.round((r.ciBelow?r.mw.pFaster:1-r.mw.pFaster)*100)}% of the pairs. Look at the distributions below: one group of items got better and another one got worse.`;
   if((r.ciBelow||r.ciAbove)&&!r.mwSig)return `The median moved by ${fs(r.p50.diff)} and the 95% bootstrap interval (${ci}) is entirely ${dir} zero, but the Mann-Whitney rank test is not significant (p=${p} ≥ 0.05). The median shifted, yet the distributions as a whole are not clearly different — failed criterion: rank test.`;
   if(r.mwSig)return `The Mann-Whitney rank test is significant (p=${p}), but the 95% bootstrap interval for the median difference (${ci}) includes zero — failed criterion: median CI. The distributions differ somewhere, but the median change is not pinned down.`;
   return `The median moved by ${fs(r.p50.diff)}, but the 95% bootstrap interval (${ci}) includes zero and the Mann-Whitney test is not significant (p=${p}) — both criteria failed; the change could be noise.`}
@@ -162,7 +171,7 @@ function frel(x){return isFinite(x)?`${x>0?'+':x<0?'−':''}${Math.abs(Math.roun
 function fh(h){if(!isFinite(h))return'—';const s=h<0?'−':'',x=Math.abs(h);return s+(x<1?Math.round(x*60)+'m':x<48?x.toFixed(1)+'h':(x/24).toFixed(1)+'d')}
 function fs(h){return(h>0?'+':'')+fh(h)}
 function fp(p){return p<.001?'<0.001':p.toFixed(3)}
-const VERD={improve:['likely real improvement','sev-low'],regress:['likely real regression','sev-high'],inconclusive:['inconclusive result','sev-med']};
+const VERD={improve:['likely real improvement','sev-low'],regress:['likely real regression','sev-high'],inconclusive:['inconclusive result','sev-med'],small:['too small to matter','sev-med'],swapped:['check the two periods','sev-med']};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // charts
@@ -181,30 +190,33 @@ const legend=`<p class="mono" style="margin:4px 0 10px"><span style="color:#7A4E
 function renderMap(pa,pb,da,db){const anyUnsure=['created','end'].some(r=>!da.sure[r]||!db.sure[r])||!mapping.A||!mapping.B;
   const sel=(P,parsed,role)=>`<label>${ROLE_LBL[role]}<select data-p="${P}" data-r="${role}"><option value="">— none —</option>${parsed.headers.map(h=>`<option ${mapping[P][role]===h?'selected':''}>${esc(h)}</option>`).join('')}</select></label>`;
   $('mapPanel').innerHTML=`<details class="map" ${anyUnsure?'open':''}><summary><b>Column mapping</b> <span class="pill">${anyUnsure?'please check':'auto-detected'}</span></summary><div class="grid2">${[['A',pa,'Before'],['B',pb,'After']].map(([P,p,t])=>`<div><h3>${t}</h3><div class="mg">${['created','review','end'].map(r=>sel(P,p,r)).join('')}</div></div>`).join('')}</div></details>`;
-  $('mapPanel').querySelectorAll('select').forEach(s=>s.onchange=()=>{mapping[s.dataset.p][s.dataset.r]=s.value;save();run(false)})}
+  $('mapPanel').querySelectorAll('select').forEach(s=>s.onchange=()=>{mapping[s.dataset.p][s.dataset.r]=s.value;mapping[s.dataset.p].mine=true;save();run(false)})}
 
 let lastReport='';
 const UNCLEAR_TXT='Dates such as 05/10/2026 can start with the day or the month, so they were not read. Export dates such as 2026-10-05.';
 function run(redetect=true){const ta=$('csvA').value.trim(),tb=$('csvB').value.trim();$('msg').className='msg';if(!ta||!tb){$('msg').textContent='Paste or upload both a before and an after CSV — or press “Load sample”.';$('out').innerHTML='';return}
   const pa=parseCSV(ta),pb=parseCSV(tb),da=detect(pa.headers),db=detect(pb.headers);
   const valid=(P,p)=>mapping[P]&&['created','end'].every(r=>p.headers.includes(mapping[P][r]));
-  if(redetect||!valid('A',pa))mapping.A=da.m;
-  if(redetect||!valid('B',pb))mapping.B=db.m;
+  // What a person picked stays while the file has those columns.
+  const mine=(P,p)=>mapping[P]&&mapping[P].mine&&['created','review','end'].every(r=>!mapping[P][r]||p.headers.includes(mapping[P][r]));
+  if(!mine('A',pa)&&(redetect||!valid('A',pa)))mapping.A=da.m;
+  if(!mine('B',pb)&&(redetect||!valid('B',pb)))mapping.B=db.m;
   renderMap(pa,pb,da,db);save();
   if(!mapping.A.created||!mapping.A.end||!mapping.B.created||!mapping.B.end){$('msg').className='msg err';$('msg').textContent='Could not find start and end columns — pick them in the column mapping panel.';$('out').innerHTML='';return}
   const A=durations(pa,mapping.A),B=durations(pb,mapping.B);
   const metrics=[['Cycle time',A.cyc,B.cyc],['Review wait',A.rev,B.rev]].map(([name,a,b])=>({name,a,b,r:analyse(a,b)}));
   if(!metrics[0].r){$('msg').className='msg err';$('msg').textContent='Need at least 2 valid durations per period for cycle time. Check the mapping and date formats.'+(A.unclear+B.unclear?' '+UNCLEAR_TXT:'');$('out').innerHTML='';return}
   const dn=d=>d===';'?'semicolon':d==='\t'?'tab':'comma';$('msg').textContent=`Parsed ${A.n} before rows (${dn(pa.delim)}-separated) and ${B.n} after rows (${dn(pb.delim)}-separated). Used ${A.cyc.length} / ${B.cyc.length} for cycle time.`;
-  const warns=[];metrics.forEach(m=>{if(!m.r){if(m.a.length+m.b.length)warns.push(`${m.name}: not enough data to compare.`);return}if(m.r.na<30||m.r.nb<30)warns.push(`${m.name}: small sample (before n=${m.r.na}, after n=${m.r.nb}). Under ~30 per period, CIs are wide and p85 is especially noisy.`);if(m.r.na<10||m.r.nb<10)warns.push(`${m.name}: under 10 items in a period — treat any verdict as anecdote.`)});
+  const swapped=B.from<A.from&&B.to<A.to,dates=`Before: ${A.from} to ${A.to} · After: ${B.from} to ${B.to}`;
+  if(swapped)metrics.forEach(m=>{if(m.r)m.r.verdict='swapped'});
+  const warns=[];if(!swapped&&B.from<=A.to)warns.push('The two periods overlap, so some days count on both sides.');metrics.forEach(m=>{if(!m.r){if(m.a.length+m.b.length)warns.push(`${m.name}: not enough data to compare.`);return}if(m.r.na<30||m.r.nb<30)warns.push(`${m.name}: small sample (before n=${m.r.na}, after n=${m.r.nb}). Under ~30 per period, CIs are wide and p85 is especially noisy.`);if(m.r.na<10||m.r.nb<10)warns.push(`${m.name}: under 10 items in a period — treat any verdict as anecdote.`)});
   const drop=(k,txt)=>{if(A[k]||B[k])warns.push(`${A[k]+B[k]} ${txt} (before ${A[k]}, after ${B[k]}).`)};
   drop('dup','rows were duplicate ids and were excluded');drop('bad','rows had an empty or unreadable start date and were excluded');drop('badEnd','rows had a non-date end value and were excluded from cycle time');drop('neg','rows ended before they started and were excluded from cycle time');drop('noEnd','rows had no end date (still open?) and were excluded from cycle time');drop('negRev','rows had a first review before creation and were excluded from review wait');
   if(A.unclear+B.unclear)warns.push(`${UNCLEAR_TXT} Dates left out: ${A.unclear} before, ${B.unclear} after.`);
   warns.push('p85 differences show a bootstrap CI only; the verdict and the rank test apply to the median / whole distribution, not p85.');
   const caveats=['Seasonality: holidays, quarter-end, release freezes or on-call rotations can shift flow on their own.','Team changes: joiners/leavers, reorgs or new reviewers change the baseline.','Work mix: different repos, ticket sizes or a big migration can masquerade as an effect.','Measurement: changed tooling, bots or branch rules can alter timestamps.','Survivorship: very recent unmerged items are excluded, which can flatter the after period.'];
-  const overall=metrics[0].r.verdict;
-  let h=`<section class="card"><div class="row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0">2 · Verdict</h2>${sampleLoaded?'<span class="pill sample">sample data</span>':''}</div>`;
-  h+=metrics.filter(m=>m.r).map(m=>{const v=VERD[m.r.verdict],r=m.r;const txt=m.r.verdict==='improve'?`The after period's median ${m.name.toLowerCase()} is ${fh(-r.p50.diff)} shorter (${frel(r.p50.rel)}), and the whole 95% interval is below zero.`:m.r.verdict==='regress'?`The after period's median ${m.name.toLowerCase()} is ${fh(r.p50.diff)} longer (${frel(r.p50.rel)}), and the whole 95% interval is above zero.`:inconclusiveText(m.name,r);
+  let h=`<section class="card"><div class="row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><h2 style="margin:0">2 · Verdict</h2>${sampleLoaded?'<span class="pill sample">sample data</span>':''}</div><p class="mono" style="margin:6px 0 0">${dates}${swapped?' <button id="swap">Swap the two files</button>':''}</p>`;
+  h+=metrics.filter(m=>m.r).map(m=>{const v=VERD[m.r.verdict],r=m.r;const txt=m.r.verdict==='swapped'?'The items in After are older than the items in Before, so this is no result.':m.r.verdict==='small'?`The median moved by ${fs(r.p50.diff)} (${frel(r.p50.rel)}). Both tests see it, but a change under 3% is too small to matter.`:m.r.verdict==='improve'?`The after period's median ${m.name.toLowerCase()} is ${fh(-r.p50.diff)} shorter (${frel(r.p50.rel)}), and the whole 95% interval is below zero.`:m.r.verdict==='regress'?`The after period's median ${m.name.toLowerCase()} is ${fh(r.p50.diff)} longer (${frel(r.p50.rel)}), and the whole 95% interval is above zero.`:inconclusiveText(m.name,r);
     return `<div class="hot ${m.r.verdict==='improve'?'low':m.r.verdict==='regress'?'':'med'}" style="padding:10px 14px;margin:10px 0;border-radius:14px;background:var(--alt)"><b>${m.name}:</b> <span class="pill ${v[1]}">${v[0]}</span><p style="margin:6px 0 0">${txt}</p></div>`}).join('');
   if(warns.length)h+=`<div class="warnbox"><b>Sample-size & data warnings</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
   h+=`<div class="warnbox" style="border-left-color:var(--plum);background:var(--alt)"><b>Before you claim the win</b><ul>${caveats.map(c=>`<li>${c}</li>`).join('')}</ul></div></section>`;
@@ -212,14 +224,15 @@ function run(redetect=true){const ta=$('csvA').value.trim(),tb=$('csvB').value.t
   metrics.filter(m=>m.r).forEach(m=>['p50','p85'].forEach((k,i)=>{const s=m.r[k];h+=`<tr><td>${i?'':m.name}</td><td>${i?'':m.r.na+' / '+m.r.nb}</td><td>${k}</td><td>${fh(s.before)}</td><td>${fh(s.after)}</td><td><b>${fs(s.diff)}</b> (${frel(s.rel)})</td><td>${fs(s.ci[0])} … ${fs(s.ci[1])}</td></tr>`}));
   h+=`</tbody></table></div><h3 style="margin-top:14px">Mann-Whitney U cross-check</h3><div class="scroll" tabindex="0" role="region" aria-label="Mann-Whitney table (scrolls horizontally)"><table><thead><tr><th>Metric</th><th>U</th><th>z</th><th>p (two-sided)</th><th>P(after item faster)</th></tr></thead><tbody>${metrics.filter(m=>m.r).map(m=>`<tr><td>${m.name}</td><td>${m.r.mw.U.toFixed(0)}</td><td>${m.r.mw.z.toFixed(2)}</td><td>${fp(m.r.mw.p)}</td><td>${Math.round(m.r.mw.pFaster*100)}%</td></tr>`).join('')}</tbody></table></div></section>`;
   h+=`<section class="card"><h2>4 · Distributions</h2>${legend}<div class="charts">${metrics.filter(m=>m.r).map(m=>ecdfSVG(m.a,m.b,m.name)+histSVG(m.a,m.b,m.name)).join('')}</div></section>`;
-  lastReport=report(metrics,warns,caveats,overall);
+  lastReport=report(metrics,warns,caveats,dates);
   h+=`<section class="card"><h2>5 · Export</h2><p>Share the result as a Markdown report.</p><a class="filebtn" style="display:inline-block;text-decoration:none" id="dl" download="baseline-diff-report.md" href="data:text/markdown;charset=utf-8,${encodeURIComponent(lastReport)}">Download Markdown report</a></section>`;
-  $('out').innerHTML=h}
+  $('out').innerHTML=h;
+  if(swapped)$('swap').onclick=()=>{[$('csvA').value,$('csvB').value]=[$('csvB').value,$('csvA').value];mapping={A:mapping.B,B:mapping.A};run(false)}}
 
-function report(metrics,warns,caveats){let s=`# Baseline Diff report\n\n_Generated ${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)} with AugenLoop Baseline Diff (prototype)._${sampleLoaded?'\n\n> **SAMPLE DATA** — synthetic, not real team results.':''}\n\n## Verdict\n\n`;
+function report(metrics,warns,caveats,dates){let s=`# Baseline Diff report\n\n_Generated ${new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)} with AugenLoop Baseline Diff (prototype)._${sampleLoaded?'\n\n> **SAMPLE DATA** — synthetic, not real team results.':''}\n\n## Verdict\n\n${dates}\n\n`;
   metrics.filter(m=>m.r).forEach(m=>s+=`- **${m.name}: ${VERD[m.r.verdict][0]}** — p50 ${fh(m.r.p50.before)} → ${fh(m.r.p50.after)} (${fs(m.r.p50.diff)}, 95% CI ${fs(m.r.p50.ci[0])} to ${fs(m.r.p50.ci[1])}); Mann-Whitney p=${fp(m.r.mw.p)}\n`);
   s+=`\n## Numbers\n\n| Metric | Stat | n before/after | Before | After | Diff | 95% CI |\n|---|---|---|---|---|---|---|\n`;metrics.filter(m=>m.r).forEach(m=>['p50','p85'].forEach(k=>{const x=m.r[k];s+=`| ${m.name} | ${k} | ${m.r.na}/${m.r.nb} | ${fh(x.before)} | ${fh(x.after)} | ${fs(x.diff)} | ${fs(x.ci[0])} … ${fs(x.ci[1])} |\n`}));
-  if(warns.length)s+=`\n## Warnings\n\n${warns.map(w=>'- '+w).join('\n')}\n`;s+=`\n## Caveats\n\n${caveats.map(c=>'- '+c).join('\n')}\n\n## Method\n\nPercentile bootstrap (${bootB(metrics[0].r.na+metrics[0].r.nb)} resamples, seeded mulberry32 = 20261119) on after − before; Mann-Whitney U (normal approx., tie-corrected) as cross-check. Verdict: CI excludes 0 and p < 0.05.\n`;return s}
+  if(warns.length)s+=`\n## Warnings\n\n${warns.map(w=>'- '+w).join('\n')}\n`;s+=`\n## Caveats\n\n${caveats.map(c=>'- '+c).join('\n')}\n\n## Method\n\nPercentile bootstrap (${bootB(metrics[0].r.na+metrics[0].r.nb)} resamples, seeded mulberry32 = 20261119) on after − before; Mann-Whitney U (normal approx., tie-corrected) as cross-check. Verdict: the interval excludes 0, p < 0.05, both point the same way, and the median moved by 3% or more.\n`;return s}
 
 // sample
 function genSample(){const rnd=mulberry32(42),gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};

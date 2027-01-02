@@ -16,6 +16,7 @@ const languages = require("../languages/build.js");
 const { database } = require("../reviews/stand-in.js");
 const kitParts = require("./kit-smoke.js");
 const funnelParts = require("./funnel-smoke.js");
+const around = require("./frame-smoke.js");
 
 const DB = "https://abcdefghijklmnopqrst.supabase.co", KEY = "sb_" + "publishable_test";
 const config = { address: "https://example.github.io/portfolio/", projects: real.projects, claude: real.claude, offline: true, reviews: { url: DB, key: KEY } };
@@ -278,17 +279,15 @@ async function whole(browser, origin, root, shots) {
     await context.close();
   })()); } }
   // A link in one language and then a link in the other, in the same browser. The second one is the whole page in its own language, and
-  // a choice that a person made inside the Academy stays when the same link opens again.
+  // the list for the language of Claude is not on the site, because nothing is played there.
   for (const [first, then, title, word, play] of [["es", "en", "Pick a game", "Play", "English"], ["en", "es", "Elegí un juego", "Jugar", "Spanish"]]) { all.push((async () => {
     const { context, page, errors } = await see(`roleplay-academy/${first}/`), got = [];
     const read = async () => { const f = page.frameLocator('#frames iframe[src^="projects/roleplay-academy/"]'); await f.locator("#continue").filter({ hasText: /claude\.ai/ }).waitFor(); return [await f.locator("main").innerText(), await f.locator("#lang").inputValue()]; };
     await read(); await page.goto("about:blank"); await page.goto(`${origin}/roleplay-academy/${then}/`); got.push(await read());
     await page.goto("about:blank"); await page.goto(`${origin}/${first}/`); await page.goto("about:blank"); await page.goto(`${origin}/${then}/`); await page.goto("about:blank"); await page.goto(`${origin}/#roleplay-academy`); got.push(await read());
     ok(`the Roleplay Academy in ${first} and then in ${then}: the second link is all in its own language`, got.every(([words, chosen]) => words.includes(title) && words.includes(`${word} `) && chosen === play) && !errors.length, [got.map(([w, c]) => [w.slice(0, 120), c]), errors]);
-    const f = page.frameLocator('#frames iframe[src^="projects/roleplay-academy/"]'), mine = then === "en" ? "Spanish" : "English";
-    await f.locator("#t-settings").click(); await f.locator("#lang").selectOption(mine);
-    await page.goto("about:blank"); await page.goto(`${origin}/roleplay-academy/${then}/`);
-    const kept = (await read())[1]; ok(`the Roleplay Academy in ${then}: a language that a person chose to play in stays`, kept === mine, kept);
+    const f = page.frameLocator('#frames iframe[src^="projects/roleplay-academy/"]'); await f.locator("#t-settings").click();
+    ok(`the Roleplay Academy in ${then}: the language is the one of the page, and the list for Claude is not here`, await f.locator("#table").isVisible() && !(await f.locator("#lang").isVisible()));
     await context.close();
   })()); }
   all.push((async () => {
@@ -317,12 +316,12 @@ async function whole(browser, origin, root, shots) {
       await frame.locator("#noAI").filter({ hasText: /claude\.ai/ }).waitFor();
       said.first = await box.innerText(); said.play = await out(frame.locator("#continue"));
       said.calm = await box.evaluate((e) => e.classList.contains("calm"));   // a quiet line, until a person presses a level
-      for (let i = 0; i < 5; i++) { await frame.locator(".stone").nth(i).click(); await frame.locator("#noAI:not(.calm)").waitFor(); said[`level ${i + 1}`] = !(await beside.count()) && await frame.locator("#continue").evaluate((e) => new Promise((done) => new IntersectionObserver(([x]) => done(x.intersectionRatio > 0.9)).observe(e))); }
+      for (let i = 0; i < 5; i++) { await frame.locator(".stone").nth(i).click(); await frame.locator("#noAI:not(.calm)").waitFor(); said[`level ${i + 1}`] = !(await beside.count()) && await frame.locator("#continue").evaluate((e) => new Promise((done) => { const look = new IntersectionObserver(([x]) => { if (x.intersectionRatio > 0.9) { look.disconnect(); done(true); } }, { threshold: [0, 0.5, 0.95] }); look.observe(e); setTimeout(() => done(false), 3000); })); }
       await frame.locator("#demoBtn").click(); said.scene = await frame.locator("#demoTitle").isVisible(); said.after = await out(frame.locator("#demoPlay")); await frame.locator("#demoBack").click();
       await frame.locator("#t-practice").click(); await frame.locator("#due button").first().click(); await beside.waitFor(); said.drill = await out(beside); said.free = await out(frame.locator("#free"));
       await frame.locator("#t-real").click(); said.plan = await out(frame.locator("#rPlan"));
-      await frame.locator("#kTarget").fill("x"); await frame.locator("#rLog").click(); said.log = /60 XP/.test(await frame.locator("#rMsg").innerText());
-      await frame.locator("#t-settings").click(); await frame.locator("#lang").selectOption("Spanish"); await frame.locator("#t-play").click(); said.other = (await frame.locator("#continue").innerText()).startsWith("Jugar");
+      await frame.locator("#kTarget").fill("x"); for (let i = 0; i < 5; i++) await frame.locator(`#rq${i}`).fill("4"); await frame.locator("#rLog").click(); said.log = /60 XP/.test(await frame.locator("#rMsg").innerText());
+      await frame.locator("#t-settings").click(); said.fields = !(await frame.locator("#lang").isVisible()); await frame.locator("#t-play").click(); await frame.locator("#tryBtn").click(); said.dice = (await frame.locator("#tryRes").innerText()).length > 3;
       const words = to === "en" ? [/your own Claude account/, /does not go along/] : [/tu propia cuenta de Claude/, /no pasa a la otra página/];
       ok(`the Roleplay Academy in ${to}: each part that needs Claude leads to claude.ai, and the rest works here`, words.every((w) => w.test(said.first)) && Object.entries(said).every(([k, v]) => k === "first" || v === true) && !errors.length, [said, errors]);
       await context.close();
@@ -510,7 +509,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("around an open project", around(browser, origin, root, ok, readList().filter((p) => real.projects[p.id]))); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }

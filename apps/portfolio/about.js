@@ -83,7 +83,7 @@ ${about.checked.map((t) => `   <div>${both("h3", { en: t.n, es: t.nes || t.n })}
 ${about.more.map((t) => `   <div>${both("dt", nth(t, 0))}${both("dd", nth(t, 1))}</div>`).join("\n")}
   </dl></section>
   <section class="left"><h2 data-es="Quién hace qué">Who does what here</h2>${both("p", about.limits)}</section>
-  <section class="left"><h2 id="your-data" tabindex="-1" data-es="Qué pasa con tus datos">What happens with your data</h2><div>${(site ? about.siteData : about.data).map((x) => both("p", x)).join("")}</div></section>
+  <section class="left"><h2 id="your-data" tabindex="-1" data-es="Qué pasa con tus datos">What happens with your data</h2><div>${(site ? about.siteData : about.data).map((x) => both("p", x)).join("")}${site ? `<h3 data-es="Borrar lo que guardaste">Delete what you saved</h3><div id="kept" tabindex="-1"></div>` : ""}</div></section>
   <footer><p><span data-es="¿Querés hablar sobre la IA en tu equipo?">Do you want to talk about AI in your team?</span> linkedin.com/in/pablomzz</p>
    <p class="act"><a href="${LINKEDIN}" target="_blank" rel="noopener" data-es="Escribime en LinkedIn">Write to me on LinkedIn</a><a class="how" href="https://github.com/pablomzz/portfolio" target="_blank" rel="noopener" data-es="Mirá el código">See the code</a></p></footer>
  </article>`;

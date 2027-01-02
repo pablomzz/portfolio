@@ -66,7 +66,9 @@ The build or a check stops on most of these, some only in CI. Search for the id 
 - **Data and credits:** `#your-data` is the part of the page about Pablo that says what happens with the data of a visitor (`data` in `about.json`). Read it again when a project gets a new entry in `needs`. The foot leads to it, to the mistakes and to `THIRD-PARTY.md`.
 - **Addresses:** `#coreuta` opens Coreuta, and `#about` the page about Pablo. `#ai-coach-kit--team-champion` opens a part of a project: the two hyphens stand for the second #, because claude.ai passes on only a plain name. The bar goes back to its slide.
 - **The address follows the screen:** a walk, a museum, a place, a tool or a chapter writes its part into the address, and a slide writes `#projects--coreuta`. So a reload or a shared link opens the same screen. `address.js` changes the address in place, with no new step for the button to go back. `inside.js` tells it what the project has after its own #, or the name of its page. A project that has no name there calls `window.PORTFOLIO_AT`, when that exists. Only a short name of a public screen goes in, never what a person typed, picked or saved. `node apps/portfolio/address-test.js` tests it.
-- **On paper:** a print has all the projects one under the other, with what is behind Details.
+- **On paper:** a print has all the projects one under the other, with what is behind Details. An open project prints whole: the frame gets the height of its page for the print, and Ctrl+P prints the page of the project alone.
+- **First words:** an open project shows when its title and its first words are there, or after two seconds. A large page does not wait for its last line.
+- **Delete what you saved:** on the site, `#your-data` lists the projects that keep something in this browser, and deletes one after a second press. The key of a review stays, because only it can take the review back. On claude.ai the account can hold a copy, so the list is not there.
 
 ## How each project was built
 

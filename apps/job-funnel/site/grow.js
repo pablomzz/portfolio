@@ -280,8 +280,8 @@ function roleCard(r){
    ${ch?`<div class="gcs" role="group" aria-label="Gaps for ${esc(r.t)}">${ch}</div>`:''}
    <div class="ra"><button type="button" class="btn sm" data-do="open" data-id="${esc(r.id)}">Open role</button><button type="button" class="btn sm" data-do="pin" data-id="${esc(r.id)}" aria-pressed="${r.tgt}">${r.tgt?'Remove from my targets':'Make it a target'}</button></div></article></li>`;}
 function renderRight(){const el=$('#right');if(!D){el.innerHTML='';return;}
-  const vis=R.filter(r=>r.vis),hidden=R.length-vis.length;
-  if(!vis.length){el.innerHTML=`<div class="card"><p class="empty">${R.length?`Nothing within ${C.ui.h} months with these filters.<br><button type="button" class="btn sm" data-h="0" style="margin-top:8px">Show every horizon</button>`:'No stretch roles with these filters.'}</p></div>`;return;}
+  const vis=R.filter(r=>r.vis),hidden=R.filter(r=>!r.vis&&r.bucket!==10).length;  /* bucket 10 is too far, and no horizon shows it */
+  if(!vis.length){el.innerHTML=`<div class="card"><p class="empty">${hidden?`Nothing within ${C.ui.h} months with these filters.<br><button type="button" class="btn sm" data-h="0" style="margin-top:8px">Show every horizon</button>`:'No stretch roles with these filters.'}</p></div>`;return;}
   const groups=[];const tg=vis.filter(r=>r.tgt);if(tg.length)groups.push(['t',['Your targets','Roles you chose to grow toward. Their gaps count triple on the left.','--acc'],tg]);
   [0,1,2,3,4,5,9].forEach(b=>{const a=vis.filter(r=>!r.tgt&&r.bucket===b);if(a.length)groups.push([String(b),BUCKETS[b],a]);});
   el.innerHTML=groups.map(([k,[h,s,c],a])=>{const n=ui.shown[k]||8;return`<div class="hz"><i style="background:var(${c==='--acc'?'--acc':c})"></i><h3>${esc(h)} <small>${a.length}</small></h3><small>${esc(s)}</small></div>

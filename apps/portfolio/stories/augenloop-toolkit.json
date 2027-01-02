@@ -39,8 +39,8 @@
    "es": "Archivos CSV que se leen en el navegador"
   },
   {
-   "en": "No request to Claude and no shared database",
-   "es": "Ningún pedido a Claude y ninguna base de datos compartida"
+   "en": "No request to Claude. What you type stays in the browser, and only the stars use a database",
+   "es": "Ningún pedido a Claude. Lo que escribís queda en el navegador, y solo las estrellas usan una base de datos"
   }
  ],
  "stages": [

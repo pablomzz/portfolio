@@ -113,7 +113,7 @@
    "jobs": ["support", "skills"],
    "kind": "survey",
    "sells": true,
-   "source": "El Siglo de Torreón",
+   "source": "El Siglo de Torreón (in Spanish)",
    "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/la-ia-llega-a-las-empresas-pero-estan-preparados-sus-trabajadores.html",
    "en": {
     "title": "ManpowerGroup research: few firms call their leaders ready for AI-driven teams",
@@ -440,7 +440,7 @@
     "says": "A column by the head of Ricoh LATAM cites a national survey of small and medium firms. 41.6% use AI, and 57% of those do not measure its impact.",
     "why": "Without a number from before, a team cannot say what got better. Champions are well placed to ask for that number early.",
     "try": "Before your next AI change, write down one number that you expect to move, and its value today.",
-    "care": "It is an opinion column by a company that sells technology. Read the survey before you quote it.",
+    "care": "It is an opinion column by a company that sells technology. Read the survey before you quote it: Encuesta Nacional sobre Adopción de IA en PyMEs.",
     "sample": "Not said for the survey that the column cites.",
     "behind": "The head of Ricoh LATAM, a company that sells technology, in a column."
    },
@@ -449,7 +449,7 @@
     "says": "Una columna de quien preside Ricoh LATAM cita una encuesta nacional a pymes. El 41,6% usa IA, y el 57% de esas no mide su impacto.",
     "why": "Sin un número de antes, un equipo no puede decir qué mejoró. Quien impulsa la IA está en buen lugar para pedir ese número temprano.",
     "try": "Antes de tu próximo cambio con IA, anotá un número que esperás mover y cuánto vale hoy.",
-    "care": "Es una columna de opinión de una empresa que vende tecnología. Leé la encuesta antes de citarla.",
+    "care": "Es una columna de opinión de una empresa que vende tecnología. Leé la encuesta antes de citarla: Encuesta Nacional sobre Adopción de IA en PyMEs.",
     "sample": "No se dice para la encuesta que cita la columna.",
     "behind": "Quien dirige Ricoh LATAM, una empresa que vende tecnología, en una columna."
    }
@@ -491,8 +491,8 @@
    "region": "apac",
    "en": {
     "title": "A Korean vendor survey: much daily AI use, and few shared ways of working",
-    "says": "In a South Korean survey of 1,035 professionals, 85.6% of those in firms used AI daily or for almost every task. Only 20% of frequent users said it was part of standard department procedures.",
-    "why": "People whose firms built AI into standard work reported large time savings more often: 55.2%, against 40.1%. Shared practice is where a champion adds the most.",
+    "says": "In a South Korean survey of 1,035 professionals, 85.6% of those in firms used AI daily or for almost every task. Only 20% of frequent users said it was part of standard department procedures. People whose firms built AI into standard work reported large time savings more often: 55.2%, against 40.1%.",
+    "why": "The good habit of one person does not reach the team by itself. Shared practice is where a champion adds the most.",
     "try": "Pick one task that several people do with AI. Write the shared steps, with the check that a person makes.",
     "care": "A company that sells AI products ran it, with volunteers. It shows a link, and not a cause.",
     "sample": "1,035 professionals in South Korea, all volunteers.",
@@ -500,12 +500,12 @@
    },
    "es": {
     "title": "Encuesta de una empresa coreana: mucho uso diario de IA y pocas formas compartidas",
-    "says": "En una encuesta a 1.035 profesionales de Corea del Sur, el 85,6% de quienes trabajan en empresas usaba IA a diario o en casi todas las tareas. Solo el 20% de quienes la usan seguido dijo que era parte de los procedimientos de su área.",
-    "why": "Quienes tenían la IA integrada al trabajo habitual reportaron grandes ahorros de tiempo más seguido: 55,2% contra 40,1%. La práctica compartida es donde más suma quien impulsa la IA.",
+    "says": "En una encuesta a 1.035 profesionales de Corea del Sur, el 85,6% de quienes trabajan en empresas usaba IA a diario o en casi todas las tareas. Solo el 20% de quienes la usan seguido dijo que era parte de los procedimientos de su área. Quienes tenían la IA integrada al trabajo habitual reportaron grandes ahorros de tiempo más seguido: 55,2% contra 40,1%.",
+    "why": "El buen hábito de una persona no llega solo al equipo. La práctica compartida es donde más suma quien impulsa la IA.",
     "try": "Elegí una tarea que varias personas hagan con IA. Escriban los pasos en común, con la revisión que hace una persona.",
     "care": "Lo hizo una empresa que vende productos de IA, con participación voluntaria. Muestra una relación, no una causa.",
     "sample": "1.035 profesionales de Corea del Sur, por participación voluntaria.",
-    "behind": "Enhans, una empresa que vende productos de IA, con voluntariado."
+    "behind": "Enhans, una empresa que vende productos de IA, con participación voluntaria."
    }
   },
   {
@@ -569,6 +569,7 @@
    "source": "Examedia (in Spanish)",
    "region": "latam",
    "url": "https://www.examedia.com.ar/portada/post/88477883",
+   "original": "https://repositorio.cepal.org/entities/publication/c02adc89-b42b-45ed-9eec-b11235063f29",
    "en": {
     "title": "A regional index: large Latin American firms use AI far more than small ones",
     "says": "The 2026 CEPAL and CENIA index finds AI in use at 27.6% of large firms, 12.8% of medium ones and 6.8% of small ones.",
@@ -676,8 +677,8 @@
    "url": "https://fortune.com/2026/12/21/executives-are-bullish-on-workplace-ai-frontline-workers-want-to-quit/",
    "en": {
     "title": "In a vendor survey, leaders and frontline workers see AI very differently",
-    "says": "UKG asked 7,400 frontline workers and 1,770 executives. 91% of executives whose firm uses AI there say it makes work easier. 49% of workers say it added to their load.",
-    "why": "A champion often sits between both views. Nearly six in ten frontline workers say that nobody asked them how AI affects them.",
+    "says": "UKG asked 7,400 frontline workers and 1,770 executives. 91% of executives whose firm uses AI there say it makes work easier. 49% of workers say it added to their load. Nearly six in ten frontline workers say that nobody asked them how AI affects them.",
+    "why": "A champion often sits between both views, and can ask the people who do the work.",
     "try": "Ask three people who do the daily work what AI made harder. Listen before you answer.",
     "care": "UKG sells software to manage workers, and the study is about frontline jobs, not about engineering.",
     "sample": "7,400 frontline workers and 1,770 executives, worldwide.",
@@ -685,8 +686,8 @@
    },
    "es": {
     "title": "Según una empresa de software, la dirección y la primera línea ven distinto la IA",
-    "says": "UKG encuestó a 7.400 personas de primera línea y 1.770 de dirección. En las empresas que usan IA ahí, el 91% de la dirección dice que facilita el trabajo. El 49% de la primera línea dice que le sumó carga.",
-    "why": "Quien impulsa la IA suele quedar entre las dos miradas. Casi seis de cada diez personas de primera línea dicen que nadie les preguntó cómo les afecta.",
+    "says": "UKG encuestó a 7.400 personas de primera línea y 1.770 de dirección. En las empresas que usan IA ahí, el 91% de la dirección dice que facilita el trabajo. El 49% de la primera línea dice que le sumó carga. Casi seis de cada diez personas de primera línea dicen que nadie les preguntó cómo les afecta.",
+    "why": "Quien impulsa la IA suele quedar entre las dos miradas, y puede preguntarles a quienes hacen el trabajo.",
     "try": "Preguntales a tres personas que hacen el trabajo diario qué les complicó la IA. Escuchá antes de responder.",
     "care": "UKG vende software para gestionar personal, y el estudio trata de puestos de primera línea, no de ingeniería.",
     "sample": "7.400 personas de primera línea y 1.770 en cargos ejecutivos, de todo el mundo.",
@@ -727,8 +728,8 @@
    "source": "CIO Dive",
    "url": "https://www.ciodive.com/news/how-ai-cost-management-shaped-finops-2026/886228/",
    "en": {
-    "title": "Two studies point to AI cost as a concern for technology leaders",
-    "says": "The FinOps Foundation says that 78% of cloud cost teams report to the CTO or CIO, up from 61% in 2023. EY finds that more than four in five firms worry about AI costs.",
+    "title": "EY: more than four in five firms worry about AI costs",
+    "says": "EY finds that more than four in five firms worry about AI costs. The FinOps Foundation says that 78% of cloud cost teams report to the CTO or CIO, up from 61% in 2023.",
     "why": "Sooner or later someone asks what the licences bring. Champions who show cost next to results keep the trust of the people who pay.",
     "try": "Put the monthly cost of your AI tools next to the one result that you expect from them.",
     "care": "The story joins two different studies, and gives no method for either.",
@@ -736,8 +737,8 @@
     "behind": "Two sources: the FinOps Foundation and EY, a consulting firm."
    },
    "es": {
-    "title": "Dos estudios muestran que el costo de la IA preocupa a quienes lideran tecnología",
-    "says": "La FinOps Foundation dice que el 78% de los equipos de costos de nube reporta al CTO o CIO, frente al 61% en 2023. Según EY, a más de cuatro de cada cinco empresas les preocupan los costos de la IA.",
+    "title": "EY: a más de cuatro de cada cinco empresas les preocupa el costo de la IA",
+    "says": "Según EY, a más de cuatro de cada cinco empresas les preocupan los costos de la IA. La FinOps Foundation dice que el 78% de los equipos de costos de nube reporta al CTO o CIO, frente al 61% en 2023.",
     "why": "Tarde o temprano alguien pregunta qué traen las licencias. Quien muestra el costo al lado del resultado conserva la confianza de quienes pagan.",
     "try": "Poné el costo mensual de tus herramientas de IA al lado del único resultado que esperás de ellas.",
     "care": "La nota junta dos estudios distintos y no explica el método de ninguno.",
@@ -894,7 +895,7 @@
     "says": "Bain asked more than 600 executives at large firms that use AI. 69% watch the cost of licences, and 26% formally check judgment and oversight.",
     "why": "Seats and costs are easy to count, and judgment is not. Champions can help define what good checking looks like.",
     "try": "Take one AI answer that looked right and was wrong. Ask the team how they would catch it.",
-    "care": "Bain sells consulting on this change. Its figure of 1.5 times more value is a link, and not a cause.",
+    "care": "Bain sells consulting on this change. It asked only very large firms, so a small one can look different.",
     "sample": "More than 600 executives at firms with over 5,000 employees.",
     "behind": "Bain, which sells consulting on this change."
    },
@@ -903,7 +904,7 @@
     "says": "Bain encuestó a más de 600 personas en cargos de dirección de empresas grandes que usan IA. El 69% sigue el costo de las licencias, y el 26% evalúa formalmente el criterio y la supervisión.",
     "why": "Las licencias y los costos son fáciles de contar, y el criterio no. Quien impulsa la IA puede ayudar a definir cómo es revisar bien.",
     "try": "Tomá una respuesta de IA que parecía correcta y no lo era. Preguntale al equipo cómo la detectaría.",
-    "care": "Bain vende consultoría sobre este cambio. Su cifra de 1,5 veces más valor es una relación, no una causa.",
+    "care": "Bain vende consultoría sobre este cambio. Encuestó solo a empresas muy grandes, así que una chica puede ser distinta.",
     "sample": "Más de 600 personas en cargos ejecutivos, en empresas de más de 5.000 empleados.",
     "behind": "Bain, que vende consultoría sobre este cambio."
    }
@@ -1239,8 +1240,8 @@
    "region": "emea",
    "en": {
     "title": "Most UK employers use AI, and 7% have built it into how they work",
-    "says": "The CIPD, a body for people professionals, had 1,342 answers. 84% of organisations use AI and 7% have built it into operations and strategy. 45% are experimenting.",
-    "why": "Moving from trials to daily work needs more than tools. Among strategic users 84% have a plan to reskill people, against 18% of those experimenting.",
+    "says": "The CIPD, a body for people professionals, had 1,342 answers. 84% of organisations use AI and 7% have built it into operations and strategy. 45% are experimenting. Among strategic users 84% have a plan to reskill people, against 18% of those experimenting.",
+    "why": "Moving from trials to daily work needs more than tools. People need time and a plan to learn.",
     "try": "Ask whether your team has a plan to learn the new way of working, not only a tool.",
     "care": "The answers were collected in January and February 2026. A link between plans and use does not show which came first.",
     "sample": "1,342 people professionals and business leaders in the UK.",
@@ -1248,8 +1249,8 @@
    },
    "es": {
     "title": "La mayoría de las organizaciones del Reino Unido usa IA, y el 7% la integró al trabajo",
-    "says": "El CIPD, una entidad de profesionales de personas, reunió 1.342 respuestas. El 84% de las organizaciones usa IA y el 7% la integró a la operación y la estrategia. El 45% está experimentando.",
-    "why": "Pasar de las pruebas al trabajo diario necesita más que herramientas. Entre quienes la usan de forma estratégica, el 84% tiene un plan para volver a capacitar, contra el 18% que experimenta.",
+    "says": "El CIPD, una entidad de profesionales de personas, reunió 1.342 respuestas. El 84% de las organizaciones usa IA y el 7% la integró a la operación y la estrategia. El 45% está experimentando. Entre quienes la usan de forma estratégica, el 84% tiene un plan para volver a capacitar, contra el 18% que experimenta.",
+    "why": "Pasar de las pruebas al trabajo diario necesita más que herramientas. Hacen falta tiempo y un plan para aprender.",
     "try": "Preguntá si tu equipo tiene un plan para aprender la nueva forma de trabajar, no solo una herramienta.",
     "care": "Las respuestas se juntaron en enero y febrero de 2026. Que planes y uso vayan juntos no muestra qué vino primero.",
     "sample": "1.342 personas de recursos humanos y de dirección de empresas del Reino Unido.",
@@ -1263,6 +1264,7 @@
    "kind": "study",
    "source": "LeadDev",
    "url": "https://leaddev.com/ai/ai-coding-tools-broke-the-engineering-career-ladder",
+   "original": "https://arxiv.org/abs/2611.31083",
    "en": {
     "title": "Fewer junior hires may put the path to senior developer at risk",
     "says": "LeadDev cites a study of 5,414 firms. A year after they adopted GitHub Copilot, technical hiring fell by an estimated 29%, with no clear change in existing staff. Much of the drop was in junior roles.",

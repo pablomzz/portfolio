@@ -201,7 +201,8 @@ function facet(key,el,getter){const vals={};M.forEach(m=>[].concat(getter(m)).fo
  $(el).innerHTML=Object.keys(vals).sort().map(v=>`<label class="chk"><input type="checkbox" data-k="${key}" value="${esc(v)}"> ${esc(v)}<span class="n">${vals[v]}</span></label>`).join("")}
 facet("fw","f-fw",m=>m.fw);facet("ll","f-ll",m=>m.ll);facet("cat","f-cat",m=>m.cat);facet("gr","f-g",m=>m.gr);facet("ad","f-a",m=>m.ad);facet("ind","f-ind",m=>m.ind);
 document.querySelectorAll('aside input[type=checkbox]').forEach(c=>c.onchange=()=>{const s=st.f[c.dataset.k];c.checked?s.add(c.value):s.delete(c.value);render()});
-function match(m){const q=st.q.toLowerCase();if(q&&![m.name,m.def,m.pr,m.src,m.cat,m.fw.join(" ")].join(" ").toLowerCase().includes(q))return false;
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function match(m){const q=fold(st.q);if(q&&!fold([m.name,m.def,m.pr,m.src,m.cat,m.fw.join(" ")].join(" ")).includes(q))return false;
  for(const k in st.f){const s=st.f[k];if(!s.size)continue;const v=k==="fw"?m.fw:[m[k]];if(!v.some(x=>s.has(x)))return false}return true}
 const rank={High:3,Medium:2,Low:1};
 function render(){let list=M.filter(match);
@@ -252,7 +253,7 @@ function dl(name,text,type){const a=document.createElement('a');a.href=URL.creat
 const H=["Metric","Frameworks","Type","Category","Definition","Calculation"," Adoption".trim(),"Impact","Connected practices","Data source","Gaming risk"];
 // The words that the page also uses as names, as a person reads them in a file.
 const SAY={High:" High",Medium:" Medium",Low:" Low",Leading:" Leading",Lagging:" Lagging",Delivery:" Delivery",Flow:" Flow",Quality:" Quality",AI:" AI",Business:" Business",Planning:" Planning","General practice":" General practice"},say=w=>(SAY[w]||w).trim();
-const vals=m=>[m.name,m.fw.map(say).join("; "),say(m.ll),say(m.cat),m.def,m.calc,say(m.ad),say(m.im),m.pr,m.src,m.gm];
+const vals=m=>[m.name,m.fw.map(say).join("; "),say(m.ll),say(m.cat),m.def,m.calc,say(m.ad),say(m.im),m.pr,m.src,say(m.gm)];
 $('csv').onclick=()=>{if(!st.basket.length)return;const q=v=>'"'+String(v).replace(/"/g,'""')+'"';dl("starter-metrics.csv",[H.map(q).join(","),...rows().map(m=>vals(m).map(q).join(","))].join("\r\n"),"text/csv")};
 $('md').onclick=()=>{if(!st.basket.length)return;const g=$('goal').value;const c=v=>String(v).replace(/\|/g,"\\|");
  const t=`# Starter metric set${g?" — "+GOALN[g]:""}\n\n_Generated with AugenLoop DevProd Metrics Catalog (prototype)._\n\n| ${H.join(" | ")} |\n|${H.map(()=>"---").join("|")}|\n`+rows().map(m=>"| "+vals(m).map(c).join(" | ")+" |").join("\n")+"\n";dl("starter-metrics.md",t,"text/markdown")};
@@ -267,7 +268,7 @@ function briefData(){const b=rows(),g=$('goal').value;const names=new Set(b.map(
   items:b.map(m=>({m,pair:(m.gr!=="Low"&&PAIR[m.cat]&&!names.has(PAIR[m.cat])&&PAIR[m.cat]!==m.name)?PAIR[m.cat]:null}))}}
 function openBrief(){const d=briefData();if(!d.b.length)return;
  $('brBody').innerHTML=`<p class="note">Goal: <b>${esc(d.g)}</b> · ${d.b.length} metrics · ${d.lead} leading / ${d.lag} lagging · ${d.survey} from developer surveys. Team-level only — never used to rate individuals.</p><ol>`+
- d.items.map(x=>`<li><b>${esc(x.m.name)}</b> <span class="pill ${x.m.ll==="Leading"?"lead":"lag"}">${x.m.ll}</span><br><span class="note">${esc(x.m.def)}</span><div class="pair">Data: ${esc(x.m.src)} · Gaming risk: <span class="risk-${x.m.gr}">${esc(x.m.gr)}</span>${x.pair?` → watch alongside <b>${esc(x.pair)}</b>`:""}</div></li>`).join("")+
+ d.items.map(x=>`<li><b>${esc(x.m.name)}</b> <span class="pill ${x.m.ll==="Leading"?"lead":"lag"}">${say(x.m.ll)}</span><br><span class="note">${esc(x.m.def)}</span><div class="pair">Data: ${esc(x.m.src)} · Gaming risk: <span class="risk-${x.m.gr}">${esc(say(x.m.gr))}</span>${x.pair?` → watch alongside <b>${esc(x.pair)}</b>`:""}</div></li>`).join("")+
  `</ol><p class="note">Ratings are editorial sample estimates, not benchmarks.</p>`;
  $('brMsg').textContent="";brief(true)}
 // While the brief is open the page behind it is off, and the keyboard goes back to the button after it.

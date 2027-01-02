@@ -79,7 +79,7 @@ input[type=range]{min-height:24px}
 <section class="card" aria-labelledby="inTitle">
   <h2 id="inTitle">1 · Your PR data</h2>
   <p class="mono" style="color:var(--muted);margin-top:0">Columns: id, repo, created_at, first_review_at, merged_at, lines_changed, ci_runs, ci_failures, comments · ISO dates · blanks allowed for unreviewed/unmerged PRs · comma or semicolon separated; decimal commas OK</p>
-  <p class="privacy" id="privNote"><b>Private by design.</b> Your data is analysed in this browser and never uploaded. An <code>author</code> column is not needed: if your export has one, it is ignored and never displayed. Results are per repo, never per person.</p>
+  <p class="privacy" id="privNote"><b>Private by design.</b> Your data is analysed in this browser and never uploaded. The file stays in this browser until you press Clear. A column with names of people, such as <code>author</code>, is not used and not saved. Results are per repo, never per person.</p>
   <label for="csv">Paste CSV</label>
   <textarea id="csv" spellcheck="false" aria-describedby="privNote" placeholder="id,repo,created_at,first_review_at,merged_at,lines_changed,ci_runs,ci_failures,comments"></textarea>
   <div class="btns">
@@ -140,7 +140,7 @@ function mappingUI(missing,auto){
 }
 
 function sayLevel(x){return({high:' high',med:' medium',medium:' medium',low:' low'}[x]||x).trim()}
-function store(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function store(v){try{localStorage.setItem(KEY,withoutPeople(v))}catch(e){}}
 function load(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
@@ -227,8 +227,8 @@ function hotspots(s){
     H.push({score:sc2,tc:{metric:'p85 cycle time',unit:'h',base:s.cycleP85,value:s.cycleP85*0.75},title:'Cycle time has a long, unpredictable tail',metric:'p50 '+fmtH(s.cycleP50)+' · p85 '+fmtH(s.cycleP85)+' · tail is '+ratio.toFixed(1)+'× the median',
       why:'A wide gap between p50 and p85 means nobody can confidently say when a change will ship. Forecasts slip, people pad estimates, and the worst-stuck PRs quietly accumulate merge conflicts.',
       exp:'Each morning, look at the 3 oldest open PRs first and ask "what is blocking this?" before starting new work. Target condition: p85 cycle time down 25% in 3 weeks.'});}
-  if(s.big.length){var sc3=(s.bigShare*200+(s.bigC&&s.smallC?Math.min(30,(s.bigC/s.smallC-1)*10):0));
-    H.push({score:sc3,tc:{metric:'share of PRs over 400 changed lines',unit:'%',base:s.bigShare*100,value:10},title:'Oversized PRs slow everything down',metric:Math.round(s.bigShare*100)+'% of PRs change >400 lines'+(s.bigC&&s.smallC?' · median cycle '+fmtH(s.bigC)+' vs '+fmtH(s.smallC)+' for ≤200 lines':''),
+  if(s.big.length){var slow=!!(s.bigC&&s.smallC&&s.bigC>=s.smallC*1.25),sc3=slow?s.bigShare*200+Math.min(30,(s.bigC/s.smallC-1)*10):Math.min(30,s.bigShare*100);   // without a longer time, the size is only a remark
+    H.push({score:sc3,tc:{metric:'share of PRs over 400 changed lines',unit:'%',base:s.bigShare*100,value:10},title:slow?'Oversized PRs slow everything down':'Many PRs are large',metric:Math.round(s.bigShare*100)+'% of PRs change >400 lines'+(s.bigC&&s.smallC?' · median cycle '+fmtH(s.bigC)+' vs '+fmtH(s.smallC)+' for ≤200 lines':''),
       why:'Large diffs are hard to review well: reviewers postpone them, then skim them. They collect more back-and-forth, more rework and more risk per merge — and they block the next piece of work behind them.',
       exp:'Try a soft limit of ~300 changed lines for two sprints, using stacked PRs or feature flags to split work. Target condition: under 10% of PRs above 400 lines.'});}
   if(s.ciRate>0){var sc4=(s.ciRate*300);
@@ -357,7 +357,7 @@ $('template').onclick=function(){
   var t=COLS.join(',')+'\nPR-1,my-repo,2026-10-01T09:00:00Z,2026-10-01T13:30:00Z,2026-10-02T10:00:00Z,180,2,0,3\nPR-2,my-repo,2026-10-01T11:00:00Z,,,520,4,1,0\n';
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='friction-hunter-template.csv';document.body.appendChild(a);a.click();a.remove();
 };
-var saved=load();if(saved){$('csv').value=saved;render(saved,false)}
+var saved=load();if(saved){store(saved);saved=load();$('csv').value=saved;render(saved,false)}
 window.__fh={toRecords:toRecords,analyze:analyze,hotspots:hotspots,sampleCSV:sampleCSV};
 })();
 </script>

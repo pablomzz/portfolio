@@ -32,7 +32,7 @@ function renderSettings(){const p=$("#set-pop");if(!p)return;
     return'<h3>'+$t("Settings")+'</h3><div class="set-list">'
      +(coh?row("set-coh-on",con,$t("Show me in the cohort"),$t("Others see your week and counts. Notes stay private."),' data-coh-on="1"'):"")
      +(coh?row("stamps-on",!M().play.hide,$t("Show my stamps on my cohort card"),$t("Milestones you reached.")):"")
-     +row("play-on",!M().play.off,$t("Weekly quest, stamps and nudges"),$t("Turn off for a quieter Today."))
+     +row("play-on",!M().play.off,$t("Weekly quest, stamps and nudges"),$t("On Today, under More this week."))
      +(FEAT.demo?row("demo-on",demoOn(),$t("Demo mode"),$t("A sample coach fills every tab. Nothing is saved."))
      +'<label class="set-sel" for="demo-kind"><span class="set-hint">'+$t("Which demo")+'</span><select id="demo-kind">'+DEMO_KINDS.map(x=>'<option value="'+x[0]+'"'+(demoKind()===x[0]?" selected":"")+">"+esc(x[1])+"</option>").join("")+"</select></label>":"")
      +'</div>'+(fileMsg?'<div class="set-msg"><p class="small">'+esc(fileMsg.note)+'</p>'+(fileMsg.text?'<textarea readonly class="set-copy" rows="5" aria-label="'+$t("File contents")+'">'+esc(fileMsg.text)+'</textarea>':"")+"</div>":"")+'<div class="set-foot"><button class="link-btn" type="button" data-backlog="open" hidden>'+$t("Ideas board")+'</button><button class="link-btn" type="button" data-sources="open">'+$t("Event sources")+'</button><button class="link-btn" type="button" data-tour="again">'+$t("Take the tour again")+'</button><button class="link-btn set-danger" type="button" data-reset="ask">'+$t("Reset all my data")+"</button></div>";})()

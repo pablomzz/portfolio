@@ -307,14 +307,23 @@ const PLAN_KEY="ndlm2026-plan";
 /* What is saved can be damaged, or of another kind. Only places of this map come back. */
 const places=k=>{const x=lsGet(k,[]);return Array.isArray(x)?x.filter(i=>Number.isInteger(i)&&V[i]):[]};
 function loadPlan(){return places(PLAN_KEY)}
-const state={tab:"recorridos",route:null,venue:null,from:null,q:"",tags:new Set(),near:false,bus:true,stay:20,agf:new Set(),rtag:null,rshort:false,dep:over()?600:1200,pace:75,planOnly:false,espOnly:false,hideSeen:false,plan:new Set(loadPlan()),seen:new Set(loadSeen())};
+const state={tab:"recorridos",route:null,venue:null,from:null,q:"",tags:new Set(),near:false,bus:null,stay:20,agf:new Set(),rtag:null,rshort:false,dep:over()?600:1200,depSet:false,pace:75,planOnly:false,espOnly:false,hideSeen:false,plan:new Set(loadPlan()),seen:new Set(loadSeen())};
 function loadSeen(){return places("ndlm2026-seen")}
 function saveSeen(){try{localStorage.setItem("ndlm2026-seen",JSON.stringify([...state.seen]))}catch(e){}}
 function lsGet(k,d){try{const x=localStorage.getItem(k);return x==null?d:JSON.parse(x)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 const loadName=()=>{const x=lsGet("ndlm2026-plan-name","");return typeof x==="string"&&x?x:"Mi recorrido"};
+function nameIt(n){state.planName=n;lsSet("ndlm2026-plan-name",n)}
+/* A new plan gets a name that no saved plan has, so that a save never writes over another one. */
+const freeName=n=>{const used=x=>state.saved.some(s=>s.n===x);let k=1,x=n;while(used(x))x=n+" "+ ++k;return x};
+/* Another tab can save too. So each change reads the list again first, unless this browser refused the last write. */
+let savedOk=true;
+const freshSaved=()=>{if(savedOk)state.saved=loadSaved()};
+const putSaved=()=>savedOk=lsSet("ndlm2026-saved",state.saved);
 const loadSaved=()=>{const x=lsGet("ndlm2026-saved",[]);return Array.isArray(x)?x.filter(s=>s&&typeof s.n==="string"&&Array.isArray(s.s)):[]};
-state.planName=loadName();state.saved=loadSaved();state.unsaved=false;state.confirmClear=false;state.msg="";
+/* The free name of an empty plan is written at the start too: the next visit reads it. */
+function nameAtStart(){if(state.plan.size)state.planName=loadName();else nameIt(freeName("Mi recorrido"))}
+state.saved=loadSaved();nameAtStart();state.unsaved=false;state.confirmClear=false;state.msg="";
 const M=D.m,legD=(a,b)=>{const d=M[a+1][b+1];if(d>=0)return d;const A=a<0?HOME:V[a],B=b<0?HOME:V[b];return Math.round(1.3*111320*Math.hypot(A.lat-B.lat,(A.lng-B.lng)*.853))};
 function mine(){const stops=[...state.plan].filter(i=>V[i]);const legs=stops.map((i,k)=>legD(k?stops[k-1]:-1,i));return{id:"mio",n:state.planName,stops,legs,dist:legs.reduce((a,b)=>a+b,0),key:[],color:"#ffe9db"}}
 function setPlan(arr){state.plan=new Set(arr);savePlan()}
@@ -330,7 +339,10 @@ function focusView(){if(!ready)return;const v=$("#view"),h=v.querySelector("h2")
 const AUTHOR={name:"Pablo Mazzeo",url:"https://www.linkedin.com/in/pablomzz"};
 const authorHTML=()=>AUTHOR.url?'<a href="'+AUTHOR.url+'" target="_blank" rel="noopener">'+AUTHOR.name+'</a>':AUTHOR.name;
 const PUBLIC_URL="https://claude.ai/artifact/BiNdEGuEgUV9A6jJALNcNY";
-function savePlan(){if(undoFn&&undoAll)hideUndo();state.unsaved=!lsSet(PLAN_KEY,[...state.plan])}
+function savePlan(){if(undoFn&&undoAll)hideUndo();state.unsaved=!lsSet(PLAN_KEY,[...state.plan]);if(!state.plan.size)nameIt(freeName("Mi recorrido"))}
+/* Another tab changed what is saved: the newest counts. */
+function onStorage(e){if(e.key!==null&&!/^ndlm2026-/.test(e.key))return;freshSaved();state.seen=new Set(loadSeen());if(e.key===null||e.key===PLAN_KEY){if(undoAll)hideUndo();state.plan=new Set(loadPlan())}if(state.plan.size)state.planName=loadName();render()}
+window.addEventListener("storage",onStorage);
 const hhmm=m=>{m=((m%1440)+1440)%1440;if(EN){const h=Math.floor(m/60),x=m%60;return m===0?"midnight":(h%12||12)+(x?":"+String(x).padStart(2,"0"):"")+(h<12?" AM":" PM")}return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const hours=h=>EN&&/^\d/.test(h)?h.replace(/ h$/,"").replace(/\d\d(:\d\d)?/g,x=>hhmm(+x.slice(0,2)*60+ +(x.slice(3)||0))).replace(" a "," to "):h;
 const stopTxt=v=>over()?"":v.os.length?" Parada "+v.os.join(" o ")+" del colectivo gratuito, según la página oficial.":v.stop?" Parada "+v.stop+" del colectivo gratuito a "+km(Math.max(10,Math.round(v.stopd/10)*10))+" (la más cercana).":"";
@@ -374,7 +386,8 @@ function restyle(){const z=map.getZoom();Object.keys(layers).forEach(c=>{if(c===
   $("#map").classList.toggle("z17",z>=17.5);}
 /* street and place names drawn on a canvas */
 const lc=L.DomUtil.create("canvas","lbl",map.getPane("labels"));
-const AREAS=B.a||[];
+/* The large areas first: a name that would fall on another one stays out. */
+const AREAS=(B.a||[]).slice().sort((a,b)=>b[3]-a[3]);
 function drawLabels(){if(noMap)return;const s=map.getSize(),dpr=window.devicePixelRatio||1,z=map.getZoom();
   lc.width=s.x*dpr;lc.height=s.y*dpr;lc.style.width=s.x+"px";lc.style.height=s.y+"px";
   L.DomUtil.setPosition(lc,map.containerPointToLayerPoint([0,0]));
@@ -382,7 +395,7 @@ function drawLabels(){if(noMap)return;const s=map.getSize(),dpr=window.devicePix
   const boxes=[];const hit=(x,y,r)=>boxes.some(b=>Math.abs(b[0]-x)<b[2]+r&&Math.abs(b[1]-y)<16);
   const bounds=map.getBounds().pad(.1);
   if(z<=15.5){g.font="700 "+(z<14?11:13)+"px 'Alegreya Sans',sans-serif";g.fillStyle="rgba(195,221,230,.5)";
-    AREAS.forEach(a=>{if(z<13.5&&!a[3])return;const p=map.latLngToContainerPoint([a[1],a[2]]);if(p.x<-50||p.y<-20||p.x>s.x+50||p.y>s.y+20)return;g.fillText(a[0].toUpperCase().split("").join(" "),p.x,p.y);boxes.push([p.x,p.y,g.measureText(a[0]).width*.7]);});}
+    AREAS.forEach(a=>{if(z<13.5&&!a[3])return;const p=map.latLngToContainerPoint([a[1],a[2]]),n=a[0].toUpperCase().split("").join(" "),w=g.measureText(n).width/2+4;if(p.x<-50||p.y<-20||p.x>s.x+50||p.y>s.y+20||hit(p.x,p.y,w))return;g.fillText(n,p.x,p.y);boxes.push([p.x,p.y,w]);});}
   if(z>=15){g.font="600 11px 'Alegreya Sans',sans-serif";
     parkNames.forEach(k=>{if(k.size<5&&z<16)return;if(k.size<8&&z<15.5)return;if(!bounds.contains(k.p))return;const p=map.latLngToContainerPoint(k.p),w=g.measureText(k.n).width/2;if(hit(p.x,p.y,w))return;g.strokeStyle="#07191e";g.lineWidth=3;g.strokeText(k.n,p.x,p.y);g.fillStyle="#7fdcae";g.fillText(k.n,p.x,p.y);boxes.push([p.x,p.y,w]);});}
   if(z<15)return;
@@ -406,7 +419,9 @@ map.on("moveend zoomend resize",()=>{restyle();drawLabels()});
 map.on("zoomstart",()=>{lc.style.visibility="hidden"});map.on("zoomend",()=>{lc.style.visibility="visible"});
 
 /* markers */
-const busLayer=L.layerGroup().addTo(map);
+/* The stops of the free bus show on the night, and on their own tab after it. The button changes that. */
+const busLayer=L.layerGroup(),busShown=()=>state.bus===null?!over()||state.tab==="colectivo":state.bus;
+function paintBus(){const on=busShown();$("#togbus").setAttribute("aria-pressed",on);on?busLayer.addTo(map):map.removeLayer(busLayer)}
 ST.forEach(s=>{L.marker([s.lat,s.lng],{icon:L.divIcon({className:"bus",html:"<b>"+s.n+"</b>",iconSize:[0,0]}),keyboard:false,zIndexOffset:-500,title:"Parada "+s.n+": "+s.name}).on("click",()=>{setTab("colectivo")}).addTo(busLayer)});
 L.marker([HOME.lat,HOME.lng],{icon:L.divIcon({className:"home",html:"<b>★</b><span>Patio Olmos</span>",iconSize:[0,0]}),zIndexOffset:900,title:"Punto de partida: Patio Olmos",keyboard:false}).addTo(map);
 L.marker([TERM.lat,TERM.lng],{icon:L.divIcon({className:"term",html:"<b>T</b><span>Terminal de Ómnibus</span>",iconSize:[0,0]}),zIndexOffset:-200,title:"Terminal de Ómnibus",keyboard:false}).addTo(map);
@@ -433,11 +448,15 @@ function drawRoute(fit){if(routeLine){map.removeLayer(routeLine);map.removeLayer
 function matches(v){if(state.planOnly&&!state.plan.has(v.i))return false;if(state.espOnly&&!v.esp)return false;if(state.hideSeen&&state.seen.has(v.i))return false;
   if(state.near&&!(v.walk!=null&&v.walk<=1125))return false;
   if(state.tags.size&&!v.tags.some(t=>state.tags.has(t)))return false;
-  if(state.q){const ts=norm(state.q).split(/\s+/).filter(Boolean);if(!ts.every(x=>v.hay.includes(x)||v.kw.includes(x)))return false}
+  if(state.q&&!asked().every(x=>v.hay.includes(x)||v.kw.includes(x)))return false;
   return true}
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-V.forEach(v=>{v.hay=norm(v.name+" "+v.act+" "+v.sum+" "+v.addr+" "+v.about+" "+v.tags.join(" "))});
-const onlyKw=v=>{if(!state.q)return false;const ts=norm(state.q).split(/\s+/).filter(Boolean);return ts.length>0&&!ts.every(x=>v.hay.includes(x))};
+/* Words for the same kind of place. Nobody reads them on the screen. */
+const KIDS=" chicos chicas ninos ninas nenes nenas familia kids children family";
+V.forEach(v=>{v.hay=norm(v.name+" "+v.act+" "+v.sum+" "+v.addr+" "+v.about+" "+v.tags.join(" ")+(v.tags.includes("Infancias")?KIDS:""))});
+const asked=()=>norm(state.q).split(/\s+/).filter(Boolean);
+const onlyKw=v=>{const ts=state.q?asked():[];return ts.length>0&&!ts.every(x=>v.hay.includes(x))};
+const inName=v=>Boolean(state.q)&&asked().every(x=>norm(v.name).includes(x));
 /* The panel scrolls, or the whole page when the window is low. A new screen starts under the tabs; a change in the same screen keeps the place and the focus. */
 const scr=()=>getComputedStyle($(".panel")).overflowY==="auto"?$(".panel"):document.scrollingElement;
 const underTabs=()=>{const s=scr(),v=$("#view");return v.getBoundingClientRect().top-(s===document.scrollingElement?0:s.getBoundingClientRect().top)+s.scrollTop-$(".bar").offsetHeight};
@@ -456,9 +475,11 @@ function onBack(e){if(quiet){quiet--;return}const s=e.state;if(!s||s.tab==null)r
   else if(state.route&&!s.route&&s.venue==null&&s.tab==="recorridos")closeRoute(true);
   else{Object.assign(state,{tab:s.tab,route:s.route,venue:s.venue});render();drawRoute(false);focusView()}}
 window.addEventListener("popstate",onBack);
-function setTab(t,keep){state.tab=t;if($("#app").classList.contains("big"))toggleBig(false);if(!keep){state.venue=null;state.from=null;if(t!=="recorridos")state.route=null}
+function setTab(t,keep){state.tab=t;if(!state.depSet)state.dep=usualDep();if($("#app").classList.contains("big"))toggleBig(false);if(!keep){state.venue=null;state.from=null;if(t!=="recorridos")state.route=null}
   mark(false);render()}
-function openRoute(id){if(state.tab==="recorridos"&&!state.route&&state.venue==null)backList={y:scr().scrollTop,id};const add=state.route!==id||state.venue!=null;state.route=id;state.venue=null;state.tab="recorridos";mark(add);render();drawRoute(true);focusView()}
+/* The walk for the end of the night starts at 22:00, until the person picks another hour. */
+const usualDep=id=>over()?600:id==="trasnoche"?1320:1200;
+function openRoute(id){if(!state.depSet)state.dep=usualDep(id);if(state.tab==="recorridos"&&!state.route&&state.venue==null)backList={y:scr().scrollTop,id};const add=state.route!==id||state.venue!=null;state.route=id;state.venue=null;state.tab="recorridos";mark(add);render();drawRoute(true);focusView()}
 function closeRoute(pop){const f=backList;state.route=null;setTab("recorridos");drawRoute(false);const c=f&&$('#view .cards [data-route="'+f.id+'"]');if(c){scr().scrollTop=f.y;c.focus({preventScroll:true});c.scrollIntoView({block:"nearest"})}else focusView();if(!pop)unstep()}
 function openVenue(i,b){if(state.venue==null)back={y:scr().scrollTop,i,n:b?[...$("#view").querySelectorAll('[data-venue="'+i+'"]')].indexOf(b):-1};
   state.from=state.venue==null?{tab:state.tab,route:state.route}:state.from;const add=state.venue==null;state.venue=i;mark(add);render();const v=V[i];
@@ -490,7 +511,7 @@ function render(){document.querySelectorAll(".tabs button").forEach(b=>{const on
   else h=exportHTML();
   if(state.tab==="museos"&&state.venue==null&&el.querySelector("#q")){updateList()}else{el.innerHTML=h;if(state.tab==="museos"&&state.venue==null)updateList()}
   if(same){s.scrollTop=y;if(place)toPlace(place)}else s.scrollTop=(state.venue!=null||state.route)&&innerWidth<=780?underTabs():Math.min(y,underTabs());
-  refreshIcons();if(!state.route)drawRoute(false);}
+  paintBus();refreshIcons();if(!state.route)drawRoute(false);}
 const VISIT=()=>'<details class="visit"><summary>¿Venís de otra provincia? Lo básico en un minuto</summary><ul>'+
   '<li><b>Punto de encuentro:</b> Patio Olmos, el shopping de Av. Vélez Sarsfield y Bv. San Juan (★ en el mapa). Todos los recorridos salen de ahí.</li>'+
   '<li><b>Desde la Terminal de Ómnibus:</b> '+km(TERM.walk)+', unos '+mins(TERM.walk)+' min a pie. <a href="https://www.google.com/maps/dir/?api=1&origin='+TERM.lat+","+TERM.lng+"&destination="+HOME.lat+","+HOME.lng+'&travelmode=walking" target="_blank" rel="noopener">Ver el camino</a></li>'+
@@ -520,13 +541,13 @@ function routeHTML(r){const sc=schedule(r),last=V[r.stops[r.stops.length-1]];
   h+='</ol><div class="endbox"><b>Fin aprox. '+hhmm(sc.end)+'.</b> '+(!over()&&sc.end>1500?'<span class="warn">Se pasa de la 01:00: hacé solo las ★ o salí antes. </span>':"")+(last.walk!=null?'Vuelta a Patio Olmos: '+km(last.walk)+', '+mins(last.walk)+' min a pie.':"")+stopTxt(last)+'</div>';
   return h+'<p class="note" style="margin-top:12px">Con poco tiempo, hacé solo los lugares ★. Los horarios de llegada suponen '+state.stay+' minutos por lugar, sin filas, y cambian con el ritmo que elijas. Tocá un lugar para saber más.</p></div>'}
 const AG=D.agenda.map(a=>({t:a[0],i:a[1],x:a[2],e:a[3]||0,k:a[4]||""})).sort((a,b)=>a.t-b.t);
-function nowMin(){const n=window.__now!=null?window.__now:(Date.now()-Date.UTC(2026,10,13,3,0))/60000;return n>=960&&n<=1510?Math.floor(n):null}
+function nowMin(){const n=window.__now!=null?window.__now:(Date.now()-Date.UTC(2026,10,13,3,0))/60000;return n>=960&&n<1500?Math.floor(n):null}
 function agendaHTML(){const now=nowMin(),chip=(k,l)=>'<button class="chip" data-agf="'+k+'" aria-pressed="'+state.agf.has(k)+'">'+l+'</button>';
   const ks=["m","c","t","k"].filter(k=>state.agf.has(k));
   const items=AG.filter(a=>{const v=V[a.i];if(state.agf.has("plan")&&!state.plan.has(a.i))return false;if(state.agf.has("near")&&!(v.walk!=null&&v.walk<=1125))return false;if(ks.length&&!ks.some(k=>a.k.includes(k)))return false;return true});
   let h=over()?'<h2 class="sec">El programa de esa noche</h2><p class="lead">Lo que tuvo hora fija el 13 de noviembre de 2026. Queda como registro: ya no corre.</p>':'<h2 class="sec">Agenda</h2><p class="lead"><b>Lo que tiene hora fija.</b> El resto funciona de corrido de 20 a 01 h. Cada fila dice a qué hora salir de Patio Olmos para llegar al comienzo.</p>';h+='<div class="chips" style="margin-top:0">'+chip("m","Música")+chip("c","Con chicos")+chip("t","Teatro")+chip("k","Talleres y clases")+chip("near","A 15 min o menos")+chip("plan","Mi recorrido ("+state.plan.size+")")+'</div>';
   if(now!=null){const soon=V.filter(v=>v.act&&v.close<1500&&v.close>now&&v.close-now<=45).sort((a,b)=>a.close-b.close);
-    h+='<p class="tip" style="margin-top:0"><b>Son las '+hhmm(now)+'.</b> '+(soon.length?"Cierran pronto: "+soon.map(v=>esc(v.name)+" ("+hhmm(v.close)+")").join(", ")+".":"Ningún espacio cierra en los próximos 45 minutos.")+'</p>'}
+    h+='<p class="tip" style="margin-top:0"><b>Son las '+hhmm(now)+'.</b> '+(soon.length?"Cierran pronto: "+soon.map(v=>esc(v.name)+" ("+hhmm(v.close)+")").join(", ")+".":now<1455?"Ningún espacio cierra en los próximos 45 minutos.":"")+(now>=1455?" Los demás cierran a la 01:00.":"")+'</p>'}
   h+='<div class="ag">';let cur=-1,line=false;
   items.forEach(a=>{const v=V[a.i];
     if(now!=null&&!line&&a.t>now){line=true;h+='<p class="nowline" id="nowline">Ahora · '+hhmm(now)+'</p>'}
@@ -543,7 +564,7 @@ function agendaHTML(){const now=nowMin(),chip=(k,l)=>'<button class="chip" data-
   h+='</div><details class="visit" style="margin-top:16px"'+(now!=null?" open":"")+'><summary>'+(over()?"Cerraron antes de la 01:00":"Cierran antes de la 01:00")+' ('+cl.length+')</summary><div class="ag">'+cl.map(v=>'<div class="agrow'+(now!=null&&v.close<=now?" past":"")+'"><button data-venue="'+v.i+'"><strong>'+hhmm(v.close)+" · "+esc(v.name)+'</strong></button></div>').join("")+'</div></details>';
   return h+'<p class="note" style="margin-top:12px">'+(over()?"Horarios tomados del programa oficial el 12 de noviembre de 2026.":"Horarios tomados del programa oficial el 12 de noviembre; pueden cambiar. La noche del evento, la agenda marca la hora actual y lo que ya pasó.")+'</p>'}
 function mioHTML(){const r=mine(),n=r.stops.length;
-  const savedH=state.saved.length?'<h3 class="sec">Recorridos guardados</h3>'+state.saved.map((s,k)=>'<div class="saved"><span><strong>'+esc(s.n)+'</strong><small>'+s.s.length+' paradas</small></span><button class="btn ghost sm" data-load="'+k+'">Abrir</button><button class="btn danger sm" data-delsaved="'+k+'">Borrar</button></div>').join(""):"";
+  const savedH=state.saved.length?'<h3 class="sec">Recorridos guardados</h3>'+state.saved.map((s,k)=>'<div class="saved"><span><strong>'+esc(s.n)+'</strong><small>'+(s.s.length===1?'1 parada':s.s.length+' paradas')+'</small></span><button class="btn ghost sm" data-load="'+k+'">Abrir</button><button class="btn danger sm" data-delsaved="'+k+'">Borrar</button></div>').join(""):"";
   const note=state.unsaved?'<p class="note warn" style="margin-top:14px">Este navegador no está guardando tu recorrido: se pierde al cerrar la página. Usá «Copiar para WhatsApp» para llevártelo.</p>':'<p class="note" style="margin-top:14px">Tu recorrido y los guardados quedan en este teléfono y este navegador; no se comparten solos ni pasan a otro dispositivo. Para mandarlo, usá «Copiar para WhatsApp».</p>';
   if(!n)return '<div class="detail"><div class="cover" data-ic="mio"><p class="kick">Mi recorrido</p><h2>Armá tu recorrido</h2><p class="theme">Elegí los museos y actividades que querés y el mapa te los ordena, te dice cuánto caminás y a qué hora llegás a cada uno.</p></div><ol class="steps"><li>Tocá ☆ en cualquier fila de <b>Museos</b> o de <b>Agenda</b>, o «Agregar a mi recorrido» dentro de un espacio.</li><li>También podés abrir un recorrido armado y tocar «Usar como base de mi recorrido».</li><li>Volvé acá para ordenarlo, guardarlo y verlo en el mapa.</li></ol><p class="btnrow"><button class="btn" data-go="museos">Elegir museos</button>'+(over()?"":'<button class="btn ghost" data-go="agenda">Elegir por horario</button>')+'<button class="btn ghost" data-go="recorridos">Partir de un recorrido</button></p>'+savedH+note+'</div>';
   const sc=schedule(r),last=r.stops[n-1],back=legD(last,-1),g=r.stops.slice(0,10).map(i=>V[i].lat+","+V[i].lng),dest=g.pop();
@@ -551,7 +572,7 @@ function mioHTML(){const r=mine(),n=r.stops.length;
   '<p class="stats" style="margin-top:10px"><span>'+km(r.dist)+'</span><span>'+wm(r)+' min caminando</span><span>'+n+(n===1?" lugar":" lugares")+'</span><span>reservá unas '+dur(tot(r))+'</span></p>'+
   '<p class="btnrow"><button class="btn" data-act="save">Guardar</button><button class="btn ghost" data-act="optimize"'+(n<3?" disabled":"")+'>Ordenar para caminar menos</button><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&origin='+HOME.lat+","+HOME.lng+"&destination="+dest+(g.length?"&waypoints="+g.join("%7C"):"")+'&travelmode=walking" target="_blank" rel="noopener">Seguir con GPS en Google Maps</a><button class="btn ghost" data-act="copyplan">Copiar para WhatsApp</button>'+
   (state.confirmClear?'<button class="btn danger" data-act="clearyes">Sí, vaciar las '+n+'</button><button class="btn ghost" data-act="clearno">Cancelar</button>':'<button class="btn danger" data-act="clear">Vaciar</button>')+'</p>'+
-  '<p class="note" id="planmsg">'+esc(state.msg||(n>10?"Google Maps admite 10 paradas: el enlace lleva las primeras 10.":"En el mapa, la línea punteada une tus paradas en orden; el camino real te lo da Google Maps."))+'</p>'+
+  '<p class="note" id="planmsg">'+esc(state.msg||"En el mapa, la línea punteada une tus paradas en orden; el camino real te lo da Google Maps.")+'</p>'+(n>10?'<p class="note">Google Maps admite 10 paradas: el enlace lleva las primeras 10.</p>':"")+
   depHTML()+'<ol class="mine">';
   r.stops.forEach((i,k)=>{const v=V[i],x=sc.rows[k],d=r.legs[k];
     const evs=over()?"":AG.filter(a=>a.i===i).map(a=>{const late=x.arr>a.t&&!(a.e&&x.arr<a.e)&&!a.k.includes("o");return '<small class="'+(late?"warn":"ok")+'">'+hhmm(a.t)+" · "+esc(a.x)+(late?": llegarías "+(x.arr-a.t)+" min tarde":x.arr<=a.t?": llegás a tiempo":": en curso cuando llegás")+'</small>'}).join("");
@@ -565,7 +586,7 @@ function museosHTML(){const fl=(k,l)=>'<button class="chip" data-flag="'+k+'" ar
   return '<h2 class="sec">Museos</h2><input class="search" id="q" type="search" placeholder="Buscar museo, artista, obra o calle" aria-label="Buscar" value="'+esc(state.q)+'"><div class="chips" id="chips">'+fl("planOnly","Mi recorrido")+fl("espOnly","Especial 2026")+fl("near","A 15 min a pie o menos")+fl("hideSeen","Ocultar los que ya conozco")+TAGS.map(t=>'<button class="chip" data-tag="'+t+'" aria-pressed="'+state.tags.has(t)+'">'+t+'</button>').join("")+'</div><div id="planbox"></div><p class="count" id="count" role="status"></p><ul class="vlist" id="vlist"></ul>'}
 function planOrder(){const left=V.filter(v=>state.plan.has(v.i));const out=[];let c=HOME;while(left.length){let b=0,bd=1e9;left.forEach((v,k)=>{const d=Math.hypot(v.lat-c.lat,(v.lng-c.lng)*.853);if(d<bd){bd=d;b=k}});c=left.splice(b,1)[0];out.push(c)}return out}
 function planText(){return (over()?state.planName+" - Recorrido a pie por museos de Córdoba, saliendo de Patio Olmos:\n":state.planName+" - Noche de los Museos (viernes 13/11, 20 a 01 h), saliendo de Patio Olmos:\n")+mine().stops.map(i=>V[i]).map((v,k)=>(k+1)+". "+v.name+" - "+v.addr+(v.hrs&&!over()?" ("+hours(v.hrs)+")":"")).join("\n")+"\nMapa: "+PUBLIC_URL}
-function updateList(){const place=placeOf(document.activeElement),list=V.filter(matches).sort((a,b)=>(a.walk==null?1e9:a.walk)-(b.walk==null?1e9:b.walk));
+function updateList(){const place=placeOf(document.activeElement),list=V.filter(matches).sort((a,b)=>inName(b)-inName(a)||(a.walk==null?1e9:a.walk)-(b.walk==null?1e9:b.walk));
   $("#count").textContent=list.length+" de "+V.length+" espacios · ordenados por cercanía a Patio Olmos";
   $("#planbox").innerHTML=state.planOnly&&state.plan.size?'<p class="btnrow" style="margin-top:0"><button class="btn" data-go="mi-recorrido">Ordenar y ver mi recorrido</button></p>':"";
   $("#vlist").innerHTML=list.map(v=>'<li><button data-venue="'+v.i+'" style="--c:'+ORGC[v.org]+'"><span class="dot" aria-hidden="true"></span><span><span class="sr">'+ORGN[v.org]+'. </span><strong>'+esc(v.name)+(v.esp?' <span class="keyb">◆ especial 2026</span>':"")+(state.seen.has(v.i)?' <span class="seenb">ya lo conocés</span>':"")+'</strong><small>'+esc(v.off?"No abrió esa noche.":v.act||"Sin programación publicada")+'</small>'+(onlyKw(v)?'<small class="ok">Tu búsqueda aparece en su programa completo (sitio oficial)</small>':"")+'</span><span class="walk">'+(v.walk!=null&&v.walk<=4000?mins(v.walk)+' min<span class="sr"> a pie de Patio Olmos</span>':v.walk!=null?km(v.walk)+'<span class="sr"> de Patio Olmos</span>':"")+'</span></button><button class="star" data-planrow="'+v.i+'" aria-pressed="'+state.plan.has(v.i)+'" aria-label="'+(state.plan.has(v.i)?"Quitar ":"Agregar ")+esc(v.name)+(state.plan.has(v.i)?" de mi recorrido":" a mi recorrido")+'">'+(state.plan.has(v.i)?"★":"☆")+'</button></li>').join("")||(state.planOnly&&!state.plan.size?'<li class="note" style="padding:12px 0">Tu recorrido está vacío. Tocá ☆ en cualquier fila para sumarla.</li>':'<li class="note" style="padding:12px 0">Ningún espacio coincide. Probá quitar un filtro.</li>');
@@ -611,7 +632,7 @@ $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.route)openRoute(b.dataset.route);
   else if(b.dataset.venue){openVenue(+b.dataset.venue,b)}
   else if(b.dataset.act==="routes")closeRoute()
-  else if(b.dataset.act==="fit"){drawRoute(true);if(window.innerWidth<=780)toggleBig(true)}
+  else if(b.dataset.act==="fit"){if(window.innerWidth<=780)toggleBig(true,()=>drawRoute(true));else drawRoute(true)}
   else if(b.dataset.act==="closevenue"){closeVenue()}
   else if(b.dataset.tag){state.tags.has(b.dataset.tag)?state.tags.delete(b.dataset.tag):state.tags.add(b.dataset.tag);updateList()}
   else if(b.dataset.flag){state[b.dataset.flag]=!state[b.dataset.flag];updateList()}
@@ -621,15 +642,16 @@ $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   else if(b.dataset.act==="share"){const r=R.find(x=>x.id===state.route),u=PUBLIC_URL+(PUBLIC_URL.includes("#")?"--r-":"#r-")+r.id;copyText("Noche de los Museos a pie · "+r.n+" ("+km(r.dist)+", "+r.stops.length+" paradas): "+u,$("#sharemsg"),"Enlace copiado: abre directamente este recorrido.")}
   else if(b.dataset.go){setTab(b.dataset.go);drawRoute(b.dataset.go==="mi-recorrido");focusView()}
   else if(b.dataset.mv){const [k,d]=b.dataset.mv.split(",").map(Number),o=[...state.plan],j=k+d;if(j>=0&&j<o.length){[o[k],o[j]]=[o[j],o[k]];setPlan(o);want=['[data-mv="'+j+","+d+'"]','[data-mv="'+j+","+-d+'"]'];say("Ahora va en el lugar "+(j+1)+": "+V[o[j]].name+".")}state.msg="";render()}
-  else if(b.dataset.rm){const i=+b.dataset.rm,k=[...state.plan].indexOf(i);state.plan.delete(i);savePlan();state.msg="";render();offerUndo("Quitaste «"+V[i].name+"».",()=>{const o=[...state.plan].filter(x=>x!==i);o.splice(k,0,i);setPlan(o);want='[data-rm="'+i+'"]';say("Volvió a tu recorrido: "+V[i].name+".")})}
+  else if(b.dataset.rm){const i=+b.dataset.rm,k=[...state.plan].indexOf(i),nm=state.planName;state.plan.delete(i);savePlan();state.msg="";render();offerUndo("Quitaste «"+V[i].name+"».",()=>{const o=[...state.plan].filter(x=>x!==i);o.splice(k,0,i);const first=!state.plan.size;setPlan(o);if(first)nameIt(nm);want='[data-rm="'+i+'"]';say("Volvió a tu recorrido: "+V[i].name+".")})}
   else if(b.dataset.load){const s=state.saved[+b.dataset.load];if(s){const was=[...state.plan],nm=state.planName;setPlan(s.s.filter(i=>V[i]));state.planName=s.n;lsSet("ndlm2026-plan-name",s.n);state.msg="Abriste «"+s.n+"». Los cambios se guardan cuando tocás Guardar.";render();drawRoute(true);if(was.length)offerUndo("Abriste «"+s.n+"» en lugar de «"+nm+"».",()=>{setPlan(was);state.planName=nm;lsSet("ndlm2026-plan-name",nm);state.msg="";want="h2";say("Volvió tu recorrido anterior.")},true)}}
-  else if(b.dataset.delsaved){const k=+b.dataset.delsaved,it=state.saved.splice(k,1)[0];lsSet("ndlm2026-saved",state.saved);state.msg="";render();offerUndo("Borraste «"+it.n+"».",()=>{state.saved.splice(k,0,it);lsSet("ndlm2026-saved",state.saved);want='[data-delsaved="'+k+'"]';say("Volvió a tus guardados: "+it.n+".")})}
-  else if(b.dataset.act==="save"){const nm=(state.planName||"Mi recorrido").trim()||"Mi recorrido",k=state.saved.findIndex(s=>s.n===nm),it={n:nm,s:[...state.plan]};if(k>=0)state.saved[k]=it;else state.saved.unshift(it);state.saved=state.saved.slice(0,12);state.msg=lsSet("ndlm2026-saved",state.saved)?(k>=0?"Actualizaste «"+nm+"».":"Guardado como «"+nm+"». Cambiale el nombre y guardá de nuevo para tener otra versión."):"Este navegador no permite guardar. Usá «Copiar para WhatsApp» para no perderlo.";render()}
+  else if(b.dataset.delsaved){const it=state.saved[+b.dataset.delsaved];freshSaved();const k=state.saved.findIndex(s=>s.n===it.n&&String(s.s)===String(it.s));if(k>=0)state.saved.splice(k,1);putSaved();state.msg="";render();offerUndo("Borraste «"+it.n+"».",()=>{freshSaved();it.n=freeName(it.n);state.saved.splice(Math.max(k,0),0,it);putSaved();want='[data-delsaved="'+k+'"]';say("Volvió a tus guardados: "+it.n+".")})}
+  else if(b.dataset.act==="save"){const nm=(state.planName||"Mi recorrido").trim()||"Mi recorrido",row=()=>state.saved.findIndex(s=>s.n===nm);freshSaved();const k=row(),old=state.saved[k],it={n:nm,s:[...state.plan]};if(k>=0)state.saved[k]=it;else state.saved.unshift(it);state.msg=putSaved()?(k>=0?"Actualizaste «"+nm+"».":"Guardado como «"+nm+"». Cambiale el nombre y guardá de nuevo para tener otra versión."):"Este navegador no permite guardar. Usá «Copiar para WhatsApp» para no perderlo.";render();
+    if(old&&String(old.s)!==String(it.s))offerUndo("Actualizaste «"+nm+"».",()=>{freshSaved();const j=row();if(j>=0)state.saved[j]=old;else state.saved.unshift(old);putSaved();state.msg="";want='[data-act="save"]';say("Volvió a tus guardados: "+nm+".")})}
   else if(b.dataset.act==="optimize"){const before=mine().dist;optimize();const after=mine().dist;state.msg=after<before?"Reordenado: caminás "+km(before-after)+" menos.":"Ya estaba en el orden más corto que encontré.";render()}
   else if(b.dataset.act==="clear"){state.confirmClear=true;want='[data-act="clearno"]';render()}
   else if(b.dataset.act==="clearno"){state.confirmClear=false;want='[data-act="clear"]';render()}
-  else if(b.dataset.act==="clearyes"){const was=[...state.plan];setPlan([]);state.confirmClear=false;state.msg="";render();offerUndo("Vaciaste tu recorrido.",()=>{setPlan(was);want="h2";say("Volvió tu recorrido.")},true)}
-  else if(b.dataset.act==="usebase"){const r=R.find(x=>x.id===state.route),o=[...state.plan],was=o.length;r.stops.forEach(i=>{if(!o.includes(i))o.push(i)});setPlan(o);if(!was){state.planName="Mi versión de "+r.n;lsSet("ndlm2026-plan-name",state.planName)}state.msg=was?"Sumé las paradas de «"+r.n+"» al final de tu recorrido.":"Copié «"+r.n+"». Ahora quitá, agregá o reordená paradas.";state.route=null;setTab("mi-recorrido");drawRoute(true);focusView()}
+  else if(b.dataset.act==="clearyes"){const was=[...state.plan],nm=state.planName;setPlan([]);state.confirmClear=false;state.msg="";render();offerUndo("Vaciaste tu recorrido.",()=>{setPlan(was);nameIt(nm);want="h2";say("Volvió tu recorrido.")},true)}
+  else if(b.dataset.act==="usebase"){const r=R.find(x=>x.id===state.route),o=[...state.plan],was=o.length;r.stops.forEach(i=>{if(!o.includes(i))o.push(i)});setPlan(o);if(!was)nameIt(freeName("Mi versión de "+r.n));state.msg=was?"Sumé las paradas de «"+r.n+"» al final de tu recorrido.":"Copié «"+r.n+"». Ahora quitá, agregá o reordená paradas.";state.route=null;setTab("mi-recorrido");drawRoute(true);focusView()}
   else if(b.dataset.agf){const k=b.dataset.agf;state.agf.has(k)?state.agf.delete(k):state.agf.add(k);render()}
   else if(b.dataset.planrow){const i=+b.dataset.planrow;state.plan.has(i)?state.plan.delete(i):state.plan.add(i);savePlan();render()}
   else if(b.dataset.act==="seen"){const i=state.venue;state.seen.has(i)?state.seen.delete(i):state.seen.add(i);saveSeen();render()}
@@ -641,7 +663,7 @@ $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   else if(b.id==="cp"){copyText(KML,$("#dlmsg"),"KML copiado. Pegalo en un archivo de texto y guardalo con extensión .kml.")}
   else if(b.id==="dl"){saveKml()}});
 $("#view").addEventListener("input",e=>{if(e.target.id==="q"){state.q=e.target.value;updateList()}if(e.target.id==="planname"){state.planName=e.target.value;lsSet("ndlm2026-plan-name",state.planName)}});
-$("#view").addEventListener("change",e=>{const k=e.target.id;if(!["stay","pace","dep"].includes(k))return;state[k]=+e.target.value;render();
+$("#view").addEventListener("change",e=>{const k=e.target.id;if(!["stay","pace","dep"].includes(k))return;state[k]=+e.target.value;if(k==="dep")state.depSet=true;render();
   const r=state.route?R.find(x=>x.id===state.route):mine();say("Fin aprox. "+hhmm(schedule(r).end)+".")});
 $("#undobtn").addEventListener("click",()=>{const f=undoFn;if(!f)return;hideUndo();f();render()});
 const tabsMore=()=>{const t=$(".tabs");t.classList.toggle("more",t.scrollLeft+t.clientWidth<t.scrollWidth-4)};
@@ -650,10 +672,10 @@ document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.cl
 document.querySelector(".tabs").addEventListener("keydown",e=>{const tabs=[...document.querySelectorAll(".tabs button")],i=tabs.indexOf(document.activeElement);if(i<0)return;let j=-1;if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;if(j<0)return;e.preventDefault();tabs[j].click();tabs[j].focus();tabs[j].scrollIntoView({block:"nearest",inline:"nearest"})});
 function toNow(){if(state.tab!=="agenda")return;const n=document.getElementById("nowline");if(n){n.style.scrollMarginTop="150px";n.scrollIntoView()}}
 paintWhen();setInterval(()=>{paintWhen();if(state.tab==="agenda"&&state.venue==null&&nowMin()!=null){render()}},60000);
-function toggleBig(on){const a=$("#app");a.classList.toggle("big",on);$("#grow").setAttribute("aria-pressed",on);$("#grow").textContent=on?"Ver la lista":"Ampliar mapa";setTimeout(()=>map.invalidateSize(),60)}
+function toggleBig(on,then){const a=$("#app");a.classList.toggle("big",on);$("#grow").setAttribute("aria-pressed",on);$("#grow").textContent=on?"Ver la lista":"Ampliar mapa";setTimeout(()=>{map.invalidateSize();if(then)then()},60)}
 $("#grow").addEventListener("click",()=>toggleBig(!$("#app").classList.contains("big")));
 $("#gohome").addEventListener("click",()=>fly([HOME.lat,HOME.lng],16));
-$("#togbus").addEventListener("click",e=>{state.bus=!state.bus;e.currentTarget.setAttribute("aria-pressed",state.bus);state.bus?busLayer.addTo(map):map.removeLayer(busLayer)});
+$("#togbus").addEventListener("click",()=>{state.bus=!busShown();paintBus()});
 let dlCap=null;
 const KMLNAME="noche-de-los-museos-2026.kml";
 /* In claude.ai a page asks for a download. Anywhere else the browser does it by itself. */

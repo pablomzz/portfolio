@@ -6,6 +6,11 @@ News on how teams take up AI, for AI champions. A number that its source does no
 - The opening of the page says that the notes for AI champions are its view. No story repeats it, as the owner asked. Check: `node apps/ai-signals/data-test.js`, `the note for AI champions stands under its own title, with no label of its own`
 - Each story shows who is behind it and its sample under its title, both only as the source shows. Funding is in that line only when the source names it. There is no strength score. Check: `each story shows who is behind it and its sample, under its title`, and a person reads the source
 - Each story has one to three hashtags, each a job of an AI champion. The number on each hashtag is what that button shows with the other filters as they are, and a tap on the hashtag of a story filters to it. Check: `node apps/ai-signals/data-test.js`, `each hashtag button counts the stories it shows, with the other filters as they are`, `each story ends with a button for each of its hashtags`
+- The search looks in the title, text, source and hashtags of every story, also of the ones that are not on the screen. Accents do not count. Check: `the search looks in all stories, in their title, text, source and hashtags, with or without accents`
+- The filters stand in the address, so a reload, a change of language and a friend get the same list. Typed words never go into the address: they stay in the tab. Check: `the filters have an address that opens them again, and typed words never go into it`, `the address of a filter shows its stories, and the one of a story still clears each filter`
+- Each choice of a list says how many stories it shows, and an empty one cannot be picked. Check: `each choice of a list counts the stories it would show, with the other filters as they are`
+- The text for a meeting has the finding and its limit. Check: `the copy for a meeting has the finding, who is behind it, the limit, the step and the source`
+- A figure of the source stands in `says`, never in `why`, because `why` is the view of the page. Check: `node apps/ai-signals/data-test.js`
 - Newest first, by the day of the source, and each filter keeps what fits it. Check: `the stories stand newest first, by the day of their source`, `each filter keeps the stories that fit it`
 - A story has a region only when its source says where its people or rules are. Americas holds Latin America, the US and Canada. Check: `node apps/ai-signals/data-test.js`, `each filter keeps the stories that fit it`, and a person reads the source
 - How old a story is comes from the day of Córdoba, and no story leaves because it is old. Check: `the age of a story is counted from the day of Córdoba`, `a year later the page still shows its stories, and says how old they are`
@@ -23,6 +28,9 @@ News on how teams take up AI, for AI champions. A number that its source does no
 
 ## Before you change it
 - The id of a story is `n`, its day as yymmdd, a hyphen and a digit. The ratings database takes a like for that shape only.
+- A story that an outlet tells second hand can have `original`, the address of the study itself. Open it first.
+- A source in Spanish has "(in Spanish)" after its name. The build takes the note out of the Spanish page.
+- No name of a job, kind or region stands twice in the filters, and none has a hyphen, because the address is made of these names.
 - Never change the id of a story: its link and its likes hang on it.
 - The data has both languages side by side. Only the texts of `source/index.html` need `apps/languages/`.
 - Set `window.__ts` to a time to see another day.

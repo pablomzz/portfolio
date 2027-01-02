@@ -6,12 +6,14 @@ A game for the start of a meeting, and the story of how it was built. A mistake 
 - The screen that everyone sees shows nothing about the secret number before the reveal. Also when the game opens again. Check: `the screens show no trace of the secret number`, `a game that opens again does not show the secret number that was already pressed`
 - Only a whole number from 1 to 10 counts. Another value is never cut to fit, and the game asks for it again before it goes on. Check: `only whole numbers from 1 to 10 count`, `a guess of 7.5 is not kept as 7, and the box says so`, `a number that is not on the scale is asked for again, and loses nobody`
 - Each person who ties gets the mark, and a tie for the best reader names everyone. Check: `each person who ties for the closest guess gets the mark`, `the best reader has the smallest mean distance, and a tie names everyone`
-- A new game brings new scenes, and first the people who did not pick a number. Check: `play again brings new scenes, and first the people who did not pick a number`
+- A new game brings new scenes. Each person picks a number before anyone repeats, over all games, also when somebody leaves or comes in. Check: `play again brings new scenes, and first the people who did not pick a number`, `over several games each person picks a number before anyone repeats`, `a person who comes in late picks a number, and nobody picks two in one game`, `a person who goes home and comes back keeps their place in the turns`, `a new game after Leave the game goes on with the turns`
 - Two players with the same name stay two players, and a name never becomes code in the page. Check: `two players with one name stay two players`, `a name cannot put code in the page`
 - A person can leave the game and come back to it, also to correct a name. Check: `a game that waits goes on, and a corrected name keeps its guesses`
 - A number and a guess stay with their person when somebody leaves and somebody comes in. Check: `a player who comes in for another one does not move the guesses of the rest`, `when the person with the number goes home, another one picks a number`, `a person who goes home keeps their rounds, and gives them to nobody`
 - The story names Anthropic only as the source of the six stages, and the game does not name it. Check: `the story names Anthropic only as the source of the six stages`, `the game does not name Anthropic`
 - Each stage has its own drawing, and a drawing adds no fact to the words. Check: `each stage opens with its own drawing, hidden from a screen reader`, and a person looks at the drawing beside the words
+- Each stage ends with one step for Monday, taken from what the stage says, and a link to a record of this repository. Check: `each stage ends with one step for Monday and a record to look at`, and the build stops when a linked file is not there
+- A number of the story says how many cases it has. Check: `the numbers of December say that they are medians of few cases`
 - The dates and facts of the story are true. Check: none, no record of that work is in this repository, so the owner reads them
 
 ## Commands

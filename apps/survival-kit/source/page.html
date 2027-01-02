@@ -90,6 +90,7 @@
  <div class="libMscrim" id="libMscrim"></div>
  <div class="libMpanel">
   <div class="libMbar"><button type="button" id="libMx" class="libMback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Biblioteca</span></button><b id="libMt"></b><button type="button" class="sosGo" data-sos aria-haspopup="dialog" aria-label="Estoy en una emergencia ahora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Emergencia</span></button><button type="button" id="libMc" class="libMclose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="note nosave" id="ns_fav" role="status"></p>
   <div class="libMbody" id="libMbody"><article class="reader" id="libR" tabindex="-1"></article></div>
  </div>
 </div>
@@ -153,8 +154,10 @@
 </svg>
 </header>
 
+<button type="button" class="sosFix" data-sos aria-haspopup="dialog" aria-label="Estoy en una emergencia ahora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg><span>Emergencia</span></button>
 <section class="band sosP" id="sos" hidden>
  <div class="wrap">
+  <div class="sosTop">
   <p class="sosR" id="sosR" tabindex="-1"><b>Si hay riesgo de vida, llamá primero:</b></p>
   <ul class="sosT">
    <li><a href="tel:911"><b>911</b> Policía</a></li>
@@ -162,6 +165,7 @@
    <li><a href="tel:100"><b>100</b> Bomberos</a></li>
    <li><a href="tel:103"><b>103</b> Defensa Civil</a></li>
   </ul>
+  </div>
   <h2 id="sosH">¿Qué está pasando?</h2>
   <div class="tabs" id="sosTabs" role="tablist" aria-labelledby="sosH"></div>
   <div id="sosP" role="tabpanel"><ol class="sosL" id="sosL"></ol></div>
@@ -198,10 +202,11 @@
    </fieldset>
   </form>
   <div id="ppOut" aria-live="polite"></div>
+  <p class="note nosave" id="ns_pp" role="status"></p>
   <h3 style="margin-top:26px">Inventario de la vecindad</h3>
   <p>Anotá qué sabe y qué tiene cada persona de tu vecindad que se suma. Es el primer paso para que el grupo funcione cuando haga falta. Se guarda solo en este navegador; copialo para compartirlo en el grupo.</p>
   <div class="scroll"><table class="t stack" id="invT"></table></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="invAdd">Agregar persona</button><button class="pri" id="invCopy">Copiar inventario</button><span class="note" id="invMsg" role="status"></span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="invAdd">Agregar persona</button><button id="invUndo" hidden>Deshacer</button><button class="pri" id="invCopy">Copiar inventario</button><span class="note" id="invMsg" role="status"></span></div>
  </div>
 </section>
 
@@ -369,6 +374,7 @@
   <div class="wk" id="wk"></div>
   <button class="wkAll" id="wkAll" aria-expanded="false" onclick="const w=document.getElementById('wk'),on=w.classList.toggle('all');this.setAttribute('aria-expanded',on);this.textContent=on?'Ver solo el paso de este mes en detalle':'Ver el detalle de todos los meses'">Ver el detalle de todos los meses</button>
   <p class="note" id="wkTot"></p>
+  <p class="note nosave" id="ns_mes" role="status"></p>
 <details class="soft fold"><summary>Tres niveles de equipamiento y costos</summary>
 
   <div class="scroll"><table class="t stack">
@@ -398,6 +404,7 @@
     <label class="chk" style="margin-top:14px"><input type="checkbox" id="cTorre"><span>Vivo en un edificio con bomba (sin luz no sube el agua)</span></label>
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="cHig" checked><span>Incluir agua para higiene básica (+1 L por persona por día)</span></label>
     <div class="res" id="cRes" role="status"></div>
+    <p class="note nosave" id="ns_calc" role="status"></p>
     <p class="note">Agua: 3 L/persona/día para beber y cocinar (Suecia, EE. UU.), +1 L para higiene; 1 L/día por mascota mediana. Comida: lista alemana del BBK por persona (granos 350 g/día, legumbres y verduras 400 g, fruta 250 g, lácteos larga vida 260 g, carne o pescado en lata 150 g, aceite 36 g), adaptada a lo que se come acá.</p>
    </div>
    <div class="panel">
@@ -411,6 +418,7 @@
   <p>Marcá lo que ya tenés o hiciste. El avance se suma al medidor de tu preparación. Empezá por agua, salud y documentos: son lo que más protege con menos gasto.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <ul class="lst" id="lst"></ul>
+  <p class="note nosave" id="ns_done" role="status"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button id="btnReset">Borrar todas las marcas</button><button id="btnCopyList">Copiar lo que me falta</button><span class="note" id="copyMsg" role="status"></span></div>
    </div>
   </div>
@@ -507,7 +515,7 @@
   <p class="note">Para cada necesidad, marcá de dónde la cubrís hoy. Una casa resiliente no depende de una sola fuente: si faltan los ingresos en pesos o se corta la cadena de abastecimiento, siguen las otras. Queda guardado solo en este dispositivo.</p>
   <div class="grid2">
    <div class="panel"><div id="ecoF"></div></div>
-   <div class="panel"><h3>Cómo se reparten tus fuentes</h3><div class="bars" id="ecoBars"></div><div id="ecoTips"></div></div>
+   <div class="panel"><h3>Cómo se reparten tus fuentes</h3><div class="bars" id="ecoBars"></div><div id="ecoTips"></div><p class="note nosave" id="ns_eco" role="status"></p></div>
   </div>
 
   <h3 style="margin-top:26px">Doce enfoques, en criollo</h3>
@@ -528,6 +536,7 @@
   <p>En lugar de mirar el dólar, mirá lo que te sostiene. Cada número de abajo es un <b>hilo</b> de la trama. Cambiá los valores de ejemplo por los de tu vecindad: el punto de cada hilo se pone verde (fuerte), amarillo (a medias) o rojo (flojo), y al final aparece el resultado de toda la trama. Revisalo una vez por mes con tu grupo.</p>
   <figure class="vcita"><blockquote><p>“A veces, como en la Ciudad de México en 1985, la gente siente que la sociedad civil volvió a nacer.”</p></blockquote><figcaption>Rebecca Solnit, sobre las comunidades que nacen en el desastre, <a href="https://truthout.org/articles/rebecca-solnit-on-how-disasters-can-move-us-from-a-sense-of-self-interest-to-a-sense-of-community">Truthout (2013)</a> (traducción propia). Una trama tejida antes del golpe es la que mejor responde.</figcaption></figure>
   <div class="sem" id="sem"></div>
+  <p class="note nosave" id="ns_semR" role="status"></p>
   <p class="note">Umbrales orientativos para conversar en grupo, no una medición científica.</p>
   <aside class="dudas"><h3>Un hilo para celebrar</h3><p>Cada vez que revisen la trama, antes de mirar lo que falta, nombren algo que se tejió ese mes y agradezcan a quien lo hizo. La gratitud es la primera vuelta de la espiral de Joanna Macy, y ver lo que ya cambió alimenta la esperanza para seguir. Celebrar no es decir que todo está bien: es tomar fuerza para lo que falta.</p></aside>
   <div class="sumbox" id="sumarse">
@@ -613,7 +622,7 @@
    <div class="panel">
     <h3>Vista para imprimir o copiar</h3>
     <pre id="planOut" style="white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0"></pre>
-    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="pri" id="planCopy">Copiar el plan</button><span class="note" id="planMsg" role="status"></span></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="pri" id="planCopy">Copiar el plan</button><button id="planPrint">Imprimir el plan</button><span class="note" id="planMsg" role="status"></span></div>
    </div>
   </div>
  </div>

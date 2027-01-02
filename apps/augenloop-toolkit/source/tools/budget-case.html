@@ -154,7 +154,7 @@ input[type=range]{min-height:24px}
 var KEY='augenloop.budgetcase.v1';
 var LEVELS=['Curious','Assisted','Fluent','Building','Native'];
 var LAYERS=[['tool','AI tool fluency'],['build','Building with AI'],['mind','Mindset & judgment'],['meas','Measurement readiness']];
-var CURS={USD:'en-US',EUR:'de-DE',ARS:'es-AR',MXN:'es-MX',COP:'es-CO',BRL:'pt-BR'};
+var CURS={USD:'en-US',EUR:/^es/.test(document.documentElement.lang)?'es-ES':'en-IE',ARS:'es-AR',MXN:'es-MX',COP:'es-CO',BRL:'pt-BR'};
 var F=[
  {k:'name',l:'Program name',t:'text',tip:'What you call the program internally.'},
  {k:'head',l:'People in the program',u:'people',min:1,int:1,tip:'How many people will take part.'},
@@ -206,12 +206,13 @@ function numStr(v){return String(v).replace(/(\.\d{3})$/,'$10')}
 function fieldH(f,withTag){
  var isTxt=f.t==='text';
  return '<div class="f"><div class="lab"><label for="i_'+f.k+'">'+f.l+(f.u?' <span class="small u" data-u="'+f.u+'">('+esc(unit(f.u))+')</span>':'')+'</label>'+tipH('t_'+f.k,f.l,f.tip)+'</div>'+
-  (withTag?'<button class="tag" type="button" data-k="'+f.k+'" data-v="'+S.tag[f.k]+'" aria-pressed="'+(S.tag[f.k]==='measured')+'" aria-label="'+esc(f.l)+': '+read(S.tag[f.k])+'. Press to mark as '+read(S.tag[f.k]==='measured'?'assumed':'measured')+'">'+S.tag[f.k]+'</button>':'')+
+  (withTag?'<button class="tag" type="button" data-k="'+f.k+'" data-v="'+esc(S.tag[f.k])+'" aria-pressed="'+(S.tag[f.k]==='measured')+'" aria-label="'+esc(f.l)+': '+esc(read(S.tag[f.k]))+'. Press to mark as '+read(S.tag[f.k]==='measured'?'assumed':'measured')+'">'+esc(S.tag[f.k])+'</button>':'')+
   '<input id="i_'+f.k+'" data-k="'+f.k+'" type="text"'+(isTxt?'':' inputmode="decimal" autocomplete="off"')+' aria-describedby="e_'+f.k+(f.hint?' h_'+f.k:'')+'" value="'+esc(isTxt?S[f.k]:numStr(S[f.k]))+'">'+
   (f.hint?'<span class="hint" id="h_'+f.k+'">'+esc(f.hint)+'</span>':'')+
   '<span class="err" id="e_'+f.k+'" aria-live="polite"></span></div>';
 }
 function renderFields(){
+ wait={};
  $('fields').innerHTML=F.map(function(f){return fieldH(f,true)}).join('');
  $('assump').innerHTML=A.map(function(f){return fieldH(f,false)}).join('');
  $('licopts').innerHTML='<div class="f"><div class="lab"><label for="licScope">Who needs a licence</label>'+tipH('t_licScope','licence scope','Licences for everyone in the program, or only for the people expected to adopt (adoption rate × people).')+'</div>'+
@@ -240,10 +241,17 @@ function check(f,v){
  if(f.int&&Math.round(v)!==v)return 'Use a whole number.';
  return '';
 }
+// Two boxes that belong together are saved together, so a value that does not fit waits in its box.
+var PAIR={pLo:['pLo','pHi'],pHi:['pLo','pHi'],hrMin:['hrMin','hrMax'],hrMax:['hrMin','hrMax']};
+var wait={};
+function box(k){return k in wait?wait[k]:S[k]}
+function keep(k,v){var p=PAIR[k];if(!p){own(k);S[k]=v;return}
+ wait[k]=v;if(box(p[0])>box(p[1]))return;
+ p.forEach(function(x){if(x in wait){own(x);S[x]=wait[x];delete wait[x]}})}
 function cross(){
  var e={};
- if(S.pLo>S.pHi)e.pLo='Conservative must not be higher than expected ('+S.pHi+'%).';
- if(S.hrMin>S.hrMax)e.hrMin='Must not be higher than the "all Curious" value ('+S.hrMax+').';
+ if(box('pLo')>box('pHi'))e.pLo='Conservative must not be higher than expected ('+box('pHi')+'%).';
+ if(box('hrMin')>box('hrMax'))e.hrMin='Must not be higher than the "all Curious" value ('+box('hrMax')+').';
  return e;
 }
 function showErr(){
@@ -255,8 +263,8 @@ function validateAll(){F.concat(A).forEach(function(f){if(f.t==='text')return;va
 document.addEventListener('input',function(e){
  var k=e.target.dataset.k,l=e.target.dataset.l,id=e.target.id;
  if(k){var f=defOf(k);
-  own(k);if(f.t==='text'){S[k]=e.target.value}
-  else{var v=parseNum(e.target.value),m=check(f,v);ERR[k]=m;if(!m)S[k]=v}
+  if(f.t==='text'){own(k);S[k]=e.target.value}
+  else{var v=parseNum(e.target.value),m=check(f,v);ERR[k]=m;delete wait[k];if(!m)keep(k,v)}
   showErr();
  }
  else if(l){S.lv[l]=+e.target.value;own()}
@@ -318,7 +326,7 @@ function money(x){
  try{return new Intl.NumberFormat(loc,{style:'currency',currency:S.cur,notation:Math.abs(x)>=1e4?'compact':'standard',maximumFractionDigits:Math.abs(x)>=1e4?(Math.abs(x)>=1e6?2:0):0}).format(x)}
  catch(e){return S.cur+' '+Math.round(x)}
 }
-function tg(k){return fromSample().indexOf(k)>=0?'<span class="m assumed">sample</span>':'<span class="m '+S.tag[k]+'">'+S.tag[k]+'</span>'}
+function tg(k){return fromSample().indexOf(k)>=0?'<span class="m assumed">sample</span>':'<span class="m '+esc(S.tag[k])+'">'+esc(S.tag[k])+'</span>'}
 
 var DRIVERS=[['pHi','Time saved per active user',['pLo','pHi']],['adopt','Adoption rate'],['real','Realisation factor'],['ramp','Ramp-up months'],['rate','Loaded hourly cost'],['lic','AI licence cost'],['hours','Learning hours'],['head','People in program']];
 function tagOf(d){if(d[2])return d[2].map(function(k){return read(S.tag[k])}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / ');return S.tag[d[0]]?read(S.tag[d[0]]):'assumption'}
@@ -426,9 +434,9 @@ function calc(){
    '<tr><td>Decision</td><td>Measured vs. assumed numbers swapped in</td><td>Conservative case still pays back → fund wave 2</td></tr></table></div></div></div>';
  $('slide').innerHTML=h;clearTimeout(window.__a11yT);window.__a11yT=setTimeout(function(){var k=$('slide').querySelector('h2');$('a11yLive').textContent='Business case updated'+(k?': '+k.textContent:'')},900);
  $('sampleBanner').style.display=S.sample?'':'none';
- var AR=assumpRows();
+ var AR=assumpRows(),open=nErr?nErr+' input'+(nErr>1?'s need':' needs')+' fixing. This file has the last valid values.':'';
  var md='# '+(S.name||'AI upskilling program')+' — Business case'+(S.sample?' (SAMPLE — fictional numbers)':left?' (partly SAMPLE numbers)\n\n> **Still from the sample:** '+left:'')+'\n\n'+
-  '*'+S.horizon+'-month view · '+S.head+' people · Currency: '+S.cur+' · Starting point: '+lvTxt+'*\n\n'+
+  '*'+S.horizon+'-month view · '+S.head+' people · Currency: '+S.cur+' · Starting point: '+lvTxt+'*\n\n'+(open?'> **'+open+'**\n\n':'')+
   '| | Conservative | Expected |\n|---|---|---|\n'+
   '| Total investment | '+money(c.invest)+' | '+money(e.invest)+' |\n| Value (time freed) | '+money(c.value)+' | '+money(e.value)+' |\n| Net value | '+money(c.net)+' | '+money(e.net)+' |\n| Payback | '+payTxt(c.pay)+' | '+payTxt(e.pay)+' |\n| Year-2 net run-rate | '+money(c.runRate)+' | '+money(e.runRate)+' |\n\n'+
   '## Inputs\n\n| Input | Value | Source |\n|---|---|---|\n'+
@@ -441,7 +449,7 @@ function calc(){
   '> '+nAss+' of '+nTot+' inputs are assumptions. Value is freed capacity, not cash, unless redeployed.\n\n_Built with AugenLoop Budget Case Builder (prototype)._\n';
  $('mdLink').href='data:text/markdown;charset=utf-8,'+encodeURIComponent(md);
  var q=function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- var csv='section,item,value,source\n'+F.filter(function(f){return f.k!=='name'}).map(function(f){return [' Input'.trim(),f.l+(f.u?' ('+unit(f.u)+')':''),S[f.k],src(f.k)].map(q).join(',')}).join('\n')+'\n'+
+ var csv='section,item,value,source\n'+(open?['Note',open,'',''].map(q).join(',')+'\n':'')+F.filter(function(f){return f.k!=='name'}).map(function(f){return [' Input'.trim(),f.l+(f.u?' ('+unit(f.u)+')':''),S[f.k],src(f.k)].map(q).join(',')}).join('\n')+'\n'+
   AR.map(function(r){return ['Assumption',r[0],r[1],'model constant'].map(q).join(',')}).join('\n')+'\n';
  $('csvLink').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
  last=md;

@@ -42,7 +42,7 @@ function navLabel(id){const b=$("#tab-"+id);if(!b)return id;const c=b.cloneNode(
 function crumbs(id){const g=NAV.find(x=>x[1].indexOf(NAV_ALIAS[id]||id)>=0);return'<p class="crumbs">'+(g?"<span>"+esc(g[0])+"</span>":"")+"<span>"+esc(navLabel(id))+"</span></p>";}
 const EMPTY_ART='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true" focusable="false"><rect x="16" y="20" width="80" height="52" rx="6" fill="var(--ds-neutral-hovered)"/><rect x="26" y="10" width="80" height="52" rx="6" fill="var(--ds-surface)" stroke="var(--ds-border-bold)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M66 26v20M56 36h20" stroke="var(--ds-brand)" stroke-width="2.5" stroke-linecap="round"/></svg>';
 function emptyHTML(t,b){return'<div class="empty">'+EMPTY_ART+'<p class="e-t">'+esc(t)+"</p>"+(b?'<p class="small">'+esc(b)+"</p>":"")+"</div>";}
-function spaceSub(cw){{const x=nowExtra(cw);if(x!=null)return x===39?$t("Closing week"):$t("Week 0 · getting set up");}if(cw.n===0){const s0=partStart(cw.part);return s0?$t("Week 0 starts ")+MF.format(addDays(parseD(s0),-7)):$t("Not scheduled yet");}if(cw.after)return lapsed(cw)?$t("The twelve weeks are over"):$t("Done");if(cw.paused)return $t("Paused this week");return $t("Week ")+cw.local+$t(" of 12");}
+function spaceSub(cw){{const x=nowExtra(cw);if(x!=null)return x===39?$t("Closing week"):$t("Week 0 · getting set up");}if(cw.n===0){const s0=partStart(cw.part);return s0?$t("Week 0 starts ")+MF.format(addDays(parseD(s0),-7)):$t("Not scheduled yet");}if(cw.after)return fewDone(cw)?$t("The twelve weeks are over"):$t("Done");if(cw.paused)return $t("Paused this week");return $t("Week ")+cw.local+$t(" of 12");}
 /* The sections are tabs: one Tab stop for each strip, and the arrow keys, Home and End move inside it. Enter or Space opens a section. */
 const TAB_STRIPS=".tabbar .tabs,#sidenav,.subtabs[role=tablist]";
 const stripTabs=s=>[...s.querySelectorAll('[role="tab"]')].filter(b=>!b.hidden);
@@ -72,9 +72,9 @@ function renderTop(){beforeTop();
   const W0=(p,r,extra)=>"<strong>"+$t("Part ")+p+$t(" of 3 · Week 0 of 12")+"</strong><span>"+fmtRange(r[0],r[1])+(extra||"")+"</span>";
   if(xw!=null){const r=weekRange(xw);when.innerHTML=xw===39?$t("<strong>Closing week</strong><span>")+fmtRange(r[0],r[1])+$t(" · after Part 3</span>"):W0(partOf(xw),r);}
   else if(cw.n===0)when.innerHTML=cw.until==null?$t("<strong>Part ")+cw.part+$t(" of 3 · not scheduled yet</strong><span>Pick its start date on Path</span>"):(cw.until>7?W0(cw.part,weekRange(prepOf(cw.part))," · "+$p(cw.until-7,"in {n} day","in {n} days")):(()=>{const s1=parseD(partStart(cw.part));return"<strong>"+$t("Part ")+cw.part+$t(" of 3 · Week 1 of 12")+"</strong><span>"+fmtRange(s1,addDays(s1,4))+" · "+$p(cw.until,"in {n} day","in {n} days")+"</span>";})());
-  else if(lapsed(cw))when.innerHTML="<strong>"+$f($t("Part {p} of 3"),{p:cw.part})+"</strong><span>"+$t("The twelve weeks are over")+"</span>";
+  else if(fewDone(cw))when.innerHTML="<strong>"+$f($t("Part {p} of 3"),{p:cw.part})+"</strong><span>"+$t("The twelve weeks are over")+"</span>";
   else if(cw.after)when.innerHTML="<strong>"+(cw.part===3?$t("All three parts done"):$t("Part ")+cw.part+$t(" of 3 done"))+"</strong><span>"+(cw.part===3?$t("Check-ins at 30, 60 and 90 days"):(partStart(cw.part+1)?$t("Part ")+(cw.part+1)+$t(" starts ")+MF.format(parseD(partStart(cw.part+1))):$t("Part ")+(cw.part+1)+$t(" starts when you choose")))+"</span>";
-  else if(cw.paused)when.innerHTML="<strong>"+tag+$t("paused</strong><span>Week ")+cw.local+" resumes "+MF.format(parseD(cw.resume))+"</span>";
+  else if(cw.paused)when.innerHTML="<strong>"+tag+$t("paused</strong><span>Week ")+cw.local+$t(" resumes ")+MF.format(parseD(cw.resume))+"</span>";
   else{const r=weekRange(cw.n);when.innerHTML="<strong>"+tag+$t("Week ")+cw.local+$t(" of 12</strong><span>")+fmtRange(r[0],r[1])+"</span>";}
   $("#shelf").setAttribute("aria-label",$t("Part ")+vp+$t(" progress by week"));
   {const sh=$("#shelf"),hh=$t('<span class="shelf-lab">Part ')+vp+"</span>"+[weekOf(prepOf(vp))].concat(WEEKS.filter(w=>partOf(w.n)===vp),vp===3?[CLOSE_WEEK]:[]).map(w=>{const st=weekStats(w),x=isExtra(w.n);return'<button type="button" class="spine'+(x?" opt":"")+((xw!=null?xw===w.n:fw===w.n)?" now":"")+(st.core?" core":"")+'" data-week="'+w.n+'" style="--p:'+st.pct+'" title="'+esc(wkName(w.n))+": "+esc(w.t)+" · "+st.pct+'%" aria-label="'+esc(wkName(w.n))+", "+esc(w.t)+", "+st.pct+$t(' percent done"><i></i><b>')+(w.n===39?"END":localOf(w.n))+"</b></button>";}).join("");
@@ -83,16 +83,22 @@ function renderTop(){beforeTop();
   {const ns=$("#nav-space");if(ns){const np=(xw!=null&&xw!==39)?partOf(xw):(cw.part||1),P0=PARTS[np-1];/* v112: the journey you are in comes first; the part and week sit under it */
     ns.innerHTML='<span class="sp-tile" data-goal="'+esc(GOAL)+'" aria-hidden="true">'+esc(PACK.mark)+'</span><span class="sp-t"><b>'+esc(PACK.journey)+'</b><small>'+$t("Part ")+np+" · "+esc(P0.name)+"</small><small>"+esc(spaceSub(cw))+"</small></span>";ns.querySelectorAll(".sp-t>*").forEach(x=>x.after(" "));ns.title=$t(". Open it on Path").slice(2);}}
   setN("learn",newsItems.length+allRes().length);
-  setN("proof",proofFlags().length||"");
+  setN("proof",expsTotal()||"");
   setN("news",newsItems.length||"");
   {const w=openAsks();setN("coh",w.length||"",w.some(x=>x[1].to===meId));}
   {const fu=(tab==="cohort"&&fView==="forum")?0:fUnread();setN("fo",fu?(fu>9?"9+":fu)+$t(" new"):"");}
   const due=recallQueue(true).length;setN("rc",due?due+$t(" due"):"",due>0);
 }
+const tileIn=(lab,val,extra,foot)=>'<span class="t-lab">'+lab+'</span><span class="t-val">'+val+"</span>"+(extra||"")+'<span class="t-foot">'+foot+"</span>";
+/* The time of the week. A tick on Build or Talk adds to it (tickTime), so refreshProgress draws it again and it names what was added. */
+let tickAdd=null;
+function timeTile(n){const h=po(TRK().hours[n]),mv=!!TRK().mvw[n],add=tickAdd&&tickAdd[0]===n?tickAdd[1]:0;let got=0,goal=0;loopFor(M().commitment).forEach(L=>{got+=+h[L[0]]||0;goal+=mv?L[3]:L[2];});
+  return tileIn($t("Time logged"),"<b>"+fmtH(got)+$t("</b> of ")+fmtH(goal),'<span class="meter'+(goal&&got>goal*1.25?" over":"")+'" style="--w:'+(goal?Math.min(100,Math.round(got/goal*100)):0)+'"><i></i></span>',add>0?'<span class="stamp flat ok">'+esc($f($t("{t} added"),{t:fmtH(add)}))+"</span>":mv?$t("Minimum week"):$f("{lv} commitment",{lv:esc(commitLevel()[1]),lvl:esc(commitLevel()[1]).toLowerCase()}));}
 function refreshProgress(){
   [WEEK0].concat(WEEKS,EXTRA_WEEKS).forEach(w=>{const st=weekStats(w),sp=$('.spine[data-week="'+w.n+'"]');if(sp){sp.style.setProperty("--p",st.pct);sp.classList.toggle("core",st.core);sp.title=wkName(w.n)+": "+w.t+" · "+st.pct+"%";}
     $$('[data-wp="'+w.n+'"]').forEach(lab=>{lab.textContent=st.done+"/"+st.total;});
     $$('[data-wpm="'+w.n+'"]').forEach(m=>{m.style.setProperty("--w",st.pct);});
     $$('[data-wpc="'+w.n+'"]').forEach(x=>{x.textContent=st.core?$t("Core done"):$t("Core to do");x.className="stamp flat"+(st.core?" ok":"");});});
+  $$("[data-tl]").forEach(x=>{x.innerHTML=timeTile(+x.dataset.tl);});
 }
 
