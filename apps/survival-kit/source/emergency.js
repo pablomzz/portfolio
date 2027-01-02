@@ -32,7 +32,7 @@ const SC=[
  ['Apagón por calor','Ene–feb, picos de más de 40 °C. El 3/2/2025, un apagón masivo dejó sin luz a cientos de miles de personas en Córdoba.',
   ['Agua guardada (en edificios se corta con la luz)','Power banks y linternas cargados','Botellas congeladas en el freezer','Efectivo a mano'],
   ['Si una persona está confundida, se desmaya o tiene la piel muy caliente: llamá al 107 ya. Llevala a la sombra, mojale el cuerpo y abanicala','Heladera cerrada; abrila lo menos posible','Desenchufá equipos para evitar picos al volver','Hidratate, ropa clara, quedate en la parte más fresca','Nada de generadores ni braseros adentro'],
-  ['Revisá alimentos: si estuvieron más de 4 h a más de 5 °C, descartalos','Reclamá a EPEC con el número de la factura']],
+  ['Revisá los alimentos: tirá carne, leche y comida cocida si pasaron más de 4 h sin luz, o más de 2 h a más de 5 °C','Reclamá a EPEC con el número de la factura']],
  ['Tormenta, granizo, crecida','Dic–mar. En las Sierras, los ríos y arroyos crecen de golpe.',
   ['Activá alertas del SMN','Limpiá canaletas y desagües','Auto bajo techo','Papeles y cosas de valor lejos del piso'],
   ['Si el agua sube o entra a la casa, andá ya a un lugar alto','No cruces calles o vados anegados, a pie ni en auto: 15 cm de agua corriendo voltean a una persona y 30 cm arrastran un auto','Alejate de ventanas, cables caídos y árboles','Cortá la luz desde la llave general solo si no tenés que pisar agua para llegar'],
