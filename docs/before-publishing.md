@@ -11,6 +11,17 @@ A push to this repository is public at once, and a merge to `main` publishes the
 - [ ] If a page sends something new, the text for visitors says so. It is `data` and `siteData` in [`about.json`](../apps/portfolio/about.json), and `SAYS` in [`apps/site/build.js`](../apps/site/build.js).
 - [ ] If a page moves, write down what a person saved there, and how it comes along.
 
+## Use it as a person does
+
+From [the full test of 2 January 2027](project/loop-learnings.md). No case replaces this.
+
+- [ ] Do the main task from start to end, through the portfolio and not only alone. `npm run test:site` asks some of this in `apps/site/frame-smoke.js`.
+- [ ] Press each button that asks a question with a real click. A case can answer the question by itself.
+- [ ] Save in two open tabs. Import over work that is there. Fill the list until it is full.
+- [ ] Carry a code or a file from one tool to the next, after an edit.
+- [ ] Print it. Go back with the button of the phone. Change the language in the middle.
+- [ ] Use numbers that are odd: a comma, a zero, a value over the scale, two dates in the wrong order.
+
 ## What the ratings database stores
 
 From [`setup.sql`](../apps/reviews/setup.sql) and [`visits.sql`](../apps/reviews/visits.sql). No name and no account.

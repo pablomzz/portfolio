@@ -2,6 +2,18 @@
 
 Newest first. Each entry has the three parts in `docs/project/README.md` (learned, the rule or check it changes, and the pull request). A learning that stays a note says so.
 
+## 270102: a full test of the site, project by project
+
+- **Learned:** each project passed its own tests, and ten testers still found about 100 faults in a day. They used each project from start to end, as a person with a task does, and each fault had to happen twice.
+- **Learned:** the worst faults stand where two copies of one thing meet: two open tabs, a code that replaces what is there, a target on the screen and the same target in its code, and the hours of a museum in two projects.
+- **Learned:** some faults exist only around an open project. In the portfolio a project printed one cut page, and its first words waited two seconds. Alone, it did neither.
+- **Learned:** a case can replace the very thing that is broken. The cases of the Kata board answered its question by themselves, so none saw that Import did nothing for a real click.
+- **Learned:** made-up data has to speak the language of the page. The made-up jobs named skills in words that the board did not know, so a CV with the skill read that it was missing.
+- **Learned:** a list of ready tests can be narrower than the promise over it. "First the people who did not pick a number" had a case with three people and two games. With seven people and three games it was false.
+- **Learned:** a search has to know the words of a person in danger. The guide had the steps for a heart attack, and no result for "infarto".
+- **Rule or check changed:** `apps/site/frame-smoke.js`, a part of `npm run test:site`, asks what happens around an open project. `apps/job-funnel/check.js` refuses a word of a made-up job that the board does not know. The data test of AI Adoption Signals refuses a figure in the view of the page. The data test of Córdoba Cultural compares the hours that both maps show. `docs/before-publishing.md` has a list for the test by hand. The plan is `docs/plan/270101-full-test.md`.
+- **Open:** a real phone, a real printer, a screen reader, Safari and Firefox. In the survival guide, a case for a fire or a gas smell at home needs a source and a reader with training.
+
 ## 270101: saved work stays where it was saved
 
 - **Learned:** two addresses for one project brought a file that moves a plan, then a view that takes it, a line that explains it and three tests. The owner saw one request for a test of it, asked what it was, and took it out. A feature that only exists because there are two places needs the owner's word before its code.

@@ -20,7 +20,9 @@ In each project, the cases that fail come before the repair.
 7. `apps/ai-signals/` and `apps/ai-native-sdlc/`: search and a filter with an address, and each player picks a number
 8. `apps/portfolio/` and `apps/site/`: an open project prints whole and shows sooner, a page for a wrong address, and a way to delete what a person saved
 9. `apps/languages/texts/`: the new texts in the other language
-10. `README.md`, the READMEs and the `CLAUDE.md` of these projects, `docs/reviews/` and `docs/project/loop-learnings.md`
+10. `refresh/ai-signals.md`, `refresh/cordoba-cultural.md` and `ops/projects.json`: the new fields, and the hours that two maps share
+11. `docs/sdlc/README.md` and `docs/before-publishing.md`: a number that was old, and the list for a test by hand
+12. `README.md`, the READMEs and the `CLAUDE.md` of these projects, `docs/reviews/` and `docs/project/loop-learnings.md`
 
 ## Risk and the test that covers it
 - Risk: a repair of saved data loses what a person saved before. Test: each project opens data of the old form in its cases.
@@ -30,6 +32,7 @@ In each project, the cases that fail come before the repair.
 - Removed callers: none
 
 ## Not in this change
+Four lines of `expfix-verify`, `parts-verify` and `shared-more-verify` in `tests/` expect the old words. An edit there asks the owner first.
 New safety steps in the guide, the order of the cards on the first slide, and the sources of the news that nobody could open.
 
 ## How we will know
