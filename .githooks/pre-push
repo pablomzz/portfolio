@@ -1,8 +1,8 @@
 #!/bin/sh
 # Git runs this before each push, in any session. A cloud task of Claude does not run the hooks of .claude/settings.json.
 # This repository is public, so what a push sends stays public. tools/check-push.js stops a push that holds a secret, a
-# personal file or a personal email address. Turn it on once in each copy: git config core.hooksPath .githooks
+# personal file or a personal email address, also in a tag or in the message of a commit. Turn it on once in each copy: git config core.hooksPath .githooks
 # When the check cannot run, the push stops too. Never go around it with --no-verify.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
-exec node tools/check-push.js
+exec node tools/check-push.js --pushed "$1"

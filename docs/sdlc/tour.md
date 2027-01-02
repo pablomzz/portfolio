@@ -43,7 +43,7 @@ Many of these steps are new. They are in `main` since 23 December 2026, so there
 
 - **The last step.** In the private repository the weekly tests failed from 23 November until their repair on 21 December. Here GitHub shows each run in the Actions tab.
 - **Two people.** One owner cannot be a second approver. A session with a fresh context reads instead, and that is weaker than a colleague.
-- **A lock on `main`.** Our own hook asks before a merge. GitHub can block one too, now that this is a repository of its own, and only after the owner turns that on in the settings.
+- **A lock on `main`.** GitHub lets a change in only by a pull request with three green checks, since 24 December 2026. It does not ask for an approval, so the yes of the owner is a written rule.
 - **The last level.** Two rules still only give advice: which tests to run, and how closely to look. The owner turns them on after ten changes with no miss. [How that is counted](README.md#shadow-mode-and-when-it-ends).
 - **The answer.** The comparison needs ten more merged pull requests. Until then, we know that the work changed, and not that the changes are faster or better.
 

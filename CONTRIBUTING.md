@@ -10,7 +10,7 @@
 4. Run `npm run lint`, `npm run check` and `node build.js out.html` (it must print `(5 packs checked)`).
 5. Run the suites that cover your change: `ONLY="name1 name2" NOGUARD=1 npm test`. Before a release, run all of them with `npm test`.
 6. Open a pull request. CI runs lint, the checks, the build and a smoke set of browser suites.
-7. Before it opens, a reader with a fresh context reads the change against `REVIEW.md`, and the writer acts on the findings. The pull request says what the reader found.
+7. Before it opens, a reader with a fresh context reads a routine or critical change (`npm run risk`) against `REVIEW.md`, and the writer acts on the findings. The pull request says what the reader found.
 8. Release from `main` with `./release.sh` (see `apps/kit/README.md`).
 
 ## Bug fixes start from a failing test

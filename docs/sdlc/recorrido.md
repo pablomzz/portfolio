@@ -45,7 +45,7 @@ Muchos de estos pasos son nuevos. Están en `main` desde el 23 de diciembre de 2
 
 - **El último paso.** En el repositorio privado, las pruebas semanales fallaron desde el 23 de noviembre hasta su arreglo, el 21 de diciembre. Acá GitHub muestra cada corrida en la pestaña Actions.
 - **Dos personas.** Una sola persona no puede ser la segunda que aprueba. En su lugar lee una sesión que no conoce el cambio, y eso vale menos que la mirada de otra persona del equipo.
-- **Una traba en `main`.** Nuestro control pregunta antes de incorporar un cambio. GitHub también puede frenarlo, cuando la persona a cargo lo activa en la configuración.
+- **Una traba en `main`.** GitHub deja entrar un cambio solo por un pull request con tres revisiones en verde, desde el 24 de diciembre de 2026. No pide una aprobación, así que el sí de la persona a cargo es una regla escrita.
 - **El último nivel.** Dos reglas todavía solo aconsejan: qué pruebas correr y con cuánto cuidado mirar. La persona a cargo las activa después de diez cambios sin fallas. [Cómo se cuentan](README.md#shadow-mode-and-when-it-ends).
 - **La respuesta.** La comparación necesita diez cambios más ya incorporados. Hasta entonces sabemos que cambió la forma de trabajar, y no que el resultado sea más rápido o mejor.
 

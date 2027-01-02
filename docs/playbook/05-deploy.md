@@ -14,7 +14,7 @@ Before, the owner read every line of every pull request. Now Claude runs the sam
 ### Getting started
 
 - Prerequisites: `CLAUDE.md` (Stage 3), the skills in `.claude/skills/` that hold the written policies, and the agents in `.claude/agents/`.
-- Infrastructure: a reader with a fresh context, which the session starts before the pull request opens. `.github/CODEOWNERS` names the owner for every path. `main` is protected: a pull request with three green checks is the only way in. That is a setting of the owner, read on 2 January 2027, and no file here shows it.
+- Infrastructure: a reader with a fresh context, which the session starts before the pull request of a routine or critical change opens. `.github/CODEOWNERS` names the owner for every path. `main` is protected: a pull request with three green checks is the only way in. That is a setting of the owner, read on 2 January 2027, and no file here shows it.
 
 ### How to execute it here
 
@@ -134,7 +134,7 @@ Before, a failed build waited for the owner to read the log. A release and a rol
 2. If lint, the checks or the build fail on `main` and the key is set, the triage step runs `claude -p` with the Read tool only, in an empty folder. It reads the saved check log and writes the likely cause, and whether it looks flaky or real, to the job summary.
 3. Prepare a release with the `release` agent, or by hand: `./release.sh --dry-run <n> <yymmdd> "<line>"`. It builds HEAD in a throwaway worktree and changes nothing.
 4. Rehearse the rollback: `tools/rehearse-rollback.sh <previous release commit> <previous tag>`. It must print `rehearsal ok`. The weekly scan rehearses it too.
-5. The owner starts the release: `./release.sh <n> <yymmdd> "<line>"`. The hook asks first.
+5. The owner starts the release: `./release.sh <n> <yymmdd> "<line>"`. Where the hooks run, one asks first.
 6. Follow the release steps in `apps/kit/README.md`: back up the live page, publish with `url` and `file_path` only, and read the generator tag back.
 7. If the page is wrong, roll back: publish the backup to the same url, and read the tag again.
 

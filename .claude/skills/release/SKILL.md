@@ -45,4 +45,4 @@ The kit is live inside the Live portfolio, `https://claude.ai/artifact/4sqpUW1q4
 
 - Do not edit `out*.html`, `reinvention-kit.html` or `tests/reinvention-kit.html` by hand. They are build outputs.
 - Do not add a Version history line except through `./release.sh`.
-- Do not push to `main` without the owner. The hook asks first.
+- Do not push to `main` without the owner. Where the hooks run, one asks first.

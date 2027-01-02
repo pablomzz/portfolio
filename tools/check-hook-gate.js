@@ -216,6 +216,7 @@ const gateCases = [
   // 270102: the check of a push in git is a guardrail too, because no hook of Claude Code runs in a cloud task.
   ["asks: Edit of the git hook", { file_path: path.join(root, ".githooks", "pre-push") }, "ask"],
   ["asks: rm of the folder of the git hook", { command: "rm -rf .githooks" }, "ask"],
+  ["asks: Edit of the check behind the git hook", { file_path: path.join(root, "tools", "check-push.js") }, "ask"],
   ["silent: cat of the git hook", { command: "cat .githooks/pre-push" }, "silent"],
   ["asks: Edit of the local settings", { file_path: path.join(root, ".claude", "settings.local.json") }, "ask"],
   ["asks: Edit of a hook", { file_path: path.join(root, "tools", "hook-gate.js") }, "ask"],

@@ -29,7 +29,7 @@ Each project is a folder in `apps/`. `apps/portfolio/` puts them all on one page
 ## Workflow
 - When something breaks, look in `ops/runbooks.md` first. `npm run signals` says what waits. An item that says `prepare the fix` comes before new work.
 - Commit a plan from `docs/plan/TEMPLATE.md` before the first edit, with the files, the risk and its test. The pull request links it.
-- Before a pull request opens, a reader with a fresh context reads the change (`REVIEW.md`, "How a review is requested"). `npm run risk` gives the level, and a critical change also keeps the record in `docs/reviews/`.
+- Before a pull request opens, a reader with a fresh context reads a routine or critical change (`REVIEW.md`, "How a review is requested"). `npm run risk` gives the level, and a critical change also keeps the record in `docs/reviews/`.
 - These ask the owner first: a push to `main`, a merge, a force push, a release, a publish, `git reset --hard`, and an edit to a guardrail or to a suite in `tests/`.
 - A process change adds an entry to `docs/project/loop-learnings.md`. An incident gets a file in `docs/incidents/` and an eval in `evals/cases/`.
 - Before the first publish of a page, open each file that it serves: a hidden field is still public. Before a page moves, write down what a person saved there and how it comes along.

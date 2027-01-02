@@ -9,7 +9,7 @@ This is not a published page. It is a step of the process that looked done and n
 
 ## Times
 - Detected: 2026-10-24T15:36Z
-- Fix live: open
+- Fix live: 2027-01-02T11:17Z
 - Signal went to: a line in a handoff note
 
 ## Detected by

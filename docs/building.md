@@ -146,7 +146,7 @@ tests/                   browser suites (Playwright), the runner, the guard, the
 
 These hooks run when Claude Code starts inside a copy of this repository, on a computer or in a cloud session with this one repository. A cloud task of a project in Claude does not run them, and it does not read the deny rules of that file ([documentation](https://code.claude.com/docs/en/claude-projects)). Most of our work is done in such tasks. There, this is what holds:
 
-- **Git checks each push.** `.githooks/pre-push` runs `tools/check-push.js`, which stops a secret, a personal file or a personal email address. Turn it on once in each copy, with `git config core.hooksPath .githooks`. `npm run check` warns while it is off.
+- **Git checks each push.** `.githooks/pre-push` runs `tools/check-push.js`, which stops a secret, a personal file or a personal email address, also in a tag or in the message of a commit. Turn it on once in each copy, with `git config core.hooksPath .githooks`. `npm run check` warns while it is off. A branch from before 2 January 2027 has no such file, and git then says nothing: bring `main` in before you push it.
 - **GitHub guards `main`.** A change gets in only by a pull request with the checks `check`, `crowd` and `browser-tests` green. Nobody can force a push to `main` or delete it. GitHub does not ask for an approval, because the only owner cannot approve their own pull request. Read on 2 January 2027.
 - **The rest is a written rule.** A task asks the owner before an edit to a suite or to a guardrail, before a merge and before a publish. Nothing but the rule stops it.
 

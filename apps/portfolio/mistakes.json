@@ -61,8 +61,8 @@
     "es": "El proceso pedía una segunda lectura, y no contestaba nadie. Después de la primera señal, la pidió 22 veces más. Yo creía que alguien había mirado."
    },
    "then": {
-    "en": "Each session now starts with a list of what waits, and a request with no answer is on it. That does not answer it: the record of this problem is still open.",
-    "es": "Ahora cada sesión empieza con una lista de lo que espera, y un pedido sin respuesta aparece ahí. Eso no lo contesta: el registro de este problema sigue abierto."
+    "en": "The process no longer waits for that answer. Since 2 January 2027, another agent that did not write the change reads it before I do. Its first reading found four important mistakes.",
+    "es": "El proceso ya no espera esa respuesta. Desde el 2 de enero de 2027, otro agente que no escribió el cambio lo lee antes que yo. Su primera lectura encontró cuatro errores importantes."
    },
    "see": "docs/incidents/261024-reviews-without-an-answer.md"
   },

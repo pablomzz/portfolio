@@ -25,7 +25,7 @@ This repository has 10+ of those small tools, which I build with AI agents, and 
 
 **Who does what.** I decide what to build, set the rules and approve each publish. Claude writes most of the code and the tests, and a second session of Claude looks for mistakes.
 
-**What it is made of.** Plain JavaScript, HTML and CSS, with Node.js for the build. Playwright and axe test the pages in a browser. GitHub Actions runs the checks. Claude Code writes the changes. Git checks [what each push makes public](.githooks/pre-push), a fresh reader [reviews each change](REVIEW.md), and a person says yes before a merge. On a computer, [hooks ask that person first](docs/building.md#where-they-run). [Evals](evals/README.md) test the reviews and the rules.
+**What it is made of.** Plain JavaScript, HTML and CSS, with Node.js for the build. Playwright and axe test the pages in a browser. GitHub Actions runs the checks. Claude Code writes the changes. Git checks [what each push makes public](.githooks/pre-push), a fresh reader [reviews each change to a page or to the code](REVIEW.md), and a person says yes before a merge. On a computer, [hooks ask that person first](docs/building.md#where-they-run). [Evals](evals/README.md) test the reviews and the rules.
 
 Each change goes from an idea to a live page through the same steps, and each step leaves a file that you can read. This repository shows that work too, with what does not work yet.
 
