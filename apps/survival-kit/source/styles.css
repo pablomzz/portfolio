@@ -1052,6 +1052,6 @@ body.app:not(.onhome) .sosFix{display:inline-flex}body.app footer.sfoot{padding-
 .nosave:empty{display:none}.nosave{color:var(--bad,#a8351a);font-weight:600}.libMpanel>.nosave{margin:0;padding:8px 18px}
 div.scroll{overflow-x:auto}
 /* Papel: nada queda en blanco por no haber pasado por la pantalla, y el plan sale una sola vez, entero */
-@media print{.rv,.vcita,details>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+@media print{.rv,main>section,.vcita,details>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 .sosTop{position:static;background:none}.sosL li.on{outline:0}div.scroll{overflow:visible}
-#planF,.nosave{display:none}#plan .grid2{display:block}#plan .panel{border:0;padding:0}}
+#planF,.nosave,body.app .sosFix{display:none!important}#plan .grid2{display:block}#plan .panel{border:0;padding:0}}
