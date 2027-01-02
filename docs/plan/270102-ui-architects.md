@@ -12,7 +12,7 @@ Four readers looked at each page with one point of view each: the way around, th
 - The button Back of the browser leads from a card to the slide of its project. It returns to the first slide, with the focus on the card. "Home" on the page about Pablo leads to the first slide too.
 - An open project has no way to its story. The list at the top right starts with "How it was built". In a story, the same place opens the project.
 - "What happens with your data" stands far down on the page about Pablo. It becomes a page of its own, with the same texts and the same address.
-- On a computer, the list of names gives the archived ones the most room, and the foot is out of sight. The groups get room, and "Archived" starts closed below 1100 pixels of height.
+- On a computer, the groups in the list of names stand against each other. Each group gets room above it where the window has it. A window 900 pixels high still shows every name.
 - On a phone, the button of the list says "Start here" and looks like the main action. It says "All projects" there. On each slide it is one line, so the page does not jump.
 
 **What a person sees first**

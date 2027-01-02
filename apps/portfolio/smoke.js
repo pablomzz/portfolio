@@ -203,6 +203,32 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   await context.close();
 }
 
+// A bar in the light of its project, a way over the names for the Tab key, and a project that takes long.
+async function onTheWay(browser, url) {
+  const errors = [], context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "en-US", colorScheme: "light" });
+  await context.addInitScript(claudeAi);
+  const page = await openPage(context, url, errors);
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Tab");
+  check("on a computer the Tab key first offers a way over the names", await page.evaluate(() => { const b = document.activeElement, r = b.getBoundingClientRect(); return b.id === "skip" && r.height >= 44 && r.top >= 0 && b.innerText === "Go to the project that shows"; }));
+  await page.keyboard.press("Enter");
+  check("and it leads to the main button of the slide that shows", await page.evaluate(() => document.activeElement === document.querySelector("#start .act a")));
+  const bright = async (id) => { await page.evaluate((x) => { location.hash = x; }, id); await frameOf(page, id); return page.evaluate(() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = getComputedStyle(document.querySelector("#app")).backgroundColor; c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data[0]; }); };
+  const light = [await bright("noche-de-los-museos"), await bright("cordoba-cultural"), await bright("coreuta")];
+  await page.emulateMedia({ colorScheme: "dark" });
+  const dark = [await bright("noche-de-los-museos"), await bright("cordoba-cultural"), await bright("coreuta")];
+  check("the bar over a project that never changes its light has the same light", light[0] < 60 && light[1] > 200 && light[2] > 200 && dark[0] < 60 && dark[1] > 200 && dark[2] < 60, { light, dark });
+  await page.route((u) => u.pathname.includes("/projects/movie-picks/"), () => {});   // no answer, and no failure
+  await page.evaluate(() => { location.hash = "movie-picks"; });
+  check("a project that takes long says so, and offers to try again", await page.waitForFunction(() => /longer than usual/.test(document.querySelector("#note").innerText) && document.querySelector("#note button")?.innerText === "Try again", null, { timeout: 15000 }).then(() => true, () => false));
+  await page.unroute((u) => u.pathname.includes("/projects/movie-picks/")).catch(() => {});
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.click("#note button", { timeout: 2000 }).catch(() => {});
+  check("and then it opens", await page.waitForFunction(() => { const f = document.querySelector('#frames iframe[src^="projects/movie-picks/"]'); return f && !f.classList.contains("coming") && !document.querySelector("#note").innerText; }, null, { timeout: 8000 }).then(() => true, () => false));
+  check("on the way: no page errors", !errors.length, errors);
+  await context.close();
+}
+
 // Each way to move, on a phone with a real touch: one step at a time, and never past an end.
 async function moves(browser, url, projects) {
   const errors = [], context = await browser.newContext({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-US" });
@@ -217,6 +243,12 @@ async function moves(browser, url, projects) {
   };
   const goes = async (name, id, act) => { await act(); const ok = await stands(page, id).then(() => true, () => false); check(`${name}: ${id}`, ok, ok || await page.evaluate(read)); };
   const first = () => page.waitForFunction(() => !document.querySelector("#start").inert && document.querySelectorAll(".slide:not([inert])").length === 1 && document.querySelector("#slides").scrollLeft < 2).then(() => true, () => false);
+  const pill = () => page.evaluate(() => { const r = document.querySelector("#where").getBoundingClientRect(); return [document.querySelector("#here-now").innerText, Math.round(r.height)]; });
+  const begin = await pill();
+  check("on the first slide the button of the list says what it opens", begin.join() === "All projects,44", begin);
+  const tall = []; for (const p of projects.slice(0, 9)) { await choose(page, p.id); await stands(page, p.id); const [name, high] = await pill(); if (name !== p.name || high !== 44) tall.push([name, high]); }
+  check("on each slide that button is one line, with the name of the project, so nothing below it jumps", !tall.length, tall);
+  await choose(page, "start");
   check("the page starts with where to start", await first() && (await page.textContent("#count")) === "" && (await page.getAttribute("#prev", "aria-disabled")) === "true");
   await goes("a swipe from the first slide", ids[0], () => swipe(-230));
   await swipe(230);
@@ -423,7 +455,7 @@ async function fromTheSite(browser, url, projects, width, locale, shots) {
   await page.goto("about:blank");
   await page.goto(url + "#coreuta");
   await frameOf(page, "coreuta");
-  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects" && await page.isVisible("#where") && !(await page.evaluate(() => document.querySelectorAll(".names a").length)));
+  check(`${say}: a person who starts on claude.ai stays there`, await page.getAttribute("#bar .back", "href") === "#projects--coreuta" && await page.isVisible("#where") && !(await page.evaluate(() => document.querySelectorAll(".names a").length)));
   check(`${say}: no page errors`, !errors.length, errors);
   await context.close();
 }
@@ -778,8 +810,20 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   await stands(page, "start");
   await page.click("#start .cards .how");
   check(at + "how it was built opens from a card", await page.waitForFunction((id) => document.querySelector(`#stories [data-of="${id}"]`).checkVisibility(), cards[0]).then(() => true, () => false));
+  // A person compares the cards: the button Back of the browser returns to them, and to the card that the person pressed.
+  const backOn = (sel) => page.waitForFunction((s) => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return document.querySelector("#stories").hidden && document.querySelector("#app").hidden && !document.querySelector("#start").inert && document.activeElement === e && r.top >= 0 && r.bottom <= innerHeight; }, sel).then(() => true, () => false);
   await page.goBack();
-  await page.waitForFunction(() => document.querySelector("#stories").hidden);
+  check(at + "Back from a story returns to the first slide, on the card that was pressed", await backOn("#start .cards li:nth-child(1) .how"), await page.evaluate(() => [location.hash, document.activeElement.outerHTML.slice(0, 120)]));
+  await stands(page, "start");
+  await page.click("#start .cards li:nth-child(4) .act a");
+  await frameOf(page, cards[3]);
+  await page.goBack();
+  check(at + "Back from a project does the same", await backOn("#start .cards li:nth-child(4) .act a"), await page.evaluate(() => [location.hash, document.activeElement.outerHTML.slice(0, 120)]));
+  await stands(page, "start");
+  await page.click("#start .cards li:nth-child(4) .act a");
+  await frameOf(page, cards[3]);
+  await page.click("#bar .back");
+  check(at + "Projects in the bar leads to the slide of the project", await stands(page, cards[3]).then(() => true, () => false));
   await choose(page, "start");
   await stands(page, "start");
   await page.click("#start .cards li:nth-child(2) .pic", { force: true });
@@ -852,7 +896,7 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   await page.click(`#stories [data-of="${about.proof[0].id}"] footer a[href="#about"]`);
   await page.waitForSelector('#stories [data-of="about"]');
   await page.click('#stories [data-of="about"] .back');
-  check(at + "back on its slide", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#about").inert && document.activeElement === document.querySelector("#about .act a")).then(() => true, () => false));
+  check(at + "Home leads to the first slide, as it does on each page that says Home", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#start").inert && document.activeElement === document.querySelector("#start .cards a") && scrollY === 0).then(() => true, () => false));
   check(at + "no page errors", !errors.length, errors);
   await context.close();
 }
@@ -883,8 +927,10 @@ async function whatItSays(browser, url, { width, height, colorScheme, locale }, 
   await page.click('#stories [data-of="mistakes"] .back');
   check(at + "Home goes back to the first slide", await page.waitForFunction(() => document.querySelector("#stories").hidden && !document.querySelector("#start").inert).then(() => true, () => false));
   await page.click('main footer a[href="#your-data"]');
-  const data = await page.waitForFunction(() => { const h = document.querySelector("#your-data"), r = h?.getBoundingClientRect(); return h && document.activeElement === h && r.top >= 0 && r.bottom <= innerHeight && h.parentElement.innerText; }).then((x) => x.jsonValue(), () => "");
-  check(at + "the foot opens what happens with the data, at its place", about.data.every((x) => data.includes(t(x))), data || await page.evaluate(() => { const h = document.querySelector("#your-data"), r = h.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, high: innerHeight, focus: document.activeElement.id || document.activeElement.tagName }; }));
+  const data = await page.waitForFunction(() => { const a = document.querySelector('#stories [data-of="your-data"]'); return a?.checkVisibility() && document.activeElement === a.querySelector("h1") && scrollY === 0 && a.innerText; }, null, { timeout: 5000 }).then((x) => x.jsonValue(), () => "");
+  check(at + "the foot opens a page on the data, with nothing about Pablo above it", about.data.every((x) => data.includes(t(x))) && !data.includes(t(about.intro[0])) && (await page.title()).startsWith(es ? "Qué pasa con tus datos" : "What happens with your data"), data);
+  const dataAxe = await page.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] })).violations.map((v) => v.id + " " + v.nodes[0].target));
+  check(at + "axe finds nothing on that page", !dataAxe.length, dataAxe);
   check(at + "no page errors", !errors.length, errors);
   await context.close();
 }
@@ -958,6 +1004,8 @@ async function oneList(browser, url, projects, width, height) {
   const list = await page.evaluate(() => { const [r, w, t] = ["#index", "#where", "#bar .tongue"].map((x) => document.querySelector(x).getBoundingClientRect()); return { left: r.left, width: r.width, under: r.top >= w.bottom && r.bottom <= innerHeight, seen: r.left >= 8 && r.right <= innerWidth - 8, beside: t.left - w.right >= 0 && t.left - w.right <= 8 && t.right >= innerWidth - 16, focus: document.activeElement.getAttribute("aria-controls") }; });
   check(at + "in an open project, its name is at the top right, beside the language", list.beside, list);
   check(at + "a press on it drops the list down under it, and the left of the project stays in view", await listed(page) && list.under && list.seen && list.width <= 300 && (phone || list.left >= width / 2) && list.focus === live[0].id, list);
+  const way = await page.evaluate(() => { const a = document.querySelector("#beside"), r = a?.getBoundingClientRect(); return { text: a?.innerText, to: a?.getAttribute("href"), high: r?.height, over: r?.bottom <= document.querySelector("#index .names").getBoundingClientRect().top + 1 }; });
+  check(at + "the list of an open project starts with the page on how it was built", way.text === "How it was built" && way.to === `#${live[0].id}-built` && way.high >= 44 && way.over, way);
   await page.mouse.click(4, height / 2);
   check(at + "a press outside closes it, and the project stays", !(await listed(page)) && new URL(page.url()).hash.startsWith("#" + live[0].id));
   await choose(page, "about");
@@ -970,6 +1018,12 @@ async function oneList(browser, url, projects, width, height) {
   const top = await page.evaluate((id) => [`[data-of="${id}"] .back`, "#where"].map((x) => { const e = document.querySelector(x), r = e?.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 0 && r.bottom <= 80; }), live[1].id);
   check(at + "at the end of a story, the way back and the list are still at the top", top.every(Boolean), top);
   check(at + "there too the name is at the top right, beside the language", await page.evaluate((id) => { const gap = document.querySelector(`[data-of="${id}"] .tongue`).getBoundingClientRect().left - document.querySelector("#where").getBoundingClientRect().right; return gap >= 0 && gap <= 8; }, live[1].id));
+  await openList(page);
+  const open = await page.evaluate(() => { const a = document.querySelector("#beside"); return [a?.innerText, a?.getAttribute("href"), a?.target]; });
+  check(at + "the list of a story starts with its project", open.join() === `Open ${live[1].name},#${live[1].id},`, open);
+  await page.keyboard.press("Escape");
+  const look = await page.evaluate((id) => { const i = document.querySelector(`[data-of="${id}"] .look img`), r = i?.getBoundingClientRect(); return { wide: r?.width || 0, src: i?.currentSrc || "", alt: i?.alt }; }, live[1].id);
+  check(at + (phone ? "a phone does not load the picture of a story" : "the opening of a story has the picture of its project"), phone ? !look.wide && !look.src : look.wide > 300 && look.src.includes(`/${live[1].id}.en.`) && look.alt === "", look);
   await choose(page, start.cards[1]);
   check(at + "a name in the list goes from a story to the slide of that project", await stands(page, start.cards[1]).then(() => true, () => false) && await page.evaluate(() => document.querySelector("#stories").hidden));
   await choose(page, "start");
@@ -1014,7 +1068,7 @@ async function main(shots) {
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   try {
     const looks = [[320, "light"], [320, "dark"], [720, "light"], [1280, "dark"], [1800, "light"]];
-    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects), oneList(browser, url, projects, 1280, 720), oneList(browser, url, projects, 390, 780), oneList(browser, url, projects, 320, 640)]);
+    await Promise.all([...looks.map(([w, mode]) => useList(browser, url, projects, w, mode, shots)), keepApart(browser, url, projects, "http://127.0.0.1:" + oldServer.address().port + "/index.html"), useProjects(browser, origin), changeLanguage(browser, url, projects), staysOpen(browser, url, projects), moves(browser, url, projects), onTheWay(browser, url), oneList(browser, url, projects, 1280, 720), oneList(browser, url, projects, 390, 780), oneList(browser, url, projects, 320, 640)]);
     await Promise.all([[320, "es-AR"], [390, "en-US"], [1280, "en-US"], [1800, "es-AR"]].map(([width, locale]) => fromTheSite(browser, url, projects, width, locale, shots)));
     await Promise.all([ownerPart(browser, url, "en-US", shots), ownerPart(browser, url, "es-AR", shots)]);
     // After the others: a swipe is a matter of milliseconds, and axe keeps the computer busy.
