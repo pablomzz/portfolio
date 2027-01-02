@@ -55,6 +55,7 @@ function problems({ places, activities, routes, sources }) {
     if (!(p.lat > CITY.south && p.lat < CITY.north && p.lng > CITY.west && p.lng < CITY.east)) bad.push(`${p.id} is not in the city of Córdoba, Argentina`);
     if (p.url !== undefined && !web(p.url)) bad.push(`${p.id}: its page is not an address of the web: ${p.url}`);
     if (p.fee !== undefined && !["free", "paid"].includes(p.fee)) bad.push(`${p.id}: a fee is free or paid`);
+    if (p.freeDays !== undefined && (p.fee !== "paid" || !Array.isArray(p.freeDays) || !p.freeDays.length || p.freeDays.some((d) => !Number.isInteger(d) || d < 0 || d > 6))) bad.push(`${p.id}: freeDays are days of the week, from 0, Sunday, to 6, at a place that charges`);
     if (p.note && !both(p.note)) bad.push(`${p.id}: its note needs both languages`);
     for (const h of p.hours || []) if (!h.at || !h.until || !h.days) bad.push(`${p.id}: its hours need the days, and when it opens and closes`); else rule(h, p.id, bad);
     for (const k of ["always", "play"]) if (p[k] !== undefined && p[k] !== true) bad.push(`${p.id}: ${k} is true, or it is not there`);

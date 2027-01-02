@@ -9,7 +9,8 @@ It grew from `apps/noche-de-los-museos/`, the map of one night. That night ends,
 - **Agenda:** choose a day of the next two weeks, and a kind of activity. Each one says its place, its price when the source gives it, and its source. The day also rules the places and your own route.
 - **Recorridos:** routes that join places and activities of one day. A route shows only when it has a day to go out.
 - **Mi recorrido:** build a route, see what does not open on that day, change its order, make it shorter, and copy it for a group.
-- **Lugares:** every place, by kind, name, street or area, with its hours on the day that you chose. The search finds activities and routes too.
+- **Lugares:** every place, by kind, name, street or area, with its hours on the day that you chose. The search finds activities and routes too. Three filters keep what is open now, free on that day, or for children, and each place says why it is there.
+- **Share and calendar:** send an activity or a route to somebody, or add it to Google Calendar or to another calendar.
 - **Capas:** turn culture, food or outdoors on and off, on the map and in the list. Food has coffee shops, lomitos, hamburgers, pizza, empanadas, ice cream and beer. Outdoors has parks, squares and reserves.
 - **Fuentes:** each source of the agenda, the pages to read each week, and the Instagram accounts that publish activities.
 
