@@ -852,7 +852,7 @@ function undoLast(){const u=undo.pop();if(!u){toast('Nothing to undo');return}
   else{const c=B.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`);if(c){(c.querySelector('.ttl')||c).focus();c.scrollIntoView({block:'nearest',inline:'nearest'})}}
   toast('Undone: back in '+stName(j?stageOf(j):u.from))}
 /* why a role is in its list. Each move writes it again in the open panel. */
-const whyHere=(j,cur)=>`<b>In ${esc(stName(cur))} because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':CV&&!fitsKnown()&&(cur==='apply'||cur==='short')?`suggested by your CV match (you cover ${matchOf(j).you} of 100).`:cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}`;
+const whyHere=(j,cur)=>`<b>In <span>${esc(stName(cur))}</span> because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':CV&&!fitsKnown()&&(cur==='apply'||cur==='short')?`suggested by your CV match (you cover ${matchOf(j).you} of 100).`:cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}`;
 const whyAgain=j=>{const p=$('#inB');if(p)p.innerHTML=whyHere(j,stageOf(j))};
 function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);whyAgain(j);toast('Moved to '+stName(to),true)}
 const metaHTML=j=>j.gone?esc(j.c):`${esc(j.c)} · ${DETAIL?esc(j.mode||'Mode not stated'):'…'} · posted ${esc(j.d||'n/a')}${j.pay?' · <span title="'+esc(payTip(j))+'">'+esc(payTxt(j,true))+'</span>':''}${j.sal&&!(j.pay&&j.pay[2]===0)?' · '+esc(j.sal):''}${j.ap?' · '+esc(j.ap):''}`;
@@ -862,7 +862,7 @@ function open(id){
   const j=byId(id);if(!j)return;const cur=stageOf(j);
   $('#dlgb').innerHTML=`${j.gone?'':`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span>`}<h2 id="dlgt">${esc(j.t)}</h2>${mineMark(j)}
   <p class="kv" id="dmeta">${metaHTML(j)}</p>
-  ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: ${esc(j.ls.join('; '))}</p>
+  ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: <span>${esc(j.ls.join('; '))}</span></p>
   <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${eligTag(j)}</div>`}
   ${coachHTML(j,cur)}
   ${j.gone?'':`<p class="kv"><b>${fitsKnown()?'Why it fits you':'Keywords in this posting'}:</b> ${esc(j.why.join(', ')||'Role family match only')}</p>
@@ -1533,6 +1533,7 @@ const S=v=>typeof v==='string'?v.trim():v==null?'':String(v);
 let FX={mep:1660,date:''};
 const kU=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n),mA=n=>(Math.round(n/1e5)/10).toFixed(1)+'M';
 function payTxt(j,long){const p=j.pay;if(!p)return'';const[lo,hi,b]=p,x=FX.mep,u=`USD ${lo===hi?kU(lo):kU(lo)+'–'+kU(hi)}/mo`,a=`ARS ${lo===hi?mA(lo*x):mA(lo*x)+'–'+mA(hi*x)}`;
+  if(b===0&&long)return`${u} · ${a} · posted (ARS at MEP ${x}${FX.date?' on '+FX.date:''})`;
   if(b===2)return`≈ ${a}/mo · est., peso payroll`+(long?` (≈ ${u})`:'');return(b===0?'':'≈ ')+u+' · '+a+(b===0?' · posted':' · est.')+(long?` (ARS at MEP ${x}${FX.date?' on '+FX.date:''})`:'')}
 const payTip=j=>!j.pay?'':j.pay[2]===0?'Pay published in the posting, converted to USD per month and to pesos at the MEP rate':'Estimate, not published: based on role type, seniority and whether it is likely a USD contract or peso payroll';
 const payMid=j=>j.pay?(j.pay[0]+j.pay[1])/2:-1;

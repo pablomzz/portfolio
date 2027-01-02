@@ -2798,5 +2798,8 @@
  "screen: AI governance": "Gobernanza de IA",
  "screen: A made-up posting, to try the board with…": "Un aviso inventado, para probar el tablero…",
  "screen: A made-up product launch": "Un lanzamiento de producto inventado",
- "screen: A made-up round of job cuts": "Una ronda de despidos inventada"
+ "screen: A made-up round of job cuts": "Una ronda de despidos inventada",
+ "In <1>${0}</1> because:": "En <1>${0}</1> porque:",
+ "${0} · ${1} · posted (ARS at MEP ${2}${3})": "${0} · ${1} · publicado (ARS al MEP ${2}${3})",
+ "Locations:": "Lugares:"
 }
