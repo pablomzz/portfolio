@@ -22,7 +22,7 @@ Read on 2 January 2027, against `main`. `npm run risk` calls the change critical
 - Fixed: a button of Movie picks keeps its shape when a person presses it.
 - Fixed: "How it was built" keeps the way back to the site, on claude.ai.
 - Fixed: the plan says which size the words of the menu have on the smallest phone.
-- Found by the checks on GitHub, and fixed: on a phone of 320 pixels the arrow beside "Inicio" in the survival guide became narrower than 24 pixels, because the words of the menu grew. It has 26 now.
+- Found by the checks on GitHub, and fixed: on a phone of 320 pixels the arrow beside "Inicio" and then the search button of the survival guide became narrower than 24 pixels, because the words of the menu grew. Each has 27 now, with any font.
 
 ## Not checked
 
