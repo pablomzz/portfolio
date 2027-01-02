@@ -69,4 +69,4 @@ Prompt: none
 - Lagging measure (read after the change lands): the owner on a computer and on a phone.
 
 ## Status
-Proposed
+Accepted 270102 by owner, PR #108
