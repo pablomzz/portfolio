@@ -999,9 +999,17 @@ const BIRTH=/nacimiento|\bf\. ?nac\b|\bnacid[oa]\b|\bnaci\b|date of birth|birth 
   BORN=new RegExp(/\blugar de nacimiento\b/.source+`|(?:${BIRTH})(?:(?:(?!\\b${YEAR}\\b|\\b(?:desde|since)\\b)(?:[^\\n.]|\\.(?! ?[a-z]))){0,60}\\b${YEAR}\\b(?!\\s*(?:[-–—]|a|to|hasta)\\s*(?:\\d{4}|pres|act|hoy|now)))`
     +`|(?:${BIRTH})[^\\n]{0,20}\\n\\s*(?:\\d{1,2}[/. -]\\d{1,2}[/. -]${YEAR}|${YEAR}[/.-]\\d{1,2}[/.-]\\d{1,2}|\\d{1,2}(?: de)? [a-z]+(?: del?)?,? ${YEAR}|[a-z]+ \\d{1,2},? ${YEAR})[ \\t\\r.]*(?=\\n|$)|`
     +/\b(?:edad|age)\b\W{0,3}\d{1,2}\b|\b\d{1,2} (?:anos de edad|years? old|years of age)\b|\btengo \d{1,2} anos\b(?=\s*(?:[.,;]|y\b(?! medio)|$)|[ \t\r]*\n(?!\s*(?:de|en|trabaj)))/.source,'g');
+/* a heading of studies, courses or certificates. What is below it, up to the next heading, is no work. */
+const STUDY='(?:education|educacion|estudios|formacion|training|courses?|cursos|capacitacion(?:es)?|certifications?|certificates|certificaciones|certificados|licen[sc]es|licencias|diplomas|titulos|academic background|antecedentes academicos|qualifications)(?: (?:academica|formal|complementaria|realizad[oa]s|profesional))?',
+  STUDIES=new RegExp('^'+STUDY+'(?:(?: (?:y|and|&) |, )(?:'+STUDY+'|otros))*:?$'),STUDYLINE=new RegExp('^'+STUDY+':.*\\d{4}'),
+  OTHERS=/^(?:(?:work|professional|previous|relevant|other) )?(?:experience|employment|career|projects|skills|languages|summary|profile|about|volunteer|community|speaking|interests|publications|references|contact|experiencia|trayectoria|historial|antecedentes laborales|empleos|proyectos|habilidades|competencias|conocimientos|aptitudes|herramientas|idiomas|perfil|resumen|extracto|sobre mi|voluntariado|comunidad|charlas|intereses|publicaciones|referencias|contacto)(?: [\w&]+){0,3}:?$/;
+/* the years of work that the text states, as in "12 years of experience" or "9 years in logistics". The same rule is in cv.js. */
+const yearsSaid=t=>{let most=0;for(const m of String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().matchAll(/(?:\b(last|past|next|first|in|every|within|ultimos|primeros|proximos|en|hace)\s+)?\b(\d{1,2})\+?\s*(?:years?|anos|yrs)['’]?\s+(?:(?:\S+\s+){0,4}?(?:experience|experiencia|trayectoria)\b|(?:in|en|as|como|working|trabajando|leading|liderando)\b)/g))if(!m[1]&&+m[2]<=45)most=Math.max(most,+m[2]);return most};
 function profileFrom(text){const f=fold(text).replace(BORN,' '),sk=[...skillsIn(text)],now=new Date().getFullYear();
-  const ys=[...f.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(y=>y<=now);let yrs=ys.length?now-Math.min(...ys):0;
-  for(const m of f.matchAll(/(\d{1,2})\+?\s*(years|anos|yrs)/g))yrs=Math.max(yrs,+m[1]);yrs=Math.min(yrs,45);
+  let study=false,top=true;const work=[],head=[];for(const l of f.split('\n')){const h=l.trim().replace(/\s+/g,' ');if(STUDIES.test(h)){study=true;top=false}else if(OTHERS.test(h)){study=false;if(!/^(?:(?:professional|other) )?(?:summary|profile|about|career|perfil|resumen|extracto|sobre mi|contact)/.test(h))top=false}else if(!study&&!STUDYLINE.test(h)){work.push(l);if(top)head.push(l)}}
+  const wt=work.join('\n'),ys=[...wt.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(y=>y<=now);let yrs=yearsSaid(head.join('\n'));
+  /* with no number in the first lines: from the first year of work on, or a number of years in the text, but not how long one job took */
+  if(!yrs){yrs=ys.length?now-Math.min(...ys):0;for(const m of wt.matchAll(/(\d{1,2})\+?\s*(?:years|anos|yrs)(?!\s*,?\s*(?:y |and )?\d+ (?:months?|mos|mes))/g))yrs=Math.max(yrs,+m[1])}yrs=Math.min(yrs,45);
   const fc=CATS.map(()=>0);sk.forEach(s=>(TAXN.get(s)?.[2]||[]).forEach(i=>fc[i]++));
   const fams=CATS.map((c,i)=>[c[0],fc[i]]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
   return{skills:sk,custom:[],yrs,fams}}

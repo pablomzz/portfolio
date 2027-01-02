@@ -261,6 +261,8 @@ function pageCount(bl){
   return pageCache.n;
 }
 /* one page until about eight years of experience, two after that */
+/* the years of work that the text states, as in "12 years of experience" or "9 years in logistics". The same rule is in index.html. */
+const yearsSaid=t=>{let most=0;for(const m of String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().matchAll(/(?:\b(last|past|next|first|in|every|within|ultimos|primeros|proximos|en|hace)\s+)?\b(\d{1,2})\+?\s*(?:years?|anos|yrs)['’]?\s+(?:(?:\S+\s+){0,4}?(?:experience|experiencia|trayectoria)\b|(?:in|en|as|como|working|trabajando|leading|liderando)\b)/g))if(!m[1]&&+m[2]<=45)most=Math.max(most,+m[2]);return most};
 const pageCap=()=>{const y=yearsExp();return y&&y<8?1:2;};
 function fitPages(){
   const cap=pageCap(),pages=()=>{pageCache.k='';return pageCount(blocks());};
@@ -367,41 +369,81 @@ function fromJson(o){
       lists:{Skills:(o.skills||[]).map(x=>x.keywords&&x.keywords.length?x.name+': '+x.keywords.join(', '):x.name),Certifications:(o.certificates||[]).map(c=>[c.name,c.issuer].filter(Boolean).join(', ')+(c.date?' ('+monYear(c.date)+')':'')),Education:(o.education||[]).map(e=>[[e.studyType,e.area].filter(Boolean).join(' '),e.institution].filter(Boolean).join(', ')),Languages:(o.languages||[]).map(l=>l.language+(l.fluency?' ('+l.fluency+')':''))}};}
   return null;
 }
-const HEADS=[['Summary',/^(summary|profile|about|perfil|resumen|sobre m[ií])\b/i],['Experience',/^(experience|work experience|professional experience|employment|experiencia)/i],['Projects',/^(projects|proyectos)/i],['Skills',/^(skills|technical skills|habilidades|competencias|conocimientos)/i],['Certifications',/^(certifications?|licenses|certificaciones)/i],['Education',/^(education|educaci[oó]n|estudios|formaci[oó]n acad[eé]mica)/i],['Training',/^(training|courses|cursos|formaci[oó]n)/i],['Languages',/^(languages|idiomas)/i],['Speaking',/^(speaking|talks|charlas)/i],['Community',/^(community|volunteer|voluntariado|comunidad)/i]];
-const MRX='(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|ene|abr|ago|dic)[a-z]*\\.?\\s+)?';
-const DATE_RX=new RegExp('('+MRX+'(?:19|20)\\d{2})\\s*(?:-|–|—|to|a|al)\\s*('+MRX+'(?:19|20)\\d{2}|present|current|actualidad|presente|hoy)','i');
+const HEADS=[['Summary',/^(summary|profile|about|perfil|resumen|extracto|sobre m[ií])\b/i],['Experience',/^(experience|work experience|professional experience|employment|experiencia)/i],['Projects',/^(projects|proyectos)/i],['Skills',/^(skills|technical skills|top skills|(?:principales )?aptitudes|habilidades|competencias|conocimientos)/i],['Certifications',/^(certifications?|licenses|certificaciones)/i],['Education',/^(education|educaci[oó]n|estudios|formaci[oó]n acad[eé]mica)/i],['Training',/^(training|courses|cursos|formaci[oó]n)/i],['Languages',/^(languages|idiomas)/i],['Speaking',/^(speaking|talks|charlas)/i],['Community',/^(community|volunteer|voluntariado|comunidad)/i]];
+const MONTHS='jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|ene(?:ro)?|febrero|marzo|abr(?:il)?|mayo|junio|julio|ago(?:sto)?|set|sep?tiembre|octubre|noviembre|dic(?:iembre)?';
+const MRX='(?:\\b(?:'+MONTHS+')\\.?,?\\s+(?:del?\\s+)?|\\b(?:0?[1-9]|1[0-2])\\s?[\\/.]\\s?)?';
+const DATE_RX=new RegExp('('+MRX+'\\b(?:19|20)\\d{2})\\s*(?:-|–|—|to|a|al|hasta)\\s*(?:la\\s+)?('+MRX+'(?:19|20)\\d{2}|present|current|actualidad|actual|presente|hoy|today|now)','i');
+/* 03/2021 and marzo de 2021 become Mar 2021, which each language of the page can write. English months stay as they are. */
+const ES_MON={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,set:8,sep:8,oct:9,nov:10,dic:11};
+function cleanDate(v){const n=/^(\d{1,2})\s?[\/.]\s?(\d{4})$/.exec(v);if(n)return MON[n[1]-1]+' '+n[2];
+  const e=/^((?:ene|feb|mar|abr|ago|set|dic)\.?|enero|febrero|marzo|abril|mayo|junio|julio|agosto|sep?tiembre|octubre|noviembre|diciembre)\s+(?:del?\s+)?(\d{4})$/i.exec(v);
+  return e&&!/^(feb|mar)\.?$/i.test(e[1])?MON[ES_MON[e[1].slice(0,3).toLowerCase()]]+' '+e[2]:v;}
+const TIME='\\d+\\+?\\s*(?:years?|yrs?|a[nñ]os?|months?|mos?|mes(?:es)?)(?:\\s*,?\\s*(?:y\\s+|and\\s+)?\\d+\\s*(?:months?|mos?|mes(?:es)?))?';
+const TIME_ONLY=new RegExp('^\\(?'+TIME+'\\)?$','i'),TIME_IN=new RegExp('\\s*[·|(]\\s*'+TIME+'\\s*\\)?','ig');
+/* a place, or a way of working, beside the dates is no title and no company */
+const PLACE=/,\s*(?:argentina|uruguay|chile|brasil|brazil|paraguay|bolivia|per[uú]|colombia|ecuador|venezuela|m[eé]xico|espa[nñ]a|spain|portugal|usa|united states|estados unidos|united kingdom|reino unido)\.?$/i,
+  MODE=/^(?:remote|remot[oa]|hybrid|h[ií]brid[oa]|on-?site|presencial|full[- ]time|part[- ]time|tiempo completo|media jornada|jornada completa|freelance|contract|contrato)$/i;
+const JOBWORD=/\b(?:coach|manager|lead|engineer|developer|analyst|master|director|head|designer|consultant|specialist|administrator|assistant|intern|architect|owner|officer|nurse|teacher|tester|founder|president|representative|supervisor|gerente|jef[ea]|l[ií]der|analista|desarrollador|ingenier[oa]|enfermer[oa]|docente|profesor|consultora?|responsable|coordinador|asistente|especialista|directora|encargad[oa]|t[eé]cnic[oa]|vendedor|administrativ[oa]|administrador|pasante)/i;
+/* the name of a person, a company or a role: a few words that start with a capital, and no full stop */
+const nameLike=s=>{const w=s.split(/\s+/);return s.length<=70&&w.length<=8&&!/[.;:!?]$/.test(s.replace(/\b(?:inc|ltd|corp|co|llc|srl|s\.?a|s\.?r\.?l)\.$/i,''))&&!PLACE.test(s)&&w.every(x=>/^[^a-záéíóúñü]/.test(x)||/^(?:de|del|la|las|los|el|y|e|en|of|and|the|for|at|to|in|a|an|by)$/.test(x));};
+const splitHead=s=>s.split(/\s+(?:at|en|@)\s+|\s*[|,–—·•]\s*|\s+-\s+/).map(x=>x.trim()).filter(Boolean);
 function heuristic(text){
-  const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean), d={basics:{},roles:[],lists:{}};
+  const lines=text.split(/\r?\n/).map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean), d={basics:{},roles:[],lists:{},left:[]};
+  for(let i=lines.length;i--;)if(/^(?:page|p[aá]gina) \d+ (?:of|de) \d+$/i.test(lines[i])||(i===0&&/^(?:curr[ií]culum(?: vitae)?|cv|resume|r[eé]sum[eé]|hoja de vida)$/i.test(lines[i])))lines.splice(i,1);
+  /* The PDF of LinkedIn starts with a side column: contact, skills and languages. The name, the headline and the place come after it. */
+  const side=/^(?:contact|contacto|contactar)$/i.test(lines[0]||'');let before=[];
+  if(side){const end=lines.findIndex((l,i)=>i&&/^(?:summary|extracto|resumen|experience|experiencia|education|educaci[oó]n)$/i.test(l));let at=-1;
+    for(let i=end-1;i>0&&i>=end-6;i--)if(nameLike(lines[i])&&!/[\d|@(]/.test(lines[i])&&!JOBWORD.test(lines[i])&&/\s/.test(lines[i])){at=i;break;}
+    if(at>0){before=lines.splice(0,at);before.shift();}}
   d.basics.name=lines[0]||''; const em=/[\w.+-]+@[\w-]+\.[\w.]+/.exec(text); if(em)d.basics.email=em[0];
   const li=/linkedin\.com\/in\/[\w-]+/i.exec(text); if(li)d.basics.linkedin=li[0];
   /* a line with a range of years is a job or a school, and an identity number or a date of birth is no phone */
   const ph=lines.filter(l=>!DATE_RX.test(l)&&!/\b\d{1,2}[\/.]\d{4}\b|\b(?:19|20)\d{2}[-\/.]\d{1,2}\b/.test(l)).map(l=>(l.replace(/\b(?:dni|cui[lt]|passport|pasaporte|nacimiento|birth|nac)\b[^\d+]{0,12}[\d.\/ -]+/gi,' ').match(/\+?\d[\d\s().-]{8,}\d/g)||[]).find(x=>x.replace(/\D/g,'').length<16)).find(Boolean); if(ph)d.basics.phone=ph.trim();
   /* Before the first heading. An empty box is better than a wrong word in it, so only two forms count: the part with a comma beside
      the ways to write, or a line that ends in a country, is the place; a short line of its own is the headline. */
-  const PLACE=/,\s*(?:argentina|uruguay|chile|brasil|brazil|paraguay|bolivia|per[uú]|colombia|ecuador|venezuela|m[eé]xico|espa[nñ]a|spain|portugal|usa|united states|estados unidos|united kingdom|reino unido)\.?$/i,
-    OTHER=/^(?:top skills|aptitudes|contact|datos personales|personal (?:data|details|information)|informaci[oó]n personal|objecti|career objective|professional|perfil|objetivo|curr[ií]culum|resume$|r[eé]sum[eé]$|cv$)/i,
+  const OTHER=/^(?:top skills|aptitudes|contact|datos personales|personal (?:data|details|information)|informaci[oó]n personal|objecti|career objective|professional|perfil|objetivo|curr[ií]culum|resume$|r[eé]sum[eé]$|cv$)/i,
     label=x=>x.replace(/^(?:location|address|ubicaci[oó]n|domicilio|direcci[oó]n|lugar)\s*:\s*/i,'');
+  const used=new Set();
   for(const l of lines.slice(1,6)){if(DATE_RX.test(l)||(l.length<40&&(OTHER.test(l)||HEADS.some(x=>x[1].test(l)))))break;
     const parts=l.split(/\s*[|·•]\s*/).filter(Boolean),plain=parts.filter(x=>!/[@\d]|https?:|www\.|linkedin\.|github\.|\.com\b/i.test(x)).map(label),ways=/@|\+?\d[\d\s().-]{8,}\d|https?:|www\.|linkedin\.|github\./i.test(l);
     const at=ways?plain.find(x=>PLACE.test(x))||plain.find(x=>/,/.test(x)):parts.length===1&&PLACE.test(l)&&label(l);
-    if(at){if(at.length<60&&!d.basics.location)d.basics.location=at;continue;}
+    if(at){if(at.length<60&&!d.basics.location){d.basics.location=at;used.add(l);}continue;}
     if(ways)continue;
     if(l.length>90||/[.!?:]$/.test(l)||/^[^:]{1,20}:/.test(l))break;
-    if(!d.basics.headline&&/[a-záéíóúñ]/.test(l))d.basics.headline=l;}
-  let sec='',role=null,sum=[];
-  lines.slice(1).forEach(l=>{
-    const h=l.length<40&&HEADS.find(x=>x[1].test(l)); if(h){sec=h[0];role=null;return;}
+    if(!d.basics.headline&&/[a-záéíóúñ]/.test(l)){d.basics.headline=l;used.add(l);}}
+  let sec='',role=null,sum=[],body=[],group='',first=false;
+  const ways=l=>/@|https?:|www\.|linkedin\.|github\./i.test(l)||(d.basics.phone&&l.includes(d.basics.phone));
+  /* The lines below the dates are the bullets. A line with no mark that starts small goes on with the bullet before it. */
+  const close=()=>{const r=role,b=body;body=[];role=null;if(!r){b.forEach(x=>d.left.push(x.t));return;}
+    if(!r.title&&b.length&&!b[0].mark){const p=splitHead(b.shift().t);r.title=p[0]||'';r.company=r.company||p.slice(1).join(', ');}
+    else if(r.title&&!r.company&&b.length>1&&!b[0].mark&&b[1].mark&&nameLike(b[0].t))r.company=b.shift().t;
+    b.forEach(({t,mark})=>{const o=r.bullets;if(PLACE.test(t)&&!mark&&t.length<60)d.left.push(t);else if(!mark&&o.length&&!/[.;:]$/.test(o[o.length-1])&&/^[a-záéíóúñ]/.test(t))o[o.length-1]+=' '+t;else o.push(t);});};
+  /* The title and the company from the lines above the dates: one line with both, or one line for each. */
+  const above=()=>{const at=i=>body[body.length-1-i],fits=x=>x&&!x.mark&&x.t.length<=90&&!/^[a-záéíóúñ]/.test(x.t)&&!/[.;:]$/.test(x.t.replace(/\b(?:inc|ltd|corp|co|llc|srl|s\.?a|s\.?r\.?l)\.$/i,''));
+    if(first||!fits(at(0)))return ['',''];
+    const one=body.pop().t,parts=splitHead(one);let two=at(0);
+    if(two&&TIME_ONLY.test(two.t)){body.pop();two=at(0);group=two&&!two.mark?body.pop().t:'';return [one,group];}
+    if(two&&!two.mark&&nameLike(two.t)&&(parts.length<2||JOBWORD.test(one)!==JOBWORD.test(two.t))){body.pop();group='';const same=JOBWORD.test(one)===JOBWORD.test(two.t);return (same?side:JOBWORD.test(one))?[one,two.t]:[two.t,one];}
+    if(parts.length>1){group='';return [parts[0],parts.slice(1).join(', ')];}
+    return [one,group];};
+  const read=(l,top)=>{
+    const h=l.length<40&&HEADS.find(x=>x[1].test(l)); if(h){close();group='';first=false;sec=h[0];return;}
     const bullet=/^[•\-\*●▪‣·]\s*/.test(l), clean=l.replace(/^[•\-\*●▪‣·]\s*/,'');
     if(sec==='Summary'){sum.push(clean);return;}
     if(sec==='Experience'||sec==='Projects'){
-      const m=DATE_RX.exec(l);
-      if(m&&!bullet){const head=l.replace(m[0],'').replace(/[|,\-–\s]+$/,'').trim();const parts=head.split(/\s+(?:at|en|@)\s+|\s*[|,–]\s*|\s+-\s+/).filter(Boolean);
-        role={title:parts[0]||head,company:parts.slice(1).join(', '),start:m[1],end:/^\D+$/.test(m[2])?'Present':m[2],kind:sec==='Projects'?'proj':'exp',bullets:[]};d.roles.push(role);return;}
-      if(role){if(!bullet&&role.bullets.length&&!/[.;:]$/.test(role.bullets[role.bullets.length-1])&&/^[a-záéíóúñ]/.test(clean))role.bullets[role.bullets.length-1]+=' '+clean;else role.bullets.push(clean);}
-      return;
+      const m=!bullet&&DATE_RX.exec(l);
+      if(m){const head=l.replace(m[0],' ').replace(TIME_IN,' ').replace(/\(\s*\)/g,' ').replace(/\s+/g,' ').replace(/^[|,\-–—·(\s]+|[|,\-–—·()\s]+$/g,'').trim();
+        const alone=!head||PLACE.test(head)||splitHead(head).every(x=>MODE.test(x)),parts=splitHead(head);let title=parts[0]||head,company=parts.slice(1).join(', ');
+        if(alone){if(!body.length&&!role)first=true;[title,company]=above();}
+        else if(!company&&sec==='Experience'&&body.length&&!body[body.length-1].mark&&nameLike(body[body.length-1].t))company=body.pop().t;
+        close();if(alone&&head)d.left.push(head);
+        role={title,company,start:cleanDate(m[1].trim()),end:/^\D+$/.test(m[2])?'Present':cleanDate(m[2].trim()),kind:sec==='Projects'?'proj':'exp',bullets:[]};d.roles.push(role);return;}
+      body.push({t:clean,mark:bullet});return;
     }
-    if(sec){(d.lists[sec]=d.lists[sec]||[]).push(clean);}
-  });
+    if(sec){(d.lists[sec]=d.lists[sec]||[]).push(clean);return;}
+    if(top&&!used.has(l)&&!ways(l))d.left.push(l);
+  };
+  before.forEach(l=>read(l,false));sec='';lines.slice(1).forEach(l=>read(l,true));close();
   if(sum.length)d.basics.summary=sum.join(' ');
   return d;
 }
@@ -476,7 +518,7 @@ async function readResume(){
     const text=f?await fileText(f):pasted; if(text.trim().length<40) throw new Error('empty');
     const L=isSpanish(text)||(text.match(/\b(de|la|el|en|con|para)\b/gi)||[]).length>(text.match(/\b(the|and|of|with|for)\b/gi)||[]).length?'es':'en';
     const first=isEmpty();const {d,how}=await structure(text);const r=buildDecisions(d,L,{on:first});
-    imp={busy:'',decisions:r.D,same:r.same,name:f?f.name:'Pasted resume',kind:'resume',lang:L,how,msg:r.D.length?'':'Nothing new in this resume: all '+r.same+' items it contains are already in your experience.'};
+    imp={busy:'',decisions:r.D,same:r.same,name:f?f.name:'Pasted resume',kind:'resume',lang:L,how,left:(d.left||[]).map(String),msg:r.D.length?'':'Nothing new in this resume: all '+r.same+' items it contains are already in your experience.'};
     if(first&&r.D.length)return applyImport(true);
   }catch(e){imp.busy='';imp.msg=e&&e.message==='empty'?'No readable text was found. A scanned PDF has no text layer: paste the text instead.':'That file could not be read. Try pasting the text instead.';}
   renderLeft();
@@ -493,6 +535,8 @@ async function readCerts(){
   }catch(e){imp.busy='';imp.msg='That could not be read as certification data.';}
   renderLeft();
 }
+/* what the simple rules found no box for. The person sees each line, and adds by hand what matters. */
+const leftHTML=a=>a&&a.length?'<p class="hint" style="color:var(--ink)">These lines found no place. Add by hand what matters:</p><ul class="hint left">'+a.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'';
 const OPT={mine:'Keep mine',theirs:'Use imported',both:'Keep both',add:'Add',skip:'Skip'};
 function renderImport(){
   const D=imp.decisions, conf=D.filter(x=>x.conflict).length;
@@ -511,7 +555,7 @@ function renderImport(){
   if(imp.msg) h+='<div class="card"><p class="hint" style="color:var(--ink)">'+esc(imp.msg)+'</p></div>';
   if(D.length){
     h+='<div class="card" id="reviewCard"><h2>Review <span>'+esc(imp.name)+'</span></h2><div class="stats"><div class="stat"><b>'+conf+'</b><span>conflicts</span></div><div class="stat"><b>'+(D.length-conf)+'</b><span>new</span></div><div class="stat"><b>'+imp.same+'</b><span>already there</span></div></div>'+
-      '<p class="hint">'+(imp.how==='rules'?'Claude was not available, so this was read with simple rules. Check each item carefully. ':'')+(imp.kind==='resume'?'Items you add join your experience switched off, so your current resumes do not change until you tick them. Detected language: '+(imp.lang==='es'?'Spanish, so imported wording is saved as the Spanish version.':'English.'):'Certifications you add are switched on.')+'</p>'+
+      '<p class="hint">'+(imp.how==='rules'?'Claude was not available, so this was read with simple rules. Check each item carefully. ':'')+(imp.kind==='resume'?'Items you add join your experience switched off, so your current resumes do not change until you tick them. Detected language: '+(imp.lang==='es'?'Spanish, so imported wording is saved as the Spanish version.':'English.'):'Certifications you add are switched on.')+'</p>'+leftHTML(imp.left)+
       '<div class="row"><button data-act="bulk" data-id="mine">Keep mine for every conflict</button><button data-act="bulk" data-id="theirs">Use imported for every conflict</button><button data-act="bulk" data-id="add">Add everything new</button><button data-act="bulk" data-id="skip">Skip everything new</button></div>';
     let g='';D.forEach(x=>{if(x.group!==g){g=x.group;h+='<div class="grp">'+esc(g)+'</div>';}
       h+='<div class="prop"><span class="k">'+esc(x.label)+(x.conflict?' <span class="chip warn">conflict</span>':'')+'</span>'+(x.mine!==undefined?'<span class="mine"><span class="tag">Yours</span>'+esc(x.mine)+'</span>':'')+'<span><span class="tag">Imported</span>'+esc(x.theirs)+'</span><div class="seg">'+x.opts.map(o=>'<button data-act="dec" data-id="'+x.id+'" data-c="'+o+'" aria-pressed="'+(x.choice===o)+'">'+OPT[o]+'</button>').join('')+'</div></div>';});
@@ -525,7 +569,7 @@ function applyImport(first){
   stash('import');const todo=imp.decisions.filter(x=>x.choice!=='mine'&&x.choice!=='skip');todo.forEach(x=>x.apply(x.choice));imp.decisions.filter(x=>x.choice==='mine').forEach(x=>x.apply('mine'));
   state.imports=state.imports||[];state.imports.push({date:today(),name:imp.name,applied:todo.length});
   const was=imp;imp={busy:'',msg:todo.length+' change'+(todo.length===1?'':'s')+' applied.',decisions:[],same:0};touch();
-  if(first){if(was.lang==='es')state.lang='es';delete state.demo;justImported={name:was.name,how:was.how,n:todo.length};location.hash='experience';route();window.scrollTo(0,0);}
+  if(first){if(was.lang==='es')state.lang='es';delete state.demo;justImported={name:was.name,how:was.how,n:todo.length,left:was.left||[]};location.hash='experience';route();window.scrollTo(0,0);}
   else renderAll();
 }
 function importClick(act,id,btn){
@@ -745,7 +789,7 @@ function renderStart(){
 function renderBanners(){
   let h='';const as=aside();
   if(as)h+='<div class="card next"><h2>A copy was set aside <span>'+esc(as.label)+', '+esc(new Date(as.at).toLocaleString())+'</span></h2><p class="hint">It is kept in this browser only. Bring it back to replace what is here now, or drop it.</p><div class="row"><button class="primary" data-act="restoreaside">Bring it back</button><button data-act="dropaside">Drop it</button></div></div>';
-  if(justImported)h+='<div class="card next"><h2>Imported <span>'+esc(justImported.name)+'</span></h2><p class="hint">'+justImported.n+' items were read into your experience and switched on. '+(justImported.how==='rules'?'Claude was not available, so the file was read with simple rules: expect mistakes in titles, dates and where bullets were split. ':'')+'Check every line against the original before you send anything: an import can misread dates, merge bullets or drop a line.</p><div class="row"><button data-act="okimport">I have checked it</button><button data-act="gotab" data-id="tailor">Tailor it to a job</button></div></div>';
+  if(justImported)h+='<div class="card next"><h2>Imported <span>'+esc(justImported.name)+'</span></h2><p class="hint">'+justImported.n+' items were read into your experience and switched on. '+(justImported.how==='rules'?'Claude was not available, so the file was read with simple rules: expect mistakes in titles, dates and where bullets were split. ':'')+'Check every line against the original before you send anything: an import can misread dates, merge bullets or drop a line.</p>'+leftHTML(justImported.left)+'<div class="row"><button data-act="okimport">I have checked it</button><button data-act="gotab" data-id="tailor">Tailor it to a job</button></div></div>';
   return h;
 }
 function needTr(to){
@@ -938,7 +982,7 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>ymd(new Date());
 const plusDays=(iso,n)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?ymd(new Date(+m[1],+m[2]-1,+m[3]+n)):'';};
 const followDue=a=>a.follow&&a.follow<=today()&&a.status!=='Closed'&&a.status!=='Offer';
-const yearsExp=()=>{const ys=state.roles.filter(r=>r.sec==='exp').map(r=>+(/(\d{4})/.exec(r.start||'')||[])[1]).filter(Boolean);return ys.length?new Date().getFullYear()-Math.min(...ys):0;};
+const yearsExp=()=>{const b=state.basics,say=yearsSaid([b.headline,b.summary].join('\n'))||yearsSaid(b.es&&[b.es.headline,b.es.summary].join('\n'));if(say)return say;const ys=state.roles.filter(r=>r.sec==='exp').map(r=>+(/(\d{4})/.exec(r.start||'')||[])[1]).filter(Boolean);return ys.length?new Date().getFullYear()-Math.min(...ys):0;};
 const ANSWERS=[['english','Language level','e.g. Fluent English, used daily at work'],['notice','Notice period','e.g. 30 days'],['start','Earliest start','e.g. Four weeks after an offer'],['mode','Hiring mode','e.g. Contractor via invoice, or employee through an employer of record'],['remote','Remote, hybrid, relocation','e.g. Remote, or hybrid in my city; not relocating'],['salary','Pay expectation','a range you have researched; only you see it'],['why','Why you are looking','one honest sentence']];
 function renderApps(){
   const cnt=s=>state.apps.filter(a=>a.status===s).length, ans=state.answers||{};
