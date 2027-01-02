@@ -200,6 +200,42 @@ async function others(browser, origin) {
   await Promise.all(all);
 }
 
+// Córdoba Cultural: a shared address, the calendar and the three filters, on Saturday 9 January 2027 at 18:00. The cases of the project have the rules, and this has the buttons.
+async function city(browser, origin) {
+  for (const [lang, words] of Object.entries({ es: { gone: "ya no está", free: "Gratis hoy", copied: "Copiado" }, en: { gone: "not here any more", free: "Free today", copied: "Copied" } })) {
+    const say = `the map of the city in ${lang}`, { context, page, seen } = await visit(browser, origin, `projects/cordoba-cultural/${lang === "es" ? "" : "en/"}#act-gone-one`, { wait: "#view h2" });
+    const view = () => page.textContent("#view");
+    ok(`${say}: an address of something that is gone says so`, (await view()).includes(words.gone), (await view()).slice(0, 200));
+    // The data changes each week, so the test brings an activity of its own.
+    await page.evaluate(() => {
+      window.__ts = Date.UTC(2027, 0, 9, 21);
+      const text = (t) => ({ es: t, en: t });
+      /* global A, state, render */
+      A.push({ id: "t-fair", kind: "paseo", place: "paseo-artes", title: text("Zzyzx"), price: 0, when: [{ from: "2027-01-01", to: "2027-01-31", days: [6, 0], at: "17:00", until: "23:00" }], source: { name: "x", url: "https://example.com/", read: "2027-01-02" } });
+      state.day = null; state.gone = false; render();
+    });
+    await page.click('[data-see="now"]');
+    const fair = page.locator('#found [data-open="place:paseo-artes"]');
+    ok(`${say}: the agenda leads to the places that are open now, with the reason`, /Zzyzx/.test(await fair.textContent()) && await page.getAttribute('[data-filter="now"]', "aria-pressed") === "true");
+    await page.selectOption("#pday", "2027-01-11");
+    ok(`${say}: another day turns «open now» off`, await page.getAttribute('[data-filter="now"]', "aria-pressed") === "false");
+    await page.selectOption("#pday", "2027-01-09"); await page.click('[data-filter="nofee"]');
+    ok(`${say}: free today has the fair`, await page.textContent('[data-filter="nofee"]') === words.free && await fair.count() === 1);
+    await page.click('[data-filter="nofee"]'); await page.click('[data-filter="kids"]');
+    ok(`${say}: with children has fewer places, and no fair`, !(await fair.count()) && await page.locator("#found .row").count() > 0);
+    await page.evaluate(() => { location.hash = "#act-t-fair"; }); await page.waitForSelector(".cal summary"); await page.click(".cal summary");
+    await page.selectOption("#cday", "1");
+    ok(`${say}: another day changes the link of Google Calendar`, new URL(await page.getAttribute("#gcal", "href")).searchParams.get("dates") === "20270110T200000Z/20270111T020000Z");
+    const [file] = await Promise.all([page.waitForEvent("download"), page.click("[data-ics]")]), event = fs.readFileSync(await file.path(), "utf8");
+    ok(`${say}: the file of the calendar has the chosen day`, file.suggestedFilename() === "t-fair-2027-01-10.ics" && /DTSTART:20270110T200000Z\r\nDTEND:20270111T020000Z/.test(event), event);
+    await page.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.copied = t; }; }); await page.click("[data-share]");
+    await page.waitForFunction((w) => document.querySelector("#copied").textContent.startsWith(w), words.copied);
+    const sent = await page.evaluate(() => window.copied);
+    ok(`${say}: a shared activity has its name and its address`, sent.startsWith("Zzyzx\n") && sent.endsWith("\nhttps://pablomzz.github.io/portfolio/cordoba/#act-t-fair"), sent);
+    ok(`${say}: no error`, !seen.errors.length, seen.errors); await context.close();
+  }
+}
+
 // The box in each of the other projects: where it is, what it sends, and what it never does. The news page has its own test, news().
 async function boxes(browser, origin) {
   const at = {
@@ -509,7 +545,7 @@ const text = files.filter((f) => /\.(html|js|json|css)$/.test(f)).map((f) => fs.
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ["--no-sandbox"] } : {});
   const run = (name, p) => p.catch((e) => ok(`${name} ran to its end`, false, e.message));
-  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("around an open project", around(browser, origin, root, ok, readList().filter((p) => real.projects[p.id]))); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  try { await Promise.all([run("es", language(browser, origin, "es", shots)), run("en", language(browser, origin, "en", shots)), run("the others", others(browser, origin)), run("the news", news(browser, origin)), run("the city", city(browser, origin))]); await run("the other boxes", boxes(browser, origin)); await run("around an open project", around(browser, origin, root, ok, readList().filter((p) => real.projects[p.id]))); await run("the whole site", whole(browser, origin, root, shots)); await run("the guide without a connection", without(browser, origin, root, net)); } finally { await browser.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true }); }
   console.log(bad ? `site smoke: ${bad} failed, ${good} ok` : `site smoke: all ${good} ok`);
   process.exitCode = bad ? 1 : 0;
 }
