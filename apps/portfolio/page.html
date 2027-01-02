@@ -593,9 +593,12 @@ function start(item){
  return f;
 }
 // On paper an open project is whole. Its own print button, or Ctrl+P, prints its page alone. The menu of the browser prints this page, so the frame gets the height of what it holds.
-addEventListener('beforeprint',()=>{const f=open&&running.get(open.id);if(f)try{f.style.width='720px';f.style.height='1px';f.style.height=f.contentDocument.documentElement.scrollHeight+40+'px'}catch(e){f.style.height=''}});
+// The project hears of the print first, because it opens its folded parts then. Its rules for paper count while this page measures.
+const PAPER=/^(only )?print$/i;
+const onPaper=d=>{const was=[];for(const s of d.styleSheets){let rules=[];try{rules=[...s.cssRules]}catch(e){}for(const r of rules)if(r.media&&(PAPER.test(r.media.mediaText)||r.media.mediaText==='screen')){was.push([r.media,r.media.mediaText]);r.media.mediaText=r.media.mediaText==='screen'?'not all':'all'}}return()=>{for(const[m,text]of was)m.mediaText=text}};
+addEventListener('beforeprint',()=>{const f=open&&running.get(open.id);if(f)try{const d=f.contentDocument;f.contentWindow.dispatchEvent(new Event('beforeprint'));const back=onPaper(d);try{f.style.width='720px';f.style.height='1px';f.style.height=d.documentElement.scrollHeight+40+'px'}finally{back()}}catch(e){f.style.height=''}});
 addEventListener('afterprint',()=>{for(const f of running.values())f.style.width=f.style.height=''});
-const paper=e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key?.toLowerCase()==='p'&&open){e.preventDefault();running.get(open.id).contentWindow.print()}};
+const paper=e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key?.toLowerCase()==='p'&&open){const f=running.get(open.id);if(f){e.preventDefault();f.contentWindow.print()}}};
 addEventListener('keydown',paper);
 const say=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 function sorry(item,f){
@@ -655,7 +658,7 @@ const byName=id=>document.getElementById(id),PLACES={mistakes:['mistakes'],'your
 // The short name of an address on the site, such as museos, opens its project after the # too.
 const SHORT={{short}},full=name=>byId(name)?name:Object.hasOwn(SHORT,name)?SHORT[name]:SAVED.idOf(name);
 // #ai-coach-kit--team-champion is a project and a part of it, the name that an old address had after its #. The old id of a project still opens it.
-const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,full),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(SAVED.idOf(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
+const go=()=>{const came=HOME&&/^#\/?site--(.+)/i.exec(location.hash);if(came)fromSite();const[,all='',spot]=/^#\/?((?:(?!--)[\w-])+)(?:--([\w-]+))?/.exec(came?'#'+came[1]:location.hash)||[],name=all.toLowerCase().replace(/^[\w-]+?(?=(-built)?$)/,full),id=name.replace(/-built$/,''),item=byId(id);if(item&&!part)part=ADDRESS.asks(spot,running.has(id));const to=name==='projects'&&spot&&byId(full(spot));if(to){leave();if(to!==slides[now])show(slides.indexOf(to),{jump:true})}else if(Object.hasOwn(PLACES,name))read(slides[0],...PLACES[name]);else if(item&&'away'in item.dataset&&id===name){leave();show(slides.indexOf(item),{jump:true})}else if(!item||item===slides[0])leave();else if(id!==name||item===me)read(item);else if(item!==open||part)enter(item);else follow();part=''};
 addEventListener('hashchange',go);
 /* ---- a person who came from the site: the way back goes there, and so does each project that opens there. Only a plain link can leave this page: claude.ai blocks window.open for most people. ---- */
 const there=id=>Boolean(marked)&&HOME.here.includes(id);
@@ -674,14 +677,15 @@ addEventListener('scroll',()=>{if(reading)$('article:not([hidden]) .top',stories
 
 /* ---- on the site, the page on the data lists what each project keeps in this browser, and a person can delete it. The key of a review stays, because it is the only way to take the review back. ---- */
 const kept=$('#kept'),STAYS=/^portfolio-reviews$/;
-const keeps=item=>{const mark=SAVED.storeOf(item.id)+'/',skip=Object.keys(JSON.parse(item.dataset.keeps||'{}'));try{return Object.keys(localStorage).filter(k=>k.startsWith(mark)&&!STAYS.test(k.slice(mark.length))&&!skip.includes(k.slice(mark.length)))}catch(e){return[]}};
+const keeps=item=>{const mark=SAVED.storeOf(item.id)+'/',skip=Object.keys(JSON.parse(item.dataset.keeps||'{}'));try{return Object.keys(localStorage).filter(k=>k==='portfolio/before/'+mark.slice(0,-1)||k.startsWith(mark)&&!STAYS.test(k.slice(mark.length))&&!skip.includes(k.slice(mark.length)))}catch(e){return[]}};
 function listKept(){
  if(!kept)return;
  const es=lang==='es',with_=slides.filter(s=>s.dataset.url&&keeps(s).length),ul=document.createElement('ul');
  for(const s of with_){
-  const li=say('li',''),b=say('button',es?'Borrar':'Delete');b.type='button';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);let sure=0;
+  const li=say('li',''),b=say('button',es?'Borrar':'Delete');b.type='button';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);let sure=0,at=0;
   b.onclick=()=>{
-   if(!sure){b.textContent=es?'Borrar: no se puede deshacer':'Delete: there is no way back';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);b.classList.add('sure');sure=setTimeout(()=>{sure=0;if(b.isConnected){b.textContent=es?'Borrar':'Delete';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);b.classList.remove('sure')}},8000);return}
+   if(!sure){at=Date.now();b.textContent=es?'Borrar: no se puede deshacer':'Delete: there is no way back';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);b.classList.add('sure');sure=setTimeout(()=>{sure=0;if(b.isConnected){b.textContent=es?'Borrar':'Delete';b.setAttribute('aria-label',`${b.textContent}: ${nameOf(s)}`);b.classList.remove('sure')}},8000);return}
+   if(Date.now()-at<500)return; // the second press of a quick double tap is not an answer
    clearTimeout(sure);
    // A project that runs behind this page saves as it closes, so it closes first.
    running.get(s.id)?.remove();running.delete(s.id);
@@ -689,7 +693,7 @@ function listKept(){
   };
   li.append(say('span',nameOf(s)),b);ul.append(li);
  }
- kept.replaceChildren(...(with_.length?[ul]:[say('p',es?'Ningún proyecto guardó algo en este navegador.':'No project has saved anything in this browser.')]));
+ kept.replaceChildren(...(with_.length?[say('p',es?'Antes, cerrá el proyecto si está abierto en otra pestaña: ahí se vuelve a guardar.':'Close the project in other tabs first: an open one saves again.'),ul]:[say('p',es?'Ningún proyecto guardó algo en este navegador.':'No project has saved anything in this browser.')]));
 }
 const bring=SITE?null:takesProgress({$,language:()=>lang,nameOf:id=>nameOf(byId(id)),close(id){running.get(id)?.remove();running.delete(id)}});
 /* What inside.js, in each page of a project, needs from this page. */

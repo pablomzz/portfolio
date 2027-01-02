@@ -322,7 +322,9 @@ let savedOk=true;
 const freshSaved=()=>{if(savedOk)state.saved=loadSaved()};
 const putSaved=()=>savedOk=lsSet("ndlm2026-saved",state.saved);
 const loadSaved=()=>{const x=lsGet("ndlm2026-saved",[]);return Array.isArray(x)?x.filter(s=>s&&typeof s.n==="string"&&Array.isArray(s.s)):[]};
-state.saved=loadSaved();state.planName=state.plan.size?loadName():freeName("Mi recorrido");state.unsaved=false;state.confirmClear=false;state.msg="";
+/* The free name of an empty plan is written at the start too: the next visit reads it. */
+function nameAtStart(){if(state.plan.size)state.planName=loadName();else nameIt(freeName("Mi recorrido"))}
+state.saved=loadSaved();nameAtStart();state.unsaved=false;state.confirmClear=false;state.msg="";
 const M=D.m,legD=(a,b)=>{const d=M[a+1][b+1];if(d>=0)return d;const A=a<0?HOME:V[a],B=b<0?HOME:V[b];return Math.round(1.3*111320*Math.hypot(A.lat-B.lat,(A.lng-B.lng)*.853))};
 function mine(){const stops=[...state.plan].filter(i=>V[i]);const legs=stops.map((i,k)=>legD(k?stops[k-1]:-1,i));return{id:"mio",n:state.planName,stops,legs,dist:legs.reduce((a,b)=>a+b,0),key:[],color:"#ffe9db"}}
 function setPlan(arr){state.plan=new Set(arr);savePlan()}
