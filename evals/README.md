@@ -57,7 +57,7 @@ It then prints `evals: N/M passed (threshold 100%)`, and it exits 1 below the th
 
 The workflow `.github/workflows/config-evals.yml` runs the suite.
 It runs on a change to the configuration, every week, and on request.
-The owner reads its result before a merge. GitHub requires it only when the owner protects `main` in the settings.
+The owner reads its result before a merge. GitHub does not require this run. It requires `check`, which runs the same suite.
 
 ## Add a case after an incident
 

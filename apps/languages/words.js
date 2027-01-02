@@ -2,8 +2,9 @@
 // A text is one piece between two tags, one label of a tag, or one string of a script. ${0} stands for a value of the
 // script, and <1>…</1> for a tag with attributes. A name that the script also compares or uses as a key keeps its
 // language in the script. It is changed on the screen only (late.js), so what a person saved fits both languages.
-const acorn = require("acorn");
-const walk = require("acorn-walk");
+const { use } = require("../../tools/packages.js");
+const acorn = use("acorn");
+const walk = use("acorn-walk");
 
 const LABELS = "aria-label|aria-description|aria-roledescription|title|placeholder|alt|label|data-tip|data-lead|content";
 const INLINE = /^<\/?(b|i|em|strong|a|span|small|code|kbd|u|mark|sub|sup|abbr|q|cite|time)\b/i;

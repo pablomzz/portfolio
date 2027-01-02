@@ -1,7 +1,7 @@
 name: Config evals
 
 # Spec S-04.5: the guardrail evals run on any change to the configuration, and on a schedule.
-# The owner reads the result before a merge. GitHub requires it only when the owner protects main in the settings.
+# The owner reads the result before a merge. GitHub does not require this run. It requires the job `check`, which runs the same evals.
 # The evals are deterministic and need no API key: see evals/README.md.
 # The model-run evals step after them needs the ANTHROPIC_API_KEY secret, and is skipped without it.
 # It never runs on a pull request, so the key only reaches code that is already on main.
@@ -14,6 +14,7 @@ on:
       - CLAUDE.md
       - REVIEW.md
       - ".claude/**"
+      - ".githooks/**"
       - "tools/**"
       - "evals/**"
       - package.json
@@ -28,6 +29,7 @@ on:
       - CLAUDE.md
       - REVIEW.md
       - ".claude/**"
+      - ".githooks/**"
       - "tools/**"
       - "evals/**"
       - package.json

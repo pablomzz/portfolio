@@ -31,7 +31,7 @@ Status key: **Met**, **Partly**, **Not yet**, **Not applicable** (the kit has on
 
 **S-00.4 Governance as enforced behavior.** Controls are enforced by configuration and hooks where they must always hold. Allow and block decisions are logged.
 - Evidence: hook and permission config in version control; decision logs.
-- Repo now: **Met**. Every hook is a script in `tools/` named in `.claude/settings.json`. Each one logs its allow, ask or block decision to `.claude/logs/hook-decisions.jsonl`. The log is local to the session, so a decision that matters goes into the loop entry.
+- Repo now: **Partly**. The hooks do not run in a cloud task of a project (`docs/building.md`, "Where they run"). Every hook is a script in `tools/` named in `.claude/settings.json`. Each one logs its allow, ask or block decision to `.claude/logs/hook-decisions.jsonl`. The log is local to the session, so a decision that matters goes into the loop entry.
 
 **S-00.5 Measure each stage.** One leading and one lagging indicator per stage, read from existing data (git, PR metadata, CI, telemetry, incident tracker).
 - Evidence: indicators defined; data source named.
@@ -96,7 +96,7 @@ Status key: **Met**, **Partly**, **Not yet**, **Not applicable** (the kit has on
 - Repo now: **Partly**. `.claude/skills/` has `plain-english`, `release` and `security`. Brand and UX rules are still prose in README.md.
 
 **S-03.5 Hooks back non-negotiable rules.** Rules that must always hold have a hook: protected paths, lint after edits, no secrets in diffs. Build hooks are fast and file-scoped.
-- Repo now: **Met**. Build outputs are blocked, `src/` is linted after each edit, and `tools/hook-secrets.js` blocks a key or token. Hooks read input through `tools/hook-io.js` and fail closed. `npm run check:hooks` runs 110 cases, including a lint block on a planted tree.
+- Repo now: **Partly**. The hooks do not run in a cloud task of a project; there `.githooks/pre-push` stops a secret. On a computer, build outputs are blocked, `src/` is linted after each edit, and `tools/hook-secrets.js` blocks a key or token. Hooks read input through `tools/hook-io.js` and fail closed. `npm run check:hooks` runs 110 cases, including a lint block on a planted tree.
 
 **S-03.6 Parallel sessions with isolation.** Several agent sessions, each in its own git worktree. Tasks that touch the same files run one after another.
 - Repo now: **Met** as a written rule. CONTRIBUTING.md ("Parallel sessions") gives one worktree per task. This refactor ran four sessions this way.
@@ -143,16 +143,16 @@ Status key: **Met**, **Partly**, **Not yet**, **Not applicable** (the kit has on
 ## Stage 5: Deploy
 
 **S-05.1 Layered agent review on every PR (Core).** Every PR gets the same review passes, with findings ranked. `REVIEW.md` defines the passes, what counts as Important, and a cap on nits.
-- Repo now: **Partly**. `REVIEW.md`, the PR template and the `reviewer` agent define the passes. The `@claude review` request is made by hand, and nothing records that a review happened; one review went to chat only (G6).
+- Repo now: **Partly**. `REVIEW.md`, the PR template and the `reviewer` agent define the passes. Since 2 January 2027 a fresh reader reads each change before its pull request opens, and the pull request has the result. That is a rule and not a check.
 
 **S-05.2 Review findings feed back.** The agent answers review comments on its own PRs. A repeated error goes into CLAUDE.md. REVIEW.md is tuned monthly.
 - Repo now: **Partly**. The loop writes repeats into CLAUDE.md. REVIEW.md has a dated "Tuning" section, and `check:config` fails when it is more than 35 days old.
 
 **S-05.3 Human review reserved for intent and risk.** The owner approves each PR; branch protection requires approval; critical code keeps full review.
-- Repo now: **Partly**. `.github/CODEOWNERS` names the owner for every path and lists the critical paths. Branch protection is off: it needs a paid plan or a public repository. `ops/risk.json` says which paths are critical.
+- Repo now: **Partly**. `.github/CODEOWNERS` names the owner for every path and lists the critical paths. `main` is protected since 24 December 2026: a pull request with three green checks, and no approval, because the only owner is also the author. `ops/risk.json` says which paths are critical.
 
 **S-05.4 Hooks as approval gates (Core for release).** Sign-offs that must survive automation are hooks. A blocked action explains how to get approval.
-- Repo now: **Met**. `tools/hook-gate.js` asks before a release start in any form (`./release.sh`, `bash release.sh`, `npm run release`) and a push to `main`; round 1 matched only `./release.sh`. Since round 3 a publish to the live artifact asks the owner too, and the settings deny reads of secret files (`tools/check-settings.js`).
+- Repo now: **Partly**. In a cloud task of a project the sign-off is a written rule, because no hook runs. On a computer, `tools/hook-gate.js` asks before a release start in any form (`./release.sh`, `bash release.sh`, `npm run release`) and a push to `main`; round 1 matched only `./release.sh`. Since round 3 a publish to the live artifact asks the owner too, and the settings deny reads of secret files (`tools/check-settings.js`).
 
 **S-05.5 Managed settings for regulated work.** A locked-down environment set by an admin.
 - Repo now: **Not applicable** (no admin layer, no regulated data). `docs/playbook/examples/managed-settings.json` is a tailored example an admin could apply; it is not applied.
@@ -230,7 +230,7 @@ Status key: **Met**, **Partly**, **Not yet**, **Not applicable** (the kit has on
 | G8 | No measure tally | S-00.5, S-01.4, S-02.5, S-03.10, S-04.7, S-05.7, S-06.6 | Partly | `npm run measures`; CI and gate-wait numbers stay manual |
 | G9 | Hook decisions not logged; inline hooks untested | S-00.4, S-03.5 | Done | `tools/hook-*.js`, `check:hooks` |
 | G10 | No secret scan | S-03.5, S-06.4 | Done | `tools/hook-secrets.js`, `check:secrets` |
-| G11 | Branch protection not confirmed | S-05.3 | Open (owner) | `main` is not protected (read on 23 December 2026). When the plan allows it, require green checks. Do not require a code owner review, because the only owner is also the author |
+| G11 | Branch protection not confirmed | S-05.3 | Done | `main` is protected since 24 December 2026 (read again on 2 January 2027): a pull request with green checks. No code owner review, because the only owner is also the author |
 | G12 | Hooks failed open on bad input; release gate missed `npm run release` and `bash release.sh`; two reasons gave invalid output | S-03.5, S-05.4 | Done | `tools/hook-io.js`, `check:hooks` (110 cases) |
 | G13 | `release.sh` went on after a failed fast check | S-05.6 | Done | `set -euo pipefail`, `--dry-run` |
 | G14 | No plan links an intent; intent format not checked | S-00.1, S-01.1, S-01.3 | Done as a check | `check:intent` |

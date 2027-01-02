@@ -4,7 +4,15 @@ Read this before reviewing a pull request. The rules in `CONTRIBUTING.md`, `docs
 
 ## How a review is requested
 
-Every pull request gets one: comment `@claude review` on it when it is opened. Claude reviews the diff against the lists below: the blocking list first, then the check-first list, then the passes, with at most five nits. Claude answers on the pull request, and the author acts on the findings. Each review ends with the tally line (see "Cap the nits"). The workflow `.github/workflows/claude-review.yml` answers the comment. It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. A review does not approve or block a merge. The owner does that.
+Every change that `npm run risk` calls routine or critical is read before its pull request opens. The session that wrote it starts one reader with a fresh context: the `reviewer` agent, or another agent that gets this file, the plan and the diff, and not what the writer thinks of them.
+
+1. The reader takes the rules from `main` (`git show origin/main:REVIEW.md`), so a change cannot relax its own review.
+2. It reads the diff against the lists below: the blocking list first, then the check-first list, then the passes and the five questions.
+3. Each Important finding names a file and a line, and how to see it happen. The writer tries it before the repair. A finding that does not hold is listed with the reason.
+4. One round is enough. When the repairs of a critical change are large, the reader reads those repairs once more.
+5. The pull request has the result under "Review", with the tally line (see "Cap the nits"). A critical change also keeps the full record in `docs/reviews/`.
+
+The owner can also ask on GitHub, with the comment `@claude review`. The workflow `.github/workflows/claude-review.yml` answers it, once the owner has added the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. No step waits for that answer. A review does not approve or block a merge. The owner does that.
 
 ## Blocking
 
@@ -79,7 +87,7 @@ Here `nit` counts every nit found, and `nits shown` counts the nits listed, at m
 
 ## Tuning
 
-Once a month, rank the findings from the last month's reviews. Move a finding that was raised twice into `CLAUDE.md` or a check, drop a rule that found nothing, and keep the nit cap at five. Then update the date below, and set `CONFIG_TODAY` in `tools/check-evals.js` and `tools/test-tools.js` to the same date. `npm run signals` tells the owner when a reading is due. No check turns red because of it.
+Once a month, rank the findings from the last month's reviews: the records in `docs/reviews/` and the "Review" part of each pull request. Move a finding that was raised twice into `CLAUDE.md` or a check, drop a rule that found nothing, and keep the nit cap at five. Then update the date below, and set `CONFIG_TODAY` in `tools/check-evals.js` and `tools/test-tools.js` to the same date. `npm run signals` tells the owner when a reading is due. No check turns red because of it.
 
 Tuning 261221: 22 of the 35 pull requests since 261025 asked for a review with `@claude review`. None got an answer, so no review posted a tally line. With no findings to rank, no rule moved to `CLAUDE.md` or a check, and no rule was dropped. The nit cap stays at five.
 

@@ -1,6 +1,6 @@
 # Stage 5: Deploy
 
-The article says review runs in both directions, and governance is enforced as the agent acts. The agent does everything up to the production gate and nothing past it. Here, production is the live artifact, and the owner is the only release manager. Hooks ask the owner at each gate, so the agent can prepare a release but cannot start or publish it alone.
+The article says review runs in both directions, and governance is enforced as the agent acts. The agent does everything up to the production gate and nothing past it. Here, production is the live artifact, and the owner is the only release manager. Where the hooks run, they ask the owner at each gate. In a cloud task of a project they do not run, and there the rule is written and not enforced (`docs/building.md`, "Where they run").
 
 ## Play: AI in the PR review loop
 
@@ -14,15 +14,15 @@ Before, the owner read every line of every pull request. Now Claude runs the sam
 ### Getting started
 
 - Prerequisites: `CLAUDE.md` (Stage 3), the skills in `.claude/skills/` that hold the written policies, and the agents in `.claude/agents/`.
-- Infrastructure: the Claude GitHub integration, which answers `@claude review` on a pull request. `.github/CODEOWNERS` names the owner for every path. Branch protection on `main` is free in a public repository. It is a setting of the owner, and no file here shows whether it is on.
+- Infrastructure: a reader with a fresh context, which the session starts before the pull request of a routine or critical change opens. `.github/CODEOWNERS` names the owner for every path. `main` is protected: a pull request with three green checks is the only way in. That is a setting of the owner, read on 2 January 2027, and no file here shows it.
 
 ### How to execute it here
 
-1. Before you open a pull request, ask the `reviewer` agent to read the branch: for example, "review `git diff main...HEAD` against `REVIEW.md` and the plan".
+1. Before you open a pull request, a reader with a fresh context reads the branch. Use the `reviewer` agent: for example, "review `git diff main...HEAD` against `REVIEW.md` and the plan".
 2. Fix each Important finding from a failing test, as in Stage 4. Run the checks again.
 3. Open the pull request from `.github/pull_request_template.md`. Link the intent and the plan file.
-4. Comment `@claude review` on the pull request when it is opened. Claude answers on the pull request, not in chat.
-5. Act on the findings. When a finding repeats one from an earlier review, add the correction to `CLAUDE.md` in the same pull request.
+4. Write under "Review" what the reader found, and what became of it. The owner can also ask for a second reading with `@claude review`, once the repository has its secret.
+5. When a finding repeats one from an earlier review, add the correction to `CLAUDE.md` in the same pull request.
 6. The owner reads the findings and merges, or asks for changes. The review never approves or blocks on its own.
 7. Once a month, rank the last month's findings, move repeats into `CLAUDE.md` or a check, and update the "Last tuned" date in `REVIEW.md`.
 
@@ -39,7 +39,7 @@ Before, the owner read every line of every pull request. Now Claude runs the sam
 
 ### Governance
 
-Separation of duties holds: the agent that wrote the code has no way to approve it. The same `REVIEW.md` applies to every pull request. Findings, fixes and approvals stay in the pull request history, so the pull request is the audit record. Approval comes from the owner. The hook asks before a merge, and GitHub itself lets one through unless the owner protects `main` in the settings. `tools/check-config.js` fails when `REVIEW.md` loses its Blocking or Passes section or the tally rule. It also fails when the file has not been tuned for more than 35 days.
+Separation of duties holds: the agent that wrote the code has no way to approve it. The same `REVIEW.md` applies to every pull request. Findings, fixes and approvals stay in the pull request history, so the pull request is the audit record. Approval comes from the owner. The hook asks before a merge where it runs, and GitHub lets one through only with three green checks. `tools/check-config.js` fails when `REVIEW.md` loses its Blocking or Passes section or the tally rule. It also fails when the file has not been tuned for more than 35 days.
 
 ### How to measure it
 
@@ -48,12 +48,12 @@ Separation of duties holds: the agent that wrote the code has no way to approve 
 
 ## Play: Hooks as approval gates
 
-Status here: Adopted. Each human sign-off that must survive automation is a hook that asks the owner, and its decision is logged.
+Status here: Partly. Each human sign-off is a hook that asks the owner, and its decision is logged. In a cloud task of a project no hook runs, and the sign-off is a written rule (`docs/building.md`, "Where they run").
 Article: "A hook can also ask, pausing the action until a specific person approves, which is what release gating needs." (page 36)
 
 ### What changes
 
-Before, the release rule was a line in a document, and the agent had to remember it. Now a hook runs before the tool call and asks the owner. The gate holds in every session, and a call the hook cannot read asks too.
+Before, the release rule was a line in a document, and the agent had to remember it. Now a hook runs before the tool call and asks the owner. The gate holds in every session that runs the hooks, and a call the hook cannot read asks too.
 
 ### Getting started
 
@@ -105,7 +105,7 @@ Before, the release rule was a line in a document, and the agent had to remember
 
 ### Governance
 
-The gate condition holds every time, in every session. Each decision goes to the hook log with a timestamp, through `tools/hook-log.js`. Git does not keep that log, so a decision that matters later goes into the loop entry in `docs/project/loop-learnings.md`. The gate defines what counts as approval: the owner's answer to the ask, in the session. A change to a hook decision changes its case in `tools/check-hook-gate.js` in the same pull request. `.github/CODEOWNERS` keeps the hook scripts and settings under the owner's review.
+The gate condition holds every time, in every session that runs the hooks. Each decision goes to the hook log with a timestamp, through `tools/hook-log.js`. Git does not keep that log, so a decision that matters later goes into the loop entry in `docs/project/loop-learnings.md`. The gate defines what counts as approval: the owner's answer to the ask, in the session. A change to a hook decision changes its case in `tools/check-hook-gate.js` in the same pull request. `.github/CODEOWNERS` keeps the hook scripts and settings under the owner's review.
 
 Managed settings would make the gates impossible to switch off. Here the owner is also the only admin, so the project settings file is the policy.
 
@@ -134,7 +134,7 @@ Before, a failed build waited for the owner to read the log. A release and a rol
 2. If lint, the checks or the build fail on `main` and the key is set, the triage step runs `claude -p` with the Read tool only, in an empty folder. It reads the saved check log and writes the likely cause, and whether it looks flaky or real, to the job summary.
 3. Prepare a release with the `release` agent, or by hand: `./release.sh --dry-run <n> <yymmdd> "<line>"`. It builds HEAD in a throwaway worktree and changes nothing.
 4. Rehearse the rollback: `tools/rehearse-rollback.sh <previous release commit> <previous tag>`. It must print `rehearsal ok`. The weekly scan rehearses it too.
-5. The owner starts the release: `./release.sh <n> <yymmdd> "<line>"`. The hook asks first.
+5. The owner starts the release: `./release.sh <n> <yymmdd> "<line>"`. Where the hooks run, one asks first.
 6. Follow the release steps in `apps/kit/README.md`: back up the live page, publish with `url` and `file_path` only, and read the generator tag back.
 7. If the page is wrong, roll back: publish the backup to the same url, and read the tag again.
 
@@ -159,7 +159,7 @@ Before, a failed build waited for the owner to read the log. A release and a rol
 
 ### Governance
 
-The agent may act up to the production gate and cannot pass it. The rule is a pull request for each change. GitHub enforces it only when the owner protects `main` in the settings. The hook asks the owner before a release start, a push to `main` and a publish to the live url. Each CI job has `contents: read` only. The `intent-on-failure` jobs add `issues: write` and `actions: read`, which lists the failed steps, and nothing else. A triage step reads logs and writes only to the run summary.
+The agent may act up to the production gate and cannot pass it. The rule is a pull request for each change. GitHub enforces it: `main` is protected. Where the hooks run, one asks the owner before a release start, a push to `main` and a publish to the live url. Each CI job has `contents: read` only. The `intent-on-failure` jobs add `issues: write` and `actions: read`, which lists the failed steps, and nothing else. A triage step reads logs and writes only to the run summary.
 
 The article's MCP deployment tools do not apply here. A publish is one `Artifact` tool call, and the hook is its gate.
 

@@ -213,6 +213,11 @@ const gateCases = [
   ["silent: git reset of one file", { command: "git reset HEAD README.md" }, "silent"],
   // 261221: an edit to a guardrail asks, by Edit or through the shell; a read of one does not.
   ["asks: Edit of the settings", { file_path: path.join(root, ".claude", "settings.json") }, "ask"],
+  // 270102: the check of a push in git is a guardrail too, because no hook of Claude Code runs in a cloud task.
+  ["asks: Edit of the git hook", { file_path: path.join(root, ".githooks", "pre-push") }, "ask"],
+  ["asks: rm of the folder of the git hook", { command: "rm -rf .githooks" }, "ask"],
+  ["asks: Edit of the check behind the git hook", { file_path: path.join(root, "tools", "check-push.js") }, "ask"],
+  ["silent: cat of the git hook", { command: "cat .githooks/pre-push" }, "silent"],
   ["asks: Edit of the local settings", { file_path: path.join(root, ".claude", "settings.local.json") }, "ask"],
   ["asks: Edit of a hook", { file_path: path.join(root, "tools", "hook-gate.js") }, "ask"],
   ["asks: Edit of the hook check", { file_path: path.join(root, "tools", "check-hook-gate.js") }, "ask"],
@@ -341,8 +346,12 @@ function brokenTree() {
   fs.writeFileSync(app, "const plantedUnused = 1;\n" + fs.readFileSync(app, "utf8"));
   return dir;
 }
-const lintRoot = brokenTree();
-const lintCases = [
+// The lint packages come with npm ci. On GitHub a missing one is a failure. In a fresh copy these two cases wait for the pull request.
+const hasLint = ["eslint", "@eslint/js", "globals"].every((name) => { try { return Boolean(require.resolve(name)); } catch { return false; } });
+const noLint = !hasLint && !process.env.CI;
+if (noLint) console.log("WARN the two lint cases did not run, because the lint packages are not here. The pull request runs them, or npm ci brings them.");
+const lintRoot = noLint ? "" : brokenTree();
+const lintCases = noLint ? [] : [
   ["blocks: Edit of apps/kit/src/ when the lint fails", lintRoot, { file_path: path.join(lintRoot, "apps", "kit", "src", "app", "05-today.js"), new_string: "x" }, "block"],
   ["allows: Edit of apps/kit/src/ when the lint passes", root, { file_path: path.join(root, "apps", "kit", "src", "app", "05-today.js"), new_string: "x" }, "allow"],
 ];

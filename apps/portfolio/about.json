@@ -261,8 +261,8 @@
   },
   {
    "id": "ai-native-sdlc",
-   "en": "Agents write the code. Hooks ask a person before a risky step, evals test the guardrails, and three checks run before each merge. Written rules say which change is critical, and each incident has a record.",
-   "es": "Los agentes escriben el código. Hay controles que le preguntan a una persona antes de un paso riesgoso, evals que prueban esos límites, y tres revisiones antes de cada cambio. Hay reglas escritas que dicen qué cambio es crítico, y cada incidente tiene su registro."
+   "en": "Agents write the code. A check stops a secret before it goes public, a fresh agent reads each change, and a person says yes before it goes live. Written rules say which change is critical, and each incident has a record.",
+   "es": "Los agentes escriben el código. Un control frena un secreto antes de que sea público, otro agente lee cada cambio, y una persona da el sí antes de que salga. Hay reglas escritas que dicen qué cambio es crítico, y cada incidente tiene su registro."
   },
   {
    "id": "survival-kit",

@@ -11,7 +11,7 @@ Read on 2026-12-23. 79 merged pull requests, from 2026-10-23 to 2026-12-23.
 | Deploy: checks | checks start → last check ends, on the last commit | 79 | 16 min | 1.4 h | GitHub Actions |
 | Deploy: review | checks end → merged by the owner | 79 | 11 min | 10.5 h | GitHub |
 | Deploy: release | merged → live | 9 | minus 16 min | 23 min | GitHub, version of the page |
-| Maintain **(slowest)** | problem detected → fix live | 7 | 15.0 h | 60 days | `docs/incidents/` |
+| Maintain **(slowest)** | problem detected → fix live | 8 | 13.9 h | 70 days | `docs/incidents/` |
 
 ## The two numbers of the target
 
@@ -23,19 +23,20 @@ Read on 2026-12-23. 79 merged pull requests, from 2026-10-23 to 2026-12-23.
 - **From commit to pull request:** 5 min from the first commit to the opened pull request (median of 79). This is not the time to write the code. An agent commits after it writes, so the writing before the first commit is not in it.
 - **Reviews:** 23 of 79 pull requests asked for a review on GitHub. 0 got one.
 - **Releases:** 7 of 9 changes were live before the checks of their pull request had finished.
-- **Incidents:** 7 have a record, and 1 is open. An open one counts with its age on the day of reading.
+- **Incidents:** 8 have a record, and 0 are open. An open one counts with its age on the day of reading.
 
 ## The incidents
 
 | Incident | Detected | Wait until the fix was live | The signal went to |
 |---|---|---|---|
-| [every request for a review went unanswered](../incidents/261024-reviews-without-an-answer.md) | 2026-10-24 | open, 60 days so far | a line in a handoff note |
+| [every request for a review went unanswered](../incidents/261024-reviews-without-an-answer.md) | 2026-10-24 | 70 days | a line in a handoff note |
 | [a suite edit passed the tests gate without asking the owner](../incidents/261025-tests-gate-heredoc.md) | 2026-10-25 | 12.8 h | the builder session, and the chat with the owner |
 | [the guardrails were off in every subfolder](../incidents/261030-hooks-off-in-a-subfolder.md) | 2026-10-30 | 53 days | a report in another repository of the owner |
 | [the weekly full tests were red for four weeks](../incidents/261123-weekly-tests-red.md) | 2026-11-23 | 28 days | GitHub issue #53, with one more comment each week |
 | [the survival guide named the emergency number too late](../incidents/261223-late-emergency-call.md) | 2026-12-23 | 5.6 h | the owner's chat, with the fix as one of three choices |
 | [the gate missed the same write in other words](../incidents/261223-same-write-other-words.md) | 2026-12-23 | 15.0 h | this work, in a report to the owner |
 | [the first aid steps were white on near-white](../incidents/261224-first-aid-white-on-white.md) | 2026-12-24 | 56 min | the owner's chat, in a report with the repair |
+| [the hooks did not run in the cloud tasks](../incidents/270102-hooks-off-in-cloud-tasks.md) | 2027-01-02 | 5.5 h | a chat with the owner, who had asked what an article could teach us |
 
 ## The repairs
 

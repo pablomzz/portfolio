@@ -12,6 +12,8 @@
     [".claude/settings.json", "what an agent may do"],
     [".claude/agents/**", "what an agent may do"],
     ["tools/hook-*.js", "a guardrail"],
+    [".githooks/**", "a guardrail"],
+    ["tools/check-push.js", "a guardrail"],
     ["tools/check-{hook-gate,settings,secrets,config,evals,private}.js", "tests a guardrail"],
     ["evals/cases/**", "tests a guardrail"],
     ["tests/**", "takes something out of a test", "removes"],

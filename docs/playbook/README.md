@@ -30,7 +30,7 @@ The article says each stage ends by committing one artifact, and the next stage 
 | spec.md | Design | `docs/spec/`, from `docs/spec/TEMPLATE.md` | `npm run check:spec` |
 | plan.md | Build | `docs/plan/`, from `docs/plan/TEMPLATE.md` | `npm run check:plan`, `npm run check:plan-diff` |
 | The diff and its tests | Build, Test | the branch; tests in `tests/`, `tools/test-tools.js` and `evals/cases/` | `npm run lint`, `npm run check`, CI in `.github/workflows/ci.yml` |
-| The PR with its review findings | Deploy | the pull request on GitHub, reviewed against `REVIEW.md` | the `@claude review` request and `.github/pull_request_template.md` |
+| The PR with its review findings | Deploy | the pull request on GitHub, reviewed against `REVIEW.md` | a fresh reader before the pull request opens, and `.github/pull_request_template.md` |
 | The incident record | Maintain | `docs/incidents/`, from `docs/incidents/TEMPLATE.md` | `npm run check:config` (the loop entry and the eval are named) |
 
 One more record closes the loop here. Each release and each process change adds an entry to `docs/project/loop-learnings.md`, and an open item in it can become the next intent. `docs/project/README.md` names the record for every artifact.
@@ -84,12 +84,12 @@ flowchart TD
 | Legacy systems and the source of truth | 3 Build | Adopted | `docs/project/README.md` |
 | The CLAUDE.md | 3 Build | Adopted | `CLAUDE.md` |
 | Skills as institutional knowledge | 3 Build | Partly | `.claude/skills/*/SKILL.md` |
-| Hooks as build guardrails | 3 Build | Adopted | `.claude/settings.json` |
+| Hooks as build guardrails | 3 Build | Partly | `.claude/settings.json` |
 | Parallel sessions and subagents | 3 Build | Adopted | `.claude/agents/*.md` |
 | Give Claude a feedback loop | 4 Test | Adopted | `.claude/agents/verifier.md` |
 | Continuous evals in CI | 4 Test | Partly | `evals/cases/*.json` |
 | AI in the PR review loop | 5 Deploy | Partly | `REVIEW.md` |
-| Hooks as approval gates | 5 Deploy | Adopted | `tools/hook-gate.js` |
+| Hooks as approval gates | 5 Deploy | Partly | `tools/hook-gate.js` |
 | CI/CD integration and deployment | 5 Deploy | Partly | `.github/workflows/ci.yml` |
 | Closing the loop | 6 Maintain | Partly | `ops/bands.yaml` |
 | Recurring codebase scans | 6 Maintain | Partly | `.github/workflows/scheduled-scan.yml` |
@@ -104,7 +104,7 @@ The article is written for organizations with product owners, analysts, tech lea
 - The originator and the product owner are the same person. The owner writes or corrects each intent and marks it Accepted (Stage 1).
 - The policy owner who resolves flagged concerns, and the technical lead for higher-risk specs, are the owner (Stage 2).
 - The engineer who accepts a plan, and the tech lead for risky ones, are the owner. The plan's Status line or the merge records it (Stage 3).
-- Code owners who approve changes to `CLAUDE.md`, skills and hooks are the owner, as `.github/CODEOWNERS` says. GitHub enforces it only when the owner protects `main` in the settings.
+- Code owners who approve changes to `CLAUDE.md`, skills and hooks are the owner, as `.github/CODEOWNERS` says. GitHub does not enforce it: the only owner cannot approve their own pull request.
 - The release and the publish to the live artifact are approved by the owner, through `tools/hook-gate.js` (Stage 5).
 - On call is the owner too. With no incident channel, the incident record in `docs/incidents/` and the loop entry stand in for the channel (Stage 6).
 

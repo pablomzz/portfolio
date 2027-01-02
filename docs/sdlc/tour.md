@@ -18,7 +18,7 @@ Many of these steps are new. They are in `main` since 23 December 2026, so there
 |---|---|---|
 | **Plan** | An idea becomes one page that the owner accepts. A red weekly run drafts the page by itself. | [The page behind this work](../intent/261222-ai-native-sdlc-example.md) |
 | **Design** | A plan comes before the code, and a check compares the order. The paths of a change give its risk: exploration, routine or critical. | [A plan](../plan/261223-sdlc-4-projects.md) · [the risk rules](../../ops/risk.json) |
-| **Build** | Each project says in a few lines what must always hold. A hook asks the owner before a test or a guardrail changes. Readers found 64 ways around it, and [they are closed since 23 December](../incidents/261223-same-write-other-words.md). | [The rules of a project that splits a bill](../../apps/lo-justo/CLAUDE.md) · [the hook](../../tools/hook-gate.js) |
+| **Build** | Each project says in a few lines what must always hold. On a computer, a hook asks the owner before a test or a guardrail changes. [In a cloud task](../building.md#where-they-run) it is a written rule. Readers found 64 ways around it, and [they are closed since 23 December](../incidents/261223-same-write-other-words.md). | [The rules of a project that splits a bill](../../apps/lo-justo/CLAUDE.md) · [the hook](../../tools/hook-gate.js) |
 | **Test** | The right result comes first, from a source or a count by hand. Claude does the count. Then the page has to agree. | [The cases of the same project](../../apps/lo-justo/cases.json) · [what the cases still miss](breaks.md) |
 | **Deploy** | A session that did not write the change tries to prove it wrong. The owner decides. | [31 problems found in our own work](../reviews/261223-rounds-1-to-3.md) · [12 more](../reviews/261223-round-4.md) |
 | **Maintain** | One command lists what waits, with its age. Each repaired problem leaves a test. | [Where a change waits](stage-map.md) · [an incident](../incidents/261123-weekly-tests-red.md) · [runbooks](../../ops/runbooks.md) |
@@ -43,7 +43,7 @@ Many of these steps are new. They are in `main` since 23 December 2026, so there
 
 - **The last step.** In the private repository the weekly tests failed from 23 November until their repair on 21 December. Here GitHub shows each run in the Actions tab.
 - **Two people.** One owner cannot be a second approver. A session with a fresh context reads instead, and that is weaker than a colleague.
-- **A lock on `main`.** Our own hook asks before a merge. GitHub can block one too, now that this is a repository of its own, and only after the owner turns that on in the settings.
+- **A lock on `main`.** GitHub lets a change in only by a pull request with three green checks, since 24 December 2026. It does not ask for an approval, so the yes of the owner is a written rule.
 - **The last level.** Two rules still only give advice: which tests to run, and how closely to look. The owner turns them on after ten changes with no miss. [How that is counted](README.md#shadow-mode-and-when-it-ends).
 - **The answer.** The comparison needs ten more merged pull requests. Until then, we know that the work changed, and not that the changes are faster or better.
 
