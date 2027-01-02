@@ -475,10 +475,10 @@ const SYS={
   check:(v,df,o)=>{const a=[d(20),d(20)],adv=o&&o.adv,ki=adv==='adv'?(a[0]>=a[1]?0:1):adv==='dis'?(a[0]<=a[1]?0:1):0,c=d20(a[ki],v,df,decides(o,DECIDES));return{...c,dice:adv?a:[a[0]],keptIdx:adv?ki:undefined,fumble:c.lvl==='Natural 1'}}},
  darksun:{name:'Dark Sun (d20, harsh)',rule:'D&D 3.5 d20 on burning Athas: difficulties 15–25, water and defiling magic always cost.',setting:'Athas, desert world of sorcerer-kings',
   check:(v,df,o)=>d20(d(20),v,df,decides(o,DECIDES35))},
- cthulhu:{name:'Call of Cthulhu (d100)',rule:'d100 under skill. Hard = half, Extreme = a fifth. Fumble on 100 (96+ if skill under 50). A failed skill roll may be pushed once, but not in combat. Failing a push brings something dire. Sanity rolls: d100 under SAN.',setting:'1920s New England, an investigation into something that should not exist',odds:v=>v/100,push:true,check:v=>pct(v)},
- storm:{name:'Stormbringer (d100)',rule:'d100 under skill. Critical at a tenth of skill or less; 99–00 is a fumble. Summoning demons always puts something on the line.',setting:'the Young Kingdoms of Elric',odds:v=>v/100,
+ cthulhu:{name:'Call of Cthulhu (d100)',rule:'d100 under skill. Hard = half, Extreme = a fifth. Fumble on 100 (96+ if skill under 50). A failed skill roll may be pushed once, but not in combat. Failing a push brings something dire. Sanity rolls: d100 under SAN.',setting:'1920s New England, an investigation into something that should not exist',odds:v=>Math.min(99,v)/100,push:true,check:v=>pct(v)},
+ storm:{name:'Stormbringer (d100)',rule:'d100 under skill. Critical at a tenth of skill or less; 99–00 is a fumble. Summoning demons always puts something on the line.',setting:'the Young Kingdoms of Elric',odds:v=>Math.min(98,v)/100,
   check:v=>{const r=d(100);const lvl=r<=Math.ceil(v/10)?'Critical':r>=99?'Fumble':r<=v?'Success':'Failure';return{dice:[r],ok:r<=v&&r<99,lvl,crit:lvl==='Critical',text:`d100 ${r} vs ${v}% · ${lvl}`}}},
- farwest:{name:'Far West (d100)',rule:'d100 under skill. Critical at a tenth of your skill or less (01 is always one); 98–00 is always a fumble. In a duel each gunslinger secretly picks a draw speed from 1 to 6: faster draws first but shoots worse.',setting:'the American Old West: saloons, ranches, railroads and rival gunfighters',odds:v=>v/100,
+ farwest:{name:'Far West (d100)',rule:'d100 under skill. Critical at a tenth of your skill or less (01 is always one); 98–00 is always a fumble. In a duel each gunslinger secretly picks a draw speed from 1 to 6: faster draws first but shoots worse.',setting:'the American Old West: saloons, ranches, railroads and rival gunfighters',odds:v=>Math.min(97,v)/100,
   check:v=>{const r=d(100);const lvl=r<=Math.max(1,Math.floor(v/10))?'Critical':r>=98?'Fumble':r<=v?'Success':'Failure';return{dice:[r],ok:lvl==='Critical'||lvl==='Success',lvl,crit:lvl==='Critical',fumble:lvl==='Fumble',text:`d100 ${r} vs ${v}% · ${lvl}`}}},
  pendragon:{name:'Pendragon (d20)',rule:'d20 equal to or under a skill, trait or passion. Rolling exactly the value is a critical; a 20 is a fumble. With a value of 20 or more you cannot fail: add the points over 20 to the die, and a 20 or more is a critical. Opposed traits: roll both.',setting:'Arthurian Britain, knights of the Round Table',odds:v=>Math.min(20,v)/20,
   check:v=>{const r=d(20);const lvl=r===v||(v>20&&r>=40-v)?'Critical':r===20?'Fumble':r<v?'Success':'Failure';return{dice:[r],ok:lvl==='Critical'||lvl==='Success',lvl,crit:lvl==='Critical',text:`d20 ${r} vs ${v} · ${lvl}`}}},
@@ -660,11 +660,11 @@ const taskOf=dr=>dr.p!=='RANDOM'?dr.p:three||(three=`Improvise a 60-word scene t
 const SKILL='Your skill',ADD='What you add',TRY={toon:[SKILL,7,2,12],lasers:['Your number',4,2,5,[1,2,3],[['lasers','Lasers'],['feelings','Feelings']]],hitos:[ADD,4,0,10,[10,13,16],[['','The middle die'],['hito','A milestone: the highest die']]],fate:[ADD,2,0,3,[1,2,3]],
  dnd5e:[ADD,3,0,20,[10,15,20],[['','One die'],['adv','Advantage'],['dis','Disadvantage']]],dnd35:[ADD,3,0,20,[10,15,20]],darksun:[ADD,5,0,20,[15,20,25]],add2e:['Your attribute',12,3,18],cyber:[ADD,10,2,20,[15,20,25]],
  cthulhu:[SKILL,50,1,100],storm:[SKILL,50,1,100],farwest:[SKILL,50,1,100],comandos:[SKILL,50,1,100],pendragon:[SKILL,12,1,30]};
-const ownAdvs=()=>ONESHOTS.filter(a=>sysOf(a.system).includes(st.fac)),advHTML=a=>`<p><b>${esc(a.title)}</b>${a.credit?` <span class="mute">${esc(byLine(a))}</span>`:''}<br>${esc(a.premise)}</p>`;
+const ownAdvs=()=>ONESHOTS.filter(a=>sysOf(a.system).includes(st.fac)),advHTML=a=>`<p><b>${esc(a.title)}</b>${a.credit?` <span class="mute">${esc(byLine(a))}</span>`:''}${kids()?'':`<br>${esc(a.premise)}`}</p>`;   // at the table for children: the titles, and no story
 let ownOf='',idea='';
 function ownTable(){const f=st.fac,S=SYS[f],t=TRY[f]||[],list=ownAdvs();$('ownName').textContent=nameOf(f);$('ownRule').textContent=S.rule;
   $('ownSum').textContent=`All its adventures: ${list.length}`;$('ownAdv').innerHTML=list.map(advHTML).join('');
-  if(ownOf===f)return;ownOf=f;$('tryBox').classList.toggle('hide',!S.check);$('tryDice').innerHTML='';$('tryRes').textContent='';
+  const key=f+kids();if(ownOf===key)return;ownOf=key;$('tryBox').classList.toggle('hide',!S.check);$('tryDice').innerHTML='';$('tryRes').textContent='';
   const fill=(id,label,rows)=>{$(id+'Box').classList.toggle('hide',!rows);if(rows){$(id+'L').textContent=label;$(id).innerHTML=rows.map(([v,w])=>`<option value="${v}">${w}</option>`).join('')}};
   $('tryVBox').classList.toggle('hide',!t.length);if(t.length){$('tryVL').textContent=t[0];$('tryV').min=t[2];$('tryV').max=t[3];$('tryV').value=t[1]}
   fill('tryD',f==='lasers'?'Dice':'Difficulty',t[4]&&t[4].map(x=>[x,x]));fill('tryM',f==='lasers'?'You use':'Which die counts',t[5]);if(t[4]&&f!=='lasers')$('tryD').value=t[4][1];
@@ -676,7 +676,7 @@ $('tryBtn').onclick=()=>{const S=SYS[st.fac],more=$('tryM').value,c=S.check(tryV
   $('tryDice').innerHTML=c.dice.map((v,i)=>`<div class="die ${c.keptIdx===i?'keep':''}">${v}</div>`).join('');
   const say=c.text.replace(` · ${c.lvl}`,'');$('tryRes').innerHTML=`<b>${c.ok?(c.crit?'✓✓ ':'✓ '):(c.fumble?'✗✗ ':'✗ ')}${esc(isES()?LV[c.lvl]||c.lvl:c.lvl)}</b>${say===c.lvl?'':` · ${esc(say)}`}`};
 function tonight(){const one=L=>L[d(L.length)-1],list=ownAdvs(),other=list.filter(a=>a.premise!==idea),a=one(other.length?other:list);idea=a.premise;
-  $('tonight').innerHTML=`${advHTML(a)}<p><b>Who is there:</b> ${esc(one(TOOLS['NPC name']))} ${esc(one(TOOLS.Quirk))}.</p><p><b>Complication:</b> ${esc(one(TOOLS.Complication))}.</p>`}
+  $('tonight').innerHTML=`${kids()?'':advHTML(a)}<p><b>Who is there:</b> ${esc(one(TOOLS['NPC name']))} ${esc(one(TOOLS.Quirk))}.</p><p><b>Complication:</b> ${esc(one(TOOLS.Complication))}.</p>`}
 $('tonBtn').onclick=tonight;
 
 /* ---- Hall ---- */
