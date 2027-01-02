@@ -16,7 +16,9 @@
 .st-second{border-radius:999px!important}
 .st-main,.st-second{font-weight:600!important}
 /* A field: a border that a person can see (3 to 1), and text of 16 pixels, so an iPhone does not enlarge the page. Each list to choose from has the same arrow. */
-.st-field{border:1px solid var(--st-edge)!important;border-radius:12px!important;font-size:max(16px,1em)!important;min-height:44px}
+/* A field with the focus, or with a mistake, keeps the colour that its project gives it. */
+.st-field:not(:focus):not([aria-invalid=true]){border-color:var(--st-edge)!important}
+.st-field{border-width:1px!important;border-style:solid!important;border-radius:12px!important;font-size:max(16px,1em)!important;min-height:44px}
 @media(forced-colors:none){.st-field:is(select){appearance:none!important;padding-right:36px!important;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%)!important;background-size:6px 6px!important;background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%!important;background-repeat:no-repeat!important}}
 /* A note says something quiet, such as "this is an example". A warning is not a note, and keeps its own colours. */
 .st-note{border:0!important;border-radius:12px!important;padding:12px 16px!important;background:color-mix(in oklab,var(--st-own) 10%,var(--st-paper))!important;color:var(--st-ink)!important;font-size:14px!important;line-height:1.5!important}

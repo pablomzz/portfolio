@@ -28,7 +28,7 @@ Four readers looked at each page with one point of view each: the way around, th
 
 **A phone**
 - Job Funnel: the place of a job no longer runs under its button, and a column scrolls with the page.
-- Survival Kit: the words of its menu have 12 pixels, not 9 or 10.
+- Survival Kit: the words of its menu have 12 pixels, and 11 on the smallest phone, not 9 or 10.
 - AI Coach Kit: on a tablet and on a phone held sideways, one bar stays, not three.
 - AI Adoption Signals: the first story starts higher. The text on how to read a story folds.
 - Coreuta, Roleplay Academy and Córdoba Cultural: a row of views that goes on shows it at its edge.

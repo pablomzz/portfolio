@@ -1030,6 +1030,21 @@ const STORIES = [
     }
     is(!weak.length, weak.slice(0, 4));
   }]),
+  // The shared edge is for a field at rest. A field with the focus, or with a mistake, says so in the colour of its project.
+  ["job-funnel", "the search of the board changes its edge with the focus", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/job-funnel/index.html");
+    await page.getByText("Look around first").click();
+    const edge = () => page.evaluate(() => getComputedStyle(document.querySelector("#q")).borderTopColor), rest = await edge();
+    await page.focus("#q"); await page.waitForTimeout(400);
+    is(await edge() !== rest, rest);
+    await context.close();
+  }],
+  ["augenloop-toolkit", "a field with a mistake has another edge than the others", async (browser, origin, is) => {
+    const { context, page } = await open(browser, origin, "projects/augenloop-toolkit/tools/target-condition.html");
+    const edges = await page.evaluate(async () => { const f = [...document.querySelectorAll("input[type=text],input:not([type]),textarea")].filter((e) => e.checkVisibility())[0], was = getComputedStyle(f).borderTopColor; f.setAttribute("aria-invalid", "true"); await new Promise((r) => setTimeout(r, 400)); return [was, getComputedStyle(f).borderTopColor]; });
+    is(edges[0] !== edges[1], edges);
+    await context.close();
+  }],
   ["survival-kit", "the cover leads with the first step, and the line on a chapter in Spanish comes before its titles", async (browser, origin, is) => {
     const { context, page } = await open(browser, origin, "projects/survival-kit/en/index.html");
     const links = await page.locator("#home .hstart a").evaluateAll((all) => all.map((a) => [a.getAttribute("href"), parseFloat(getComputedStyle(a).fontSize)]));

@@ -213,18 +213,36 @@ async function onTheWay(browser, url) {
   check("on a computer the Tab key first offers a way over the names", await page.evaluate(() => { const b = document.activeElement, r = b.getBoundingClientRect(); return b.id === "skip" && r.height >= 44 && r.top >= 0 && b.innerText === "Go to the project that shows"; }));
   await page.keyboard.press("Enter");
   check("and it leads to the main button of the slide that shows", await page.evaluate(() => document.activeElement === document.querySelector("#start .act a")));
+  // Each slide is in the light of the page, also the one of a project that is always light or always dark.
+  const pale = () => page.evaluate(() => {
+    const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), light = (c) => { pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+    return [...document.querySelectorAll(".slide")].flatMap((s) => {
+      const sky = document.createElement("i"); sky.style.background = "var(--sky)"; s.append(sky);
+      const ground = light(getComputedStyle(sky).backgroundColor); sky.remove();
+      return [...s.querySelectorAll("h2,.say,.idea")].map((e) => { const text = light(getComputedStyle(e).color), [a, b] = [text, ground].sort((x, y) => x - y); return [s.id, e.className || "h2", +((b + 0.05) / (a + 0.05)).toFixed(1)]; }).filter(([, , ratio]) => ratio < 4.5);
+    });
+  });
+  const faint = [await pale()]; await page.emulateMedia({ colorScheme: "dark" }); faint.push(await pale()); await page.emulateMedia({ colorScheme: "light" });
+  check("the words of each slide can be read on its sky, in light and in dark", !faint.flat().length, faint);
   const bright = async (id) => { await page.evaluate((x) => { location.hash = x; }, id); await frameOf(page, id); return page.evaluate(() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = getComputedStyle(document.querySelector("#app")).backgroundColor; c.fillRect(0, 0, 1, 1); return c.getImageData(0, 0, 1, 1).data[0]; }); };
   const light = [await bright("noche-de-los-museos"), await bright("cordoba-cultural"), await bright("coreuta")];
   await page.emulateMedia({ colorScheme: "dark" });
   const dark = [await bright("noche-de-los-museos"), await bright("cordoba-cultural"), await bright("coreuta")];
   check("the bar over a project that never changes its light has the same light", light[0] < 60 && light[1] > 200 && light[2] > 200 && dark[0] < 60 && dark[1] > 200 && dark[2] < 60, { light, dark });
-  await page.route((u) => u.pathname.includes("/projects/movie-picks/"), () => {});   // no answer, and no failure
+  let stalled = true;
+  await page.route((u) => u.pathname.includes("/projects/movie-picks/"), (route) => { if (!stalled) route.continue(); });   // no answer, and no failure
   await page.evaluate(() => { location.hash = "movie-picks"; });
   check("a project that takes long says so, and offers to try again", await page.waitForFunction(() => /longer than usual/.test(document.querySelector("#note").innerText) && document.querySelector("#note button")?.innerText === "Try again", null, { timeout: 15000 }).then(() => true, () => false));
-  await page.unroute((u) => u.pathname.includes("/projects/movie-picks/")).catch(() => {});
-  await page.unrouteAll({ behavior: "ignoreErrors" });
-  await page.click("#note button", { timeout: 2000 }).catch(() => {});
-  check("and then it opens", await page.waitForFunction(() => { const f = document.querySelector('#frames iframe[src^="projects/movie-picks/"]'); return f && !f.classList.contains("coming") && !document.querySelector("#note").innerText; }, null, { timeout: 8000 }).then(() => true, () => false));
+  // A person leaves it for another project, and comes back: the note and its button are there again.
+  await page.evaluate(() => { location.hash = "coreuta"; });
+  await frameOf(page, "coreuta");
+  await page.evaluate(() => { location.hash = "movie-picks"; });
+  check("and it says so again to a person who left and came back", await page.waitForFunction(() => /longer than usual/.test(document.querySelector("#note").innerText), null, { timeout: 3000 }).then(() => true, () => false));
+  const late = '#frames iframe[src^="projects/movie-picks/"]';
+  await page.evaluate((q) => { document.querySelector(q).dataset.old = "yes"; }, late);
+  stalled = false;
+  const pressed = await page.click("#note button", { timeout: 3000 }).then(() => true, () => false);
+  check("the button to try again can be pressed, and a new start opens it", pressed && await page.waitForFunction((q) => { const f = document.querySelector(q); return f && !f.dataset.old && !f.classList.contains("coming") && !document.querySelector("#note").innerText; }, late, { timeout: 8000 }).then(() => true, () => false));
   check("on the way: no page errors", !errors.length, errors);
   await context.close();
 }
@@ -826,7 +844,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   check(at + "Projects in the bar leads to the slide of the project", await stands(page, cards[3]).then(() => true, () => false));
   await choose(page, "start");
   await stands(page, "start");
-  await page.click("#start .cards li:nth-child(2) .pic", { force: true });
+  await page.click(`#start .cards li:nth-child(2) ${await page.isVisible("#start .cards .pic") ? ".pic" : "h3"}`, { force: true });   // between 900 and 1199 pixels a card has no picture
   await frameOf(page, cards[1]);
   check(at + "a press on the picture of a card opens its project, at the part that the card asks about", new URL(page.url()).hash === "#" + cards[1] + "--plan" && await (await frameOf(page, cards[1])).waitForFunction(() => location.hash === "#plan" && document.querySelector("#plan").checkVisibility()).then(() => true, () => false), page.url());
   await page.evaluate(() => { location.hash = "start"; });

@@ -206,7 +206,7 @@ footer .fine{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}footer .fine 
  .here{grid-area:here;display:block;padding:0 12px 0 32px;font-size:15px;line-height:1.4}
  .names{padding:4px 12px 0 22px}
  /* Each group has room above it. A window 900 pixels high has every name and none to spare, so the room grows from there. */
- .names{--room:clamp(4px,4px + (100svh - 900px)*.12,18px)}.names:has(details:not([open])){--room:clamp(8px,1.5svh,18px)}.names h2{margin:var(--room) 10px 2px}.names details{margin-top:calc(var(--room) - 4px)}
+ .names{--room:clamp(4px,4px + (100svh - 900px)*.12,18px)}.names:has(details:not([open])){--room:clamp(4px,4px + (100svh - 740px)*.05,18px)}.names h2{margin:var(--room) 10px 2px}.names details{margin-top:calc(var(--room) - 4px)}
  .names ul{display:block}.names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
  .names :is(button,a){min-height:clamp(44px,5svh,54px);padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif);letter-spacing:-.005em}
  .names .d{width:34px;height:34px}.names .d::before{width:20px;height:20px}
@@ -318,7 +318,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #stories footer .act a{display:inline-flex;padding:0 20px;color:#fff}#stories footer .act .how{color:var(--ink)}#stories footer .act{max-width:none}
 @media(min-width:900px){.need>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}.why,.ways>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}.four>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.also dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}.proof li,.path li{grid-template-columns:260px minmax(0,1fr);gap:48px}.stages li{grid-template-columns:260px minmax(0,1fr);gap:48px;padding:26px 0 20px}.left{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;padding-top:32px}.left p{margin:0}}
 /* A project that is always light, or always dark, has its bar in the same light ("ground" in projects.json). */
-[data-ground=light]{color-scheme:light}[data-ground=dark]{color-scheme:dark}
+:is(#app,#index)[data-ground=light]{color-scheme:light}:is(#app,#index)[data-ground=dark]{color-scheme:dark}
 /* An open project fills the page under one bar. */
 .open{overflow:hidden}
 .open main{display:none}
@@ -339,7 +339,7 @@ isolation:isolate;position:relative;background:radial-gradient(circle at var(--x
 #frames i{font:normal 400 clamp(17px,1.8vw,21px)/1.45 var(--sans)}
 #frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .35s}
 #note button{all:unset;align-self:start;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 22px;border-radius:99px;background:var(--own);color:#fff;font:500 15px var(--sans);cursor:pointer;pointer-events:auto}#note button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-#frames iframe.coming{opacity:0}
+#frames iframe.coming{opacity:0;pointer-events:none}   /* the button of the note lies under it */
 /* For a person who came from the site: the list of projects as plain links, because some of them leave this page. */
 /* On paper: all the projects, one under the other, with what each one does. */
 @media print{#all,#skip,.look,.pic,.asks .d,.how,.top,#stories .act,.shot,.go,.names,.tongue,.act button{display:none!important}main{display:block;min-height:0}.slides{position:static;display:block;height:auto!important;overflow:visible;padding:0 var(--gutter)}.slide{display:block;min-height:0;margin:0 0 14px;padding:16px 20px!important;border:1px solid var(--line);break-inside:avoid;background:none}.slide::before,.slide .d{display:none!important}.slide h2{font-size:26px!important;padding:0!important}.slide .say{font-size:16px!important;margin-top:4px}.act{margin:8px 0}.act a{display:none}.uses{padding:0}.more,.more[hidden]{display:block!important;margin:0;padding:0;overflow:visible;font-size:14px}
@@ -471,7 +471,7 @@ function first(){
  a.hidden=!item?.dataset.url;if(a.hidden)return;
  const door=$('.act a',item);
  a.textContent=open?es?'Cómo se hizo':'How it was built':`${es?'Abrir':'Open'} ${nameOf(item)}`;
- a.href=open?`#${item.id}-built`:door.getAttribute('href');
+ a.href=open?`#${marked}${item.id}-built`:door.getAttribute('href');
  if(!open&&door.target){a.target=door.target;a.rel='noopener'}else a.removeAttribute('target');
  a.style.setProperty('--own',item.dataset.colour);
 }
@@ -625,8 +625,6 @@ function start(item){
  // A large page shows at its first words: the emergency button of the survival guide is there long before its library.
  const words=()=>{try{const b=f.contentDocument.body;return Boolean(b.querySelector('h1'))&&b.innerText.length>200}catch(e){return false}};
  const look=()=>{if(f.isConnected&&f.classList.contains('coming')&&!(real()&&words()&&come()))setTimeout(look,100)};setTimeout(look,100);
- // Silence is not a failure: the connection can be slow. So the page says it, and the project can still arrive.
- setTimeout(()=>{if(f.isConnected&&open===item&&f.classList.contains('coming')&&!real())slow(item,f)},12000);
  f.className='coming';f.addEventListener('load',()=>{tongue();if(open===item&&f.dataset.lang!==lang&&!only())turn(item,f);if(!come())setTimeout(()=>{if(f.isConnected&&!real()&&done())sorry(item,f)},1200);try{f.contentWindow.addEventListener('keydown',paper)}catch(e){}});setTimeout(come,2000);
  running.set(item.id,f);frames.append(f);
  return f;
@@ -639,6 +637,15 @@ addEventListener('beforeprint',()=>{const f=open&&running.get(open.id);if(f)try{
 addEventListener('afterprint',()=>{for(const f of running.values())f.style.width=f.style.height=''});
 const paper=e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key?.toLowerCase()==='p'&&open){const f=running.get(open.id);if(f){e.preventDefault();f.contentWindow.print()}}};
 addEventListener('keydown',paper);
+// While a project opens, its name is on the light of its colour. After twelve seconds of silence the page says that it takes long: that is not a failure, and the project can still arrive.
+// A person can leave and come back in the meantime, so this starts again at each visit, and counts from the first one.
+function waits(item,f){
+ if(!f.classList.contains('coming'))return $('#note').replaceChildren();
+ const left=12000-(Date.now()-(f.since??=Date.now()));clearTimeout(f.late);
+ if(left<=0)return slow(item,f);
+ $('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('.say',item).textContent));
+ f.late=setTimeout(()=>{if(f.isConnected&&open===item&&f.classList.contains('coming'))slow(item,f)},left);
+}
 function slow(item,f){
  const es=lang==='es',again=say('button',es?'Probar otra vez':'Try again');again.type='button';again.onclick=()=>{f.remove();running.delete(item.id);enter(item)};
  $('#note').replaceChildren(say('span',es?'Tarda más que de costumbre':'This takes longer than usual'),say('b',nameOf(item)),say('i',es?'Sigue intentando abrirse. Lo que guardaste está en su lugar.':'It still tries to open. What you saved is in its place.'),again);
@@ -655,8 +662,7 @@ function enter(item){
  quiet(item);unread();
  let f=running.get(item.id);
  const runs=Boolean(f),asked=runs&&part&&part!==f.dataset.spot;if(asked)f.dataset.spot=part;
- // While a project opens, its name is on the light of its colour.
- if(!f){$('#note').replaceChildren(say('span',lang==='es'?'Abriendo':'Opening'),say('b',nameOf(item)),say('i',$('.say',item).textContent));f=start(item)}
+ if(!f)f=start(item);
  else if(f.dataset.lang!==lang)turn(item,f);
  else if(asked){const w=f.contentWindow;if(w.location.pathname.endsWith('/index.html')){w.location.hash=part;w.location.reload()}else w.location.replace(`${pageOf(item)}#${part}`)}   // or a page of its own, such as a tool
  part='';open=item;mark(slides.indexOf(item));
@@ -666,7 +672,7 @@ function enter(item){
  title();place();
  $('#bar .back').href=marked?`${HOME.address}#${item.id}`:`#projects--${item.id}`;   // back to its slide. A bare #projects is the first one
  if(runs&&!asked)follow();
- f.focus();
+ waits(item,f);f.focus();
 }
 // The project that the address names. For a moment it is not the open one: a person chose another, and it did not start. Then nothing may write over it.
 const called=()=>SAVED.idOf((/^#\/?(?:site--)?((?:(?!--)[\w-])+)/i.exec(location.hash)?.[1]||'').toLowerCase());

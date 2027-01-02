@@ -3,7 +3,7 @@
 module.exports = {
   paper: "var(--bg)", ink: "var(--text)", deep: "light-dark(#a84928,#f0a07c)",
   band: "header.open,#main>.hero", title: "header.open h1,.hero h1", label: ".stage-label", quiet: ".say,.hero .dek", name: "main h2,main h3,main summary h2",
-  nav: ".stages", now: ".stages a[aria-current]", card: ".card,#map .stage,.move,.q-card", field: true, close: ".stage-close",
+  nav: ".stages", now: ".stages a[aria-current]", card: ".card,#map .stage,.move,.q-card", field: ":is(input[type=text],input[type=number],input[type=date],input:not([type]),select,textarea):not(td *)", close: ".stage-close",
   marks: { ".to-see": "eye", ".to-measure": "ruler", ".to-target": "target", ".to-experiment": "flask", ".to-learn": "bulb" },
   own: `:root{--st-own:#c4622f;--st-warm:34%;--st-on:light-dark(#fff,#1a120e);--st-lift:light-dark(#fff,#4a392e)}html,body{overflow-x:clip}
 .st-band{--st-out:50vw;--st-up:120px;--st-air:11%;--st-clear:78px;--st-hills:light-dark(.42,.3)}.st-band::before{background:radial-gradient(46% 78% at 78% 8%,var(--st-sun),transparent),linear-gradient(var(--st-sky),transparent)}.st-band::after{opacity:.4}
