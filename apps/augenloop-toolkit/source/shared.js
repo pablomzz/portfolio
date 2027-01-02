@@ -43,20 +43,22 @@
   } catch (e) { /* the browser keeps nothing here */ }
 
   /* ---- confirm(): a question in the page. The first press shows it and stops. After an answer the same button is pressed
-     again, and confirm() gives that answer. ---- */
+     again, and confirm() gives that answer. A form waits too: its event names the form, and the button is the submitter. ---- */
   var answers = null;
   window.confirm = function (text) {
     if (answers && Object.prototype.hasOwnProperty.call(answers, text)) return answers[text];
-    var event = window.event, button = event && event.target && event.target.closest && event.target.closest("button,a,label,input");
-    if (!button) return false;
+    var event = window.event, target = event && event.target, form = event && event.type === "submit" ? target : null;
+    var button = form ? event.submitter : target && target.closest && target.closest("button,a,label,input");
+    if (!button && !form) throw new Error("confirm() needs a button or a form: " + text);
+    if (form) event.preventDefault();
     var known = answers || {}, box = document.createElement("dialog"), p = document.createElement("p"), row = document.createElement("div");
     box.className = "ask"; p.id = "ask-text"; p.textContent = text; box.setAttribute("aria-labelledby", p.id); box.append(p, row);
     // The answer says what it does, with the words of the button. "Cancel" has the focus, so Enter twice deletes nothing.
-    var words = (button.tagName === "BUTTON" && button.textContent.trim()) || "";
+    var words = (button && button.tagName === "BUTTON" && button.textContent.trim()) || "";
     var say = function (label, yes) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = label; if (yes) b.className = "ask-main"; else b.autofocus = true;
-      b.onclick = function () { box.close(); known[text] = yes; answers = known; try { button.click(); } finally { answers = null; } };
+      b.onclick = function () { box.close(); known[text] = yes; answers = known; try { if (button) button.click(); else form.requestSubmit(); } finally { answers = null; } };
       row.append(b);
     };
     say(/^[\wÀ-ÿ].{2,30}$/.test(words) ? words : "Yes", true); say("Cancel", false);
@@ -64,7 +66,7 @@
     document.body.append(box); box.showModal();
     throw new Asked();
   };
-  function Asked() { this.message = "waiting for an answer"; }
+  function Asked() { this.asked = true; this.message = "waiting for an answer"; }
   window.addEventListener("error", function (e) { if (e.error instanceof Asked) { e.preventDefault(); e.stopImmediatePropagation(); } else if (opening && e.error && Object.keys(read).length) damaged(); });
 
   /* ---- a drawing gets smaller on a phone, and its words do not: 12 px on the screen at least. The one-pager is a sheet to print. ---- */
