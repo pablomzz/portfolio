@@ -77,7 +77,7 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 #index .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;margin:0;padding:6px 8px 6px 22px;background:var(--ground);font:400 21px/1.2 var(--serif)}
 .shut{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 .shut::before,.shut::after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2px;background:currentColor;rotate:45deg}.shut::after{rotate:-45deg}
-/* As on a computer: one column, the same type, and the decommissioned ones by their names alone. */
+/* As on a computer: one column, the same type, and the archived ones by their names alone. */
 #index[popover] .names{padding:0 12px}#index[popover] .names h2{margin:12px 10px 2px}
 #index[popover] .names ul{display:block}#index[popover] .names>ul:last-child{margin:12px 10px 0 0;padding-top:10px}
 #index[popover] .names :is(button,a){padding:3px 14px 3px 8px;gap:10px;font:400 17px/1.15 var(--serif)}
@@ -92,7 +92,7 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 .slide .d{display:none}
 .label,.slide .what,.me h3{font:600 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in oklab,var(--ink) 80%,var(--ground))}
 .label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.what{display:block}.slide .what{margin-bottom:2px}.slide .what,.me .label{letter-spacing:.07em}
-/* How the project stands. A decommissioned one keeps its place and loses its weight: grey, last, and no filled button. */
+/* How the project stands. An archived one keeps its place and loses its weight: grey, last, and no filled button. */
 .status{display:inline-block;padding:1px 9px;border:1px solid color-mix(in oklab,var(--ink) 45%,transparent);border-radius:99px;font:500 12px/1.5 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--ink)}
 #stories .status{margin-top:14px}
 .past .shot img{filter:grayscale(.8)}
@@ -165,7 +165,7 @@ body:has(#index:popover-open) :is(main,#app,#stories){pointer-events:none}#index
 .names :is(button,a):not([aria-current]):hover{background:var(--hover)}
 .d{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in oklab,var(--own) 12%,var(--ground))}
 .d::before{content:"";width:18px;height:18px;background:color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff));-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat}
-/* The ring of an icon says how the project stands: closed is published, dashed is a prototype, and a line through it is decommissioned. */
+/* The ring of an icon says how the project stands: closed is published, dashed is a prototype, and a line through it is archived. */
 .d{position:relative}
 [data-status] .d{border:2px solid color-mix(in oklab,var(--own) 82%,light-dark(#000,#fff))}
 [data-status=prototype] .d{border-style:dashed}
@@ -446,7 +446,7 @@ function list(i){
  if(away()){const r=where.getBoundingClientRect(),wide=root.clientWidth;index.style.top=r.bottom+4+'px';index.style.right=Math.max(8,Math.min(wide-r.right,wide-index.offsetWidth-8))+'px'}
  names[i].focus();
 }
-// The decommissioned names are folded away where the list is long for the window, unless one of them shows.
+// The archived names are folded away where the list is long for the window, unless one of them shows.
 const past=$('.names details'),tight=matchMedia('(max-width:899px),(max-height:899px)');
 function folds(){past.open=!tight.matches||past.contains(names[now])}
 // The button and the list go where the person is: the bar of the phone, the bar of an open project or the top of a story.

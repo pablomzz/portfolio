@@ -116,7 +116,7 @@ const read = () => {
 };
 // On a phone the list is closed, and the bar opens it. A browser without the bar, or a computer, has the list on the page.
 const openList = async (page) => { if (await page.isVisible("#where") && !(await page.isVisible("#index"))) await page.click("#where"); };
-// The decommissioned names are folded away on a phone and on a low window.
+// The archived names are folded away on a phone and on a low window.
 const unfold = (page) => page.evaluate(() => { const d = document.querySelector(".names details"); if (d) d.open = true; });
 const choose = async (page, id) => { await openList(page); await unfold(page); await page.click(`.names [aria-controls="${id}"]`); };
 // The project that the list marks as the one that shows.
@@ -147,11 +147,11 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
   await context.addInitScript(claudeAi);
   const page = await openPage(context, url, errors);
   const shot = (name) => (shots ? page.screenshot({ path: path.join(shots, `portfolio-${name}-${width}-${colorScheme}.png`) }) : null);
-  // The owner asked on 29 December 2026 for the decommissioned ones in one column, as the others. A computer 900 pixels high still shows every name.
+  // The owner asked on 29 December 2026 for the archived ones in one column, as the others. A computer 900 pixels high still shows every name.
   if (width >= 900) {
     await page.setViewportSize({ width, height: 900 });
     check(at + "a computer 900 pixels high shows all the names", await page.waitForFunction(() => [...document.querySelectorAll(".names button")].every((b) => b.getBoundingClientRect().bottom <= innerHeight), null, { timeout: 3000 }).then(() => true, () => false));
-    check(at + "the decommissioned names are in one column", await page.evaluate(() => new Set([...document.querySelectorAll(".names [aria-labelledby=group-past] button")].map((b) => b.getBoundingClientRect().left)).size === 1));
+    check(at + "the archived names are in one column", await page.evaluate(() => new Set([...document.querySelectorAll(".names [aria-labelledby=group-past] button")].map((b) => b.getBoundingClientRect().left)).size === 1));
     await page.setViewportSize({ width, height: 800 });
   }
   for (const p of projects) {
@@ -161,7 +161,7 @@ async function useList(browser, url, projects, width, colorScheme, shots) {
     await page.waitForFunction((id) => innerWidth >= 900 || Math.abs(document.querySelector("#slides").getBoundingClientRect().bottom - document.getElementById(id).getBoundingClientRect().bottom) <= 1, p.id, { timeout: 3000 }).catch(() => {});
     const got = await page.evaluate(read);
     check(at + p.name + " has its slide", got.open.join() === p.id && got.named.join() === p.id && got.picture === `pictures/${p.id}.en.1440.webp` && got.wide > 200 && got.high >= 130 && got.filled && got.sideways <= 0 && got.low === 0 && got.link === "#" + p.id, got);
-    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows the names of the projects that are not decommissioned", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
+    check(at + p.name + ": the slide is whole, the edge of the next one shows, no word is cut, and a computer shows the names of the projects that are not archived", got.top && got.whole && got.edge >= 24 && !got.cut.length && !got.away.length, got);
     check(at + p.name + ": the picture has its own size, and nothing is empty below the slide", got.zoom <= 1.05 && Math.abs(got.empty) <= 1, got);
     if (shots) await page.screenshot({ path: path.join(shots, `front-${p.id}-${width}-${colorScheme}.png`) });
     await page.click(`#${p.id} .act a`);
@@ -764,7 +764,7 @@ async function whereToStart(browser, url, projects, { width, height, colorScheme
   check(at + "the projects come first, and the slide and the name about Pablo are the last ones", seen.order.join() === ["start", ...ids, "about"].join() && seen.names.join() === seen.order.join(), seen);
   check(at + "the first screen says who, and shows the questions of the chosen projects, three of them on a phone", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && seen.text.includes(about.name) && !seen.text.includes("Accenture"), seen);
   check(at + "each card has its question, opens its project and leads to how it was built", seen.cards.map((c) => c.join()).join("|") === cards.map((id) => [t(start.asks[id]), "#" + id + (id === "survival-kit" ? "--plan" : ""), `#${id}-built`].join()).join("|"), seen.cards);
-  check(at + "each other project has its question, the ones for work first, and a decommissioned one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
+  check(at + "each other project has its question, the ones for work first, and an archived one has none", seen.asks.map((a) => a.join()).join("|") === others.map((id) => [id, t(start.asks[id])].join()).join("|"), seen.asks);
   check(at + "the fourth card is marked as new, in the language of the page", (await page.evaluate(() => [...document.querySelectorAll("#start .cards li")].map((c) => c.querySelector(".stamp")?.textContent || ""))).join() === ["", "", "", es ? "Nuevo" : "New"].join());
   check(at + "the slide says what a person can do here", seen.text.includes(t(start.here)), seen.text);
   check(at + "nothing is cut, no picture has a hole, and each button has its size", !seen.cut.length && !seen.pictures && !seen.low && seen.sideways <= 0, seen);
@@ -812,11 +812,11 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
   check(at + "the first screen of its slide says who, what and where, and how to write", !seen.inert && !seen.below.length && seen.ai.join() === t(about.label) && !seen.cut.length && !seen.low && seen.sideways <= 0 && seen.write === LINKEDIN && [about.name, t(about.role), t(about.line), ...about.intro.slice(0, 2).map(t), ...about.facts.map((f) => t(f)[0])].every((x) => seen.text.toLowerCase().includes(x.toLowerCase())), seen);
   const ideas = await page.evaluate((lang) => [...document.querySelectorAll(".slide[data-url]")].map((el) => { const i = el.querySelector(".idea"), r = i?.getBoundingClientRect(), say = el.querySelector(".say").getBoundingClientRect(), act = el.querySelector(".act").getBoundingClientRect(); return { id: el.id, text: i?.textContent || "", between: !!r && r.height > 0 && r.top >= say.bottom && r.bottom <= act.top, lang }; }), es ? "es" : "en");
   check(at + "each slide says the idea behind its project", readList().every((p, i) => ideas[i].id === p.id && ideas[i].between && ideas[i].text === (es ? p.es.idea : p.idea)), ideas);
-  check(at + "the names are in their groups, the decommissioned ones last", seen.groups === (es ? "IA en el trabajo 4,Más, en apps cotidianas 5,Discontinuados 5" : "AI at work 4,More, in everyday apps 5,Decommissioned 5"), seen.groups);
+  check(at + "the names are in their groups, the archived ones last", seen.groups === (es ? "IA en el trabajo 4,Más, en apps cotidianas 5,Archivados 5" : "AI at work 4,More, in everyday apps 5,Archived 5"), seen.groups);
   check(at + "each button says its project to a person who hears the page", seen.names.length === 2 * readList().length && new Set(seen.names).size === seen.names.length, seen.names);
   // The owner named these on 28 December 2026.
   const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".slide[data-url]")].map((s) => [s.id, { slide: s.querySelector(".status")?.textContent, built: document.querySelector(`[data-of="${s.id}"] .status`)?.textContent, own: getComputedStyle(s).getPropertyValue("--own"), button: getComputedStyle(s.querySelector(".act a")).backgroundColor }])));
-  check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Discontinuado"] : ["Published", "Prototype", "Decommissioned"]).includes(x.slide) && x.built === x.slide) && ["mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].every((id) => said[id].slide === (es ? "Discontinuado" : "Decommissioned")) && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")) && ["augenloop-toolkit", "roleplay-academy", "cordoba-cultural"].every((id) => said[id].slide === (es ? "Prototipo" : "Prototype")), said);
+  check(at + "each slide and each story says the status of its project", Object.values(said).every((x) => (es ? ["Publicado", "Prototipo", "Archivado"] : ["Published", "Prototype", "Archived"]).includes(x.slide) && x.built === x.slide) && ["mas-cerca", "lo-justo", "cena-resuelta", "movie-picks", "coreuta"].every((id) => said[id].slide === (es ? "Archivado" : "Archived")) && ["job-funnel", "noche-de-los-museos"].every((id) => said[id].slide === (es ? "Publicado" : "Published")) && ["augenloop-toolkit", "roleplay-academy", "cordoba-cultural"].every((id) => said[id].slide === (es ? "Prototipo" : "Prototype")), said);
   // The ring of an icon says the status by its shape, so a person who does not see its colour reads it too.
   await openList(page);
   await unfold(page);
@@ -824,14 +824,14 @@ async function whoIsBehind(browser, url, { width, height, colorScheme, locale },
     const shape = (i) => { const s = getComputedStyle(i), line = getComputedStyle(i, "::after"); return parseFloat(s.borderTopWidth) < 1.5 ? "none" : line.content !== "none" && line.content !== "normal" ? "crossed" : s.borderTopStyle; };
     return { key: [...document.querySelectorAll(".names .key")].map((k) => k.textContent.trim()), names: Object.fromEntries([...document.querySelectorAll(".names button")].map((b) => { const i = b.querySelector(".d"); return [b.getAttribute("aria-controls"), { shape: shape(i), seen: i.checkVisibility(), heard: b.textContent }]; })) };
   });
-  const SHAPES = { published: "solid", prototype: "dashed", decommissioned: "crossed" }, WORDS = es ? { published: "Publicado", prototype: "Prototipo", decommissioned: "Discontinuado" } : { published: "Published", prototype: "Prototype", decommissioned: "Decommissioned" };
+  const SHAPES = { published: "solid", prototype: "dashed", decommissioned: "crossed" }, WORDS = es ? { published: "Publicado", prototype: "Prototipo", decommissioned: "Archivado" } : { published: "Published", prototype: "Prototype", decommissioned: "Archived" };
   check(at + "the ring of each icon in the names shows the status, and the button says it in words", readList().every((p) => rings.names[p.id].shape === SHAPES[p.status] && rings.names[p.id].seen === width >= 360 && rings.names[p.id].heard.includes(WORDS[p.status])) && rings.names.about.shape === "none", rings.names);
   if (await listed(page)) await page.keyboard.press("Escape");
   // The owner asked to take the key away on 29 December 2026. The ring stays, and each button and slide says the status in words.
   check(at + "the menu has no key to the rings", !rings.key.length, rings.key);
   // The owner asked for this on 29 December 2026: About me is not one more project.
   check(at + "About me stands apart from the projects, with a line above it", await page.evaluate(() => { const own = document.querySelector(".names>ul:last-child"), over = own.previousElementSibling; return own.querySelector("button").getAttribute("aria-controls") === "about" && parseFloat(getComputedStyle(own).borderTopWidth) >= 1 && (!own.checkVisibility() || own.getBoundingClientRect().top - over.getBoundingClientRect().bottom >= 8); }));
-  check(at + "a decommissioned project is last and quieter: no colour of its own, and no filled button", Object.keys(said).slice(-5).join() === "mas-cerca,lo-justo,cena-resuelta,movie-picks,coreuta" && Object.keys(said).slice(-5).every((id) => said[id].own !== readList().find((p) => p.id === id).colour && said[id].button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said[id].button)), said);
+  check(at + "an archived project is last and quieter: no colour of its own, and no filled button", Object.keys(said).slice(-5).join() === "mas-cerca,lo-justo,cena-resuelta,movie-picks,coreuta" && Object.keys(said).slice(-5).every((id) => said[id].own !== readList().find((p) => p.id === id).colour && said[id].button !== said["job-funnel"].button && /^(rgba\(0, 0, 0, 0\)|color\(.*\/|oklab\(.*\/)/.test(said[id].button)), said);
   const old = await page.evaluate(() => (document.documentElement.outerHTML.match(/\b(ten|10|diez)( small)? (projects|proyectos)\b[^.<]{0,20}/gi) || []));
   check(at + "no text has a number of projects that the next one makes false", !old.length, old);
   const tab = await page.title();
@@ -947,7 +947,7 @@ async function oneList(browser, url, projects, width, height) {
   const inView = () => page.evaluate(() => { const r = document.querySelector('.names [aria-controls="about"]').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight; });
   const folded = () => page.evaluate(() => !document.querySelector(".names details")?.open);
   await openList(page);
-  check(at + "the decommissioned names start folded, and About me is in view", await folded() && (height < 700 || await inView()));   // the smallest phone scrolls to it
+  check(at + "the archived names start folded, and About me is in view", await folded() && (height < 700 || await inView()));   // the smallest phone scrolls to it
   await page.click(".names summary", { timeout: 2000 }).catch(() => {});
   check(at + "a press shows them", !(await folded()) && await page.locator(`.names [aria-controls="${past[0].id}"]`).isVisible());
   if (phone) await page.keyboard.press("Escape");
@@ -993,7 +993,7 @@ async function main(shots) {
   check("the build stops when a project has the name of the mark of the site", /needs an id/.test(stop({ id: "site" })));
   check("the build stops when a project needs a part that nobody knows", /does not know it/.test(stop({ needs: { camera: {} } })));
   check("the build stops when a project has no status, or one that nobody knows", /needs a "status"/.test(stop({ status: undefined })) && /needs a "status"/.test(stop({ status: "deccomisioned" })));
-  check("the build stops when a decommissioned project stands before another one", (() => { try { portfolio(projects.map((p, i) => (i ? p : { ...p, status: "decommissioned" }))); return false; } catch (err) { return /outside its group/.test(err.message); } })());
+  check("the build stops when an archived project stands before another one", (() => { try { portfolio(projects.map((p, i) => (i ? p : { ...p, status: "decommissioned" }))); return false; } catch (err) { return /outside its group/.test(err.message); } })());
   check("the build stops when a project has no group, or stands outside its group", /needs a "group"/.test(stop({ group: "other" })) && (() => { try { portfolio([projects.at(-1), ...projects.slice(0, -1)]); return false; } catch (err) { return /outside its group/.test(err.message); } })());
   check("the build stops when the page about Pablo misses a text or a project", !aboutProblems(projects).length && /has no text in es/.test(aboutProblems(projects, { ...about, line: { en: "One." } }).join()) && /that is no project/.test(aboutProblems(projects, { ...about, proof: [{ id: "nobody", en: "One", es: "Uno" }] }).join()) && /more than 25/.test(aboutProblems(projects, { ...about, line: { en: "word ".repeat(26), es: "x" } }).join()));
   check("the build stops when a project has no question on the first slide", !startProblems(projects).length && /the question of Job Funnel" has no text in en/.test(startProblems(projects, { ...start, asks: { ...start.asks, "job-funnel": undefined } }).join()) && /that is no project/.test(startProblems(projects, { ...start, asks: { ...start.asks, nobody: { en: "One?", es: "¿Uno?" } } }).join()));

@@ -1,6 +1,6 @@
 # Movie picks
 
-**Status: decommissioned.** The portfolio still opens it, in its last group, and it gets no new work.
+**Status: archived.** The portfolio still opens it, in its last group, and it gets no new work.
 
 A board where a small group of friends recommends films. Each card has a title, a year, a genre, some stars and a short note. A person marks what they want to watch and what they have seen, and sorts or searches the rest.
 
