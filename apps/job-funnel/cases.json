@@ -462,6 +462,13 @@
    "from": "The first year in the text counted as the first year of work. Found on 23 December 2026, repaired in round 5."
   },
   {
+   "name": "years of study are no years of work, and a number of years that the CV states wins",
+   "run": "(()=>{day('2026-12-10');return [\"Sam\\nEXPERIENCE\\nCoach, Uno, 2020 - Present\\nEDUCATION\\nBSc, Example University, 2003 - 2008\",\"Sam\\nSummary\\n12 years of experience in software, 4 in AI.\\nExperience\\nLead, 2022 - Present\\nDeveloper, 2005 - 2022\\nEducation\\n2001\",\"Ana\\nFormación académica:\\nUTN, 2001 - 2008\\nExperiencia laboral\\nCoach, 2015 - Actualidad\\nCursos y certificaciones\\nPMP 1999\",\"Sam\\nExperience\\nTraining Lead\\n2016 - 2020\\nTraining\\nScrum, 2001\",\"Estudios: UTN, 2001\\nCoach desde 2016\",\"Sam\\nIn the last 3 years I led two teams.\\nExperience\\nCoach, 2010 - Present\",\"Sam\\nExperience\\nCoach\\nMarch 2021 - Present (9 years 2 months)\",\"Enfermera con más de 10 años de trayectoria\\nExperiencia\\nHospital Ejemplo, 2011 - 2024\"].map((t)=>profileFrom(t).yrs)})()",
+   "want": [6, 12, 11, 10, 10, 16, 5, 10],
+   "source": "By hand, in 2026: 2020 is 6 years ago, 2015 is 11, 2016 is 10, 2010 is 16 and 2021 is 5. The second and the last CV say 12 and 10.",
+   "from": "A CV with work since 2020 and a degree from 2003 had 24 years of experience. Found in the full test of 1 January 2027 (F4)."
+  },
+  {
    "name": "a date of birth or an age is no year of work, in each usual form, and the years of work still count",
    "run": "[['Nacido en Córdoba el 14 de marzo de 1985. Coach desde 2015'],['Date of birth: 1985-03-14\\nCoach since 2015'],['Fecha de nacimiento\\n14/03/1985\\nCoach 2015'],['Born 14 March 1985. Coach since 2015'],['Edad: 41 años. Coach, 11 años de experiencia'],['Age 41, 11 years of experience'],['Tengo 41 años. Coach desde 2015'],['Tengo 15 años de experiencia'],['Coach desde 2015\\nNacionalidad argentina\\nDesde 2003 en Globant'],['Fecha de nacimiento: 14/03/85\\nCoach desde 2015']].map(([t])=>profileFrom(t).yrs)",
    "want": [
@@ -790,6 +797,14 @@
     "1"
    ],
    "source": "By hand: g has its one gap done. a, b and c close within 12 months, and the MBA takes 24. e reaches 49 and has 40 today, and f has 20. SQL alone frees b. Then Python and PMP free one role each, and Python is a month faster. The longest of the three is PMP with 5 months."
+  },
+  {
+   "name": "the line with the button for every horizon counts only the roles that the button shows",
+   "page": "site/grow.js",
+   "run": "(()=>{const g=(id,you,t)=>({id,you,miss:[t],lift:{[t]:19}}),line=()=>(onScreen('#right').match(/\\d+ more roles? needs? over \\d+ months/)||[''])[0],far=[1,2,3].map((i)=>g('far'+i,20,'Cloud'));grown([g('ok',50,'SQL'),...far]);const r=[line()];grown([g('ok',50,'SQL'),g('mba',50,'MBA'),...far]);r.push(line());tap({h:'0'},{},'click');r.push(line(),R.filter((x)=>x.vis).map((x)=>x.id).sort().join());return r})()",
+   "want": ["", "1 more role need over 12 months", "", "mba,ok"],
+   "source": "By hand. Three roles are below 35 of 100, and the page says that it does not list those. The MBA takes 24 months, so one role is behind the button.",
+   "from": "The button said that it would show 4 roles and showed none. Found in the full test of 1 January 2027 (F5)."
   },
   {
    "name": "the list of roles shows eight at a time, says how many are left, and how many the horizon hides",
@@ -2003,6 +2018,38 @@
    "source": "The comment in fitPages gives the order: old roles down to one line, then long lists down to three, and the two newest roles last, down to three."
   },
   {
+   "name": "an import reads the title and the company from the line above the dates, with and without marks on the bullets",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=(t)=>{const d=heuristic(t);return d.roles.map((r)=>[r.title,r.company,r.start,r.end,r.bullets])};return [f(\"Sam Sample\\nEXPERIENCE\\nAI Lead, Example Software Inc.\\nMarch 2022 - Present\\n- Led 300 people\\n- Ran training\\nEngineering Manager, Sample Apps\\nJune 2017 - February 2022\\n- Cut lead time from 10 days to 3 days\\nEDUCATION\\nBSc, 2008 - 2013\"),f(\"Sam Sample\\nEXPERIENCE\\nAI Lead, Example Software Inc.\\nMarch 2022 - Present\\nLed 300 people\\nRan training\\nEngineering Manager, Sample Apps\\nJune 2017 - February 2022\\nCut lead time from 10 days to 3 days\\nEDUCATION\\nBSc, 2008 - 2013\"),f(\"Ana Ejemplo\\nExperiencia laboral\\nLíder de Calidad, Ejemplo S.A.\\nmarzo de 2022 - Actualidad\\n• Formé a 30 personas\\nAnalista funcional, Consultora Prueba\\nsetiembre 2015 - diciembre 2017\\n• Relevé requerimientos\\nEstudios\\nIngeniería\"),f(\"Ana Ejemplo\\nExperiencia laboral\\nLíder de Calidad, Ejemplo S.A.\\nmarzo de 2022 - Actualidad\\nFormé a 30 personas\\nAnalista funcional, Consultora Prueba\\nsetiembre 2015 - diciembre 2017\\nRelevé requerimientos\\nEstudios\\nIngeniería\")]})()",
+   "want": [[["AI Lead", "Example Software Inc.", "March 2022", "Present", ["Led 300 people", "Ran training"]], ["Engineering Manager", "Sample Apps", "June 2017", "February 2022", ["Cut lead time from 10 days to 3 days"]]], [["AI Lead", "Example Software Inc.", "March 2022", "Present", ["Led 300 people", "Ran training"]], ["Engineering Manager", "Sample Apps", "June 2017", "February 2022", ["Cut lead time from 10 days to 3 days"]]], [["Líder de Calidad", "Ejemplo S.A.", "Mar 2022", "Present", ["Formé a 30 personas"]], ["Analista funcional", "Consultora Prueba", "Sep 2015", "Dec 2017", ["Relevé requerimientos"]]], [["Líder de Calidad", "Ejemplo S.A.", "Mar 2022", "Present", ["Formé a 30 personas"]], ["Analista funcional", "Consultora Prueba", "Sep 2015", "Dec 2017", ["Relevé requerimientos"]]]],
+   "source": "By hand from the made-up text. Word keeps the mark of a bullet out of its text, so the same lines must be read without it. The editor shows Mar 2022 as marzo on a Spanish page.",
+   "from": "A CV with the title and the company above the dates lost its job titles. Found in the full test of 1 January 2027 (F1)."
+  },
+  {
+   "name": "an import reads dates such as 03/2021 and setiembre 2015, and a word such as Marketing is no month",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=(t)=>{const d=heuristic(t);return d.roles.map((r)=>[r.title,r.company,r.start,r.end])};return [f(\"Ana\\nExperiencia\\nAgile Coach - Banco Ejemplo (03/2021 - Actualidad)\\n- Kanban\\nScrum Master - Telco Modelo (01/2018 - 02/2021)\\n- Tres equipos\\nAnalista funcional en Consultora Prueba, setiembre 2015 - dic. 2017\\nAsistente | Comercio Uno | 2012 a 2014\"),f(\"Sam\\nExperience\\nHead of Marketing 2019 - 2020\\nTester at Dos, 11/2016 to 09/2018\\nLead | Uno | Sept 2010 – present\")]})()",
+   "want": [[["Agile Coach", "Banco Ejemplo", "Mar 2021", "Present"], ["Scrum Master", "Telco Modelo", "Jan 2018", "Feb 2021"], ["Analista funcional", "Consultora Prueba", "Sep 2015", "Dec 2017"], ["Asistente", "Comercio Uno", "2012", "2014"]], [["Head of Marketing", "", "2019", "2020"], ["Tester", "Dos", "Nov 2016", "Sep 2018"], ["Lead", "Uno", "Sept 2010", "Present"]]],
+   "source": "By hand from the made-up text. The third month is March, and setiembre is September.",
+   "from": "The company came out as Banco Ejemplo (03/), and a job with such dates became a bullet of another one. Found in the full test of 1 January 2027 (F1)."
+  },
+  {
+   "name": "an import reads the PDF that LinkedIn saves: the name below the side column, and the company above its titles",
+   "page": "site/cv.js",
+   "run": "(()=>{const f=(t)=>{const d=heuristic(t);return [['name','headline','location','email','summary'].map((k)=>d.basics[k]),d.roles.map((r)=>[r.title,r.company,r.start,r.end,r.bullets]),[d.lists.Skills,d.lists.Languages],d.left]};return [f(\"Contact\\nlucia@example.com\\nwww.linkedin.com/in/luciafexample (LinkedIn)\\nTop Skills\\nKanban\\nCoaching\\nLanguages\\nEspañol (Native or Bilingual)\\nLucía Fernández\\nAgile Coach | Kanban | DORA\\nCórdoba, Argentina\\nSummary\\nI help teams.\\nExperience\\nBanco Ejemplo\\nAgile Coach\\nMarch 2021 - Present (5 years 11 months)\\nCórdoba, Argentina\\nCoached 6 teams in Kanban.\\nTelco Modelo\\n5 years 2 months\\nScrum Master\\nJanuary 2018 - February 2021 (3 years 2 months)\\nRan the ceremonies of 3 teams.\\nTester\\nJanuary 2016 - December 2017 (2 years)\\nPage 1 of 2\\nEducation\\nUTN Córdoba\\nIngeniería en Sistemas · (2009 - 2015)\"),f(\"Contactar\\nlucia@example.com\\nwww.linkedin.com/in/luciafexample (LinkedIn)\\nAptitudes principales\\nKanban\\nCoaching\\nLanguages\\nEspañol (Native or Bilingual)\\nLucía Fernández\\nAgile Coach | Kanban | DORA\\nCórdoba, Argentina\\nExtracto\\nAyudo a equipos.\\nExperiencia\\nBanco Ejemplo\\nAgile Coach\\nmarzo de 2021 - Present (5 años 11 meses)\\nCórdoba, Argentina\\nAcompañé a 6 equipos.\\nTelco Modelo\\n5 años 2 meses\\nScrum Master\\nenero de 2018 - febrero de 2021 (3 años 2 meses)\\nFacilité las ceremonias de 3 equipos.\\nTester\\nenero de 2016 - diciembre de 2017 (2 años)\\nPage 1 of 2\\nEducación\\nUTN Córdoba\\nIngeniería en Sistemas · (2009 - 2015)\")]})()",
+   "want": [[["Lucía Fernández", "Agile Coach | Kanban | DORA", "Córdoba, Argentina", "lucia@example.com", "I help teams."], [["Agile Coach", "Banco Ejemplo", "March 2021", "Present", ["Coached 6 teams in Kanban."]], ["Scrum Master", "Telco Modelo", "January 2018", "February 2021", ["Ran the ceremonies of 3 teams."]], ["Tester", "Telco Modelo", "January 2016", "December 2017", []]], [["Kanban", "Coaching"], ["Español (Native or Bilingual)"]], ["Córdoba, Argentina"]], [["Lucía Fernández", "Agile Coach | Kanban | DORA", "Córdoba, Argentina", "lucia@example.com", "Ayudo a equipos."], [["Agile Coach", "Banco Ejemplo", "Mar 2021", "Present", ["Acompañé a 6 equipos."]], ["Scrum Master", "Telco Modelo", "Jan 2018", "Feb 2021", ["Facilité las ceremonias de 3 equipos."]], ["Tester", "Telco Modelo", "Jan 2016", "Dec 2017", []]], [["Kanban", "Coaching"], ["Español (Native or Bilingual)"]], ["Córdoba, Argentina"]]],
+   "source": "By hand from the made-up text. It has the order of the file that LinkedIn saves: contact, skills and languages first. Two titles share one company. A role has no box for a place, so that line is shown.",
+   "from": "The name came out as Contact, and a title as (5 years 11 months). Found in the full test of 1 January 2027 (F1)."
+  },
+  {
+   "name": "an import shows each line that it cannot place, and drops none",
+   "page": "site/cv.js",
+   "run": "(()=>{const t=['Sam Sample','Coach','sam@example.com','Date of birth: 14/03/1985','Experience','A loose sentence about my work.','Agile Coach at Uno, 2020 - Present','- Led six teams','Skills','SQL'],d=heuristic(t.join('\\n')),all=JSON.stringify(d);page({});justImported={name:'f.txt',how:'rules',n:3,left:['<b>odd</b>']};tab='experience';renderLeft();const html=el('#left').innerHTML;return [d.left,t.filter((l)=>!all.includes(l.replace(/^- /,''))).map((l)=>l.slice(0,12)),html.includes('&lt;b&gt;odd'),html.includes('<b>odd')]})()",
+   "want": [["Date of birth: 14/03/1985", "A loose sentence about my work."], ["Experience", "Agile Coach "], true, false],
+   "source": "By hand. The heading and the line of the job are in the record in parts, and each other line is there or in the list.",
+   "from": "An import dropped a line and did not say so. Found in the full test of 1 January 2027 (F1)."
+  },
+  {
    "name": "a resume in plain text is read into roles, dates and lists with its own words",
    "page": "site/cv.js",
    "run": "(()=>{const d=heuristic(['Sam Sample','sam@example.com | +54 11 5555 0000 | linkedin.com/in/sam','Profile','Coach of teams.','Experience','Agile Coach at Uno  Jan 2020 - Present','• Led six teams','across two sites','• Cut delays.','Then more','Tester | Dos | 2015 – Dec 2019','- Wrote tests','Projects','Tool, 2018 to 2019','Education','- BA, 2010'].join('\\n'));return [d.basics,d.roles.map((r)=>[r.title,r.company,r.start,r.end,r.kind,r.bullets]),d.lists]})()",
@@ -2888,6 +2935,13 @@
    "source": "By hand from the weights in matchOf: 40 + 30 + 15 + 15 is all that a role can give. The second has 25 for its other kind of work, 15 for its top pay, 15 as remote, and 8 because it must be checked."
   },
   {
+   "name": "a gap that names a skill closes when the CV has that skill, and a word that nobody knows stays open",
+   "run": "(()=>{fresh([{id:'z'}]);use({skills:['Scrum','ITIL','PMP']});return ['ITIL','PMP asked','ISO 27001','Magic','PhD asked'].filter((g)=>!matchOf(norm({id:'g'+g,t:'x',gaps:[g]})).open.length)})()",
+   "want": ["ITIL", "PMP asked"],
+   "source": "The CV has ITIL and PMP. It has no ISO 27001, and no CV can close Magic or a doctorate.",
+   "from": "A person with PMP read that PMP was missing. Found in the full test of 1 January 2027 (F2)."
+  },
+  {
    "name": "what the person gives a role is counted from the skills, the kind of work, the level and what is asked",
    "run": "(()=>{fresh([{id:'z'}]);const A='Agile Delivery',B='Data & BI',y=(t,yrs,gaps=[],fam=[A])=>{use({yrs});return matchOf(norm({id:'n',t,gaps,fam})).you};return [[y('Scrum',10),y('Senior scrum',4),y('Senior scrum',5),y('Junior scrum',8),y('Junior scrum',7)],[y('Scrum',10,['PhD asked']),y('Scrum',10,['PhD asked','MBA asked','PMP asked'])],[y('Scrum',9,[],[B]),y('Scrum',9,[],['Q',B]),y('Scrum',9,[],['Q'])]]})()",
    "want": [
@@ -3047,6 +3101,13 @@
     ""
    ],
    "source": "By hand from the made-up companies in firms. They have a rating and a guess about their AI, and the board shows neither. A link that is no web address does not open. With no list of companies the card says nothing."
+  },
+  {
+   "name": "the panel of a made-up company says that its news is made up, and names no check on the web",
+   "run": "(()=>{CO=structuredClone(firms);fresh([{id:'u',c:'Uno'}]);const was=MADE,r=[true,false].map((m)=>{MADE=m;const h=coBlock(byId('u'));return [/checked on the web/.test(h),/not verified/.test(h),/A made-up company, with made-up news/.test(h)]});MADE=was;CO=null;return r})()",
+   "want": [[false, false, true], [true, true, false]],
+   "source": "Nobody checks the news of a company that does not exist.",
+   "from": "The panel of a made-up company said that its news was checked on the web. Found in the full test of 1 January 2027 (F7)."
   },
   {
    "name": "about a company where the owner works or worked, the board shows no news and says why",
@@ -3219,6 +3280,20 @@
     "Uno,Dos,Tres,Cuatro"
    ],
    "source": "By hand. Uno is the one with cuts in the news. A company that nobody looked up stays."
+  },
+  {
+   "name": "the suggested approach and the recommendation of a role say the same, also for a person who only looks around",
+   "run": "(()=>{day('2026-12-20');const go=(p)=>{fresh([{id:'z'}]);p&&setProf(p);use({});return [{fam:['Q']},{fam:['Q'],gaps:['PhD asked','MBA asked']},{t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira']},{fam:['Q'],elig:'Remote (check)'}].map((o,i)=>{const j=norm({id:'r'+i,t:'x',s:0,elig:'Argentina',d:'2026-12-20',...o}),r=matchOf(j);return r.m+' '+route(j)[0]+' | '+r.rec.split(/[;,]/)[0]})};const r=[go(),go({kind:'original'})];return [r[0],JSON.stringify(r[0])===JSON.stringify(r[1])]})()",
+   "want": [["43 Keep in Sourced | Keep in Sourced", "32 Low priority | Low priority", "65 Apply today | Apply", "40 Confirm where it hires | Confirm it hires from Argentina"], true],
+   "source": "By hand from the weights in matchOf. With no skill and no other kind of work in common: 11 + 20 = 31, and 0.55 x 31 + 0.3 x 85 = 42.6. Two open requirements take the 20 away: 31.6. The Scrum role gives 71, so 64.6. Below 55 the page says to keep a role, and below 40 that it has a low priority.",
+   "from": "A role with a match of 43 said Apply today, and below it Keep in Sourced. Found in the full test of 1 January 2027 (F3)."
+  },
+  {
+   "name": "with a CV and no profile the match decides which roles are for this week, and a weak match is never one of them",
+   "run": "(()=>{day('2026-12-20');const go=(p)=>{fresh([{id:'weak',t:'x',fam:['Q'],s:90,st:'apply'},{id:'fits',t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira'],s:50,st:'sourced'},{id:'pay',t:'Scrum',fam:['Agile Delivery'],why:['Kanban','Jira'],s:70,st:'apply',pay:[1000,2000,0],mode:'Hybrid'},{id:'mine',t:'x',fam:['Q'],st:'sourced'}],{state:{mine:'apply'}});p&&setProf(p);const at=()=>['weak','fits','pay','mine'].map((id)=>stageOf(byId(id))).join(' ');const r=[at()];use({prefs:{fams:[],floor:0,mode:''}});adapt();r.push(at());use({prefs:{fams:['X'],floor:9000,mode:'remote'}});adapt();r.push(stageOf(byId('pay')));open('fits');r.push(/suggested by your CV match \\(you cover 71 of 100/.test(el('#dlgb').innerHTML));CV=null;adapt();r.push(at());return r};return [go(),go({kind:'original'})]})()",
+   "want": [["apply sourced apply apply", "sourced apply apply apply", "short", true, "apply sourced apply apply"], ["apply sourced apply apply", "apply sourced apply apply", "apply", false, "apply sourced apply apply"]],
+   "source": "By hand. The weak role gives 31 and the Scrum ones 71. A role that gives nothing of what the person wants has 15 for them: 0.55 x 71 + 0.3 x 15 + 0.15 x 70 = 54, below the 55 that the advice asks. What the person moved stays, and the owner's own list stays too.",
+   "from": "A nurse read that an AI role was for this week, because the list had it there for another person. Found in the full test of 1 January 2027 (F3)."
   },
   {
    "name": "the suggested way to apply follows how old the posting is, how many applied and where it hires",
@@ -4260,7 +4335,36 @@
    "from": "A test with thirty new perspectives, 24 December 2026: the Spanish build translated these words, and the board then showed 525 roles that are out of reach."
   },
   {"name": "a title with an HTML code is shown and found as a person reads it, once and never as code", "run": "(()=>{const j=norm({id:'x1',t:'Trust &amp; Safety &lt;b&gt; Lead',c:'Mom&#8217;s Meals',ls:['Remote (remote)','United States - Remote, Remote, Remote','Buenos Aires, Buenos Aires Province']});return [j.t,j.c,hay(j).includes('trust & safety'),esc(j.t).includes('<b>'),j.ls,norm({id:'x2',t:'A &amp;amp; B',c:'C & D'}).t,norm({id:'x3',t:'AT&T',c:'x'}).t,starKey('Trust &amp; Safety','A')===starKey('Trust & Safety','A')]})()", "want": ["Trust & Safety <b> Lead", "Mom’s Meals", true, false, ["Remote", "United States - Remote", "Buenos Aires, Buenos Aires Province"], "A &amp; B", "AT&T", true], "source": "HTML Living Standard, named character references: &amp; is &, &#8217; is ’. A place is written once.", "from": "48 of the 53,625 live roles showed a code such as \"Trust &amp; Safety\", and a search for the words found nothing. Found on 25 December 2026, in the test with one hundred new perspectives."},
-  {"name": "without a CV the Compass gives no number for what a person is good at, and never calls it the weakest", "page": "site/compass.js", "run": "(()=>{const umb=[{name:'Enablement',desc:'',fams:['AI Enablement']}],role=(id,o)=>({id,t:'AI Coach',fam:['AI Enablement'],you:null,s:0,pay:[5000,6000,0],...o}),prof={energy:{},acts:{},themes:[],floor:3000},see=()=>R.map(r=>[r.id,r.blind,r.weak==='G',r.I===Math.round(Math.cbrt(r.sc.L*r.sc.W*r.sc.P)),/Good at \\?</.test(roleHTML(r))]);circles([role('a')],{umb},prof);const none=see();circles([role('a'),role('b',{s:60})],{umb},prof);return [none,R.map(r=>r.blind)]})()", "want": [[["a", true, false, true, true]], [false, false]], "source": "The ring is the root of the circles that are known: the cube root of three of them. When one role has a fit score, a 0 is a real score.", "from": "The page said \"Good at 0\" and \"Weakest: what you are good at\" to a person who gave no CV. Found on 25 December 2026, in the test with one hundred new perspectives."}
+  {"name": "without a CV the Compass gives no number for what a person is good at, and never calls it the weakest", "page": "site/compass.js", "run": "(()=>{const umb=[{name:'Enablement',desc:'',fams:['AI Enablement']}],role=(id,o)=>({id,t:'AI Coach',fam:['AI Enablement'],you:null,s:0,pay:[5000,6000,0],...o}),prof={energy:{},acts:{},themes:[],floor:3000},see=()=>R.map(r=>[r.id,r.blind,r.weak==='G',r.I===Math.round(Math.cbrt(r.sc.L*r.sc.W*r.sc.P)),/Good at \\?</.test(roleHTML(r))]);circles([role('a')],{umb},prof);const none=see();circles([role('a'),role('b',{s:60})],{umb},prof);return [none,R.map(r=>r.blind)]})()", "want": [[["a", true, false, true, true]], [false, false]], "source": "The ring is the root of the circles that are known: the cube root of three of them. When one role has a fit score, a 0 is a real score.", "from": "The page said \"Good at 0\" and \"Weakest: what you are good at\" to a person who gave no CV. Found on 25 December 2026, in the test with one hundred new perspectives."},
+  {
+   "name": "the years in the screening answers are the ones that the CV states, as in the Compass",
+   "page": "site/cv.js",
+   "run": "(()=>{const r=[{title:'a',start:'2015',end:'Present'}],y=(summary,es)=>{page({basics:{summary,es},roles:r});return yearsExp()-(new Date().getFullYear()-2015)};return [y('Coach.'),(page({basics:{summary:'A lead with 9 years in logistics.'},roles:r}),yearsExp()),(page({basics:{summary:'12 años de experiencia en software'},roles:r}),yearsExp()),y('In the last 3 years I led two teams.')]})()",
+   "want": [0, 9, 12, 0],
+   "source": "The first job starts in 2015. The summary of the second says 9 and the one of the third 12.",
+   "from": "The Compass said 12 years and the screening answers said 9 for one CV. Found in the full test of 1 January 2027 (F4)."
+  },
+  {
+   "name": "the panel says why a role is where it is after each move, here or on another device",
+   "run": "(()=>{day('2026-12-10');const b={state:{},notes:{},moved:{},nexts:{},chk:{},stars:{}};fresh([{id:'a',t:'Coach'}],structuredClone(b),5,b);const a=firstLoad(b,5);open('a');const r=[];el('#dlg').classList.contains=()=>true;dlgMove('a','offer');r.push(onScreen('#inB'));return r})()",
+   "want": ["In Offer because: you moved it here on 2026-12-10."],
+   "source": "By hand: the person moved the role to Offer on 10 December.",
+   "from": "The panel said In Sourced because, after the role had moved to Offer. Found in the full test of 1 January 2027 (F6)."
+  },
+  {
+   "name": "the backup file has the day of the person in its name",
+   "page": "site/move.js",
+   "run": "(()=>{let name='';JFMOVE.account=()=>null;JFMOVE.today=()=>'2027-01-01';JFMOVE.download=(n)=>{name=n;return true};moving('save')();return name})()",
+   "want": "job-funnel-data-2027-01-01.json",
+   "source": "The board gives the day of the clock of the person, as its dates have it. In the evening of Córdoba the day of Greenwich is the next one.",
+   "from": "At 21:54 on 1 January the file said 2 January. Found in the full test of 1 January 2027 (F9)."
+  },
+  {
+   "name": "the example CV says that it is invented, ranks the roles, and never takes the place of a CV of the person",
+   "run": "(()=>{day('2026-12-10');fresh([{id:'a',t:'Scrum',why:['Kanban'],fam:['Agile Delivery']}]);useRec({v:1,wiped:true,basics:{},roles:[]});const has=()=>/id=\"cvEx\"/.test(el('#dlgb').innerHTML),on=()=>tap({},{id:'cvEx'},'click','#dlg');cvPanel();const r=[has()];on();r.push(/made-up person/.test(CV.label),CV.yrs,CV.skills.includes('Scrum'),has(),/made-up person/.test(el('#cvst').textContent));CV.label='mine.pdf';on();r.push(CV.label);CV=null;useRec({v:1,basics:{name:'Sam'},roles:[]});cvPanel();r.push(has());on();r.push(CV);useRec({v:1,wiped:true,basics:{},roles:[]});return r})()",
+   "want": [true, true, 10, true, false, true, "mine.pdf", false, null],
+   "source": "By hand. The example says 10 years. A CV in the board, or a record in the CV view, belongs to the person."
+  }
  ],
  "known": []
 }

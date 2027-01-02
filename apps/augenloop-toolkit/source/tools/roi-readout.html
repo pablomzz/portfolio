@@ -176,9 +176,9 @@ function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(x){var n=parseFloat(x);return isFinite(n)?n:null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v)state=s}catch(e){}
-  if(!Array.isArray(state.ex))state.ex=[].concat.apply([],FIELDS.map(function(f){return ['b','a'].filter(function(p){var x=(SAMPLE[f[0]]||{})[p];return x!=null&&(state.v[f[0]]||{})[p]===x}).map(function(p){return f[0]+'.'+p})}))}   // saved before the page kept the list
-
+function load(){var had=false;try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v){state=s;had=true}}catch(e){}
+  if(!Array.isArray(state.ex))state.ex=[].concat.apply([],FIELDS.map(function(f){return ['b','a'].filter(function(p){var x=(SAMPLE[f[0]]||{})[p];return x!=null&&(state.v[f[0]]||{})[p]===x}).map(function(p){return f[0]+'.'+p})}))   // saved before the page kept the list
+  return had}
 function buildInputs(){
   var half=Math.ceil(FIELDS.length/2),h='<tr><th>Metric</th><th>Before</th><th>After</th><th>Source</th></tr>';
   var a=h,b=h,last='';
@@ -214,6 +214,7 @@ function g(k,p){var o=state.v[k];var v=o&&o[p]!=null?o[p]:null;if(v==null)return
   if(v<0){addW(lab+' is negative ('+v+') — ignored. Enter 0 or a positive number.');return null}
   if(k==='saved'){if(v>168){addW('Time saved '+v+' h/week is impossible (a week has 168 h) — capped at 168. Check the input.');return 168}if(v>10)addW('Time saved '+v+' h/week is above 10 h — implausible for self-report; the value range is likely inflated.')}
   if((k==='aiPr'||k==='cfr'||k==='rework')&&v>100){addW(lab+' is above 100% — capped at 100.');return 100}
+  if(k==='survey'&&(v<1||v>5)){addW(lab+' goes from 1 to 5, so '+v+' was left out.');return null}
   if(k==='workweeks'&&v>52){addW('Working weeks capped at 52.');return 52}
   return v}
 function addW(m){if(WARN.indexOf(m)<0)WARN.push(m)}
@@ -251,8 +252,8 @@ function compute(){
   var D={};['lead','cycle','deploys','cfr','rework','survey','seats','wau','aiPr'].forEach(function(k){D[k]=delta(k)});r.D=D;
   // quality guardrail: if CFR or rework got worse, haircut value
   var qWorse=(D.cfr&&D.cfr.worse)||(D.rework&&D.rework.worse);
-  var flowBetter=(D.cycle&&D.cycle.better)||(D.lead&&D.lead.better);
-  r.qWorse=!!qWorse;r.flowBetter=!!flowBetter;
+  var up=(D.cycle&&D.cycle.better)||(D.lead&&D.lead.better),down=(D.cycle&&D.cycle.worse)||(D.lead&&D.lead.worse),flowBetter=up&&!down;   // one of the two faster and the other slower is no gain
+  r.qWorse=!!qWorse;r.flowBetter=!!flowBetter;r.mixed=!!(up&&down);
   r.qf=qWorse?0.75:1; // guardrail factor
   var W=g('workweeks','a')||44; // working weeks/yr (editable)
   r.W=W;
@@ -297,7 +298,7 @@ function render(){
   WARN=[];var left=leftTxt(),r=r_=compute(),org=state.org||'Your org',now=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
   el('sampleTag').hidden=!state.sample;
   var vc=confidence('saved');var valConf=r.gross==null?'—':r.flowBetter?(vc.lvl==='High'?'Medium':vc.lvl):'Low';
-  var sayConf=SAY[valConf]||valConf,confWhy=r.gross==null?'Not enough inputs to rate.':sayConf+': value rests on self-reported time saved ('+vc.why+')'+(r.flowBetter?'; telemetry shows a flow gain, which caps it at Medium':'; no telemetry flow gain backs it up')+(r.qWorse?'; quality regressed':'')+'.';
+  var sayConf=SAY[valConf]||valConf,confWhy=r.gross==null?'Not enough inputs to rate.':sayConf+': value rests on self-reported time saved ('+vc.why+')'+(r.flowBetter?'; telemetry shows a flow gain, which caps it at Medium':r.mixed?'; telemetry is mixed: one time got shorter and the other one longer':'; no telemetry flow gain backs it up')+(r.qWorse?'; quality regressed':'')+'.';
   r.valConf=valConf;r.confWhy=confWhy;
   var w=el('warns');w.hidden=!WARN.length;w.innerHTML=WARN.length?'<b>Check inputs:</b><ul class="tight">'+WARN.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'';
   var th='<tr><th>Metric</th><th>Before</th><th>After</th><th>Δ</th><th>Conf.</th></tr>';
@@ -349,9 +350,9 @@ function toMd(r,org,now,valConf){
   [['lead','Lead time (days)'],['cycle','PR cycle time (h)'],['deploys','Deploys / week'],['cfr','Change failure rate (%)'],['rework','Rework (%)'],['survey','DevEx score (1–5)']].forEach(function(x){L.push(mdRow(x[0],x[1]))});
   L.push('\n## Value range (annual)');
   if(r.val){
-    L.push('- Conservative: '+money(r.val.c)+(r.roi?' ('+fmt(r.roi.c,1)+'× cost)':''));
-    L.push('- Likely: '+money(r.val.l)+(r.roi?' ('+fmt(r.roi.l,1)+'× cost)':''));
-    L.push('- Optimistic: '+money(r.val.o)+(r.roi?' ('+fmt(r.roi.o,1)+'× cost)':''));
+    L.push('- Conservative: '+money(r.val.c)+(r.roi&&r.cost?' ('+fmt(r.roi.c,1)+'× cost)':''));
+    L.push('- Likely: '+money(r.val.l)+(r.roi&&r.cost?' ('+fmt(r.roi.l,1)+'× cost)':''));
+    L.push('- Optimistic: '+money(r.val.o)+(r.roi&&r.cost?' ('+fmt(r.roi.o,1)+'× cost)':''));
     if(r.net)L.push('- **Likely value '+money(r.val.l)+' − total cost '+money(r.cost)+' = '+money(r.net.l)+' net**'+(r.qWorse?' (quality regressed — value at risk; −25% haircut applied)':''));
     L.push('- Total annual cost: '+money(r.cost)+' (licences '+money(r.licCost)+' + enablement '+money(r.enable||0)+'). Value confidence: '+(SAY[valConf]||valConf)+' — '+r.confWhy);
     L.push('- Gross self-reported (undiscounted, not a value claim): '+money(r.gross));
@@ -368,8 +369,8 @@ function loadSample(){
   FIELDS.forEach(function(f){var s=SAMPLE[f[0]]||{};['b','a'].forEach(function(p){if(s[p]!=null)state.ex.push(f[0]+'.'+p)});state.v[f[0]]={b:s.b!=null?s.b:null,a:s.a!=null?s.a:null,s:f[6]}});
   fillInputs();render();save();
 }
-buildInputs();load();
-if(!state.v||!Object.keys(state.v).length)loadSample();else{fillInputs();render()}
+buildInputs();
+if(!load())loadSample();else{fillInputs();render()}
 el('loadSample').addEventListener('click',function(){if(!state.sample&&Object.keys(state.v).some(function(k){return state.v[k].a!=null||state.v[k].b!=null})&&!confirm('Replace what you typed with the sample?'))return;loadSample()});
 el('clearAll').addEventListener('click',function(){if((state.org||Object.keys(state.v||{}).length)&&!confirm('Clear all your numbers?'))return;state={org:'',sample:false,v:{}};fillInputs();render();save()});
 el('printBtn').addEventListener('click',function(){window.print()});

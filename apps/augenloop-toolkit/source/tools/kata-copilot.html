@@ -181,7 +181,7 @@ var Q=[
  {id:'when',t:'When can we go and see what we have learned from taking that step?',h:'Soon: ideally within days. Short cycles = fast learning.'}
 ];
 function blank(){return{sample:false,team:'',challenge:'',cycle:1,step:0,
- target:{desc:'',metric:'',value:'',unit:'',date:''},
+ target:{desc:'',metric:'',value:'',unit:'',date:'',base:''},
  actual:{desc:'',value:'',reflect:''},
  obstacles:[],current:null,
  draft:{step:'',expect:'',size:'',when:''},
@@ -293,8 +293,14 @@ function checks(id){
 }
 var SL={open:'Open',working:'Working on',done:'Cleared'};
 function obs(id){for(var i=0;i<S.obstacles.length;i++)if(S.obstacles[i].id===id)return S.obstacles[i];return null}
-function gap(){var tv=parseFloat(S.target.value),av=parseFloat(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
- var g=Math.abs(av-tv);return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
+// The start of the team says which way the target is. Without a start, the sign in the sentence says it.
+function way(){var t=S.target,b=num(t.base),v=num(t.value),m=/[≤≥]/.exec(t.desc||'');return !isNaN(b)&&b!==v?(v<b?-1:1):m?(m[0]==='≤'?-1:1):0}
+var SHORT={h:'hour',hr:'hour',hora:'hour',d:'day',dia:'day',min:'minute',minuto:'minute'};
+function unit(u){var k=String(u||'').toLowerCase().normalize('NFD').replace(/[^a-z%€]/g,'').replace(/s$/,'');return SHORT[k]||k}
+function num(v){return parseFloat(String(v).replace(',','.'))}
+function gap(){var tv=num(S.target.value),av=num(S.actual.value);if(isNaN(tv)||isNaN(av))return null;
+ var g=Math.abs(av-tv),d=way();if(d&&d*(av-tv)>=0)return{tv:tv,av:av,g:0,reached:true,txt:'none (reached!)'};return{tv:tv,av:av,g:g,txt:g.toFixed(g%1?1:0)+' '+(S.target.unit||'')+' ('+(av>tv?'need to decrease':av<tv?'need to increase':'reached!')+')'}}
+function drop(id){var o=obs(id);if(!o||!confirm('Delete the obstacle "'+o.text+'"?'))return;S.obstacles=S.obstacles.filter(function(x){return x.id!==id});if(S.current===id)S.current=null;save();renderQ();renderSteps()}
 function followUp(id){
  var t=S.target,f={
   target:'If you reached '+(t.value||'the target')+' '+(t.unit||'')+', how would the team work differently? What would we see?',
@@ -338,7 +344,7 @@ function addOb(){var v=$('o_new').value.trim();if(!v)return;var id=S.obstacles.r
 $('qpane').addEventListener('click',function(e){var b=e.target;
  if(b.id==='o_add')addOb();
  if(b.dataset.done){var o=obs(+b.dataset.done);o.status=o.status==='done'?'open':'done';if(o.status==='done'&&S.current===o.id)S.current=null;save();renderQ();renderSteps()}
- if(b.dataset.del){S.obstacles=S.obstacles.filter(function(o){return o.id!==+b.dataset.del});if(S.current===+b.dataset.del)S.current=null;save();renderQ();renderSteps()}
+ if(b.dataset.del)drop(+b.dataset.del)
  if(b.id==='closeExp'){var lo=lastOpen();if(!lo.result.trim()){toast('Record what actually happened first');return}lo.status='closed';save();renderQ();toast('PDCA record closed')}
  if(b.id==='commit'){var bad=['step','when'].some(function(k){return checks(k).some(function(c){return c.k==='warn'})});
   if(!S.draft.step.trim()||!S.draft.expect.trim()||!S.draft.when){toast('Fill step, expectation and date');return}
@@ -352,7 +358,7 @@ $('next').onclick=function(){if(S.step<4){S.step++;save();renderQ();renderSteps(
 
 /* ---------- storyboard ---------- */
 function renderBoard(){var t=S.target,a=S.actual,g=gap(),pct=0;
- if(g){var base=null;/* progress relative to first-known actual */pct=g.av===g.tv?100:Math.max(4,Math.min(100,100-g.g/Math.max(Math.abs(g.tv),Math.abs(g.av))*100))}
+ if(g){var base=null;/* progress relative to first-known actual */pct=g.reached||g.av===g.tv?100:Math.max(4,Math.min(100,100-g.g/Math.max(Math.abs(g.tv),Math.abs(g.av))*100))}
  var h='<div class="card box"><span class="pill">Challenge</span><h3 style="margin-top:8px">'+esc(S.challenge||'—')+'</h3><p class="hint">'+esc(S.team)+'</p></div>';
  h+='<div class="card box"><span class="pill ok">Target condition</span><h3 style="margin-top:8px">'+esc(t.metric||'—')+': '+esc(t.value)+' '+esc(t.unit)+'</h3><p class="hint">'+esc(t.desc)+'<br>By '+esc(t.date||'—')+'</p></div>';
  h+='<div class="card box"><span class="pill warn">Actual condition</span><h3 style="margin-top:8px">'+esc(a.value||'—')+' '+esc(t.unit)+'</h3><p class="hint">'+esc(a.desc)+'</p>'+(g?'<div class="gap" role="img" aria-label="Closeness to target '+Math.round(pct)+'%"><span style="width:'+pct+'%"></span></div><p class="mono">Gap: '+esc(g.txt)+'</p>':'')+'</div>';
@@ -397,7 +403,7 @@ function renderDue(){var lo=lastOpen(),el=$('due');if(!lo){el.innerHTML='<b>Next
 $('due').addEventListener('click',function(e){if(e.target.id==='goReflect'){S.step=1;save();tab('session');renderQ();renderSteps();renderDue()}});
 function checkImport(){var r;try{r=JSON.parse(localStorage.getItem('augenloop.handoff.tc')||'null')}catch(e){r=null}if(!r){$('imp').innerHTML='';return}
  $('imp').innerHTML='<div class="imp"><b>Target condition from the generator</b><br>'+esc(r.statement)+'<div class="bar" style="margin-top:10px"><button class="primary" id="impYes">Use as target (new storyboard)</button><button id="impNo">Dismiss</button></div></div>'}
-function applyTC(r){var real=r.base!=null&&r.base!==''&&r.baseMeasured!==false,cc=r.current&&typeof r.current==='object'?r.current:{};S=blank();S.sample=!!r.sample;S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||''};
+function applyTC(r){var real=r.base!=null&&r.base!==''&&r.baseMeasured!==false,cc=r.current&&typeof r.current==='object'?r.current:{};S=blank();S.sample=!!r.sample;S.challenge=r.challenge||'';S.target={desc:r.statement||'',metric:r.metric||'',value:String(r.value==null?'':r.value),unit:r.unit||'',date:r.date||'',base:r.base==null?'':String(r.base)};
  /* hypotheses from the generator arrive as open candidates; the example step is NOT pre-filled — decide it after going to see */
  S.obstacles=(r.obstacles||[]).map(function(t,i){return{id:i+1,text:String(typeof t==='string'?t:(t&&(t.text||t.obstacle))||'')+' (hypothesis)',status:'open'}}).filter(function(o){return o.text!==' (hypothesis)'});S.step=1;
  if(real){S.actual.value=String(r.base);var seen=(cc.observations||[]).join('; ');S.actual.desc=seen?seen+(cc.date?' (measured '+cc.date+')':''):''}
@@ -406,7 +412,7 @@ $('imp').addEventListener('click',function(e){if(e.target.id==='impNo'){try{loca
  if(e.target.id==='impYes'){try{applyTC(JSON.parse(localStorage.getItem('augenloop.handoff.tc')))}catch(x){toast('Could not read handoff')}}});
 $('impOpen').onclick=function(){$('pasteBox').classList.remove('hidden');$('pasteTxt').focus()};
 $('pasteNo').onclick=function(){$('pasteBox').classList.add('hidden');$('obsChoice').classList.add('hidden');pendingObs=null};
-function dec(t){return JSON.parse(decodeURIComponent(escape(atob(t.split(/\s|`/)[0]))))}
+function dec(t){return JSON.parse(decodeURIComponent(escape(atob(t.split('`')[0].replace(/\s+/g,'')))))}
 function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim()}
 function near(a,b){var A=norm(a).split(' ').filter(function(w){return w.length>2}),B=norm(b).split(' ').filter(function(w){return w.length>2});if(!A.length||!B.length)return false;
  var inB={};B.forEach(function(w){inB[w]=1});var c=A.filter(function(w){return inB[w]}).length;return c/Math.max(A.length,B.length)>=0.6}
@@ -429,14 +435,15 @@ function applyObs(fresh){var list=pendingObs||[];pendingObs=null;$('obsChoice').
 $('obsAdd').onclick=function(){applyObs(false)};$('obsNew').onclick=function(){if(confirm('Start a new storyboard? The current one will be replaced.'))applyObs(true)};
 function importCC(v){var r;try{r=dec(v.slice(v.indexOf('AUGENLOOP-CC:')+13))}catch(x){toast('That text could not be read');return}
  if(!r||typeof r.value!=='number'){toast('No current condition value found');return}
+ if(S.target.unit&&r.unit&&unit(S.target.unit)!==unit(r.unit)){toast('The code is in '+r.unit+' and the target in '+S.target.unit+'. Type the value in '+S.target.unit+'.');return}
  if(S.target.metric&&r.metric&&norm(S.target.metric)!==norm(r.metric)&&!confirm('The code measures "'+r.metric+'" but the target uses "'+S.target.metric+'". Use it as the actual condition anyway?'))return;
  if(!confirm('Set the actual condition to '+r.value+' '+(r.unit||'')+' (measured '+(r.date||'?')+')?'))return;
- S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
+ S.actual.value=String(r.value);var obsv=(r.observations||[]).join('; ');if(r.sample)S.actual.desc=(obsv?obsv+' ':'')+'(sample data, not measured)';else if(obsv)S.actual.desc=obsv+(r.date?' (measured '+r.date+')':'');
  if(!S.target.metric&&r.metric){S.target.metric=r.metric;S.target.unit=r.unit||''}if(!S.team&&r.team)S.team=r.team;
  S.step=1;save();tab('session');renderAll();$('pasteTxt').value='';$('pasteBox').classList.add('hidden');toast('Current condition imported')}
 $('pasteGo').onclick=function(){var v=$('pasteTxt').value.trim();if(v.indexOf('AUGENLOOP-OBS:')>=0){importObs(v);return}if(v.indexOf('AUGENLOOP-CC:')>=0){importCC(v);return}var i=v.indexOf('AUGENLOOP-TC:');if(i<0){toast('Paste AUGENLOOP-TC:, AUGENLOOP-OBS: or AUGENLOOP-CC: text');return}
- try{var r=JSON.parse(decodeURIComponent(escape(atob(v.slice(i+13).split(/\s/)[0]))));if(!r||!r.statement)throw 0;
-  if((S.log.length||S.obstacles.length||S.target.desc)&&!confirm('A target condition starts a new storyboard and replaces the current one'+(S.sample?' (sample data)':'')+'. Continue?'))return;applyTC(r);$('pasteTxt').value='';$('pasteBox').classList.add('hidden')}catch(x){toast('That text could not be read')}};
+ try{var r=JSON.parse(decodeURIComponent(escape(atob(v.slice(i+13).replace(/\s+/g,'')))));if(!r||!r.statement)throw 0;
+  if((S.log.length||S.obstacles.length||S.target.desc)&&!confirm('A target condition starts a new storyboard and replaces the current one'+(S.sample?' (sample data)':'')+'. Continue?'))return;applyTC(r);$('pasteTxt').value='';$('pasteBox').classList.add('hidden')}catch(x){if(x.asked)throw x;toast('That text could not be read')}};
 var _ra=renderAll;renderAll=function(){_ra();renderDue();tick()};
 load();renderAll();checkImport();
 })();

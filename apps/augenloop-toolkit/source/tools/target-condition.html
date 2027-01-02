@@ -78,7 +78,7 @@ input[type=range]{min-height:24px}
 <p id="ccMsg" role="status" class="hint"></p>
 <div class="grid g3" style="margin-top:6px">
  <div><label class="l" for="ccMetric">Metric you measured</label><input type="text" id="ccMetric" placeholder="e.g. Median lead time for changes"></div>
- <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1;min-width:90px"><label class="l" for="ccVal">Value</label><input type="number" step="any" id="ccVal" placeholder="e.g. 9"></div><div style="flex:1;min-width:90px"><label class="l" for="ccUnit">Unit</label><input type="text" id="ccUnit" placeholder="e.g. days"></div></div>
+ <div class="row" style="gap:8px;align-items:flex-end"><div style="flex:1;min-width:90px"><label class="l" for="ccVal">Value</label><input type="number" step="any" id="ccVal" aria-describedby="matchInfo" placeholder="e.g. 9"></div><div style="flex:1;min-width:90px"><label class="l" for="ccUnit">Unit</label><input type="text" id="ccUnit" placeholder="e.g. days"></div></div>
  <div><label class="l" for="ccDate">Measured on</label><input type="date" id="ccDate"></div>
 </div>
 <div class="grid" style="margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
@@ -161,7 +161,9 @@ function toks(s){return (s||"").toLowerCase().replace(/[^a-z0-9áéíóúñ\s-]/
 function stem(w){return w.replace(/(ing|ed|es|s)$/,"")}
 function scoreP(p,ws){var kw=p[1].split(" ").map(stem),sc=0;ws.forEach(function(w){var s=stem(w);if(kw.indexOf(s)>=0)sc+=2;else if(kw.some(function(k){return k.length>3&&(k.indexOf(s)===0||s.indexOf(k)===0)}))sc+=1});return sc}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
-function fmt(n){return Math.abs(n)>=10?Math.round(n):Math.round(n*10)/10}
+function fmt(n){return Math.abs(n)>=10?Math.round(n):Math.abs(n)>=1?Math.round(n*10)/10:+n.toPrecision(2)}   // a target may be rounded, but never down to zero
+// The ends of a scale, and where a suggestion stops. Above that the target holds what the team has.
+function scale(u){return /^%/.test(u)?{lo:0,hi:100,cap:95}:/^pts/.test(u)?{lo:1,hi:5,cap:4.5}:{lo:0,hi:Infinity,cap:Infinity}}
 function lc1(x){return /^[A-Z][A-Z0-9]/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1)}
 function procClause(p,pt){return pt.indexOf("%")>=0?"the share of "+lc1(p)+" is "+pt:lc1(p)+" is "+pt}
 // The units as a person reads them. BASE and the library use the names.
@@ -176,14 +178,27 @@ function ownWords(s){return toks(s).map(stem).filter(function(w,i,l){return (w.l
 function ccFor(p,cc){if(!cc||cc.value==null||isNaN(cc.value))return null;if(normU(cc.unit)!==normU(p[3])&&normU(cc.unit)!==normU(un(p[3])))return null;var mw=ownWords(cc.metric),ow=ownWords(p[2]),hits=ow.filter(function(w){return mw.indexOf(w)>=0}).length;return hits*2>ow.length||(ow.length===2&&hits===1&&mw.length===1)?cc:null}
 function build(p,weeks,start,base,cc){
  var m=ccFor(p,cc);if(m)base=+m.value;
- var unit=p[3],dir=p[4],rel=p[5]*Math.min(1.6,Math.sqrt(weeks/8)),b=base!=null?base:(BASE[unit]!=null?BASE[unit]:10),t;
- if(dir<0)t=b*(1-Math.min(rel,0.8));else if(unit.indexOf("%")===0)t=Math.min(95,b*(1+rel));else t=b*(1+rel);
+ var unit=p[3],dir=p[4],rel=p[5]*Math.min(1.6,Math.sqrt(weeks/8)),b=base!=null?base:(BASE[unit]!=null?BASE[unit]:10),t,cap=scale(unit).cap,there=dir<0?b===0:b>=cap;
+ if(there)t=b;else t=fmt(dir<0?b*(1-Math.min(rel,0.8)):b===0?(cap===95?10:1):Math.min(cap,b*(1+rel)));
+ var from=m?b:fmt(b);
  var date=addDays(start,weeks*7);
- var real=!!m&&!m.sample,bl=real?"measured "+fmt(b)+" "+un(unit)+(m.date?" on "+m.date:""):"~"+fmt(b)+" "+un(unit)+", sample baseline";
- return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:fmt(b),measured:real,baseLabel:bl,target:fmt(t),process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
-  statement:"By "+date+", "+lc1(p[2])+" is "+(dir<0?"≤ ":"≥ ")+fmt(t)+" "+un(unit)+" (from "+bl+"), while "+procClause(p[6],p[7])+"."};
+ var real=!!m&&!m.sample,bl=real?"measured "+from+" "+un(unit)+(m.date?" on "+m.date:""):"~"+from+" "+un(unit)+", sample baseline";
+ return {theme:p[0],outcome:p[2],unit:un(unit),dir:dir,base:from,measured:real,baseLabel:bl,target:t,process:p[6],ptarget:p[7],date:date,observable:p[8],obstacles:p[9].slice(),experiment:p[10],
+  statement:there?"By "+date+", "+lc1(p[2])+" is still "+(dir<0?"≤ ":"≥ ")+t+" "+un(unit)+" (already there: "+bl+"), while "+procClause(p[6],p[7])+".":
+   "By "+date+", "+lc1(p[2])+" is "+(dir<0?"≤ ":"≥ ")+t+" "+un(unit)+" (from "+bl+"), while "+procClause(p[6],p[7])+"."};
 }
-var state=load();
+// The sentence belongs to the team. The number and the date in it go to the code and to the files, so that all of them say the same.
+function sync(it){var s=String(it.statement||""),at=s.toLowerCase().indexOf(String(it.process||"").toLowerCase()),d=s.match(/\b20\d\d-\d\d-\d\d\b/);if(at>0)s=s.slice(0,at);
+ s=s.replace(/\b20\d\d-\d\d-\d\d\b/g,"").replace(/\((?!\s*[≤≥<>])[^()]*(\([^()]*\)[^()]*)*\)/g,"");
+ var unit=function(w){return normU(w==="%"?"%":w)},mine=normU(String(it.unit).split(" ")[0]),m=s.match(/([≤≥<>])=?\s*(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)?/i),n=null;
+ if(m){var other=m[3]&&/^(%|hour|day|minute|week|month|semana|mese?)$/.test(unit(m[3]))&&unit(m[3])!==mine;if(!other&&/[≤<]/.test(m[1])===it.dir<0)n=m[2]}
+ else s.replace(/(-?\d[\d.,]*)\s*(%|€|[a-zà-ÿ]+)/gi,function(x,v,w){if(n===null&&unit(w)===mine)n=v});
+ if(n!==null){n=n.replace(/[.,]+$/,"");n=/^-?[1-9]\d{0,2}([.,]\d{3})+$/.test(n)?n.replace(/[.,]/g,""):n.replace(",",".");n=isFinite(n)?+n:null}
+ if(n!==null)it.target=n;if(d)it.date=d[0];it.unread=n===null?"number":d?"":"date";return it}
+function goal(it){return (it.dir<0?"≤ ":"≥ ")+it.target+" "+it.unit}
+function wrong(it){var c=scale(it.unit),t=+it.target;if(t<c.lo||t>c.hi)return c.hi===Infinity?"A target for this metric cannot be below 0.":"This metric goes from "+c.lo+" to "+c.hi+".";
+ return it.measured&&it.dir*(t-it.base)<0?"The team has "+it.base+" "+it.unit+" today, and this target asks for less.":""}
+var state=load();(state.items||[]).forEach(sync);
 function readCC(){var v=$("ccVal").value,o={v:1,metric:$("ccMetric").value.trim(),unit:$("ccUnit").value.trim(),value:v===""?null:+v,date:$("ccDate").value,team:$("ccTeam").value.trim(),observations:$("ccObs").value.split("\n").map(function(x){return x.trim()}).filter(Boolean)};if(state&&state.cc&&state.cc.steps)o.steps=state.cc.steps;if(state&&state.cc&&state.cc.sample&&state.cc.value===o.value)o.sample=true;return (o.metric||o.value!=null||o.observations.length)?o:null}
 function fillCC(c){c=c||{};$("ccMetric").value=c.metric||"";$("ccUnit").value=c.unit||"";$("ccVal").value=c.value!=null&&!isNaN(c.value)?c.value:"";$("ccDate").value=c.date||"";$("ccTeam").value=c.team||"";$("ccObs").value=(c.observations||[]).join("\n")}
 function importCC(){var raw=$("ccCode").value.trim(),msg=$("ccMsg");msg.className="hint";$("ccCode").removeAttribute("aria-invalid");var bad=function(){msg.className="ccbad";$("ccCode").setAttribute("aria-invalid","true")};
@@ -197,7 +212,10 @@ function generate(){
  $("ch").toggleAttribute("aria-invalid",false);if(!ch){$("ch").setAttribute("aria-invalid","true");$("ch").setAttribute("aria-describedby","matchInfo");$("ch").focus();$("matchInfo").textContent="Add a challenge first.";return}
  if($("ccMsg").className==="ccbad"){$("ccMsg").className="hint";$("ccMsg").textContent="";$("ccCode").removeAttribute("aria-invalid")}
  var cc=readCC(),ws=toks(ch+" "+pain+" "+(cc?cc.metric:""));
+ $("ccVal").removeAttribute("aria-invalid");
  var ranked=L.map(function(p,i){return {p:p,s:scoreP(p,ws)+(scoreP(p,toks(ch))*0.5)+(ccFor(p,cc)?3:0),i:i,m:!!ccFor(p,cc)}}).sort(function(a,b){return b.s-a.s||a.i-b.i});
+ var hit=ranked.filter(function(r){return r.m})[0],lim=hit&&scale(hit.p[3]);
+ if(hit&&(cc.value<lim.lo||cc.value>lim.hi)){$("ccVal").setAttribute("aria-invalid","true");$("ccVal").focus();$("matchInfo").textContent=lim.hi===Infinity?"This metric cannot be below 0. Check the value.":"This metric goes from "+lim.lo+" to "+lim.hi+". Check the value.";return}
  var own=cc&&cc.metric?ranked.filter(function(r){return r.m})[0]:null;if(own)ranked=[own].concat(ranked.filter(function(r){return r!==own}));   // what you measured comes first
  var picks=[],themes={};
  ranked.forEach(function(r){if(picks.length<3&&!themes[r.p[0]]&&r.s>0){picks.push(r);themes[r.p[0]]=1}});
@@ -215,15 +233,15 @@ function smart(it,ch){
  var s=it.statement||"",low=s.toLowerCase(),r={};
  r.S=s.length>=40&&/(time|rate|%|share|number|count|median|mean|per|days|hours|score|cost|tiempo|tasa|proporci|porcentaje|cantidad|mediana|promedio|por |días|horas|puntaje|costo)/i.test(s);
  var nums=(s.match(/\d+(\.\d+)?/g)||[]).filter(function(n){return !/^20\d\d$/.test(n)});
- r.M=nums.length>0&&/(≤|≥|<|>|at least|at most|under|below|above|como mínimo|como máximo|menos de|más de|%|\d)/.test(s);
+ r.M=nums.length>0&&it.unread!=="number"&&/(≤|≥|<|>|at least|at most|under|below|above|como mínimo|como máximo|menos de|más de|%|\d)/.test(s);
  var pc=s.match(/(\d+(\.\d+)?)\s*%/g)||[];
  var core=it.ptarget?s.split(it.ptarget).join(""):s;pc=core.match(/(\d+(\.\d+)?)\s*%/g)||[];
  var extreme=pc.some(function(x){var v=parseFloat(x);return v>=100||v===0})||/zero|never|always|all bugs|cero|nunca|siempre|todos los errores/i.test(s);
  var base=parseFloat(it.base),tg=parseFloat(it.target),ratio=(base&&tg)?Math.max(base/tg,tg/base):1;
- r.A=!extreme&&ratio<=5;
+ var off=wrong(it);r.A=!extreme&&!off&&ratio<=5;
  var cw=toks(ch).map(stem);r.R=cw.length===0||(it.rel>0&&low.indexOf(it.outcome.toLowerCase())>=0)||cw.some(function(w){return w.length>2&&(low.indexOf(w)>=0)})||toks(it.theme+" "+it.outcome).some(function(w){return cw.indexOf(stem(w))>=0})||/\b(lead|ai|quality|incident|review|deploy|onboard|focus|ia|calidad|revisi|despliegue|incorporaci|foco)/.test(low)&&scoreP(["",low],toks(ch))>0;
  r.T=/\b20\d\d-\d\d-\d\d\b|\bby (end of |q[1-4]|week|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d)|\bpara (el |la |fin|ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic|\d)/i.test(s);
- var tips={S:"Name one concrete metric (e.g. 'median lead time').",M:"Add a number and a direction (≤ / ≥).",A:"Avoid 0%/100%/'never'; keep the stretch under ~5× baseline.",R:"Connect it to words from your challenge.",T:"Add a date, e.g. 'By "+addDays(Date.now(),56)+"'."};
+ var tips={S:"Name one concrete metric (e.g. 'median lead time').",M:"Add a number and a direction (≤ / ≥).",A:off||"Avoid 0%/100%/'never'; keep the stretch under ~5× baseline.",R:"Connect it to words from your challenge.",T:"Add a date, e.g. 'By "+addDays(Date.now(),56)+"'."};
  return {r:r,tips:tips,n:Object.keys(r).filter(function(k){return r[k]}).length};
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -232,10 +250,10 @@ function render(){
  var out=$("out");if(!state.items||!state.items.length){out.innerHTML="";$("exp").hidden=true;return}
  var h='<h2 id="outH" tabindex="-1" style="margin:6px 4px 12px">3 · Candidate target conditions <span class="mono">drag or use arrows to rank</span></h2><div class="grid cands">';
  state.items.forEach(function(it,i){var sm=smart(it,state.ch);
-  h+='<article class="card tc fade" draggable="true" data-i="'+i+'"><div class="top"><div class="row"><span class="handle" aria-hidden="true">⠿</span><span class="rank">#'+(i+1)+'</span><span class="tag">'+esc(it.theme)+'</span><span class="tag">by '+esc(it.date)+'</span></div><div class="row"><button class="btn sm" data-kata="'+i+'" data-dest="copilot">Coach in Kata Copilot →</button><button class="btn sm ghost" data-kata="'+i+'" data-dest="board">Add to Kata Board →</button><button class="btn sm ghost" data-up="'+i+'" aria-label="Move target condition '+(i+1)+' up">↑</button><button class="btn sm ghost" data-dn="'+i+'" aria-label="Move target condition '+(i+1)+' down">↓</button></div></div>'+
+  h+='<article class="card tc fade" draggable="true" data-i="'+i+'"><div class="top"><div class="row"><span class="handle" aria-hidden="true">⠿</span><span class="rank">#'+(i+1)+'</span><span class="tag">'+esc(it.theme)+'</span><span class="tag" id="tcd'+i+'">by '+esc(it.date)+'</span></div><div class="row"><button class="btn sm" data-kata="'+i+'" data-dest="copilot">Coach in Kata Copilot →</button><button class="btn sm ghost" data-kata="'+i+'" data-dest="board">Add to Kata Board →</button><button class="btn sm ghost" data-up="'+i+'" aria-label="Move target condition '+(i+1)+' up">↑</button><button class="btn sm ghost" data-dn="'+i+'" aria-label="Move target condition '+(i+1)+' down">↓</button></div></div>'+
   '<label class="l" for="tcs'+i+'">Target condition (editable)</label><textarea id="tcs'+i+'" data-f="statement" data-i="'+i+'">'+esc(it.statement)+'</textarea>'+
-  '<div class="smart" id="sm'+i+'">'+smartHTML(sm)+'</div>'+
-  '<div class="metrics sec"><div class="m"><span class="mono">Outcome metric</span><b>'+esc(it.outcome)+'</b>'+(it.dir<0?"≤ ":"≥ ")+esc(it.target)+' '+esc(it.unit)+' <span class="hint">('+(it.measured?"baseline: ":"")+esc(it.baseLabel||("~"+it.base+" "+it.unit+" (sample)"))+')</span></div><div class="m"><span class="mono">Process metric</span><b>'+esc(it.process)+'</b>'+esc(it.ptarget)+'</div></div>'+
+  '<div class="smart" id="sm'+i+'">'+smartHTML(sm,it)+'</div>'+
+  '<div class="metrics sec"><div class="m"><span class="mono">Outcome metric</span><b>'+esc(it.outcome)+'</b><span id="tcg'+i+'">'+esc(goal(it))+'</span> <span class="hint">('+(it.measured?"baseline: ":"")+esc(it.baseLabel||("~"+it.base+" "+it.unit+" (sample)"))+')</span></div><div class="m"><span class="mono">Process metric</span><b>'+esc(it.process)+'</b>'+esc(it.ptarget)+'</div></div>'+
   '<div class="sec"><label class="mono" for="tco'+i+'">How it looks when achieved</label><textarea id="tco'+i+'" data-f="observable" data-i="'+i+'">'+esc(it.observable)+'</textarea></div>'+
   '<details class="sugg"><summary>Suggestions for the coaching session (hypotheses, not decisions)</summary><p class="hint">The learner finds the real obstacles by going to see. Use these only as prompts.</p><span class="mono">Possible obstacles to check</span><ul>'+it.obstacles.map(function(o){return "<li>"+esc(o)+"</li>"}).join("")+'</ul>'+
   '<label class="mono" for="tce'+i+'">Example first experiment (replace after going to see)</label><textarea id="tce'+i+'" data-f="experiment" data-i="'+i+'">'+esc(it.experiment)+'</textarea></details></article>'});
@@ -244,12 +262,13 @@ function render(){
  out.innerHTML=h+'</div>'+ccH+(anyS?'<p class="note">Baselines marked <b>(sample)</b> come from a pattern library — replace them with your team’s measured current condition (step 2).</p>':'');
  $("exp").hidden=false;doExport(curFmt);
 }
-function smartHTML(sm){var names={S:"Specific",M:"Measurable",A:"Achievable",R:"Relevant",T:"Time-bound"},h='<span class="score">'+sm.n+'/5</span>';
+function smartHTML(sm,it){var names={S:"Specific",M:"Measurable",A:"Achievable",R:"Relevant",T:"Time-bound"},h='<span class="score">'+sm.n+'/5</span>';
  Object.keys(names).forEach(function(k){h+='<span class="sb '+(sm.r[k]?"ok":"no")+'" title="'+esc(sm.r[k]?"Looks good":sm.tips[k])+'">'+(sm.r[k]?"✓ ":"✗ ")+names[k]+'</span>'});
  var miss=Object.keys(names).filter(function(k){return !sm.r[k]}).map(function(k){return sm.tips[k]});
- if(miss.length)h+='<div class="hint" style="width:100%">'+esc(miss.join(" "))+'</div>';return h}
-$("out").addEventListener("input",function(e){var t=e.target,f=t.getAttribute("data-f");if(!f)return;var i=+t.getAttribute("data-i");state.items[i][f]=t.value;save(state);
- if(f==="statement")$("sm"+i).innerHTML=smartHTML(smart(state.items[i],state.ch));doExport(curFmt)});
+ if(miss.length)h+='<div class="hint" style="width:100%">'+esc(miss.join(" "))+'</div>';
+ if(it.unread)h+='<div class="hint" style="width:100%">'+esc("Not all of it was read, so the code and the files keep "+goal(it)+" by "+it.date+". Write a target as ≤ 4 and a date as 2027-01-29.")+'</div>';return h}
+$("out").addEventListener("input",function(e){var t=e.target,f=t.getAttribute("data-f");if(!f)return;var i=+t.getAttribute("data-i");var it=state.items[i];it[f]=t.value;
+ if(f==="statement"){sync(it);$("sm"+i).innerHTML=smartHTML(smart(it,state.ch),it);$("tcd"+i).textContent="by "+it.date;$("tcg"+i).textContent=goal(it)}save(state);doExport(curFmt)});
 function move(a,b){if(b<0||b>=state.items.length)return;var x=state.items.splice(a,1)[0];state.items.splice(b,0,x);save(state);render();var L=document.getElementById("a11yLive");if(L)L.textContent="Moved to position "+(b+1)+" of "+state.items.length;var fb=document.querySelector('[data-'+(b<a?"up":"dn")+'="'+b+'"]')||document.querySelector('[data-up="'+b+'"]');if(fb)fb.focus()}
 $("out").addEventListener("click",function(e){var k=e.target.getAttribute("data-kata");if(k!=null){var dest=e.target.getAttribute("data-dest")||"copilot",it=state.items[+k],o={v:1,challenge:state.ch,statement:it.statement,metric:it.outcome,value:it.target,unit:it.unit,base:it.base,baseMeasured:!!it.measured,date:it.date,obstacles:it.obstacles,obstaclesHypothesis:true,experiment:it.experiment,experimentHypothesis:true,current:state.cc||null,ts:Date.now()},js=JSON.stringify(o);
  var txt="AUGENLOOP-TC:"+btoa(unescape(encodeURIComponent(js))),name=dest==="board"?"Kata Board":"Kata Copilot",url=dest==="board"?"kata-board.html":"kata-copilot.html";

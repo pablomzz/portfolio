@@ -442,6 +442,9 @@ h1{font-size:clamp(19px,1.7vw,24px);margin:0;max-width:none;letter-spacing:-.025
   @keyframes sheetUp{from{transform:translateY(100%)}}
   .col,.loading div{flex-basis:86vw}h1{min-height:2.1em}
   .drawer{top:0;right:0;bottom:0;width:100vw;border-radius:0;border:0}.dlg{padding:22px 18px 104px}.menu{min-width:min(250px,calc(100vw - 28px))}}
+/* On paper the lists go one below the other, so that none is cut at the right. */
+@media print{header,.bar,footer,.skip,.scrim,#toast{display:none!important}body{height:auto!important;overflow:visible!important}main,.board{display:block!important;overflow:visible!important;height:auto!important;padding:0!important}
+  .col{display:block!important;max-height:none!important;min-width:0!important;margin:0 0 14px;border:0;background:none;backdrop-filter:none}.col .list{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}.card{break-inside:avoid;content-visibility:visible!important;height:auto!important;margin:0 0 8px!important}.card .mi,.card .qa,.card .star,.card .xp{display:none!important}.col:not(:has(.card)){display:none!important}}
 @media(max-height:560px){.bar{position:relative}html{scroll-padding-top:0}.col{max-height:calc(100vh - 16px)}}
 /* ---------- desktop: one screen, no page scrollbar; 7 lists share the width ---------- */
 @media(min-width:1200px) and (min-height:640px){
@@ -845,10 +848,13 @@ function undoLast(){const u=undo.pop();if(!u){toast('Nothing to undo');return}
   const uj=byId(u.id),was=uj&&stageOf(uj);
   if(u.prev===undefined)delete state[u.id];else state[u.id]=u.prev;if(u.pm===undefined)delete moved[u.id];else moved[u.id]=u.pm;if(u.pn===undefined)delete nexts[u.id];else nexts[u.id]=u.pn;setAp(u.id,u.pa);if(was==='applied'&&!SENT.test(u.prev||''))cvUnsent(u.id);save();saveX();refresh(was,uj&&stageOf(uj));
   const j=uj,d=$('#dlg');if(d.classList.contains('on')&&d.dataset.id===u.id&&$('#nx'))$('#nx').value=nexts[u.id]||'';
-  if(d.classList.contains('on')&&d.dataset.id===u.id)d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));
+  if(d.classList.contains('on')&&d.dataset.id===u.id){d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));whyAgain(j)}
   else{const c=B.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`);if(c){(c.querySelector('.ttl')||c).focus();c.scrollIntoView({block:'nearest',inline:'nearest'})}}
   toast('Undone: back in '+stName(j?stageOf(j):u.from))}
-function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);toast('Moved to '+stName(to),true)}
+/* why a role is in its list. Each move writes it again in the open panel. */
+const whyHere=(j,cur)=>`<b>In <span>${esc(stName(cur))}</span> because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':CV&&!fitsKnown()&&(cur==='apply'||cur==='short')?`suggested by your CV match (you cover ${matchOf(j).you} of 100).`:cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}`;
+const whyAgain=j=>{const p=$('#inB');if(p)p.innerHTML=whyHere(j,stageOf(j))};
+function dlgMove(id,to){const j=byId(id);if(!j||!STAGE_NAME[to]||stageOf(j)===to)return;record(id,to);{const nx=$('#nx');if(nx)nx.value=nexts[id]||''}$('#dlg').querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===to));const co=$('#dlg .coach');if(co)co.outerHTML=coachHTML(j,to);whyAgain(j);toast('Moved to '+stName(to),true)}
 const metaHTML=j=>j.gone?esc(j.c):`${esc(j.c)} · ${DETAIL?esc(j.mode||'Mode not stated'):'…'} · posted ${esc(j.d||'n/a')}${j.pay?' · <span title="'+esc(payTip(j))+'">'+esc(payTxt(j,true))+'</span>':''}${j.sal&&!(j.pay&&j.pay[2]===0)?' · '+esc(j.sal):''}${j.ap?' · '+esc(j.ap):''}`;
 const snipHTML=j=>j.snip?`<div class="snip">${esc(j.snip)}…</div>`:'';
 function fillDetail(j){if(!j)return;const m=$('#dmeta'),s=$('#dsnip');if(m)m.innerHTML=metaHTML(j);if(s)s.innerHTML=snipHTML(j)}
@@ -856,7 +862,7 @@ function open(id){
   const j=byId(id);if(!j)return;const cur=stageOf(j);
   $('#dlgb').innerHTML=`${j.gone?'':`<span class="big" title="${CV?'Mutual match with your CV':'Fit score'}">${bigHTML(j)}</span>`}<h2 id="dlgt">${esc(j.t)}</h2>${mineMark(j)}
   <p class="kv" id="dmeta">${metaHTML(j)}</p>
-  ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: ${esc(j.ls.join('; '))}</p>
+  ${j.gone?`<p class="kv">This role left the list, so it may be closed. What you saved about it stays here.</p>`:`<p class="kv">Locations: <span>${esc(j.ls.join('; '))}</span></p>
   <div class="tags">${j.fam.map(c=>`<span class="tag c" style="--tc:var(${catVar(c)})">${esc(c)}</span>`).join('')}${eligTag(j)}</div>`}
   ${coachHTML(j,cur)}
   ${j.gone?'':`<p class="kv"><b>${fitsKnown()?'Why it fits you':'Keywords in this posting'}:</b> ${esc(j.why.join(', ')||'Role family match only')}</p>
@@ -867,7 +873,7 @@ function open(id){
   <p class="kv"><b>Found on:</b> ${esc(j.src.join(', '))}${j.desc?'':' (title only, posting text not read)'}</p>
   <div id="dsnip">${snipHTML(j)}</div>`}
   <div id="dco">${j.gone&&!j.named?'':coBlock(j)}</div>
-  <p class="kv" style="margin:12px 0 6px"><b>In ${esc(stName(cur))} because:</b> ${state[j.id]?`you moved it here${moved[j.id]?' on '+esc(moved[j.id]):''}.`:unranked()?'found by the search, not triaged yet.':cur==='apply'?'suggested by the scorer (fit 60+, not location-restricted). Move it if it is not right for this week.':cur==='short'?'suggested by the scorer (fit around 50–60).':'found by the search, not triaged yet.'}</p>
+  <p class="kv" id="inB" style="margin:12px 0 6px">${whyHere(j,cur)}</p>
   <p class="kv" id="mvl" style="margin:12px 0 6px">Move to</p><div class="stages" role="group" aria-labelledby="mvl">${STAGES.map(([k,n])=>`<button type="button" class="chip" aria-pressed="${k===cur}" data-to="${k}">${n}</button>`).join('')}</div>
   <label class="kv" for="nt" style="display:block;margin:12px 0 6px">Notes</label><textarea id="nt" placeholder="Contact, referral, salary, next step…">${esc(notes[j.id]||'')}</textarea>
   <label class="kv" for="nx" style="display:block;margin:12px 0 6px">Next step or deadline</label><input type="date" id="nx" value="${esc(nexts[j.id]||'')}">
@@ -999,9 +1005,17 @@ const BIRTH=/nacimiento|\bf\. ?nac\b|\bnacid[oa]\b|\bnaci\b|date of birth|birth 
   BORN=new RegExp(/\blugar de nacimiento\b/.source+`|(?:${BIRTH})(?:(?:(?!\\b${YEAR}\\b|\\b(?:desde|since)\\b)(?:[^\\n.]|\\.(?! ?[a-z]))){0,60}\\b${YEAR}\\b(?!\\s*(?:[-–—]|a|to|hasta)\\s*(?:\\d{4}|pres|act|hoy|now)))`
     +`|(?:${BIRTH})[^\\n]{0,20}\\n\\s*(?:\\d{1,2}[/. -]\\d{1,2}[/. -]${YEAR}|${YEAR}[/.-]\\d{1,2}[/.-]\\d{1,2}|\\d{1,2}(?: de)? [a-z]+(?: del?)?,? ${YEAR}|[a-z]+ \\d{1,2},? ${YEAR})[ \\t\\r.]*(?=\\n|$)|`
     +/\b(?:edad|age)\b\W{0,3}\d{1,2}\b|\b\d{1,2} (?:anos de edad|years? old|years of age)\b|\btengo \d{1,2} anos\b(?=\s*(?:[.,;]|y\b(?! medio)|$)|[ \t\r]*\n(?!\s*(?:de|en|trabaj)))/.source,'g');
+/* a heading of studies, courses or certificates. What is below it, up to the next heading, is no work. */
+const STUDY='(?:education|educacion|estudios|formacion|training|courses?|cursos|capacitacion(?:es)?|certifications?|certificates|certificaciones|certificados|licen[sc]es|licencias|diplomas|titulos|academic background|antecedentes academicos|qualifications)(?: (?:academica|formal|complementaria|realizad[oa]s|profesional))?',
+  STUDIES=new RegExp('^'+STUDY+'(?:(?: (?:y|and|&) |, )(?:'+STUDY+'|otros))*:?$'),STUDYLINE=new RegExp('^'+STUDY+':.*\\d{4}'),
+  OTHERS=/^(?:(?:work|professional|previous|relevant|other) )?(?:experience|employment|career|projects|skills|languages|summary|profile|about|volunteer|community|speaking|interests|publications|references|contact|experiencia|trayectoria|historial|antecedentes laborales|empleos|proyectos|habilidades|competencias|conocimientos|aptitudes|herramientas|idiomas|perfil|resumen|extracto|sobre mi|voluntariado|comunidad|charlas|intereses|publicaciones|referencias|contacto)(?: [\w&]+){0,3}:?$/;
+/* the years of work that the text states, as in "12 years of experience" or "9 years in logistics". The same rule is in cv.js. */
+const yearsSaid=t=>{let most=0;for(const m of String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().matchAll(/(?:\b(last|past|next|first|in|every|within|ultimos|primeros|proximos|en|hace)\s+)?\b(\d{1,2})\+?\s*(?:years?|anos|yrs)['’]?\s+(?:(?:\S+\s+){0,4}?(?:experience|experiencia|trayectoria)\b|(?:in|en|as|como|working|trabajando|leading|liderando)\b)/g))if(!m[1]&&+m[2]<=45)most=Math.max(most,+m[2]);return most};
 function profileFrom(text){const f=fold(text).replace(BORN,' '),sk=[...skillsIn(text)],now=new Date().getFullYear();
-  const ys=[...f.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(y=>y<=now);let yrs=ys.length?now-Math.min(...ys):0;
-  for(const m of f.matchAll(/(\d{1,2})\+?\s*(years|anos|yrs)/g))yrs=Math.max(yrs,+m[1]);yrs=Math.min(yrs,45);
+  let study=false,top=true;const work=[],head=[];for(const l of f.split('\n')){const h=l.trim().replace(/\s+/g,' ');if(STUDIES.test(h)){study=true;top=false}else if(OTHERS.test(h)){study=false;if(!/^(?:(?:professional|other) )?(?:summary|profile|about|career|perfil|resumen|extracto|sobre mi|contact)/.test(h))top=false}else if(!study&&!STUDYLINE.test(h)){work.push(l);if(top)head.push(l)}}
+  const wt=work.join('\n'),ys=[...wt.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map(m=>+m[1]).filter(y=>y<=now);let yrs=yearsSaid(head.join('\n'));
+  /* with no number in the first lines: from the first year of work on, or a number of years in the text, but not how long one job took */
+  if(!yrs){yrs=ys.length?now-Math.min(...ys):0;for(const m of wt.matchAll(/(\d{1,2})\+?\s*(?:years|anos|yrs)(?!\s*,?\s*(?:y |and )?\d+ (?:months?|mos|mes))/g))yrs=Math.max(yrs,+m[1])}yrs=Math.min(yrs,45);
   const fc=CATS.map(()=>0);sk.forEach(s=>(TAXN.get(s)?.[2]||[]).forEach(i=>fc[i]++));
   const fams=CATS.map((c,i)=>[c[0],fc[i]]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
   return{skills:sk,custom:[],yrs,fams}}
@@ -1016,7 +1030,7 @@ function matchOf(j){const k=j.id+(DETAIL?1:0)+(PASTE[j.id]?'p':'');const c=MT.ge
   CV.custom.forEach(x=>{if(x.length>2&&fj.includes(fold(x)))have.push(x)});
   const cov=js.size?have.length/Math.max(js.size,5):.4,depth=Math.min(have.length,9)/9;
   const fam0=j.fam[0],cf=new Set(CV.fams);let you=55*(.5*Math.min(cov,1)+.5*depth)+(CV.fams[0]===fam0?25:cf.has(fam0)?20:j.fam.some(f=>cf.has(f))?12:0);
-  const open=j.gaps.filter(g=>{const y=g.match(/^(\d+)\+ yrs/);if(y)return CV.yrs<+y[1];const r=GAPRES[g];return r?!r(cv):true});
+  const open=j.gaps.filter(g=>{const y=g.match(/^(\d+)\+ yrs/);if(y)return CV.yrs<+y[1];const r=GAPRES[g];return r?!r(cv):!cv.has(g)});
   you+=Math.max(0,20-10*open.length);const ft=fold(j.t);if(/\b(senior|sr|lead|head|director|principal)\b/.test(ft)&&CV.yrs&&CV.yrs<5)you-=10;if(/\b(junior|jr|trainee|intern|pasante)\b/.test(ft)&&CV.yrs>=8)you-=10;
   const P=CV.prefs||{},pf=new Set(P.fams||[]);let them=!pf.size?30:pf.has(fam0)?40:j.fam.some(f=>pf.has(f))?25:0;
   const fl=+P.floor||0;them+=!fl?25:!j.pay?12:j.pay[1]>=fl&&j.pay[0]>=fl?(j.pay[2]===0?30:25):j.pay[1]>=fl?15:0;
@@ -1046,7 +1060,23 @@ async function readCV(file){const n=fold(file.name);if(file.size>15e6)throw new 
   throw new Error('Use a PDF, DOCX or TXT file (old .doc files: save as PDF or DOCX first), or paste the text.')}
 function useText(text,label){text=String(text||'').replace(/\u0000/g,'').trim();if(text.length<200){cvStatus('That text is too short to read as a CV. Paste the full text instead.',true);return}
   const prev=CV&&CV.prefs;CV={...profileFrom(text),text:text.slice(0,30000),label:label||'Pasted text',date:today(),prefs:prev||{fams:[],floor:0,mode:''}};
-  if(!CV.prefs.fams.length)CV.prefs.fams=CV.fams.slice();cvChanged();cvPanel();cvStatus(`Read ${num(text.length)} characters: ${CV.skills.length} skills found. Check them below.`)}
+  if(!CV.prefs.fams.length)CV.prefs.fams=CV.fams.slice();cvChanged();cvPanel();cvStatus(`Read ${num(text.length)} characters. Skills found: ${CV.skills.length}. Check them below.`)}
+/* a made-up person, for a visitor with no CV at hand. It never takes the place of a CV that the person has. */
+const EXAMPLE=`Alex Example
+AI Enablement Lead
+Summary
+10 years of experience with software teams.
+Experience
+AI Enablement Lead, Example Company
+2022 - Present
+• Led generative AI training for 120 people
+• Coached six teams and measured cycle time
+Scrum Master, Sample Company
+2016 - 2022
+• Scrum and Kanban with four teams, in Jira and Confluence
+Skills
+AI enablement, coaching, facilitation, change management, Jira`;
+const mayShow=()=>!CV&&!REC;
 function cvStatus(m,bad){const s=$('#cvst');if(s){s.textContent=m;s.classList.toggle('bad',!!bad)}}
 /* ---- the "Match my CV" panel lives in the details drawer ---- */
 const famChips=(attr,sel)=>CATS.map(([c,v])=>`<button type="button" class="chip" ${attr}="${esc(c)}" aria-pressed="${sel.has(c)}"><i aria-hidden="true" style="background:var(${v})"></i>${esc(c)}</button>`).join('');
@@ -1057,6 +1087,7 @@ function cvPanel(){const d=$('#dlg');const on=d.classList.contains('on');d.datas
   <p class="kv">Upload your CV and the board re-ranks every role by a two-sided match: how well you cover what the role asks for (the recruiter's screen), and how well the role gives you what you want (family, pay, work mode, where you can work from). Matching runs in this browser; it is only sent to Claude if you press a Claude button.</p>
   <div class="drop" id="cvdrop"><label class="kv" for="cvf"><b>CV file</b> · PDF, DOCX or TXT, or drop it here</label><input type="file" id="cvf" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
   <details class="kv"><summary>Or paste the text of your CV</summary><label class="vh" for="cvt">CV text</label><textarea id="cvt" placeholder="Paste your CV here"></textarea><button type="button" class="btn" id="cvParse">Use this text</button></details>
+  ${mayShow()?'<p class="kv">No CV at hand? <button type="button" class="lnk" id="cvEx">Try an example CV</button></p>':''}
   <p class="kv cvst" id="cvst" role="status" aria-live="polite">${CV?`Using ${esc(CV.label)} (read ${esc(CV.date)}).`:'No CV loaded yet.'}</p>${CV&&CV.src==='editor'?'<p class="kv cvnote">This list follows your CV in the CV view: every save there re-scores the board. A file loaded here is used until your next save in the CV view. <button type="button" class="lnk" id="cvEdit">Open the CV view</button></p>':''}
   ${CV?`<h3 class="h3">What the CV says</h3>
   <p class="kv">${CV.yrs?`About <b>${CV.yrs} years</b> of experience`:'Years of experience not found'} · ${CV.skills.length+CV.custom.length} skills. Remove anything wrong, add what is missing: matching uses exactly this list.</p>
@@ -1101,6 +1132,7 @@ $('#dlg').addEventListener('drop',async e=>{const z=e.target.closest('#cvdrop');
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cvadd'){e.preventDefault();$('#cvAddB').click()}});
 $('#dlg').addEventListener('click',async e=>{const t=e.target,d=$('#dlg');
   if(t.id==='cvOpen')return cvPanel();
+  if(t.id==='cvEx'){if(!mayShow())return;useText(EXAMPLE,'an example CV of a made-up person');cvStatus('This is the CV of a made-up person. Add yours above to see your own match.');$('#cvst').scrollIntoView?.({block:'nearest'});return}
   if(t.id==='cvParse')return useText($('#cvt').value,'Pasted text');
   const o=t.closest('[data-open]');if(o){delete d.dataset.cv;return open(o.dataset.open)}
   const sl=t.closest('[data-sl]');if(sl){const j=byId(sl.dataset.sl);if(j){const from=stageOf(j);record(j.id,'short');refresh(from,'short');toast(`“${j.t.length>38?j.t.slice(0,36)+'…':j.t}” → Shortlisted`,true);$('#tops').innerHTML=tops();$('#tops [data-sl]')?.focus()}return}
@@ -1185,7 +1217,7 @@ window.JFB={
   practise(id){const j=byId(String(id));if(!j)return false;practiseFor(j);return true},
   openCV(){setView('cv')}};
 /* what move.js needs from this page: the account parts, a download, and a stop for the board's own saves */
-window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
+window.JFMOVE={async account(){dbBad=false;const h=await getDB();if(!h&&dbBad)throw new Error('account');return h},form(){welcome()},doc:n=>n==='cv'?window.JFB.store():userDoc(n),toast,today,board:()=>boardNow(),lost:()=>!boardReady&&lost.size>0,stop(){clearTimeout(boardT);boardT=null;boardReady=false},
   async download(name,text){const d=await window.JFB.cap('downloads');if(!d)return false;await d.save({filename:name,data:new Blob([text])});return true}};
 async function userDoc(name){const h=await getDB();if(!h)return null;const ref=h.db.doc('data/users/'+h.me+'/'+name);let subbed=false;return{
     load:async()=>{const sn=await ref.get();if(!sn.exists)return null;const d=sn.data()||{};return d.json?{json:String(d.json),updatedAt:+d.updatedAt||0}:null},
@@ -1233,7 +1265,7 @@ const oldBase=()=>{try{const b=JSON.parse(localStorage.getItem(BASEK)||'null');i
    end and the cursor stay. A date that the person is setting stays too. */
 function dlgFresh(){const d=$('#dlg'),id=d.classList.contains('on')&&d.dataset.id,j=id&&byId(id);if(!j)return;const nt=$('#nt'),nx=$('#nx'),now=notes[id]||'',here=document.activeElement;
   if(nt&&nt.value.trim()!==now){const was=nt.value,own=was.trim(),at=own?now.indexOf(own):-1,s=nt.selectionStart+at,e=nt.selectionEnd+at;nt.value=at<0?now:now.slice(0,at)+was+now.slice(at+own.length);if(at>=0&&here===nt){nt.selectionStart=s;nt.selectionEnd=e}}
-  if(nx&&here!==nx)nx.value=nexts[id]||'';d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)))}
+  if(nx&&here!==nx)nx.value=nexts[id]||'';d.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===stageOf(j)));whyAgain(j)}
 const boardAgree=at=>{boardSeen=at;setBase(boardNow())};
 /* r: the board of the account. theirs: it is the newer one, for two moves on the same day. Says if the account needs the result. */
 function boardTake(r,theirs){if(!isBoard(r))return false;const J=JSON.stringify,o=v=>isMap(v)?v:{},mine=boardNow(),base=boardBase||{},P={},out={},ids=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)].filter(id=>!odd(id)));
@@ -1444,8 +1476,10 @@ let chk={};try{chk=JSON.parse(localStorage.getItem('jf-chk')||'{}')||{}}catch(e)
 const nApp=j=>{const m=String(j.ap||'').match(/(\d+)/);return /first/i.test(j.ap||'')?10:m?+m[1]:null};
 function route(j){const d=j.d?daysAgo(j.d):null,n=nApp(j);
   if(!okElig(j))return['Skip','unless they confirm they hire from Argentina. Your time is better spent on roles you can take.'];
-  if(CV&&isOwn()&&matchOf(j).m<40)return['Low priority','your CV covers little of what this role asks for.'];
+  /* the same limits as the recommendation of matchOf */
+  if(CV&&matchOf(j).m<40)return['Low priority','your CV covers little of what this role asks for.'];
   if(maybe(j)||j.elig==='Remote (check)')return['Confirm where it hires','ask the company if it hires from Argentina before you prepare anything.'];
+  if(CV&&matchOf(j).m<55)return['Keep in Sourced','apply only if it is a company you want.'];
   if(j.src.includes('LinkedIn post'))return['Message the poster first','a person posted this opening; a short note to them gets you read before the crowd.'];
   if(n!=null&&n>=100)return['Referral first',`${n>=200?'over 200':n} people already applied. Find one person at ${j.c} (your 1st or 2nd-degree contacts), ask for a referral, then apply.`];
   if(d!=null&&d>30)return['Check it is still open',`posted ${age(j.d)}. Confirm with the company or recruiter before tailoring anything.`];
@@ -1485,15 +1519,21 @@ const noVia=c=>c.replace(/\s*\((?:[^()]*\bvia\b[^()]*|[^()]*1st[- ]degree[^()]*)
 const noNote=t=>/^Note:[\s\S]*?(1st[- ]degree|Founder is)/i.test(t)?t.replace(/^Note:[\s\S]*?(?=Hiring post by|$)/i,''):t;
 function neutralise(j){if(j.c0===undefined)j.c0=j.c;j.c=noVia(j.c0);j.snip=noNote(j.snip||'');if(j.kw.length)j.why=j.kw;
   if(j.yrs&&CV&&CV.yrs<j.yrs&&!j.gaps.some(g=>/yrs asked/.test(g)))j.gaps=j.gaps.concat(yrsGap(j.yrs))}
-function adapt(){if(!isOwn()||!JOBS.length)return;MT.clear();
-  for(const j of JOBS){if(j.elig0===undefined){j.elig0=j.elig;j.s0=j.s}neutralise(j);j.elig=eligFor(j);j._h='';j.s=CV?filt.elig&&!okElig(j)?0:Math.max(0,Math.min(100,Math.round(matchOf(j).you))):50;j.st='sourced'}
-  if(CV)JOBS.filter(okElig).sort((a,b)=>b.s-a.s).slice(0,300).forEach((j,i)=>j.st=i<10&&j.s>=60&&!maybe(j)?'apply':j.s>=50?'short':'sourced');
+/* A person who only looks around has no profile. With a CV, their match decides the suggested list too, and the score of each role stays.
+   A role is for this week only when the advice of matchOf says to apply. */
+function adapt(){const own=isOwn();if(!JOBS.length)return;
+  if(!own&&PROF){JOBS.forEach(j=>{if(j.st0)j.st=j.st0});return}MT.clear();
+  if(own)for(const j of JOBS){if(j.elig0===undefined){j.elig0=j.elig;j.s0=j.s}neutralise(j);j.elig=eligFor(j);j._h='';j.s=CV?filt.elig&&!okElig(j)?0:Math.max(0,Math.min(100,Math.round(matchOf(j).you))):50;j.st='sourced'}
+  else for(const j of JOBS){j.st0=j.st0||j.st;j.st=CV?'sourced':j.st0}
+  MT.clear();const you=j=>own?j.s:matchOf(j).you;
+  if(CV)JOBS.filter(okElig).sort((a,b)=>you(b)-you(a)).slice(0,300).forEach((j,i)=>j.st=i<10&&you(j)>=60&&!maybe(j)&&matchOf(j).m>=55?'apply':you(j)>=50?'short':'sourced');
   MT.clear();for(const k in sortCache)delete sortCache[k];cardCache.clear();NELIG=JOBS.filter(okElig).length}
 /* ---- data: v2 split files (jobs-core.json first, jobs-detail.json when idle), legacy jobs.json fallback ---- */
 const S=v=>typeof v==='string'?v.trim():v==null?'':String(v);
 let FX={mep:1660,date:''};
 const kU=n=>n>=1000?(Math.round(n/100)/10)+'k':String(n),mA=n=>(Math.round(n/1e5)/10).toFixed(1)+'M';
 function payTxt(j,long){const p=j.pay;if(!p)return'';const[lo,hi,b]=p,x=FX.mep,u=`USD ${lo===hi?kU(lo):kU(lo)+'–'+kU(hi)}/mo`,a=`ARS ${lo===hi?mA(lo*x):mA(lo*x)+'–'+mA(hi*x)}`;
+  if(b===0&&long)return`${u} · ${a} · posted (ARS at MEP ${x}${FX.date?' on '+FX.date:''})`;
   if(b===2)return`≈ ${a}/mo · est., peso payroll`+(long?` (≈ ${u})`:'');return(b===0?'':'≈ ')+u+' · '+a+(b===0?' · posted':' · est.')+(long?` (ARS at MEP ${x}${FX.date?' on '+FX.date:''})`:'')}
 const payTip=j=>!j.pay?'':j.pay[2]===0?'Pay published in the posting, converted to USD per month and to pesos at the MEP rate':'Estimate, not published: based on role type, seniority and whether it is likely a USD contract or peso payroll';
 const payMid=j=>j.pay?(j.pay[0]+j.pay[1])/2:-1;
@@ -1528,12 +1568,12 @@ function coBlock(j){if(!CO)return'';const c=coOf(j),g=gdOf(j),gd=g?`<p class="kv
   if(!c||c.t==='U'&&c.b!=='own')return`<div class="coblk"><h3>Company</h3><p class="kv">Not researched yet. Check: ${links}</p>${gd}</div>`;
   if(c.t==='S'||c.t==='H')return`<div class="coblk"><h3>Company</h3><p class="kv">${esc(CO.T[c.t])}. ${c.t==='H'?'The posting hides the employer: ask the recruiter who the client is before you invest time.':'This looks like a recruiter or staffing firm, so the actual employer may differ.'}</p>${gd}<p class="kv">Check: ${links}</p></div>`;
   const row=(k,v)=>v?`<p class="kv"><b>${k}:</b> ${v}</p>`:'';
-  const news=(c.news||[]).map(n=>{const u=MADE?'':safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
+  const news=(c.news||[]).map(n=>{const u=MADE?'':safeUrl(n[3]);return`<li class="${n[1]==='neg'?'neg':''}">${esc(mon(n[0]))}: ${MADE?`<span>${esc(n[2])}</span>`:esc(n[2])}${u?` (<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">source<span class="vh"> for ${esc(n[2])}, opens in a new tab</span></a>)`:''}</li>`}).join('');
   return`<div class="coblk"><h3>Company: ${esc(c.n)}</h3>
   ${row('Type',esc(CO.T[c.t]||''))}${row('Size',c.s?esc(CO.S[c.s])+' employees':'')}${row('HQ',esc(c.hq||''))}${gd}
   ${news?`<p class="kv"><b>Last 12 months:</b></p><ul>${news}</ul>`:c.b==='checked'?row('Last 12 months','No layoffs, funding or acquisitions found'):''}
   ${MADE?'':`<p class="kv">${c.b==='own'?'The owner of this board works or worked here, so it shows no news about this company. Check':c.b==='checked'?'Check more':'News not checked yet'}: ${links}</p>`}
-  <small>${c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
+  <small>${MADE?'A made-up company, with made-up news.':c.b==='checked'?`News checked on the web on ${esc(CO.asof)}. Type, size and HQ are from general knowledge, not verified.`:'Type, size and HQ are from general knowledge, not verified.'}</small></div>`}
 function loadCo(){return coP||(coP=getJSON('companies.json').then(d=>{if(!d||d.v!==1||!d.c||!d.a)throw new Error('companies');for(const k of Object.keys(d.a))d.a[unCode(k)]??=d.a[k];CO=d;coTypes();
     if(JOBS.length)render();coOpen()}).catch(()=>{coP=null}))}
 function coTypes(){if(!CO)return;const sel=$('#coT'),cnt={};for(const j of JOBS){const c=coOf(j);if(c)cnt[c.t]=(cnt[c.t]||0)+1}sel.length=1;
@@ -1544,7 +1584,7 @@ const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);retu
 function loadDetail(g){return detailP||(detailP=getJSON('jobs-detail.json').then(d=>{
     if(!d||d.gen!==g||!Array.isArray(d.r))throw new Error('detail does not match core');
     for(const j of JOBS){const x=d.r[j._i];if(Array.isArray(x)){j.mode=S(x[0]);j.sal=S(x[1]);j.ap=S(x[2]);j.snip=unCode(S(x[3]))}}
-    DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn())adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
+    DETAIL=true;MT.clear();for(const j of JOBS)j._h='';for(const k in sortCache)delete sortCache[k];cardCache.clear();if(isOwn()||!PROF)adapt();if(isOwn()||CV||filt.q){const n=render();if(filt.q)announce(n)}if($('#profd').open)pfCount();
     const dl=$('#dlg');if(dl.dataset.cv){const t=$('#tops');if(t&&CV)t.innerHTML=tops()}else if(dl.classList.contains('on')){const j=byId(dl.dataset.id),c=$('#dlg .coach');fillDetail(j);if(j&&c&&!c.contains(document.activeElement))c.outerHTML=coachHTML(j,stageOf(j));refreshOpen()}}).catch(()=>{detailP=null}))}
 function boot(list){setTimeout(()=>document.documentElement.classList.remove('boot'),400);{const seen=new Set();PUB=list.filter(j=>j&&!seen.has(j.id)&&seen.add(j.id))}if(!PUB.length)throw new Error('empty');joinRoles();
   buildBoard();render();needCV();mineLine()}

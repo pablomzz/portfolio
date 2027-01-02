@@ -22,8 +22,8 @@ function say(m){$('#mvS').textContent=m;const d=$('#profd');if(d.open)$('#pferr'
 function show(on){$('#moreM').hidden=true;$('#moreB').setAttribute('aria-expanded','false');$('#mvYes').hidden=true;waiting=null;H.asking=false;$('#mvS').textContent='';$('#mvP').hidden=!on;if(on)$('#mvSave').focus();else{$('#moreB').focus();H.form()}}
 /* what a set of data holds, in words */
 function count({store,docs}){const b=parse(docs.board?docs.board.json:'')||{},of=(n,k)=>size(b[n])||size(parse(store[k]||'')),cv=parse(docs.cv?docs.cv.json:store['jf-cvrec']||'')||{},co=parse(docs.coach?docs.coach.json:store['jf-coach']||'')||{};
-  const n=(x,one)=>`${x} ${one}${x===1?'':'s'}`,has=!!(cv.basics&&(cv.basics.name||(cv.roles||[]).length));
-  return[n(of('state','jf-stage'),'stage'),n(of('stars','jf-star'),'star'),n(of('notes','jf-notes'),'note'),n((co.stories||[]).length,'story').replace('storys','stories'),has?'a CV':'no CV'].join(', ')}
+  const s=x=>x===1?'':'s',g=of('state','jf-stage'),r=of('stars','jf-star'),t=of('notes','jf-notes'),y=(co.stories||[]).length,has=!!(cv.basics&&(cv.basics.name||(cv.roles||[]).length));
+  return[`${g} stage${s(g)}`,`${r} star${s(r)}`,`${t} note${s(t)}`,y===1?`${y} story`:`${y} stories`,has?'a CV':'no CV'].join(', ')}
 
 /* the account part. A part that cannot be read stops the save, because a file with a hole looks complete */
 async function readDocs(){const out={};if(!await soon(H.account()))return null;
@@ -41,7 +41,7 @@ function newest({store,docs}){const s={...store},d={...docs},when=t=>{const o=pa
   return{store:s,docs:d}}
 
 async function save(){say('Getting your data…');let docs;try{docs=await readDocs()}catch(e){return say('Your account did not answer, so no file was saved. Try again.')}
-  const day=new Date().toISOString(),name='job-funnel-data-'+day.slice(0,10)+'.json',f=newest({store:readStore(),docs:docs||{}}),text=JSON.stringify({app:'job-funnel',v:1,at:day,store:f.store,docs:docs?f.docs:{}});
+  const day=new Date().toISOString(),name='job-funnel-data-'+H.today()+'.json',f=newest({store:readStore(),docs:docs||{}}),text=JSON.stringify({app:'job-funnel',v:1,at:day,store:f.store,docs:docs?f.docs:{}});
   try{if(!await H.download(name,text)){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}catch(e){return say('The file was not saved. Try again.')}
   say(`Saved ${name}: ${count(f)}. It holds your CV and notes, so keep it private.${docs?'':' This page cannot use your Claude account, so the file holds what this browser has.'}`)}
 

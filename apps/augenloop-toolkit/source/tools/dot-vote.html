@@ -123,7 +123,7 @@ input[type=range]{min-height:24px}
 
 <script>
 var KEY='augenloop-dotvote-v1';
-function blank(){return{phase:1,minutes:5,remain:300,running:false,notes:[],dots:3,voters:5,votes:{},voter:0,cur:{},stage:'setup',winners:3,ie:{},sample:false,nid:1,tc:null,sampleVotes:null}}
+function blank(){return{phase:1,minutes:5,remain:300,running:false,notes:[],dots:3,voters:5,votes:{},voter:0,cur:{},stage:'setup',winners:3,ie:{},sample:false,nid:1,tc:null,sampleVotes:null,draft:''}}
 var S=blank(),sel=[],tickH=null,lastTick=0;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -133,12 +133,13 @@ function toast(t){$('live').textContent=t;var e=$('toast');e.textContent=t;e.cla
 function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function total(id){return S.votes[id]||0}
 function ranked(){return S.notes.slice().sort(function(a,b){return total(b.id)-total(a.id)||a.id-b.id})}
-function setPhase(p){if(p===S.phase)return;S.phase=p;sel=[];if(p!==1)pause();save();render();
+function setPhase(p){if(p===S.phase)return;S.phase=p;sel=[];if(p!==1){pause();if(S.draft&&addNote(S.draft))S.draft=''}save();render();
   var hd=$('main').querySelector('h2,.mono,#go');if(hd&&!$('main').contains(document.activeElement)){if(hd.tagName!=='BUTTON')hd.tabIndex=-1;hd.focus({preventScroll:true});$('main').scrollIntoView({block:'nearest'})}}
 
+var LONG=200;
 // A code with obstacles from another tool becomes one note for each of them.
-function fromCode(txt){var m=/AUGENLOOP-OBS:\s*([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{var o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return (Array.isArray(o.obstacles)?o.obstacles:[]).map(function(x){return String(typeof x==='string'?x:(x&&(x.obstacle||x.title||x.text))||'').trim()}).filter(Boolean).map(function(x){return x+(o.sample?' (sample)':'')})}catch(e){return []}}
-function addNote(txt){txt=txt.trim();if(!txt)return false;var list=fromCode(txt);if(list){list.forEach(addNote);if(!list.length)toast('Could not read that code — copy it again.');return list.length>0}S.notes.push({id:S.nid++,text:txt.slice(0,200),c:Math.floor(Math.random()*5),kids:[]});save();return true}
+function fromCode(txt){var m=/AUGENLOOP-OBS:\s*([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{var o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));return (Array.isArray(o.obstacles)?o.obstacles:[]).map(function(x){return String(typeof x==='string'?x:(x&&(x.obstacle||x.title||x.text))||'').trim()}).filter(Boolean).map(function(x){x+=o.sample?' (sample)':'';return x.length>LONG?x.slice(0,LONG-1)+'…':x})}catch(e){return []}}
+function addNote(txt){txt=txt.trim();if(!txt)return false;var list=fromCode(txt);if(list){list.forEach(addNote);if(!list.length)toast('Could not read that code — copy it again.');return list.length>0}if(txt.length>LONG){toast('A note has '+LONG+' letters at most, and this one has '+txt.length+'.');return false}S.notes.push({id:S.nid++,text:txt,c:Math.floor(Math.random()*5),kids:[]});save();return true}
 function start(){if(S.remain<=0)S.remain=S.minutes*60;S.running=true;lastTick=Date.now();clearInterval(tickH);tickH=setInterval(tick,250);render()}
 function pause(){S.running=false;clearInterval(tickH);save();if(S.phase===1)render()}
 function tick(){var n=Date.now();S.remain-=(n-lastTick)/1000;lastTick=n;if(S.remain<=0){S.remain=0;pause();toast("Time's up — pens down")}var t=$('timer');if(t){t.textContent=fmt(S.remain);t.classList.toggle('low',S.remain<30)}}
@@ -154,8 +155,8 @@ function noteHTML(n,extra){return '<div class="note c'+n.c+(sel.indexOf(n.id)>=0
 var focusSel=null;
 function renderTC(){var v=$('tcView');if(S.tc&&S.tc.statement){v.textContent=S.tc.statement;$('tcEdit').open=false}else{v.innerHTML='<span style="color:var(--muted);font-family:DM Sans,sans-serif;font-size:16px">Not set yet — obstacles only make sense against a target condition. Add it below.</span>'}}
 function decodeCode(raw){var m=raw.match(/AUGENLOOP-(TC|CC):\s*([A-Za-z0-9+\/=\s]+)/);if(!m)return null;var o=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/\s+/g,'')))));
-  if(m[1]==='TC')return{statement:String(o.statement||''),metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-TC'};
-  return{statement:'Current condition: '+(o.metric||'')+(o.value!=null?' = '+o.value+' '+(o.unit||''):'')+(o.date?' (measured '+o.date+')':'')+(o.team?' · '+o.team:''),metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-CC'}}
+  if(m[1]==='TC')return{statement:String(o.statement||'')+(o.statement&&o.sample?' (sample)':''),sample:!!o.sample,metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-TC'};
+  return{statement:'Current condition: '+(o.metric||'')+(o.value!=null?' = '+o.value+' '+(o.unit||''):'')+(o.sample?' (sample)':o.date?' (measured '+o.date+')':'')+(o.team?' · '+o.team:''),sample:!!o.sample,metric:o.metric||'',date:o.date||'',source:'AUGENLOOP-CC'}}
 function setTC(){var raw=$('tcIn').value.trim(),msg=$('tcMsg');if(!raw){S.tc=null;save();renderTC();return}
   if(/AUGENLOOP-/.test(raw)){if(/AUGENLOOP-(OBS|IDX):/.test(raw)&&!/AUGENLOOP-(TC|CC):/.test(raw)){msg.textContent='That code is not a target condition — paste an AUGENLOOP-TC: code.';return}
     try{var t=decodeCode(raw);if(!t||!t.statement)throw 0;S.tc=t;$('tcIn').value=t.statement;msg.textContent='Imported from '+t.source+'.'}catch(e){msg.textContent='Could not read that code — copy it again.';return}}
@@ -165,21 +166,23 @@ function render(){
   renderTC();
   document.querySelectorAll('.phases button').forEach(function(b){b.toggleAttribute('aria-current',+b.dataset.p===S.phase);if(+b.dataset.p===S.phase)b.setAttribute('aria-current','step')});
   $('sampleTag').classList.toggle('hidden',!S.sample);$('sampleBanner').classList.toggle('hidden',!S.sample);
-  var m=$('main');m.className='p'+S.phase;
+  var m=$('main'),at=document.activeElement,was=at&&typeof at.id==='string'&&at.id,caret=was==='ntxt'?at.selectionStart:0;m.className='p'+S.phase;
   if(S.phase===1){
     m.innerHTML='<div class="card"><div class="bar"><div><span class="mono">Silent writing · anonymous</span><div class="timer'+(S.remain<30?' low':'')+'" id="timer">'+fmt(S.remain)+'</div></div><span class="spacer"></span>'+
     '<label class="mono">Minutes <input type="number" id="mins" min="1" max="30" value="'+S.minutes+'" style="width:80px"></label>'+
     '<button class="btn primary" id="tgo">'+(S.running?'Pause':'Start')+'</button><button class="btn" id="treset">Reset</button></div>'+
     '<p style="color:var(--muted);margin:10px 0">One obstacle per note. What stops us from reaching our target condition? No names, no discussion yet.</p>'+
-    '<div class="bar"><textarea id="ntxt" rows="2" placeholder="e.g. Code reviews wait 2 days for a second approver" aria-label="New obstacle"></textarea><button class="btn primary" id="nadd">Add note</button></div>'+
+    '<div class="bar"><textarea id="ntxt" rows="2" placeholder="e.g. Code reviews wait 2 days for a second approver" aria-label="New obstacle">'+esc(S.draft||'')+'</textarea><button class="btn primary" id="nadd">Add note</button></div>'+
     '<details style="margin-top:10px"><summary class="mono" style="cursor:pointer">Paste several notes (one per line), or an AUGENLOOP-OBS code</summary><textarea id="bulk" rows="4" style="font-size:16px;margin-top:8px" aria-label="Notes, one per line"></textarea><button class="btn" id="bulkAdd" style="margin-top:8px">Add all</button></details></div>'+
     '<p class="mono" style="margin-top:16px">'+S.notes.length+' notes on the wall</p><div class="board">'+S.notes.map(function(n){return noteHTML(n,'<button class="x" data-del="'+n.id+'" aria-label="Delete note">×</button>')}).join('')+'</div>'+
     '<div class="bar" style="margin-top:16px"><span class="spacer"></span><button class="btn sage" data-go="2"'+(S.notes.length<2?' disabled':'')+'>Next: group →</button></div>'+(S.notes.length<2?'<p class="why-off" style="text-align:right">'+(S.notes.length?'Write one more note to go on.':'Write two notes to go on.')+'</p>':'');
     $('tgo').onclick=function(){S.running?pause():start()};
     $('treset').onclick=function(){pause();S.remain=S.minutes*60;save();render()};
     $('mins').onchange=function(){S.minutes=Math.min(30,Math.max(1,+this.value||5));if(!S.running)S.remain=S.minutes*60;save();render()};
-    $('bulkAdd').onclick=function(){var had=S.notes.length;$('bulk').value.split('\n').forEach(addNote);render();if(S.notes.length>had)toast((S.notes.length-had)+' notes added')};
-    var t=$('ntxt');$('nadd').onclick=function(){if(addNote(t.value)){render();$('ntxt').focus()}};
+    $('bulkAdd').onclick=function(){var had=S.notes.length;var left=$('bulk').value.split('\n').filter(function(x){return x.trim()&&!addNote(x)});render();if(left.length){$('bulk').value=left.join('\n');$('bulk').closest('details').open=true}else if(S.notes.length>had)toast((S.notes.length-had)+' notes added')};
+    var t=$('ntxt');$('nadd').onclick=function(){if(addNote(t.value)){S.draft='';save();render();$('ntxt').focus()}};
+    t.oninput=function(){S.draft=t.value;save()};
+    if(was==='ntxt'||was==='tgo'){var next=$(was==='tgo'&&S.running?'ntxt':was);next.focus();if(next===t&&t.setSelectionRange){var end=was==='ntxt'?caret:t.value.length;t.setSelectionRange(end,end)}}
     t.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('nadd').click()}if(e.key==='Escape')t.blur()};
     m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){var all=[].slice.call(m.querySelectorAll('[data-del]')),at=all.indexOf(b);S.notes=S.notes.filter(function(n){return n.id!==+b.dataset.del});save();render();var left=m.querySelectorAll('[data-del]');(left[Math.min(at,left.length-1)]||$('ntxt')).focus()}});
   }
@@ -250,7 +253,7 @@ function band(x){return x<3?(x-.5)/2.5*50:50+(x-2.5)/3*50}
 function payload(){return winners().map(function(n,i){var v=ie(n.id);return{rank:i+1,obstacle:n.text,related:n.kids,votes:total(n.id),impact:v.impact,effort:v.effort,quadrant:quad(v),borderline:border(v)}})}
 function qtxt(v){return quad(v)+(border(v)?' (borderline)':'')}
 function b64(s){return btoa(unescape(encodeURIComponent(s)))}
-function exportText(){return 'AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'dot-vote-room',sample:!!S.sample,date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),voters:S.voters,dotsPerPerson:S.dots,targetCondition:S.tc?S.tc.statement:null,note:'Votes inform; the learner picks the obstacle to work on.',obstacles:payload(),allNotes:ranked().map(function(n){return{obstacle:n.text,related:n.kids,votes:total(n.id)}})}))}
+function exportText(){return 'AUGENLOOP-OBS:'+b64(JSON.stringify({v:1,source:'dot-vote-room',sample:!!S.sample,date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),voters:S.voters,dotsPerPerson:S.dots,targetCondition:S.tc?S.tc.statement:null,targetSample:!!(S.tc&&S.tc.sample),note:'Votes inform; the learner picks the obstacle to work on.',obstacles:payload(),allNotes:ranked().map(function(n){return{obstacle:n.text,related:n.kids,votes:total(n.id)}})}))}
 function md(){var p=payload(),L=['# Obstacle Dot-Vote results'+(S.sample?' (SAMPLE)':''),'','- Date: '+new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),'- Target condition: '+(S.tc?S.tc.statement:'(not set)'),'- Voters: '+S.voters+' · Dots per person: '+S.dots,'','## Candidate first obstacles','','_Votes inform, they don\'t decide: the learner picks one obstacle to work on with their coach._',''];
   p.forEach(function(o){L.push(o.rank+'. **'+o.obstacle+'** — '+o.votes+' dots · impact '+o.impact+'/5 · effort '+o.effort+'/5 · '+o.quadrant+(o.borderline?' (borderline)':''));o.related.forEach(function(r){L.push('   - '+r)})});
   L.push('','## All notes','','| Rank | Obstacle | Dots |','|---|---|---|');ranked().forEach(function(n,i){L.push('| '+(i+1)+' | '+n.text.replace(/\|/g,'/')+(n.kids.length?' (+'+n.kids.length+')':'')+' | '+total(n.id)+' |')});
