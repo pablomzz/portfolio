@@ -42,4 +42,4 @@ A version of the kit and its Version history entry: none, because the Library it
 - Lagging measure (read after the change lands): the next ten pull requests each say who read them, and the monthly reading of `REVIEW.md` has findings to rank.
 
 ## Status
-Accepted 270102 by owner, PR #106
+Accepted 270102 by owner, PR #107
