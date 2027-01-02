@@ -75,5 +75,21 @@
  "Sample:": "Muestra:",
  "Read the source: ${14}": "Leer la fuente: ${14}",
  "Show only: ${1}": "Ver solo: ${1}",
- "Copy the link: ${20}": "Copiar el enlace: ${20}"
+ "Search the stories": "Buscar en las noticias",
+ "More filters": "Más filtros",
+ "NFD": null,
+ "What it says: ${0}": "Qué dice: ${0}",
+ "Who is behind it: ${0}": "Quién está detrás: ${0}",
+ "Source: ${0}, ${1}": "Fuente: ${0}, ${1}",
+ "This story: ${0}": "Esta nota: ${0}",
+ "Open the original: ${1}": "Abrir el original: ${1}",
+ "Open the original": "Abrir el original",
+ "Copy for your meeting: ${21}": "Copiar para tu reunión: ${21}",
+ "Copy for your meeting": "Copiar para tu reunión",
+ "Copy the link: ${23}": "Copiar el enlace: ${23}",
+ "No story has these words. Try fewer words, or clear the filters.": "Ninguna noticia tiene esas palabras. Probá con menos palabras, o quitá los filtros.",
+ "More filters: ${0}": "Más filtros: ${0}",
+ "The text for your meeting is copied.": "El texto para tu reunión está copiado.",
+ "This browser did not copy it. Select the text and copy it.": "Este navegador no lo copió. Seleccioná el texto y copialo.",
+ "Text for your meeting": "Texto para tu reunión"
 }

@@ -13,7 +13,9 @@ const MAYBE = ["try"];
 // Who is behind a story names what a seller sells, since no other line on the card does.
 const SAYS_IT_SELLS = { en: /\bsells\b/, es: /\bvende\b/ };
 // The whole data goes into the page, so no field that is not on this list gets in.
-const FIELDS = ["id", "date", "jobs", "kind", "source", "url", "region", "sells", "en", "es"];
+const FIELDS = ["id", "date", "jobs", "kind", "source", "url", "original", "region", "sells", "en", "es"];
+// The note "why" is the view of the page, and a reader cannot tell a figure in it from an opinion. A figure of the source goes into "says".
+const FIGURE = /\d\s?%|\bin (five|ten|a hundred)\b|\bde cada (cinco|diez|cien)\b|\bper cent\b|\bpor ciento\b/i;
 // The page is for any reader, so no text speaks of one person's own plans.
 const PRIVATE = /\b(job search|your interview|hiring manager|recruiter|b[úu]squeda laboral|tu entrevista)\b/i;
 const CONTRACTION = /\b\w+(n't|'re|'ve|'ll|'d|'m)\b|\b(it|that|there|what|who)'s\b/i;
@@ -35,6 +37,7 @@ function problems(data) {
     if (!Array.isArray(s.jobs) || !s.jobs.length || s.jobs.length > 3 || new Set(s.jobs).size !== s.jobs.length || s.jobs.some((j) => !JOBS.includes(j))) bad(`needs one to three jobs, each one once: ${JOBS.join(", ")}`);
     if (!KINDS.includes(s.kind)) bad(`needs a kind of source: ${KINDS.join(", ")}`);
     if (!/^https:\/\/[\w.-]+\/\S*$/.test(s.url || "")) bad("needs the https address of its source");
+    if ("original" in s && (!/^https:\/\/[\w.-]+\/\S*$/.test(s.original) || s.original === s.url)) bad("has an \"original\" that is not the https address of another page: leave it out when the source is the original");
     if (!String(s.source || "").trim()) bad("needs the name of its source");
     if ("sells" in s && s.sells !== true) bad("has \"sells\" that is not true: leave it out when nobody in the story sells what it reports on");
     if ("region" in s && !REGIONS.includes(s.region)) bad(`has a region that is not known: ${REGIONS.join(", ")}, or leave it out`);
@@ -44,6 +47,7 @@ function problems(data) {
       const t = s[lang] || {};
       for (const k of Object.keys(t)) if (!MAYBE.includes(k) && !TEXTS.includes(k)) bad(`has a field that is not known in ${lang}: ${k}`);
       for (const k of TEXTS) if (!String(t[k] || "").trim()) bad(`has no "${k}" in ${lang}`);
+      if (FIGURE.test(t.why || "")) bad(`has a figure in "why" in ${lang}: move it to "says", because "why" is the view of this page`);
       if (String(t.title || "").length > 90) bad(`has a title of more than 90 characters in ${lang}, and a shared link cuts it`);
       for (const [k, v] of Object.entries(t)) if (PRIVATE.test(v)) bad(`"${k}" in ${lang} is not for any reader: ${PRIVATE.exec(v)[0]}`);
     }
@@ -63,4 +67,7 @@ function load() {
   return data;
 }
 
-module.exports = { load, problems, JOBS, KINDS, REGIONS };
+// "(in Spanish)" after the name of a source is for a reader in English.
+const sourceIn = (s, lang) => (lang === "es" ? s.source.replace(/ \(in Spanish\)$/, "") : s.source);
+
+module.exports = { load, problems, sourceIn, JOBS, KINDS, REGIONS };
