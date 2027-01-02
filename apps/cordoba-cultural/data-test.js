@@ -28,6 +28,7 @@ const cases = [
   ["two entries with one id stop the build", with_((d) => { d.places[1].id = "one"; }) > 0],
   ["an address that is a script, or that closes its attribute, stops the build", ["javascript:alert(1)", 'https://a.b/"onclick="x', "", "a.b"].every((url) => with_((d) => { d.places[0].url = url; }) > 0 && with_((d) => { d.activities[0].source.url = url; }) > 0 && with_((d) => { d.sources.sites[0].url = url; }) > 0)],
   ["a colour, a fee or the name of an account that is something else stops the build", with_((d) => { d.routes[0].color = '#fff"><img src=x>'; }) > 0 && with_((d) => { d.places[0].fee = "maybe"; }) > 0 && with_((d) => { d.sources.accounts[0].names = ["a/b"]; }) > 0],
+  ["an age that is no number, or holidays with no days, stops the build", with_((d) => { d.activities[0].age = "18"; }) > 0 && with_((d) => { d.activities[0].when[0].holidays = true; }) > 0 && with_((d) => { d.activities[0].age = 18; d.activities[0].when = [{ days: [6], at: "17:00", holidays: true }]; }) === 0],
   ["a stop with no minutes stops the build", with_((d) => { delete d.routes[0].stops[0].stay; }) > 0],
   ["an hour that ends before it starts stops the build", with_((d) => { d.places[0].hours = [{ days: [1], at: "20:00", until: "09:00" }]; }) > 0],
   ["a place to eat that only a database of places knows stops the build", with_((d) => { d.places[0].kind = "lomito"; d.places[0].source.url = "https://overturemaps.org/"; }) > 0 && with_((d) => { d.places[0].kind = "lomito"; }) === 0],

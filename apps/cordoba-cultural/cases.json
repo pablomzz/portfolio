@@ -122,7 +122,7 @@
     "from": "On 1 January the list said «hoy: 12:00 – 20:00» for 19 places. Found on 1 January 2027, in a full test of the site." },
   { "name": "a person's own route names each museum that is closed on its day",
     "run": "(()=>{const words=(h)=>h.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();const was=window.__ts,s={...state},r=[];try{state.plan=['genaro-perez','ferreyra','caraffa','muci'];const see=(day)=>{state.day=day;const t=words(mineHTML());return [(t.match(/Ese día no abren?: ([^.]*)\\./)||[])[1]||'',/Este día muchos lugares cierran/.test(t)]};window.__ts=Date.UTC(2027,0,2,13);r.push(see('2027-01-04'),see('2027-01-05'),see('2027-01-10'));window.__ts=Date.UTC(2027,1,1,13);r.push(see('2027-02-08'));}finally{window.__ts=was;Object.assign(state,s)}return r})()",
-    "want": [["Museo Genaro Pérez, Museo Evita, Palacio Ferreyra, Museo Emilio Caraffa",false],["",false],["Museo de la Ciudad, Cabildo (MUCI)",false],["Museo Genaro Pérez, Museo Evita, Palacio Ferreyra, Museo Emilio Caraffa",true]],
+    "want": [["Museo Genaro Pérez; Museo Evita, Palacio Ferreyra; Museo Emilio Caraffa",false],["",false],["Museo de la Ciudad, Cabildo (MUCI)",false],["Museo Genaro Pérez; Museo Evita, Palacio Ferreyra; Museo Emilio Caraffa",true]],
     "source": "Turismo Córdoba: the first three close on Monday, and the MUCI opens from Monday to Friday. 4 January 2027 is a Monday, 5 a Tuesday and 10 a Sunday. 8 February is the Monday of carnival, a holiday.",
     "from": "On a Monday the route of three closed museums gave only its length. Found on 1 January 2027, in a full test of the site." },
   { "name": "a route says the price and the age of its activities before a person goes",

@@ -78,6 +78,8 @@ h3{font:600 15px/1.3 var(--body);margin:20px 0 4px;color:var(--ink)}
 .facts dd{margin:1px 0 0}
 .facts ul,.plain{margin:0;padding:0;list-style:none}
 .src{background:var(--panel-2);border-radius:10px;padding:10px 12px;margin:14px 0;font-size:14.5px}
+.cost{font-weight:600;font-size:14.5px;margin:8px 0 0}
+.shut{font-weight:600;color:var(--ink)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:99px;padding:8px 16px;font-weight:600;text-decoration:none;font-size:15px}
 .btn.ghost{background:none;color:var(--accent)}
@@ -211,7 +213,7 @@ const longDay=d=>say2(d,{weekday:"long",day:"numeric",month:"long"});
 const fullDay=d=>say2(d,{day:"numeric",month:"long",year:"numeric"});
 const KEEP=35;   // days that an activity with no last day stays after somebody read its source
 const lastDay=(a,w)=>w.on||w.to||addDays(a.source.read,KEEP);
-const holds=(w,d,last)=>w.on?w.on===d:(!w.from||w.from<=d)&&d<=last&&(!w.days||w.days.includes(dow(d)));
+const holds=(w,d,last)=>w.on?w.on===d:(!w.from||w.from<=d)&&d<=last&&(!w.days||w.days.includes(dow(d))||Boolean(w.holidays)&&legal(d));
 /* What of an activity happens on a day. An activity whose days the source does not give ("ask") has no day of its own. */
 const on=(a,d)=>a.ask?[]:a.when.filter(w=>holds(w,d,lastDay(a,w)));
 /* Today it leaves the list when it ends: one hour after it starts when nobody says the end, and with the doors of the place when it has no hour. */
@@ -228,6 +230,8 @@ const easter=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0
 const FIXED=["01-01","03-24","04-02","05-01","05-25","06-20","07-09","12-08","12-24","12-25","12-31"],MOVED=["06-17","08-17","10-12","11-20"];
 const movedTo=d=>addDays(d,[0,0,-1,-2,4,3,0][dow(d)]);
 const holiday=d=>FIXED.includes(d.slice(5))||[-48,-47,-2].some(n=>addDays(easter(+d.slice(0,4)),n)===d)||MOVED.some(x=>movedTo(d.slice(0,5)+x)===d);
+/* The evenings before the feasts are working days for a source that says "holidays". */
+const legal=d=>holiday(d)&&!["12-24","12-31"].includes(d.slice(5));
 const openOn=(p,d)=>(p.hours||[]).filter(h=>h.days.includes(dow(d)));
 
 /* ---------- words ---------- */
@@ -246,12 +250,18 @@ const km=m=>m<1000?m+" m":(m/1000).toFixed(1).replace(".",EN?".":",")+" km";
 const PACE=75,mins=m=>Math.max(1,Math.round(m/PACE));
 const pesos=n=>"$"+String(n).replace(/\B(?=(\d{3})+$)/g,EN?",":".");
 const price=a=>a.price===undefined?"":a.price===0?"Gratis":a.priceFrom?`Desde ${pesos(a.price)}`:pesos(a.price);
+/* What a person has to know before they go: the price, and an age. */
+const limits=a=>[price(a),a.age?`mayores de ${a.age}`:""].filter(Boolean).join(" · ");
+const costs=r=>r.stops.map(s=>s.activity&&act(s.activity)).filter(a=>a&&(a.price||a.age)).map(a=>`${t2(a.title)}: ${limits(a)}.`).join(" ");
+const long=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):"");
 const span=w=>w.at?w.until?hhmm(min(w.at))+" – "+hhmm(min(w.until)):hhmm(min(w.at)):"";
 const SHUT=EN?"closed":"cerrado";
 const FEE={free:"Entrada gratuita",paid:"Entrada paga"};
 const out=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(text)+'</a>';
 const sourceHTML=(s,also)=>'<p class="src">'+`Fuente: ${out(s.url,s.name)}. Leída el ${fullDay(s.read)}.`+(also?' '+`También: ${out(also.url,also.name)}. Leída el ${fullDay(also.read)}.`:"")+'</p>';
 const mapsAt=p=>"https://www.google.com/maps/search/?api=1&query="+p.lat+","+p.lng;
+/* A link of Google Maps takes a start, nine points and an end. A longer route goes in parts, and each one starts where the last one ended. */
+const MOST=11,mapsWalks=ids=>{const o=[];for(let i=0;i===0||i<ids.length-1;i+=MOST-1)o.push(mapsWalk(ids.slice(i,i+MOST)));return o};
 const mapsWalk=ids=>{const q=ids.map(place).map(p=>p.lat+","+p.lng),a=q.shift(),z=q.pop();return "https://www.google.com/maps/dir/?api=1&origin="+a+"&destination="+z+(q.length?"&waypoints="+q.join("%7C"):"")+"&travelmode=walking"};
 
 /* ---------- walks ---------- */
@@ -311,7 +321,7 @@ function drawLabels(){if(noMap)return;const s=map.getSize(),dpr=window.devicePix
   lc.width=s.x*dpr;lc.height=s.y*dpr;lc.style.width=s.x+"px";lc.style.height=s.y+"px";L.DomUtil.setPosition(lc,map.containerPointToLayerPoint([0,0]));
   const g=lc.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,s.x,s.y);g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.strokeStyle="#efe8dc";g.lineWidth=3;
   const boxes=[],bounds=map.getBounds().pad(.1),write=(t,x,y,c)=>{g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
-  if(z<=15.5){g.font="600 "+(z<14?11:13)+"px Inter,sans-serif";(B.a||[]).forEach(a=>{if(z<13.5&&!a[3])return;const p=map.latLngToContainerPoint([a[1],a[2]]);if(p.x<-50||p.y<-20||p.x>s.x+50||p.y>s.y+20)return;write(a[0],p.x,p.y,"#7b7086");boxes.push([p.x,p.y,g.measureText(a[0]).width*.7])})}
+  if(z<=15.5){g.font="600 "+(z<14?11:13)+"px Inter,sans-serif";(B.a||[]).slice().sort((a,b)=>b[3]-a[3]).forEach(a=>{if(z<13.5&&!a[3])return;const p=map.latLngToContainerPoint([a[1],a[2]]),w=g.measureText(a[0]).width/2+4;if(p.x<-50||p.y<-20||p.x>s.x+50||p.y>s.y+20||boxes.some(b=>Math.abs(b[0]-p.x)<b[2]+w&&Math.abs(b[1]-p.y)<16))return;write(a[0],p.x,p.y,"#7b7086");boxes.push([p.x,p.y,w])})}
   if(z>=15){g.font="600 11px Inter,sans-serif";(B.p||[]).forEach(k=>{if(k[0].startsWith("Partido ")||k[3]<(z<15.5?8:z<16?5:0)||!bounds.contains([k[1],k[2]]))return;const p=map.latLngToContainerPoint([k[1],k[2]]),w=g.measureText(k[0]).width/2;if(boxes.some(b=>Math.abs(b[0]-p.x)<b[2]+w&&Math.abs(b[1]-p.y)<16))return;write(k[0],p.x,p.y,"#3d6b2a");boxes.push([p.x,p.y,w])})}
   if(z<15)return;
   const seen={},order={mw:0,pr:1,se:2,te:3,wa:3,pe:4,mi:5};
@@ -335,7 +345,7 @@ function shown(){const o=state.open;
   if(o&&o.kind==="place")return[o.id];
   if(state.tab==="agenda")return[...new Set(dayList(state.day).map(x=>x.a.place))];
   if(state.tab==="mio")return state.plan;
-  if(state.tab==="lugares")return found().map(p=>p.id);
+  if(state.tab==="lugares")return[...new Set([...found().map(p=>p.id),...foundActs().map(a=>a.place)])];
   return P.map(p=>p.id)}
 const numbered=()=>state.open?state.open.kind==="route":state.tab==="mio";
 const mk={};
@@ -356,51 +366,80 @@ function look(){const o=state.open,list=shown().map(place);if(!list.length)retur
   const near=list.filter(p=>Math.hypot(p.lat+31.4205,p.lng+64.1865)<.03),use=(o||state.tab==="mio"||!near.length?list:near).map(p=>[p.lat,p.lng]);
   map.fitBounds(L.latLngBounds(use),{paddingTopLeft:[45,45],paddingBottomRight:[90,75],maxZoom:16.5,animate:!RM})}
 
+/* ---------- the day: the one of the agenda rules the places and the own route too ---------- */
+const dayTag=d=>d===today()?"hoy":d===addDays(today(),1)?EN?"tomorrow":"mañana":say2(d,{weekday:"long",day:"numeric"}).replace(",","");
+const days14=()=>{const o=Array.from({length:14},(_,i)=>addDays(today(),i));return state.day>o[13]?[...o,state.day]:o};
+const pickDay=()=>'<p class="btnrow pick"><label for="pday">Día: <select id="pday">'+days14().map(d=>'<option value="'+d+'"'+(d===state.day?" selected":"")+'>'+esc(d===today()?`hoy, ${longDay(d)}`:longDay(d))+'</option>').join("")+'</select></label></p>';
+const HOLIDAY="<p class=\"lead\"><strong>Este día muchos lugares cierran o cambian el horario. Confirmá antes de ir.</strong></p>";
+const mayShut=(p,d)=>holiday(d)&&!p.always&&(Boolean(p.hours)||layerOf(p)!=="verde");
+const shutOn=(p,d)=>Boolean(p.hours)&&!openOn(p,d).length;
+const hoursOn=(p,d)=>shutOn(p,d)?`${dayTag(d)}: ${SHUT}`:mayShut(p,d)?`${dayTag(d)} es feriado: puede estar cerrado`:p.hours?`${dayTag(d)}: ${openOn(p,d).map(span).join(", ")}`:p.always?"siempre abierto":"";
+
 /* ---------- screens ---------- */
-const rowHTML=(a,w,hour)=>{const p=place(a.place);return '<li><button class="row" data-open="act:'+a.id+'"><span class="hour">'+(hour||"")+'</span><span><strong>'+esc(w&&w.what?t2(a.title)+": "+w.what:t2(a.title))+'</strong><small>'+esc(p.name)+(price(a)?" · "+price(a):"")+'</small><span class="tag" style="--c:var(--'+p.kind+')">'+KIND[a.kind]+'</span></span></button></li>'};
+const rowHTML=(a,w,hour)=>{const p=place(a.place);return '<li><button class="row" data-open="act:'+a.id+'"><span class="hour">'+(hour||"")+'</span><span><strong>'+esc(w&&w.what?t2(a.title)+": "+w.what:t2(a.title))+'</strong><small>'+esc(p.name)+(limits(a)?" · "+limits(a):"")+'</small><span class="tag" style="--c:var(--'+p.kind+')">'+KIND[a.kind]+'</span></span></button></li>'};
 function agendaHTML(){const d=state.day,list=dayList(d),timed=list.filter(x=>x.w.at),all=list.filter(x=>!x.w.at),t=today();
   const ask=asking().filter(fits),later=A.filter(fits).map(a=>({a,d:nextDay(a)})).filter(x=>x.d&&x.d>addDays(t,13)).sort((x,y)=>x.d<y.d?-1:1);
-  const strip=Array.from({length:14},(_,i)=>addDays(t,i)).map((x,i)=>{const n=new Set(dayList(x).map(y=>y.a.id)).size;return '<button class="day" data-day="'+x+'" aria-pressed="'+(x===d)+'" title="'+(n===1?"1 actividad":`${n} actividades`)+'"><span>'+(i===0?"Hoy":i===1?"Mañana":esc(say2(x,{weekday:"short"})))+"</span> <b>"+ +x.slice(8)+'</b><small aria-hidden="true">'+(n||"·")+'</small></button>'}).join("");
+  const strip=days14().map((x,i)=>{const n=new Set(dayList(x).map(y=>y.a.id)).size;return '<button class="day" data-day="'+x+'" aria-pressed="'+(x===d)+'" title="'+(n===1?"1 actividad":`${n} actividades`)+'"><span>'+(i===0?"Hoy":i===1?"Mañana":esc(say2(x,{weekday:"short"})))+"</span> <b>"+ +x.slice(8)+'</b><small aria-hidden="true">'+(n||"·")+'</small></button>'}).join("");
   const kinds=Object.keys(KIND).filter(k=>A.some(a=>a.kind===k&&(nextDay(a)||asking().includes(a))));
   if(!kinds.length)return '<h2>La agenda está vacía</h2><p class="lead">'+`Lo último que se leyó de las fuentes fue el ${fullDay(newest)}, y todo eso ya pasó.`+'</p><p class="lead">Los lugares siguen acá, y en Fuentes está dónde mirar.</p><p class="btnrow"><button class="btn" data-go="lugares">Ver los lugares</button><button class="btn ghost" data-go="fuentes">Ver las fuentes</button></p>';
-  const none=Boolean(state.kinds.size||state.free);
+  const none=Boolean(state.kinds.size||state.free),next=list.length?null:A.filter(fits).map(a=>daysOf(a,addDays(d,1),120)[0]||nextDay(a)).filter(Boolean).sort((a,b)=>(a<d)-(b<d)||(a<b?-1:1))[0];
+  const dumb=state.free?new Set(A.filter(a=>a.price===undefined&&(!state.kinds.size||state.kinds.has(a.kind))&&live(a,d).length).map(a=>a.id)).size:0;
   return '<h2>'+esc(longDay(d)[0].toUpperCase()+longDay(d).slice(1))+'</h2><div class="strip" role="group" aria-label="Elegí un día">'+strip+'</div><div class="chips one" role="group" aria-label="Elegí qué ver">'+kinds.map(k=>'<button class="chip" data-kind="'+k+'" aria-pressed="'+state.kinds.has(k)+'">'+KIND[k]+'</button>').join("")+'<button class="chip" data-free="1" aria-pressed="'+state.free+'">Solo gratis</button></div>'+
-    (holiday(d)?'<p class="lead"><strong>Este día muchos lugares cierran o cambian el horario. Confirmá antes de ir.</strong></p>':"")+(list.length?"":'<p class="lead">'+(none?"Nada de lo que elegiste cae este día. Probá otro día o quitá un filtro.":"No hay actividades cargadas para este día. Probá con otro.")+'</p>')+
+    (holiday(d)?HOLIDAY:"")+(list.length?"":'<p class="lead">'+(none?"Nada de lo que elegiste cae este día.":"No hay actividades cargadas para este día.")+(next?"":" "+"Quitá un filtro o mirá los lugares.")+'</p>'+(next?'<p class="btnrow"><button class="btn" data-day="'+next+'">'+`Lo más cercano: ${longDay(next)}`+'</button></p>':""))+(dumb?'<p class="note">'+(dumb===1?"1 actividad más no dice su precio.":`${dumb} actividades más no dicen su precio.`)+'</p>':"")+
     (timed.length?'<h3>Con horario</h3><ul class="list">'+timed.map(x=>rowHTML(x.a,x.w,hhmm(min(x.w.at)))).join("")+'</ul>':"")+
     (all.length?'<h3>Abierto ese día</h3><ul class="list">'+all.map(x=>rowHTML(x.a,x.w,openOn(place(x.a.place),d).map(h=>hhmm(min(h.at))+"<br>"+hhmm(min(h.until)))[0])).join("")+'</ul>':"")+
     (ask.length?'<h3>Falta saber qué días</h3><p class="note">La fuente las anuncia, pero no dice los días. Preguntá antes de ir.</p><ul class="list">'+ask.map(a=>rowHTML(a,null,"")).join("")+'</ul>':"")+
     (later.length?'<h3>Más adelante</h3><ul class="list">'+later.map(x=>rowHTML(x.a,null,esc(say2(x.d,{day:"numeric",month:"short"})))).join("")+'</ul>':"")}
-const statsHTML=r=>{const ids=r.stops.map(s=>s.place),m=sum(legs(ids)),x=schedule(r,today());return '<span class="stats"><span>'+km(m)+'</span><span>'+`${mins(m)} min caminando`+'</span><span>'+`${ids.length} paradas`+'</span><span>'+`${hhmm(x[0].arrive)} – ${hhmm(x[x.length-1].end)}`+'</span></span>'};
+const statsHTML=r=>{const ids=r.stops.map(s=>s.place),m=sum(legs(ids)),x=schedule(r,today());return '<span class="stats"><span>'+km(m)+'</span><span>'+`${long(mins(m))} caminando`+'</span><span>'+`${ids.length} paradas`+'</span><span>'+`${hhmm(x[0].arrive)} – ${hhmm(x[x.length-1].end)}`+'</span></span>'};
 function routesHTML(){const list=R.map(r=>({r,d:outings(r)[0]})).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
-  return '<h2>Recorridos</h2><p class="lead">Unen lugares y actividades del mismo día, a pie. Cada uno aparece solo si tiene una próxima salida.</p>'+(list.length?'<div class="cards">'+list.map(({r,d})=>'<button class="card" style="--c:'+r.color+'" data-open="route:'+r.id+'"><i></i><div><h3>'+esc(t2(r.title))+'</h3><p>'+`Próxima salida: ${d===today()?"hoy":longDay(d)}`+'</p>'+statsHTML(r)+'</div></button>').join("")+'</div>':'<p class="lead">Ningún recorrido tiene salida en las próximas semanas. Podés armar el tuyo con los lugares del mapa.</p>')}
+  return '<h2>Recorridos</h2><p class="lead">Unen lugares y actividades del mismo día, a pie. Cada uno aparece solo si tiene una próxima salida.</p>'+(list.length?'<div class="cards">'+list.map(({r,d})=>'<button class="card" style="--c:'+r.color+'" data-open="route:'+r.id+'"><i></i><div><h3>'+esc(t2(r.title))+'</h3><p>'+`Próxima salida: ${d===today()?"hoy":longDay(d)}`+'</p>'+statsHTML(r)+(costs(r)?'<p class="cost">'+esc(costs(r))+'</p>':"")+'</div></button>').join("")+'</div>':'<p class="lead">Ningún recorrido tiene salida en las próximas semanas. Podés armar el tuyo con los lugares del mapa.</p>')}
 function routeHTML(r){const days=outings(r),d=days.includes(state.routeDay)?state.routeDay:days[0]||today(),rows=schedule(r,d),walk=legs(r.stops.map(s=>s.place));
-  return '<div class="detail" style="--c:'+r.color+'"><p class="kick">Recorrido a pie</p><h2>'+esc(t2(r.title))+'</h2><p class="lead">'+esc(t2(r.why))+'</p>'+statsHTML(r)+
+  return '<div class="detail" style="--c:'+r.color+'"><p class="kick">Recorrido a pie</p><h2>'+esc(t2(r.title))+'</h2><p class="lead">'+esc(t2(r.why))+'</p>'+statsHTML(r)+(costs(r)?'<p class="cost">'+esc(costs(r))+'</p>':"")+
     '<p class="btnrow">'+(days.length>1?'<label for="rday">Salida: <select id="rday">'+days.map(x=>'<option value="'+x+'"'+(x===d?" selected":"")+'>'+esc(longDay(x))+'</option>').join("")+'</select></label>':days.length?'<span>'+`Salida: ${longDay(d)}`+'</span>':'<span>Este recorrido no tiene una próxima salida.</span>')+'</p>'+
-    '<ol class="stops">'+rows.map((x,k)=>{const p=place(x.s.place),wait=x.start-x.arrive;return '<li class="stop"><span class="num">'+(k+1)+'</span><div><button data-open="place:'+p.id+'"><strong>'+esc(p.name)+'</strong><small>'+`${hhmm(x.arrive)} · quedate ${x.s.stay} min`+'</small></button>'+(x.a?'<button data-open="act:'+x.a.id+'"><small><b>'+(x.w.at?hhmm(min(x.w.at))+" · ":"")+esc(t2(x.a.title)+(x.w.what?": "+x.w.what:""))+'</b></small></button>':"")+(wait>=10?'<small>'+`Llegás ${wait} min antes. Hay tiempo para dar una vuelta.`+'</small>':"")+(p.hours||x.a||layerOf(p)!=="comida"?"":"<small>No sabemos su horario: confirmalo.</small>")+'</div>'+(k<walk.length?'<span class="leg">'+`${km(walk[k])}, ${mins(walk[k])} min a pie`+'</span>':"")+'</li>'}).join("")+'</ol>'+
+    '<ol class="stops">'+rows.map((x,k)=>{const p=place(x.s.place),wait=x.start-x.arrive;return '<li class="stop"><span class="num">'+(k+1)+'</span><div><button data-open="place:'+p.id+'"><strong>'+esc(p.name)+'</strong><small>'+`${hhmm(x.arrive)} · quedate ${x.s.stay} min`+'</small></button>'+(x.a?'<button data-open="act:'+x.a.id+'"><small><b>'+(x.w.at?hhmm(min(x.w.at))+" · ":"")+esc(t2(x.a.title)+(x.w.what?": "+x.w.what:""))+'</b></small><small>'+(price(x.a)?"":"La fuente no dice el precio")+(price(x.a)||!x.a.age?"":" · ")+limits(x.a)+'</small></button>':"")+(wait>=10?'<small>'+`Llegás ${wait} min antes. Hay tiempo para dar una vuelta.`+'</small>':"")+(p.hours||x.a||layerOf(p)!=="comida"?"":"<small>No sabemos su horario: confirmalo.</small>")+'</div>'+(k<walk.length?'<span class="leg">'+`${km(walk[k])}, ${mins(walk[k])} min a pie`+'</span>':"")+'</li>'}).join("")+'</ol>'+
     '<p class="btnrow"><a class="btn" href="'+mapsWalk(r.stops.map(s=>s.place))+'" target="_blank" rel="noopener">Seguir en Google Maps</a><button class="btn ghost" data-use="'+r.id+'">Usarlo como base</button></p></div>'}
-function placeHTML(p){const mine=state.plan.includes(p.id),here=A.filter(a=>a.place===p.id&&(nextDay(a)||asking().includes(a))),rs=R.filter(r=>r.stops.some(s=>s.place===p.id)&&outings(r).length),wk=[1,2,3,4,5,6,0].map(d=>addDays("2024-01-07",d));
+/* When: "lunes a viernes, 9:30 – 14:30, del 18 de enero al 29 de enero". The week starts on Monday. */
+function daysTxt(days){const w=[1,2,3,4,5,6,0],yes=w.map(n=>days.includes(n)),name=i=>say2(addDays("2024-01-07",w[i]),{weekday:"long"}),o=[];for(let i=0;i<7;i++){if(!yes[i])continue;let j=i;while(yes[j+1])j++;o.push(j===i?name(i):name(i)+(j===i+1?EN?" and ":" y ":EN?" to ":" a ")+name(j));i=j}return o.join(", ")}
+const dayMonth=d=>say2(d,{day:"numeric",month:"long"});
+const season=w=>[w.days?daysTxt(w.days):"",span(w),w.from>today()?w.to?`del ${dayMonth(w.from)} al ${dayMonth(w.to)}`:`desde el ${dayMonth(w.from)}`:w.to?`hasta el ${dayMonth(w.to)}`:""].filter(Boolean).join(", ");
+function placeHTML(p){const mine=state.plan.includes(p.id),here=A.filter(a=>a.place===p.id&&(nextDay(a)||asking().includes(a))),rs=R.filter(r=>r.stops.some(s=>s.place===p.id)&&outings(r).length),wk=[1,2,3,4,5,6,0].map(d=>addDays("2024-01-07",d)),seasons=here.filter(a=>!a.ask).flatMap(a=>a.when.filter(w=>!w.on&&w.at&&today()<=lastDay(a,w)).map(w=>'<li>'+esc(t2(a.title)+": "+season(w))+'</li>'));
   return '<div class="detail" style="--c:var(--'+p.kind+')"><p class="kick">'+badge(p.kind)+ONE[p.kind]+'</p><h2>'+esc(p.name)+'</h2><p class="lead">'+esc(p.addr)+'</p>'+(p.note?'<p>'+esc(t2(p.note))+'</p>':"")+
-    '<dl class="facts">'+(p.fee?'<dt>Entrada</dt><dd>'+FEE[p.fee]+'</dd>':"")+'<dt>Horario</dt><dd>'+(p.hours?'<ul>'+wk.map(d=>'<li>'+esc(say2(d,{weekday:"long"}))+": "+(openOn(p,d).map(span).join(", ")||SHUT)+'</li>').join("")+'</ul>':p.always?"Siempre abierto":layerOf(p)==="verde"?"La fuente no da un horario.":"No lo tenemos. Confirmalo con el lugar antes de ir.")+'</dd>'+(p.play?'<dt>Para chicos</dt><dd>Tiene juegos infantiles</dd>':"")+'</dl>'+
-    (p.hours?'<p class="note">En feriados y en vacaciones puede cambiar.</p>':"")+
+    '<dl class="facts">'+(p.fee?'<dt>Entrada</dt><dd>'+FEE[p.fee]+'</dd>':"")+'<dt>Horario</dt><dd>'+(p.hours?'<ul>'+wk.map(d=>'<li>'+esc(say2(d,{weekday:"long"}))+": "+(openOn(p,d).map(span).join(", ")||SHUT)+'</li>').join("")+'</ul>':p.always?"Siempre abierto":layerOf(p)==="verde"?"La fuente no da un horario.":seasons.length?"Solo tenemos el de sus actividades:"+'<ul>'+seasons.join("")+'</ul>':"No lo tenemos. Confirmalo con el lugar antes de ir.")+'</dd>'+(p.play?'<dt>Para chicos</dt><dd>Tiene juegos infantiles</dd>':"")+'</dl>'+
+    (mayShut(p,state.day)?'<p class="lead"><strong>'+(state.day===today()?"Hoy es feriado: puede estar cerrado. Confirmá antes de ir.":`El ${esc(longDay(state.day))} es feriado: puede estar cerrado. Confirmá antes de ir.`)+'</strong></p>':p.hours?'<p class="note">En feriados y en vacaciones puede cambiar.</p>':"")+
     (here.length?'<h3>Qué hay acá</h3><ul class="list">'+here.map(a=>rowHTML(a,null,nextDay(a)?esc(say2(nextDay(a),{day:"numeric",month:"short"})):"")).join("")+'</ul>':"")+
     (rs.length?'<h3>Recorridos que pasan por acá</h3><div class="chips">'+rs.map(r=>'<button class="chip" data-open="route:'+r.id+'">'+esc(t2(r.title))+'</button>').join("")+'</div>':"")+
     '<p class="btnrow"><button class="btn" data-plan="'+p.id+'" aria-pressed="'+mine+'">'+(mine?"Quitar de mi recorrido":"Sumar a mi recorrido")+'</button><a class="btn ghost" href="'+mapsAt(p)+'" target="_blank" rel="noopener">Cómo llegar</a>'+(p.url?'<a class="btn ghost" href="'+esc(p.url)+'" target="_blank" rel="noopener">Página del lugar</a>':"")+'</p>'+sourceHTML(p.source,p.also)+'</div>'}
 function actHTML(a){const p=place(a.place),days=daysOf(a,today(),120),mine=state.plan.includes(p.id);
   return '<div class="detail" style="--c:var(--'+p.kind+')"><p class="kick">'+badge(p.kind)+KIND[a.kind]+'</p><h2>'+esc(t2(a.title))+'</h2>'+(a.about?'<p class="lead">'+esc(t2(a.about))+'</p>':"")+
-    '<dl class="facts"><dt>Dónde</dt><dd><button class="chip" data-open="place:'+p.id+'">'+esc(p.name)+'</button><br>'+esc(p.addr)+'</dd>'+(price(a)?'<dt>Precio</dt><dd>'+price(a)+'</dd>':"")+
+    '<dl class="facts"><dt>Dónde</dt><dd><button class="chip" data-open="place:'+p.id+'">'+esc(p.name)+'</button><br>'+esc(p.addr)+'</dd>'+'<dt>Precio</dt><dd>'+(price(a)||"La fuente no lo dice.")+'</dd>'+(a.age?'<dt>Edad</dt><dd>'+`Solo para mayores de ${a.age} años.`+'</dd>':"")+
     '<dt>Cuándo</dt><dd>'+(a.ask?"Preguntá los días: la fuente no los dice.":days.length?'<ul>'+days.slice(0,8).map(d=>'<li>'+esc(longDay(d))+live(a,d).map(w=>(w.at?" · "+span(w):"")+(w.what?" · "+esc(w.what):"")).join("")+'</li>').join("")+(days.length>8?'<li>'+`Y ${days.length-8} días más.`+'</li>':"")+'</ul>':"Esta actividad ya pasó.")+'</dd></dl>'+
     sourceHTML(a.source)+'<p class="btnrow"><a class="btn" href="'+esc(a.source.url)+'" target="_blank" rel="noopener">Ver en la fuente</a><button class="btn ghost" data-plan="'+p.id+'" aria-pressed="'+mine+'">'+(mine?"Quitar el lugar de mi recorrido":"Sumar el lugar a mi recorrido")+'</button></p></div>'}
 const plainText=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const found=()=>{const q=plainText(state.q).split(/\s+/).filter(Boolean);return P.filter(p=>state.layers.has(layerOf(p))&&(!state.pk||p.kind===state.pk)&&(!state.play||p.play)&&q.every(x=>plainText(p.name+" "+p.addr+" "+ONE[p.kind]+" "+PLACE[p.kind]).includes(x)))};
+/* The words that a search knows, in both languages. An area is the nearest name of an area on the map, and each other one that is almost as near: nobody drew the borders. */
+const FREE="gratis gratuito gratuita libre free",KIDS="chicos chicas ninos ninas nenes nenas infancias familia juegos infantiles kids children family playground",SMALL=new Set("de del la las el los en con para por y a al un una in at of the with for and an".split(" "));
+const areas=p=>{const l=(B.a||[]).map(a=>[a[0],111320*Math.hypot(a[1]-p.lat,(a[2]-p.lng)*.853)]).sort((a,b)=>a[1]-b[1]);return l.filter(x=>x[1]<l[0][1]+150&&x[1]<1500).map(x=>x[0])};
+const both=x=>x?x.es+" "+x.en:"";
+const spot=new Map(P.map(p=>[p.id,plainText([p.name,p.addr,ONE[p.kind],PLACE[p.kind],both(p.note),...areas(p),p.fee==="free"?FREE:"",p.play?KIDS:""].join(" "))]));
+const actText=a=>plainText([both(a.title),both(a.about),KIND[a.kind],place(a.place).name,...areas(place(a.place)),a.price===0?FREE:"",a.kind==="infancias"?KIDS:"",...a.when.map(w=>w.what||"")].join(" "));
+const asked=()=>{const all=plainText(state.q).split(/\s+/).filter(Boolean),big=all.filter(x=>!SMALL.has(x));return big.length?big:all};
+const wanted=p=>state.layers.has(layerOf(p))&&(!state.pk||p.kind===state.pk)&&(!state.play||p.play);
+const found=()=>{const q=asked();return P.filter(p=>wanted(p)&&q.every(x=>spot.get(p.id).includes(x)))};
+const foundActs=()=>{const q=asked();return q.length?A.filter(a=>wanted(place(a.place))&&q.every(x=>actText(a).includes(x))&&(nextDay(a)||asking().includes(a))):[]};
+const foundRoutes=()=>{const q=asked();return q.length&&!state.pk&&!state.play?R.filter(r=>{const x=plainText(both(r.title)+" "+both(r.why));return q.every(w=>x.includes(w))&&outings(r).length}):[]};
+const countTxt=(f,a,r)=>[f===1?"1 lugar":`${f} lugares`,a?a===1?"1 actividad":`${a} actividades`:"",r?r===1?"1 recorrido":`${r} recorridos`:""].filter(Boolean).join(", ")+".";
+/* A screen reader hears how many there are, once the person stops writing. */
+let sayLater=0;
+function searched(q){state.q=q;$("#found").innerHTML=placesList();paintMap();clearTimeout(sayLater);sayLater=setTimeout(()=>say(countTxt(found().length,foundActs().length,foundRoutes().length)),700)}
 const offNames=()=>Object.keys(LAYER).filter(l=>!state.layers.has(l)).map(l=>LAYER[l].name);
-const placesList=()=>{const f=found(),off=offNames().join(", "),hidden=off?" "+`Sin mostrar: ${off}.`:"";return '<p class="note" id="count">'+(f.length===1?"1 lugar.":`${f.length} lugares.`)+hidden+'</p>'+(f.length?'<ul class="list">'+f.map(p=>'<li><button class="row p" data-open="place:'+p.id+'">'+badge(p.kind)+'<span><strong>'+esc(p.name)+'</strong><small>'+ONE[p.kind]+" · "+esc(p.addr)+(p.hours?" · "+`hoy: ${openOn(p,today()).map(span).join(", ")||SHUT}`:p.always?" · siempre abierto":"")+'</small></span></button></li>').join("")+'</ul>':'<p class="lead">Ningún lugar coincide. Probá con menos palabras, otro filtro u otra capa.</p>')};
+const placesList=()=>{const f=found(),acts=foundActs(),walks=foundRoutes(),off=offNames().join(", "),hidden=off?" "+`Sin mostrar: ${off}.`:"";return '<p class="note" id="count">'+countTxt(f.length,acts.length,walks.length)+hidden+'</p>'+(acts.length?'<h3>Actividades</h3><ul class="list">'+acts.map(a=>rowHTML(a,null,nextDay(a)?esc(say2(nextDay(a),{day:"numeric",month:"short"})):"")).join("")+'</ul>':"")+(walks.length?'<h3>Recorridos</h3><div class="chips">'+walks.map(x=>'<button class="chip" data-open="route:'+x.id+'">'+esc(t2(x.title))+'</button>').join("")+'</div>':"")+(f.length&&(acts.length||walks.length)?'<h3>Lugares</h3>':"")+(f.length?'<ul class="list">'+f.map(p=>'<li><button class="row p" data-open="place:'+p.id+'">'+badge(p.kind)+'<span><strong>'+esc(p.name)+'</strong><small>'+ONE[p.kind]+" · "+esc(p.addr)+(hoursOn(p,state.day)?" · "+hoursOn(p,state.day):"")+'</small></span></button></li>').join("")+'</ul>':acts.length||walks.length?"":'<p class="lead">Ningún lugar coincide. Probá con menos palabras, otro filtro u otra capa.</p>')};
 const layerHTML=(l,cls)=>'<button type="button" class="'+cls+'" data-layer="'+l+'" aria-pressed="'+state.layers.has(l)+'">'+LAYER[l].name+'</button>';
-const placesHTML=()=>'<h2>Lugares</h2><label class="sr" for="q">Buscar un lugar</label><input class="search" id="q" type="search" placeholder="Buscá por nombre o calle" value="'+esc(state.q)+'" autocomplete="off"><div class="chips" role="group" aria-label="Capas">'+Object.keys(LAYER).map(l=>layerHTML(l,"lay")).join("")+'</div><div class="chips one" role="group" aria-label="Elegí qué lugares ver">'+Object.keys(LAYER).filter(l=>state.layers.has(l)).flatMap(l=>LAYER[l].kinds).map(k=>'<button class="chip" data-pk="'+k+'" aria-pressed="'+(state.pk===k)+'">'+badge(k)+PLACE[k]+'</button>').join("")+(state.layers.has("verde")?'<button class="chip" data-play="1" aria-pressed="'+state.play+'">Con juegos infantiles</button>':"")+'</div><div id="found">'+placesList()+'</div>';
-function mineHTML(){const ids=state.plan,walk=legs(ids);if(!ids.length)return '<h2>Mi recorrido</h2><p class="lead">Está vacío. Tocá un lugar en el mapa o en la lista y sumalo.</p><p class="btnrow"><button class="btn" data-go="lugares">Elegir lugares</button><button class="btn ghost" data-go="recorridos">Empezar con un recorrido</button></p>';
-  return '<h2>Mi recorrido</h2><p class="lead">'+(ids.length>1?`Son ${km(sum(walk))}, unos ${mins(sum(walk))} min caminando.`:"Sumá otro lugar para ver la caminata.")+'</p>'+(state.saves?"":'<p class="src">Este navegador no guarda nada. Copiá el recorrido para no perderlo.</p>')+(state.msg?'<p class="note">'+esc(state.msg)+'</p>':"")+
-    '<ol class="mine">'+ids.map((id,k)=>{const p=place(id);return '<li><span class="num">'+(k+1)+'</span><button class="main" data-open="place:'+id+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.addr)+(k<walk.length?" · "+`${km(walk[k])} hasta el siguiente`:"")+'</small></button><span class="ctl"><button data-mv="'+k+',-1" aria-label="'+`Subir ${esc(p.name)}`+'"'+(k?"":" disabled")+'>↑</button><button data-mv="'+k+',1" aria-label="'+`Bajar ${esc(p.name)}`+'"'+(k<ids.length-1?"":" disabled")+'>↓</button><button data-rm="'+id+'" aria-label="'+`Quitar ${esc(p.name)}`+'">✕</button></span></li>'}).join("")+'</ol>'+
-    '<p class="btnrow">'+(ids.length>1?'<a class="btn" href="'+mapsWalk(ids)+'" target="_blank" rel="noopener">Seguir en Google Maps</a>':"")+(ids.length>2?'<button class="btn ghost" data-act="short">Acortar la caminata</button>':"")+'<button class="btn ghost" data-act="copy">Copiar para el grupo</button><button class="btn ghost" data-act="clear">Vaciar</button></p><p class="note" id="copied" hidden></p><p class="note">Se guarda solo en este navegador. La línea de puntos une los lugares en orden, y el largo se mide por las calles.</p>'}
-const planText=()=>"Mi recorrido por Córdoba\n"+state.plan.map((id,k)=>(k+1)+". "+place(id).name+", "+place(id).addr).join("\n")+(state.plan.length>1?"\n"+mapsWalk(state.plan):"");
+const placesHTML=()=>'<h2>Lugares</h2><label class="sr" for="q">Buscar un lugar, un barrio o una actividad</label><input class="search" id="q" type="search" placeholder="Lugar, barrio o actividad" value="'+esc(state.q)+'" autocomplete="off"><div class="chips" role="group" aria-label="Capas">'+Object.keys(LAYER).map(l=>layerHTML(l,"lay")).join("")+'</div><div class="chips one" role="group" aria-label="Elegí qué lugares ver">'+Object.keys(LAYER).filter(l=>state.layers.has(l)).flatMap(l=>LAYER[l].kinds).map(k=>'<button class="chip" data-pk="'+k+'" aria-pressed="'+(state.pk===k)+'">'+badge(k)+PLACE[k]+'</button>').join("")+(state.layers.has("verde")?'<button class="chip" data-play="1" aria-pressed="'+state.play+'">Con juegos infantiles</button>':"")+'</div>'+pickDay()+(holiday(state.day)?HOLIDAY:"")+'<div id="found">'+placesList()+'</div>';
+function mineHTML(){const ids=state.plan,walk=legs(ids),d=state.day,shut=ids.map(place).filter(p=>shutOn(p,d)),no=ids.map(place).filter(p=>!hoursOn(p,d)).length;if(!ids.length)return '<h2>Mi recorrido</h2><p class="lead">Está vacío. Tocá un lugar en el mapa o en la lista y sumalo.</p><p class="btnrow"><button class="btn" data-go="lugares">Elegir lugares</button><button class="btn ghost" data-go="recorridos">Empezar con un recorrido</button></p>';
+  return '<h2>Mi recorrido</h2><p class="lead">'+(ids.length>1?`Son ${km(sum(walk))}, unos ${long(mins(sum(walk)))} caminando.`:"Sumá otro lugar para ver la caminata.")+'</p>'+(state.saves?"":'<p class="src">Este navegador no guarda nada. Copiá el recorrido para no perderlo.</p>')+(state.msg?'<p class="note">'+esc(state.msg)+'</p>':"")+
+    pickDay()+(holiday(d)?HOLIDAY:"")+(shut.length?'<p class="lead"><strong>'+(shut.length===1?"Ese día no abre:":"Ese día no abren:")+'</strong> '+shut.map(p=>esc(p.name)).join("; ")+'.</p>':"")+(no?'<p class="note">'+(no===1?"De un lugar no tenemos el horario: confirmalo.":`De ${no} lugares no tenemos el horario: confirmalo.`)+'</p>':"")+
+    '<ol class="mine">'+ids.map((id,k)=>{const p=place(id);return '<li><span class="num">'+(k+1)+'</span><button class="main" data-open="place:'+id+'"><strong>'+esc(p.name)+'</strong><small>'+esc(p.addr)+(k<walk.length?" · "+`${km(walk[k])} hasta el siguiente`:"")+'</small>'+(hoursOn(p,d)?'<small'+(shutOn(p,d)||mayShut(p,d)?' class="shut"':"")+'>'+esc(hoursOn(p,d))+'</small>':"")+'</button><span class="ctl"><button data-mv="'+k+',-1" aria-label="'+`Subir ${esc(p.name)}`+'"'+(k?"":" disabled")+'>↑</button><button data-mv="'+k+',1" aria-label="'+`Bajar ${esc(p.name)}`+'"'+(k<ids.length-1?"":" disabled")+'>↓</button><button data-rm="'+id+'" aria-label="'+`Quitar ${esc(p.name)}`+'">✕</button></span></li>'}).join("")+'</ol>'+
+    '<p class="btnrow">'+(ids.length>1?mapsWalks(ids).map((u,k,all)=>'<a class="btn" href="'+u+'" target="_blank" rel="noopener">'+(all.length>1?`Google Maps, parte ${k+1}`:"Seguir en Google Maps")+'</a>').join(""):"")+(ids.length>2?'<button class="btn ghost" data-act="short">Acortar la caminata</button>':"")+'<button class="btn ghost" data-act="copy">Copiar para el grupo</button><button class="btn ghost" data-act="clear">Vaciar</button></p><p class="note" id="copied" hidden></p><p class="note">Se guarda solo en este navegador. La línea de puntos une los lugares en orden, y el largo se mide por las calles.</p>'}
+const planText=()=>"Mi recorrido por Córdoba\n"+state.plan.map((id,k)=>(k+1)+". "+place(id).name+", "+place(id).addr).join("\n")+(state.plan.length>1?"\n"+mapsWalks(state.plan).join("\n"):"");
 const newest=[...A,...P].map(x=>x.source.read).sort().pop();
 const cited=(list,by)=>{const used={};list.forEach(s=>{const h=s[by];(used[h]=used[h]||{url:s.url,name:s.name,n:0}).n++});return Object.values(used).sort((a,b)=>b.n-a.n)};
 function sourcesHTML(){const used=cited(A.map(a=>a.source),"name"),where=cited(P.flatMap(p=>[p.source,p.also].filter(Boolean)),"url");
@@ -463,7 +502,7 @@ function setLayer(l){const was=state.layers.has(l);was?state.layers.delete(l):st
 $("#legend").addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(!b)return;const l=b.dataset.layer;setLayer(l);$('#legend [data-layer="'+l+'"]').focus()});
 $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.open){const i=d.open.indexOf(":");openIt(d.open.slice(0,i),d.open.slice(i+1))}
-  else if(d.day){state.day=d.day;render();look();say(longDay(d.day))}
+  else if(d.day){state.day=d.day;render();look();say(longDay(d.day));const s=b.closest(".strip")?null:$('.strip [aria-pressed="true"]');if(s)s.scrollIntoView({block:"nearest",inline:"center"})}
   else if(d.kind){state.kinds.has(d.kind)?state.kinds.delete(d.kind):state.kinds.add(d.kind);render()}
   else if(d.free){state.free=!state.free;render()}
   else if(d.layer)setLayer(d.layer);
@@ -478,8 +517,8 @@ $("#view").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   else if(d.act==="short"){const a=sum(legs(state.plan));setPlan(shorter(state.plan));const c=a-sum(legs(state.plan));state.msg=c?`Reordenado: caminás ${km(c)} menos.`:"No encontré un orden más corto.";render();say(state.msg)}
   else if(d.act==="copy")copyPlan();
   else if(d.act==="back")closeIt()});
-$("#view").addEventListener("input",e=>{if(e.target.id==="q"){state.q=e.target.value;$("#found").innerHTML=placesList();paintMap()}});
-$("#view").addEventListener("change",e=>{if(e.target.id==="rday"){state.routeDay=e.target.value;render()}if(e.target.id==="q")look()});
+$("#view").addEventListener("input",e=>{if(e.target.id==="q")searched(e.target.value)});
+$("#view").addEventListener("change",e=>{if(e.target.id==="pday"){state.day=e.target.value;render();say(longDay(state.day))}if(e.target.id==="rday"){state.routeDay=e.target.value;render()}if(e.target.id==="q")look()});
 $("#undobtn").addEventListener("click",()=>{const f=undoFn;if(!f)return;hideUndo();f();render();focusView();say("Volvió tu recorrido.")});
 $(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.tab)});
 $(".tabs").addEventListener("keydown",e=>{const tabs=[...document.querySelectorAll(".tabs button")],i=tabs.indexOf(document.activeElement),j={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(i<0||j===undefined)return;e.preventDefault();tabs[j].click();tabs[j].focus();tabs[j].scrollIntoView({block:"nearest",inline:"nearest"})});
