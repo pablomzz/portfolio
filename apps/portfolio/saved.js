@@ -35,7 +35,7 @@ const SAVED = (() => {
     "movie-picks": { keys: /^moviepicks\.(board|view)$/, work: [[/board$/, "your picks and your watchlist", "tus recomendadas y tu lista"]] },
     "lo-justo": { keys: /^lojusto\.v1(?:\.draft)?$/, work: [[/^lojusto\.v1$/, "your bill", "tu cuenta"]] },
     "cordoba-cultural": { keys: /^cordoba-cultural\.plan$/, work: [[/./, "your route", "tu recorrido"]] },
-    "ai-signals": null,   // the page keeps nothing of its own in the browser
+    "ai-signals": null,   // the words of a search stay in the tab, and nothing goes to the saved data of the browser
     "cena-resuelta": { keys: /^cena-resuelta\.v1$/, work: [[/./, "your dinners", "tus cenas"]] },
     "noche-de-los-museos": { keys: /^ndlm2026-[\w-]+$/, work: [[/^ndlm2026-(?:plan|saved)/, "your walk", "tu recorrido"]] },
   };

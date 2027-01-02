@@ -199,6 +199,30 @@ function addDoors(dest, config) {
   }
   for (const lang of ["es", "en"]) write(`${lang}/`, { ...front(lang, config), lang, chosen: true, to: "", spot: "" });
 }
+// GitHub shows 404.html for each address that does not exist, at any depth, so its links are whole.
+function lost(dest, config, list) {
+  const names = (lang) => list.filter((p) => p.status !== "decommissioned").map((p) => `<li><a href="${config.address}#${p.id}">${esc((lang === "es" ? p.es : p).name)}</a></li>`).join("");
+  const rest = (lang) => list.filter((p) => p.status === "decommissioned").map((p) => `<a href="${config.address}#${p.id}">${esc((lang === "es" ? p.es : p).name)}</a>`).join(", ");
+  const part = (lang, h, p, all, old) => `<section lang="${lang === "es" ? "es-AR" : "en"}" id="${lang}"><h1>${h}</h1><p>${p}</p><ul>${names(lang)}</ul><p class="old">${old}: ${rest(lang)}</p><p><a class="main" href="${config.address}${lang}/">${all}</a></p></section>`;
+  fs.writeFileSync(path.join(dest, "404.html"), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+${policy("")}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>This page is not here · Pablo Mazzeo</title>
+<style>:root{color-scheme:light dark;--ink:#172b4d;--soft:#44546f;--ground:#fff;--blue:#0c5bc7;--line:#dcdfe4}@media(prefers-color-scheme:dark){:root{--ink:#dfe3ea;--soft:#a9b4c4;--ground:#14171c;--blue:#85b8ff;--line:#333a45}}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}section{box-sizing:border-box;max-width:640px;margin:0 auto;padding:48px 24px}h1{font:400 clamp(32px,7vw,48px)/1.1 Fraunces,Georgia,serif;margin:0 0 12px}p{color:var(--soft)}ul{list-style:none;margin:20px 0;padding:0}li{border-top:1px solid var(--line)}a{color:var(--blue)}li a{display:flex;align-items:center;min-height:48px;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid;outline-offset:3px}.old{font-size:15px}.old a{display:inline-block;padding:4px 0}</style>
+</head>
+<body>
+${part("en", "This page is not here", "The address may be old or cut. These are the projects.", "Go to the first page", "Archived")}
+${part("es", "Esta página no está", "La dirección puede ser vieja o estar cortada. Estos son los proyectos.", "Ir a la primera página", "Archivados")}
+<script>{let l=null;try{l=localStorage.getItem("portfolio/lang")}catch(e){}l=l==="es"||l==="en"?l:/^es(-|$)/i.test(navigator.language)?"es":"en";document.getElementById(l==="es"?"en":"es").remove();document.documentElement.lang=l==="es"?"es-AR":"en";document.title=document.querySelector("h1").textContent+" · Pablo Mazzeo"}</script>
+</body>
+</html>
+`);
+}
 // pictures/ holds another picture for the shared link of a project: Tanteo's has no dates.
 const ownPicture = (id, lang) => fs.existsSync(path.join(__dirname, "pictures", `${id}.${lang}.jpg`));
 const front = (lang, config) => ({ name: `${about.name}: ${lang === "es" ? about.label.es.toLowerCase().replace("ia", "IA") : about.label.en}`, line: about.line[lang], picture: { url: `${config.address}share.${lang}.jpg`, wide: 1200, high: 627, alt: `${start.title[lang]}. ${about.name}` } });
@@ -219,6 +243,7 @@ function build(dest, { standIn = false, config = JSON.parse(fs.readFileSync(path
   if (jobs.length) throw new Error("the Job Funnel of the site has something that is not public: " + jobs.slice(0, 5).join("; "));
   shareStreets(dest);
   addDoors(dest, config);
+  lost(dest, config, list);
   for (const lang of ["es", "en"]) fs.copyFileSync(path.join(__dirname, `share.${lang}.jpg`), path.join(dest, `share.${lang}.jpg`));
   const wrong = TOO_MUCH.exec(fs.readFileSync(path.join(dest, "index.html"), "utf8"));
   if (wrong) throw new Error(`the front page still says that nothing leaves the browser, and a review does: ${wrong[0]}`);
