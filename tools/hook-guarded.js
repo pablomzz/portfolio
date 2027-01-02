@@ -15,13 +15,13 @@ const path = require("path");
 
 const root = process.env.HOOK_ROOT || path.join(__dirname, "..");
 const isSuite = (rel) => /^tests(\/|$)/.test(rel);
-const isGuardrail = (rel) => /^(\.claude\/settings(\.local)?\.json|tools\/hook-[\w*-]+(\.js)?|tools\/check-(hook-gate|settings|secrets|config|evals)\.js|ops\/(risk|impact)\.json|evals\/cases(\/.*)?)$/.test(rel);
-const samples = ["tests/x.js", "tests/unit/x.js", ".claude/settings.json", "tools/hook-gate.js", "tools/check-secrets.js", "ops/risk.json", "evals/cases/x.json"];
+const isGuardrail = (rel) => /^(\.claude\/settings(\.local)?\.json|tools\/hook-[\w*-]+(\.js)?|tools\/check-(hook-gate|settings|secrets|config|evals)\.js|ops\/(risk|impact)\.json|evals\/cases(\/.*)?|\.githooks(\/.*)?)$/.test(rel);
+const samples = ["tests/x.js", "tests/unit/x.js", ".claude/settings.json", "tools/hook-gate.js", "tools/check-secrets.js", "ops/risk.json", "evals/cases/x.json", ".githooks/pre-push"];
 
 const git = (...args) => { try { return execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 }); } catch { return ""; } };
 
 function snapshot() {
-  const names = git("ls-files", "-z", "-co", "--exclude-standard", "--", "tests", ".claude", "tools", "ops", "evals/cases").split("\0").concat(".claude/settings.local.json");
+  const names = git("ls-files", "-z", "-co", "--exclude-standard", "--", "tests", ".claude", "tools", "ops", "evals/cases", ".githooks").split("\0").concat(".claude/settings.local.json");
   const files = {};
   for (const f of new Set(names.filter((n) => isSuite(n) || isGuardrail(n)))) {
     try { files[f] = createHash("sha1").update(fs.readFileSync(path.join(root, f))).digest("hex"); } catch { /* it is not there */ }

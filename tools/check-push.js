@@ -3,12 +3,13 @@
 // This repository is public, so what a push sends stays public. A file that one commit adds and the next one deletes
 // is sent too. So this reads each new version of each file in those commits, and not only the files of today: it looks
 // for secrets (tools/check-secrets.js) and personal files (tools/check-private.js). It also reads the author and the
-// committer of each commit, because GitHub shows their email addresses. tools/hook-push-check.js runs it before a push.
+// committer of each commit, because GitHub shows their email addresses. .githooks/pre-push runs it before a push, in any
+// session, and tools/hook-push-check.js does it in a session that has the hooks of Claude Code.
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { root } = require("./lib");
+const { root, tryGit } = require("./lib");
 const { findSecrets } = require("./check-secrets.js");
 const { findings } = require("./check-private.js");
 
@@ -55,6 +56,9 @@ function selfTest() {
     cases.push(["what the remote has does not count again", outgoing(dir).commits === 0]);
     write("b.js", "const k = '" + "ghp_" + "a1".repeat(20) + "';\n"); commit(safe);
     cases.push(["a key fails, and its value is not printed", outgoing(dir).found.some((f) => /secret/.test(f)) && !outgoing(dir).found.join().includes("a1a1")]);
+    cases.push(["a copy where git does not check a push yet", !hookIsOn(dir)]);
+    git(safe, "config", "core.hooksPath", ".githooks");
+    cases.push(["a copy where git checks each push", hookIsOn(dir)]);
     git(safe, "update-ref", "refs/remotes/origin/main", "HEAD");
     write("c.md", "x\n"); commit("someone@" + "gmail.com");
     cases.push(["a commit with a personal address fails", outgoing(dir).found.length === 1 && !outgoing(dir).found[0].includes("someone")]);
@@ -65,10 +69,14 @@ function selfTest() {
   return bad.length;
 }
 
+// True when git runs .githooks/pre-push in this copy. Git keeps that setting out of the repository, so each new copy needs it once.
+const hookIsOn = (folder = root) => { const at = tryGit(["config", "core.hooksPath"], folder); return at !== "" && path.resolve(folder, at) === path.join(folder, ".githooks"); };
+
 if (require.main === module) {
   if (process.argv[2] === "--self-test") process.exitCode = selfTest() ? 1 : 0;
   else {
     const { found, commits, files } = outgoing();
+    if (!process.env.CI && !hookIsOn()) console.log("WARN git does not check a push in this copy. Run: git config core.hooksPath .githooks");
     found.forEach((f) => console.log("PUSH " + f));
     console.log(found.length ? `push check: ${found.length} finding(s); do not push` : `push check: ok, ${commits} new commits and ${files} versions of files`);
     process.exitCode = found.length ? 1 : 0;
