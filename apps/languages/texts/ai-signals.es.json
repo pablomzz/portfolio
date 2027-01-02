@@ -91,5 +91,12 @@
  "More filters: ${0}": "Más filtros: ${0}",
  "The text for your meeting is copied.": "El texto para tu reunión está copiado.",
  "This browser did not copy it. Select the text and copy it.": "Este navegador no lo copió. Seleccioná el texto y copialo.",
- "Text for your meeting": "Texto para tu reunión"
+ "Text for your meeting": "Texto para tu reunión",
+ "latin america latina latinoamerica latam": null,
+ "united states estados unidos usa canada north america": null,
+ "emea europe europa": null,
+ "apac asia pacific pacifico": null,
+ "brazil brasil": null,
+ "spain espana": null,
+ "germany alemania": null
 }

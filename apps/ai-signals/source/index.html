@@ -184,8 +184,13 @@ const GROUPS=[{id:"week",upTo:7,title:"This week"},{id:"month",upTo:30,title:"Ea
 const STORIES=D.stories.map((s,i)=>({s,i})).sort((a,b)=>b.s.date.localeCompare(a.s.date)||a.i-b.i).map((x)=>x.s);
 const plain=(text)=>text.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 /* Each story as one text without accents, for the search: the browser's own search cannot see a story that is not on the screen. */
-const TEXT=new Map(STORIES.map((s)=>[s.id,plain([...Object.values(s[LANG]),...tagsOf(s)].join(" "))]));
-const says=(s,words)=>plain(words).split(/\s+/).every((w)=>TEXT.get(s.id).includes(w));
+/* The words for a region and for a country that a story names in another form, such as "Argentine". Nobody reads this list on the page. */
+const WHERE={latam:"latin america latina latinoamerica latam",'us-canada':"united states estados unidos usa canada north america",emea:"emea europe europa",apac:"apac asia pacific pacifico"};
+const ALSO=[[/argentin/,"argentina"],[/mexic/,"mexico"],[/brazil|brasil/,"brazil brasil"],[/chile/,"chile"],[/colombia/,"colombia"],[/spanish|espan/,"spain espana"],[/german|aleman/,"germany alemania"]];
+const TEXT=new Map(STORIES.map((s)=>{const own=plain([...Object.values(s[LANG]),...tagsOf(s)].join(" "));return [s.id,[own,WHERE[s.region]||"",plain(KIND[s.kind]||""),...ALSO.filter(([w])=>w.test(own)).map(([,name])=>name)].join(" ")]}));
+/* A word of three letters or fewer has to start a word: EY is not in "they". A plural finds the singular too. */
+const has=(text,w)=>w.length<4?(" "+text.replace(/[^\p{L}\p{N}#]+/gu," ")+" ").includes(" "+w)||!w:text.includes(w)||w.length>4&&w.endsWith("s")&&text.includes(w.slice(0,-1));
+const says=(s,words)=>plain(words).trim().split(/\s+/).every((w)=>has(TEXT.get(s.id),w));
 const fits=(s,o=state)=>(!o.job||s.jobs.includes(o.job))&&(!o.age||daysSince(s.date)<=Number(o.age))&&(!o.kind||s.kind===o.kind)&&(!o.region||AREA[o.region].includes(s.region))&&says(s,o.words);
 const found=()=>STORIES.filter((s)=>fits(s));
 const counted=(n)=>n===1?"1 story":`${n} stories`;
